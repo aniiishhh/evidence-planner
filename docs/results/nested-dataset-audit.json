@@ -1,0 +1,1117 @@
+{
+  "datasets": [
+    {
+      "seed": 510,
+      "source": "data/generated/mock-v2-510.json",
+      "base_sha256": "384b11d4bf158711f83aede0d82f0029f8699f36ff88c8fdf2841ea6214827a1",
+      "selection": "round-robin over five scopes; fixed shuffled configuration IDs; complete 20-claim blocks; values not inspected for selection",
+      "scales": [
+        {
+          "size": 1000,
+          "path": "data/generated/controlled-nested-v2-510-1000.json",
+          "observations_sha256": "c3e5b09e3ccc25e958455e03a5a2782ad70f6235a5f4417469b6696a2c9410f5",
+          "audit": {
+            "observations": 1000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 28,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 50,
+              "evidence": 251,
+              "source_conflict": 1,
+              "conflict_member": 2,
+              "experiment_run": 250
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 250,
+              "latency": 250,
+              "tokens": 250,
+              "cost": 250
+            },
+            "raw_units": {
+              "ratio": 100,
+              "seconds": 150,
+              "tokens": 250,
+              "usd": 250,
+              "percent": 150,
+              "milliseconds": 100
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 100,
+              "seconds\u2192seconds": 150,
+              "tokens\u2192tokens": 250,
+              "usd\u2192usd": 250,
+              "percent\u2192percent": 150,
+              "milliseconds\u2192seconds": 100
+            },
+            "printed_decimal_places": {
+              "4": 94,
+              "2": 362,
+              "0": 250,
+              "6": 203,
+              "1": 42,
+              "5": 43,
+              "3": 6
+            },
+            "missing_modality": 0,
+            "conflict_groups": 1,
+            "conflicting_claims": 2,
+            "known_result_identities": 999,
+            "observations_per_configuration": {
+              "n": 50,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 200,
+              "median": 200,
+              "p95": 200,
+              "max": 200
+            },
+            "observations_per_evidence": {
+              "n": 251,
+              "min": 1,
+              "median": 4,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 28,
+              "min": 1,
+              "median": 1.5,
+              "p95": 4,
+              "max": 5
+            },
+            "unique_configuration_descriptions": 44,
+            "description_records": 50,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 50,
+                "vision_fraction": 0.7,
+                "vision_score_pearson": 0.8365360817250185,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-1",
+                "observations": 50,
+                "vision_fraction": 0.1,
+                "vision_score_pearson": -0.43902737458108615,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.4166666666666667,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-2",
+                "observations": 50,
+                "vision_fraction": 0.0,
+                "vision_score_pearson": null,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-3",
+                "observations": 50,
+                "vision_fraction": 0.2,
+                "vision_score_pearson": 0.01290206180119352,
+                "top_quartile_vision_fraction": 0.4166666666666667,
+                "bottom_quartile_vision_fraction": 0.4166666666666667,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-4",
+                "observations": 50,
+                "vision_fraction": 0.6,
+                "vision_score_pearson": -0.8205387252207832,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 0
+              }
+            ],
+            "serialized_observation_bytes": 612176,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 10000,
+          "path": "data/generated/controlled-nested-v2-510-10000.json",
+          "observations_sha256": "57b7aa9878b5680dad1efcd739bdebc2e872b6c50859b43d0a43c1787fcf7dc4",
+          "audit": {
+            "observations": 10000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 500,
+              "evidence": 2507,
+              "source_conflict": 7,
+              "conflict_member": 14,
+              "experiment_run": 2500
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 2500,
+              "latency": 2500,
+              "tokens": 2500,
+              "cost": 2500
+            },
+            "raw_units": {
+              "ratio": 1000,
+              "seconds": 1500,
+              "tokens": 2500,
+              "usd": 2500,
+              "percent": 1500,
+              "milliseconds": 1000
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 1000,
+              "seconds\u2192seconds": 1500,
+              "tokens\u2192tokens": 2500,
+              "usd\u2192usd": 2500,
+              "percent\u2192percent": 1500,
+              "milliseconds\u2192seconds": 1000
+            },
+            "printed_decimal_places": {
+              "4": 964,
+              "2": 3608,
+              "0": 2500,
+              "6": 1962,
+              "5": 486,
+              "1": 406,
+              "3": 74
+            },
+            "missing_modality": 100,
+            "conflict_groups": 7,
+            "conflicting_claims": 14,
+            "known_result_identities": 9993,
+            "observations_per_configuration": {
+              "n": 500,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 2000,
+              "median": 2000,
+              "p95": 2000,
+              "max": 2000
+            },
+            "observations_per_evidence": {
+              "n": 2507,
+              "min": 1,
+              "median": 4,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 6,
+              "median": 13.0,
+              "p95": 16,
+              "max": 19
+            },
+            "unique_configuration_descriptions": 209,
+            "description_records": 500,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 500,
+                "vision_fraction": 0.72,
+                "vision_score_pearson": 0.7747220139432709,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-1",
+                "observations": 500,
+                "vision_fraction": 0.04081632653061224,
+                "vision_score_pearson": -0.3222755305043346,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.16393442622950818,
+                "missing_modality": 10
+              },
+              {
+                "scope": "mock-2",
+                "observations": 500,
+                "vision_fraction": 0.01,
+                "vision_score_pearson": 0.17878792163448914,
+                "top_quartile_vision_fraction": 0.04,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-3",
+                "observations": 500,
+                "vision_fraction": 0.23,
+                "vision_score_pearson": 0.13064353821992294,
+                "top_quartile_vision_fraction": 0.28,
+                "bottom_quartile_vision_fraction": 0.12,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-4",
+                "observations": 500,
+                "vision_fraction": 0.711340206185567,
+                "vision_score_pearson": -0.7683591182900018,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 15
+              }
+            ],
+            "serialized_observation_bytes": 6121677,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 25000,
+          "path": "data/generated/controlled-nested-v2-510-25000.json",
+          "observations_sha256": "7eca74cbb762280297fce9e2c50eb60e053d745c751025a0c6316344ea4b14a3",
+          "audit": {
+            "observations": 25000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 1250,
+              "evidence": 6264,
+              "source_conflict": 14,
+              "conflict_member": 28,
+              "experiment_run": 6250
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 6250,
+              "latency": 6250,
+              "tokens": 6250,
+              "cost": 6250
+            },
+            "raw_units": {
+              "ratio": 2500,
+              "seconds": 3750,
+              "tokens": 6250,
+              "usd": 6250,
+              "percent": 3750,
+              "milliseconds": 2500
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 2500,
+              "seconds\u2192seconds": 3750,
+              "tokens\u2192tokens": 6250,
+              "usd\u2192usd": 6250,
+              "percent\u2192percent": 3750,
+              "milliseconds\u2192seconds": 2500
+            },
+            "printed_decimal_places": {
+              "4": 2401,
+              "2": 8988,
+              "0": 6250,
+              "6": 4884,
+              "1": 1042,
+              "5": 1226,
+              "3": 209
+            },
+            "missing_modality": 200,
+            "conflict_groups": 14,
+            "conflicting_claims": 28,
+            "known_result_identities": 24986,
+            "observations_per_configuration": {
+              "n": 1250,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 5000,
+              "median": 5000,
+              "p95": 5000,
+              "max": 5000
+            },
+            "observations_per_evidence": {
+              "n": 6264,
+              "min": 1,
+              "median": 4.0,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 23,
+              "median": 32.0,
+              "p95": 39,
+              "max": 40
+            },
+            "unique_configuration_descriptions": 240,
+            "description_records": 1250,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 1250,
+                "vision_fraction": 0.796,
+                "vision_score_pearson": 0.6969124486004183,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.18269230769230768,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-1",
+                "observations": 1250,
+                "vision_fraction": 0.032520325203252036,
+                "vision_score_pearson": -0.3053239536615621,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.13029315960912052,
+                "missing_modality": 20
+              },
+              {
+                "scope": "mock-2",
+                "observations": 1250,
+                "vision_fraction": 0.012,
+                "vision_score_pearson": 0.19349747769148806,
+                "top_quartile_vision_fraction": 0.04807692307692308,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-3",
+                "observations": 1250,
+                "vision_fraction": 0.21686746987951808,
+                "vision_score_pearson": 0.09189458564699927,
+                "top_quartile_vision_fraction": 0.24115755627009647,
+                "bottom_quartile_vision_fraction": 0.12861736334405144,
+                "missing_modality": 5
+              },
+              {
+                "scope": "mock-4",
+                "observations": 1250,
+                "vision_fraction": 0.7428571428571429,
+                "vision_score_pearson": -0.7540607218787297,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 25
+              }
+            ],
+            "serialized_observation_bytes": 15305533,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 50000,
+          "path": "data/generated/mock-v2-510.json",
+          "observations_sha256": "651d7ea7e59000d82816e60003fcf20e7c57556cd4c1f4358e0e022eaec69307",
+          "audit": {
+            "observations": 50000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 2500,
+              "evidence": 12522,
+              "source_conflict": 22,
+              "conflict_member": 44,
+              "experiment_run": 12500
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 12500,
+              "latency": 12500,
+              "tokens": 12500,
+              "cost": 12500
+            },
+            "raw_units": {
+              "ratio": 5000,
+              "seconds": 7500,
+              "tokens": 12500,
+              "usd": 12500,
+              "percent": 7500,
+              "milliseconds": 5000
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 5000,
+              "seconds\u2192seconds": 7500,
+              "tokens\u2192tokens": 12500,
+              "usd\u2192usd": 12500,
+              "percent\u2192percent": 7500,
+              "milliseconds\u2192seconds": 5000
+            },
+            "printed_decimal_places": {
+              "4": 4772,
+              "2": 18023,
+              "0": 12500,
+              "6": 9773,
+              "1": 2041,
+              "5": 2430,
+              "3": 461
+            },
+            "missing_modality": 480,
+            "conflict_groups": 22,
+            "conflicting_claims": 44,
+            "known_result_identities": 49978,
+            "observations_per_configuration": {
+              "n": 2500,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 10000,
+              "median": 10000,
+              "p95": 10000,
+              "max": 10000
+            },
+            "observations_per_evidence": {
+              "n": 12522,
+              "min": 1,
+              "median": 4.0,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 60,
+              "median": 62.5,
+              "p95": 65,
+              "max": 65
+            },
+            "unique_configuration_descriptions": 240,
+            "description_records": 2500,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 2500,
+                "vision_fraction": 0.75,
+                "vision_score_pearson": 0.7500283502874053,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.0064,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-1",
+                "observations": 2500,
+                "vision_fraction": 0.024291497975708502,
+                "vision_score_pearson": -0.2672480486004069,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.09724473257698542,
+                "missing_modality": 30
+              },
+              {
+                "scope": "mock-2",
+                "observations": 2500,
+                "vision_fraction": 0.024242424242424242,
+                "vision_score_pearson": 0.2674818878493445,
+                "top_quartile_vision_fraction": 0.0970873786407767,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 25
+              },
+              {
+                "scope": "mock-3",
+                "observations": 2500,
+                "vision_fraction": 0.2217741935483871,
+                "vision_score_pearson": 0.014924185368059579,
+                "top_quartile_vision_fraction": 0.21129032258064517,
+                "bottom_quartile_vision_fraction": 0.20161290322580644,
+                "missing_modality": 20
+              },
+              {
+                "scope": "mock-4",
+                "observations": 2500,
+                "vision_fraction": 0.7494908350305499,
+                "vision_score_pearson": -0.7489884949291066,
+                "top_quartile_vision_fraction": 0.0032626427406199023,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 45
+              }
+            ],
+            "serialized_observation_bytes": 30609816,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        }
+      ]
+    },
+    {
+      "seed": 911,
+      "source": "data/generated/mock-v2-911.json",
+      "base_sha256": "bd6dd012faa29d4d7b914c4c7319d6bc00972594a2f2ce62d3feed14544f2eca",
+      "selection": "round-robin over five scopes; fixed shuffled configuration IDs; complete 20-claim blocks; values not inspected for selection",
+      "scales": [
+        {
+          "size": 1000,
+          "path": "data/generated/controlled-nested-v2-911-1000.json",
+          "observations_sha256": "70ac7c8f1e2e11dc350c2aa3a9dbe2a229022c0b0ce4ec216d7e693a260ba035",
+          "audit": {
+            "observations": 1000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 28,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 50,
+              "evidence": 251,
+              "source_conflict": 1,
+              "conflict_member": 2,
+              "experiment_run": 250
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 250,
+              "latency": 250,
+              "tokens": 250,
+              "cost": 250
+            },
+            "raw_units": {
+              "ratio": 100,
+              "seconds": 150,
+              "tokens": 250,
+              "usd": 250,
+              "percent": 150,
+              "milliseconds": 100
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 100,
+              "seconds\u2192seconds": 150,
+              "tokens\u2192tokens": 250,
+              "usd\u2192usd": 250,
+              "percent\u2192percent": 150,
+              "milliseconds\u2192seconds": 100
+            },
+            "printed_decimal_places": {
+              "4": 97,
+              "2": 368,
+              "0": 250,
+              "5": 40,
+              "6": 202,
+              "1": 33,
+              "3": 10
+            },
+            "missing_modality": 0,
+            "conflict_groups": 1,
+            "conflicting_claims": 2,
+            "known_result_identities": 999,
+            "observations_per_configuration": {
+              "n": 50,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 200,
+              "median": 200,
+              "p95": 200,
+              "max": 200
+            },
+            "observations_per_evidence": {
+              "n": 251,
+              "min": 1,
+              "median": 4,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 28,
+              "min": 1,
+              "median": 1.5,
+              "p95": 4,
+              "max": 5
+            },
+            "unique_configuration_descriptions": 45,
+            "description_records": 50,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 50,
+                "vision_fraction": 0.7,
+                "vision_score_pearson": 0.8372506664401965,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-1",
+                "observations": 50,
+                "vision_fraction": 0.1,
+                "vision_score_pearson": -0.43689437155216715,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.4166666666666667,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-2",
+                "observations": 50,
+                "vision_fraction": 0.0,
+                "vision_score_pearson": null,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-3",
+                "observations": 50,
+                "vision_fraction": 0.5,
+                "vision_score_pearson": -0.3984576175098431,
+                "top_quartile_vision_fraction": 0.4166666666666667,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-4",
+                "observations": 50,
+                "vision_fraction": 0.6,
+                "vision_score_pearson": -0.8193507937399079,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 0
+              }
+            ],
+            "serialized_observation_bytes": 612313,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 10000,
+          "path": "data/generated/controlled-nested-v2-911-10000.json",
+          "observations_sha256": "ea7342bf1bc1f3bac828dcd8c832e46766cb76b5b5eea34dac9a8069e25ee21e",
+          "audit": {
+            "observations": 10000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 500,
+              "evidence": 2505,
+              "source_conflict": 5,
+              "conflict_member": 10,
+              "experiment_run": 2500
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 2500,
+              "latency": 2500,
+              "tokens": 2500,
+              "cost": 2500
+            },
+            "raw_units": {
+              "ratio": 1000,
+              "seconds": 1500,
+              "tokens": 2500,
+              "usd": 2500,
+              "percent": 1500,
+              "milliseconds": 1000
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 1000,
+              "seconds\u2192seconds": 1500,
+              "tokens\u2192tokens": 2500,
+              "usd\u2192usd": 2500,
+              "percent\u2192percent": 1500,
+              "milliseconds\u2192seconds": 1000
+            },
+            "printed_decimal_places": {
+              "4": 955,
+              "2": 3661,
+              "0": 2500,
+              "6": 1967,
+              "5": 475,
+              "1": 353,
+              "3": 89
+            },
+            "missing_modality": 120,
+            "conflict_groups": 5,
+            "conflicting_claims": 10,
+            "known_result_identities": 9995,
+            "observations_per_configuration": {
+              "n": 500,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 2000,
+              "median": 2000,
+              "p95": 2000,
+              "max": 2000
+            },
+            "observations_per_evidence": {
+              "n": 2505,
+              "min": 1,
+              "median": 4,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 6,
+              "median": 13.0,
+              "p95": 16,
+              "max": 19
+            },
+            "unique_configuration_descriptions": 210,
+            "description_records": 500,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 500,
+                "vision_fraction": 0.7171717171717171,
+                "vision_score_pearson": 0.776122329768266,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 5
+              },
+              {
+                "scope": "mock-1",
+                "observations": 500,
+                "vision_fraction": 0.04,
+                "vision_score_pearson": -0.31470671689261676,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.16,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-2",
+                "observations": 500,
+                "vision_fraction": 0.01020408163265306,
+                "vision_score_pearson": 0.18065210838482532,
+                "top_quartile_vision_fraction": 0.040983606557377046,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 10
+              },
+              {
+                "scope": "mock-3",
+                "observations": 500,
+                "vision_fraction": 0.24489795918367346,
+                "vision_score_pearson": 0.09445907579283476,
+                "top_quartile_vision_fraction": 0.28688524590163933,
+                "bottom_quartile_vision_fraction": 0.20491803278688525,
+                "missing_modality": 10
+              },
+              {
+                "scope": "mock-4",
+                "observations": 500,
+                "vision_fraction": 0.7070707070707071,
+                "vision_score_pearson": -0.772123431083203,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 5
+              }
+            ],
+            "serialized_observation_bytes": 6121618,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 25000,
+          "path": "data/generated/controlled-nested-v2-911-25000.json",
+          "observations_sha256": "f525093903a14e5fa7f2995d9c624a9c4682c8fb66665881e3709ac7f2c98152",
+          "audit": {
+            "observations": 25000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 1250,
+              "evidence": 6264,
+              "source_conflict": 14,
+              "conflict_member": 28,
+              "experiment_run": 6250
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 6250,
+              "latency": 6250,
+              "tokens": 6250,
+              "cost": 6250
+            },
+            "raw_units": {
+              "ratio": 2500,
+              "seconds": 3750,
+              "tokens": 6250,
+              "usd": 6250,
+              "percent": 3750,
+              "milliseconds": 2500
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 2500,
+              "seconds\u2192seconds": 3750,
+              "tokens\u2192tokens": 6250,
+              "usd\u2192usd": 6250,
+              "percent\u2192percent": 3750,
+              "milliseconds\u2192seconds": 2500
+            },
+            "printed_decimal_places": {
+              "4": 2388,
+              "2": 9075,
+              "0": 6250,
+              "6": 4939,
+              "5": 1170,
+              "1": 953,
+              "3": 225
+            },
+            "missing_modality": 300,
+            "conflict_groups": 14,
+            "conflicting_claims": 28,
+            "known_result_identities": 24986,
+            "observations_per_configuration": {
+              "n": 1250,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 5000,
+              "median": 5000,
+              "p95": 5000,
+              "max": 5000
+            },
+            "observations_per_evidence": {
+              "n": 6264,
+              "min": 1,
+              "median": 4.0,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 23,
+              "median": 32.0,
+              "p95": 39,
+              "max": 40
+            },
+            "unique_configuration_descriptions": 240,
+            "description_records": 1250,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 1250,
+                "vision_fraction": 0.7943548387096774,
+                "vision_score_pearson": 0.6970440451674845,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.1774193548387097,
+                "missing_modality": 10
+              },
+              {
+                "scope": "mock-1",
+                "observations": 1250,
+                "vision_fraction": 0.032,
+                "vision_score_pearson": -0.3019557247013719,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.1282051282051282,
+                "missing_modality": 0
+              },
+              {
+                "scope": "mock-2",
+                "observations": 1250,
+                "vision_fraction": 0.012195121951219513,
+                "vision_score_pearson": 0.1951963068502076,
+                "top_quartile_vision_fraction": 0.048859934853420196,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 20
+              },
+              {
+                "scope": "mock-3",
+                "observations": 1250,
+                "vision_fraction": 0.24279835390946503,
+                "vision_score_pearson": 0.028445955977726027,
+                "top_quartile_vision_fraction": 0.24092409240924093,
+                "bottom_quartile_vision_fraction": 0.23102310231023102,
+                "missing_modality": 35
+              },
+              {
+                "scope": "mock-4",
+                "observations": 1250,
+                "vision_fraction": 0.7379032258064516,
+                "vision_score_pearson": -0.7590805729244997,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 10
+              }
+            ],
+            "serialized_observation_bytes": 15305766,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        },
+        {
+          "size": 50000,
+          "path": "data/generated/mock-v2-911.json",
+          "observations_sha256": "81d700854ade6dafb477bba861e923d361f584e17bbbfe461db76a5c24771bcc",
+          "audit": {
+            "observations": 50000,
+            "entities": {
+              "benchmark": 1,
+              "metric": 4,
+              "method": 40,
+              "model": 6,
+              "paper": 5,
+              "reporting_group": 5,
+              "comparison_scope": 5,
+              "method_configuration": 2500,
+              "evidence": 12530,
+              "source_conflict": 30,
+              "conflict_member": 60,
+              "experiment_run": 12500
+            },
+            "papers_with_observations": 5,
+            "metric_counts": {
+              "success": 12500,
+              "latency": 12500,
+              "tokens": 12500,
+              "cost": 12500
+            },
+            "raw_units": {
+              "ratio": 5000,
+              "seconds": 7500,
+              "tokens": 12500,
+              "usd": 12500,
+              "percent": 7500,
+              "milliseconds": 5000
+            },
+            "normalization_pairs": {
+              "ratio\u2192percent": 5000,
+              "seconds\u2192seconds": 7500,
+              "tokens\u2192tokens": 12500,
+              "usd\u2192usd": 12500,
+              "percent\u2192percent": 7500,
+              "milliseconds\u2192seconds": 5000
+            },
+            "printed_decimal_places": {
+              "4": 4785,
+              "2": 18100,
+              "0": 12500,
+              "5": 2372,
+              "6": 9831,
+              "3": 458,
+              "1": 1954
+            },
+            "missing_modality": 580,
+            "conflict_groups": 30,
+            "conflicting_claims": 60,
+            "known_result_identities": 49970,
+            "observations_per_configuration": {
+              "n": 2500,
+              "min": 20,
+              "median": 20.0,
+              "p95": 20,
+              "max": 20
+            },
+            "observations_per_paper": {
+              "n": 5,
+              "min": 10000,
+              "median": 10000,
+              "p95": 10000,
+              "max": 10000
+            },
+            "observations_per_evidence": {
+              "n": 12530,
+              "min": 1,
+              "median": 4.0,
+              "p95": 4,
+              "max": 4
+            },
+            "configurations_per_method": {
+              "n": 40,
+              "min": 60,
+              "median": 62.5,
+              "p95": 65,
+              "max": 65
+            },
+            "unique_configuration_descriptions": 240,
+            "description_records": 2500,
+            "success_filter_regimes": [
+              {
+                "scope": "mock-0",
+                "observations": 2500,
+                "vision_fraction": 0.7479838709677419,
+                "vision_score_pearson": 0.7502209038763858,
+                "top_quartile_vision_fraction": 1.0,
+                "bottom_quartile_vision_fraction": 0.004838709677419355,
+                "missing_modality": 20
+              },
+              {
+                "scope": "mock-1",
+                "observations": 2500,
+                "vision_fraction": 0.02610441767068273,
+                "vision_score_pearson": -0.2758782270072472,
+                "top_quartile_vision_fraction": 0.0,
+                "bottom_quartile_vision_fraction": 0.1045016077170418,
+                "missing_modality": 10
+              },
+              {
+                "scope": "mock-2",
+                "observations": 2500,
+                "vision_fraction": 0.02434077079107505,
+                "vision_score_pearson": 0.26634271804127674,
+                "top_quartile_vision_fraction": 0.09740259740259741,
+                "bottom_quartile_vision_fraction": 0.0,
+                "missing_modality": 35
+              },
+              {
+                "scope": "mock-3",
+                "observations": 2500,
+                "vision_fraction": 0.2310838445807771,
+                "vision_score_pearson": 0.028818927466206623,
+                "top_quartile_vision_fraction": 0.20294599018003273,
+                "bottom_quartile_vision_fraction": 0.18003273322422259,
+                "missing_modality": 55
+              },
+              {
+                "scope": "mock-4",
+                "observations": 2500,
+                "vision_fraction": 0.7474747474747475,
+                "vision_score_pearson": -0.7506951231904402,
+                "top_quartile_vision_fraction": 0.0016181229773462784,
+                "bottom_quartile_vision_fraction": 1.0,
+                "missing_modality": 25
+              }
+            ],
+            "serialized_observation_bytes": 30610581,
+            "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+          }
+        }
+      ]
+    }
+  ],
+  "qualification": "Controlled synthetic distributions. A separate source-informed realistic workload is still required; do not rename this stress generator as a real-population model."
+}
