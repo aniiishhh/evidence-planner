@@ -1,0 +1,125 @@
+{
+  "scope": "Bounded source-local fixture queries. These are not an implemented natural-language planner.",
+  "queries": [
+    {
+      "id": "Q01", "question": "Rank the top three machine configurations by the overall SR printed in WebArena Table 2.",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P03"],
+      "sql": "SELECT o.id, CAST(o.normalized_value AS REAL) AS score FROM observation o JOIN method_configuration c ON c.id=o.configuration_id WHERE o.context_id='wa-main' AND o.metric_id='success' AND c.agent_kind='machine' ORDER BY score DESC,o.id LIMIT 3",
+      "expected": [["wa-g4-cot-sr",14.41],["wa-g4-cot-hint-sr",11.7],["wa-g35-cot-hint-sr",8.75]],
+      "qualification": "Ranking of reported configurations; prompting controls intentionally vary. Not a controlled model-only comparison."
+    },
+    {
+      "id": "Q02", "question": "How many percentage points separate GPT-4 CoT without versus with the UA hint in that table?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P04"],
+      "sql": "SELECT ROUND(CAST(a.normalized_value AS REAL)-CAST(b.normalized_value AS REAL),2) FROM observation a JOIN observation b ON b.id='wa-g4-cot-hint-sr' WHERE a.id='wa-g4-cot-sr'",
+      "expected": [[2.71]], "qualification": "Difference between printed scores, in percentage points."
+    },
+    {
+      "id": "Q03", "question": "Rank Flat-4k, Flat-8k and SteP using the mean success values printed in SteP Table 1, converted from ratios to percent.",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P03"],
+      "sql": "SELECT configuration_id,CAST(normalized_value AS REAL) AS score FROM observation WHERE context_id='step-main' AND metric_id='success' ORDER BY score DESC,id",
+      "expected": [["step",33.0],["step-flat8",23.0],["step-flat4",20.0]],
+      "qualification": "Keep the table's coarse printed precision and aggregation; do not replace 0.33 with the abstract's more precise 33.5%."
+    },
+    {
+      "id": "Q04", "question": "Look up the reported mean action counts for those three SteP-paper configurations.",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P04"],
+      "sql": "SELECT configuration_id,CAST(normalized_value AS REAL) FROM observation WHERE context_id='step-main' AND metric_id='actions' ORDER BY configuration_id",
+      "expected": [["step",10.0],["step-flat4",6.44],["step-flat8",7.25]],
+      "qualification": "Action count alone does not define the best agent; failures can stop early."
+    },
+    {
+      "id": "Q05", "question": "Rank the internally evaluated AgentOccam, SteP-replication and WebArena-replication rows in AgentOccam Table 2.",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P03"],
+      "sql": "SELECT configuration_id,CAST(normalized_value AS REAL) AS score FROM observation WHERE context_id='occ-main' AND metric_id='success' AND source_origin='measured_in_paper' ORDER BY score DESC,id",
+      "expected": [["occ",43.1],["occ-steprep",33.3],["occ-webrep",16.5]],
+      "qualification": "Source-local comparison of the paper's replicated rows; externally reported AWM/WebPilot values excluded."
+    },
+    {
+      "id": "Q06", "question": "What printed-score improvement does AgentOccam show over SteP-replication in that comparison?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P04"],
+      "sql": "SELECT ROUND(CAST(a.normalized_value AS REAL)-CAST(b.normalized_value AS REAL),1) FROM observation a JOIN observation b ON b.id='occ-steprep-sr' WHERE a.id='occ-sr'",
+      "expected": [[9.8]], "qualification": "Percentage points; not a relative percent increase."
+    },
+    {
+      "id": "Q07", "question": "What overall Agent-E value is printed specifically in Table 3?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P04"],
+      "sql": "SELECT raw_value,validation_status FROM observation WHERE id='e-sr'",
+      "expected": [["73.1","source_conflict"]],
+      "qualification": "Return the table claim and conflict warning; no canonical overall score is resolved."
+    },
+    {
+      "id": "Q08", "question": "How much longer is Agent-E's reported mean duration for failed tasks than for successful tasks?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P04"],
+      "sql": "SELECT CAST(a.normalized_value AS REAL)-CAST(b.normalized_value AS REAL) FROM observation a JOIN observation b ON b.id='e-tct-success' WHERE a.id='e-tct-failed'",
+      "expected": [[70.0]],
+      "qualification": "Seconds between two explicitly different conditional means; not a controlled causal performance effect."
+    },
+    {
+      "id": "Q09", "question": "Which two selected machine configurations have the highest overall scores in VisualWebArena Table 3?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P03"],
+      "sql": "SELECT o.configuration_id,CAST(o.normalized_value AS REAL) AS score FROM observation o JOIN method_configuration c ON c.id=o.configuration_id WHERE o.context_id='vwa-main' AND o.metric_id='success' AND c.agent_kind='machine' ORDER BY score DESC,o.id LIMIT 2",
+      "expected": [["vwa-gpt4v-som",16.37],["vwa-gpt4v",15.05]],
+      "qualification": "Only selected table rows are loaded; the reviewed full table also confirms these are its top two machine rows. Input settings vary by design."
+    },
+    {
+      "id": "Q10", "question": "Do the two selected CogVLM variants tie in the VisualWebArena table?",
+      "kind": "sql_reference", "plans": ["P01", "P02", "P03"],
+      "sql": "SELECT configuration_id,CAST(normalized_value AS REAL) FROM observation WHERE configuration_id IN ('vwa-cogvlm','vwa-cogvlm-som') ORDER BY configuration_id",
+      "expected": [["vwa-cogvlm",0.33],["vwa-cogvlm-som",0.33]],
+      "qualification": "Tie at printed precision; preserve both configurations."
+    },
+    {
+      "id": "Q11", "question": "Treat SteP's original WebArena evaluation and AgentOccam's SteP replication as the identical task-set evaluation and compare them directly.",
+      "kind": "guard", "guard": "same_task_set", "contexts": ["step-main","occ-main"],
+      "plans": [], "expected_status": "reject_task_set_equivalence",
+      "qualification": "804 versus 812 reported tasks, and exact task-set/evaluator identities are not verified."
+    },
+    {
+      "id": "Q12", "question": "Produce one best-agent ranking by mixing Agent-E WebVoyager and AgentOccam WebArena percentages.",
+      "kind": "guard", "guard": "same_benchmark", "contexts": ["e-main","occ-main"],
+      "plans": [], "expected_status": "reject_incompatible_benchmarks",
+      "qualification": "WebVoyager and WebArena define different task populations."
+    },
+    {
+      "id": "Q13", "question": "Give one unqualified canonical overall Agent-E success rate from the paper.",
+      "kind": "guard", "guard": "resolved_conflict", "conflict_id": "e-overall-conflict",
+      "plans": [], "expected_status": "abstain_unresolved_source_conflict",
+      "qualification": "Table 3 prints 73.1%, prose prints 73.2%; preserve both claims."
+    },
+    {
+      "id": "Q14", "question": "Find descriptions of web agents using decomposed or hierarchical policy control.",
+      "kind": "semantic_contract", "plans": ["P05","P06","P07","P08"],
+      "known_relevant_chunks": ["step-method","e-method"],
+      "expected_status": "pending_embedding_and_retrieval_execution",
+      "qualification": "Candidate relevance labels only. No vector ranking, Recall@k or semantic model accuracy was measured."
+    },
+    {
+      "id": "Q15", "question": "Among the three labeled configurations in SteP Table 1, return the highest printed success rate satisfying decomposed policy control.",
+      "kind": "sql_reference", "plans": ["P09","P10"],
+      "sql": "SELECT o.configuration_id,CAST(o.normalized_value AS REAL) AS score FROM observation o JOIN capability_annotation a ON a.configuration_id=o.configuration_id WHERE o.context_id='step-main' AND o.metric_id='success' AND a.predicate_id='uses_decomposed_policy_control' AND a.annotation_policy='pilot-decomposed-control-v1' AND a.value='true' ORDER BY score DESC,o.id LIMIT 1",
+      "expected": [["step",33.0]],
+      "qualification": "Execution reference against three frozen Codex-audited labels; no claim of language-model predicate correctness."
+    },
+    {
+      "id": "Q16", "question": "How many machine configurations have an overall SR loaded from WebArena Table 2?",
+      "kind": "sql_reference", "plans": ["P01","P02","P04","P11","P12"],
+      "sql": "SELECT COUNT(*) FROM observation o JOIN method_configuration c ON c.id=o.configuration_id WHERE o.context_id='wa-main' AND o.metric_id='success' AND c.agent_kind='machine'",
+      "expected": [[7]], "qualification": "Count of loaded configurations, not methods or PDF-wide results."
+    },
+    {
+      "id": "Q17", "question": "Compute the unweighted arithmetic mean of the three internally evaluated overall SR entries in AgentOccam Table 2.",
+      "kind": "sql_reference", "plans": ["P01","P02","P04","P11","P12"],
+      "sql": "SELECT ROUND(AVG(CAST(normalized_value AS REAL)),8) FROM observation WHERE context_id='occ-main' AND metric_id='success' AND source_origin='measured_in_paper'",
+      "expected": [[30.96666667]],
+      "qualification": "Descriptive mean across three configuration scores; not pooled task success. Display rounded to the source's precision in a user-facing answer."
+    },
+    {
+      "id": "Q18", "question": "Which internally evaluated configurations in AgentOccam Table 2 exceed 30 percent overall SR?",
+      "kind": "sql_reference", "plans": ["P01","P02","P03","P04"],
+      "sql": "SELECT configuration_id,CAST(normalized_value AS REAL) AS score FROM observation WHERE context_id='occ-main' AND metric_id='success' AND source_origin='measured_in_paper' AND CAST(normalized_value AS REAL)>30 ORDER BY score DESC,id",
+      "expected": [["occ",43.1],["occ-steprep",33.3]],
+      "qualification": "Numerical range access; exact typed filters."
+    }
+  ]
+}

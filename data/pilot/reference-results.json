@@ -1,0 +1,271 @@
+{
+  "date": "2026-10-14",
+  "corpus": "pilot-v0",
+  "counts": {
+    "corpus_generation": 1,
+    "paper": 5,
+    "benchmark": 3,
+    "evaluation_context": 8,
+    "metric": 5,
+    "method": 18,
+    "method_configuration": 29,
+    "evidence": 44,
+    "configuration_evidence": 39,
+    "observation": 39,
+    "source_conflict": 1,
+    "conflict_member": 2,
+    "text_chunk": 5,
+    "configuration_text": 20,
+    "capability_annotation": 4,
+    "extraction_manifest": 5
+  },
+  "pdf_hashes_valid": true,
+  "foreign_keys_valid": true,
+  "decimal_normalizations_valid": true,
+  "reference_queries_passed": 14,
+  "guard_checks_passed": 3,
+  "semantic_queries_pending": 1,
+  "planner_benchmarks_run": false,
+  "cost_coefficients_calibrated": false,
+  "annotation_status": "Codex visual audit; independent human review pending",
+  "queries": [
+    {
+      "id": "Q01",
+      "question": "Rank the top three machine configurations by the overall SR printed in WebArena Table 2.",
+      "qualification": "Ranking of reported configurations; prompting controls intentionally vary. Not a controlled model-only comparison.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "wa-g4-cot-sr",
+          14.41
+        ],
+        [
+          "wa-g4-cot-hint-sr",
+          11.7
+        ],
+        [
+          "wa-g35-cot-hint-sr",
+          8.75
+        ]
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "How many percentage points separate GPT-4 CoT without versus with the UA hint in that table?",
+      "qualification": "Difference between printed scores, in percentage points.",
+      "status": "reference_pass",
+      "result": [
+        [
+          2.71
+        ]
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Rank Flat-4k, Flat-8k and SteP using the mean success values printed in SteP Table 1, converted from ratios to percent.",
+      "qualification": "Keep the table's coarse printed precision and aggregation; do not replace 0.33 with the abstract's more precise 33.5%.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "step",
+          33.0
+        ],
+        [
+          "step-flat8",
+          23.0
+        ],
+        [
+          "step-flat4",
+          20.0
+        ]
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "Look up the reported mean action counts for those three SteP-paper configurations.",
+      "qualification": "Action count alone does not define the best agent; failures can stop early.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "step",
+          10.0
+        ],
+        [
+          "step-flat4",
+          6.44
+        ],
+        [
+          "step-flat8",
+          7.25
+        ]
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Rank the internally evaluated AgentOccam, SteP-replication and WebArena-replication rows in AgentOccam Table 2.",
+      "qualification": "Source-local comparison of the paper's replicated rows; externally reported AWM/WebPilot values excluded.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "occ",
+          43.1
+        ],
+        [
+          "occ-steprep",
+          33.3
+        ],
+        [
+          "occ-webrep",
+          16.5
+        ]
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "What printed-score improvement does AgentOccam show over SteP-replication in that comparison?",
+      "qualification": "Percentage points; not a relative percent increase.",
+      "status": "reference_pass",
+      "result": [
+        [
+          9.8
+        ]
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "What overall Agent-E value is printed specifically in Table 3?",
+      "qualification": "Return the table claim and conflict warning; no canonical overall score is resolved.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "73.1",
+          "source_conflict"
+        ]
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "How much longer is Agent-E's reported mean duration for failed tasks than for successful tasks?",
+      "qualification": "Seconds between two explicitly different conditional means; not a controlled causal performance effect.",
+      "status": "reference_pass",
+      "result": [
+        [
+          70.0
+        ]
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Which two selected machine configurations have the highest overall scores in VisualWebArena Table 3?",
+      "qualification": "Only selected table rows are loaded; the reviewed full table also confirms these are its top two machine rows. Input settings vary by design.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "vwa-gpt4v-som",
+          16.37
+        ],
+        [
+          "vwa-gpt4v",
+          15.05
+        ]
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Do the two selected CogVLM variants tie in the VisualWebArena table?",
+      "qualification": "Tie at printed precision; preserve both configurations.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "vwa-cogvlm",
+          0.33
+        ],
+        [
+          "vwa-cogvlm-som",
+          0.33
+        ]
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "Treat SteP's original WebArena evaluation and AgentOccam's SteP replication as the identical task-set evaluation and compare them directly.",
+      "qualification": "804 versus 812 reported tasks, and exact task-set/evaluator identities are not verified.",
+      "status": "guard_pass",
+      "decision": "reject_task_set_equivalence"
+    },
+    {
+      "id": "Q12",
+      "question": "Produce one best-agent ranking by mixing Agent-E WebVoyager and AgentOccam WebArena percentages.",
+      "qualification": "WebVoyager and WebArena define different task populations.",
+      "status": "guard_pass",
+      "decision": "reject_incompatible_benchmarks"
+    },
+    {
+      "id": "Q13",
+      "question": "Give one unqualified canonical overall Agent-E success rate from the paper.",
+      "qualification": "Table 3 prints 73.1%, prose prints 73.2%; preserve both claims.",
+      "status": "guard_pass",
+      "decision": "abstain_unresolved_source_conflict"
+    },
+    {
+      "id": "Q14",
+      "question": "Find descriptions of web agents using decomposed or hierarchical policy control.",
+      "qualification": "Candidate relevance labels only. No vector ranking, Recall@k or semantic model accuracy was measured.",
+      "status": "pending_embedding_and_retrieval_execution",
+      "candidate_relevance_labels": [
+        "step-method",
+        "e-method"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "Among the three labeled configurations in SteP Table 1, return the highest printed success rate satisfying decomposed policy control.",
+      "qualification": "Execution reference against three frozen Codex-audited labels; no claim of language-model predicate correctness.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "step",
+          33.0
+        ]
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "How many machine configurations have an overall SR loaded from WebArena Table 2?",
+      "qualification": "Count of loaded configurations, not methods or PDF-wide results.",
+      "status": "reference_pass",
+      "result": [
+        [
+          7
+        ]
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "Compute the unweighted arithmetic mean of the three internally evaluated overall SR entries in AgentOccam Table 2.",
+      "qualification": "Descriptive mean across three configuration scores; not pooled task success. Display rounded to the source's precision in a user-facing answer.",
+      "status": "reference_pass",
+      "result": [
+        [
+          30.96666667
+        ]
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "Which internally evaluated configurations in AgentOccam Table 2 exceed 30 percent overall SR?",
+      "qualification": "Numerical range access; exact typed filters.",
+      "status": "reference_pass",
+      "result": [
+        [
+          "occ",
+          43.1
+        ],
+        [
+          "occ-steprep",
+          33.3
+        ]
+      ]
+    }
+  ]
+}

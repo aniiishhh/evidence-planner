@@ -1,0 +1,2080 @@
+{
+  "fixture_version": "pilot-v0",
+  "annotation_status": "Codex visual audit; independent human review pending",
+  "tables": {
+    "corpus_generation": [
+      {
+        "id": "pilot-v0",
+        "created_date": "2026-10-14",
+        "status": "planning_fixture",
+        "description": "Selected cells and paraphrased method evidence from five pinned papers."
+      }
+    ],
+    "paper": [
+      {
+        "id": "2307.13854v4",
+        "generation_id": "pilot-v0",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "year": 2023,
+        "pdf_path": "data/pilot/papers/2307.13854v4.pdf",
+        "pdf_sha256": "f9731b92bc3d29a2ea7b5f9cb46b48540c76bc3f84a57e0c48fc37ea73107f95",
+        "pdf_pages": 22,
+        "source_url": "https://arxiv.org/pdf/2307.13854v4"
+      },
+      {
+        "id": "2310.03720v4",
+        "generation_id": "pilot-v0",
+        "title": "SteP: Stacked LLM Policies for Web Actions",
+        "year": 2023,
+        "pdf_path": "data/pilot/papers/2310.03720v4.pdf",
+        "pdf_sha256": "b3d35ed97cbb9729cbbb31cca2816114d849cf8a8bbeb2b07b0cfd410ab2c2c6",
+        "pdf_pages": 33,
+        "source_url": "https://arxiv.org/pdf/2310.03720v4"
+      },
+      {
+        "id": "2410.13825v2",
+        "generation_id": "pilot-v0",
+        "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents",
+        "year": 2024,
+        "pdf_path": "data/pilot/papers/2410.13825v2.pdf",
+        "pdf_sha256": "1917c0df163ea0c8cdd0e50ed8cb5c0b6b8c648f8c4f9943c4a4c6061b5722f4",
+        "pdf_pages": 33,
+        "source_url": "https://arxiv.org/pdf/2410.13825v2"
+      },
+      {
+        "id": "2407.13032v1",
+        "generation_id": "pilot-v0",
+        "title": "Agent-E: From Autonomous Web Navigation to Foundational Design Principles in Agentic Systems",
+        "year": 2024,
+        "pdf_path": "data/pilot/papers/2407.13032v1.pdf",
+        "pdf_sha256": "2654ee258924ca4fe233fba735614644fee71e9e402bc96126e5a0add26759ac",
+        "pdf_pages": 18,
+        "source_url": "https://arxiv.org/pdf/2407.13032v1"
+      },
+      {
+        "id": "2401.13649v2",
+        "generation_id": "pilot-v0",
+        "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+        "year": 2024,
+        "pdf_path": "data/pilot/papers/2401.13649v2.pdf",
+        "pdf_sha256": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+        "pdf_pages": 25,
+        "source_url": "https://arxiv.org/pdf/2401.13649v2"
+      }
+    ],
+    "benchmark": [
+      {
+        "id": "wa",
+        "name": "WebArena",
+        "version": null,
+        "version_status": "unknown"
+      },
+      {
+        "id": "wv",
+        "name": "WebVoyager",
+        "version": null,
+        "version_status": "unknown"
+      },
+      {
+        "id": "vwa",
+        "name": "VisualWebArena",
+        "version": null,
+        "version_status": "unknown"
+      }
+    ],
+    "evaluation_context": [
+      {
+        "id": "wa-main",
+        "paper_id": "2307.13854v4",
+        "benchmark_id": "wa",
+        "task_count": 812,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"reported overall SR\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "wa-human",
+        "paper_id": "2307.13854v4",
+        "benchmark_id": "wa",
+        "task_count": 170,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"one task per template\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "step-main",
+        "paper_id": "2310.03720v4",
+        "benchmark_id": "wa",
+        "task_count": 804,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"printed mean over WebArena intents\", \"policy_prompt_cap\": 4000}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "occ-main",
+        "paper_id": "2410.13825v2",
+        "benchmark_id": "wa",
+        "task_count": 812,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"evaluator\": \"paper discusses corrected evaluators; code revision not yet verified\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "occ-shopping",
+        "paper_id": "2410.13825v2",
+        "benchmark_id": "wa",
+        "task_count": 187,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "Shopping",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"within-site SR\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "e-main",
+        "paper_id": "2407.13032v1",
+        "benchmark_id": "wv",
+        "task_count": 643,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"environment\": \"live websites\", \"task_edits\": \"paper page 7 reports shifting fixed dates by eight months\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "vwa-main",
+        "paper_id": "2401.13649v2",
+        "benchmark_id": "vwa",
+        "task_count": 910,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"overall SR\"}",
+        "compatibility_status": "source_local_only"
+      },
+      {
+        "id": "vwa-human",
+        "paper_id": "2401.13649v2",
+        "benchmark_id": "vwa",
+        "task_count": 230,
+        "task_set_id": null,
+        "task_set_status": "size_reported_identity_not_verified",
+        "subset": "all",
+        "evaluator_revision": null,
+        "protocol_json": "{\"aggregation\": \"sampled human task set\"}",
+        "compatibility_status": "source_local_only"
+      }
+    ],
+    "metric": [
+      {
+        "id": "success",
+        "name": "Task success rate",
+        "normalized_unit": "percent",
+        "direction": "higher",
+        "definition_json": "{\"population\": \"evaluation context\", \"weighting\": \"preserve source aggregation\"}"
+      },
+      {
+        "id": "actions",
+        "name": "Mean number of actions",
+        "normalized_unit": "actions_per_task",
+        "direction": null,
+        "definition_json": "{\"conditioning\": \"source mean\", \"not_quality_order\": true}"
+      },
+      {
+        "id": "tct-success",
+        "name": "Mean duration of successful tasks",
+        "normalized_unit": "seconds",
+        "direction": "lower",
+        "definition_json": "{\"conditioning\": \"successful tasks only\"}"
+      },
+      {
+        "id": "tct-failed",
+        "name": "Mean duration of failed tasks",
+        "normalized_unit": "seconds",
+        "direction": null,
+        "definition_json": "{\"conditioning\": \"failed tasks only\"}"
+      },
+      {
+        "id": "llm-calls",
+        "name": "Mean number of LLM calls",
+        "normalized_unit": "calls_per_task",
+        "direction": null,
+        "definition_json": "{\"conditioning\": \"successes and failures\"}"
+      }
+    ],
+    "method": [
+      {
+        "id": "WebArena-baseline",
+        "name": "WebArena-baseline"
+      },
+      {
+        "id": "Human-reference",
+        "name": "Human-reference"
+      },
+      {
+        "id": "Flat-4k",
+        "name": "Flat-4k"
+      },
+      {
+        "id": "Flat-8k",
+        "name": "Flat-8k"
+      },
+      {
+        "id": "SteP",
+        "name": "SteP"
+      },
+      {
+        "id": "WebArena-replication",
+        "name": "WebArena-replication"
+      },
+      {
+        "id": "SteP-replication",
+        "name": "SteP-replication"
+      },
+      {
+        "id": "AWM",
+        "name": "AWM"
+      },
+      {
+        "id": "WebPilot",
+        "name": "WebPilot"
+      },
+      {
+        "id": "AgentOccam",
+        "name": "AgentOccam"
+      },
+      {
+        "id": "He-et-al-text",
+        "name": "He-et-al-text"
+      },
+      {
+        "id": "He-et-al-multimodal",
+        "name": "He-et-al-multimodal"
+      },
+      {
+        "id": "Wilbur",
+        "name": "Wilbur"
+      },
+      {
+        "id": "Agent-E",
+        "name": "Agent-E"
+      },
+      {
+        "id": "VWA-baseline-GPT-4",
+        "name": "VWA-baseline-GPT-4"
+      },
+      {
+        "id": "VWA-baseline-GPT-4V",
+        "name": "VWA-baseline-GPT-4V"
+      },
+      {
+        "id": "VWA-baseline-Gemini-Pro",
+        "name": "VWA-baseline-Gemini-Pro"
+      },
+      {
+        "id": "VWA-baseline-CogVLM",
+        "name": "VWA-baseline-CogVLM"
+      }
+    ],
+    "method_configuration": [
+      {
+        "id": "wa-bison",
+        "method_id": "WebArena-baseline",
+        "base_model": "TEXT-BISON-001",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": true, \"unachievable_hint\": true}"
+      },
+      {
+        "id": "wa-g35-direct-hint",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-3.5",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": false, \"unachievable_hint\": true}"
+      },
+      {
+        "id": "wa-g35-cot-hint",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-3.5",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": true, \"unachievable_hint\": true}"
+      },
+      {
+        "id": "wa-g4-cot-hint",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-4",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": true, \"unachievable_hint\": true}"
+      },
+      {
+        "id": "wa-g35-direct",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-3.5",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": false, \"unachievable_hint\": false}"
+      },
+      {
+        "id": "wa-g35-cot",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-3.5",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": true, \"unachievable_hint\": false}"
+      },
+      {
+        "id": "wa-g4-cot",
+        "method_id": "WebArena-baseline",
+        "base_model": "GPT-4",
+        "agent_kind": "machine",
+        "settings_json": "{\"cot\": true, \"unachievable_hint\": false}"
+      },
+      {
+        "id": "wa-human",
+        "method_id": "Human-reference",
+        "base_model": null,
+        "agent_kind": "human",
+        "settings_json": "{}"
+      },
+      {
+        "id": "step-flat4",
+        "method_id": "Flat-4k",
+        "base_model": "gpt-4-turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"prompt_cap\": 4000}"
+      },
+      {
+        "id": "step-flat8",
+        "method_id": "Flat-8k",
+        "base_model": "gpt-4-turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"prompt_cap\": 8000}"
+      },
+      {
+        "id": "step",
+        "method_id": "SteP",
+        "base_model": "gpt-4-turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"prompt_cap\": 4000}"
+      },
+      {
+        "id": "occ-webrep",
+        "method_id": "WebArena-replication",
+        "base_model": "GPT-4-Turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"model_snapshot\": \"gpt-4-turbo-2024-04-09\"}"
+      },
+      {
+        "id": "occ-steprep",
+        "method_id": "SteP-replication",
+        "base_model": "GPT-4-Turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"model_snapshot\": \"gpt-4-turbo-2024-04-09\"}"
+      },
+      {
+        "id": "occ-awm",
+        "method_id": "AWM",
+        "base_model": "GPT-4",
+        "agent_kind": "machine",
+        "settings_json": "{\"model_snapshot\": null}"
+      },
+      {
+        "id": "occ-webpilot",
+        "method_id": "WebPilot",
+        "base_model": "GPT-4o",
+        "agent_kind": "machine",
+        "settings_json": "{\"model_snapshot\": null}"
+      },
+      {
+        "id": "occ",
+        "method_id": "AgentOccam",
+        "base_model": "GPT-4-Turbo",
+        "agent_kind": "machine",
+        "settings_json": "{\"model_snapshot\": \"gpt-4-turbo-2024-04-09\"}"
+      },
+      {
+        "id": "e-he-text",
+        "method_id": "He-et-al-text",
+        "base_model": null,
+        "agent_kind": "machine",
+        "settings_json": "{\"base_model_status\": \"not_yet_audited\"}"
+      },
+      {
+        "id": "e-he-multi",
+        "method_id": "He-et-al-multimodal",
+        "base_model": null,
+        "agent_kind": "machine",
+        "settings_json": "{\"base_model_status\": \"not_yet_audited\"}"
+      },
+      {
+        "id": "e-wilbur",
+        "method_id": "Wilbur",
+        "base_model": null,
+        "agent_kind": "machine",
+        "settings_json": "{\"base_model_status\": \"not_yet_audited\"}"
+      },
+      {
+        "id": "e",
+        "method_id": "Agent-E",
+        "base_model": null,
+        "agent_kind": "machine",
+        "settings_json": "{\"base_model_status\": \"not_yet_audited\"}"
+      },
+      {
+        "id": "vwa-gpt4-text",
+        "method_id": "VWA-baseline-GPT-4",
+        "base_model": "GPT-4",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"text_only\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-gpt4-caption",
+        "method_id": "VWA-baseline-GPT-4",
+        "base_model": "GPT-4",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"caption_augmented\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-gpt4v",
+        "method_id": "VWA-baseline-GPT-4V",
+        "base_model": "GPT-4V",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-gpt4v-som",
+        "method_id": "VWA-baseline-GPT-4V",
+        "base_model": "GPT-4V",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal_som\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-gemini",
+        "method_id": "VWA-baseline-Gemini-Pro",
+        "base_model": "Gemini-Pro",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-gemini-som",
+        "method_id": "VWA-baseline-Gemini-Pro",
+        "base_model": "Gemini-Pro",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal_som\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-cogvlm",
+        "method_id": "VWA-baseline-CogVLM",
+        "base_model": "CogVLM",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-cogvlm-som",
+        "method_id": "VWA-baseline-CogVLM",
+        "base_model": "CogVLM",
+        "agent_kind": "machine",
+        "settings_json": "{\"input_mode\": \"multimodal_som\", \"examples\": 3}"
+      },
+      {
+        "id": "vwa-human",
+        "method_id": "Human-reference",
+        "base_model": null,
+        "agent_kind": "human",
+        "settings_json": "{}"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "ev-wa-bison-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"TEXT-BISON-001; CoT=True; UA hint=True\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g35-direct-hint-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-3.5; CoT=False; UA hint=True\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g35-cot-hint-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-3.5; CoT=True; UA hint=True\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g4-cot-hint-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-4; CoT=True; UA hint=True\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g35-direct-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-3.5; CoT=False; UA hint=False\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g35-cot-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-3.5; CoT=True; UA hint=False\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-g4-cot-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"GPT-4; CoT=True; UA hint=False\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-human-sr",
+        "paper_id": "2307.13854v4",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Human\", \"column\": \"SR\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-flat4-sr",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"Flat-4k suc\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-flat4-actions",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"Flat-4k #act\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-flat8-sr",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"Flat-8k suc\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-flat8-actions",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"Flat-8k #act\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-sr",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"SteP suc\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-step-actions",
+        "paper_id": "2310.03720v4",
+        "page": 7,
+        "label": "Table 1",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Mean all WebArena intents\", \"column\": \"SteP #act\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-webrep-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"WebArena-replication\", \"column\": \"SR (%)\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-webrep-shopping-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"WebArena-replication\", \"column\": \"Shopping\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-steprep-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"SteP-replication\", \"column\": \"SR (%)\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-steprep-shopping-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"SteP-replication\", \"column\": \"Shopping\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-awm-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"AWM\", \"column\": \"SR (%)\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-webpilot-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"WebPilot\", \"column\": \"SR (%)\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"AgentOccam\", \"column\": \"SR (%)\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-shopping-sr",
+        "paper_id": "2410.13825v2",
+        "page": 8,
+        "label": "Table 2",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"AgentOccam\", \"column\": \"Shopping\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-he-text-sr",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"He-et-al-text\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-he-multi-sr",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"He-et-al-multimodal\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-wilbur-sr",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Wilbur\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-sr",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Agent-E\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-tct-success",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"TCT (Success)\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-tct-failed",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"TCT (Failed)\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-calls",
+        "paper_id": "2407.13032v1",
+        "page": 10,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"LLM Calls Total\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-e-prose-sr",
+        "paper_id": "2407.13032v1",
+        "page": 3,
+        "label": "Introduction prose",
+        "evidence_type": "text",
+        "locator_json": "{\"row\": \"Overall result claim\", \"column\": \"success rate\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gpt4-text-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"text_only: GPT-4\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gpt4-caption-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"caption_augmented: GPT-4\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gpt4v-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal: GPT-4V\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gpt4v-som-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal_som: GPT-4V\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gemini-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal: Gemini-Pro\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-gemini-som-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal_som: Gemini-Pro\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-cogvlm-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal: CogVLM\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-cogvlm-som-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"multimodal_som: CogVLM\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-human-sr",
+        "paper_id": "2401.13649v2",
+        "page": 8,
+        "label": "Table 3",
+        "evidence_type": "table",
+        "locator_json": "{\"row\": \"Human Performance\", \"column\": \"Overall\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Rendered page plus full-page text; independent human review pending"
+      },
+      {
+        "id": "ev-wa-method",
+        "paper_id": "2307.13854v4",
+        "page": 7,
+        "label": "Section 4",
+        "evidence_type": "text",
+        "locator_json": "{\"scope\": \"selected method description\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      },
+      {
+        "id": "ev-step-method",
+        "paper_id": "2310.03720v4",
+        "page": 6,
+        "label": "Section 5.1",
+        "evidence_type": "text",
+        "locator_json": "{\"scope\": \"selected method description\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      },
+      {
+        "id": "ev-occ-method",
+        "paper_id": "2410.13825v2",
+        "page": 7,
+        "label": "Section 4",
+        "evidence_type": "text",
+        "locator_json": "{\"scope\": \"selected method description\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      },
+      {
+        "id": "ev-e-method",
+        "paper_id": "2407.13032v1",
+        "page": 1,
+        "label": "Abstract",
+        "evidence_type": "text",
+        "locator_json": "{\"scope\": \"selected method description\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      },
+      {
+        "id": "ev-vwa-method",
+        "paper_id": "2401.13649v2",
+        "page": 7,
+        "label": "Sections 5.1-5.3",
+        "evidence_type": "text",
+        "locator_json": "{\"scope\": \"selected method description\"}",
+        "bbox_json": null,
+        "review_status": "codex_source_audited",
+        "review_method": "Full-page source text; independent human review pending"
+      }
+    ],
+    "configuration_evidence": [
+      {
+        "configuration_id": "wa-bison",
+        "evidence_id": "ev-wa-bison-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g35-direct-hint",
+        "evidence_id": "ev-wa-g35-direct-hint-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g35-cot-hint",
+        "evidence_id": "ev-wa-g35-cot-hint-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g4-cot-hint",
+        "evidence_id": "ev-wa-g4-cot-hint-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g35-direct",
+        "evidence_id": "ev-wa-g35-direct-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g35-cot",
+        "evidence_id": "ev-wa-g35-cot-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-g4-cot",
+        "evidence_id": "ev-wa-g4-cot-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "wa-human",
+        "evidence_id": "ev-wa-human-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step-flat4",
+        "evidence_id": "ev-step-flat4-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step-flat4",
+        "evidence_id": "ev-step-flat4-actions",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step-flat8",
+        "evidence_id": "ev-step-flat8-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step-flat8",
+        "evidence_id": "ev-step-flat8-actions",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step",
+        "evidence_id": "ev-step-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "step",
+        "evidence_id": "ev-step-actions",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-webrep",
+        "evidence_id": "ev-occ-webrep-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-webrep",
+        "evidence_id": "ev-occ-webrep-shopping-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-steprep",
+        "evidence_id": "ev-occ-steprep-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-steprep",
+        "evidence_id": "ev-occ-steprep-shopping-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-awm",
+        "evidence_id": "ev-occ-awm-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ-webpilot",
+        "evidence_id": "ev-occ-webpilot-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ",
+        "evidence_id": "ev-occ-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "occ",
+        "evidence_id": "ev-occ-shopping-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e-he-text",
+        "evidence_id": "ev-e-he-text-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e-he-multi",
+        "evidence_id": "ev-e-he-multi-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e-wilbur",
+        "evidence_id": "ev-e-wilbur-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e",
+        "evidence_id": "ev-e-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e",
+        "evidence_id": "ev-e-tct-success",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e",
+        "evidence_id": "ev-e-tct-failed",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e",
+        "evidence_id": "ev-e-calls",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "e",
+        "evidence_id": "ev-e-prose-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gpt4-text",
+        "evidence_id": "ev-vwa-gpt4-text-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gpt4-caption",
+        "evidence_id": "ev-vwa-gpt4-caption-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gpt4v",
+        "evidence_id": "ev-vwa-gpt4v-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gpt4v-som",
+        "evidence_id": "ev-vwa-gpt4v-som-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gemini",
+        "evidence_id": "ev-vwa-gemini-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-gemini-som",
+        "evidence_id": "ev-vwa-gemini-som-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-cogvlm",
+        "evidence_id": "ev-vwa-cogvlm-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-cogvlm-som",
+        "evidence_id": "ev-vwa-cogvlm-som-sr",
+        "relation": "reports_measurement"
+      },
+      {
+        "configuration_id": "vwa-human",
+        "evidence_id": "ev-vwa-human-sr",
+        "relation": "reports_measurement"
+      }
+    ],
+    "observation": [
+      {
+        "id": "wa-bison-sr",
+        "configuration_id": "wa-bison",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-bison-sr",
+        "raw_value": "5.05",
+        "raw_unit": "percent",
+        "normalized_value": "5.05",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g35-direct-hint-sr",
+        "configuration_id": "wa-g35-direct-hint",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g35-direct-hint-sr",
+        "raw_value": "6.41",
+        "raw_unit": "percent",
+        "normalized_value": "6.41",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g35-cot-hint-sr",
+        "configuration_id": "wa-g35-cot-hint",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g35-cot-hint-sr",
+        "raw_value": "8.75",
+        "raw_unit": "percent",
+        "normalized_value": "8.75",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g4-cot-hint-sr",
+        "configuration_id": "wa-g4-cot-hint",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g4-cot-hint-sr",
+        "raw_value": "11.70",
+        "raw_unit": "percent",
+        "normalized_value": "11.70",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g35-direct-sr",
+        "configuration_id": "wa-g35-direct",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g35-direct-sr",
+        "raw_value": "5.10",
+        "raw_unit": "percent",
+        "normalized_value": "5.10",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g35-cot-sr",
+        "configuration_id": "wa-g35-cot",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g35-cot-sr",
+        "raw_value": "6.16",
+        "raw_unit": "percent",
+        "normalized_value": "6.16",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-g4-cot-sr",
+        "configuration_id": "wa-g4-cot",
+        "context_id": "wa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-g4-cot-sr",
+        "raw_value": "14.41",
+        "raw_unit": "percent",
+        "normalized_value": "14.41",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "wa-human-sr",
+        "configuration_id": "wa-human",
+        "context_id": "wa-human",
+        "metric_id": "success",
+        "evidence_id": "ev-wa-human-sr",
+        "raw_value": "78.24",
+        "raw_unit": "percent",
+        "normalized_value": "78.24",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "human_reference",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-flat4-sr",
+        "configuration_id": "step-flat4",
+        "context_id": "step-main",
+        "metric_id": "success",
+        "evidence_id": "ev-step-flat4-sr",
+        "raw_value": "0.20",
+        "raw_unit": "ratio",
+        "normalized_value": "20.00",
+        "normalization_factor": "100",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-flat4-actions",
+        "configuration_id": "step-flat4",
+        "context_id": "step-main",
+        "metric_id": "actions",
+        "evidence_id": "ev-step-flat4-actions",
+        "raw_value": "6.44",
+        "raw_unit": "actions_per_task",
+        "normalized_value": "6.44",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-flat8-sr",
+        "configuration_id": "step-flat8",
+        "context_id": "step-main",
+        "metric_id": "success",
+        "evidence_id": "ev-step-flat8-sr",
+        "raw_value": "0.23",
+        "raw_unit": "ratio",
+        "normalized_value": "23.00",
+        "normalization_factor": "100",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-flat8-actions",
+        "configuration_id": "step-flat8",
+        "context_id": "step-main",
+        "metric_id": "actions",
+        "evidence_id": "ev-step-flat8-actions",
+        "raw_value": "7.25",
+        "raw_unit": "actions_per_task",
+        "normalized_value": "7.25",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-sr",
+        "configuration_id": "step",
+        "context_id": "step-main",
+        "metric_id": "success",
+        "evidence_id": "ev-step-sr",
+        "raw_value": "0.33",
+        "raw_unit": "ratio",
+        "normalized_value": "33.00",
+        "normalization_factor": "100",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "step-actions",
+        "configuration_id": "step",
+        "context_id": "step-main",
+        "metric_id": "actions",
+        "evidence_id": "ev-step-actions",
+        "raw_value": "10.0",
+        "raw_unit": "actions_per_task",
+        "normalized_value": "10.0",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-webrep-sr",
+        "configuration_id": "occ-webrep",
+        "context_id": "occ-main",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-webrep-sr",
+        "raw_value": "16.5",
+        "raw_unit": "percent",
+        "normalized_value": "16.5",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-webrep-shopping-sr",
+        "configuration_id": "occ-webrep",
+        "context_id": "occ-shopping",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-webrep-shopping-sr",
+        "raw_value": "16.6",
+        "raw_unit": "percent",
+        "normalized_value": "16.6",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-steprep-sr",
+        "configuration_id": "occ-steprep",
+        "context_id": "occ-main",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-steprep-sr",
+        "raw_value": "33.3",
+        "raw_unit": "percent",
+        "normalized_value": "33.3",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-steprep-shopping-sr",
+        "configuration_id": "occ-steprep",
+        "context_id": "occ-shopping",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-steprep-shopping-sr",
+        "raw_value": "33.2",
+        "raw_unit": "percent",
+        "normalized_value": "33.2",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-awm-sr",
+        "configuration_id": "occ-awm",
+        "context_id": "occ-main",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-awm-sr",
+        "raw_value": "35.5",
+        "raw_unit": "percent",
+        "normalized_value": "35.5",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "reported_baseline",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-webpilot-sr",
+        "configuration_id": "occ-webpilot",
+        "context_id": "occ-main",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-webpilot-sr",
+        "raw_value": "37.2",
+        "raw_unit": "percent",
+        "normalized_value": "37.2",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "reported_baseline",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-sr",
+        "configuration_id": "occ",
+        "context_id": "occ-main",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-sr",
+        "raw_value": "43.1",
+        "raw_unit": "percent",
+        "normalized_value": "43.1",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "occ-shopping-sr",
+        "configuration_id": "occ",
+        "context_id": "occ-shopping",
+        "metric_id": "success",
+        "evidence_id": "ev-occ-shopping-sr",
+        "raw_value": "40.6",
+        "raw_unit": "percent",
+        "normalized_value": "40.6",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-he-text-sr",
+        "configuration_id": "e-he-text",
+        "context_id": "e-main",
+        "metric_id": "success",
+        "evidence_id": "ev-e-he-text-sr",
+        "raw_value": "44.3",
+        "raw_unit": "percent",
+        "normalized_value": "44.3",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "reported_baseline",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-he-multi-sr",
+        "configuration_id": "e-he-multi",
+        "context_id": "e-main",
+        "metric_id": "success",
+        "evidence_id": "ev-e-he-multi-sr",
+        "raw_value": "57.1",
+        "raw_unit": "percent",
+        "normalized_value": "57.1",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "reported_baseline",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-wilbur-sr",
+        "configuration_id": "e-wilbur",
+        "context_id": "e-main",
+        "metric_id": "success",
+        "evidence_id": "ev-e-wilbur-sr",
+        "raw_value": "52.6",
+        "raw_unit": "percent",
+        "normalized_value": "52.6",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "reported_baseline",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-sr",
+        "configuration_id": "e",
+        "context_id": "e-main",
+        "metric_id": "success",
+        "evidence_id": "ev-e-sr",
+        "raw_value": "73.1",
+        "raw_unit": "percent",
+        "normalized_value": "73.1",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_conflict",
+        "conflict_group": "e-overall-conflict",
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-tct-success",
+        "configuration_id": "e",
+        "context_id": "e-main",
+        "metric_id": "tct-success",
+        "evidence_id": "ev-e-tct-success",
+        "raw_value": "150",
+        "raw_unit": "seconds",
+        "normalized_value": "150",
+        "normalization_factor": "1",
+        "printed_decimal_places": 0,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-tct-failed",
+        "configuration_id": "e",
+        "context_id": "e-main",
+        "metric_id": "tct-failed",
+        "evidence_id": "ev-e-tct-failed",
+        "raw_value": "220",
+        "raw_unit": "seconds",
+        "normalized_value": "220",
+        "normalization_factor": "1",
+        "printed_decimal_places": 0,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-calls",
+        "configuration_id": "e",
+        "context_id": "e-main",
+        "metric_id": "llm-calls",
+        "evidence_id": "ev-e-calls",
+        "raw_value": "25.0",
+        "raw_unit": "calls_per_task",
+        "normalized_value": "25.0",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "e-prose-sr",
+        "configuration_id": "e",
+        "context_id": "e-main",
+        "metric_id": "success",
+        "evidence_id": "ev-e-prose-sr",
+        "raw_value": "73.2",
+        "raw_unit": "percent",
+        "normalized_value": "73.2",
+        "normalization_factor": "1",
+        "printed_decimal_places": 1,
+        "source_origin": "prose_claim",
+        "validation_status": "source_conflict",
+        "conflict_group": "e-overall-conflict",
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gpt4-text-sr",
+        "configuration_id": "vwa-gpt4-text",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gpt4-text-sr",
+        "raw_value": "7.25",
+        "raw_unit": "percent",
+        "normalized_value": "7.25",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gpt4-caption-sr",
+        "configuration_id": "vwa-gpt4-caption",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gpt4-caption-sr",
+        "raw_value": "12.75",
+        "raw_unit": "percent",
+        "normalized_value": "12.75",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gpt4v-sr",
+        "configuration_id": "vwa-gpt4v",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gpt4v-sr",
+        "raw_value": "15.05",
+        "raw_unit": "percent",
+        "normalized_value": "15.05",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gpt4v-som-sr",
+        "configuration_id": "vwa-gpt4v-som",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gpt4v-som-sr",
+        "raw_value": "16.37",
+        "raw_unit": "percent",
+        "normalized_value": "16.37",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gemini-sr",
+        "configuration_id": "vwa-gemini",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gemini-sr",
+        "raw_value": "6.04",
+        "raw_unit": "percent",
+        "normalized_value": "6.04",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-gemini-som-sr",
+        "configuration_id": "vwa-gemini-som",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-gemini-som-sr",
+        "raw_value": "5.71",
+        "raw_unit": "percent",
+        "normalized_value": "5.71",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-cogvlm-sr",
+        "configuration_id": "vwa-cogvlm",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-cogvlm-sr",
+        "raw_value": "0.33",
+        "raw_unit": "percent",
+        "normalized_value": "0.33",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-cogvlm-som-sr",
+        "configuration_id": "vwa-cogvlm-som",
+        "context_id": "vwa-main",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-cogvlm-som-sr",
+        "raw_value": "0.33",
+        "raw_unit": "percent",
+        "normalized_value": "0.33",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "measured_in_paper",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      },
+      {
+        "id": "vwa-human-sr",
+        "configuration_id": "vwa-human",
+        "context_id": "vwa-human",
+        "metric_id": "success",
+        "evidence_id": "ev-vwa-human-sr",
+        "raw_value": "88.70",
+        "raw_unit": "percent",
+        "normalized_value": "88.70",
+        "normalization_factor": "1",
+        "printed_decimal_places": 2,
+        "source_origin": "human_reference",
+        "validation_status": "source_audited",
+        "conflict_group": null,
+        "result_identity_status": "source_claim_not_cross_paper_deduplicated",
+        "is_synthetic": 0
+      }
+    ],
+    "source_conflict": [
+      {
+        "id": "e-overall-conflict",
+        "description": "Table 3 prints 73.1%; introduction/conclusion print 73.2%. Preserve both, do not choose a canonical value.",
+        "resolution_status": "unresolved"
+      }
+    ],
+    "conflict_member": [
+      {
+        "conflict_id": "e-overall-conflict",
+        "observation_id": "e-sr"
+      },
+      {
+        "conflict_id": "e-overall-conflict",
+        "observation_id": "e-prose-sr"
+      }
+    ],
+    "text_chunk": [
+      {
+        "id": "wa-method",
+        "evidence_id": "ev-wa-method",
+        "content": "The baseline compares direct action prediction with reasoning before an action; configurations also vary an unachievable-task hint.",
+        "representation": "codex_paraphrase_for_planning_fixture"
+      },
+      {
+        "id": "step-method",
+        "evidence_id": "ev-step-method",
+        "content": "SteP combines a library of task policies dynamically. Flat baselines combine policy instructions into one prompt; the paper evaluates 804 WebArena tasks.",
+        "representation": "codex_paraphrase_for_planning_fixture"
+      },
+      {
+        "id": "occ-method",
+        "evidence_id": "ev-occ-method",
+        "content": "AgentOccam filters previous observations using pivotal elements and a planning tree; its method aligns actions and observations with the language model.",
+        "representation": "codex_paraphrase_for_planning_fixture"
+      },
+      {
+        "id": "e-method",
+        "evidence_id": "ev-e-method",
+        "content": "Agent-E separates planning and browser execution in a hierarchical design and distills noisy page observations.",
+        "representation": "codex_paraphrase_for_planning_fixture"
+      },
+      {
+        "id": "vwa-method",
+        "evidence_id": "ev-vwa-method",
+        "content": "The benchmark compares text, caption-augmented, and multimodal inputs, including screenshots annotated with set-of-marks identifiers.",
+        "representation": "codex_paraphrase_for_planning_fixture"
+      }
+    ],
+    "configuration_text": [
+      {
+        "configuration_id": "wa-bison",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g35-direct-hint",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g35-cot-hint",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g4-cot-hint",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g35-direct",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g35-cot",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "wa-g4-cot",
+        "chunk_id": "wa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "step",
+        "chunk_id": "step-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "step-flat4",
+        "chunk_id": "step-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "step-flat8",
+        "chunk_id": "step-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "occ",
+        "chunk_id": "occ-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "e",
+        "chunk_id": "e-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gpt4-text",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gpt4-caption",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gpt4v",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gpt4v-som",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gemini",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-gemini-som",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-cogvlm",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      },
+      {
+        "configuration_id": "vwa-cogvlm-som",
+        "chunk_id": "vwa-method",
+        "relation": "describes_configuration_or_its_ablation"
+      }
+    ],
+    "capability_annotation": [
+      {
+        "configuration_id": "step",
+        "predicate_id": "uses_decomposed_policy_control",
+        "value": "true",
+        "evidence_id": "ev-step-method",
+        "annotation_policy": "pilot-decomposed-control-v1",
+        "review_status": "codex_audited_human_review_pending"
+      },
+      {
+        "configuration_id": "step-flat4",
+        "predicate_id": "uses_decomposed_policy_control",
+        "value": "false",
+        "evidence_id": "ev-step-method",
+        "annotation_policy": "pilot-decomposed-control-v1",
+        "review_status": "codex_audited_human_review_pending"
+      },
+      {
+        "configuration_id": "step-flat8",
+        "predicate_id": "uses_decomposed_policy_control",
+        "value": "false",
+        "evidence_id": "ev-step-method",
+        "annotation_policy": "pilot-decomposed-control-v1",
+        "review_status": "codex_audited_human_review_pending"
+      },
+      {
+        "configuration_id": "e",
+        "predicate_id": "uses_decomposed_policy_control",
+        "value": "true",
+        "evidence_id": "ev-e-method",
+        "annotation_policy": "pilot-decomposed-control-v1",
+        "review_status": "codex_audited_human_review_pending"
+      }
+    ],
+    "extraction_manifest": [
+      {
+        "paper_id": "2307.13854v4",
+        "selected_regions_json": "[[7, \"Section 4\"], [8, \"Table 2\"]]",
+        "extraction_method": "Selected-cell transcription checked against rendered pages and extracted text",
+        "coverage_scope": "only selected cells/claims; not complete tables or PDFs",
+        "original_pdf_recall": null,
+        "review_note": "No automated extraction accuracy or corpus-level coverage measured. Missing fields remain null."
+      },
+      {
+        "paper_id": "2310.03720v4",
+        "selected_regions_json": "[[6, \"Section 5.1\"], [7, \"Table 1\"]]",
+        "extraction_method": "Selected-cell transcription checked against rendered pages and extracted text",
+        "coverage_scope": "only selected cells/claims; not complete tables or PDFs",
+        "original_pdf_recall": null,
+        "review_note": "No automated extraction accuracy or corpus-level coverage measured. Missing fields remain null."
+      },
+      {
+        "paper_id": "2410.13825v2",
+        "selected_regions_json": "[[7, \"Section 4\"], [8, \"Table 2\"]]",
+        "extraction_method": "Selected-cell transcription checked against rendered pages and extracted text",
+        "coverage_scope": "only selected cells/claims; not complete tables or PDFs",
+        "original_pdf_recall": null,
+        "review_note": "No automated extraction accuracy or corpus-level coverage measured. Missing fields remain null."
+      },
+      {
+        "paper_id": "2407.13032v1",
+        "selected_regions_json": "[[1, \"Abstract\"], [3, \"Introduction prose\"], [10, \"Table 3\"]]",
+        "extraction_method": "Selected-cell transcription checked against rendered pages and extracted text",
+        "coverage_scope": "only selected cells/claims; not complete tables or PDFs",
+        "original_pdf_recall": null,
+        "review_note": "No automated extraction accuracy or corpus-level coverage measured. Missing fields remain null."
+      },
+      {
+        "paper_id": "2401.13649v2",
+        "selected_regions_json": "[[7, \"Sections 5.1-5.3\"], [8, \"Table 3\"]]",
+        "extraction_method": "Selected-cell transcription checked against rendered pages and extracted text",
+        "coverage_scope": "only selected cells/claims; not complete tables or PDFs",
+        "original_pdf_recall": null,
+        "review_note": "No automated extraction accuracy or corpus-level coverage measured. Missing fields remain null."
+      }
+    ]
+  },
+  "empty_contract_tables": [
+    "embedding_reference",
+    "chart_series",
+    "chart_point"
+  ]
+}
