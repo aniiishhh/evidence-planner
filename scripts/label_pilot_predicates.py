@@ -96,9 +96,20 @@ def main():
             )
     finally:
         api.close()
-    digest = hashlib.sha256(json.dumps([POLICY, outputs], sort_keys=True).encode()).hexdigest()[:16]
+    semantic_content = [
+        {
+            "configuration": o["configuration"],
+            "answer": o["answer"],
+            "model": o["model"],
+            "evidence": o["evidence"],
+        }
+        for o in outputs
+    ]
+    digest = hashlib.sha256(
+        json.dumps(["predicate-v2", POLICY, semantic_content], sort_keys=True).encode()
+    ).hexdigest()[:16]
     path = Path(f"data/cache/predicates/pilot-{digest}.json")
-    with Store("data/indexes/pilot-v1") as store:
+    with Store("data/indexes/pilot-v2") as store:
         table = (
             PredicateTable(path)
             if path.exists()
@@ -111,6 +122,7 @@ def main():
                 provenance="Voyager model decisions over automatic Docling text with checked source quotes; no independent human review",
             )
         )
+        table.attach(store)
         executions = []
         for group in ("step-main", "occ-main", "e-main"):
             hq = HybridQuery(

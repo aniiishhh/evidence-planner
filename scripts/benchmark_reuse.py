@@ -12,8 +12,8 @@ from evidence_planner.storage import Store
 
 
 def main():
-    source = Path("data/indexes/mock-v1-911")
-    target = Path("data/indexes/mock-reuse-911")
+    source = Path("data/indexes/mock-v2-911")
+    target = Path("data/indexes/mock-reuse-v2-911")
     if not target.exists():
         # All source-build/benchmark writers must be closed before this command.
         with Store(source):

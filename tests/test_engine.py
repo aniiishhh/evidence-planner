@@ -135,7 +135,18 @@ def test_ties_negative_scores_and_unusual_identifiers(tmp_path):
     rows, entities = synthetic(seed=1, n=1000)
     first = rows[0]
     special = [
-        first.model_copy(update={"id": oid, "value": v})
+        first.model_copy(
+            update={
+                "id": oid,
+                "value": v,
+                "raw_value": str(v),
+                "raw_unit": first.unit,
+                "normalization_factor": "1",
+                "printed_decimal_places": len(str(v).partition(".")[2]),
+                "conflict": False,
+                "conflict_group": None,
+            }
+        )
         for oid, v in [("z", 0.0), ("a/b", -0.0), ("é", -10.0), (" ", 2.0), ("A", 2.0), ("a%", 2.0)]
     ]
     Store.build(tmp_path / "special", special, entities)

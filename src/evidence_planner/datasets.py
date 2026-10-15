@@ -3,6 +3,7 @@
 import json
 import random
 from collections import defaultdict
+from decimal import Decimal
 from pathlib import Path
 
 from .models import Observation
@@ -27,12 +28,19 @@ def pilot(path="data/pilot/fixture.json"):
                 metric_id=r["metric_id"],
                 value=float(r["normalized_value"]),
                 raw_value=r["raw_value"],
+                raw_unit=r["raw_unit"],
                 unit=metrics[r["metric_id"]]["normalized_unit"],
+                normalization_factor=r["normalization_factor"],
                 printed_decimal_places=r["printed_decimal_places"],
                 evidence_id=r["evidence_id"],
                 agent_kind=c["agent_kind"],
                 origin=r["source_origin"],
                 conflict=r["conflict_group"] is not None,
+                conflict_group=r["conflict_group"],
+                result_identity=f"conflict:{r['conflict_group']}" if r["conflict_group"] else r["id"],
+                result_identity_status="unresolved_repeated_source_claim"
+                if r["conflict_group"]
+                else "source_claim_only",
                 annotation_status=source["annotation_status"],
             )
         )
@@ -142,17 +150,33 @@ def synthetic(seed=510, n=50000):
                         "run_seed": run,
                         "source_kind": "generated_observation",
                         "page": None,
-                        "generation": f"mock-v1-seed{seed}",
+                        "generation": f"mock-v2-seed{seed}",
                         "regime": regime,
+                        "run_id": evidence,
                     }
                 )
                 # Skill/score association is deliberate; source numbers are never overwritten.
+                entities["experiment_run"].append(
+                    {
+                        "id": evidence,
+                        "configuration_id": cfg,
+                        "comparison_scope": scope,
+                        "seed": run,
+                        "aggregation": "generated_reported_metrics",
+                        "synthetic": True,
+                    }
+                )
                 success = round(max(0, min(100, 5 + 90 * skill + rng.gauss(0, 0.35))), 2)
                 latency = round(40 + 180 * skill + rng.uniform(0, 20), 2)
                 tokens = round(2000 + latency * (30 + model * 3) + rng.uniform(0, 500))
                 cost = round(tokens * (1 + model) / 1_000_000, 6)
                 for (metric, unit, _), value in zip(metrics, (success, latency, tokens, cost)):
                     oid = f"{evidence}-{metric}"
+                    raw_value, raw_unit, factor = str(value), unit, "1"
+                    if metric == "success" and run % 3 == 0:
+                        raw_value, raw_unit, factor = str(Decimal(str(value)) / 100), "ratio", "100"
+                    elif metric == "latency" and run % 3 == 1:
+                        raw_value, raw_unit, factor = str(Decimal(str(value)) * 1000), "milliseconds", "0.001"
                     rows.append(
                         Observation(
                             id=oid,
@@ -163,18 +187,66 @@ def synthetic(seed=510, n=50000):
                             benchmark_id="mock-browser",
                             metric_id=metric,
                             value=value,
-                            raw_value=str(value),
+                            raw_value=raw_value,
+                            raw_unit=raw_unit,
                             unit=unit,
-                            printed_decimal_places=len(str(value).partition(".")[2]),
+                            normalization_factor=factor,
+                            printed_decimal_places=len(raw_value.partition(".")[2]),
                             evidence_id=evidence,
                             modality=modality,
                             origin="generated",
-                            conflict=rng.random() < 0.003,
+                            conflict=False,
                             synthetic=True,
                             result_identity=oid,
+                            result_identity_status="generated_reported_result",
                             annotation_status="generator_truth",
                         )
                     )
+    # Controlled conflicting reports for one underlying run, never independent runs mislabeled as conflicts.
+    # Keep exactly n source claims: a small number of second-run success claims
+    # are replaced by conflicting prose reports about the first run.
+    for start in range(0, len(rows), 20):
+        if start != 0 and rng.random() >= 0.01:
+            continue
+        first, second = rows[start], rows[start + 4]
+        conflict_id = f"conflict-{first.configuration_id}"
+        repeated_evidence = f"{conflict_id}-prose"
+        entities["source_conflict"].append(
+            {
+                "id": conflict_id,
+                "resolution_status": "unresolved",
+                "description": "Controlled inconsistent printed claims about the same generated result",
+            }
+        )
+        entities["evidence"].append(
+            {
+                "id": repeated_evidence,
+                "paper_id": first.paper_id,
+                "synthetic": True,
+                "source_kind": "generated_conflicting_prose",
+                "reported_run_seed": 0,
+            }
+        )
+        for old, index in ((first, start), (second, start + 4)):
+            updates = {
+                "conflict": True,
+                "conflict_group": conflict_id,
+                "result_identity": first.id,
+                "result_identity_status": "generated_conflicting_source_reports",
+            }
+            if index == start + 4:
+                updates["evidence_id"] = repeated_evidence
+                if second.value == first.value:
+                    value = round(max(0, first.value - 1) if first.value > 0 else 1, 2)
+                    updates.update(
+                        value=value,
+                        raw_value=str(value),
+                        raw_unit=second.unit,
+                        normalization_factor="1",
+                        printed_decimal_places=len(str(value).partition(".")[2]),
+                    )
+            rows[index] = Observation.model_validate(dict(old.model_dump(), **updates))
+            entities["conflict_member"].append({"conflict_id": conflict_id, "observation_id": old.id})
     assert len(rows) == n
     return rows, dict(entities)
 
@@ -184,7 +256,7 @@ def save_dataset(path, rows, entities):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         json.dumps(
-            {"schema": "engine-v1", "observations": [r.model_dump() for r in rows], "entities": entities},
+            {"schema": "engine-v2", "observations": [r.model_dump() for r in rows], "entities": entities},
             indent=2,
         )
         + "\n"

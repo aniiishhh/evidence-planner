@@ -95,6 +95,25 @@ class PredicateTable:
         work.bytes_read += len(cached)
         return entry["decision"]
 
+    def attach(self, store):
+        """Restore cached decisions into a rebuilt index only if config content matches."""
+        import hashlib
+
+        from rocksdict import WriteBatch
+
+        batch = WriteBatch(raw_mode=True)
+        for cfg, entry in self.entries.items():
+            raw = store.db[prefix("entity", "method_configuration") + segment(cfg)]
+            if hashlib.sha256(raw).hexdigest() != entry["configuration_sha256"]:
+                raise ValueError("Cannot restore stale predicate entries")
+            key = prefix("predicate", self.generation, self.predicate_id) + segment(cfg)
+            present = store.db.get(key)
+            if present is not None and json.loads(present) != entry:
+                raise ValueError("Existing predicate entry disagrees with immutable manifest")
+            if present is None:
+                batch[key] = dumps(entry)
+        store.db.write(batch)
+
 
 def hybrid_execute(
     store, hq: HybridQuery, predicates: PredicateTable, plan="P10", *, join="index_nested_loop"

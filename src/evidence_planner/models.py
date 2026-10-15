@@ -3,6 +3,8 @@
 import hashlib
 import json
 import math
+import re
+from decimal import Decimal, InvalidOperation
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -40,15 +42,19 @@ class Observation(Contract):
     metric_id: str
     value: float
     raw_value: str
+    raw_unit: str
     unit: str
+    normalization_factor: str = "1"
     printed_decimal_places: int = Field(ge=0)
     evidence_id: str
     agent_kind: Literal["machine", "human", "unknown"] = "machine"
     modality: str | None = None
     origin: str
     conflict: bool = False
+    conflict_group: str | None = None
     synthetic: bool = False
     result_identity: str | None = None
+    result_identity_status: str = "source_claim_only"
     annotation_status: str
 
     @field_validator("value")
@@ -57,6 +63,38 @@ class Observation(Contract):
         if not math.isfinite(v):
             raise ValueError("Non-finite measurements cannot be indexed")
         return 0.0 if v == 0 else v
+
+    @model_validator(mode="after")
+    def normalization_and_conflicts(self):
+        if not re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)", self.raw_value):
+            raise ValueError("Raw value must preserve a plain printed decimal")
+        try:
+            factor = Decimal(self.normalization_factor)
+            if (
+                not factor.is_finite()
+                or factor <= 0
+                or Decimal(self.raw_value) * factor != Decimal(str(self.value))
+            ):
+                raise ValueError("Raw value and normalization factor do not produce the indexed value")
+            expected = (
+                Decimal("1")
+                if self.raw_unit == self.unit
+                else {
+                    ("ratio", "percent"): Decimal("100"),
+                    ("percent", "ratio"): Decimal("0.01"),
+                    ("milliseconds", "seconds"): Decimal("0.001"),
+                    ("seconds", "milliseconds"): Decimal("1000"),
+                }.get((self.raw_unit, self.unit))
+            )
+            if expected is None or factor != expected:
+                raise ValueError("Unsupported raw/normalized unit conversion or incorrect factor")
+        except InvalidOperation as e:
+            raise ValueError("Invalid normalization factor") from e
+        if len(self.raw_value.partition(".")[2]) != self.printed_decimal_places:
+            raise ValueError("Printed precision does not match raw source text")
+        if self.conflict != (self.conflict_group is not None):
+            raise ValueError("Conflicted claims must identify their source conflict group")
+        return self
 
 
 class Query(Contract):

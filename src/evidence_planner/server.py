@@ -198,7 +198,7 @@ def serve(port=8765):
 
     weights = json.loads((root / "artifacts/planner/cost-model.json").read_text())["weights_ms"]
     stores = {}
-    candidates = {"fixture": root / "data/indexes/pilot-v1", "mock": root / "data/indexes/mock-v1-911"}
+    candidates = {"fixture": root / "data/indexes/pilot-v2", "mock": root / "data/indexes/mock-v2-911"}
     automatic = root / "artifacts/automatic-pilot.json"
     if automatic.exists():
         candidates["automatic"] = root / json.loads(automatic.read_text())["index"]

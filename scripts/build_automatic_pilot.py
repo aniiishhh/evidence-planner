@@ -127,6 +127,7 @@ def main():
                     metric_id="success",
                     value=float(value),
                     raw_value=claim["raw_value"],
+                    raw_unit="percent",
                     unit="percent",
                     printed_decimal_places=len(claim["raw_value"].partition(".")[2]),
                     evidence_id=evidence,

@@ -71,7 +71,7 @@ def dataset():
 
 def main():
     frozen = dataset()
-    revision = json.loads(Path("artifacts/deplot-revision.json").read_text())["revision"]
+    revision = json.loads(Path("data/benchmarks/deplot-model.json").read_text())["revision"]
     deplot = DePlot(revision)
     results = []
     science = [

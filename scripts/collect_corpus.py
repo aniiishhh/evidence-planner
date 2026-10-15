@@ -109,6 +109,35 @@ def main():
                 ],
                 "download_failures": [],
             }
+        # A fresh checkout already has the pinned manifest but not the ignored
+        # PDFs. Restore those exact versions before considering new candidates.
+        for paper in report["papers"]:
+            target = Path(paper["pdf_path"])
+            if target.exists() and hashlib.sha256(target.read_bytes()).hexdigest() == paper["sha256"]:
+                continue
+            start = time.perf_counter()
+            url = paper.get("pdf_url", f"https://arxiv.org/pdf/{paper['paper_id']}")
+            try:
+                response = client.get(url)
+                response.raise_for_status()
+                if hashlib.sha256(response.content).hexdigest() != paper["sha256"]:
+                    raise ValueError("Pinned PDF hash differs; manifest was not changed")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                temp = target.with_suffix(".download")
+                temp.write_bytes(response.content)
+                temp.replace(target)
+                print(json.dumps({"restored": paper["paper_id"]}), flush=True)
+            except (httpx.HTTPError, ValueError) as e:
+                report["download_failures"].append(
+                    {
+                        "paper_id": paper["paper_id"],
+                        "error_type": type(e).__name__,
+                        "phase": "restore_pinned_source",
+                    }
+                )
+            remaining = 3.1 - (time.perf_counter() - start)
+            if remaining > 0:
+                time.sleep(remaining)
         present = {p["base_id"] for p in report["papers"]}
         for index, candidate in enumerate(discovered["candidates"]):
             if len(report["papers"]) >= report["target"]:
@@ -155,7 +184,13 @@ def main():
             remaining = 3.1 - (time.perf_counter() - start)
             if remaining > 0:
                 time.sleep(remaining)
-        print(json.dumps({"available": len(report["papers"]), "target": report["target"]}), flush=True)
+        manifest_file.write_text(json.dumps(report, indent=2) + "\n")
+        available = sum(
+            Path(p["pdf_path"]).exists()
+            and hashlib.sha256(Path(p["pdf_path"]).read_bytes()).hexdigest() == p["sha256"]
+            for p in report["papers"]
+        )
+        print(json.dumps({"available": available, "target": report["target"]}), flush=True)
     finally:
         client.close()
 

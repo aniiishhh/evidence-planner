@@ -49,6 +49,11 @@ class Store:
             if self.db.get(b"meta/ready") != b"true":
                 self.close()
                 raise ValueError("Generation is incomplete; rebuild at a new path")
+            if json.loads(self.db[b"meta/manifest"])["schema"] != "engine-v2":
+                self.close()
+                raise ValueError(
+                    "Legacy generation: rebuild at a new path with explicit raw units and factors"
+                )
             self.stats = json.loads(self.db[b"meta/stats"])
 
     def close(self):
@@ -93,12 +98,29 @@ class Store:
         if path.exists():
             raise FileExistsError(f"Immutable generation already exists: {path}")
         path.parent.mkdir(parents=True, exist_ok=True)
+        rows = [Observation.model_validate(r.model_dump()) for r in rows]
         ids = [r.id for r in rows]
         if len(ids) != len(set(ids)):
             raise ValueError("Duplicate observation IDs")
         registry = {kind: {r["id"] for r in records if "id" in r} for kind, records in entities.items()}
         scopes = {s["id"]: ComparisonScope.model_validate(s) for s in entities.get("comparison_scope", [])}
+        for cfg in entities.get("method_configuration", []):
+            if cfg["method_id"] not in registry.get("method", set()):
+                raise ValueError(f"Dangling method: {cfg['method_id']}")
+            if cfg.get("model_id") and cfg["model_id"] not in registry.get("model", set()):
+                raise ValueError(f"Dangling model: {cfg['model_id']}")
+        members = defaultdict(set)
+        evidence_by_id = {e["id"]: e for e in entities.get("evidence", [])}
+        metric_by_id = {m["id"]: m for m in entities.get("metric", [])}
+        for member in entities.get("conflict_member", []):
+            members[member["conflict_id"]].add(member["observation_id"])
         for r in rows:
+            if r.conflict_group and (
+                r.conflict_group not in registry.get("source_conflict", set())
+                or r.id not in members[r.conflict_group]
+                or len(members[r.conflict_group]) < 2
+            ):
+                raise ValueError(f"Missing conflict membership: {r.id}")
             for kind, ref in (
                 ("paper", r.paper_id),
                 ("method_configuration", r.configuration_id),
@@ -109,6 +131,11 @@ class Store:
             ):
                 if ref not in registry.get(kind, set()):
                     raise ValueError(f"Dangling {kind}: {ref}")
+            if evidence_by_id[r.evidence_id]["paper_id"] != r.paper_id:
+                raise ValueError(f"Evidence/source paper mismatch: {r.id}")
+            metric = metric_by_id[r.metric_id]
+            if r.unit != metric.get("normalized_unit", metric.get("unit")):
+                raise ValueError(f"Metric unit mismatch: {r.id}")
             if r.comparison_scope:
                 scope = scopes.get(r.comparison_scope)
                 if not scope or scope.benchmark_id != r.benchmark_id or scope.synthetic != r.synthetic:
@@ -182,7 +209,7 @@ class Store:
             final = WriteBatch(raw_mode=True)
             final[b"meta/stats"] = dumps(stats)
             final[b"meta/manifest"] = dumps(
-                {"schema": "engine-v1", "rows": len(rows), "sha256": digest.hexdigest()}
+                {"schema": "engine-v2", "rows": len(rows), "sha256": digest.hexdigest()}
             )
             final[b"meta/ready"] = b"true"
             store.db.write(final)

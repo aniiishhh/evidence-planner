@@ -39,7 +39,18 @@ def test_summary_policies_empty_populations_and_cache_generation(tmp_path):
         with pytest.raises(FileExistsError):
             populate_cache(store, top, result)
     # Same IDs, changed values and a new immutable generation never reuse old entries.
-    modified = [r.model_copy(update={"value": r.value + 1}) for r in rows]
+    modified = [
+        r.model_copy(
+            update={
+                "value": r.value + 1,
+                "raw_value": str(r.value + 1),
+                "raw_unit": r.unit,
+                "normalization_factor": "1",
+                "printed_decimal_places": len(str(r.value + 1).partition(".")[2]),
+            }
+        )
+        for r in rows
+    ]
     Store.build(tmp_path / "new", modified, entities)
     with Store(tmp_path / "new") as store:
         assert not available(store, q, "P11")

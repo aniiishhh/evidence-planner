@@ -99,11 +99,11 @@ def main():
     build_info = []
     for seed, role in ((510, "calibration"), (911, "evaluation")):
         rows, entities = synthetic(seed)
-        db_path = Path(f"data/indexes/mock-v1-{seed}")
+        db_path = Path(f"data/indexes/mock-v2-{seed}")
         start = perf_counter()
         if not db_path.exists():
             Store.build(db_path, rows, entities)
-            save_dataset(f"data/generated/mock-v1-{seed}.json", rows, entities)
+            save_dataset(f"data/generated/mock-v2-{seed}.json", rows, entities)
             build_info.append(
                 {
                     "seed": seed,

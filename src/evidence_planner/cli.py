@@ -25,11 +25,11 @@ def main():
     build = commands.add_parser(
         "build-pilot", help="Build an immutable RocksDB generation from source-audited fixture"
     )
-    build.add_argument("--db", default="data/indexes/pilot-v1")
+    build.add_argument("--db", default="data/indexes/pilot-v2")
     for name in ("query", "explain"):
         command = commands.add_parser(name)
         command.add_argument("query", help="Query JSON object or path to a JSON file")
-        command.add_argument("--db", default="data/indexes/pilot-v1")
+        command.add_argument("--db", default="data/indexes/pilot-v2")
         command.add_argument("--cost-model", default="artifacts/planner/cost-model.json")
         if name == "query":
             command.add_argument(
@@ -38,7 +38,7 @@ def main():
     for name in ("materialize", "cache"):
         command = commands.add_parser(name, help="Populate a versioned summary or complete query cache")
         command.add_argument("query")
-        command.add_argument("--db", default="data/indexes/pilot-v1")
+        command.add_argument("--db", default="data/indexes/pilot-v2")
     extract = commands.add_parser(
         "extract", help="Automatically parse one PDF with Docling and crop its regions"
     )
@@ -59,7 +59,7 @@ def main():
         "translate", help="Translate a natural-language request into a validated query contract"
     )
     translate.add_argument("question")
-    translate.add_argument("--db", default="data/indexes/pilot-v1")
+    translate.add_argument("--db", default="data/indexes/pilot-v2")
     args = parser.parse_args()
     if args.command == "serve":
         from .server import serve

@@ -90,8 +90,8 @@ def main():
     options = [(p, j) for p in ("P09", "P10") for j in ("index_nested_loop", "hash_semijoin")]
     for seed in (510, 911):
         rows, entities = synthetic(seed)
-        with Store(f"data/indexes/mock-v1-{seed}") as store:
-            path = Path(f"data/cache/predicates/mock-{seed}-hierarchy-v1.json")
+        with Store(f"data/indexes/mock-v2-{seed}") as store:
+            path = Path(f"data/cache/predicates/mock-{seed}-hierarchy-v2.json")
             table = (
                 PredicateTable(path)
                 if path.exists()
@@ -99,7 +99,7 @@ def main():
                     store,
                     path,
                     predicate_id="hierarchical",
-                    generation=f"mock-{seed}-v1",
+                    generation=f"mock-{seed}-v2",
                     decisions={
                         r["id"]: "true" if r["semantic_truth"]["hierarchical"] else "false"
                         for r in entities["method_configuration"]
@@ -107,6 +107,7 @@ def main():
                     provenance="generator_truth; frozen local predicate replay, no live inference timing",
                 )
             )
+            table.attach(store)
             for qi, q in enumerate(queries()):
                 hq = HybridQuery(numerical=q, predicate_id="hierarchical", policy_generation=table.generation)
                 expected = reference(rows, entities, q)
