@@ -71,9 +71,11 @@ Open the live visual teaching dashboard:
 uv run evidence serve --warm-ann
 ```
 
-Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Change numerical, semantic or hybrid controls to compare actual operator paths, predicted/observed costs, work counters and source evidence. The mock presets demonstrate real plan crossovers. JSON diagnostics and execution downloads are available. Alternative execution can be disabled to time only the selected path plus planning and evidence hydration.
+Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). **Ask a question in natural language.** Three examples are visible; category buttons and a “More example questions” list help explore additional queries. The answer appears first, followed by the operator pipeline, estimated/observed costs, work counters, score-rank distribution and source evidence. Technical dropdowns live in an optional advanced section.
 
-`GET /api/catalog` describes generations and contracts. `POST /api/run` accepts a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager, with credentials kept server-side. It is the only endpoint that performs inference. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
+Simple language is parsed locally; richer wording uses a validated Voyager proposal. Numerical requests with an unclear population ask one short study question. Unsupported capability ranking is explained instead of silently dropping the condition or substituting a passage search. The current bounded interface is not a claim of arbitrary natural-language accuracy. JSON diagnostics show exactly what was executed.
+
+`GET /api/catalog` describes generations and contracts. `POST /api/interpret` accepts `question` and an optional `scope_choice`, returning a validated typed request or clarification. `POST /api/run` executes a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager. Interpretation and embedding can perform inference, with credentials kept server-side and costs separated from planner/executor timings. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
 
 ## What the measurements mean
 

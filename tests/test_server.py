@@ -43,6 +43,23 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
                 assert len(result["actual"]) == 4
                 assert len(result["evidence"]) == len(result["selected_result"]["ids"])
                 assert result["explain"]["selected"] in result["actual"]
+                interpreted = client.post(
+                    "/api/interpret",
+                    json={"question": "Show the 3 highest success rates in the rare-bottom mock study."},
+                )
+                assert interpreted.status_code == 200
+                parsed = interpreted.json()
+                assert parsed["kind"] == "numerical"
+                assert parsed["request"]["query"]["comparison_scope"] == "mock-1"
+                assert client.post("/api/run", json=parsed["request"]).status_code == 200
+                assert (
+                    client.post(
+                        "/api/interpret",
+                        json={"question": "Show top 3 success rates.", "scope_choice": "invented"},
+                    ).status_code
+                    == 400
+                )
+                assert "What would you like to know?" in client.get("/").text
                 assert client.post("/api/run", json={"query": {"metric_id": "success"}}).status_code == 400
                 assert client.post("/api/run", content=b"x" * 70000).status_code == 400
                 assert client.get("/.env").status_code == 404

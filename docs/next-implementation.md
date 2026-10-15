@@ -13,9 +13,10 @@ October 15, 2026. Continue the active full-project goal. Do not mark it complete
 - P08 exhaustive unquantized IVF is exact under checked conditions; HNSW and partial IVF remain approximate. `scripts/benchmark_vectors.py --corpus` completed 64 cases; P05/P06 and exact IVF IDs agree. Current ANN fitting uses development results, not final held-out evidence.
 - All 100 PDFs converted; raw counts and known quality limitations are in `implementation-status.md`. Only 32 automatic structured numerical claims currently accepted. Do not conflate corpus text indexing with complete structured result extraction.
 - User chose **Visual teaching dashboard; standard accessibility; no visual reference**. This is answered and implemented. Do not ask again. `PRODUCT.md` records direction.
+- The latest user preference is **natural language first**, three visible example questions, categories and a more-examples list. Implemented; technical controls are under collapsed Advanced query controls. `/api/interpret` and `natural.py` validate typed numerical/semantic/hybrid requests or return a short clarification. Interpretation/model inference timing is separate from execution. Do not restore a dropdown-heavy default.
 - Web files in `src/evidence_planner/web/` now implement all three live query types, estimates/observations/work, rank histograms, source evidence, diagnostics and explicit approximation failures.
 - `POST /api/embed` calls Voyager server-side; `/api/run` accepts numerical, semantic (prepared vector + model), and hybrid requests. `/api/catalog` exposes registry, generations, policy counts and raw extraction summaries. Same-origin loopback checks and body-size limits remain.
-- 25 pytest tests pass, including offline embedding endpoint failure/sanitization. Live browser queries, source-crop decoding, aggregate/empty/error states, mobile width, keyboard tabs and reduced motion were checked. Wheel contains web assets. Screenshots are ignored under `output/playwright/`.
+- 31 pytest tests pass, including offline embedding endpoint failure/sanitization. Live browser queries, source-crop decoding, aggregate/empty/error states, mobile width, keyboard tabs and reduced motion were checked. Wheel contains web assets. Screenshots are ignored under `output/playwright/`.
 
 ## Processes
 

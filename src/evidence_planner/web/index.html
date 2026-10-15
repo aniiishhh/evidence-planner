@@ -13,7 +13,7 @@
     <script src="/app.js" defer></script>
   </head>
   <body>
-    <a class="skip" href="#experiment">Skip to query controls</a>
+    <a class="skip" href="#natural-question">Skip to query controls</a>
     <header class="app-header">
       <a class="wordmark" href="/" aria-label="Evidence Query Lab home"
         ><span class="mark" aria-hidden="true">E<span>↗</span></span> Evidence
@@ -28,52 +28,122 @@
       <div class="intro">
         <div>
           <p class="eyebrow">RocksDB + FAISS</p>
-          <h1>Watch the planner think.</h1>
+          <h1>Ask the evidence.</h1>
           <p>
-            Change a query. Follow its access path. See what the work really
-            costs.
+            Start with a question. Follow the answer through every planner
+            decision.
           </p>
         </div>
         <p class="corpus-note" id="corpus-note">Loading indexed generations…</p>
       </div>
-      <div class="tabs" role="tablist" aria-label="Query type">
-        <button
-          id="tab-numerical"
-          role="tab"
-          aria-selected="true"
-          aria-controls="experiment"
-          data-kind="numerical"
-        >
-          Numerical <span>Rank & aggregate</span>
-        </button>
-        <button
-          id="tab-semantic"
-          role="tab"
-          aria-selected="false"
-          aria-controls="experiment"
-          tabindex="-1"
-          data-kind="semantic"
-        >
-          Semantic <span>Search paper text</span>
-        </button>
-        <button
-          id="tab-hybrid"
-          role="tab"
-          aria-selected="false"
-          aria-controls="experiment"
-          tabindex="-1"
-          data-kind="hybrid"
-        >
-          Hybrid <span>Join meaning & scores</span>
-        </button>
+      <section class="question-composer" aria-labelledby="question-label">
+        <form id="language-form">
+          <fieldset id="natural-controls" disabled>
+            <label id="question-label" for="natural-question"
+              >What would you like to know?</label
+            >
+            <textarea
+              id="natural-question"
+              rows="2"
+              maxlength="4000"
+              required
+              placeholder="Which agents have the highest success rate in the WebArena paper?"
+            ></textarea>
+            <div class="composer-actions">
+              <p class="help">
+                Ask in your own words. The engine chooses the query type.<span
+                  class="keyboard-hint"
+                >
+                  ⌘ / Ctrl + Enter to run</span
+                >
+              </p>
+              <button id="ask" class="primary" type="submit">
+                Ask question <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </fieldset>
+        </form>
+        <div class="example-browser">
+          <div
+            class="example-categories"
+            role="group"
+            aria-label="Example question categories"
+          >
+            <button type="button" data-category="all" aria-pressed="true">
+              All examples</button
+            ><button
+              type="button"
+              data-category="numerical"
+              aria-pressed="false"
+            >
+              Compare results</button
+            ><button
+              type="button"
+              data-category="semantic"
+              aria-pressed="false"
+            >
+              Explore papers</button
+            ><button type="button" data-category="hybrid" aria-pressed="false">
+              Combine conditions
+            </button>
+          </div>
+          <div
+            id="suggested-questions"
+            class="suggested-questions"
+            aria-label="Three example questions"
+          ></div>
+          <details id="more-questions">
+            <summary>More example questions</summary>
+            <div id="extra-questions" class="suggested-questions"></div>
+          </details>
+        </div>
+      </section>
+      <div id="clarification" class="clarification" hidden aria-live="polite">
+        <h2 id="clarification-question"></h2>
+        <div id="scope-choices"></div>
       </div>
-      <div
-        class="workspace"
-        id="experiment"
-        role="tabpanel"
-        aria-labelledby="tab-numerical"
-      >
-        <aside class="query-pane" aria-label="Build a query">
+      <details class="advanced-query" id="advanced-query">
+        <summary>
+          Advanced query controls
+          <span>Optional: inspect or edit the structured query</span>
+        </summary>
+        <div class="tabs" role="tablist" aria-label="Query type">
+          <button
+            id="tab-numerical"
+            role="tab"
+            aria-selected="true"
+            aria-controls="advanced-panel"
+            data-kind="numerical"
+          >
+            Numerical <span>Rank & aggregate</span>
+          </button>
+          <button
+            id="tab-semantic"
+            role="tab"
+            aria-selected="false"
+            aria-controls="advanced-panel"
+            tabindex="-1"
+            data-kind="semantic"
+          >
+            Semantic <span>Search paper text</span>
+          </button>
+          <button
+            id="tab-hybrid"
+            role="tab"
+            aria-selected="false"
+            aria-controls="advanced-panel"
+            tabindex="-1"
+            data-kind="hybrid"
+          >
+            Hybrid <span>Join meaning & scores</span>
+          </button>
+        </div>
+        <div
+          class="query-pane"
+          id="advanced-panel"
+          role="tabpanel"
+          aria-labelledby="tab-numerical"
+        >
           <form id="query-form">
             <fieldset id="controls" disabled>
               <legend class="pane-title">Build a query</legend>
@@ -211,7 +281,14 @@ Which browser agents use hierarchical planning and reusable skills?</textarea
               Broad aggregate <span aria-hidden="true">↗</span>
             </button>
           </div>
-        </aside>
+        </div>
+      </details>
+      <div
+        class="workspace"
+        id="experiment"
+        role="region"
+        aria-label="Query execution"
+      >
         <div class="output-pane">
           <div id="status" role="status" aria-live="polite">
             Loading the local catalogue…
@@ -222,7 +299,30 @@ Which browser agents use hierarchical planning and reusable skills?</textarea
             <div></div>
             <div></div>
           </div>
+          <div id="welcome" class="welcome">
+            <h2>Your question starts the experiment.</h2>
+            <p>
+              Ask about results, explore the papers, or combine a performance
+              question with a method’s capabilities. Select an example to see
+              the real engine execute.
+            </p>
+            <div class="welcome-flow" aria-label="Query lifecycle">
+              <span>Understand the question</span
+              ><span aria-hidden="true">→</span><span>Choose a plan</span
+              ><span aria-hidden="true">→</span
+              ><span>Inspect the evidence</span>
+            </div>
+          </div>
           <div id="results" hidden>
+            <section class="answer-overview" aria-labelledby="answer-title">
+              <a class="edit-question" href="#natural-question"
+                >Edit question ↑</a
+              >
+              <p id="applied-question" class="help"></p>
+              <h2 id="answer-title" tabindex="-1"></h2>
+              <p id="answer-description"></p>
+              <div id="interpretation-note" class="help"></div>
+            </section>
             <section class="decision" aria-labelledby="decision-title">
               <div class="section-heading">
                 <div>
@@ -273,7 +373,7 @@ Which browser agents use hierarchical planning and reusable skills?</textarea
               </div>
               <p id="distribution-lesson" class="help"></p>
             </section>
-            <section aria-labelledby="evidence-title">
+            <section class="evidence-section" aria-labelledby="evidence-title">
               <div class="section-heading">
                 <h2 id="evidence-title">Follow the evidence</h2>
                 <span id="result-count" class="tag"></span>

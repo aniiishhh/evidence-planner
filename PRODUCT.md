@@ -22,6 +22,8 @@ No additional visual reference constraints were requested. Avoid an opaque wall 
 
 ## Design Principles
 
+- Start with one natural-language question, three example questions and an expandable example list. Categories help browse examples; technical controls are optional.
+- Present the answer first, then the detailed execution trace. Ask one short follow-up when a numerical study is ambiguous.
 - Show the chosen access path and the work it performs before exposing raw diagnostics.
 - Teach how selectivity, score correlation, result limits and quality contracts change valid choices.
 - Compare estimates with real execution, including cases where the chosen plan loses.

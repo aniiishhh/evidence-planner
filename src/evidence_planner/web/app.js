@@ -24,6 +24,8 @@ const state = {
   embedding: null,
   result: null,
   applied: null,
+  category: "all",
+  interpretation: null,
 };
 const names = {
   P01: "Full scope scan",
@@ -205,17 +207,19 @@ function contractChanged() {
   $("recall-control").hidden = !approximate;
   $("recall").disabled = state.busy || Number($("k").value) !== 5;
 }
-function kindChanged(kind) {
+function kindChanged(kind, execute = true) {
   state.kind = kind;
-  state.result = null;
-  $("results").hidden = true;
+  if (execute) {
+    state.result = null;
+    $("results").hidden = true;
+  }
   $("error").hidden = true;
   for (const tab of document.querySelectorAll("[role=tab]")) {
     const selected = tab.dataset.kind === kind;
     tab.setAttribute("aria-selected", selected);
     tab.tabIndex = selected ? 0 : -1;
   }
-  $("experiment").setAttribute("aria-labelledby", `tab-${kind}`);
+  $("advanced-panel").setAttribute("aria-labelledby", `tab-${kind}`);
   $("numeric-controls").hidden = kind === "semantic";
   $("semantic-controls").hidden = kind !== "semantic";
   $("hybrid-controls").hidden = kind !== "hybrid";
@@ -239,7 +243,7 @@ function kindChanged(kind) {
     );
   operationChanged();
   contractChanged();
-  if (kind !== "semantic") runQuery();
+  if (kind !== "semantic" && execute) runQuery();
 }
 function operationChanged() {
   const aggregate =
@@ -271,23 +275,29 @@ function numericQuery() {
 function busy(value) {
   state.busy = value;
   $("controls").disabled = value;
+  $("natural-controls").disabled = value;
+  $("ask").innerHTML = value
+    ? "Working on your question…"
+    : 'Ask question <span aria-hidden="true">→</span>';
   $("loading").hidden = !value;
   $("results").setAttribute("aria-busy", value);
-  for (const button of document.querySelectorAll("[data-kind], [data-example]"))
+  for (const button of document.querySelectorAll(
+    "[data-kind], [data-example], [data-question-index], [data-category], [data-scope-choice]",
+  ))
     button.disabled = value;
   $("run").innerHTML = value
     ? "Executing query…"
     : `${state.kind === "semantic" ? "Search paper text" : "Run query"} <span aria-hidden="true">→</span>`;
   if (!value) contractChanged();
 }
-async function runQuery() {
+async function runQuery(prepared = null, interpretation = null) {
   if (state.busy || !state.catalog) return;
-  if (!$("query-form").reportValidity()) return;
+  if (!prepared && !$("query-form").reportValidity()) return;
   $("error").hidden = true;
   busy(true);
   status("Planning and executing actual access paths…");
   try {
-    let request,
+    let request = prepared ? structuredClone(prepared) : null,
       embedding = null;
     if (state.kind === "semantic") {
       const question = $("question").value.trim();
@@ -303,13 +313,14 @@ async function runQuery() {
         };
       }
       embedding = state.embedding;
-      const query = {
+      const query = request?.query || {
         result_unit: "chunks",
         filters: $("paper").value ? { paper_id: $("paper").value } : {},
         k: Number($("k").value),
         mode: $("contract").value,
       };
       if (
+        !prepared &&
         query.mode === "approximate" &&
         query.k === 5 &&
         $("recall").value !== ""
@@ -321,7 +332,7 @@ async function runQuery() {
         query_model: embedding.model,
       };
       status("Comparing FAISS search paths and reading evidence from RocksDB…");
-    } else {
+    } else if (!request) {
       const numerical = numericQuery();
       const policy = state.catalog.predicate_policies[$("dataset").value];
       request = {
@@ -343,7 +354,8 @@ async function runQuery() {
     state.applied = {
       dataset: request.dataset || "corpus",
       kind: state.kind,
-      question: embedding?.question,
+      question: interpretation?.question || embedding?.question,
+      interpretation,
       embedding: embedding
         ? {
             model: embedding.model,
@@ -359,6 +371,15 @@ async function runQuery() {
     status(
       `Executed ${Object.keys(result.actual).length} ${Object.keys(result.actual).length === 1 ? "path" : "paths"}. Results below match the applied query.`,
     );
+    if (interpretation) {
+      $("answer-title").focus({ preventScroll: true });
+      document.querySelector(".answer-overview").scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
+    }
   } catch (error) {
     $("error").textContent =
       error.message || "The local engine could not complete this query.";
@@ -400,6 +421,8 @@ function detailName(c) {
 }
 function render(r) {
   $("results").hidden = false;
+  $("welcome").hidden = true;
+  renderAnswer(r);
   const { explain: e, selected_result: s } = r;
   const selected = e.candidates.find((c) => candidateKey(c) === resultKey(s));
   const kind = state.applied.kind;
@@ -578,7 +601,7 @@ function renderEvidence(r) {
         return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(paperTitle(item.paper_id))}<small>${esc(item.label || "Text")} · page ${esc(pages || "unknown")} · ${esc(item.id)}</small></span><span class="score">${fmt(score, 4)} cosine</span></summary><div class="evidence-body"><blockquote>${esc(item.content)}</blockquote><dl><dt>Representation</dt><dd>${esc(item.representation)}</dd><dt>Source SHA-256</dt><dd>${esc(item.source_sha256)}</dd><dt>Extraction generation</dt><dd>${esc(item.extraction_run)}</dd></dl>${sourceLink(item.paper_id)}</div></details>`;
       }
       const { observation: o, configuration: c, source: s } = item;
-      const name = c.name || c.method_name || c.id;
+      const name = evidenceName(item);
       const crop = s.crop
         ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
         : null;
@@ -612,7 +635,11 @@ async function init() {
       scopeOptions("comparison:mock-1");
       $("modality").value = "vision";
     }
-    await runQuery();
+    $("natural-controls").disabled = false;
+    renderExamples();
+    status(
+      "Ready for your question. Select an example or ask in your own words.",
+    );
   } catch (error) {
     $("connection").textContent = "Engine unavailable";
     $("error").textContent =
@@ -692,4 +719,243 @@ $("download").addEventListener("click", () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+const examples = [
+  {
+    kind: "numerical",
+    label: "Compare results",
+    question: "Show the 5 highest success rates in the WebArena paper.",
+  },
+  {
+    kind: "semantic",
+    label: "Explore papers",
+    question:
+      "Find papers about hierarchical planning and reusable browser skills.",
+  },
+  {
+    kind: "hybrid",
+    label: "Combine conditions",
+    question:
+      "In the rare-bottom mock study, which 5 vision agents using hierarchical planning have the highest success rate?",
+  },
+  {
+    kind: "numerical",
+    label: "Selective mock study",
+    question:
+      "Show the 5 highest success rates in the rare-bottom mock study for vision agents.",
+  },
+  {
+    kind: "numerical",
+    label: "Broad mock study",
+    question:
+      "What is the average success rate in the frequent-top mock study?",
+  },
+  {
+    kind: "numerical",
+    label: "Real-paper results",
+    question: "Show the 3 lowest success rates in the Agent-E paper.",
+  },
+  {
+    kind: "numerical",
+    label: "Plan crossover",
+    question:
+      "Show the 5 highest success rates in the frequent-top mock study for vision agents.",
+  },
+  {
+    kind: "semantic",
+    label: "Method descriptions",
+    question: "Find 5 passages about browser agent memory.",
+  },
+  {
+    kind: "semantic",
+    label: "Visual navigation",
+    question: "Find papers about visual grounding and screenshot navigation.",
+  },
+  {
+    kind: "semantic",
+    label: "Paper-specific search",
+    question:
+      "Find 3 passages in the Agent-E paper about planning and execution.",
+  },
+  {
+    kind: "hybrid",
+    label: "Plan crossover",
+    question:
+      "In the frequent-top mock study, which 5 vision agents using hierarchical planning have the highest success rate?",
+  },
+  {
+    kind: "hybrid",
+    label: "Real-source policy",
+    question:
+      "In the SteP paper, which 3 agents using hierarchical planning have the highest success rate?",
+  },
+];
+function renderExamples() {
+  const filtered = examples
+    .map((example, index) => ({ ...example, index }))
+    .filter((e) => state.category === "all" || e.kind === state.category);
+  const markup = (e) =>
+    `<button type="button" class="question-example" data-question-index="${e.index}"><span class="example-kind">${esc(e.label)}</span><span>${esc(e.question)}</span><span class="example-arrow" aria-hidden="true">↗</span></button>`;
+  $("suggested-questions").innerHTML = filtered
+    .slice(0, 3)
+    .map(markup)
+    .join("");
+  const extras = filtered.slice(3);
+  $("extra-questions").innerHTML = extras.map(markup).join("");
+  $("more-questions").open = false;
+  $("more-questions").hidden = extras.length === 0;
+  for (const button of document.querySelectorAll("[data-question-index]"))
+    button.addEventListener("click", () => {
+      $("natural-question").value =
+        examples[Number(button.dataset.questionIndex)].question;
+      $("clarification").hidden = true;
+      runNatural();
+    });
+}
+function synchronizeControls(intent) {
+  kindChanged(intent.kind, false);
+  const request = intent.request;
+  const q = intent.kind === "hybrid" ? request.query.numerical : request.query;
+  if (intent.kind === "semantic") {
+    $("question").value = intent.question;
+    $("paper").value = q.filters.paper_id || "";
+    $("contract").value = q.mode;
+  } else {
+    $("dataset").value = request.dataset;
+    scopeOptions(
+      `${q.comparison_scope ? "comparison" : "reporting"}:${q.comparison_scope || q.reporting_group}`,
+    );
+    $("metric").value = q.metric_id;
+    metricChanged();
+    $("modality").value = q.filters.modality || "";
+    $("agent").value = q.filters.agent_kind || "";
+    $("direction").value = q.direction;
+    $("operation").value = q.operation === "aggregate" ? q.aggregate : "topk";
+    $("conflicts").checked = q.include_conflicts;
+  }
+  $("k").value = q.k;
+  operationChanged();
+  contractChanged();
+}
+async function runNatural(scopeChoice = null) {
+  if (state.busy || !state.catalog || !$("language-form").reportValidity())
+    return;
+  const question = $("natural-question").value.trim();
+  if (!question) return;
+  $("error").hidden = true;
+  $("clarification").hidden = true;
+  busy(true);
+  status("Understanding the question and checking the available evidence…");
+  try {
+    const intent = await api("/api/interpret", {
+      question,
+      scope_choice: scopeChoice,
+    });
+    if (intent.kind === "clarify") {
+      $("clarification-question").textContent = intent.clarification;
+      const choices = intent.choices || [];
+      const choiceMarkup = (c) =>
+        `<button type="button" class="secondary" data-scope-choice="${esc(c.id)}">${esc(c.label)}</button>`;
+      $("scope-choices").innerHTML =
+        choices.slice(0, 3).map(choiceMarkup).join("") +
+        (choices.length > 3
+          ? `<details><summary>More studies</summary>${choices.slice(3).map(choiceMarkup).join("")}</details>`
+          : "");
+      for (const button of document.querySelectorAll("[data-scope-choice]"))
+        button.addEventListener("click", () =>
+          runNatural(button.dataset.scopeChoice),
+        );
+      $("clarification").hidden = false;
+      status(
+        "One detail is needed before this query can run. Previous results, if any, remain below.",
+      );
+      return;
+    }
+    synchronizeControls(intent);
+    state.interpretation = intent;
+    busy(false);
+    await runQuery(intent.request, intent);
+  } catch (error) {
+    $("error").textContent =
+      error.message ||
+      "This question could not be interpreted. Try rephrasing it.";
+    $("error").hidden = false;
+    status(
+      "The question did not execute. Previous successful results remain below.",
+    );
+  } finally {
+    busy(false);
+  }
+}
+function evidenceName(item) {
+  const c = item.configuration;
+  return (
+    c.name ||
+    c.method_name ||
+    c.raw_configuration_label ||
+    (item.method?.name
+      ? `${item.method.name}${c.base_model ? " · " + c.base_model : ""}`
+      : c.id)
+  );
+}
+function renderAnswer(r) {
+  const q = state.applied.kind === "hybrid" ? r.query.numerical : r.query;
+  $("applied-question").textContent = state.applied.question
+    ? `You asked: “${state.applied.question}”`
+    : "Structured query execution";
+  let title, description;
+  if (state.applied.kind === "semantic") {
+    title = `${r.evidence.length} relevant passages found`;
+    description =
+      "Open a source passage below to inspect the original text and provenance. Similarity does not verify a scientific claim.";
+  } else if (q.operation === "aggregate") {
+    const label = {
+      count: "Claim count",
+      mean: "Mean",
+      sum: "Sum",
+      min: "Minimum",
+      max: "Maximum",
+    }[q.aggregate];
+    title = `${label}: ${fmt(r.selected_result.value, 6)}${q.aggregate === "count" ? " claims" : " " + (state.applied.group.unit || "")}`;
+    description = `Calculated over stored qualifying claims in ${state.applied.group.title || state.applied.group.scope_id}.`;
+  } else if (r.evidence.length) {
+    const first = r.evidence[0];
+    title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${first.observation.unit}`;
+    description = `${q.direction === "higher" ? "Highest" : "Lowest"} stored qualifying value in this result set. ${state.applied.kind === "hybrid" ? (r.query.distinct_configurations ? "One result per configuration; apply the frozen semantic condition. " : "Source claims must satisfy the frozen semantic condition. ") : "Rankings count source claims, so repeated runs can refer to the same configuration. "}${state.applied.dataset === "mock" ? "Controlled synthetic data." : "Source-local reporting; cross-paper comparability is not implied."}`;
+  } else {
+    title = "No matching claims found";
+    description =
+      "Try a broader condition or a different study. Unknown semantic labels remain excluded.";
+  }
+  $("answer-title").textContent = title;
+  $("answer-description").textContent = description;
+  const i = state.applied.interpretation;
+  $("interpretation-note").textContent = i
+    ? `Interpreted as: ${i.summary} · ${ms(i.interpretation_ms)} interpretation${i.inference ? " using " + i.inference.model + (i.inference.replayed ? " (cached response)" : "") : " using the bounded language parser"}.`
+    : "The structured query is available in the diagnostics below.";
+}
+$("language-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  runNatural();
+});
+$("natural-question").addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+    event.preventDefault();
+    runNatural();
+  }
+});
+$("natural-question").addEventListener("input", () => {
+  if (!state.busy) {
+    $("clarification").hidden = true;
+    status("Question changed. Ask it to refresh the applied results.", true);
+  }
+});
+for (const button of document.querySelectorAll("[data-category]"))
+  button.addEventListener("click", () => {
+    state.category = button.dataset.category;
+    for (const item of document.querySelectorAll("[data-category]"))
+      item.setAttribute("aria-pressed", item === button);
+    renderExamples();
+  });
+
 init();

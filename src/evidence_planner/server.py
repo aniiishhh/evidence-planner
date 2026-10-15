@@ -1,6 +1,6 @@
 """Local read-only experiment API. Planner/executor run on every request.
 
-The web interface uses these endpoints. Only /api/embed calls Voyager; credentials
+The web interface uses these endpoints. /api/embed and /api/interpret can call Voyager; credentials
 remain server-side. Bind to loopback and accept only same-origin requests.
 """
 
@@ -18,6 +18,7 @@ from .engine import SemanticQuery, UnifiedPlanner, plan_registry
 from .executor import execute
 from .hybrid import HybridQuery, PredicateTable, hybrid_execute
 from .models import PLANS, Contract, Query
+from .natural import InterpretRequest, interpret
 from .planner import CostModel
 from .storage import Store, prefix, segment
 
@@ -42,6 +43,22 @@ class ExperimentAPI:
         self.planner = planner or UnifiedPlanner(numerical=model)
         self.vectors, self.predicates = vectors, predicates or {}
         self.provider_factory = provider_factory
+
+    def interpret(self, request):
+        from .provider import Voyager
+
+        request = InterpretRequest.model_validate(request)
+        result = interpret(
+            request.question,
+            self.catalog(),
+            provider_factory=self.provider_factory or Voyager,
+            scope_choice=request.scope_choice,
+        )
+        if result.get("request") and result["kind"] != "semantic":
+            query = RunRequest.model_validate(result["request"]).query
+            numeric = query.numerical if isinstance(query, HybridQuery) else query
+            self.stores[result["request"]["dataset"]].validate(numeric)
+        return result
 
     def embed(self, request):
         from .provider import Voyager
@@ -200,7 +217,10 @@ class ExperimentAPI:
                     store.db[prefix("entity", "method_configuration") + segment(row["configuration_id"])]
                 )
                 source = json.loads(store.db[prefix("entity", "evidence") + segment(row["evidence_id"])])
-                evidence.append({"observation": row, "configuration": config, "source": source})
+                method = json.loads(store.db[prefix("entity", "method") + segment(config["method_id"])])
+                evidence.append(
+                    {"observation": row, "configuration": config, "method": method, "source": source}
+                )
             numeric = q.numerical if isinstance(q, HybridQuery) else q
             stats = store.stats[store.group(numeric)]
             histogram = [
@@ -296,7 +316,7 @@ def make_handler(api):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path not in ("/api/run", "/api/embed"):
+            if self.path not in ("/api/run", "/api/embed", "/api/interpret"):
                 self.send(404, {"error": "Route not found"})
                 return
             try:
@@ -304,12 +324,13 @@ def make_handler(api):
                 if not 0 < size <= 65536:
                     raise ValueError("Expected a JSON body of at most 64 KiB")
                 request = json.loads(self.rfile.read(size))
-                self.send(200, api.embed(request) if self.path == "/api/embed" else api.run(request))
+                endpoint = {"/api/embed": api.embed, "/api/interpret": api.interpret, "/api/run": api.run}
+                self.send(200, endpoint[self.path](request))
             except (ValueError, ValidationError, KeyError) as e:
                 self.send(400, {"error": str(e)})
             except (RuntimeError, httpx.HTTPError):
-                if self.path == "/api/embed":
-                    self.send(502, {"error": "Voyager embedding request failed. Retry the search shortly."})
+                if self.path in ("/api/embed", "/api/interpret"):
+                    self.send(502, {"error": "Voyager language request failed. Retry shortly."})
                 else:
                     self.send(500, {"error": "Execution failed; inspect local diagnostics"})
 
