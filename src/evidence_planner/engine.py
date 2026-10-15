@@ -139,12 +139,27 @@ class UnifiedPlanner:
         self.vector_report = vector_report
         self.hybrid_report = hybrid_report
         self.ann_models = {}
+        self.ann_training_source = "unavailable"
         if vector_report:
+            calibration = vector_report.get("ann_calibration")
+            if calibration is None:
+                calibration = vector_report.get("results", [])
+                self.ann_training_source = "legacy_in_sample_development_results"
+            else:
+                self.ann_training_source = "separate_ann_calibration"
+                train_ids = {r.get("query_position", r.get("query_id")) for r in calibration}
+                test_ids = {
+                    r.get("query_position", r.get("query_id")) for r in vector_report.get("results", [])
+                }
+                if None in train_ids or None in test_ids or train_ids & test_ids:
+                    raise ValueError(
+                        "ANN calibration/evaluation query identities must be disjoint and explicit"
+                    )
             n = vector_report["index_manifest"]["count"]
             for plan in ("P07", "P08"):
                 for breadth in (4, 32, "all") if plan == "P08" else (4, 32):
                     key = f"{plan}-{breadth}"
-                    rows = [r for r in vector_report.get("results", []) if key in r["answers"]]
+                    rows = [r for r in calibration if key in r["answers"]]
                     if rows:
                         x = np.asarray(
                             [
@@ -312,6 +327,7 @@ class UnifiedPlanner:
             "cost_scope": "calibrated warm search plus cold ANN load estimated from local measured flat-index read rate; query embedding separate",
             "calibration_transfer": self.vector_report["index_manifest"]["sha256"]
             != vectors.manifest["sha256"],
+            "ann_training_source": self.ann_training_source,
         }, None
 
     def explain(self, query, **resources):

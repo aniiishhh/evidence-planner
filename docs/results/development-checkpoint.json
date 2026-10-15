@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-10-15T17:57:11.631098+00:00",
+  "timestamp": "2026-10-15T21:45:44.775090+00:00",
   "goal_status": "active, project incomplete",
   "versions": {
     "docling": "2.139.0",
@@ -61,7 +61,10 @@
       "metric": "cosine_via_normalized_float32_inner_product",
       "build_ms": 21.40099974349141
     },
-    "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+    "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. ANN cost/mean-recall models fit only on disjoint calibration query vectors. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+    "ann_calibration_cases": 64,
+    "ann_training_source": "separate_ann_calibration",
+    "ann_query_split_disjoint": true,
     "mean_recall": {
       "P07-32": 0.95625,
       "P07-4": 0.865625,
@@ -121,7 +124,10 @@
       "metric": "cosine_via_normalized_float32_inner_product",
       "build_ms": 450.21166699007154
     },
-    "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+    "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. ANN cost/mean-recall models fit only on disjoint calibration query vectors. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+    "ann_calibration_cases": 64,
+    "ann_training_source": "separate_ann_calibration",
+    "ann_query_split_disjoint": true,
     "mean_recall": {
       "P07-32": 0.478125,
       "P07-4": 0.409375,

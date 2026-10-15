@@ -17,6 +17,16 @@ def vector_summary(vector):
         "queries": len(vector["results"]),
         "index_manifest": vector["index_manifest"],
         "qualification": vector["qualification"],
+        "ann_calibration_cases": len(vector.get("ann_calibration", [])),
+        "ann_training_source": "separate_ann_calibration"
+        if "ann_calibration" in vector
+        else "legacy_in_sample_development_results",
+        "ann_query_split_disjoint": not bool(
+            {r.get("query_position") for r in vector.get("ann_calibration", [])}
+            & {r.get("query_position") for r in vector["results"]}
+        )
+        if "ann_calibration" in vector
+        else None,
         "mean_recall": {
             p: sum(r["answers"][p]["recall_at_5"] for r in vector["results"]) / len(vector["results"])
             for p in keys

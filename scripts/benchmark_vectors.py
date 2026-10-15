@@ -42,7 +42,8 @@ def main():
     def restriction(name, ids):
         return {"filters": {"paper_id": name}} if name in paper_ids else {"eligible": ids}
 
-    calibration, results = [], []
+    calibration, results, ann_calibration = [], [], []
+    calibration_truth = {}
     for i in train_positions:
         for name, ids in subsets.items():
             for plan in ("P05", "P06"):
@@ -51,11 +52,50 @@ def main():
                 ]
                 r = dict(runs[0], elapsed_ms=statistics.median(x["elapsed_ms"] for x in runs))
                 calibration.append(r)
+                if plan == "P05":
+                    calibration_truth[i, name] = [h["id"] for h in r["hits"]]
     x = np.asarray([features(r) for r in calibration], dtype=float)
     scale = np.maximum(np.linalg.norm(x, axis=0), 1e-9)
     coeff, _ = nnls(x / scale, np.asarray([r["elapsed_ms"] for r in calibration]))
     weights = coeff / scale
     ann_build = store.build_ann()
+    # ANN costs/quality fit only on calibration query vectors. Held-out rows below
+    # never feed the selector's coefficients or its mean-recall eligibility.
+    for i in train_positions:
+        for name, ids in subsets.items():
+            answers = {}
+            truth_ids = calibration_truth[i, name]
+            truth = set(truth_ids)
+            variants = [
+                (plan, breadth)
+                for plan in ("P07", "P08")
+                for breadth in ((4, 32, "all") if plan == "P08" else (4, 32))
+            ]
+            rng.shuffle(variants)
+            for plan, breadth in variants:
+                probe = store.ivf.nlist if breadth == "all" else breadth
+                runs = [
+                    store.search(
+                        store.vectors[i],
+                        **restriction(name, ids),
+                        k=5,
+                        plan=plan,
+                        mode="approximate",
+                        ef_search=max(16, probe),
+                        nprobe=probe,
+                    )
+                    for _ in range(3)
+                ]
+                result = dict(runs[0], elapsed_ms=statistics.median(r["elapsed_ms"] for r in runs))
+                result["recall_at_5"] = (
+                    len({h["id"] for h in result["hits"]} & truth) / len(truth) if truth else 1
+                )
+                if result["complete"]:
+                    assert [h["id"] for h in result["hits"]] == truth_ids
+                answers[f"{plan}-{breadth}"] = result
+            ann_calibration.append(
+                {"query_position": i, "subset": name, "eligible": len(ids), "answers": answers}
+            )
     for i in eval_positions:
         for name, ids in subsets.items():
             answers = {}
@@ -109,13 +149,21 @@ def main():
         "feature_names": VECTOR_FEATURES,
         "weights_ms": weights.tolist(),
         "ann_build": ann_build,
+        "ann_calibration": ann_calibration,
         "results": results,
         "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. "
-        "ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+        "ANN cost/mean-recall models fit only on disjoint calibration query vectors. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
     }
     output = Path(
         "artifacts/vector-corpus-benchmark.json" if args.corpus else "artifacts/vector-benchmark.json"
     )
+    if output.exists():
+        from hashlib import sha256
+
+        history = Path("artifacts/development-history")
+        history.mkdir(exist_ok=True)
+        old = output.read_bytes()
+        (history / (output.stem + "-" + sha256(old).hexdigest()[:16] + ".json")).write_bytes(old)
     temp = output.with_suffix(".tmp")
     temp.write_text(json.dumps(report, indent=2) + "\n")
     temp.replace(output)

@@ -89,3 +89,40 @@ def test_exact_contract_excludes_ann_candidates_on_real_calibration():
         query_model=vectors.manifest["model"],
     )
     assert all(c["exact"] or c["calibrated_mean_recall_at_5"] >= 1 for c in approximate["candidates"])
+
+
+def test_ann_fit_cannot_use_held_out_timings_or_recall():
+    import copy
+
+    from evidence_planner.engine import VECTOR_FEATURES
+
+    calibration = [
+        {
+            "query_position": i,
+            "eligible": m,
+            "answers": {"P07-4": {"elapsed_ms": 1 + m * 0.01, "recall_at_5": 0.8}},
+        }
+        for i, m in ((1, 10), (2, 50))
+    ]
+    report = {
+        "index_manifest": {"count": 100},
+        "ann_calibration": calibration,
+        "results": [
+            {
+                "query_position": 9,
+                "eligible": 90,
+                "answers": {"P07-4": {"elapsed_ms": 999, "recall_at_5": 0.1}},
+            }
+        ],
+        "feature_names": VECTOR_FEATURES,
+    }
+    first = UnifiedPlanner(vector_report=report)
+    changed = copy.deepcopy(report)
+    changed["results"][0]["answers"]["P07-4"] = {"elapsed_ms": 0.00001, "recall_at_5": 1}
+    second = UnifiedPlanner(vector_report=changed)
+    assert first.ann_training_source == "separate_ann_calibration"
+    assert np.array_equal(first.ann_models["P07-4"][0], second.ann_models["P07-4"][0])
+    assert first.ann_models["P07-4"][1] == second.ann_models["P07-4"][1] == 0.8
+    changed["ann_calibration"][0]["query_position"] = 9
+    with pytest.raises(ValueError, match="must be disjoint"):
+        UnifiedPlanner(vector_report=changed)
