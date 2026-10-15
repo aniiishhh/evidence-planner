@@ -87,3 +87,12 @@ Simple language is parsed locally; richer wording uses a validated Voyager propo
 - Human review is optional and never blocks execution, collection, calibration or demonstrations.
 
 Raw experimental outputs are under `artifacts/`. Durable summaries are under `docs/results/`. No speedup or extracted result is fabricated to make a plan win.
+
+Corpus source-cell linking (separate from text indexing):
+
+```sh
+uv run python scripts/link_corpus.py --inventory-only
+uv run python scripts/link_corpus.py --workers 2
+```
+
+This resumable stage classifies column roles, then grounds measurements in exact Docling cells. It preserves rejected tables/cells, explicit units, precision and uncertainty; it supports row-oriented and transposed source layouts. New source-local RocksDB generations publish only after independent SQL/plan agreement. See [source-cell linking](docs/results/source-cell-linking.md) for the current evidence and limits. It never reads the source-audited reference answers as extraction inputs.
