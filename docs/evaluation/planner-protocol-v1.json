@@ -1,0 +1,159 @@
+{
+  "protocol": "planner-numeric-hybrid-v1",
+  "frozen_date": "2026-10-15",
+  "purpose": "Independent numerical/hybrid cost evaluation and nested scaling; source QA, vector recall and reuse have separate protocols.",
+  "calibration_seed": 20261,
+  "evaluation_seed": 20267,
+  "data_tracks": [
+    "controlled",
+    "source_shaped"
+  ],
+  "observation_counts": [
+    1000,
+    10000,
+    25000,
+    50000
+  ],
+  "calibration_k": [
+    2,
+    8,
+    24
+  ],
+  "evaluation_k": [
+    5,
+    17,
+    41
+  ],
+  "calibration_templates": [
+    {
+      "id": "cal-rank-modality",
+      "operation": "topk",
+      "filters": [
+        "modality"
+      ],
+      "families": [
+        "numerical",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "cal-aggregate-modality-agent",
+      "operation": "aggregate",
+      "filters": [
+        "modality",
+        "agent_kind"
+      ],
+      "families": [
+        "numerical"
+      ]
+    },
+    {
+      "id": "cal-rank-paper",
+      "operation": "topk",
+      "filters": [
+        "paper_id"
+      ],
+      "families": [
+        "numerical",
+        "hybrid"
+      ]
+    }
+  ],
+  "evaluation_templates": [
+    {
+      "id": "eval-rank-modality-agent",
+      "operation": "topk",
+      "filters": [
+        "modality",
+        "agent_kind"
+      ],
+      "families": [
+        "numerical",
+        "hybrid"
+      ]
+    },
+    {
+      "id": "eval-aggregate-modality",
+      "operation": "aggregate",
+      "filters": [
+        "modality"
+      ],
+      "families": [
+        "numerical"
+      ]
+    },
+    {
+      "id": "eval-rank-configuration-modality",
+      "operation": "topk",
+      "filters": [
+        "configuration_id",
+        "modality"
+      ],
+      "families": [
+        "numerical",
+        "hybrid"
+      ]
+    }
+  ],
+  "aggregate_functions": [
+    "count",
+    "sum",
+    "mean",
+    "min",
+    "max"
+  ],
+  "directions": [
+    "higher",
+    "lower"
+  ],
+  "population_selection": "Controlled: all five comparison scopes. Source-shaped: three largest success populations and three metadata-only randomly selected other metric/scope populations, seeded per split and scale; never select using values or measured winners.",
+  "anchor_selection": "Use first lexicographic configuration/paper ID with known modality in the selected scope/metric; IDs and metadata only, no result-value inspection.",
+  "warmups": 1,
+  "repetitions": 5,
+  "plan_order_seed": 16409,
+  "plan_order": "Reshuffle all eligible alternatives in each repetition; retain every raw timing and answer check.",
+  "query_order": "Seeded shuffle within each split, track and scale.",
+  "timing_regimes": [
+    "warm-local",
+    "reopened-process-os-cache-uncontrolled"
+  ],
+  "cold_storage_claim": false,
+  "baselines": [
+    "every universally applicable fixed plan",
+    "10-percent metadata posting selectivity rule",
+    "cost planner including planning",
+    "hindsight fastest execution"
+  ],
+  "numeric_candidates": [
+    "P01",
+    "P02",
+    "P03",
+    "P04"
+  ],
+  "hybrid_candidates": [
+    "P09:index_nested_loop",
+    "P09:hash_semijoin",
+    "P10:index_nested_loop",
+    "P10:hash_semijoin"
+  ],
+  "reference": "SQLite on frozen observations and generator labels; stable numerical value/id order; hybrid best qualifying claim per configuration; unknown labels excluded.",
+  "weighting": "Equal query weight within each track/scale/family stratum. Report each stratum separately. Any combined figure weights strata equally, without selecting favorable outcomes.",
+  "reported_metrics": [
+    "median/p95/raw latency",
+    "planning and evidence hydration",
+    "cardinality absolute/q-error",
+    "cost prediction error",
+    "execution regret and total latency",
+    "fixed/rule/oracle totals",
+    "practical ties within 10 percent",
+    "index build/load/disk/RSS",
+    "every failed or losing case"
+  ],
+  "model_selection": "Nonnegative measured operator regressions fitted only on the calibration split. Freeze fitted coefficients before reading evaluation timings. No scenario-to-plan winner lookup.",
+  "adaptive": "Separate controlled stale-independence experiment on rare-bottom, evaluation seed; fixed budget twice estimated P03 prefix with floor 32; compare static ordered, posting and switched execution; retain sunk work.",
+  "limits": "Same generator families and fixed source profile; held-out templates/parameters/seeds do not establish generalization to all research corpora. Semantic decisions are frozen generator truth; live inference is excluded. Repeated timings are not independent queries.",
+  "implementation_sha256": {
+    "src/evidence_planner/datasets.py": "b2e26192aa762737070ab5d012ae163dcebf6e88ec34ddbfa4600a3860f2f9ff",
+    "src/evidence_planner/realistic.py": "e2465b54c7b82279497f09656dba574a416a28cec12207af9f5f71e7356328a8"
+  }
+}
