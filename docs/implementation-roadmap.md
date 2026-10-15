@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated October 14, 2026. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. This request produces the plan; the milestones below have not been executed unless explicitly marked complete.
+Updated October 15, 2026. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. Implementation now spans M1–M8 prototypes. [Implementation status](implementation-status.md) and [development measurements](results/development-checkpoint.json) identify executed work; prototypes do not automatically satisfy every milestone exit check.
 
 ## Overall approach
 
@@ -17,15 +17,15 @@ The [planner demonstration protocol](planner-demonstration.md) makes a sophistic
 | Milestone | Outcome | Depends on | Status |
 | --- | --- | --- | --- |
 | M0. Planning fixture | Five papers, schema draft, queries and independent references | None | Complete, with documented annotation limitations |
-| M1. Reproducible foundation | Installable stack, verified endpoints, frozen query/data contracts | M0 | Planned |
-| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | Planned |
-| M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Planned |
-| M4. Durable storage and numerical execution | RocksDB indexes, exact numerical plans and early planner/crossover prototype | M1 contracts; M0/generated records initially, M2 records as available | Planned |
-| M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Planned |
-| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | Planned |
-| M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Planned |
-| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Planned |
-| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Planned |
+| M1. Reproducible foundation | Installable stack, verified endpoints, frozen query/data contracts | M0 | Runtime/API checks pass; canonical hardening ongoing |
+| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | Five-paper pipeline and conservative automatic subset running; contextual linking ongoing |
+| M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Six-question ChartQA and two scientific-chart comparisons run; broader audit pending |
+| M4. Durable storage and numerical execution | RocksDB indexes, exact numerical plans and early planner/crossover prototype | M1 contracts; M0/generated records initially, M2 records as available | Working, tested, measured crossovers and adaptive fallback |
+| M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Exact/ANN/vector, hybrid and RAG prototypes running |
+| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs collected; full parsing underway; 50K generated; final workloads pending |
+| M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Development experiments implemented; integration/maintenance study pending |
+| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Preliminary numerical/vector/hybrid selectors measured; unified/final planner pending |
+| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Live API implemented; final evaluation and frontend pending |
 
 The dependency graph allows M4 planner/access-path work on fixture/generated records while Docling and chart handling are developed. It does not require simultaneous workers or reduced scope. Establish a preliminary planner demonstration in M4/M5 before full-corpus ingestion; record actual throughput to guide execution order.
 

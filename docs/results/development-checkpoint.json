@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-10-15T16:52:16.887502+00:00",
+  "goal_status": "active, project incomplete",
+  "versions": {
+    "docling": "2.139.0",
+    "pymupdf": "1.28.2",
+    "faiss-cpu": "1.15.1",
+    "rocksdict": "0.3.29",
+    "numpy": "2.5.4",
+    "torch": "2.14.1",
+    "transformers": "4.57.6"
+  },
+  "numerical": {
+    "queries": 40,
+    "totals": {
+      "fixed_ms": {
+        "P01": 461.52187790721655,
+        "P02": 164.49441947042942,
+        "P04": 90.6916675157845
+      },
+      "best_fixed": "P04",
+      "planner_with_planning_ms": 40.03883106634021,
+      "rule_ms": 44.93120824918151,
+      "oracle_execution_ms": 38.20912400260568,
+      "chosen_plan_counts": {
+        "P01": 0,
+        "P02": 12,
+        "P03": 0,
+        "P04": 28
+      },
+      "oracle_plan_counts": {
+        "P01": 0,
+        "P02": 12,
+        "P03": 0,
+        "P04": 28
+      }
+    },
+    "planning_total_ms": 1.5439600683748722,
+    "qualification": "Controlled synthetic development crossover demonstration; equal weight per query; final M9 held-out evaluation pending.",
+    "cache_regime": "warm RocksDB/OS caches, single local process; not a disk-I/O scalability claim"
+  },
+  "hybrid": {
+    "queries": 30,
+    "choices": {
+      "P09-index_nested_loop": 16,
+      "P09-hash_semijoin": 0,
+      "P10-index_nested_loop": 14,
+      "P10-hash_semijoin": 0
+    },
+    "qualification": "Controlled development experiment over generator labels; local semantic-cache joins measured, no invented model latency. Distinct configurations ranked by their best qualifying source claim; full model/extraction accuracy separate."
+  },
+  "vector": {
+    "queries": 64,
+    "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
+    "mean_recall": {
+      "P07-4": 0.865625,
+      "P07-32": 0.95625,
+      "P08-4": 0.775,
+      "P08-32": 1.0
+    }
+  },
+  "chartqa": {
+    "questions": 6,
+    "correct": {
+      "deplot": 0,
+      "qwen3-vl-32b": 3,
+      "gemma4-31b-it": 1
+    },
+    "qualification": "Small curated development test; same downstream reasoner. Scientific chart accuracy not independently scored; source output remains approximate."
+  },
+  "automatic_subset": {
+    "observations": 32,
+    "reporting_groups": 4,
+    "qualification": "Automatic model-role subset with numeric/precision/unit checks. Exact plan agreement over this subset does not establish full table recall, perfect row labels, resolved conflicts or experimental comparability."
+  },
+  "corpus": {
+    "downloaded": 100,
+    "hashes_verified": true,
+    "extracted_complete_snapshot": 71,
+    "extracted_failed_snapshot": 0,
+    "selection": "Round-robin arXiv relevance ranks; benchmark named in title/abstract; one pinned version per paper; five pilot papers retained."
+  }
+}

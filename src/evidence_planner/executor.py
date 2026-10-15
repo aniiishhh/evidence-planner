@@ -24,6 +24,10 @@ def select_posting(store, q):
 def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execution:
     start = perf_counter()
     store.validate(q)
+    if plan in ("P11", "P12"):
+        from .reuse import execute_reuse
+
+        return execute_reuse(store, q, plan)
     if plan not in PLANS or q.operation not in PLANS[plan].operations:
         raise ValueError(f"Plan {plan} is not applicable to {q.operation}")
     work = Work()
@@ -109,4 +113,11 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
             "min": lambda: min(vals) if vals else None,
             "max": lambda: max(vals) if vals else None,
         }[q.aggregate]()
-    return Execution(plan=plan, ids=ids, value=value, work=work, elapsed_ms=(perf_counter() - start) * 1000)
+    return Execution(
+        plan=plan,
+        query_hash=q.fingerprint,
+        ids=ids,
+        value=value,
+        work=work,
+        elapsed_ms=(perf_counter() - start) * 1000,
+    )

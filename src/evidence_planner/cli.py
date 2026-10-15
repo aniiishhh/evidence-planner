@@ -20,6 +20,8 @@ def read_json(value):
 def main():
     parser = argparse.ArgumentParser(prog="evidence")
     commands = parser.add_subparsers(dest="command", required=True)
+    server = commands.add_parser("serve", help="Serve the local live planner API/explorer")
+    server.add_argument("--port", type=int, default=8765)
     build = commands.add_parser(
         "build-pilot", help="Build an immutable RocksDB generation from source-audited fixture"
     )
@@ -30,7 +32,13 @@ def main():
         command.add_argument("--db", default="data/indexes/pilot-v1")
         command.add_argument("--cost-model", default="artifacts/planner/cost-model.json")
         if name == "query":
-            command.add_argument("--plan", choices=["auto", "P01", "P02", "P03", "P04"], default="auto")
+            command.add_argument(
+                "--plan", choices=["auto", "P01", "P02", "P03", "P04", "P11", "P12"], default="auto"
+            )
+    for name in ("materialize", "cache"):
+        command = commands.add_parser(name, help="Populate a versioned summary or complete query cache")
+        command.add_argument("query")
+        command.add_argument("--db", default="data/indexes/pilot-v1")
     extract = commands.add_parser(
         "extract", help="Automatically parse one PDF with Docling and crop its regions"
     )
@@ -53,6 +61,11 @@ def main():
     translate.add_argument("question")
     translate.add_argument("--db", default="data/indexes/pilot-v1")
     args = parser.parse_args()
+    if args.command == "serve":
+        from .server import serve
+
+        serve(args.port)
+        return
     if args.command == "build-pilot":
         rows, entities = pilot()
         Store.build(args.db, rows, entities)
@@ -65,6 +78,17 @@ def main():
         from .ingestion import extract
 
         result = extract(args.pdf, ocr=args.ocr)
+    elif args.command in ("cache", "materialize"):
+        from .reuse import materialize, populate_cache
+
+        q = Query.model_validate(read_json(args.query))
+        with Store(args.db) as store:
+            if args.command == "materialize":
+                result = materialize(store, q)
+            else:
+                execution = execute(store, q, "P04")
+                populate_cache(store, q, execution)
+                result = {"populated": True, "population": execution.model_dump()}
     elif args.command in ("query", "explain"):
         q = Query.model_validate(read_json(args.query))
         weights = read_json(args.cost_model)["weights_ms"]

@@ -1,6 +1,14 @@
 # Project context
 
-Updated: October 14, 2026. This file records the user's instructions and current recommendations for future implementation work.
+Updated: October 15, 2026. This file records the user's instructions and current recommendations for future implementation work.
+
+## Implementation checkpoint — October 15, 2026
+
+Implementation is active. Read [implementation-status.md](implementation-status.md) and the root README before planning or rebuilding anything. RocksDB numerical/cost planning, FAISS exact/ANN paths, hybrid joins, summaries/caches, Docling extraction, automatic model-role linking, Voyager inference and RAG now execute. All 100 curated PDFs are collected; full-corpus parsing is running. The 50K mock hierarchy and measured plan crossovers exist. Final evaluation, canonical normalization/result-identity hardening and a unified planner remain underway.
+
+Anish explicitly requested Git initialization and frequent milestone commits; the repository now exists. Manual review remains optional and non-blocking. An optional interface preference question is pending because the selected Impeccable skill requires strategic answers before a new frontend. The local live API is implemented; engine and corpus work continue independently. Do not assume that the user answered the preference question.
+
+The remaining sections retain the planning baseline. This checkpoint and implementation-status.md supersede old statements below that implementation has not begun.
 
 ## User decisions
 

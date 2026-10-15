@@ -1,5 +1,7 @@
 """Canonical contracts. A reporting group is deliberately not a comparison scope."""
 
+import hashlib
+import json
 import math
 from typing import Literal
 
@@ -41,7 +43,7 @@ class Observation(Contract):
     unit: str
     printed_decimal_places: int = Field(ge=0)
     evidence_id: str
-    agent_kind: Literal["machine", "human"] = "machine"
+    agent_kind: Literal["machine", "human", "unknown"] = "machine"
     modality: str | None = None
     origin: str
     conflict: bool = False
@@ -95,6 +97,10 @@ class Query(Contract):
             row.get(key) == value for key, value in self.filters.items()
         )
 
+    @property
+    def fingerprint(self):
+        return hashlib.sha256(json.dumps(self.model_dump(), sort_keys=True).encode()).hexdigest()
+
 
 class Work(BaseModel):
     scanned: int = 0
@@ -113,6 +119,7 @@ class Work(BaseModel):
 
 class Execution(BaseModel):
     plan: str
+    query_hash: str
     ids: list[str] = Field(default_factory=list)
     value: float | int | None = None
     elapsed_ms: float

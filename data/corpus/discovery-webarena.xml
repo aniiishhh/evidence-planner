@@ -1,0 +1,2599 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/naGTgFlwjxnZe7GH4lX67VhtaxE</id>
+  <title>arXiv Query: search_query=all:WebArena&amp;id_list=&amp;start=0&amp;max_results=80</title>
+  <updated>2026-10-15T16:38:10Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:WebArena&amp;start=0&amp;max_results=80&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>80</opensearch:itemsPerPage>
+  <opensearch:totalResults>150</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2307.13854v4</id>
+    <title>WebArena: A Realistic Web Environment for Building Autonomous Agents</title>
+    <updated>2024-04-16T15:13:18Z</updated>
+    <link href="https://arxiv.org/abs/2307.13854v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2307.13854v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With advances in generative AI, there is now potential for autonomous agents to manage daily tasks via natural language commands. However, current agents are primarily created and tested in simplified synthetic environments, leading to a disconnect with real-world scenarios. In this paper, we build an environment for language-guided agents that is highly realistic and reproducible. Specifically, we focus on agents that perform tasks on the web, and create an environment with fully functional websites from four common domains: e-commerce, social forum discussions, collaborative software development, and content management. Our environment is enriched with tools (e.g., a map) and external knowledge bases (e.g., user manuals) to encourage human-like task-solving. Building upon our environment, we release a set of benchmark tasks focusing on evaluating the functional correctness of task completions. The tasks in our benchmark are diverse, long-horizon, and designed to emulate tasks that humans routinely perform on the internet. We experiment with several baseline agents, integrating recent techniques such as reasoning before acting. The results demonstrate that solving complex tasks is challenging: our best GPT-4-based agent only achieves an end-to-end task success rate of 14.41%, significantly lower than the human performance of 78.24%. These results highlight the need for further development of robust agents, that current state-of-the-art large language models are far from perfect performance in these real-life tasks, and that WebArena can be used to measure such progress.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-07-25T22:59:32Z</published>
+    <arxiv:comment>Our code, data, environment reproduction resources, and video demonstrations are publicly available at https://webarena.dev/</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shuyan Zhou</name>
+    </author>
+    <author>
+      <name>Frank F. Xu</name>
+    </author>
+    <author>
+      <name>Hao Zhu</name>
+    </author>
+    <author>
+      <name>Xuhui Zhou</name>
+    </author>
+    <author>
+      <name>Robert Lo</name>
+    </author>
+    <author>
+      <name>Abishek Sridhar</name>
+    </author>
+    <author>
+      <name>Xianyi Cheng</name>
+    </author>
+    <author>
+      <name>Tianyue Ou</name>
+    </author>
+    <author>
+      <name>Yonatan Bisk</name>
+    </author>
+    <author>
+      <name>Daniel Fried</name>
+    </author>
+    <author>
+      <name>Uri Alon</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.01491v1</id>
+    <title>Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories</title>
+    <updated>2026-10-01T11:31:37Z</updated>
+    <link href="https://arxiv.org/abs/2610.01491v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.01491v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents are an important application of large language models, yet their evaluation often depends on rule based or language model evaluators that inspect only the final outcome. Human verification of task completion and detailed analysis of failed trajectories remain limited. We audit all 165 WebArena Lite tasks under six evaluation conditions built from GPT 5.5 and an untrained Qwen3.5 9B model. The audit retains the original score, corrects false negatives from the automatic evaluator, identifies the first consequential error, and examines progress across the trajectory. We also study a Memory and Analysis Support Mechanism (MASM), which maintains explicit execution state, and Guide Text, which provides task relevant procedural guidance. Across four GPT 5.5 settings, human review recovers 5.45 to 8.49 percentage points of success missed by the evaluator. With a 25 step budget, Guide Text raises corrected success with MASM from 34.55% to 38.18%. On the untrained Qwen3.5 9B model, MASM raises the evaluator score from 13.90% to 18.80%. Review of 102 failed GPT 5.5 trajectories reveals frequent scrolling loops, unfinished exploration, premature answers, invalid actions, and incomplete form workflows. Step level evidence further shows that substantial early progress can coexist with a final failure. These results show why final scores alone provide an incomplete account of web agent behavior and motivate human grounded, trajectory aware verification.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-01T11:31:37Z</published>
+    <arxiv:comment>13 pages, 1 figure, 10 tables. Accepted as a poster at the NeurIPS 2026 Workshop "Who Verifies the Agents? Toward Reliable Agent Development"</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chengguang Gan</name>
+    </author>
+    <author>
+      <name>Zimeng He</name>
+    </author>
+    <author>
+      <name>Yoshihiro Tsujii</name>
+    </author>
+    <author>
+      <name>Ken-ichiro Kobayashi</name>
+    </author>
+    <author>
+      <name>Hiroki Itoh</name>
+    </author>
+    <author>
+      <name>Kotaro Funakoshi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.27770v1</id>
+    <title>Improving LLM-based Autonomous Web Agents with Filtering</title>
+    <updated>2026-08-16T19:54:53Z</updated>
+    <link href="https://arxiv.org/abs/2609.27770v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.27770v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous web agents, powered by Large Language Models (LLMs), have garnered significant attention for automating various web-based tasks with multi-step reasoning and decision-making capabilities. An open research question in the development of these agents lies in the format of the webpage input. Raw HTML source code, with its extensive and often irrelevant details, poses difficulties for LLMs with limited context windows. To address this challenge, we first reproduce baseline models such as GPT-3.5 and LLaMA-2-70B on the WebArena (Zhou et al., 2023) benchmark, identifying common failure modes. We then propose two retrieval strategies to filter out irrelevant context for LLM agents. We develop DeBERTa-based and T5-based models that rank HTML elements by their relevance to the task. We fine-tune them on Mind2Web trajectory data and transfer them to WebArena. Experiments show that our DeBERTa-based model improves the success rate of the LLaMA-2-70B LLM agent on WebArena from 1.97% to 2.96%. Moreover, we develop a zero-shot ColBERT-based retriever that is able to retrieve the ground-truth element with a recall of 0.52 on Mind2Web and 0.47 on WebArena.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-16T19:54:53Z</published>
+    <arxiv:comment>All authors contributed equally to this work and are co-first authors. We conducted the initial research for this paper in 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zhitong Guo</name>
+    </author>
+    <author>
+      <name>Jing Yu Koh</name>
+    </author>
+    <author>
+      <name>Ruiyu Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.01952v2</id>
+    <title>WebChoreArena: Evaluating Web Browsing Agents on Realistic Tedious Web Tasks</title>
+    <updated>2026-08-08T16:12:12Z</updated>
+    <link href="https://arxiv.org/abs/2506.01952v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.01952v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Powered by large language models (LLMs), web browsing agents operate graphical user interfaces in a human-like manner, offering a transparent and general framework for automating web-based tasks. As these agents rapidly improve and achieve strong performance on existing benchmarks such as WebArena, a key question arises: $\textit{Can current benchmarks still accurately evaluate the capabilities of increasingly powerful agents, especially for more tedious and cognitively demanding tasks?}$ In this paper, we present $\textbf{WebChoreArena}$, a substantial extension of WebArena designed to push beyond general browsing scenarios. WebChoreArena introduces 532 carefully curated tasks developed over 300+ hours, explicitly targeting more labor-intensive and complex web chores. It systematically expands the evaluation space along three critical dimensions: (i) $\textbf{Massive Memory}$, requiring agents to accurately retain and retrieve large amounts of information from observations; (ii) $\textbf{Calculation}$, demanding precise mathematical reasoning over collected information; and (iii) $\textbf{Long-Term Memory}$, necessitating consistent information tracking across multiple webpages. Built directly on top of the four reproducible WebArena environments, WebChoreArena ensures strict compatibility and enables fair, controlled comparisons with prior work. Our experimental results demonstrate that as LLMs evolve, significant performance improvements are observed on WebChoreArena. These findings suggest that WebChoreArena is well-suited to measure the advancement of state-of-the-art LLMs with greater clarity. Nevertheless, the results also indicate that even with GPT-5, there remains substantial room for improvement compared to WebArena, highlighting the increased challenges posed by WebChoreArena.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-02T17:59:45Z</published>
+    <arxiv:comment>COLM2026. Project Page: https://webchorearena.github.io/</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Atsuyuki Miyai</name>
+    </author>
+    <author>
+      <name>Zaiying Zhao</name>
+    </author>
+    <author>
+      <name>Kazuki Egashira</name>
+    </author>
+    <author>
+      <name>Atsuki Sato</name>
+    </author>
+    <author>
+      <name>Tatsumi Sunada</name>
+    </author>
+    <author>
+      <name>Shota Onohara</name>
+    </author>
+    <author>
+      <name>Hiromasa Yamanishi</name>
+    </author>
+    <author>
+      <name>Mashiro Toyooka</name>
+    </author>
+    <author>
+      <name>Kunato Nishina</name>
+    </author>
+    <author>
+      <name>Ryoma Maeda</name>
+    </author>
+    <author>
+      <name>Kiyoharu Aizawa</name>
+    </author>
+    <author>
+      <name>Toshihiko Yamasaki</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.07429v1</id>
+    <title>Agent Workflow Memory</title>
+    <updated>2024-09-11T17:21:00Z</updated>
+    <link href="https://arxiv.org/abs/2409.07429v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.07429v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite the potential of language model-based agents to solve real-world tasks such as web navigation, current methods still struggle with long-horizon tasks with complex action trajectories. In contrast, humans can flexibly solve complex tasks by learning reusable task workflows from past experiences and using them to guide future actions. To build agents that can similarly benefit from this process, we introduce Agent Workflow Memory (AWM), a method for inducing commonly reused routines, i.e., workflows, and selectively providing workflows to the agent to guide subsequent generations. AWM flexibly applies to both offline and online scenarios, where agents induce workflows from training examples beforehand or from test queries on the fly. We experiment on two major web navigation benchmarks -- Mind2Web and WebArena -- that collectively cover 1000+ tasks from 200+ domains across travel, shopping, and social media, among others. AWM substantially improves the baseline results by 24.6% and 51.1% relative success rate on Mind2Web and WebArena while reducing the number of steps taken to solve WebArena tasks successfully. Furthermore, online AWM robustly generalizes in cross-task, website, and domain evaluations, surpassing baselines from 8.9 to 14.0 absolute points as train-test task distribution gaps widen.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-11T17:21:00Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zora Zhiruo Wang</name>
+    </author>
+    <author>
+      <name>Jiayuan Mao</name>
+    </author>
+    <author>
+      <name>Daniel Fried</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.20309v2</id>
+    <title>Large Language Models Can Self-Improve At Web Agent Tasks</title>
+    <updated>2024-10-01T21:28:29Z</updated>
+    <link href="https://arxiv.org/abs/2405.20309v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.20309v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Training models to act as agents that can effectively navigate and perform actions in a complex environment, such as a web browser, has typically been challenging due to lack of training data. Large language models (LLMs) have recently demonstrated some capability to navigate novel environments as agents in a zero-shot or few-shot fashion, purely guided by natural language instructions as prompts. Recent research has also demonstrated LLMs have the capability to exceed their base performance through self-improvement, i.e. fine-tuning on data generated by the model itself. In this work, we explore the extent to which LLMs can self-improve their performance as agents in long-horizon tasks in a complex environment using the WebArena benchmark. In WebArena, an agent must autonomously navigate and perform actions on web pages to achieve a specified objective. We explore fine-tuning on three distinct synthetic training data mixtures and achieve a 31\% improvement in task completion rate over the base model on the WebArena benchmark through a self-improvement procedure. We additionally contribute novel evaluation metrics for assessing the performance, robustness, capabilities, and quality of trajectories of our fine-tuned agent models to a greater degree than simple, aggregate-level benchmark scores currently used to measure self-improvement.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-30T17:52:36Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ajay Patel</name>
+    </author>
+    <author>
+      <name>Markus Hofmarcher</name>
+    </author>
+    <author>
+      <name>Claudiu Leoveanu-Condrei</name>
+    </author>
+    <author>
+      <name>Marius-Constantin Dinu</name>
+    </author>
+    <author>
+      <name>Chris Callison-Burch</name>
+    </author>
+    <author>
+      <name>Sepp Hochreiter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.21357v4</id>
+    <title>AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling</title>
+    <updated>2026-05-10T14:50:05Z</updated>
+    <link href="https://arxiv.org/abs/2603.21357v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.21357v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM-agent training pipelines routinely discard failed trajectories even though GPT-4o achieves only 14-20% on WebArena and below 55% pass@1 on ToolBench; even specialised systems at 50-65% leave the majority of trajectories unused. We introduce AgentHER, which recovers this lost signal by adapting Hindsight Experience Replay (HER) to natural-language agent trajectories: a trajectory that fails goal A is often a correct demonstration for an achievable alternative goal B. AgentHER realises this through a four-stage pipeline (failure classification, outcome extraction, LLM-guided relabeling with confidence gating, and data packaging) that converts discarded failures into SFT, DPO, and ShareGPT training data. On WebArena and ToolBench under a strict task-disjoint held-out protocol, AgentHER improves over success-only SFT by +7.6-11.4% across four model families (GPT-4o, Qwen2.5-72B/7B, LLaMA-3.1-8B), achieves 2x sample efficiency, and beats the strongest experience-centric baseline (Agent Workflow Memory) by +3.0-6.2%. Two robustness mechanisms, failure-severity weighting and cross-model multi-judge verification (gpt-4o-mini paired with Qwen2.5-72B-Instruct), reduce label noise from 5.9% to 2.9% and raise human-rated relabeling precision to 97.1% on WebArena and 96.0% on ToolBench. A full system-cost audit shows the entire relabeling pipeline costs 2.98 and 26 wall-clock minutes for 3,000 trajectories, i.e. 1.4 x 10^-3 per accepted pair. Code: https://github.com/alphadl/AgentHER</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-22T18:36:58Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Liang Ding</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.03533v2</id>
+    <title>Go-Browse: Training Web Agents with Structured Exploration</title>
+    <updated>2026-03-02T22:31:00Z</updated>
+    <link href="https://arxiv.org/abs/2506.03533v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.03533v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the fundamental problems in digital agents is their lack of understanding of their environment. For instance, a web browsing agent may get lost in unfamiliar websites, uncertain what pages must be visited to achieve its goals. To address this, we propose Go-Browse, a method for automatically collecting diverse and realistic web agent data at scale through structured exploration of web environments. Go-Browse achieves efficient exploration by framing data collection as a graph search, enabling reuse of information across exploration episodes. We instantiate our method on the WebArena benchmark, collecting a dataset of 10K successful task-solving trajectories and 40K interaction steps across 100 URLs. Fine-tuning a 7B parameter language model on this dataset achieves a success rate of 21.7% on the WebArena benchmark, beating GPT-4o mini by 2.4% and exceeding current state-of-the-art results for sub-10B parameter models by 2.9%.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-04T03:27:56Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Apurva Gandhi</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.20366v2</id>
+    <title>WebNavigator: Global Web Navigation via Interaction Graph Retrieval</title>
+    <updated>2026-10-03T09:09:35Z</updated>
+    <link href="https://arxiv.org/abs/2603.20366v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.20366v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite significant advances in autonomous web navigation, current methods remain far from human-level performance in complex web environments. We argue that this limitation stems from Topological Blindness, where agents are forced to explore via trial-and-error without access to the global topological structure of the environment. To overcome this limitation, we introduce WebNavigator, which reframes web navigation from probabilistic exploration into deterministic retrieval and pathfinding. WebNavigator constructs Interaction Graphs via zero-token cost heuristic exploration offline and implements a Retrieve-Reason-Teleport workflow for global navigation online. WebNavigator achieves state-of-the-art performance on WebArena and OnlineMind2Web. On WebArena multi-site tasks, WebNavigator achieves a 72.9\% success rate, more than doubling the performance of enterprise-level agents. This work reveals that Topological Blindness, rather than model reasoning capabilities alone, is an underestimated bottleneck in autonomous web navigation.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-20T17:47:05Z</published>
+    <arxiv:comment>Accepted at NeurIPS 2026. Updated version with additional experiments. 30 pages including references and appendices</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Xuanwang Zhang</name>
+    </author>
+    <author>
+      <name>Yuteng Han</name>
+    </author>
+    <author>
+      <name>Jinnan Qi</name>
+    </author>
+    <author>
+      <name>Xinyu Liu</name>
+    </author>
+    <author>
+      <name>Kunze Meng</name>
+    </author>
+    <author>
+      <name>Mulong Xie</name>
+    </author>
+    <author>
+      <name>Zhen Wu</name>
+    </author>
+    <author>
+      <name>Xinyu Dai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.19998v1</id>
+    <title>Doc2Agent: Scalable Generation of Tool-Using Agents from API Documentation</title>
+    <updated>2025-06-24T20:30:44Z</updated>
+    <link href="https://arxiv.org/abs/2506.19998v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.19998v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>REST APIs play important roles in enriching the action space of web agents, yet most API-based agents rely on curated and uniform toolsets that do not reflect the complexity of real-world APIs. Building tool-using agents for arbitrary domains remains a major challenge, as it requires reading unstructured API documentation, testing APIs and inferring correct parameters. We propose Doc2Agent, a scalable pipeline to build agents that can call Python-based tools generated from API documentation. Doc2Agent generates executable tools from API documentations and iteratively refines them using a code agent. We evaluate our approach on real-world APIs, WebArena APIs, and research APIs, producing validated tools. We achieved a 55\% relative performance improvement with 90\% lower cost compared to direct API calling on WebArena benchmark. A domain-specific agent built for glycomaterial science further demonstrates the pipeline's adaptability to complex, knowledge-rich tasks. Doc2Agent offers a generalizable solution for building tool agents from unstructured API documentation at scale.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-24T20:30:44Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xinyi Ni</name>
+    </author>
+    <author>
+      <name>Haonan Jian</name>
+    </author>
+    <author>
+      <name>Qiuyang Wang</name>
+    </author>
+    <author>
+      <name>Vedanshi Chetan Shah</name>
+    </author>
+    <author>
+      <name>Pengyu Hong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.07262v3</id>
+    <title>ColorBrowserAgent: Complex Long-Horizon Browser Agent with Adaptive Knowledge Evolution</title>
+    <updated>2026-04-23T09:34:51Z</updated>
+    <link href="https://arxiv.org/abs/2601.07262v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.07262v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the advancement of vision-language models, web automation has made significant progress. However, deploying autonomous agents in real-world settings remains challenging, primarily due to site heterogeneity, where generalist models lack domain-specific priors for diverse interfaces, and long-horizon instability, characterized by the accumulation of decision drift over extended interactions. To address these challenges, we introduce ColorBrowserAgent (Complex Long-Horizon Browser Agent), a knowledge-evolving agent for robust web automation. Our approach addresses these challenges through two synergistic mechanisms: human-in-the-loop knowledge adaptation that transforms sparse human feedback into reusable domain knowledge, and knowledge-aligned progressive summarization that stabilizes long interactions through memory compression. Extensive experiments on WebArena, WebChoreArena and industrial deployment show that ColorBrowserAgent consistently outperforms strong baselines. It achieves a state-of-the-art success rate of 71.2% on WebArena and maintains 47.4% performance under zero-shot transfer setting on WebChoreArena. In commercial deployment, it improves user satisfaction by 19.3% relatively, verifying its robustness in real-world scenarios.</summary>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-12T07:08:42Z</published>
+    <arxiv:primary_category term="cs.HC"/>
+    <author>
+      <name>Jihong Wang</name>
+    </author>
+    <author>
+      <name>Jiamu Zhou</name>
+    </author>
+    <author>
+      <name>Weiming Zhang</name>
+    </author>
+    <author>
+      <name>Teng Wang</name>
+    </author>
+    <author>
+      <name>Weiwen Liu</name>
+    </author>
+    <author>
+      <name>Zhuosheng Zhang</name>
+    </author>
+    <author>
+      <name>Xingyu Lou</name>
+    </author>
+    <author>
+      <name>Weinan Zhang</name>
+    </author>
+    <author>
+      <name>Huarong Deng</name>
+    </author>
+    <author>
+      <name>Jun Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.03720v4</id>
+    <title>SteP: Stacked LLM Policies for Web Actions</title>
+    <updated>2024-08-08T18:00:48Z</updated>
+    <link href="https://arxiv.org/abs/2310.03720v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.03720v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Performing tasks on the web presents fundamental challenges to large language models (LLMs), including combinatorially large open-world tasks and variations across web interfaces. Simply specifying a large prompt to handle all possible behaviors and states is extremely complex, and results in behavior leaks between unrelated behaviors. Decomposition to distinct policies can address this challenge, but requires carefully handing off control between policies. We propose Stacked LLM Policies for Web Actions (SteP), an approach to dynamically compose policies to solve a diverse set of web tasks. SteP defines a Markov Decision Process where the state is a stack of policies representing the control state, i.e., the chain of policy calls. Unlike traditional methods that are restricted to static hierarchies, SteP enables dynamic control that adapts to the complexity of the task. We evaluate SteP against multiple baselines and web environments including WebArena, MiniWoB++, and a CRM. On WebArena, SteP improves (14.9\% to 33.5\%) over SOTA that use GPT-4 policies, while on MiniWob++, SteP is competitive with prior works while using significantly less data. Our code and data are available at https://asappresearch.github.io/webagents-step.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-05T17:40:09Z</published>
+    <arxiv:comment>Accepted at Conference on Language Modeling (COLM) 2024. 30 pages, 15 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Paloma Sodhi</name>
+    </author>
+    <author>
+      <name>S. R. K. Branavan</name>
+    </author>
+    <author>
+      <name>Yoav Artzi</name>
+    </author>
+    <author>
+      <name>Ryan McDonald</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.06698v1</id>
+    <title>Contextual Experience Replay for Self-Improvement of Language Agents</title>
+    <updated>2025-06-07T07:47:35Z</updated>
+    <link href="https://arxiv.org/abs/2506.06698v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.06698v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents have been applied to sequential decision-making tasks such as web navigation, but without any environment-specific experiences, they often fail in these complex tasks. Moreover, current LLM agents are not designed to continually learn from past experiences during inference time, which could be crucial for them to gain these environment-specific experiences. To address this, we propose Contextual Experience Replay (CER), a training-free framework to enable efficient self-improvement for language agents in their context window. Specifically, CER accumulates and synthesizes past experiences into a dynamic memory buffer. These experiences encompass environment dynamics and common decision-making patterns, allowing the agents to retrieve and augment themselves with relevant knowledge in new tasks, enhancing their adaptability in complex environments. We evaluate CER on the challenging WebArena and VisualWebArena benchmarks. On VisualWebArena, CER achieves a competitive performance of 31.9%. On WebArena, CER also gets a competitive average success rate of 36.7%, relatively improving the success rate of the GPT-4o agent baseline by 51.0%. We also conduct a comprehensive analysis on it to prove its efficiency, validity and understand it better.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-07T07:47:35Z</published>
+    <arxiv:comment>Accepted to ACL 2025. 20 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yitao Liu</name>
+    </author>
+    <author>
+      <name>Chenglei Si</name>
+    </author>
+    <author>
+      <name>Karthik Narasimhan</name>
+    </author>
+    <author>
+      <name>Shunyu Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.11030v2</id>
+    <title>An Executable Benchmarking Suite for Tool-Using Agents</title>
+    <updated>2026-06-30T03:38:58Z</updated>
+    <link href="https://arxiv.org/abs/2605.11030v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.11030v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Closed-loop tool-using agents are increasingly evaluated in executable web, code, and micro-task environments, but benchmark reports often conflate workloads, action-generating drivers, and the evidence admitted for systems-facing claims. We present an executable benchmarking suite that makes these objects explicit under a shared evidence-admission contract. The suite connects WebArena Verified, a SWE-Gym slice with SWE-bench-compatible verification, and MiniWoB++ through common workload adapters, task manifests, event schemas, replay/freeze policy, declared drivers, and reporting pipelines. In the canonical release, the gate separates paper-facing evidence from preflight, fixture, smoke, and diagnostic rows while preserving non-admitted artifacts for audit and onboarding. The admitted evidence records latency, invalid-action behavior, patch-generation cost, verifier metadata, replay bindings, and provenance under one auditable contract. The gate is decision-relevant rather than merely clerical: in a separate WebArena Verified controller study, clean-baseline and medium live-stressed evaluation select different fixed controller variants under the same workload and admission contract. The release is scoped as a benchmarking suite and admitted evidence, not a new agent policy, model leaderboard, backend comparison, or autonomous SWE-bench solver.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-10T21:24:53Z</published>
+    <arxiv:comment>Withdrawn by the authors. The authors identified substantive errors that affect the interpretation of the results and the support for the main conclusions. The current version should not be relied upon</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Zhiqing Zhong</name>
+    </author>
+    <author>
+      <name>Zhijing Ye</name>
+    </author>
+    <author>
+      <name>Jiamin Wang</name>
+    </author>
+    <author>
+      <name>Xiaodong Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.14641v1</id>
+    <title>Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks</title>
+    <updated>2026-07-28T21:29:03Z</updated>
+    <link href="https://arxiv.org/abs/2608.14641v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.14641v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic systems increasingly delegate model selection to a router, yet open-source routers are usually evaluated with different tasks, candidate pools, and execution protocols, limiting direct comparison. We present a common measurement protocol and hybrid evaluation of four router implementations across RouterBench, BFCL v4, tau2-bench, and WebArena. We evaluate 290 frozen tasks against a locked matrix of 2,610 candidate outcomes. Three routers emit constant or near-constant tier assignments; only vLLM Semantic Router varies materially with prompt content, and it has the highest observed success rate on none of the four benchmarks. Always-Mid matches Aurelio exactly on three benchmarks and within 0.003 on the fourth. For vLLM, task-level superiority tests detect no task-specific advantage over a share-matched content-blind allocation; equivalence is established only on WebArena at the protocol-declared five-percentage-point margin. The results show that, under these configurations and controls, observed gains track selected-tier composition more closely than demonstrated task-specific targeting. Fixed-tier baselines and selected-tier distributions are therefore necessary controls in router evaluation; the findings are scoped to these configurations, candidate pool, and frozen benchmark samples, not to routing paradigms in general.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-28T21:29:03Z</published>
+    <arxiv:comment>34 pages, 25 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Kiran N. Kumar</name>
+    </author>
+    <author>
+      <name>Santhosh K. Saminathan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.07079v1</id>
+    <title>SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills</title>
+    <updated>2025-04-09T17:51:50Z</updated>
+    <link href="https://arxiv.org/abs/2504.07079v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.07079v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To survive and thrive in complex environments, humans have evolved sophisticated self-improvement mechanisms through environment exploration, hierarchical abstraction of experiences into reuseable skills, and collaborative construction of an ever-growing skill repertoire. Despite recent advancements, autonomous web agents still lack crucial self-improvement capabilities, struggling with procedural knowledge abstraction, refining skills, and skill composition. In this work, we introduce SkillWeaver, a skill-centric framework enabling agents to self-improve by autonomously synthesizing reusable skills as APIs. Given a new website, the agent autonomously discovers skills, executes them for practice, and distills practice experiences into robust APIs. Iterative exploration continually expands a library of lightweight, plug-and-play APIs, significantly enhancing the agent's capabilities. Experiments on WebArena and real-world websites demonstrate the efficacy of SkillWeaver, achieving relative success rate improvements of 31.8% and 39.8%, respectively. Additionally, APIs synthesized by strong agents substantially enhance weaker agents through transferable skills, yielding improvements of up to 54.3% on WebArena. These results demonstrate the effectiveness of honing diverse website interactions into APIs, which can be seamlessly shared among various web agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-09T17:51:50Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Boyuan Zheng</name>
+    </author>
+    <author>
+      <name>Michael Y. Fatemi</name>
+    </author>
+    <author>
+      <name>Xiaolong Jin</name>
+    </author>
+    <author>
+      <name>Zora Zhiruo Wang</name>
+    </author>
+    <author>
+      <name>Apurva Gandhi</name>
+    </author>
+    <author>
+      <name>Yueqi Song</name>
+    </author>
+    <author>
+      <name>Yu Gu</name>
+    </author>
+    <author>
+      <name>Jayanth Srinivasa</name>
+    </author>
+    <author>
+      <name>Gaowen Liu</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+    <author>
+      <name>Yu Su</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.15637v2</id>
+    <title>Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale</title>
+    <updated>2024-11-27T16:34:52Z</updated>
+    <link href="https://arxiv.org/abs/2409.15637v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.15637v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLMs can now act as autonomous agents that interact with digital environments and complete specific objectives (e.g., arranging an online meeting). However, accuracy is still far from satisfactory, partly due to a lack of large-scale, direct demonstrations for digital tasks. Obtaining supervised data from humans is costly, and automatic data collection through exploration or reinforcement learning relies on complex environmental and content setup, resulting in datasets that lack comprehensive coverage of various scenarios. On the other hand, there is abundant knowledge that may indirectly assist task completion, such as online tutorials that were created for human consumption. In this work, we present Synatra, an approach that effectively transforms this indirect knowledge into direct supervision at scale. We define different types of indirect knowledge, and carefully study the available sources to obtain it, methods to encode the structure of direct demonstrations, and finally methods to transform indirect knowledge into direct demonstrations. We use 100k such synthetically-created demonstrations to finetune a 7B CodeLlama, and demonstrate that the resulting agent surpasses all comparably sized models on three web-based task benchmarks Mind2Web, MiniWoB++ and WebArena, as well as surpassing GPT-3.5 on WebArena and Mind2Web. In addition, while synthetic demonstrations prove to be only 3% the cost of human demonstrations (at $0.031 each), we show that the synthetic demonstrations can be more effective than an identical number of human demonstrations collected from limited domains.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-24T00:51:45Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tianyue Ou</name>
+    </author>
+    <author>
+      <name>Frank F. Xu</name>
+    </author>
+    <author>
+      <name>Aman Madaan</name>
+    </author>
+    <author>
+      <name>Jiarui Liu</name>
+    </author>
+    <author>
+      <name>Robert Lo</name>
+    </author>
+    <author>
+      <name>Abishek Sridhar</name>
+    </author>
+    <author>
+      <name>Sudipta Sengupta</name>
+    </author>
+    <author>
+      <name>Dan Roth</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+    <author>
+      <name>Shuyan Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.32993v1</id>
+    <title>X-Tree: Tokenizing Reusable Experience for Efficient Agent Generalization</title>
+    <updated>2026-09-26T22:41:20Z</updated>
+    <link href="https://arxiv.org/abs/2609.32993v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.32993v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-step agents are trained on flat action streams: SFT and RLVR weight every token uniformly and ignore the sub-procedures that recur across tasks, the hierarchy that lets humans plan top-down from reusable routines. This structure sits unused, and flat training uses each scarce trajectory less fully than its content allows. Recent agents do use that structure, but only as LLM-written skills in context, never in the weights, so their gains do not generalize beyond retrieval. We instead recover this hierarchy from the data itself and train on it, with no LLM calls. Following text tokenizers, which build a vocabulary by counting alone, we score action spans by reusability and merge canonicalized actions into a reusable eXperience tree (X-Tree). Each X-Tree node captures how a frequent and success-bearing skill is composed from sub-skills, guiding efficient generalization. We integrate X-Tree into three training settings: offline RL, with each node as a training instance; online RLVR, with an adaptive skill bonus; and on-policy self-distillation, with X-Tree as the self-teacher's privileged context. Across WebArena, ScienceWorld, and WebShop at three model scales, X-Tree improves over standard recipes at matched data and budget by up to 4.5% SR on WebArena, 5.8% SR on ScienceWorld and 4.1% success on WebShop. Matched analyses attribute the gains to the X-Tree structure and the three integrations.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-26T22:41:20Z</published>
+    <arxiv:comment>Project in Progress. Homepage: https://sitaocheng.github.io/xtree/. Code: https://github.com/sitaocheng/X-Tree/</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Sitao Cheng</name>
+    </author>
+    <author>
+      <name>Xunjian Yin</name>
+    </author>
+    <author>
+      <name>Zhiyuan Sun</name>
+    </author>
+    <author>
+      <name>Yuxuan Li</name>
+    </author>
+    <author>
+      <name>Ruiwen Zhou</name>
+    </author>
+    <author>
+      <name>Xiangru Jian</name>
+    </author>
+    <author>
+      <name>Victor Zhong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2408.15978v1</id>
+    <title>WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration</title>
+    <updated>2024-08-28T17:49:29Z</updated>
+    <link href="https://arxiv.org/abs/2408.15978v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2408.15978v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM-based autonomous agents often fail to execute complex web tasks that require dynamic interaction due to the inherent uncertainty and complexity of these environments. Existing LLM-based web agents typically rely on rigid, expert-designed policies specific to certain states and actions, which lack the flexibility and generalizability needed to adapt to unseen tasks. In contrast, humans excel by exploring unknowns, continuously adapting strategies, and resolving ambiguities through exploration. To emulate human-like adaptability, web agents need strategic exploration and complex decision-making. Monte Carlo Tree Search (MCTS) is well-suited for this, but classical MCTS struggles with vast action spaces, unpredictable state transitions, and incomplete information in web tasks. In light of this, we develop WebPilot, a multi-agent system with a dual optimization strategy that improves MCTS to better handle complex web environments. Specifically, the Global Optimization phase involves generating a high-level plan by breaking down tasks into manageable subtasks and continuously refining this plan, thereby focusing the search process and mitigating the challenges posed by vast action spaces in classical MCTS. Subsequently, the Local Optimization phase executes each subtask using a tailored MCTS designed for complex environments, effectively addressing uncertainties and managing incomplete information. Experimental results on WebArena and MiniWoB++ demonstrate the effectiveness of WebPilot. Notably, on WebArena, WebPilot achieves SOTA performance with GPT-4, achieving a 93% relative increase in success rate over the concurrent tree search-based method. WebPilot marks a significant advancement in general autonomous agent capabilities, paving the way for more advanced and reliable decision-making in practical environments.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-08-28T17:49:29Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yao Zhang</name>
+    </author>
+    <author>
+      <name>Zijian Ma</name>
+    </author>
+    <author>
+      <name>Yunpu Ma</name>
+    </author>
+    <author>
+      <name>Zhen Han</name>
+    </author>
+    <author>
+      <name>Yu Wu</name>
+    </author>
+    <author>
+      <name>Volker Tresp</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.17645v1</id>
+    <title>Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns</title>
+    <updated>2026-06-16T08:04:35Z</updated>
+    <link href="https://arxiv.org/abs/2606.17645v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.17645v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) web agents are usually deployed as tool callers: each turn, the model reads a fresh page observation and emits one structured tool action. When every action is a low-level primitive, horizons grow quickly and so do policy-facing LLM completions, dominating latency and cost on benchmarks such as Mind2Web and WebArena. Recent systems therefore wrap repeated interaction fragments as web skills: callable tools built from successful trajectories or induced programs, so one call can replace several primitives. However, prior skill libraries are still triggered mainly by instruction similarity or coarse site metadata, which yields low skill reuse on held-out sites and leaves much of the potential step and token reduction on the table.
+  We present SkillMigrator, an agent that learns reusable web skills and transfers them across sites by matching layout structure rather than specific element references. Each induced skill is stored as a transferable interaction pattern (TIP): the skill paired with a structural sketch of the snapshot at induction time. At test time, SkillMigrator retrieves TIPs by layout similarity and grounds their references on the live page. The rest of the stack is standard: accessibility-snapshot observations with stable references, and fixed tool calling over primitives plus skill invocations. Compared with the state-of-the-art approaches, SkillMigrator reduces the average LLM-action count on successful trajectories by 8-10% across both WebArena and Mind2Web at matched success rate.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-16T08:04:35Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shiqi He</name>
+    </author>
+    <author>
+      <name>Yue Cui</name>
+    </author>
+    <author>
+      <name>Feijie Wu</name>
+    </author>
+    <author>
+      <name>Xinyu Ma</name>
+    </author>
+    <author>
+      <name>Jiaheng Lu</name>
+    </author>
+    <author>
+      <name>Yaliang Li</name>
+    </author>
+    <author>
+      <name>Bolin Ding</name>
+    </author>
+    <author>
+      <name>Mosharaf Chowdhury</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2512.12692v1</id>
+    <title>WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment</title>
+    <updated>2025-12-14T13:56:54Z</updated>
+    <link href="https://arxiv.org/abs/2512.12692v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2512.12692v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM-based agents often operate in a greedy, step-by-step manner, selecting actions solely based on the current observation without considering long-term consequences or alternative paths. This lack of foresight is particularly problematic in web environments, which are only partially observable-limited to browser-visible content (e.g., DOM and UI elements)-where a single misstep often requires complex and brittle navigation to undo. Without an explicit backtracking mechanism, agents struggle to correct errors or systematically explore alternative paths. Tree-search methods provide a principled framework for such structured exploration, but existing approaches lack mechanisms for safe backtracking, making them prone to unintended side effects. They also assume that all actions are reversible, ignoring the presence of irreversible actions-limitations that reduce their effectiveness in realistic web tasks. To address these challenges, we introduce WebOperator, a tree-search framework that enables reliable backtracking and strategic exploration. Our method incorporates a best-first search strategy that ranks actions by both reward estimates and safety considerations, along with a robust backtracking mechanism that verifies the feasibility of previously visited paths before replaying them, preventing unintended side effects. To further guide exploration, WebOperator generates action candidates from multiple, varied reasoning contexts to ensure diverse and robust exploration, and subsequently curates a high-quality action set by filtering out invalid actions pre-execution and merging semantically equivalent ones. Experimental results on WebArena and WebVoyager demonstrate the effectiveness of WebOperator. On WebArena, WebOperator achieves a state-of-the-art 54.6% success rate with gpt-4o, underscoring the critical advantage of integrating strategic foresight with safe execution.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-12-14T13:56:54Z</published>
+    <arxiv:comment>Under review at ICLR 2026. Project page: https://kagnlp.github.io/WebOperator/</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Mahir Labib Dihan</name>
+    </author>
+    <author>
+      <name>Tanzima Hashem</name>
+    </author>
+    <author>
+      <name>Mohammed Eunus Ali</name>
+    </author>
+    <author>
+      <name>Md Rizwan Parvez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.21867v1</id>
+    <title>MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance</title>
+    <updated>2026-08-22T09:25:23Z</updated>
+    <link href="https://arxiv.org/abs/2608.21867v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.21867v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents are moving from single-prompt use to long task streams in which reusable memory becomes a core capability for terminal, software-engineering, and web tasks. Such memory is useful only when stored experience remains reliable across hundreds of interactions, but two failure modes break that assumption in practice. The first is unreliable admission: failed trajectories,accidental successes, and misleading observations enter memory because they appear relevant, then mislead later decisions. The second is memory drift: long-running banks accumulate duplicate, stale, and conflicting records that retrieval alone cannot repair. MemGuard's key distinction is to treat verifier output not as a one-shot filter, but as persistent lifecycle metadata. It converts multi-criteria score-token verification into reward, confidence, label, and uncertainty descriptors that are attached to every candidate before activation and reused during retrieval, conflict resolution, summarization, and archival. We evaluate MemGuard on Terminal-Bench 2.0, SWE-Bench Verified, WebArena, and Mind2Web across four backbones, comparing against four memory baselines plus a verifier-only control under matched runtime budgets. Averaged over five seeds, MemGuard achieves the best success metric and lowest average steps in all 16 backbone-benchmark settings, improving over ReasoningBank, the strongest prior baseline among the memory methods we evaluate, with a largest gain of 7.9 success-rate points on WebArena, 5.6 step-success-rate points on Mind2Web, and 2.4-3.5 points on terminal and software-engineering benchmarks. Code is available at https://github.com/whyyyyy123/MemGuard.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-22T09:25:23Z</published>
+    <arxiv:comment>30 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Haoyu Wang</name>
+    </author>
+    <author>
+      <name>Guangyuan Dong</name>
+    </author>
+    <author>
+      <name>He Liang</name>
+    </author>
+    <author>
+      <name>Zijing Zhang</name>
+    </author>
+    <author>
+      <name>Jiachen Luo</name>
+    </author>
+    <author>
+      <name>Chuang Liu</name>
+    </author>
+    <author>
+      <name>Chao Xue</name>
+    </author>
+    <author>
+      <name>Hao Tang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.10127v2</id>
+    <title>Breaking the Data Barrier -- Building GUI Agents Through Task Generalization</title>
+    <updated>2025-04-15T17:13:46Z</updated>
+    <link href="https://arxiv.org/abs/2504.10127v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.10127v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Graphical User Interface (GUI) agents offer cross-platform solutions for automating complex digital tasks, with significant potential to transform productivity workflows. However, their performance is often constrained by the scarcity of high-quality trajectory data. To address this limitation, we propose training Vision Language Models (VLMs) on data-rich, reasoning-intensive tasks during a dedicated mid-training stage, and then examine how incorporating these tasks facilitates generalization to GUI planning scenarios. Specifically, we explore a range of tasks with readily available instruction-tuning data, including GUI perception, multimodal reasoning, and textual reasoning. Through extensive experiments across 11 mid-training tasks, we demonstrate that: (1) Task generalization proves highly effective, yielding substantial improvements across most settings. For instance, multimodal mathematical reasoning enhances performance on AndroidWorld by an absolute 6.3%. Remarkably, text-only mathematical data significantly boosts GUI web agent performance, achieving a 5.6% improvement on WebArena and 5.4% improvement on AndroidWorld, underscoring notable cross-modal generalization from text-based to visual domains; (2) Contrary to prior assumptions, GUI perception data - previously considered closely aligned with GUI agent tasks and widely utilized for training - has a comparatively limited impact on final performance; (3) Building on these insights, we identify the most effective mid-training tasks and curate optimized mixture datasets, resulting in absolute performance gains of 8.0% on WebArena and 12.2% on AndroidWorld. Our work provides valuable insights into cross-domain knowledge transfer for GUI agents and offers a practical approach to addressing data scarcity challenges in this emerging field. The code, data and models will be available at https://github.com/hkust-nlp/GUIMid.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-14T11:35:02Z</published>
+    <arxiv:comment>24 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Junlei Zhang</name>
+    </author>
+    <author>
+      <name>Zichen Ding</name>
+    </author>
+    <author>
+      <name>Chang Ma</name>
+    </author>
+    <author>
+      <name>Zijie Chen</name>
+    </author>
+    <author>
+      <name>Qiushi Sun</name>
+    </author>
+    <author>
+      <name>Zhenzhong Lan</name>
+    </author>
+    <author>
+      <name>Junxian He</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.02885v1</id>
+    <title>Discriminative World Models for Web Agents</title>
+    <updated>2026-09-02T17:59:40Z</updated>
+    <link href="https://arxiv.org/abs/2609.02885v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.02885v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent web agents use world models for test-time action selection by sampling candidate actions, predicting the resulting web states, and ranking them with a ranker model or a Process Reward Model (PRM). These world models are typically trained via supervised next-state prediction to generate fixed representations like HTML or AXTree snapshots. However, this objective is misaligned with the downstream ranker, which relies on predicted states being discriminative across candidates to accurately score them. To address this, we introduce predicted-state matching, a training objective where the predicted representation must distinguish the true resulting state from those reached by alternative actions. We train these models using a branching web-agent dataset derived from WebArena Go-Browse trajectories, where every decision point contains multiple alternative actions and their resulting states. Experiments on our held-out predicted-state matching benchmark show that our approach outperforms world models trained with supervised next-state prediction. We further show that our approach improves PRM-style action ranking on WebPRMBench compared with action-only PRMs and PRMs augmented with supervised-next-state world models. Finally, on WebArena-Lite, using our world model for test-time action selection improves end-to-end task success. Our project page is available at: https://dhruvpendharkar.github.io/dwm/.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-02T17:59:40Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Kelvin Li</name>
+    </author>
+    <author>
+      <name>Dhruv Pendharkar</name>
+    </author>
+    <author>
+      <name>Anish Pahilajani</name>
+    </author>
+    <author>
+      <name>Chuyi Shang</name>
+    </author>
+    <author>
+      <name>Leon Oks</name>
+    </author>
+    <author>
+      <name>Leonid Karlinsky</name>
+    </author>
+    <author>
+      <name>Rogerio Feris</name>
+    </author>
+    <author>
+      <name>Trevor Darrell</name>
+    </author>
+    <author>
+      <name>Roei Herzig</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.01861v3</id>
+    <title>Towards Enterprise-Ready Computer Using Generalist Agent</title>
+    <updated>2025-07-09T13:52:32Z</updated>
+    <link href="https://arxiv.org/abs/2503.01861v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.01861v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents our ongoing work toward developing an enterprise-ready Computer Using Generalist Agent (CUGA) system. Our research highlights the evolutionary nature of building agentic systems suitable for enterprise environments. By integrating state-of-the-art agentic AI techniques with a systematic approach to iterative evaluation, analysis, and refinement, we have achieved rapid and cost-effective performance gains, notably reaching a new state-of-the-art performance on the WebArena and AppWorld benchmarks. We detail our development roadmap, the methodology and tools that facilitated rapid learning from failures and continuous system refinement, and discuss key lessons learned and future challenges for enterprise adoption.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-24T09:31:56Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Sami Marreed</name>
+    </author>
+    <author>
+      <name>Alon Oved</name>
+    </author>
+    <author>
+      <name>Avi Yaeli</name>
+    </author>
+    <author>
+      <name>Segev Shlomov</name>
+    </author>
+    <author>
+      <name>Ido Levy</name>
+    </author>
+    <author>
+      <name>Offer Akrabi</name>
+    </author>
+    <author>
+      <name>Aviad Sela</name>
+    </author>
+    <author>
+      <name>Asaf Adi</name>
+    </author>
+    <author>
+      <name>Nir Mashkif</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.20148v1</id>
+    <title>Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models</title>
+    <updated>2026-04-22T03:25:17Z</updated>
+    <link href="https://arxiv.org/abs/2604.20148v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.20148v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can small language models achieve strong tool-use performance without complex adaptation mechanisms? This paper investigates this question through Meta-Tool, a controlled empirical study comparing hypernetwork-based LoRA adaptation against carefully designed few-shot prompting. Using a Llama-3.2-3B-Instruct backbone, we evaluate four adaptation mechanisms--few-shot prompting, documentation encoding, hypernetwork-generated LoRA weights, and value-guided beam search--across four diverse benchmarks: Gorilla APIBench, Spider 2.0, WebArena, and InterCode. Our central finding is a well-supported negative result: despite generating non-trivial weight matrices, the 227.8M-parameter hypernetwork provides no measurable improvement over few-shot prompting alone. Comprehensive ablation studies reveal that few-shot examples contribute +21.5% to performance and documentation contributes +5.0%, while the hypernetwork adds 0%. A 3B model with well-designed prompts achieves 79.7% of GPT-5's average performance at $10 \times$ lower latency. Error analysis across 722 failure cases spanning all shot counts (0--5) shows that at the 5-shot configuration (106 failures), failure modes are task-dependent: schema-heavy tasks (Spider 2.0, WebArena) show near-zero format errors with remaining failures semantic, while format errors dominate on Gorilla (100%) and InterCode (70%). These findings redirect practitioners toward prompt engineering and example curation rather than complex adaptation architectures.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-22T03:25:17Z</published>
+    <arxiv:comment>Accepted to Findings of ACL 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Sachin Kumar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.04442v1</id>
+    <title>Exploring Autonomous Agents through the Lens of Large Language Models: A Review</title>
+    <updated>2024-04-05T22:59:02Z</updated>
+    <link href="https://arxiv.org/abs/2404.04442v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.04442v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) are transforming artificial intelligence, enabling autonomous agents to perform diverse tasks across various domains. These agents, proficient in human-like text comprehension and generation, have the potential to revolutionize sectors from customer service to healthcare. However, they face challenges such as multimodality, human value alignment, hallucinations, and evaluation. Techniques like prompting, reasoning, tool utilization, and in-context learning are being explored to enhance their capabilities. Evaluation platforms like AgentBench, WebArena, and ToolLLM provide robust methods for assessing these agents in complex scenarios. These advancements are leading to the development of more resilient and capable autonomous agents, anticipated to become integral in our digital lives, assisting in tasks from email responses to disease diagnosis. The future of AI, with LLMs at the forefront, is promising.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-05T22:59:02Z</published>
+    <arxiv:comment>47 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Saikat Barua</name>
+    </author>
+    <arxiv:doi>10.48550/arXiv.2404.04442</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.48550/arXiv.2404.04442" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.06474v3</id>
+    <title>Autonomous Evaluation and Refinement of Digital Agents</title>
+    <updated>2024-10-07T14:19:37Z</updated>
+    <link href="https://arxiv.org/abs/2404.06474v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.06474v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that domain-general automatic evaluators can significantly improve the performance of agents for web navigation and device control. We experiment with multiple evaluation models that trade off between inference cost, modularity of design, and accuracy. We validate the performance of these models in several popular benchmarks for digital agents, finding between 74.4 and 92.9% agreement with oracle evaluation metrics. Finally, we use these evaluators to improve the performance of existing agents via fine-tuning and inference-time guidance. Without any additional supervision, we improve state-of-the-art performance by 29% on the popular benchmark WebArena, and achieve around 75% relative improvement in device control settings.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-09T17:25:47Z</published>
+    <arxiv:comment>Published at COLM 2024. Code at https://github.com/Berkeley-NLP/Agent-Eval-Refine</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jiayi Pan</name>
+    </author>
+    <author>
+      <name>Yichi Zhang</name>
+    </author>
+    <author>
+      <name>Nicholas Tomlin</name>
+    </author>
+    <author>
+      <name>Yifei Zhou</name>
+    </author>
+    <author>
+      <name>Sergey Levine</name>
+    </author>
+    <author>
+      <name>Alane Suhr</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.05294v3</id>
+    <title>STRUCTUREDAGENT: Planning with AND/OR Trees for Long-Horizon Web Tasks</title>
+    <updated>2026-09-19T02:21:42Z</updated>
+    <link href="https://arxiv.org/abs/2603.05294v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.05294v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing LLM-based web agents struggle on complex, long-horizon tasks due to limited in-context memory, weak planning abilities, and greedy behaviors that lead to premature termination. To address these challenges, we propose \SA{}, a hierarchical planning framework that interleaves planning and execution via dynamic $\ANDOR$ trees. The framework separates structural planning from LLM-based reasoning, enabling principled error recovery through node repair, systematic exploration of alternatives via OR nodes, and modular plans that can facilitate human intervention. On WebArena (630 tasks), \SA{} achieves a $\sim$53\% success rate vs.\ $\sim$46\% for AgentOccam, and on complex multi-constraint Amazon shopping tasks, gains reach 10\% over the strongest baseline.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-05T15:37:06Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>ELita Lobo</name>
+    </author>
+    <author>
+      <name>Xu Chen</name>
+    </author>
+    <author>
+      <name>Jingjing Meng</name>
+    </author>
+    <author>
+      <name>Nan Xi</name>
+    </author>
+    <author>
+      <name>Yang Jiao</name>
+    </author>
+    <author>
+      <name>Chirag Agarwal</name>
+    </author>
+    <author>
+      <name>Yair Zick</name>
+    </author>
+    <author>
+      <name>Yan Gao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.16252v2</id>
+    <title>WEBSERV: A Full-Stack and RL-Ready Web Environment for Training Web Agents at Scale</title>
+    <updated>2026-05-17T17:26:55Z</updated>
+    <link href="https://arxiv.org/abs/2510.16252v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.16252v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reinforcement learning (RL) for web agents demands environments that are both effective for evaluation and efficient enough for large-scale on-policy training. Current web environments fall short: server-side Docker setups are too resource-intensive for massive parallel rollouts, while browser-side interfaces produce noisy observations, execute actions unreliably under modern single-page applications, and omit visual interactivity cues.
+  We introduce WebServ, a full-stack, RL-ready web environment that addresses these limitations end-to-end. On the server side, WebServ uses Incus containers with block-level copy-on-write, reducing launch latency by ~5x and persistent storage by ~240x, enabling 200+ concurrent isolated environments on a single host. On the browser side, WebServ provides a compact, site-agnostic observation and action interface derived automatically from the DOM with human-aligned interactivity cues, and a robust action execution backend using network-aware waiting for reliable SPA support.
+  On WebArena-Lite, WebServ achieves state-of-the-art single-prompt results, with controlled comparisons confirming consistent gains across GPT-4o, OpenAI-o3, and Llama-3.1-8B over vanilla WebArena. We further train Qwen3-4B and Qwen3-30B-A3B with RL entirely within WebServ; the RL-trained 4B model achieves 55.5% mean accuracy, surpassing both Claude 4.5 Sonnet (50.0%) and the RL-trained 8B model from WebAgent-R1 (51.8%).</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-17T22:54:33Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yuxuan Lu</name>
+    </author>
+    <author>
+      <name>Ziyi Wang</name>
+    </author>
+    <author>
+      <name>Jing Huang</name>
+    </author>
+    <author>
+      <name>Hui Liu</name>
+    </author>
+    <author>
+      <name>Jiri Gesi</name>
+    </author>
+    <author>
+      <name>Yan Han</name>
+    </author>
+    <author>
+      <name>Shihan Fu</name>
+    </author>
+    <author>
+      <name>Tianqi Zheng</name>
+    </author>
+    <author>
+      <name>Xianfeng Tang</name>
+    </author>
+    <author>
+      <name>Chen Luo</name>
+    </author>
+    <author>
+      <name>Yisi Sang</name>
+    </author>
+    <author>
+      <name>Jin Lai</name>
+    </author>
+    <author>
+      <name>Dakuo Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.06587v1</id>
+    <title>WebDART: Dynamic Decomposition and Re-planning for Complex Web Tasks</title>
+    <updated>2025-10-08T02:34:59Z</updated>
+    <link href="https://arxiv.org/abs/2510.06587v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.06587v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language model (LLM) agents are becoming competent at straightforward web tasks, such as opening an item page or submitting a form, but still struggle with objectives that require long horizon navigation, large scale information extraction, and reasoning under constraints. We present WebDART, a general framework that enables a single LLM to handle such complex chores. WebDART (i) dynamically decomposes each objective into three focused subtasks: navigation, information extraction, and execution, so the model concentrates on one skill at a time, and (ii) continuously replans the decomposition as new webpages are revealed, taking advantage of newly discovered filters or shortcuts and avoiding redundant exploration. Evaluated on WebChoreArena, WebDART lifts success rates by up to 13.7 percentage points over previous SOTA agents, while matching their performance on the easier WebArena suite and completing tasks with up to 14.7 fewer navigation steps.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-08T02:34:59Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jingbo Yang</name>
+    </author>
+    <author>
+      <name>Bairu Hou</name>
+    </author>
+    <author>
+      <name>Wei Wei</name>
+    </author>
+    <author>
+      <name>Shiyu Chang</name>
+    </author>
+    <author>
+      <name>Yujia Bao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.05081v1</id>
+    <title>Cognitive Duality for Adaptive Web Agents</title>
+    <updated>2025-08-07T07:05:22Z</updated>
+    <link href="https://arxiv.org/abs/2508.05081v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.05081v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web navigation represents a critical and challenging domain for evaluating artificial general intelligence (AGI), demanding complex decision-making within high-entropy, dynamic environments with combinatorially explosive action spaces. Current approaches to building autonomous web agents either focus on offline imitation learning or online exploration, but rarely integrate both paradigms effectively. Inspired by the dual-process theory of human cognition, we derive a principled decomposition into fast System 1 and slow System 2 cognitive processes. This decomposition provides a unifying perspective on existing web agent methodologies, bridging the gap between offline learning of intuitive reactive behaviors and online acquisition of deliberative planning capabilities. We implement this framework in CogniWeb, a modular agent architecture that adaptively toggles between fast intuitive processing and deliberate reasoning based on task complexity. Our evaluation on WebArena demonstrates that CogniWeb achieves competitive performance (43.96% success rate) while maintaining significantly higher efficiency (75% reduction in token usage).</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-07T07:05:22Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Jiarun Liu</name>
+    </author>
+    <author>
+      <name>Chunhong Zhang</name>
+    </author>
+    <author>
+      <name>Zheng Hu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.03285v1</id>
+    <title>WAREX: Web Agent Reliability Evaluation on Existing Benchmarks</title>
+    <updated>2025-09-28T20:51:05Z</updated>
+    <link href="https://arxiv.org/abs/2510.03285v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.03285v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advances in browser-based LLM agents have shown promise for automating tasks ranging from simple form filling to hotel booking or online shopping. Current benchmarks measure agent performance in controlled environments, such as containers or stable networks, where websites behave deterministically. However, in the real world, users access websites over networks and HTTPS connections that introduce instability from multiple sources: client-side, server-side issues or broader system failures. Moreover, live websites are prone to web attacks such Cross-Site Scripting, as well as general site modifications which can cause unexpected or malicious pop-ups or improper functionality. To address this gap, we present WAREX: Web Agent Reliability Evaluation on Existing Benchmarks. We measure the impact of WAREX across three popular benchmarks: WebArena, WebVoyager, and REAL. Our experiments show that introducing WAREX leads to significant drops in task success rates, highlighting the limited robustness of state-of-the-art agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-28T20:51:05Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Su Kara</name>
+    </author>
+    <author>
+      <name>Fazle Faisal</name>
+    </author>
+    <author>
+      <name>Suman Nath</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.26669v1</id>
+    <title>SKILL-DISCO: Distilling and Compiling Agent Traces into Reusable Procedural Skills</title>
+    <updated>2026-06-25T07:02:32Z</updated>
+    <link href="https://arxiv.org/abs/2606.26669v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.26669v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agents often repeatedly solve similar task instances from scratch, leading to unnecessary reasoning cost and long execution traces. Prior work has explored workflow reuse and executable skill induction, but it remains unclear which task scenarios admit procedural skills and how the shared procedural structure should be represented across successful traces. We study this problem in FSM-defined scenarios, where successful traces can be viewed as paths in an unknown transition graph, and formulate procedural skills as reusable parameterized control-flow subgraphs. Based on this view, we introduce SkillDisCo, a distillation-and-compilation framework that distills reusable PFSM subgraphs from successful traces and compiles them into callable, executable, and verifiable procedural skills. Experiments on ALFWorld and WebArena show that SkillDisCo improves success rates and reduces agent turns across benchmarks and model scales, demonstrating the benefits of representing shared experience as reusable execution structures.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-25T07:02:32Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zhongxin Guo</name>
+    </author>
+    <author>
+      <name>Danrui Qi</name>
+    </author>
+    <author>
+      <name>Hanwen Gu</name>
+    </author>
+    <author>
+      <name>Peng Cheng</name>
+    </author>
+    <author>
+      <name>Yongqiang Xiong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.19205v1</id>
+    <title>WebGraphEval: Multi-Turn Trajectory Evaluation for Web Agents using Graph Representation</title>
+    <updated>2025-10-22T03:29:25Z</updated>
+    <link href="https://arxiv.org/abs/2510.19205v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.19205v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Current evaluation of web agents largely reduces to binary success metrics or conformity to a single reference trajectory, ignoring the structural diversity present in benchmark datasets. We present WebGraphEval, a framework that abstracts trajectories from multiple agents into a unified, weighted action graph. This representation is directly compatible with benchmarks such as WebArena, leveraging leaderboard runs and newly collected trajectories without modifying environments. The framework canonically encodes actions, merges recurring behaviors, and applies structural analyses including reward propagation and success-weighted edge statistics. Evaluations across thousands of trajectories from six web agents show that the graph abstraction captures cross-model regularities, highlights redundancy and inefficiency, and identifies critical decision points overlooked by outcome-based metrics. By framing web interaction as graph-structured data, WebGraphEval establishes a general methodology for multi-path, cross-agent, and efficiency-aware evaluation of web agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-22T03:29:25Z</published>
+    <arxiv:comment>39th Conference on Neural Information Processing Systems (NeurIPS 2025) Workshop: Multi-Turn Interactions in Large Language Models</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yaoyao Qian</name>
+    </author>
+    <author>
+      <name>Yuanli Wang</name>
+    </author>
+    <author>
+      <name>Jinda Zhang</name>
+    </author>
+    <author>
+      <name>Yun Zong</name>
+    </author>
+    <author>
+      <name>Meixu Chen</name>
+    </author>
+    <author>
+      <name>Hanhan Zhou</name>
+    </author>
+    <author>
+      <name>Jindan Huang</name>
+    </author>
+    <author>
+      <name>Yifan Zeng</name>
+    </author>
+    <author>
+      <name>Xinyu Hu</name>
+    </author>
+    <author>
+      <name>Chan Hee Song</name>
+    </author>
+    <author>
+      <name>Danqing Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.17821v2</id>
+    <title>WebUncertainty: Dual-Level Uncertainty Driven Planning and Reasoning For Autonomous Web Agent</title>
+    <updated>2026-04-21T03:15:01Z</updated>
+    <link href="https://arxiv.org/abs/2604.17821v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.17821v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recent advancements in large language models (LLMs) have empowered autonomous web agents to execute natural language instructions directly on real-world webpages. However, existing agents often struggle with complex tasks involving dynamic interactions and long-horizon execution due to rigid planning strategies and hallucination-prone reasoning. To address these limitations, we propose WebUncertainty, a novel autonomous agent framework designed to tackle dual-level uncertainty in planning and reasoning. Specifically, we design a Task Uncertainty-Driven Adaptive Planning Mechanism that adaptively selects planning modes to navigate unknown environments. Furthermore, we introduce an Action Uncertainty-Driven Monte Carlo tree search (MCTS) Reasoning Mechanism. This mechanism incorporates the Confidence-induced Action Uncertainty (ConActU) strategy to quantify both aleatoric uncertainty (AU) and epistemic uncertainty (EU), thereby optimizing the search process and guiding robust decision-making. Experimental results on the WebArena and WebVoyager benchmarks demonstrate that WebUncertainty achieves superior performance compared to state-of-the-art baselines.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-20T05:19:49Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Lingfeng Zhang</name>
+    </author>
+    <author>
+      <name>Yongan Sun</name>
+    </author>
+    <author>
+      <name>Jinpeng Hu</name>
+    </author>
+    <author>
+      <name>Hui Ma</name>
+    </author>
+    <author>
+      <name>Yang Ying</name>
+    </author>
+    <author>
+      <name>Kuien Liu</name>
+    </author>
+    <author>
+      <name>Zenglin Shi</name>
+    </author>
+    <author>
+      <name>Meng Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.22552v1</id>
+    <title>Auto-Intent: Automated Intent Discovery and Self-Exploration for Large Language Model Web Agents</title>
+    <updated>2024-10-29T21:37:04Z</updated>
+    <link href="https://arxiv.org/abs/2410.22552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.22552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we introduce Auto-Intent, a method to adapt a pre-trained large language model (LLM) as an agent for a target domain without direct fine-tuning, where we empirically focus on web navigation tasks. Our approach first discovers the underlying intents from target domain demonstrations unsupervisedly, in a highly compact form (up to three words). With the extracted intents, we train our intent predictor to predict the next intent given the agent's past observations and actions. In particular, we propose a self-exploration approach where top-k probable intent predictions are provided as a hint to the pre-trained LLM agent, which leads to enhanced decision-making capabilities. Auto-Intent substantially improves the performance of GPT-{3.5, 4} and Llama-3.1-{70B, 405B} agents on the large-scale real-website navigation benchmarks from Mind2Web and online navigation tasks from WebArena with its cross-benchmark generalization from Mind2Web.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-29T21:37:04Z</published>
+    <arxiv:comment>EMNLP 2024 Findings</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Jaekyeom Kim</name>
+    </author>
+    <author>
+      <name>Dong-Ki Kim</name>
+    </author>
+    <author>
+      <name>Lajanugen Logeswaran</name>
+    </author>
+    <author>
+      <name>Sungryull Sohn</name>
+    </author>
+    <author>
+      <name>Honglak Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.13381v1</id>
+    <title>CoAct: A Global-Local Hierarchy for Autonomous Agent Collaboration</title>
+    <updated>2024-06-19T09:23:53Z</updated>
+    <link href="https://arxiv.org/abs/2406.13381v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.13381v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Existing LLMs exhibit remarkable performance on various NLP tasks, but still struggle with complex real-world tasks, even equipped with advanced strategies like CoT and ReAct. In this work, we propose the CoAct framework, which transfers the hierarchical planning and collaboration patterns in human society to LLM systems. Specifically, our CoAct framework involves two agents: (1) A global planning agent, to comprehend the problem scope, formulate macro-level plans and provide detailed sub-task descriptions to local execution agents, which serves as the initial rendition of a global plan. (2) A local execution agent, to operate within the multi-tier task execution structure, focusing on detailed execution and implementation of specific tasks within the global plan. Experimental results on the WebArena benchmark show that CoAct can re-arrange the process trajectory when facing failures, and achieves superior performance over baseline methods on long-horizon web tasks. Code is available at https://github.com/xmhou2002/CoAct.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-19T09:23:53Z</published>
+    <arxiv:comment>9 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Xinming Hou</name>
+    </author>
+    <author>
+      <name>Mingming Yang</name>
+    </author>
+    <author>
+      <name>Wenxiang Jiao</name>
+    </author>
+    <author>
+      <name>Xing Wang</name>
+    </author>
+    <author>
+      <name>Zhaopeng Tu</name>
+    </author>
+    <author>
+      <name>Wayne Xin Zhao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.00376v2</id>
+    <title>The Deterministic Horizon: When Extended Reasoning Fails and Tool Delegation Becomes Necessary</title>
+    <updated>2026-08-08T12:11:07Z</updated>
+    <link href="https://arxiv.org/abs/2606.00376v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.00376v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Extended chain-of-thought reasoning can degrade performance on deterministic state-tracking tasks, not solely because of preference biases but, on the evidence we present, because of information-theoretic limits in the capacity of decoder-only attention. We present: (1) an Attention Bottleneck analysis providing evidence that total state-tracking capacity in bits is bounded in terms of head count, head dimension, and context length under stated modeling assumptions, and that total capacity is not the binding constraint; (2) a context-dependent error model with a depth-dependent quadratic term in the error exponent; (3) the State-Space Jaccard metric measuring state drift; and (4) a Deterministic Horizon $d^* \in [19, 31]$ (at $α= 0.5$) marking the depth at which unaided accuracy crosses 50%. Across twelve models and eight task domains (including SWE-Bench, WebArena, and SQL-Multi), tool-integrated reasoning reaches 76-94% accuracy versus 17-42% for neural chain-of-thought on PermutationProbe. Fine-tuning on optimal-length traces yields $&lt;$3 percentage-point improvement, supporting an architectural ceiling.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-29T21:35:23Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Dongxin Guo</name>
+    </author>
+    <author>
+      <name>Jikun Wu</name>
+    </author>
+    <author>
+      <name>Siu Ming Yiu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.03231v1</id>
+    <title>cotomi Act: Learning to Automate Work by Watching You</title>
+    <updated>2026-05-04T23:50:20Z</updated>
+    <link href="https://arxiv.org/abs/2605.03231v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.03231v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>What if a browser agent could learn your work simply by watching you do it? We present cotomi Act, a browser-based computer-using agent that combines reliable multi-step task execution with persistent organizational knowledge learned from user behavior. For execution, an agent scaffold with adaptive lazy observation, verbal-diff-based history compression, coarse-grained actions, and test-time scaling via best-of-N action selection achieves 80.4% on the 179-task WebArena human-evaluation subset, exceeding the reported 78.2% human baseline. For organizational knowledge, a behavior-to-knowledge pipeline passively observes the user's browsing and progressively abstracts it into artifacts (task boards, wiki) exposed through a shared workspace editable by both user and agent. A controlled proxy evaluation confirms that task success improves as behavior-derived knowledge accumulates. In our live demonstration, attendees interact with the system in a real browser, issuing tasks and observing end-to-end autonomous execution and shared knowledge management.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-04T23:50:20Z</published>
+    <arxiv:comment>7 pages, 4 figures. ACM CAIS 2026 (System Demonstrations)</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Masafumi Oyamada</name>
+    </author>
+    <author>
+      <name>Kunihiro Takeoka</name>
+    </author>
+    <author>
+      <name>Kosuke Akimoto</name>
+    </author>
+    <author>
+      <name>Ryoma Obara</name>
+    </author>
+    <author>
+      <name>Masafumi Enomoto</name>
+    </author>
+    <author>
+      <name>Haochen Zhang</name>
+    </author>
+    <author>
+      <name>Daichi Haraguchi</name>
+    </author>
+    <author>
+      <name>Takuya Tamura</name>
+    </author>
+    <arxiv:doi>10.1145/3786335.3813203</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1145/3786335.3813203" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.14721v1</id>
+    <title>WebWorld: A Large-Scale World Model for Web Agent Training</title>
+    <updated>2026-02-16T13:06:49Z</updated>
+    <link href="https://arxiv.org/abs/2602.14721v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.14721v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents require massive trajectories to generalize, yet real-world training is constrained by network latency, rate limits, and safety risks. We introduce \textbf{WebWorld} series, the first open-web simulator trained at scale. While existing simulators are restricted to closed environments with thousands of trajectories, WebWorld leverages a scalable data pipeline to train on 1M+ open-web interactions, supporting reasoning, multi-format data, and long-horizon simulations of 30+ steps. For intrinsic evaluation, we introduce WebWorld-Bench with dual metrics spanning nine dimensions, where WebWorld achieves simulation performance comparable to Gemini-3-Pro. For extrinsic evaluation, Qwen3-14B trained on WebWorld-synthesized trajectories improves by +9.2\% on WebArena, reaching performance comparable to GPT-4o. WebWorld enables effective inference-time search, outperforming GPT-5 as a world model. Beyond web simulation, WebWorld exhibits cross-domain generalization to code, GUI, and game environments, providing a replicable recipe for world model construction.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-16T13:06:49Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zikai Xiao</name>
+    </author>
+    <author>
+      <name>Jianhong Tu</name>
+    </author>
+    <author>
+      <name>Chuhang Zou</name>
+    </author>
+    <author>
+      <name>Yuxin Zuo</name>
+    </author>
+    <author>
+      <name>Zhi Li</name>
+    </author>
+    <author>
+      <name>Peng Wang</name>
+    </author>
+    <author>
+      <name>Bowen Yu</name>
+    </author>
+    <author>
+      <name>Fei Huang</name>
+    </author>
+    <author>
+      <name>Junyang Lin</name>
+    </author>
+    <author>
+      <name>Zuozhu Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.02907v2</id>
+    <title>NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild</title>
+    <updated>2025-02-05T18:56:51Z</updated>
+    <link href="https://arxiv.org/abs/2410.02907v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.02907v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce NNetNav, a method for unsupervised interaction with websites that generates synthetic demonstrations for training browser agents. Given any website, NNetNav produces these demonstrations by retroactively labeling action sequences from an exploration policy. Most work on training browser agents has relied on expensive human supervision, and the limited prior work on such interaction-based techniques has failed to provide effective search through the exponentially large space of exploration. In contrast, NNetNav exploits the hierarchical structure of language instructions to make this search more tractable: Complex instructions are typically decomposable into simpler sub-tasks, allowing NNetNav to automatically prune interaction episodes when an intermediate trajectory cannot be annotated with a meaningful sub-task. \texttt{LLama-3.1-8b} finetuned on 10k NNetNav self-generated demonstrations obtains over 16\% success rate on WebArena, and 35\% on WebVoyager, an improvement of 15pts and 31pts respectively over zero-shot \texttt{LLama-3.1-8b}, outperforming zero-shot GPT-4 and reaching the state-of-the-art among unsupervised methods, for both benchmarks.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-03T18:56:51Z</published>
+    <arxiv:comment>Code, Data and Models available at https://www.nnetnav.dev</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Shikhar Murty</name>
+    </author>
+    <author>
+      <name>Hao Zhu</name>
+    </author>
+    <author>
+      <name>Dzmitry Bahdanau</name>
+    </author>
+    <author>
+      <name>Christopher D. Manning</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.11462v1</id>
+    <title>Escaping the Context Bottleneck: Active Context Curation for LLM Agents via Reinforcement Learning</title>
+    <updated>2026-04-13T13:39:17Z</updated>
+    <link href="https://arxiv.org/abs/2604.11462v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.11462v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) struggle with long-horizon tasks due to the "context bottleneck" and the "lost-in-the-middle" phenomenon, where accumulated noise from verbose environments degrades reasoning over multi-turn interactions. To address this issue, we introduce a symbiotic framework that decouples context management from task execution. Our architecture pairs a lightweight, specialized policy model, ContextCurator, with a powerful frozen foundation model, TaskExecutor. Trained via reinforcement learning, ContextCurator actively reduces information entropy in the working memory. It aggressively prunes environmental noise while preserving reasoning anchors, that is, sparse data points that are critical for future deductions. On WebArena, our framework improves the success rate of Gemini-3.0-flash from 36.4% to 41.2% while reducing token consumption by 8.8% (from 47.4K to 43.3K). On DeepSearch, it achieves a 57.1% success rate, compared with 53.9%, while reducing token consumption by a factor of 8. Remarkably, a 7B ContextCurator matches the context management performance of GPT-4o, providing a scalable and computationally efficient paradigm for autonomous long-horizon agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-13T13:39:17Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Xiaozhe Li</name>
+    </author>
+    <author>
+      <name>Tianyi Lyu</name>
+    </author>
+    <author>
+      <name>Yizhao Yang</name>
+    </author>
+    <author>
+      <name>Liang Shan</name>
+    </author>
+    <author>
+      <name>Siyi Yang</name>
+    </author>
+    <author>
+      <name>Ligao Zhang</name>
+    </author>
+    <author>
+      <name>Zhuoyi Huang</name>
+    </author>
+    <author>
+      <name>Qingwen Liu</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.12485v3</id>
+    <title>R2D2: Remembering, Replaying and Dynamic Decision Making with a Reflective Agentic Memory</title>
+    <updated>2025-07-22T04:14:16Z</updated>
+    <link href="https://arxiv.org/abs/2501.12485v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.12485v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The proliferation of web agents necessitates advanced navigation and interaction strategies within complex web environments. Current models often struggle with efficient navigation and action execution due to limited visibility and understanding of web structures. Our proposed R2D2 framework addresses these challenges by integrating two paradigms: Remember and Reflect. The Remember paradigm uses a replay buffer that aids agents in reconstructing the web environment dynamically, thus enabling the formulation of a detailed "map" of previously visited pages. This helps in reducing navigational errors and optimizing the decision-making process during web interactions. Conversely, the Reflect paradigm allows agents to learn from past mistakes by providing a mechanism for error analysis and strategy refinement, enhancing overall task performance. We evaluate R2D2 using the WebArena benchmark, demonstrating substantial improvements over existing methods, including a 50% reduction in navigation errors and a threefold increase in task completion rates. Our findings suggest that a combination of memory-enhanced navigation and reflective learning promisingly advances the capabilities of web agents, potentially benefiting various applications such as automated customer service and personal digital assistants.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-21T20:21:58Z</published>
+    <arxiv:comment>ACL 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tenghao Huang</name>
+    </author>
+    <author>
+      <name>Kinjal Basu</name>
+    </author>
+    <author>
+      <name>Ibrahim Abdelaziz</name>
+    </author>
+    <author>
+      <name>Pavan Kapanipathi</name>
+    </author>
+    <author>
+      <name>Jonathan May</name>
+    </author>
+    <author>
+      <name>Muhao Chen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.18510v4</id>
+    <title>Just-In-Time Reinforcement Learning: Continual Learning in LLM Agents Without Gradient Updates</title>
+    <updated>2026-09-27T12:45:17Z</updated>
+    <link href="https://arxiv.org/abs/2601.18510v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.18510v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While Large Language Model (LLM) agents excel at general tasks, they inherently struggle with continual adaptation due to the frozen weights after deployment. Conventional reinforcement learning (RL) offers a solution but incurs prohibitive computational costs and the risk of catastrophic forgetting. We introduce Just-In-Time Reinforcement Learning (JitRL), a training-free framework that enables test-time policy optimization without any gradient updates. JitRL maintains a dynamic, non-parametric memory of experiences and retrieves relevant trajectories to estimate action advantages on-the-fly. These estimates are then used to directly modulate the LLM's output logits. We theoretically prove that this additive update rule is the exact closed-form solution to the KL-constrained policy optimization objective. Extensive experiments on WebArena and Jericho demonstrate that JitRL establishes a new state-of-the-art among training-free methods. Crucially, JitRL outperforms the performance of computationally expensive fine-tuning methods (e.g., WebRL) while reducing monetary costs by over 30 times, offering a scalable path for continual learning agents. The code is available at https://github.com/liushiliushi/JitRL.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-26T14:16:51Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yibo Li</name>
+    </author>
+    <author>
+      <name>Zijie Lin</name>
+    </author>
+    <author>
+      <name>Ailin Deng</name>
+    </author>
+    <author>
+      <name>Xuan Zhang</name>
+    </author>
+    <author>
+      <name>Yufei He</name>
+    </author>
+    <author>
+      <name>Shuo Ji</name>
+    </author>
+    <author>
+      <name>Tri Cao</name>
+    </author>
+    <author>
+      <name>Bryan Hooi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.15004v2</id>
+    <title>ScribeAgent: Towards Specialized Web Agents Using Production-Scale Workflow Data</title>
+    <updated>2024-12-05T02:00:07Z</updated>
+    <link href="https://arxiv.org/abs/2411.15004v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.15004v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Model (LLM) agents are rapidly improving to handle increasingly complex web-based tasks. Most of these agents rely on general-purpose, proprietary models like GPT-4 and focus on designing better prompts to improve their planning abilities. However, general-purpose LLMs are not specifically trained to understand specialized web contexts such as HTML, and they often struggle with long-horizon planning. We explore an alternative approach that fine-tunes open-source LLMs using production-scale workflow data collected from over 250 domains corresponding to 6 billion tokens. This simple yet effective approach shows substantial gains over prompting-based agents on existing benchmarks -- ScribeAgent achieves state-of-the-art direct generation performance on Mind2Web and improves the task success rate by 7.3% over the previous best text-only web agents on WebArena. We further perform detailed ablation studies on various fine-tuning design choices and provide insights into LLM selection, training recipes, context window optimization, and effect of dataset sizes.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-22T15:26:23Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Junhong Shen</name>
+    </author>
+    <author>
+      <name>Atishay Jain</name>
+    </author>
+    <author>
+      <name>Zedian Xiao</name>
+    </author>
+    <author>
+      <name>Ishan Amlekar</name>
+    </author>
+    <author>
+      <name>Mouad Hadji</name>
+    </author>
+    <author>
+      <name>Aaron Podolny</name>
+    </author>
+    <author>
+      <name>Ameet Talwalkar</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.23610v3</id>
+    <title>Environment Maps: Structured Environmental Representations for Long-Horizon Agents</title>
+    <updated>2026-03-27T03:53:46Z</updated>
+    <link href="https://arxiv.org/abs/2603.23610v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.23610v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Although large language models (LLMs) have advanced rapidly, robust automation of complex software workflows remains an open problem. In long-horizon settings, agents frequently suffer from cascading errors and environmental stochasticity; a single misstep in a dynamic interface can lead to task failure, resulting in hallucinations or trial-and-error. This paper introduces $\textit{Environment Maps}$: a persistent, agent-agnostic representation that mitigates these failures by consolidating heterogeneous evidence, such as screen recordings and execution traces, into a structured graph. The representation consists of four core components: (1) Contexts (abstracted locations), (2) Actions (parameterized affordances), (3) Workflows (observed trajectories), and (4) Tacit Knowledge (domain definitions and reusable procedures). We evaluate this framework on the WebArena benchmark across five domains. Agents equipped with environment maps achieve a 28.2% success rate, nearly doubling the performance of baselines limited to session-bound context (14.2%) and outperforming agents that have access to the raw trajectory data used to generate the environment maps (23.3%). By providing a structured interface between the model and the environment, Environment Maps establish a persistent foundation for long-horizon planning that is human-interpretable, editable, and incrementally refinable.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-24T18:00:56Z</published>
+    <arxiv:comment>9 pages, 5 figures, accepted to ICLR 2026 the 2nd Workshop on World Models; updated formatting issue</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Yenchia Feng</name>
+    </author>
+    <author>
+      <name>Chirag Sharma</name>
+    </author>
+    <author>
+      <name>Karime Maamari</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.21362v3</id>
+    <title>AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning</title>
+    <updated>2026-05-10T14:58:22Z</updated>
+    <link href="https://arxiv.org/abs/2603.21362v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.21362v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Evaluating LLM agent trajectories is fundamentally task-specific: a code-debugging agent should be judged on Correctness and Error Handling, not on Fluency or Safety. Yet the dominant paradigm -- LLM-as-Judge with a fixed rubric -- applies the same static dimensions regardless of task, producing systematic mis-evaluation. We present AdaRubric, a framework that (i) adaptively generates task-specific evaluation rubrics from task descriptions via LLM, (ii) evaluates agent trajectories step-by-step with confidence-weighted, per-dimension scoring, and (iii) produces dense reward signals for preference learning. Three composable filtering strategies, including the novel DimensionAwareFilter that provably prevents dimension-level quality masking, yield high-quality DPO preference pairs. On WebArena, ToolBench, and AgentBench, AdaRubric achieves Pearson r = 0.79 human correlation (+0.15 over the strongest baseline), with strong reliability (Krippendorff's alpha = 0.83). DPO models trained on AdaRubric-generated pairs improve task success by +6.8-8.5% over the best baseline. AdaRubric also generalises zero-shot to unseen domains (SWE-bench) and extends to multimodal agents (VisualWebArena, OSWorld) without modification. Our code is available at: github.com/alphadl/AdaRubrics</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-22T18:47:34Z</published>
+    <arxiv:comment>KnowFM @ ACL 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Liang Ding</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.16334v4</id>
+    <title>Devil's Advocate: Anticipatory Reflection for LLM Agents</title>
+    <updated>2024-06-20T19:41:48Z</updated>
+    <link href="https://arxiv.org/abs/2405.16334v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.16334v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this work, we introduce a novel approach that equips LLM agents with introspection, enhancing consistency and adaptability in solving complex tasks. Our approach prompts LLM agents to decompose a given task into manageable subtasks (i.e., to make a plan), and to continuously introspect upon the suitability and results of their actions. %; and when necessary, to explore ``the road not taken.'' We implement a three-fold introspective intervention: 1) anticipatory reflection on potential failures and alternative remedy before action execution, 2) post-action alignment with subtask objectives and backtracking with remedy to ensure utmost effort in plan execution, and 3) comprehensive review upon plan completion for future strategy refinement. By deploying and experimenting with this methodology -- a zero-shot approach -- within WebArena for practical tasks in web environments, our agent demonstrates superior performance with a success rate of 23.5% over existing zero-shot methods by 3.5%. The experimental results suggest that our introspection-driven approach not only enhances the agent's ability to navigate unanticipated challenges through a robust mechanism of plan execution, but also improves efficiency by reducing the number of trials and plan revisions by 45% needed to achieve a task.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-25T19:20:15Z</published>
+    <arxiv:comment>13 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Haoyu Wang</name>
+    </author>
+    <author>
+      <name>Tao Li</name>
+    </author>
+    <author>
+      <name>Zhiwei Deng</name>
+    </author>
+    <author>
+      <name>Dan Roth</name>
+    </author>
+    <author>
+      <name>Yang Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.24167v1</id>
+    <title>Falsifiable Commitment Planning for Self-Correcting Web Agents</title>
+    <updated>2026-07-27T08:48:01Z</updated>
+    <link href="https://arxiv.org/abs/2607.24167v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.24167v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Long-horizon web agents often go off track before final failure: a trajectory can remain locally plausible even after the current state, reused skill, or plan assumption no longer supports the user instruction. Existing agents can plan, reflect, or reuse experience, but their plans rarely specify the evidence under which an active step should still be trusted. We propose FCPAgent, a falsifiable commitment planning framework for robust long-horizon web agents. FCPAgent represents each plan step as a Falsifiable Commitment Unit (FCU): a subgoal grounded in a reusable skill, together with confirming evidence, falsifying evidence, and a confidence score. Execution is organized as a plan-test-repair loop. The hybrid commitment testing module checks candidate actions before they modify the browser and checks observations after execution; for efficiency, it combines lightweight evidence matching with LLM-based diagnostic verification. When evidence falsifies a commitment, scope-aware repair localizes the contradiction to the execution, skill, or planning level and revises the smallest adequate part. On WebArena, FCPAgent achieves a 13.8% relative improvement in average success over the strongest baseline, with especially large gains on long-horizon tasks.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-27T08:48:01Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Guangyi Liu</name>
+    </author>
+    <author>
+      <name>Huan Zhao</name>
+    </author>
+    <author>
+      <name>Quanming Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.04168v1</id>
+    <title>Agentic Cognitive Depth: Operational Criteria for Evaluating LLM Agents</title>
+    <updated>2026-10-03T00:19:23Z</updated>
+    <link href="https://arxiv.org/abs/2610.04168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.04168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Agentic large language model (LLM) systems are commonly implemented as an LLM in a loop with Planning, Memory, Tools, and Control Flow. This application-focused view connects agentic LLM research with deployable systems and leaves open how such systems should be evaluated beyond end-to-end task success. Building on this view, we define agentic cognitive depth as a trajectory-level profile across five operational criteria. The profile contains context sensitivity ($C$), temporal continuity ($T$), multimodal coordination ($M$), adaptive interaction ($A$), and metacognitive monitoring ($Mc$). The first four criteria measure how well Control Flow, Memory, Tools, and Planning are used across a trajectory. The fifth measures whether the system monitors and regulates the full run. For each criterion, we give operational proxies and a perturbation procedure, then connect the profile to the agent's world model. We provide the structure needed to extend benchmarks such as GAIA, SWE-bench, WebArena, and TRIP-Bench with per-criterion diagnostics. Symbolic verifiers, structured memory, planner coupling, and tool constraints provide practical ways to build and test these capacities.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-03T00:19:23Z</published>
+    <arxiv:comment>The 5th International Conference on Human and Artificial Rationalities</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Nijesh Upreti</name>
+    </author>
+    <author>
+      <name>Chris Sypherd</name>
+    </author>
+    <author>
+      <name>Vaishak Belle</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.07134v1</id>
+    <title>Region4Web: Rethinking Observation Space Granularity for Web Agents</title>
+    <updated>2026-05-08T02:11:23Z</updated>
+    <link href="https://arxiv.org/abs/2605.07134v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.07134v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents perceive web pages through an observation space, yet its granularity has remained an underexamined design choice. Existing work treats observation at the same element-level granularity as the action space, leaving the page's functional organization implicit and forcing the agent to infer it from element-level signals at every step. We argue observation should instead operate at the granularity of functional regions, parts of the page that each serve a distinct purpose. We propose Region4Web, a framework that reorganizes the AXTree into functional regions through hierarchical decomposition and semantic abstraction, exposing the page's functional organization as the basis for page state understanding. Moreover, we propose PageDigest, a web-specific inference pipeline that delivers this region-level observation to the actor agent as a compact per-page digest that persists across steps. On the WebArena benchmark, PageDigest substantially reduces observation length while improving overall task success rate across diverse backbone large language models (LLMs) and established agent methods, regardless of backbone capacity. These results show that operating at the granularity of functional regions delivers a more compact and informative basis for the actor agent than element-level processing alone.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-08T02:11:23Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Donguk Kwon</name>
+    </author>
+    <author>
+      <name>Dongha Lee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.14083v1</id>
+    <title>Plan-MCTS: Plan Exploration for Action Exploitation in Web Navigation</title>
+    <updated>2026-02-15T10:24:45Z</updated>
+    <link href="https://arxiv.org/abs/2602.14083v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.14083v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) have empowered autonomous agents to handle complex web navigation tasks. While recent studies integrate tree search to enhance long-horizon reasoning, applying these algorithms in web navigation faces two critical challenges: sparse valid paths that lead to inefficient exploration, and a noisy context that dilutes accurate state perception. To address this, we introduce Plan-MCTS, a framework that reformulates web navigation by shifting exploration to a semantic Plan Space. By decoupling strategic planning from execution grounding, it transforms sparse action space into a Dense Plan Tree for efficient exploration, and distills noisy contexts into an Abstracted Semantic History for precise state awareness. To ensure efficiency and robustness, Plan-MCTS incorporates a Dual-Gating Reward to strictly validate both physical executability and strategic alignment and Structural Refinement for on-policy repair of failed subplans. Extensive experiments on WebArena demonstrate that Plan-MCTS achieves state-of-the-art performance, surpassing current approaches with higher task effectiveness and search efficiency.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-15T10:24:45Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Weiming Zhang</name>
+    </author>
+    <author>
+      <name>Jihong Wang</name>
+    </author>
+    <author>
+      <name>Jiamu Zhou</name>
+    </author>
+    <author>
+      <name>Qingyao Li</name>
+    </author>
+    <author>
+      <name>Xinbei Ma</name>
+    </author>
+    <author>
+      <name>Congmin Zheng</name>
+    </author>
+    <author>
+      <name>Xingyu Lou</name>
+    </author>
+    <author>
+      <name>Weiwen Liu</name>
+    </author>
+    <author>
+      <name>Zhuosheng Zhang</name>
+    </author>
+    <author>
+      <name>Jun Wang</name>
+    </author>
+    <author>
+      <name>Yong Yu</name>
+    </author>
+    <author>
+      <name>Weinan Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.06821v2</id>
+    <title>Inducing Programmatic Skills for Agentic Tasks</title>
+    <updated>2025-08-29T15:46:04Z</updated>
+    <link href="https://arxiv.org/abs/2504.06821v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.06821v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>To succeed in common digital tasks such as web navigation, agents must carry out a variety of specialized tasks such as searching for products or planning a travel route. To tackle these tasks, agents can bootstrap themselves by learning task-specific skills online through interaction with the web environment. In this work, we demonstrate that programs are an effective representation for skills. We propose agent skill induction (ASI), which allows agents to adapt themselves by inducing, verifying, and utilizing program-based skills on the fly. We start with an evaluation on the WebArena agent benchmark and show that ASI outperforms the static baseline agent and its text-skill counterpart by 23.5% and 11.3% in success rate, mainly thanks to the programmatic verification guarantee during the induction phase. ASI also improves efficiency by reducing 10.7-15.3% of the steps over baselines, by composing primitive actions (e.g., click) into higher-level skills (e.g., search product). We then highlight the efficacy of ASI in remaining efficient and accurate under scaled-up web activities. Finally, we examine the generalizability of induced skills when transferring between websites, and find that ASI can effectively reuse common skills, while also updating incompatible skills to versatile website changes.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-09T12:25:37Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Zora Zhiruo Wang</name>
+    </author>
+    <author>
+      <name>Apurva Gandhi</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+    <author>
+      <name>Daniel Fried</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.01524v1</id>
+    <title>WALT: Web Agents that Learn Tools</title>
+    <updated>2025-10-01T23:41:47Z</updated>
+    <link href="https://arxiv.org/abs/2510.01524v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.01524v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents promise to automate complex browser tasks, but current methods remain brittle -- relying on step-by-step UI interactions and heavy LLM reasoning that break under dynamic layouts and long horizons. Humans, by contrast, exploit website-provided functionality through high-level operations like search, filter, and sort. We introduce WALT (Web Agents that Learn Tools), a framework that reverse-engineers latent website functionality into reusable invocable tools. Rather than hypothesizing ad-hoc skills, WALT exposes robust implementations of automations already designed into websites -- spanning discovery (search, filter, sort), communication (post, comment, upvote), and content management (create, edit, delete). Tools abstract away low-level execution: instead of reasoning about how to click and type, agents simply call search(query) or create(listing). This shifts the computational burden from fragile step-by-step reasoning to reliable tool invocation. On VisualWebArena and WebArena, WALT achieves higher success with fewer steps and less LLM-dependent reasoning, establishing a robust and generalizable paradigm for browser automation.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-01T23:41:47Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Viraj Prabhu</name>
+    </author>
+    <author>
+      <name>Yutong Dai</name>
+    </author>
+    <author>
+      <name>Matthew Fernandez</name>
+    </author>
+    <author>
+      <name>Jing Gu</name>
+    </author>
+    <author>
+      <name>Krithika Ramakrishnan</name>
+    </author>
+    <author>
+      <name>Yanqi Luo</name>
+    </author>
+    <author>
+      <name>Silvio Savarese</name>
+    </author>
+    <author>
+      <name>Caiming Xiong</name>
+    </author>
+    <author>
+      <name>Junnan Li</name>
+    </author>
+    <author>
+      <name>Zeyuan Chen</name>
+    </author>
+    <author>
+      <name>Ran Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.29927v1</id>
+    <title>Does The Way You Plan Matter? An Empirical Study of Planning Representations for LLM Web Agents</title>
+    <updated>2026-05-28T13:39:49Z</updated>
+    <link href="https://arxiv.org/abs/2605.29927v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.29927v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Despite recent advances, LLM-based web agents still struggle with limited exploration, omission of critical steps, and sensitivity to task constraints. Prior work suggests that many of these failures stem from weaknesses in planning, yet the impact of alternative natural language plan representation remains unexplored. To address this, we introduce PlanAhead, a static planner-executor framework that evaluates the impact of plan representation in agent performance. We first automatically categorize WebArena tasks into 3 difficulty levels, enabling consistent difficulty grading without human annotation. Then we systematically evaluate 4 different plan representations on the tasks categorized as hard: sequential subgoals, narrative, pseudocode, and checklist; across different families of multimodal LLM powered agents (OpenAI, Alibaba, and Google). To account for stochastic variability, we introduce two novel evaluation metrics: Achievement Rate (AR) and Solved-Task Consistency (STC). Our results show that both, the plan formulation and the underlying LLM generating the plan, significantly influence web-agent robustness and task success.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-28T13:39:49Z</published>
+    <arxiv:comment>Extended version of paper submitted to EMNLP, waiting for acceptance</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Alejandra Zambrano</name>
+    </author>
+    <author>
+      <name>Sara Vera Marjanovic</name>
+    </author>
+    <author>
+      <name>Imene Kerboua</name>
+    </author>
+    <author>
+      <name>Xing Han Lù</name>
+    </author>
+    <author>
+      <name>Leila Kosseim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.15017v2</id>
+    <title>Are Online Skill and Memory Modules Always Worth Their Tokens? A Budget-Constrained Study of Web Agents</title>
+    <updated>2026-08-30T17:49:13Z</updated>
+    <link href="https://arxiv.org/abs/2606.15017v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.15017v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Online web agents often augment a base actor with memory, workflow, or skill modules. These modules can improve performance, but they also consume test-time tokens, a cost rarely reported alongside the actor's inference cost. We study online augmentation, where this overhead is paid on every task, and re-evaluate its benefits under a fixed total inference budget. We compare AWM, ASI, and ReasoningBank with a token-matched vanilla baseline that uses the same budget for additional actor steps. Across four WebArena domains and three models, Gemini 3 Flash, GPT-5.4-mini, and Qwen 3.6-27B, the vanilla baseline matches or surpasses all three augmentation methods in aggregate success rate while often using fewer total tokens. We observe a similar trend on WorkArena-L1 with Qwen 3.6-27B, indicating that the effect extends to enterprise knowledge-work tasks. Our results suggest that skills and workflow memory can be useful in specific domains, but their apparent gains often vanish against a budget-matched actor. We further show that run-to-run variance materially affects outcomes and should be reported as a core evaluation criterion for online web agents.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-12T23:30:14Z</published>
+    <arxiv:comment>Accepted to EMNLP 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Sina Hajimiri</name>
+    </author>
+    <author>
+      <name>Masih Aminbeidokhti</name>
+    </author>
+    <author>
+      <name>Jose Dolz</name>
+    </author>
+    <author>
+      <name>Ismail Ben Ayed</name>
+    </author>
+    <author>
+      <name>Issam H. Laradji</name>
+    </author>
+    <author>
+      <name>Spandana Gella</name>
+    </author>
+    <author>
+      <name>Nicolas Gontier</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.21240v1</id>
+    <title>APEX: Autonomous Policy Exploration for Self-Evolving LLM Agents</title>
+    <updated>2026-05-20T14:29:27Z</updated>
+    <link href="https://arxiv.org/abs/2605.21240v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.21240v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LLM agents have shown strong performance across a wide range of complex tasks, including interactive environments that require long-horizon decision making. But these agents cannot learn on the fly at test time. Self-evolving agents address this by accumulating memory and reflection across episodes rather than requiring model-weight updates. However, these agents often suffer from exploration collapse: as memory grows, behavior concentrates around familiar high-reward routines, reducing the chance of discovering better alternatives. To address this problem, we propose Autonomous Policy EXploration (APEX), which builds and maintains an explicit strategy space through a strategy map-a directed acyclic graph of milestones with prerequisite dependency edges. In APEX, Fork Discovery expands the map with evidence-grounded unexplored directions, while Policy Selection balances exploration and exploitation during planning. Evaluated on nine Jericho text-adventure games and WebArena, a realistic web interaction benchmark, APEX outperforms all baselines. Extensive ablations validate each component's contribution and demonstrate robustness across diverse settings, demonstrating APEX's effectiveness for sustained exploration in self-evolving agents.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-20T14:29:27Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yibo Li</name>
+    </author>
+    <author>
+      <name>Jiashuo Yang</name>
+    </author>
+    <author>
+      <name>Zhi Zheng</name>
+    </author>
+    <author>
+      <name>Zhiyuan Hu</name>
+    </author>
+    <author>
+      <name>Yuan Sui</name>
+    </author>
+    <author>
+      <name>Shizun Wang</name>
+    </author>
+    <author>
+      <name>Yufei He</name>
+    </author>
+    <author>
+      <name>Bryan Hooi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.07776v1</id>
+    <title>Structured Distillation of Web Agent Capabilities Enables Generalization</title>
+    <updated>2026-04-09T04:04:15Z</updated>
+    <link href="https://arxiv.org/abs/2604.07776v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.07776v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Frontier LLMs can navigate complex websites, but their cost and reliance on third-party APIs make local deployment impractical. We introduce Agent-as-Annotators, a framework that structures synthetic trajectory generation for web agents by analogy to human annotation roles, replacing the Task Designer, Annotator, and Supervisor with modular LLM components. Using Gemini 3 Pro as teacher, we generate 3,000 trajectories across six web environments and fine-tune a 9B-parameter student with pure supervised learning on the 2,322 that pass quality filtering. The resulting model achieves 41.5% on WebArena, surpassing closed-source models such as Claude 3.5 Sonnet (36.0%) and GPT-4o (31.5%) under the same evaluation protocol, and nearly doubling the previous best open-weight result (Go-Browse, 21.7%). Capabilities transfer to unseen environments, with an 18.2 percentage point gain on WorkArena L1 (an enterprise platform never seen during training) and consistent improvements across three additional benchmarks. Ablations confirm that each pipeline component contributes meaningfully, with Judge filtering, evaluation hints, and reasoning traces each accounting for measurable gains. These results demonstrate that structured trajectory synthesis from a single frontier teacher is sufficient to produce competitive, locally deployable web agents. Project page: https://agent-as-annotators.github.io</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-09T04:04:15Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Xing Han Lù</name>
+    </author>
+    <author>
+      <name>Siva Reddy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.19838v2</id>
+    <title>Branch-and-Browse: Efficient and Controllable Web Exploration with Tree-Structured Reasoning and Action Memory</title>
+    <updated>2026-06-16T02:29:48Z</updated>
+    <link href="https://arxiv.org/abs/2510.19838v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.19838v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous web agents powered by large language models (LLMs) show strong potential for performing goal-oriented tasks such as information retrieval, report generation, and online transactions. These agents mark a key step toward practical embodied reasoning in open web environments. However, existing approaches remain limited in reasoning depth and efficiency: vanilla linear methods fail at multi-step reasoning and lack effective backtracking, while other search strategies are coarse-grained and computationally costly. We introduce Branch-and-Browse, a fine-grained web agent framework that unifies structured reasoning-acting, contextual memory, and efficient execution. It (i) employs explicit subtask management with tree-structured exploration for controllable multi-branch reasoning, (ii) bootstraps exploration through efficient web state replay with background reasoning, and (iii) leverages a page action memory to share explored actions within and across sessions. On the WebArena benchmark, Branch-and-Browse achieves a task success rate of 35.8\% and reduces execution time by up to 40.4\% relative to state-of-the-art methods. These results demonstrate that Branch-and-Browse is a reliable and efficient framework for LLM-based web agents.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-18T00:45:37Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shiqi He</name>
+    </author>
+    <author>
+      <name>Yue Cui</name>
+    </author>
+    <author>
+      <name>Xinyu Ma</name>
+    </author>
+    <author>
+      <name>Yaliang Li</name>
+    </author>
+    <author>
+      <name>Bolin Ding</name>
+    </author>
+    <author>
+      <name>Mosharaf Chowdhury</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.16464v3</id>
+    <title>Beyond Browsing: API-Based Web Agents</title>
+    <updated>2025-06-16T22:23:37Z</updated>
+    <link href="https://arxiv.org/abs/2410.16464v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.16464v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web browsers are a portal to the internet, where much of human activity is undertaken. Thus, there has been significant research work in AI agents that interact with the internet through web browsing. However, there is also another interface designed specifically for machine interaction with online content: application programming interfaces (APIs). In this paper we ask -- what if we were to take tasks traditionally tackled by Browsing Agents, and give AI agents access to APIs? To do so, we propose two varieties of agents: (1) an API-calling agent that attempts to perform online tasks through APIs only, similar to traditional coding agents, and (2) a Hybrid Agent that can interact with online data through both web browsing and APIs. In experiments on WebArena, a widely-used and realistic benchmark for web navigation tasks, we find that API-Based Agents outperform web Browsing Agents. Hybrid Agents out-perform both others nearly uniformly across tasks, resulting in a more than 24.0% absolute improvement over web browsing alone, achieving a success rate of 38.9%, the SOTA performance among task-agnostic agents. These results strongly suggest that when APIs are available, they present an attractive alternative to relying on web browsing alone.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-21T19:46:06Z</published>
+    <arxiv:comment>20 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yueqi Song</name>
+    </author>
+    <author>
+      <name>Frank Xu</name>
+    </author>
+    <author>
+      <name>Shuyan Zhou</name>
+    </author>
+    <author>
+      <name>Graham Neubig</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.14790v1</id>
+    <title>CI4A: Semantic Component Interfaces for Agents Empowering Web Automation</title>
+    <updated>2026-01-21T09:14:04Z</updated>
+    <link href="https://arxiv.org/abs/2601.14790v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.14790v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>While Large Language Models demonstrate remarkable proficiency in high-level semantic planning, they remain limited in handling fine-grained, low-level web component manipulations. To address this limitation, extensive research has focused on enhancing model grounding capabilities through techniques such as Reinforcement Learning. However, rather than compelling agents to adapt to human-centric interfaces, we propose constructing interaction interfaces specifically optimized for agents. This paper introduces Component Interface for Agent (CI4A), a semantic encapsulation mechanism that abstracts the complex interaction logic of UI components into a set of unified tool primitives accessible to agents. We implemented CI4A within Ant Design, an industrial-grade front-end framework, covering 23 categories of commonly used UI components. Furthermore, we developed a hybrid agent featuring an action space that dynamically updates according to the page state, enabling flexible invocation of available CI4A tools. Leveraging the CI4A-integrated Ant Design, we refactored and upgraded the WebArena benchmark to evaluate existing SoTA methods. Experimental results demonstrate that the CI4A-based agent significantly outperforms existing approaches, achieving a new SoTA task success rate of 86.3%, alongside substantial improvements in execution efficiency.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-21T09:14:04Z</published>
+    <arxiv:comment>9 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zhi Qiu</name>
+    </author>
+    <author>
+      <name>Jiazheng Sun</name>
+    </author>
+    <author>
+      <name>Chenxiao Xia</name>
+    </author>
+    <author>
+      <name>Jun Zheng</name>
+    </author>
+    <author>
+      <name>Xin Peng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.11892v2</id>
+    <title>R-WoM: Retrieval-augmented World Model For Computer-use Agents</title>
+    <updated>2026-03-09T15:25:16Z</updated>
+    <link href="https://arxiv.org/abs/2510.11892v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.11892v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large Language Models (LLMs) can serve as world models to enhance agent decision-making in digital environments by simulating future states and predicting action outcomes, potentially eliminating costly trial-and-error exploration. However, this capability is fundamentally limited by LLMs' tendency toward hallucination and their reliance on static training knowledge, which can lead to compounding errors that inhibit long-horizon simulations. To systematically investigate whether LLMs are appropriate for world modeling, we probe two core capabilities of world models--future state prediction and reward estimation--through three tasks: next-state identification, full-procedure planning alignment, and milestone transition recognition. Our analysis shows that while LLMs effectively capture immediate next states and identify meaningful state transitions, their performance rapidly degrades in full-procedure planning. This highlights LLMs' limitations in reliably modeling environment dynamics over long horizons. To address these limitations, we propose the Retrieval-augmented World Model (R-WoM), which grounds LLM simulations by incorporating factual, up-to-date knowledge retrieved from external tutorials. Experiments show that R-WoM achieves relative improvements of up to 23.4% and 16.3% on the subsets of OSWorld and Webarena compared to baselines, with particular advantage in longer-horizon simulations.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-13T19:52:04Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Kai Mei</name>
+    </author>
+    <author>
+      <name>Jiang Guo</name>
+    </author>
+    <author>
+      <name>Shuaichen Chang</name>
+    </author>
+    <author>
+      <name>Mingwen Dong</name>
+    </author>
+    <author>
+      <name>Dongkyu Lee</name>
+    </author>
+    <author>
+      <name>Xing Niu</name>
+    </author>
+    <author>
+      <name>Jiarong Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.20291v2</id>
+    <title>Weasel: Out-of-Domain Generalization for Web Agents via Importance-Diversity Data Selection</title>
+    <updated>2026-05-26T02:53:26Z</updated>
+    <link href="https://arxiv.org/abs/2605.20291v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.20291v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) have enabled web agents that follow natural language goals through multi-step browser interactions. However, agents fine-tuned on specific trajectories and domain often struggle to generalize out of domain, and offline training can be compute-inefficient due to noisy, redundant trajectories and long accessibility-tree (AXTree) states. To address both issues, we propose Weasel, a trajectory selection method for offline training of web agents. Weasel selects a fixed-budget subset of trajectory steps by optimizing an objective that balances unary importance with pairwise diversity over states, websites, and interaction patterns, solving efficiently with a greedy algorithm. We further improve efficiency with target-centered AXTree pruning that keeps only content around the ground-truth action target, and we mitigate style mismatch for reasoning-native models by replacing expert traces with model-generated, style-consistent rationales. Across AgentTrek and NNetNav training datasets, evaluations in WebArena, WorkArena, and MiniWob, and experiments with Qwen2.5-7B, Gemma3-4B, and Qwen3-8B, Weasel improves out-of-domain performance while reducing training cost, producing roughly 9.7-12.5$\times$ training speedups over standard fine-tuning. We make the code available at https://github.com/fatemehpesaran310/weasel.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-19T09:19:01Z</published>
+    <arxiv:comment>ICML 2026. Code is released at https://github.com/fatemehpesaran310/weasel</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Fatemeh Pesaran Zadeh</name>
+    </author>
+    <author>
+      <name>Seyeon Choi</name>
+    </author>
+    <author>
+      <name>Xing Han Lù</name>
+    </author>
+    <author>
+      <name>Siva Reddy</name>
+    </author>
+    <author>
+      <name>Gunhee Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.34321v1</id>
+    <title>One Rollout Is All You Get: Fully Test-Time Adaptation for GUI Agents</title>
+    <updated>2026-09-28T05:00:45Z</updated>
+    <link href="https://arxiv.org/abs/2609.34321v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.34321v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>GUI agents are deployed with frozen weights and discard everything they experience on the job. Existing ways to update an agent's weights assume something deployment withholds: ground truth, rollouts beyond the single attempt (retries, samples, practice runs), or a learning phase other than deployment. Because GUI actions can be irreversible, a deployed agent gets one attempt per task occurrence, in arrival order, and every attempt counts. No ground truth is available at any point. We define fully test-time adaptation for GUI agents by these constraints and pair it with a minimal weight-space method, SOLO. Auxiliary models read each episode: a judge selects the episodes it deems successful, and a proposer-verifier pair relabels a failed episode's prefix with the subtask that prefix completed. Admitted episodes enter a short sliding window, and each admission updates a small adapter by top-K self-distillation on the agent's own predictions, provided the window holds a judged success. On recurring task streams built from WebArena, VisualWebArena and MobileWorld, SOLO improves on the frozen agent with both UI-TARS-7B and Qwen3-VL-8B, by three to six points of success rate, and exceeds two in-setting memory methods on the web streams.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-28T05:00:45Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ziqiang Wang</name>
+    </author>
+    <author>
+      <name>Li Gu</name>
+    </author>
+    <author>
+      <name>Zhixiang Chi</name>
+    </author>
+    <author>
+      <name>Linlian Jiang</name>
+    </author>
+    <author>
+      <name>Zihuan Jiang</name>
+    </author>
+    <author>
+      <name>Linqiang Guo</name>
+    </author>
+    <author>
+      <name>Siobhan Reid</name>
+    </author>
+    <author>
+      <name>Zhi Liu</name>
+    </author>
+    <author>
+      <name>Yang Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.12429v1</id>
+    <title>SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents</title>
+    <updated>2026-08-12T12:03:20Z</updated>
+    <link href="https://arxiv.org/abs/2608.12429v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.12429v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents often struggle to generalize to unseen websites because they lack website-specific supervision. Recent exploration-based data synthesis methods reduce manual annotation, but they still face two key limitations: they often fail to cover the full functionality of a website, and without sufficient website prior knowledge, they tend to propose hallucinated tasks, which in turn limits the diversity and efficiency of downstream trajectory synthesis. We present \textbf{SynWeaver}, a website-prior task-trajectory co-synthesis framework designed to address these challenges. SynWeaver first performs structured website exploration and constructs a website map that covers a broad set of functionally distinct page states and executable interactions on the target website. It then derives page-level and transition-level supervision from this map to train a UI-aware model with website-specific priors, enabling more grounded task proposals. Finally, SynWeaver performs collaborative task-trajectory synthesis, jointly updating the task and execution trajectory when they become inconsistent, and then verifies and repairs the collected results to produce executable, semantically aligned supervision. Experiments on WebArena and WebVoyager demonstrate that SynWeaver consistently outperforms strong synthesis baselines and yields more effective supervision for both in-domain and out-of-domain generalization.</summary>
+    <category term="cs.SE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-12T12:03:20Z</published>
+    <arxiv:comment>31 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.SE"/>
+    <author>
+      <name>Ruitao Wang</name>
+    </author>
+    <author>
+      <name>Yuwen Hao</name>
+    </author>
+    <author>
+      <name>Menglin Yang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.14969v1</id>
+    <title>LLMs as Scalable, General-Purpose Simulators For Evolving Digital Agent Training</title>
+    <updated>2025-10-16T17:59:38Z</updated>
+    <link href="https://arxiv.org/abs/2510.14969v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.14969v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Digital agents require diverse, large-scale UI trajectories to generalize across real-world tasks, yet collecting such data is prohibitively expensive in both human annotation, infra and engineering perspectives. To this end, we introduce $\textbf{UI-Simulator}$, a scalable paradigm that generates structured UI states and transitions to synthesize training trajectories at scale. Our paradigm integrates a digital world simulator for diverse UI states, a guided rollout process for coherent exploration, and a trajectory wrapper that produces high-quality and diverse trajectories for agent training. We further propose $\textbf{UI-Simulator-Grow}$, a targeted scaling strategy that enables more rapid and data-efficient scaling by prioritizing high-impact tasks and synthesizes informative trajectory variants. Experiments on WebArena and AndroidWorld show that UI-Simulator rivals or surpasses open-source agents trained on real UIs with significantly better robustness, despite using weaker teacher models. Moreover, UI-Simulator-Grow matches the performance of Llama-3-70B-Instruct using only Llama-3-8B-Instruct as the base model, highlighting the potential of targeted synthesis scaling paradigm to continuously and efficiently enhance the digital agents.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-16T17:59:38Z</published>
+    <arxiv:comment>Preprint. Project page: https://ui-simulator.notion.site/llms-as-scalable-digital-world-simulator; Code and data: https://github.com/WadeYin9712/UI-Simulator</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Yiming Wang</name>
+    </author>
+    <author>
+      <name>Da Yin</name>
+    </author>
+    <author>
+      <name>Yuedong Cui</name>
+    </author>
+    <author>
+      <name>Ruichen Zheng</name>
+    </author>
+    <author>
+      <name>Zhiqian Li</name>
+    </author>
+    <author>
+      <name>Zongyu Lin</name>
+    </author>
+    <author>
+      <name>Di Wu</name>
+    </author>
+    <author>
+      <name>Xueqing Wu</name>
+    </author>
+    <author>
+      <name>Chenchen Ye</name>
+    </author>
+    <author>
+      <name>Yu Zhou</name>
+    </author>
+    <author>
+      <name>Kai-Wei Chang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.13232v2</id>
+    <title>Web Agents with World Models: Learning and Leveraging Environment Dynamics in Web Navigation</title>
+    <updated>2025-03-29T08:59:09Z</updated>
+    <link href="https://arxiv.org/abs/2410.13232v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.13232v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large language models (LLMs) have recently gained much attention in building autonomous agents. However, the performance of current LLM-based web agents in long-horizon tasks is far from optimal, often yielding errors such as repeatedly buying a non-refundable flight ticket. By contrast, humans can avoid such an irreversible mistake, as we have an awareness of the potential outcomes (e.g., losing money) of our actions, also known as the "world model". Motivated by this, our study first starts with preliminary analyses, confirming the absence of world models in current LLMs (e.g., GPT-4o, Claude-3.5-Sonnet, etc.). Then, we present a World-model-augmented (WMA) web agent, which simulates the outcomes of its actions for better decision-making. To overcome the challenges in training LLMs as world models predicting next observations, such as repeated elements across observations and long HTML inputs, we propose a transition-focused observation abstraction, where the prediction objectives are free-form natural language descriptions exclusively highlighting important state differences between time steps. Experiments on WebArena and Mind2Web show that our world models improve agents' policy selection without training and demonstrate our agents' cost- and time-efficiency compared to recent tree-search-based agents.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-17T05:37:00Z</published>
+    <arxiv:comment>ICLR 2025</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Hyungjoo Chae</name>
+    </author>
+    <author>
+      <name>Namyoung Kim</name>
+    </author>
+    <author>
+      <name>Kai Tzu-iunn Ong</name>
+    </author>
+    <author>
+      <name>Minju Gwak</name>
+    </author>
+    <author>
+      <name>Gwanwoo Song</name>
+    </author>
+    <author>
+      <name>Jihoon Kim</name>
+    </author>
+    <author>
+      <name>Sunghwan Kim</name>
+    </author>
+    <author>
+      <name>Dongha Lee</name>
+    </author>
+    <author>
+      <name>Jinyoung Yeo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.20502v2</id>
+    <title>ActionEngine: From Reactive to Programmatic Web Agents via State Machine Memory</title>
+    <updated>2026-09-28T17:40:20Z</updated>
+    <link href="https://arxiv.org/abs/2602.20502v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.20502v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many web agents operate through a reactive execution loop: they observe the current interface, reason about the next action, execute it, and repeat. This design incurs latency and cost that grow with the number of actions, while requiring agents to repeatedly rediscover how the same web application works. We present ActionEngine, a novel architecture that replaces step-by-step reasoning with programmatic execution using reusable knowledge of the application. A Crawling Agent explores the application offline and constructs an updatable state-machine memory that represents its GUI states, the operations available in each state, and the transitions between states. Unlike trajectory memory, this representation stores how the application works rather than solutions to individual tasks. At runtime, an Execution Agent uses this memory to synthesize a complete executable program in a single planning step, which is then executed deterministically without further planning calls. When the interface changes or the memory is incomplete, a reactive fallback repairs the failed action and updates the memory for future tasks. On 655 tasks across four WebArena domains, ActionEngine achieves a 91.2% success rate, outperforming the strongest reactive baseline, Claude Code, by 8.5 percentage points while reducing average task latency by 3.2x and cost by 8x.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-24T03:03:18Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hongbin Zhong</name>
+    </author>
+    <author>
+      <name>Fazle Faisal</name>
+    </author>
+    <author>
+      <name>Luis França</name>
+    </author>
+    <author>
+      <name>Tanakorn Leesatapornwongsa</name>
+    </author>
+    <author>
+      <name>Adriana Szekeres</name>
+    </author>
+    <author>
+      <name>Kexin Rong</name>
+    </author>
+    <author>
+      <name>Suman Nath</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.21898v2</id>
+    <title>Training Needs Trustworthy Worlds: Verified Synthetic Web Environments for Agent Learning</title>
+    <updated>2026-09-28T15:54:31Z</updated>
+    <link href="https://arxiv.org/abs/2608.21898v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.21898v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents promise to automate complex digital workflows, but their training remains limited by synthetic environments that look plausible while hiding broken links, inconsistent states, or infeasible tasks. We address the gap between scalable environment generation and trustworthy agent learning by constructing synthetic web environments that are executable, auditable, and grounded in backend state. Our framework represents each generated website as a structured scaffold of pages, navigation links, database records, state-change markers, and task constraints, then verifies and repairs structural, semantic, consistency, and feasibility defects before policy training. During interaction, ordinary UI transitions are executed deterministically, while persistent backend updates are invoked only through validated state-change markers, enabling dense rewards compiled from verified task-progress predicates. Across 500 synthetic environments spanning six domains, our method reduces task-blocking defects and improves feasible-task rate from 48.6% to 94.8%, while producing stronger PPO policies and improving transfer to WebArena, WebShop, and MiniWoB++ without LLM calls at evaluation time. These results show that verified synthetic environments can serve as a scalable and reliable training substrate for compact web agents, shifting synthetic webagent learning from surface-level plausibility toward executable, state-grounded supervision.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-22T10:18:45Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Chenghao Zhang</name>
+    </author>
+    <author>
+      <name>Yuxi Cheng</name>
+    </author>
+    <author>
+      <name>Saisai Hu</name>
+    </author>
+    <author>
+      <name>Canran Xiao</name>
+    </author>
+    <author>
+      <name>Yikai Mao</name>
+    </author>
+    <author>
+      <name>Dan Roth</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.13318v2</id>
+    <title>WebXSkill: Skill Learning for Autonomous Web Agents</title>
+    <updated>2026-08-31T07:02:14Z</updated>
+    <link href="https://arxiv.org/abs/2604.13318v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.13318v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Autonomous web agents powered by large language models (LLMs) remain brittle on long-horizon browser workflows. A key bottleneck is a grounding gap in existing skill formulations: textual workflow skills provide natural language guidance but cannot be directly executed, while code-based skills execute without giving the agent step-level guidance for adaptation or recovery. We introduce WebXSkill, a framework that bridges this gap with executable skills, each pairing a parameterized action program with step-level natural-language guidance. WebXSkill operates in three stages: skill extraction mines reusable action subsequences from readily available synthetic agent trajectories and abstracts them into parameterized skills, skill organization indexes them into a URL-based graph for context-aware retrieval, and skill deployment exposes two complementary modes, grounded mode for fully automated execution and guided mode where skills serve as step-by-step instructions the agent follows with its native planning. WebXSkill demonstrates consistent improvements on WebArena, WebVoyager, and Online-Mind2Web. We further find that better skill deployment mode depends on a model's plan and execution capability. The code is available at https://github.com/aiming-lab/WebXSkill.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-14T21:48:15Z</published>
+    <arxiv:comment>Accepted to Findings of EMNLP2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Zhaoyang Wang</name>
+    </author>
+    <author>
+      <name>Qianhui Wu</name>
+    </author>
+    <author>
+      <name>Xuchao Zhang</name>
+    </author>
+    <author>
+      <name>Chaoyun Zhang</name>
+    </author>
+    <author>
+      <name>Wenlin Yao</name>
+    </author>
+    <author>
+      <name>Fazle Elahi Faisal</name>
+    </author>
+    <author>
+      <name>Baolin Peng</name>
+    </author>
+    <author>
+      <name>Si Qin</name>
+    </author>
+    <author>
+      <name>Suman Nath</name>
+    </author>
+    <author>
+      <name>Qingwei Lin</name>
+    </author>
+    <author>
+      <name>Chetan Bansal</name>
+    </author>
+    <author>
+      <name>Dongmei Zhang</name>
+    </author>
+    <author>
+      <name>Saravan Rajmohan</name>
+    </author>
+    <author>
+      <name>Jianfeng Gao</name>
+    </author>
+    <author>
+      <name>Huaxiu Yao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.12710v1</id>
+    <title>AI Planning Framework for LLM-Based Web Agents</title>
+    <updated>2026-03-13T06:46:32Z</updated>
+    <link href="https://arxiv.org/abs/2603.12710v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.12710v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Developing autonomous agents for web-based tasks is a core challenge in AI. While Large Language Model (LLM) agents can interpret complex user requests, they often operate as black boxes, making it difficult to diagnose why they fail or how they plan. This paper addresses this gap by formally treating web tasks as sequential decision-making processes. We introduce a taxonomy that maps modern agent architectures to traditional planning paradigms: Step-by-Step agents to Breadth-First Search (BFS), Tree Search agents to Best-First Tree Search, and Full-Plan-in-Advance agents to Depth-First Search (DFS). This framework allows for a principled diagnosis of system failures like context drift and incoherent task decomposition. To evaluate these behaviors, we propose five novel evaluation metrics that assess trajectory quality beyond simple success rates. We support this analysis with a new dataset of 794 human-labeled trajectories from the WebArena benchmark. Finally, we validate our evaluation framework by comparing a baseline Step-by-Step agent against a novel Full-Plan-in-Advance implementation. Our results reveal that while the Step-by-Step agent aligns more closely with human gold trajectories (38% overall success), the Full-Plan-in-Advance agent excels in technical measures such as element accuracy (89%), demonstrating the necessity of our proposed metrics for selecting appropriate agent architectures based on specific application constraints.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-13T06:46:32Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Orit Shahnovsky</name>
+    </author>
+    <author>
+      <name>Rotem Dror</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.05511v1</id>
+    <title>SCAFFOLD: Self-Improving Web Agents via Recursive Parametric Skill Abstraction</title>
+    <updated>2026-08-31T08:16:56Z</updated>
+    <link href="https://arxiv.org/abs/2609.05511v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.05511v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents need to navigate visually rich, long-horizon interfaces that change across sites, yet most previous agents still learn each task in isolation and discard the procedural knowledge they accumulate. Recent skill-augmented frameworks take an important first step, but they treat the skill library as a flat or two-tier prompt-side cache and offer no principled mechanism for compressing redundancy or composing skills recursively. We introduce \textsc{Scaffold}, a self-improving framework for visual web agents that (i) induces parametric, executable skills from successful trajectories under a multi-instance abstraction constraint, (ii) maintains a recursively composed hierarchy in which higher-level skills invoke lower-level ones, (iii) compacts the library via a minimum-description-length (MDL) criterion and behavioral equivalence checking, and (iv) periodically distills skill-augmented trajectories back into model weights to internalize the abstractions. Across WebArena, VisualWebArena, and a held-out split of Online-Mind2Web, \textsc{Scaffold} improves success rate by $11.1$--$17.2$ absolute points over the strongest skill-augmented baseline and shows monotonic gains across five self-improvement iterations without library collapse. We release the code and documents in the Github \href{https://github.com/BokwaiHo/SCAFFOLD}{repository}.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-31T08:16:56Z</published>
+    <arxiv:comment>Accepted by EMNLP 2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Bowei He</name>
+    </author>
+    <author>
+      <name>Xiaokun Zhang</name>
+    </author>
+    <author>
+      <name>Meng Ding</name>
+    </author>
+    <author>
+      <name>Xue Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.03204v2</id>
+    <title>FocusAgent: Simple Yet Effective Ways of Trimming the Large Context of Web Agents</title>
+    <updated>2026-08-29T16:53:22Z</updated>
+    <link href="https://arxiv.org/abs/2510.03204v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.03204v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents powered by large language models (LLMs) must process lengthy web page observations to complete user goals; these pages often exceed tens of thousands of tokens. This saturates context limits and increases computational cost processing; moreover, processing full pages exposes agents to security risks such as prompt injection. Existing pruning strategies either discard relevant content or retain irrelevant context, leading to suboptimal action prediction. We introduce FocusAgent, a simple yet effective approach that leverages a lightweight LLM retriever to extract the most relevant lines from accessibility tree (AxTree) observations, guided by task goals. By pruning noisy and irrelevant content, FocusAgent enables efficient reasoning while reducing vulnerability to injection attacks. Experiments on WorkArena and WebArena benchmarks show that FocusAgent matches the performance of strong baselines, while reducing observation size by over 50%. Furthermore, a variant of FocusAgent significantly reduces the success rate of prompt-injection attacks, including banner and pop-up attacks, while maintaining task success performance in attack-free settings. Our results highlight that targeted LLM-based retrieval is a practical and robust strategy for building web agents that are efficient, effective, and secure.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-03T17:41:30Z</published>
+    <arxiv:comment>TMLR 08/2026</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Imene Kerboua</name>
+    </author>
+    <author>
+      <name>Sahar Omidi Shayegan</name>
+    </author>
+    <author>
+      <name>Megh Thakkar</name>
+    </author>
+    <author>
+      <name>Xing Han Lù</name>
+    </author>
+    <author>
+      <name>Léo Boisvert</name>
+    </author>
+    <author>
+      <name>Massimo Caccia</name>
+    </author>
+    <author>
+      <name>Jérémy Espinas</name>
+    </author>
+    <author>
+      <name>Alexandre Aussem</name>
+    </author>
+    <author>
+      <name>Véronique Eglin</name>
+    </author>
+    <author>
+      <name>Alexandre Lacoste</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.15221v2</id>
+    <title>ScaleCUA: Scaling Open-Source Computer Use Agents with Cross-Platform Data</title>
+    <updated>2025-09-19T05:29:03Z</updated>
+    <link href="https://arxiv.org/abs/2509.15221v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.15221v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Vision-Language Models (VLMs) have enabled computer use agents (CUAs) that operate GUIs autonomously, showing great potential, yet progress is limited by the lack of large-scale, open-source computer use data and foundation models. In this work, we introduce ScaleCUA, a step toward scaling open-source CUAs. It offers a large-scale dataset spanning 6 operating systems and 3 task domains, built via a closed-loop pipeline uniting automated agents with human experts. Trained on this scaled-up data, ScaleCUA can operate seamlessly across platforms. Specifically, it delivers strong gains over baselines (+26.6 on WebArena-Lite-v2, +10.7 on ScreenSpot-Pro) and sets new state-of-the-art results (94.4% on MMBench-GUI L1-Hard, 60.6% on OSWorld-G, 47.4% on WebArena-Lite-v2). These findings underscore the power of data-driven scaling for general-purpose computer use agents. We will release data, models, and code to advance future research: https://github.com/OpenGVLab/ScaleCUA.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-18T17:59:22Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Zhaoyang Liu</name>
+    </author>
+    <author>
+      <name>Jingjing Xie</name>
+    </author>
+    <author>
+      <name>Zichen Ding</name>
+    </author>
+    <author>
+      <name>Zehao Li</name>
+    </author>
+    <author>
+      <name>Bowen Yang</name>
+    </author>
+    <author>
+      <name>Zhenyu Wu</name>
+    </author>
+    <author>
+      <name>Xuehui Wang</name>
+    </author>
+    <author>
+      <name>Qiushi Sun</name>
+    </author>
+    <author>
+      <name>Shi Liu</name>
+    </author>
+    <author>
+      <name>Weiyun Wang</name>
+    </author>
+    <author>
+      <name>Shenglong Ye</name>
+    </author>
+    <author>
+      <name>Qingyun Li</name>
+    </author>
+    <author>
+      <name>Xuan Dong</name>
+    </author>
+    <author>
+      <name>Yue Yu</name>
+    </author>
+    <author>
+      <name>Chenyu Lu</name>
+    </author>
+    <author>
+      <name>YunXiang Mo</name>
+    </author>
+    <author>
+      <name>Yao Yan</name>
+    </author>
+    <author>
+      <name>Zeyue Tian</name>
+    </author>
+    <author>
+      <name>Xiao Zhang</name>
+    </author>
+    <author>
+      <name>Yuan Huang</name>
+    </author>
+    <author>
+      <name>Yiqian Liu</name>
+    </author>
+    <author>
+      <name>Weijie Su</name>
+    </author>
+    <author>
+      <name>Gen Luo</name>
+    </author>
+    <author>
+      <name>Xiangyu Yue</name>
+    </author>
+    <author>
+      <name>Biqing Qi</name>
+    </author>
+    <author>
+      <name>Kai Chen</name>
+    </author>
+    <author>
+      <name>Bowen Zhou</name>
+    </author>
+    <author>
+      <name>Yu Qiao</name>
+    </author>
+    <author>
+      <name>Qifeng Chen</name>
+    </author>
+    <author>
+      <name>Wenhai Wang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.13949v1</id>
+    <title>Minim: Privacy-Aware Minimal View for Agents via Trusted Local Sanitization</title>
+    <updated>2026-06-11T22:27:27Z</updated>
+    <link href="https://arxiv.org/abs/2606.13949v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.13949v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Modern LLM-powered autonomous agents increasingly rely on rich user interface (UI) state observations to achieve reliable action grounding in complex digital environments. However, many deployments transmit the full UI state to remote inference servers even when most elements are irrelevant to the current task, which can leak sensitive but unnecessary context such as authentication codes, private notifications, and background application states. We propose MINIM, a trusted local broker that performs privacy-aware minimization on the client side before any observation leaves the device. Grounded in Contextual Integrity (CI), MINIM learns a dual-score representation for each UI element by predicting an inherent sensitivity score (s) and a task-conditioned necessity score (n). These scores drive a ternary disclosure policy that keeps essential elements, abstracts sensitive attributes when needed, and removes task-irrelevant content. We optimize a CI-aware objective that penalizes necessity errors more strongly on high-risk content, enabling aggressive pruning while preserving task-critical information. Experiments on real-world UI observations derived from WebArena show that MINIM substantially reduces task-irrelevant sensitive leakage while preserving task-critical semantic context and the interactive affordances required for reliable agent actions.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-11T22:27:27Z</published>
+    <arxiv:comment>Accepted at ICML 2026 (43rd International Conference on Machine Learning, Seoul, South Korea). Code available at https://github.com/yyyyhx/MINIM</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hexuan Yu</name>
+    </author>
+    <author>
+      <name>Chaoyu Zhang</name>
+    </author>
+    <author>
+      <name>Heng Jin</name>
+    </author>
+    <author>
+      <name>Shanghao Shi</name>
+    </author>
+    <author>
+      <name>Ning Zhang</name>
+    </author>
+    <author>
+      <name>Y. Thomas Hou</name>
+    </author>
+    <author>
+      <name>Wenjing Lou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.29848v1</id>
+    <title>AgentFixer: From Failure Detection to Fix Recommendations in LLM Agentic Systems</title>
+    <updated>2026-02-18T14:55:35Z</updated>
+    <link href="https://arxiv.org/abs/2603.29848v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.29848v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce a comprehensive validation framework for LLM-based agentic systems that provides systematic diagnosis and improvement of reliability failures. The framework includes fifteen failure-detection tools and two root-cause analysis modules that jointly uncover weaknesses across input handling, prompt design, and output generation. It integrates lightweight rule-based checks with LLM-as-a-judge assessments to support structured incident detection, classification, and repair. We applied the framework to IBM CUGA, evaluating its performance on the AppWorld and WebArena benchmarks. The analysis revealed recurrent planner misalignments, schema violations, brittle prompt dependencies, and more. Based on these insights, we refined both prompting and coding strategies, maintaining CUGA's benchmark results while enabling mid-sized models such as Llama 4 and Mistral Medium to achieve notable accuracy gains, substantially narrowing the gap with frontier models. Beyond quantitative validation, we conducted an exploratory study that fed the framework's diagnostic outputs and agent description into an LLM for self-reflection and prioritization. This interactive analysis produced actionable insights on recurring failure patterns and focus areas for improvement, demonstrating how validation itself can evolve into an agentic, dialogue-driven process. These results show a path toward scalable, quality assurance, and adaptive validation in production agentic systems, offering a foundation for more robust, interpretable, and self-improving agentic architectures.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-18T14:55:35Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Hadar Mulian</name>
+    </author>
+    <author>
+      <name>Sergey Zeltyn</name>
+    </author>
+    <author>
+      <name>Ido Levy</name>
+    </author>
+    <author>
+      <name>Liane Galanti</name>
+    </author>
+    <author>
+      <name>Avi Yaeli</name>
+    </author>
+    <author>
+      <name>Segev Shlomov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.16108v1</id>
+    <title>SkyRL-Agent: Efficient RL Training for Multi-turn LLM Agent</title>
+    <updated>2025-11-20T07:05:19Z</updated>
+    <link href="https://arxiv.org/abs/2511.16108v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.16108v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We introduce SkyRL-Agent, a framework for efficient, multi-turn, long-horizon agent training and evaluation. It provides efficient asynchronous dispatching, lightweight tool integration, and flexible backend interoperability, enabling seamless use with existing RL frameworks such as SkyRL-train, VeRL, and Tinker.
+  Using SkyRL-Agent, we train SA-SWE-32B, a software engineering agent trained from Qwen3-32B (24.4% Pass@1) purely with reinforcement learning. We introduce two key components: an optimized asynchronous pipeline dispatcher that achieves a 1.55x speedup over naive asynchronous batching, and a tool-enhanced training recipe leveraging an AST-based search tool to facilitate code navigation, boost rollout Pass@K, and improve training efficiency. Together, these optimizations enable SA-SWE-32B to reach 39.4% Pass@1 on SWE-Bench Verified with more than 2x cost reduction compared to prior models reaching similar performance. Despite being trained solely on SWE tasks, SA-SWE-32B generalizes effectively to other agentic tasks, including Terminal-Bench, BrowseComp-Plus, and WebArena. We further demonstrate SkyRL-Agent's extensibility through case studies on deep research, computer use, and memory agents, each trained using a different training backend.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-20T07:05:19Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Shiyi Cao</name>
+    </author>
+    <author>
+      <name>Dacheng Li</name>
+    </author>
+    <author>
+      <name>Fangzhou Zhao</name>
+    </author>
+    <author>
+      <name>Shuo Yuan</name>
+    </author>
+    <author>
+      <name>Sumanth R. Hegde</name>
+    </author>
+    <author>
+      <name>Connor Chen</name>
+    </author>
+    <author>
+      <name>Charlie Ruan</name>
+    </author>
+    <author>
+      <name>Tyler Griggs</name>
+    </author>
+    <author>
+      <name>Shu Liu</name>
+    </author>
+    <author>
+      <name>Eric Tang</name>
+    </author>
+    <author>
+      <name>Richard Liaw</name>
+    </author>
+    <author>
+      <name>Philipp Moritz</name>
+    </author>
+    <author>
+      <name>Matei Zaharia</name>
+    </author>
+    <author>
+      <name>Joseph E. Gonzalez</name>
+    </author>
+    <author>
+      <name>Ion Stoica</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.22149v2</id>
+    <title>DynaWeb: Model-Based Reinforcement Learning of Web Agents</title>
+    <updated>2026-04-17T18:27:53Z</updated>
+    <link href="https://arxiv.org/abs/2601.22149v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.22149v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The development of autonomous web agents, powered by Large Language Models (LLMs) and reinforcement learning (RL), represents a significant step towards general-purpose AI assistants. However, training these agents is severely hampered by the challenges of interacting with the live internet, which is inefficient, costly, and fraught with risks. Model-based reinforcement learning (MBRL) offers a promising solution by learning a world model of the environment to enable simulated interaction. This paper introduces DynaWeb, a novel MBRL framework that trains web agents through interacting with a web world model trained to predict naturalistic web page representations given agent actions. This model serves as a synthetic web environment where an agent policy can dream by generating vast quantities of rollout action trajectories for efficient online reinforcement learning. Beyond free policy rollouts, DynaWeb incorporates real expert trajectories from training data, which are randomly interleaved with on-policy rollouts during training to improve stability and sample efficiency. Experiments conducted on the challenging WebArena and WebVoyager benchmarks demonstrate that DynaWeb consistently and significantly improves the performance of state-of-the-art open-source web agent models. Our findings establish the viability of training web agents through imagination, offering a scalable and efficient way to scale up online agentic RL.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-29T18:59:07Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Hang Ding</name>
+    </author>
+    <author>
+      <name>Peidong Liu</name>
+    </author>
+    <author>
+      <name>Junqiao Wang</name>
+    </author>
+    <author>
+      <name>Ziwei Ji</name>
+    </author>
+    <author>
+      <name>Meng Cao</name>
+    </author>
+    <author>
+      <name>Rongzhao Zhang</name>
+    </author>
+    <author>
+      <name>Lynn Ai</name>
+    </author>
+    <author>
+      <name>Eric Yang</name>
+    </author>
+    <author>
+      <name>Tianyu Shi</name>
+    </author>
+    <author>
+      <name>Lei Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.20107v1</id>
+    <title>Why Generate a Click? Plug-in Decision Heads for Web Agents</title>
+    <updated>2026-10-14T12:39:51Z</updated>
+    <link href="https://arxiv.org/abs/2610.20107v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.20107v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Web agents built on vision language models decide every action by generating text such as click(12), although most of that text encodes a choice among a few action types and a few dozen marked elements. We read these choices directly from the hidden states that the generator computes while it reads the goal and the screenshot. Plug-in decision heads on a frozen generator predict the action type, pool the visual tokens inside each numbered box to pick the target, and point at a listed text option or at a WRITE slot that leaves the writing of new text to the generator. A confidence cascade executes the heads' action when they are sure and otherwise lets the generator decode from the KV cache of the same forward pass. With Qwen3-VL 4B and 8B generators trained on 213k web steps, a strict threshold keeps the cascade between 0.3 points below and 1.4 points above the generator on seven offline test sets while the heads decide 12 to 64% of the steps. A looser threshold raises step success on unseen Mind2Web websites by 3.1 and 1.8 points, costs up to 2 points on GUIAct and MiniWoB++, and lifts WebArena task success from 12.5 to 13.8% (4B) and from 13.6 to 14.6% (8B) with less than half of the generated tokens. Training the heads jointly with the generator lowers the generator's own step success by up to 4.9 points; heads on a frozen generator avoid this cost.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-14T12:39:51Z</published>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Chengguang Gan</name>
+    </author>
+    <author>
+      <name>Yunhao Liang</name>
+    </author>
+    <author>
+      <name>Hanjun Wei</name>
+    </author>
+    <author>
+      <name>Qinghao Zhang</name>
+    </author>
+    <author>
+      <name>Zhixi Cai</name>
+    </author>
+    <author>
+      <name>Shiwen Ni</name>
+    </author>
+  </entry>
+</feed>

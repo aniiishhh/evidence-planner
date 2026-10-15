@@ -43,6 +43,7 @@ class Store:
         opts = Options(raw_mode=True)
         opts.create_if_missing(building)
         self.db = Rdict(str(self.path), opts)
+        self.reuse_kinds = {p for p in ("P11", "P12") if self.db.get(f"meta/reuse/{p}".encode()) == b"true"}
         self.stats = {}
         if not building:
             if self.db.get(b"meta/ready") != b"true":

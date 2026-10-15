@@ -1,6 +1,6 @@
 # Plan review and reference commitments
 
-Review date: October 14, 2026. Planning readiness: **ready to begin M1/M2 with explicit feasibility assumptions**. No new architecture-blocking question remains. This is a review of the current design, fixture/schema and roadmap; it does not certify unimplemented components or measured performance.
+Review date: October 14, 2026. Implementation is active; see [current status](implementation-status.md) for executed checks and measured development results. No new architecture-blocking question remains. This is a review of the current design, fixture/schema and roadmap; it does not certify unimplemented components or measured performance.
 
 ## Goal, sources and scope
 
@@ -38,7 +38,7 @@ Out of initial scope: model training, arbitrary diagram-to-graph reconstruction,
 
 **Problem:** Codex-created expectations, model-extracted records and the same model's scoring can share mistakes. Scanning those records proves execution consistency only. The current 17 passing reference/guard checks also do not establish that a future general validator handles unseen queries.
 
-**Change:** Anish agreed to independently inspect a sample. Prepare an initial packet of about five table regions, three charts and eight overlapping answer checks. Keep raw sources, reviewer corrections, split, label provenance and disagreement records. Dataset-provided ChartQA tables are separate scoring references. Exercise unseen contract/edge-case queries when implementing the engine.
+**Change:** Anish agreed to independently inspect a sample. Review is optional and non-blocking under the latest user direction. Prepare three-to-five crop/answer items only when useful and convenient; proceed without a reply. Keep raw sources, reviewer corrections, split, label provenance and disagreement records. Dataset-provided ChartQA tables are separate scoring references. Exercise unseen contract/edge-case queries when implementing the engine.
 
 **Acceptance:** report human-reviewed/model-reviewed/dataset labels separately, expand review when sample errors show a pattern, and never call all 60 QA questions independently verified based on a sample. The 20-table/10-chart audit target remains; human review coverage is an explicitly measured subset unless expanded.
 

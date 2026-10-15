@@ -70,8 +70,8 @@ def cardinality(store, q, *, correlated=True):
     return n, eligible, min(n, prefix_rows), posting_n
 
 
-def estimate(store, q, plan, *, correlated=True):
-    n, eligible, ordered_prefix, posting_n = cardinality(store, q, correlated=correlated)
+def estimate(store, q, plan, *, correlated=True, cardinalities=None):
+    n, eligible, ordered_prefix, posting_n = cardinalities or cardinality(store, q, correlated=correlated)
     if plan == "P01":
         return Work(
             scanned=n, fetches=n, sorted_rows=math.ceil(eligible) if q.operation == "topk" else 0, seeks=1
@@ -92,10 +92,11 @@ def choose(store, q, model, *, correlated=True):
     start = perf_counter()
     store.validate(q)
     candidates = []
+    cardinalities = cardinality(store, q, correlated=correlated)
     for pid, plan in PLANS.items():
         if q.operation not in plan.operations:
             continue
-        work = estimate(store, q, pid, correlated=correlated)
+        work = estimate(store, q, pid, correlated=correlated, cardinalities=cardinalities)
         candidates.append(
             {
                 "plan": pid,
@@ -105,6 +106,20 @@ def choose(store, q, model, *, correlated=True):
                 "exact": plan.exact,
             }
         )
+    from .reuse import available
+
+    for pid, operator in (("P11", "MaterializedSummary"), ("P12", "VersionedQueryCache")):
+        if available(store, q, pid):
+            work = Work(seeks=1)
+            candidates.append(
+                {
+                    "plan": pid,
+                    "operators": (operator,),
+                    "estimated_work": work.model_dump(),
+                    "estimated_ms": model.predict(pid, work, q.k),
+                    "exact": True,
+                }
+            )
     selected = min(candidates, key=lambda c: c["estimated_ms"])
     return {
         "selected": selected["plan"],

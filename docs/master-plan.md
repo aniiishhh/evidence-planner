@@ -1,6 +1,6 @@
 # CSE 510: completeness-aware research evidence query engine
 
-Planning draft, October 14, 2026. One implementer, no assumed deadline. Target: about 100 real papers and 50,000 synthetic result observations. The [first-step results](pilot/first-step-results.md) now include a bounded source fixture and independent SQL references. The production engine and performance experiments remain unimplemented.
+Planning draft, October 14, 2026. One implementer, no assumed deadline. Target: about 100 real papers and 50,000 synthetic result observations. The [first-step results](pilot/first-step-results.md) now include a bounded source fixture and independent SQL references. Implementation is now active; the RocksDB/FAISS engine and development experiments execute. See [implementation status](implementation-status.md) for measured progress and remaining work.
 
 The expanded [query-method and cost specification](pilot/query-methods-and-costs.md) defines twelve candidate plan families, including covering indexes, HNSW, IVFFlat, materialized aggregates and query-result caches, plus join alternatives. It supersedes narrower initial method lists below. All relevant options from the Q&A will receive applicability checks and staged experiments; none is presumed to win.
 
