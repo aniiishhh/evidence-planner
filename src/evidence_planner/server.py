@@ -76,7 +76,6 @@ class ExperimentAPI:
                         "metric_id": metric,
                         "rows": stats["n"],
                         "modalities": stats["counts"]["modality"],
-                        "filter_values": stats["counts"],
                     }
                 )
                 paper_ids = stats["counts"]["paper_id"]
@@ -89,6 +88,8 @@ class ExperimentAPI:
             datasets[name] = {"groups": groups, "manifest": json.loads(store.db[b"meta/manifest"])}
         manifest = self.root / "data/corpus/manifest.json"
         papers = json.loads(manifest.read_text())["papers"] if manifest.exists() else []
+        extraction_report = self.root / "artifacts/extraction-corpus.json"
+        extractions = json.loads(extraction_report.read_text()) if extraction_report.exists() else []
         return {
             "datasets": datasets,
             "plans": plan_registry(),
@@ -109,6 +110,13 @@ class ExperimentAPI:
                 {k: p.get(k) for k in ("paper_id", "title", "topic", "pages", "split", "abstract_url")}
                 for p in papers
             ],
+            "extraction": {
+                "complete_papers": sum(r["status"] == "complete" for r in extractions),
+                **{
+                    field: sum(r.get(field, 0) for r in extractions if r["status"] == "complete")
+                    for field in ("tables", "pictures", "crops", "numeric_candidates")
+                },
+            },
             "qualification": "Live single-request local measurements. Curated synthetic regimes; extraction/source truth and final held-out evaluation remain separate.",
         }
 

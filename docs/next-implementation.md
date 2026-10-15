@@ -1,43 +1,36 @@
 # Resume from this checkpoint
 
-October 15, 2026. This is an implementation handoff, not another project plan. Continue the active project goal; do not mark it complete merely because the foundation now works.
+October 15, 2026. Continue the active full-project goal. Do not mark it complete after the dashboard milestone.
 
-## Current executable state
+## Completed foundations
 
-- Git main has five commits, latest `59637a5`; no remote has been configured or pushed.
-- Use `.venv/bin/python` or `uv run`; Python 3.12.13, all extras installed and locked.
-- Current canonical format is **engine-v2**. New primary generations are `data/indexes/pilot-v2`, `mock-v2-510`, `mock-v2-911`; reuse experiments use `mock-reuse-v2-911`. Old v1 artifacts remain untouched and current Store readers explicitly reject them.
-- Automatic source subset: path is in `artifacts/automatic-pilot.json`, 32 observations across four source reporting groups. It is separate from the original manually transcribed fixture.
-- Genuine pilot text index: path in `artifacts/semantic-pilot.json`, 982 chunks, Qwen embedding dimension 2560. All 100 papers have completed raw Docling conversion, but only the five-paper text index is embedded so far.
-- Full corpus: `data/corpus/manifest.json`, 100 PDFs, every hash verified. `artifacts/extraction-corpus.json` records 100 successful conversions, 916 tables, 835 pictures, 1751 crops, 46123 text elements and 24891 numeric candidates. These are raw extraction counts, not verified result claims.
-- Numeric engine calibration/results: `artifacts/planner/{cost-model,results}.json`; latest controlled 40-query totals include planning, 42.3 ms versus 94.3 ms for the best fixed strategy. Separate seed, warm caches, development families, five repetitions. Numerical choices P02=12/P04=28. Planning totals ~1.83 ms.
-- Vector, hybrid and reuse reports: `artifacts/{vector-benchmark,hybrid-benchmark,reuse-benchmark}.json`. Hybrid choices P09=16/P10=14 over 30 cases; semantic replay labels are generator truth. All exact comparisons pass.
-- Live source predicate checks: `artifacts/semantic-predicates-pilot.json`, SteP=true, Agent-E=true with matching literal source quotes; AgentOccam=unknown. Baselines do not inherit a source paper's architecture. Numerical observations for this experiment use the source-audited fixture.
-- Chart comparisons actually ran. DePlot revision is now tracked at `data/benchmarks/deplot-model.json`. Six curated ChartQA validation questions yield Qwen 3/6, Gemma 1/6, DePlot 0/6 with identical downstream reasoning. Scientific crop results remain approximate/unverified. Keep the failures.
-- 19 pytest tests pass, including randomized independent numerical references, vector ties/filters, hybrid joins/dedup, caches, normalization/conflicts and live HTTP behavior. Original 14 SQL reference queries/3 guards also pass separately. Ruff passes on new files.
-- Local API started with `.venv/bin/evidence serve`, loopback port 8765, tool exec session 98966. It holds RocksDB handles. Stop that specific process before reopening its DBs from another benchmark process if a LOCK error occurs. The real API smoke chose P02 and read 65 rows versus 2500 for the full scan, with matching results across all four paths.
-- Git excludes `.env`, caches, generated indexes and large downloaded PDFs. Do not print credentials.
+- Git main has milestone commits; no remote/push. Latest backend milestone: `a57482e`. Check `git log` for the subsequent dashboard commit.
+- Python 3.12.13, `.venv/bin/python` or `uv run`. Credentials in `.env`; never print them.
+- Current numeric schema: engine-v2. Generations: `pilot-v2`, `mock-v2-510`, `mock-v2-911`, `mock-reuse-v2-911`; automatic path in `artifacts/automatic-pilot.json`. Preserve old generations.
+- `UnifiedPlanner` in `engine.py` now dispatches numerical, semantic and hybrid execution and versioned reuse candidates. API and CLI use it. P01–P12 registry; exact/approximate validity enforced.
+- Corpus embedding is **finished**. Do not repeat it: `artifacts/semantic-corpus.json`, 18,153 chunks, all 100 papers, `qwen3-embedding-4b`, dimension 2560. Core index SHA `2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761`. Stage: 757 batches, 40 cache replays, 717 fresh requests, two workers, ~778 seconds.
+- Resumable corpus embedding is implemented in `text_indexing.py` / `scripts/embed_corpus.py`. Each vector generation has actual RocksDB metadata postings/coverings/full text records, opened read-only after publication.
+- P08 exhaustive unquantized IVF is exact under checked conditions; HNSW and partial IVF remain approximate. `scripts/benchmark_vectors.py --corpus` completed 64 cases; P05/P06 and exact IVF IDs agree. Current ANN fitting uses development results, not final held-out evidence.
+- All 100 PDFs converted; raw counts and known quality limitations are in `implementation-status.md`. Only 32 automatic structured numerical claims currently accepted. Do not conflate corpus text indexing with complete structured result extraction.
+- User chose **Visual teaching dashboard; standard accessibility; no visual reference**. This is answered and implemented. Do not ask again. `PRODUCT.md` records direction.
+- Web files in `src/evidence_planner/web/` now implement all three live query types, estimates/observations/work, rank histograms, source evidence, diagnostics and explicit approximation failures.
+- `POST /api/embed` calls Voyager server-side; `/api/run` accepts numerical, semantic (prepared vector + model), and hybrid requests. `/api/catalog` exposes registry, generations, policy counts and raw extraction summaries. Same-origin loopback checks and body-size limits remain.
+- 25 pytest tests pass, including offline embedding endpoint failure/sanitization. Live browser queries, source-crop decoding, aggregate/empty/error states, mobile width, keyboard tabs and reduced motion were checked. Wheel contains web assets. Screenshots are ignored under `output/playwright/`.
 
-## Immediate next work
+## Processes
 
-1. Add a common planner interface across the existing numerical/vector/hybrid selectors and reuse candidates. The current API enumerates numerical paths; vector/hybrid selectors are still separate experiment implementations. Preserve exact/approximate contracts and include real planning/hydration costs.
-2. Refactor the pilot embedding command into resumable corpus-wide text indexing, with bounded batches/cache reuse, stable IDs and cached inference timing provenance. Use real source text for the broader ANN study; simulated embeddings are a separate track.
-3. Expand contextual cell/method/result linking across the 100-paper corpus. The bounded wide-table repair now preserves original columns and code selects an overall result column. Unsupported transposed tables/units and structural issues are retained, not silently repaired with reference answers.
-4. Freeze final workloads and held-out parameter/template combinations before optimizing against them; the current seed split is a development demonstration, not final evaluation.
-5. Finish chart/diagram inventory and source-QA evaluation, then the explorer and report. Keep human review optional and non-blocking.
+The local server runs `.venv/bin/evidence serve --warm-ann` on port 8765. Identify it with `lsof -nP -iTCP:8765 -sTCP:LISTEN` and verify its command before stopping/restarting. It holds numeric writable RocksDB handles. Stop it before a different process opens those numeric generations. Vector metadata handles are read-only. No corpus embedding process remains.
 
-## Pending interface preference
+## Next implementation work
 
-The Impeccable skill was selected and read. Its context/init flow requires strategic user answers before writing PRODUCT.md. A question is pending asking for compact research workbench vs technical console vs teaching dashboard, and standard accessibility vs specific needs. No answer has arrived at this checkpoint. Do not assume one. Continue backend work meanwhile. If a response arrives, finish the skill setup and build the explorer against the existing live API.
+1. Expand contextual structured linking beyond the five-paper pilot. Inspect existing `link_pilot_tables.py` / `build_automatic_pilot.py`, make corpus stages resumable, preserve raw tables/crops, enforce unit/method/header/benchmark checks and retain rejects. No reference-answer substitution.
+2. Add a corpus-wide chart/diagram inventory with explicit supported/unsupported types and extraction quality; retain the six-question ChartQA/DePlot failures. Diagram evidence should support architecture claims with source provenance rather than invent numeric measurements.
+3. Freeze final template/parameter/query-vector splits **before** calibrating final models. Keep existing development demonstrations separate. Exact correctness references, cost regret, planning/hydration, cold/warm loads, live embedding and frozen semantic replay all need distinct accounting. Current ANN fits use development results; split calibration/holdout in the final experiment.
+4. Broaden source-QA/relevance evaluation and schema/distribution audits; human review is optional.
+5. Consolidate a clean rebuild/evaluation entry point and final report. The goal retains full M0–M9 scope.
 
-Skill already read: `/Users/anishk/.agents/skills/impeccable/SKILL.md`, `reference/init.md`, `reference/product.md`. `context.mjs` ran once; it reported NO_PRODUCT_MD. Palette seed was hue 60, OKLCH(0.550 0.124 60), with pure white product surfaces recommended. No frontend files or PRODUCT.md were created.
+## Source caveats to preserve
 
-## Known limits worth addressing
+SteP 804 versus WebArena 812 populations, Agent-E WebVoyager versus WebArena, 73.1/73.2 conflicting claims and `.33` ratio → 33 percent (not substituted 33.5). Source reporting groups do not certify experiment equivalence. Similarity, exact execution and extraction truth are separate.
 
-- Automatic token/unit checks do not prove row-role accuracy or full PDF recall. The development fixture is Codex-audited, not independent human ground truth.
-- Source reporting groups are not verified comparison scopes. Source task/evaluator identities remain unknown where not evidenced.
-- The generator now has explicit unit conversions, experiment runs and paired conflicting reports about one result identity, while retaining exactly 50K claims. More realistic distribution/uniqueness/fan-out audits remain useful.
-- Rich natural-language proposals can be wrong; literal scope/metric/direction/limit anchors are validated and simple explicit requests use a bounded deterministic parser. Do not claim arbitrary language correctness.
-- `scripts/collect_corpus.py` now restores missing pinned PDFs in a fresh checkout even if the tracked manifest already lists 100 papers, and refuses changed source hashes.
-- `PredicateTable.attach` restores a frozen predicate manifest into a rebuilt index only after checking configuration content hashes. Semantic policy digests omit incidental replay/latency fields.
-- Some cold materialization cases lose until enough repeated lookups amortize their population cost. Do not hide this or claim every plan wins.
+Skill state: Impeccable context/init/product files were read, context script ran once and palette seed was hue 60. Do not repeat init. Playwright CLI skill was read and used for actual browser verification. No subagents were requested or used.

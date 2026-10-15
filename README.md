@@ -1,6 +1,6 @@
 # Evidence Planner
 
-A CSE 510 research-evidence engine built around measured plan choices over RocksDB and FAISS. The current implementation includes a working numerical planner, exact/approximate vector paths, hybrid semantic semijoins, versioned summaries/caches, automatic PDF parsing, and bounded extraction experiments.
+A CSE 510 research-evidence engine built around measured plan choices over RocksDB and FAISS. One cost-based planner and a visual teaching dashboard cover numerical ranking/aggregation, exact/approximate vector search, hybrid semantic semijoins, and versioned summaries/caches. All 100 collected papers have been parsed and 18,153 actual text chunks embedded; automatic structured measurement linking remains a separate, smaller subset.
 
 This is an active implementation. The [roadmap](docs/implementation-roadmap.md) retains the full scope; [implementation status](docs/implementation-status.md) distinguishes working components from remaining evaluation work.
 
@@ -46,6 +46,7 @@ Additional execution/quality experiments:
 
 ```sh
 uv run python scripts/benchmark_vectors.py
+uv run python scripts/benchmark_vectors.py --corpus
 uv run python scripts/benchmark_hybrid.py
 uv run python scripts/benchmark_reuse.py
 uv run python scripts/label_pilot_predicates.py
@@ -59,22 +60,25 @@ Expand and parse the pinned 100-paper collection:
 ```sh
 uv run python scripts/collect_corpus.py
 uv run python scripts/extract_corpus.py
+uv run python scripts/embed_corpus.py
 ```
 
-The collector resumes downloads, verifies PDF files, pins versioned URLs and SHA-256 hashes, and records exclusions. It spaces arXiv requests by at least three seconds. The converter processes one paper at a time and resumes complete per-paper runs.
+The collector resumes downloads, verifies PDF files, pins versioned URLs and SHA-256 hashes, and records exclusions. It spaces arXiv requests by at least three seconds. The converter resumes complete per-paper runs. Corpus embedding uses bounded concurrent batches, checksummed caches and atomic publication; interrupted runs preserve successful batches. The current full-corpus generation is recorded in `artifacts/semantic-corpus.json` and is reused by default by search, ask and the dashboard.
 
-The local live API executes the planner on each request:
+Open the live visual teaching dashboard:
 
 ```sh
-uv run evidence serve
+uv run evidence serve --warm-ann
 ```
 
-Visit `http://127.0.0.1:8765/api/catalog`; send a JSON object with `dataset`, `query`, and optional `all_plans` to `POST /api/run`. The browser explorer is pending interface preferences. No model requests are made by these API endpoints.
+Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Change numerical, semantic or hybrid controls to compare actual operator paths, predicted/observed costs, work counters and source evidence. The mock presets demonstrate real plan crossovers. JSON diagnostics and execution downloads are available. Alternative execution can be disabled to time only the selected path plus planning and evidence hydration.
+
+`GET /api/catalog` describes generations and contracts. `POST /api/run` accepts a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager, with credentials kept server-side. It is the only endpoint that performs inference. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
 
 ## What the measurements mean
 
 - Numerical plans are exact over stored claims under explicit source/comparison policies. A source reporting table never establishes experimental equivalence.
-- Exact FAISS results refer to stored float32 cosine vectors. HNSW/IVF require an approximate contract and are evaluated against exact search.
+- Exact FAISS results refer to stored float32 cosine vectors. HNSW and partially probed IVF require an approximate contract. Unquantized exhaustive IVF can satisfy an exact contract under checked conditions. Empirical mean-recall targets are development averages, never per-query guarantees.
 - Synthetic hierarchy: 50,000 observations, 2,500 configurations, shared methods/models, five runs per configuration, four metrics, provenance, unknown metadata and controlled filter/score correlation. Calibration and development evaluation use separate seeds.
 - Purposeful workloads demonstrate genuine plan crossovers. They are not a random sample of all research workloads. Final held-out evaluation remains pending.
 - Warm local execution, live model latency, cached replay, extraction accuracy and semantic relevance are separate measurements. Read the qualifications in every report.

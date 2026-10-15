@@ -1,0 +1,695 @@
+"use strict";
+
+const $ = (id) => document.getElementById(id);
+const esc = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const fmt = (n, digits = 2) =>
+  Number.isFinite(n)
+    ? n.toLocaleString(undefined, { maximumFractionDigits: digits })
+    : "—";
+const ms = (n) =>
+  Number.isFinite(n) ? `${fmt(n, n < 1 ? 3 : 2)} ms` : "Uncalibrated";
+const option = (value, label) =>
+  `<option value="${esc(value)}">${esc(label)}</option>`;
+const state = {
+  catalog: null,
+  kind: "numerical",
+  busy: false,
+  embedding: null,
+  result: null,
+  applied: null,
+};
+const names = {
+  P01: "Full scope scan",
+  P02: "Postings + fetch",
+  P03: "Ordered score scan",
+  P04: "Covering score scan",
+  P05: "Filter, then exact search",
+  P06: "Exact search, then filter",
+  P07: "HNSW search",
+  P08: "IVF search",
+  P09: "Metadata first",
+  P10: "Score order first",
+  P11: "Materialized summary",
+  P12: "Versioned query cache",
+};
+const lessons = {
+  P01: "Reads every observation in the scope, then applies filters and ranks or aggregates.",
+  P02: "Uses a selective metadata posting list to fetch fewer complete observations.",
+  P03: "Walks scores in order, fetching observations until enough valid matches are found.",
+  P04: "Checks filters directly in the ordered covering index, avoiding full observation fetches.",
+  P05: "Reads RocksDB metadata postings, builds a FAISS Flat subset, and compares every eligible vector.",
+  P06: "Searches the global exact FAISS index, checks metadata for returned candidates, and expands the prefix when needed.",
+  P07: "Traverses a FAISS HNSW graph and post-filters candidates. Nearest neighbors can be missed.",
+  P08: "Uses a FAISS IVF index with a metadata ID selector. Probing every unquantized list permits an exact variant.",
+  P09: "Applies metadata filters first, joins configurations to frozen semantic decisions, then ranks qualifying observations.",
+  P10: "Walks score order first and checks the frozen semantic condition until enough qualifying configurations are found.",
+  P11: "Reads a previously populated aggregate summary, tied to this corpus generation and query policy.",
+  P12: "Reads the full result of an identical query from a generation-bound cache.",
+};
+const operatorHelp = {
+  ScopeScan: "RocksDB observations",
+  PostingScan: "RocksDB metadata index",
+  Fetch: "Full observation reads",
+  ScoreScan: "RocksDB ordered index",
+  CoveringScan: "RocksDB covering index",
+  Filter: "Check query conditions",
+  TopKOrAggregate: "Rank or summarize",
+  SafeStop: "Prove no better result remains",
+  MetadataSubset: "RocksDB postings",
+  BuildFlat: "Build subset FAISS index",
+  ExactCosine: "Compare all subset vectors",
+  TieResolve: "Stable score / ID order",
+  GlobalFlatPrefix: "FAISS exact global search",
+  PostFilter: "Check returned metadata",
+  Expand: "Increase candidate budget",
+  HNSW: "FAISS graph traversal",
+  IVFFlat: "FAISS inverted lists",
+  IDSelector: "Eligible vector positions",
+  Probe: "Search selected lists",
+  Metadata: "RocksDB filter access",
+  ConfigurationSemijoin: "Join on configuration ID",
+  SemanticPolicy: "Read frozen true / false / unknown",
+  NumericalTopK: "Rank qualifying observations",
+  ScoreOrder: "RocksDB score order",
+  VersionedMaterializedSummary: "Generation-bound aggregate",
+  VersionedFullQueryCache: "Generation-bound result",
+};
+
+async function api(path, body) {
+  const response = await fetch(
+    path,
+    body
+      ? {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        }
+      : {},
+  );
+  const payload = await response.json();
+  if (!response.ok)
+    throw new Error(payload.error || `Request failed (${response.status})`);
+  return payload;
+}
+function status(text, stale = false) {
+  $("status").textContent = text;
+  $("status").classList.toggle("stale", stale);
+}
+function group() {
+  const groups = state.catalog.datasets[$("dataset").value]?.groups || [];
+  return groups.find(
+    (g) =>
+      `${g.scope_type}:${g.scope_id}` === $("scope").value &&
+      g.metric_id === $("metric").value,
+  );
+}
+function datasetOptions() {
+  const count = (d) => fmt(state.catalog.datasets[d]?.manifest.rows || 0, 0);
+  const labels = {
+    mock: `${count("mock")} mock observations`,
+    fixture: `${count("fixture")} audited fixture claims`,
+    automatic: `${count("automatic")} automatically linked claims`,
+  };
+  const available = Object.keys(state.catalog.datasets).filter(
+    (d) => state.kind !== "hybrid" || state.catalog.predicate_policies[d],
+  );
+  const previous = $("dataset").value;
+  $("dataset").innerHTML = available
+    .map((d) => option(d, labels[d] || d))
+    .join("");
+  $("dataset").value = available.includes(previous)
+    ? previous
+    : available.includes("mock")
+      ? "mock"
+      : available[0];
+  scopeOptions();
+}
+function scopeOptions(preferred) {
+  const data = state.catalog.datasets[$("dataset").value];
+  if (!data) return;
+  const scopes = [
+    ...new Map(
+      data.groups.map((g) => [`${g.scope_type}:${g.scope_id}`, g]),
+    ).values(),
+  ];
+  $("scope").innerHTML = scopes
+    .map((g) =>
+      option(
+        `${g.scope_type}:${g.scope_id}`,
+        `${g.title?.replace("Controlled synthetic study: ", "") || g.scope_id} · ${g.scope_id} (${g.scope_type})`,
+      ),
+    )
+    .join("");
+  if (
+    preferred &&
+    scopes.some((g) => `${g.scope_type}:${g.scope_id}` === preferred)
+  )
+    $("scope").value = preferred;
+  $("dataset-help").textContent =
+    $("dataset").value === "mock"
+      ? "Generator truth. Interconnected methods, models, configurations, runs and conflicting source reports."
+      : $("dataset").value === "fixture"
+        ? "Source-audited development fixture. Reporting groups do not establish cross-paper comparability."
+        : "Model-assisted table linking. Accepted token and unit checks do not establish full extraction accuracy.";
+  const policy = state.catalog.predicate_policies[$("dataset").value];
+  if (policy) {
+    $("predicate").value = policy.predicate_id.replaceAll("_", " ");
+    $("policy-help").textContent =
+      `${policy.provenance}. Unknown labels are excluded. ${Object.entries(
+        policy.decisions || {},
+      )
+        .map(([k, v]) => `${fmt(v, 0)} ${k}`)
+        .join(" / ")}.`;
+  }
+  metricOptions();
+}
+function metricOptions() {
+  const groups = state.catalog.datasets[$("dataset").value].groups.filter(
+    (g) => `${g.scope_type}:${g.scope_id}` === $("scope").value,
+  );
+  const previous = $("metric").value;
+  $("metric").innerHTML = groups
+    .map((g) =>
+      option(
+        g.metric_id,
+        `${g.metric_id.replaceAll("-", " ")}${g.unit ? ` (${g.unit})` : ""}`,
+      ),
+    )
+    .join("");
+  $("metric").value = groups.some((g) => g.metric_id === previous)
+    ? previous
+    : groups.some((g) => g.metric_id === "success")
+      ? "success"
+      : groups[0].metric_id;
+  metricChanged();
+}
+function metricChanged() {
+  const g = group();
+  $("direction").value = g?.direction || "higher";
+  const previous = $("modality").value;
+  const values = Object.keys(g?.modalities || {});
+  $("modality").innerHTML =
+    option("", "All modalities") +
+    values.map((v) => option(v, `${v} (${fmt(g.modalities[v], 0)})`)).join("");
+  if (values.includes(previous)) $("modality").value = previous;
+}
+function contractChanged() {
+  const approximate = $("contract").value === "approximate";
+  $("recall-control").hidden = !approximate;
+  $("recall").disabled = state.busy || Number($("k").value) !== 5;
+}
+function kindChanged(kind) {
+  state.kind = kind;
+  state.result = null;
+  $("results").hidden = true;
+  $("error").hidden = true;
+  for (const tab of document.querySelectorAll("[role=tab]")) {
+    const selected = tab.dataset.kind === kind;
+    tab.setAttribute("aria-selected", selected);
+    tab.tabIndex = selected ? 0 : -1;
+  }
+  $("experiment").setAttribute("aria-labelledby", `tab-${kind}`);
+  $("numeric-controls").hidden = kind === "semantic";
+  $("semantic-controls").hidden = kind !== "semantic";
+  $("hybrid-controls").hidden = kind !== "hybrid";
+  $("direction-control").hidden = kind === "semantic";
+  $("operation-controls").hidden = kind === "hybrid";
+  $("ranking-controls").hidden = false;
+  $("examples").hidden = kind === "semantic";
+  $("kind-description").textContent = {
+    numerical:
+      "Rank or aggregate stored source claims within one explicit scope.",
+    semantic:
+      "Compare vector access paths over the actual extracted paper text.",
+    hybrid: "Join stored scores to configuration-level semantic decisions.",
+  }[kind];
+  $("run").innerHTML =
+    `${kind === "semantic" ? "Search paper text" : "Run query"} <span aria-hidden="true">→</span>`;
+  if (kind !== "semantic") datasetOptions();
+  else
+    status(
+      "Enter a topic, then search. Exactness describes stored vectors; relevance remains a separate question.",
+    );
+  operationChanged();
+  contractChanged();
+  if (kind !== "semantic") runQuery();
+}
+function operationChanged() {
+  const aggregate =
+    state.kind === "numerical" && $("operation").value !== "topk";
+  $("ranking-controls").hidden = aggregate;
+  $("k").required = !aggregate;
+  document.querySelector("[data-example=broad]").hidden =
+    state.kind === "hybrid";
+}
+function numericQuery() {
+  const g = group();
+  if (!g) throw new Error("Choose an available study and measurement.");
+  const filters = {};
+  if ($("modality").value) filters.modality = $("modality").value;
+  if ($("agent").value) filters.agent_kind = $("agent").value;
+  const op = state.kind === "hybrid" ? "topk" : $("operation").value;
+  return {
+    metric_id: g.metric_id,
+    [g.scope_type === "comparison" ? "comparison_scope" : "reporting_group"]:
+      g.scope_id,
+    filters,
+    operation: op === "topk" ? "topk" : "aggregate",
+    aggregate: op === "topk" ? "count" : op,
+    direction: $("direction").value,
+    k: Number($("k").value),
+    include_conflicts: $("conflicts").checked,
+  };
+}
+function busy(value) {
+  state.busy = value;
+  $("controls").disabled = value;
+  $("loading").hidden = !value;
+  $("results").setAttribute("aria-busy", value);
+  for (const button of document.querySelectorAll("[data-kind], [data-example]"))
+    button.disabled = value;
+  $("run").innerHTML = value
+    ? "Executing query…"
+    : `${state.kind === "semantic" ? "Search paper text" : "Run query"} <span aria-hidden="true">→</span>`;
+  if (!value) contractChanged();
+}
+async function runQuery() {
+  if (state.busy || !state.catalog) return;
+  if (!$("query-form").reportValidity()) return;
+  $("error").hidden = true;
+  busy(true);
+  status("Planning and executing actual access paths…");
+  try {
+    let request,
+      embedding = null;
+    if (state.kind === "semantic") {
+      const question = $("question").value.trim();
+      if (!question)
+        throw new Error("Enter a topic to search for in the papers.");
+      if (!state.embedding || state.embedding.question !== question) {
+        status(
+          "Embedding the question with Voyager. Source text is already indexed…",
+        );
+        state.embedding = {
+          question,
+          ...(await api("/api/embed", { question })),
+        };
+      }
+      embedding = state.embedding;
+      const query = {
+        result_unit: "chunks",
+        filters: $("paper").value ? { paper_id: $("paper").value } : {},
+        k: Number($("k").value),
+        mode: $("contract").value,
+      };
+      if (
+        query.mode === "approximate" &&
+        query.k === 5 &&
+        $("recall").value !== ""
+      )
+        query.minimum_mean_recall = Number($("recall").value);
+      request = {
+        query,
+        vector: embedding.vector,
+        query_model: embedding.model,
+      };
+      status("Comparing FAISS search paths and reading evidence from RocksDB…");
+    } else {
+      const numerical = numericQuery();
+      const policy = state.catalog.predicate_policies[$("dataset").value];
+      request = {
+        dataset: $("dataset").value,
+        query:
+          state.kind === "hybrid"
+            ? {
+                numerical,
+                predicate_id: policy.predicate_id,
+                policy_generation: policy.generation,
+                distinct_configurations: $("distinct").checked,
+              }
+            : numerical,
+      };
+    }
+    request.all_plans = $("compare").checked;
+    const result = await api("/api/run", request);
+    state.result = result;
+    state.applied = {
+      dataset: request.dataset || "corpus",
+      kind: state.kind,
+      question: embedding?.question,
+      embedding: embedding
+        ? {
+            model: embedding.model,
+            replayed: embedding.replayed,
+            client_ms: embedding.client_ms,
+            original_request_ms: embedding.original_request_ms,
+          }
+        : null,
+      compared: request.all_plans,
+      group: state.kind === "semantic" ? null : { ...group() },
+    };
+    render(result);
+    status(
+      `Executed ${Object.keys(result.actual).length} ${Object.keys(result.actual).length === 1 ? "path" : "paths"}. Results below match the applied query.`,
+    );
+  } catch (error) {
+    $("error").textContent =
+      error.message || "The local engine could not complete this query.";
+    $("error").hidden = false;
+    status(
+      state.result
+        ? "Query failed. The previous successful execution remains below."
+        : "Query failed. Adjust the controls or retry.",
+    );
+  } finally {
+    busy(false);
+  }
+}
+function candidateKey(candidate) {
+  if (candidate.join) return `${candidate.plan}:${candidate.join}`;
+  if (candidate.plan === "P08")
+    return `${candidate.plan}:nprobe=${candidate.parameters.nprobe}`;
+  if (candidate.plan === "P07")
+    return `${candidate.plan}:ef_search=${candidate.parameters.ef_search}`;
+  return candidate.plan;
+}
+function resultKey(result) {
+  return candidateKey({
+    plan: result.plan,
+    join: result.join,
+    parameters: result.parameters,
+  });
+}
+function detailName(c) {
+  if (c.join)
+    return c.join === "index_nested_loop"
+      ? "Index nested loop"
+      : "Hash semijoin";
+  if (c.plan === "P08")
+    return `${c.parameters?.nprobe ?? "?"} lists probed${c.exact ? " · exhaustive" : ""}`;
+  if (c.plan === "P07")
+    return `Search breadth ${c.parameters?.ef_search ?? "?"}`;
+  return "";
+}
+function render(r) {
+  $("results").hidden = false;
+  const { explain: e, selected_result: s } = r;
+  const selected = e.candidates.find((c) => candidateKey(c) === resultKey(s));
+  const kind = state.applied.kind;
+  const numeric = kind === "hybrid" ? r.query.numerical : r.query;
+  $("query-context").textContent =
+    kind === "semantic"
+      ? `${fmt(state.catalog.vector_index.count, 0)} real text chunks · ${$("paper").selectedOptions[0].text}`
+      : `${state.applied.group.scope_type === "comparison" ? "Controlled comparison" : "Source reporting group"} · ${state.applied.group.scope_id} · ${numeric.metric_id}`;
+  $("decision-title").textContent = `${s.plan} · ${names[s.plan]}`;
+  const exact = kind === "hybrid" || s.complete;
+  $("exactness").textContent =
+    kind === "hybrid"
+      ? "Exact under frozen policy"
+      : exact
+        ? "Exact over stored data"
+        : `Approximate${s.recall_vs_exact != null ? ` · ${fmt(s.recall_vs_exact * 100)}% recall` : " neighbors"}`;
+  $("exactness").classList.toggle("exact", exact);
+  $("decision-reason").textContent =
+    `${lessons[s.plan]} ${selected?.estimated_ms != null ? `It has the lowest estimated cost among ${e.candidates.length} eligible alternatives.` : "No matching calibration is available, so the planner uses its explicit exact fallback."}`;
+  const ops =
+    selected?.operators || state.catalog.plans[s.plan]?.operators || [];
+  $("pipeline").innerHTML = ops
+    .map(
+      (op) =>
+        `<li><div class="operator">${esc(op === "TopKOrAggregate" ? "Top k / aggregate" : op.replace(/([a-z])([A-Z])/g, "$1 $2"))}<small>${esc(operatorHelp[op] || "Local execution operator")}</small></div></li>`,
+    )
+    .join("");
+  $("timing").innerHTML =
+    `<span><strong>${ms(e.planning_ms)}</strong> planning</span><span><strong>${ms(s.elapsed_ms)}</strong> chosen execution</span><span><strong>${ms(r.hydration_ms)}</strong> evidence read</span><span><strong>${ms(r.request_ms)}</strong> server request${state.applied.compared ? " incl. alternatives" : ""}</span>`;
+  $("embedding-note").hidden = kind !== "semantic";
+  if (kind === "semantic") {
+    const emb = state.applied.embedding;
+    $("embedding-note").textContent =
+      `Question vector: ${emb.model}. Prepared in ${ms(emb.client_ms)} (${emb.replayed ? "provider-cache replay" : "fresh Voyager request"}), then reused for unchanged question text. Original request: ${ms(emb.original_request_ms)}. Embedding time is separate from search and is not re-incurred for filter changes.`;
+  }
+  renderCosts(r);
+  renderHistogram(r, numeric);
+  renderEvidence(r);
+  $("raw").textContent = JSON.stringify(
+    {
+      applied: state.applied,
+      query: r.query,
+      explain: r.explain,
+      selected_result: r.selected_result,
+      qualification: r.qualification,
+    },
+    null,
+    2,
+  );
+}
+function renderCosts(r) {
+  const selectedKey = resultKey(r.selected_result);
+  const candidates = new Map(
+    r.explain.candidates.map((c) => [candidateKey(c), c]),
+  );
+  const rows = [
+    ...new Set([...candidates.keys(), ...Object.keys(r.actual)]),
+  ].map((key) => ({ key, c: candidates.get(key), a: r.actual[key] }));
+  const max = Math.max(
+    0.001,
+    ...rows.flatMap(({ c, a }) => [c?.estimated_ms || 0, a?.elapsed_ms || 0]),
+  );
+  $("cost-chart").innerHTML = rows
+    .map(({ key, c, a }) => {
+      const pid = c?.plan || a.plan;
+      const detail = detailName(c || a);
+      return `<div class="cost-row ${key === selectedKey ? "chosen" : ""}"><div class="cost-label"><strong>${esc(pid)}</strong>${key === selectedKey ? '<span class="chosen-label">Chosen</span>' : ""}<small>${esc(names[pid])}</small>${detail ? `<small>${esc(detail)}</small>` : ""}</div><div class="bar-group" aria-hidden="true">${c?.estimated_ms != null ? `<div class="bar estimate" style="width:${(100 * c.estimated_ms) / max}%"></div>` : '<div style="height:9px"></div>'}${a ? `<div class="bar actual" style="width:${(100 * a.elapsed_ms) / max}%"></div>` : '<div style="height:9px"></div>'}</div><div class="bar-value"><span><span class="sr-only">Estimated: </span>${c?.estimated_ms != null ? ms(c.estimated_ms) : "No estimate"}</span><span><span class="sr-only">Observed: </span>${a ? ms(a.elapsed_ms) : "Not executed"}</span></div></div>`;
+    })
+    .join("");
+  $("comparison-note").textContent =
+    `One request, local process timings. Alternatives run after the chosen path and can benefit from warm caches. ${r.explain.cost_scope || "Cost estimates use measured operator coefficients and rank-block statistics."}`;
+  const eligible = rows
+    .filter(({ c, a }) => c && a)
+    .sort((a, b) => a.a.elapsed_ms - b.a.elapsed_ms);
+  let note =
+    "Enable alternative execution to compare the choice with actual measured paths.";
+  if (eligible.length > 1) {
+    const best = eligible[0];
+    note =
+      best.key === selectedKey
+        ? "The chosen plan was fastest among the measured eligible alternatives in this request."
+        : `${best.c.plan} ${detailName(best.c)} was faster in this request. The chosen plan took ${fmt(r.selected_result.elapsed_ms / Math.max(0.000001, best.a.elapsed_ms))}× its execution time. This cost-model miss is kept visible.`;
+  }
+  if (state.applied.kind === "semantic" && r.query.mode === "exact")
+    note +=
+      " HNSW and partially probed IVF are excluded. Exhaustive unquantized IVF is eligible when its exactness conditions hold.";
+  if (
+    state.applied.kind === "semantic" &&
+    !r.selected_result.complete &&
+    r.selected_result.recall_vs_exact != null
+  )
+    note += ` This query recovered ${fmt(r.selected_result.recall_vs_exact * 100)}% of the exact top-k neighbors. A calibrated mean-recall target does not bound this query's recall.`;
+  if (state.applied.kind === "hybrid")
+    note +=
+      " Semantic decisions are frozen cache reads, not live LLM calls. Unknown configurations are excluded.";
+  $("winner-note").textContent = note;
+  const vector = state.applied.kind === "semantic";
+  const columns = vector
+    ? [
+        ["vector_build_rows", "Subset rows"],
+        ["vector_comparisons", "Exact distances"],
+        ["postings", "Metadata postings"],
+        ["fetches", "Metadata fetches"],
+        ["bytes_read", "Payload bytes"],
+      ]
+    : [
+        ["scanned", "Rows visited"],
+        ["postings", "Posting entries"],
+        ["fetches", "Full fetches"],
+        ["semantic_decisions", "Policy reads"],
+        ["sorted_rows", "Top-k input"],
+        ["bytes_read", "Payload bytes"],
+      ];
+  $("work-table").innerHTML =
+    `<table><caption>Observed counters for this execution</caption><thead><tr><th scope="col">Path</th>${columns.map(([, name]) => `<th class="number" scope="col">${esc(name)}</th>`).join("")}${vector ? '<th class="number" scope="col">Recall vs exact</th>' : ""}</tr></thead><tbody>${Object.entries(
+      r.actual,
+    )
+      .map(
+        ([key, a]) =>
+          `<tr><td>${esc(key)}</td>${columns.map(([field]) => `<td class="number">${field === "vector_comparisons" && a.distance_work_measured === false ? "Unmeasured" : fmt(a.work[field] || 0, 0)}</td>`).join("")}${vector ? `<td class="number">${a.recall_vs_exact != null ? `${fmt(a.recall_vs_exact * 100)}%` : "Not compared"}</td>` : ""}</tr>`,
+      )
+      .join("")}</tbody></table>`;
+}
+function renderHistogram(r, q) {
+  const bins = r.rank_histogram || [];
+  $("distribution").hidden = !bins.length;
+  if (!bins.length) return;
+  const field = q.filters.modality ? "modality" : Object.keys(q.filters)[0];
+  $("histogram-description").textContent = field
+    ? `Each bar is a descending score block. Blue shows the marginal count for ${field} = ${q.filters[field]}; other filters and conflict exclusion are not combined here.`
+    : "Each bar is a descending score block. No metadata filter is applied; blue shows all stored observations before conflict exclusion.";
+  const max = Math.max(1, ...bins.map((b) => b.n));
+  $("histogram").innerHTML =
+    `<svg viewBox="0 0 ${bins.length * 10} 90" preserveAspectRatio="none" role="img" aria-label="Distribution of stored metadata matches from highest to lowest score">${bins
+      .map((b, i) => {
+        const matches = field ? b.matches[field] || 0 : b.n;
+        return `<g><title>Block ${i + 1}: ${matches} metadata matches of ${b.n} observations</title><rect class="bin" x="${i * 10}" y="${88 - (82 * b.n) / max}" width="8" height="${(82 * b.n) / max}"/><rect class="match" x="${i * 10}" y="${88 - (82 * matches) / max}" width="8" height="${(82 * matches) / max}"/></g>`;
+      })
+      .join("")}</svg>`;
+  $("distribution-lesson").textContent =
+    `An ordered scan can stop early only after finding enough valid matches. Matches near the bottom require a longer walk; selective postings can avoid it.${q.direction === "lower" ? " This query walks from the low-score end." : ""} The planner estimates joint selectivity from marginal counts within blocks, so correlated filters can still cause errors.`;
+}
+function sourceLink(paperId) {
+  const p = state.catalog.papers.find((p) => p.paper_id === paperId);
+  return p?.abstract_url?.startsWith("https://")
+    ? `<a href="${esc(p.abstract_url)}" target="_blank" rel="noopener noreferrer">Open source paper ↗</a>`
+    : "";
+}
+function paperTitle(id) {
+  return state.catalog.papers.find((p) => p.paper_id === id)?.title || id;
+}
+function renderEvidence(r) {
+  const semantic = state.applied.kind === "semantic";
+  const n = r.evidence.length;
+  $("result-count").textContent =
+    `${n} ${semantic ? "chunks" : "claims"} returned`;
+  const q = state.applied.kind === "hybrid" ? r.query.numerical : r.query;
+  let note = semantic
+    ? `Extracted passages for “${state.applied.question}”. Similarity is not a claim-verification score.`
+    : `Stored source claims, including repeated runs unless the hybrid configuration rule applies. ${r.selected_result.qualification || ""}`;
+  if (!semantic && q.operation === "aggregate")
+    note = `${q.aggregate} = ${fmt(r.selected_result.value, 6)}${q.aggregate !== "count" ? ` ${state.applied.group.unit || ""}` : " claims"}. Aggregate results do not hydrate individual observations.`;
+  $("evidence-note").textContent = note;
+  if (!n) {
+    $("evidence").innerHTML =
+      `<p class="help">${q.operation === "aggregate" ? "The aggregate is shown above. Choose top k to inspect individual evidence." : "No qualifying evidence was returned. Try a wider filter or another scope. Unknown semantic labels remain excluded."}</p>`;
+    return;
+  }
+  $("evidence").innerHTML = r.evidence
+    .map((item, i) => {
+      if (semantic) {
+        const score = r.selected_result.hits[i].score;
+        const pages = [
+          ...new Set((item.provenance || []).map((p) => p.page_no)),
+        ].join(", ");
+        return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(paperTitle(item.paper_id))}<small>${esc(item.label || "Text")} · page ${esc(pages || "unknown")} · ${esc(item.id)}</small></span><span class="score">${fmt(score, 4)} cosine</span></summary><div class="evidence-body"><blockquote>${esc(item.content)}</blockquote><dl><dt>Representation</dt><dd>${esc(item.representation)}</dd><dt>Source SHA-256</dt><dd>${esc(item.source_sha256)}</dd><dt>Extraction generation</dt><dd>${esc(item.extraction_run)}</dd></dl>${sourceLink(item.paper_id)}</div></details>`;
+      }
+      const { observation: o, configuration: c, source: s } = item;
+      const name = c.name || c.method_name || c.id;
+      const crop = s.crop
+        ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
+        : null;
+      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(o.paper_id)} · ${esc(o.annotation_status)}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(o.unit)}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || "No configuration description is stored.")}</p><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}${sourceLink(o.paper_id)}</div></details>`;
+    })
+    .join("");
+}
+async function init() {
+  try {
+    state.catalog = await api("/api/catalog");
+    $("controls").disabled = false;
+    $("connection").textContent = "Local engine connected";
+    $("connection").classList.add("ready");
+    const c = state.catalog;
+    $("corpus-note").textContent =
+      `${fmt(c.papers.length, 0)} real papers · ${fmt(c.vector_index?.count || 0, 0)} indexed chunks · ${fmt(c.datasets.mock?.manifest.rows || 0, 0)} mock observations`;
+    $("footer-detail").textContent =
+      `${c.vector_index?.model || "No embedding index"} · ${c.vector_index?.dimension || "?"} dimensions. Raw corpus extraction: ${fmt(c.extraction.tables, 0)} tables and ${fmt(c.extraction.pictures, 0)} pictures; these counts do not establish accuracy.`;
+    $("paper").innerHTML += [...c.papers]
+      .sort((a, b) => (a.title || "").localeCompare(b.title || ""))
+      .map((p) => option(p.paper_id, p.title || p.paper_id))
+      .join("");
+    $("plan-library").innerHTML = Object.entries(c.plans)
+      .map(
+        ([id, p]) =>
+          `<div class="library-row"><strong>${esc(id)}</strong><div>${esc(names[id])}<br><small>${esc(p.kind)} · ${p.exact ? "Exact" : id === "P08" ? "Exact / approximate" : "Approximate"}</small></div><p>${esc(lessons[id])}${id === "P11" || id === "P12" ? " Eligible only after a matching entry exists; cold population costs and amortization are measured separately." : ""}</p></div>`,
+      )
+      .join("");
+    datasetOptions();
+    if (c.datasets.mock?.groups.some((g) => g.scope_id === "mock-1")) {
+      scopeOptions("comparison:mock-1");
+      $("modality").value = "vision";
+    }
+    await runQuery();
+  } catch (error) {
+    $("connection").textContent = "Engine unavailable";
+    $("error").textContent =
+      `Could not load the local engine: ${error.message}. Start evidence serve, then refresh this page.`;
+    $("error").hidden = false;
+    status("No execution results are available.");
+  }
+}
+$("query-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  runQuery();
+});
+$("dataset").addEventListener("change", () => scopeOptions());
+$("scope").addEventListener("change", metricOptions);
+$("metric").addEventListener("change", metricChanged);
+$("operation").addEventListener("change", operationChanged);
+$("contract").addEventListener("change", contractChanged);
+$("k").addEventListener("input", contractChanged);
+$("query-form").addEventListener("input", () => {
+  if (!state.busy)
+    status("Query changed. Run it to refresh the applied results.", true);
+});
+$("query-form").addEventListener("change", () => {
+  if (!state.busy)
+    status("Query changed. Run it to refresh the applied results.", true);
+});
+for (const tab of document.querySelectorAll("[role=tab]")) {
+  tab.addEventListener("click", () => {
+    if (tab.dataset.kind !== state.kind) kindChanged(tab.dataset.kind);
+  });
+  tab.addEventListener("keydown", (event) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const tabs = [...document.querySelectorAll("[role=tab]")];
+    const index = tabs.indexOf(tab);
+    const target =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? tabs.length - 1
+          : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) %
+            tabs.length;
+    tabs[target].focus();
+    tabs[target].click();
+  });
+}
+for (const button of document.querySelectorAll("[data-example]"))
+  button.addEventListener("click", () => {
+    if (!state.catalog.datasets.mock) return;
+    $("dataset").value = "mock";
+    scopeOptions(
+      button.dataset.example === "bottom"
+        ? "comparison:mock-1"
+        : "comparison:mock-0",
+    );
+    $("metric").value = "success";
+    metricChanged();
+    $("modality").value = button.dataset.example === "broad" ? "" : "vision";
+    $("agent").value = "machine";
+    $("k").value = 5;
+    $("direction").value = "higher";
+    $("operation").value = button.dataset.example === "broad" ? "mean" : "topk";
+    $("conflicts").checked = false;
+    operationChanged();
+    runQuery();
+  });
+$("download").addEventListener("click", () => {
+  if (!state.result) return;
+  const blob = new Blob(
+    [JSON.stringify({ applied: state.applied, ...state.result }, null, 2)],
+    { type: "application/json" },
+  );
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "evidence-planner-execution.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+init();

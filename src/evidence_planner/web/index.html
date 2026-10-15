@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="Explore real cost-based query planning across RocksDB and FAISS."
+    />
+    <title>Evidence Query Lab</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#experiment">Skip to query controls</a>
+    <header class="app-header">
+      <a class="wordmark" href="/" aria-label="Evidence Query Lab home"
+        ><span class="mark" aria-hidden="true">E<span>↗</span></span> Evidence
+        Query Lab</a
+      >
+      <span class="header-note"
+        >CSE 510 <span aria-hidden="true">/</span> Database implementation</span
+      >
+      <span class="connection" id="connection">Connecting to local engine</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">RocksDB + FAISS</p>
+          <h1>Watch the planner think.</h1>
+          <p>
+            Change a query. Follow its access path. See what the work really
+            costs.
+          </p>
+        </div>
+        <p class="corpus-note" id="corpus-note">Loading indexed generations…</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Query type">
+        <button
+          id="tab-numerical"
+          role="tab"
+          aria-selected="true"
+          aria-controls="experiment"
+          data-kind="numerical"
+        >
+          Numerical <span>Rank & aggregate</span>
+        </button>
+        <button
+          id="tab-semantic"
+          role="tab"
+          aria-selected="false"
+          aria-controls="experiment"
+          tabindex="-1"
+          data-kind="semantic"
+        >
+          Semantic <span>Search paper text</span>
+        </button>
+        <button
+          id="tab-hybrid"
+          role="tab"
+          aria-selected="false"
+          aria-controls="experiment"
+          tabindex="-1"
+          data-kind="hybrid"
+        >
+          Hybrid <span>Join meaning & scores</span>
+        </button>
+      </div>
+      <div
+        class="workspace"
+        id="experiment"
+        role="tabpanel"
+        aria-labelledby="tab-numerical"
+      >
+        <aside class="query-pane" aria-label="Build a query">
+          <form id="query-form">
+            <fieldset id="controls" disabled>
+              <legend class="pane-title">Build a query</legend>
+              <p id="kind-description" class="help">
+                Rank stored observations within one explicit scope.
+              </p>
+              <div id="numeric-controls">
+                <label for="dataset">Data generation</label
+                ><select id="dataset"></select>
+                <p class="help" id="dataset-help"></p>
+                <label for="scope">Study / reporting group</label
+                ><select id="scope"></select>
+                <label for="metric">Measurement</label
+                ><select id="metric"></select>
+                <div class="field-pair">
+                  <div>
+                    <label for="modality">Input modality</label
+                    ><select id="modality">
+                      <option value="">All modalities</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="agent">Agent type</label
+                    ><select id="agent">
+                      <option value="machine">Machine</option>
+                      <option value="">All types</option>
+                      <option value="human">Human</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="operation-controls">
+                  <label for="operation">Operation</label
+                  ><select id="operation">
+                    <option value="topk">Top k observations</option>
+                    <option value="count">Count claims</option>
+                    <option value="mean">Mean value</option>
+                    <option value="min">Minimum value</option>
+                    <option value="max">Maximum value</option>
+                    <option value="sum">Sum values</option>
+                  </select>
+                </div>
+                <label class="check"
+                  ><input type="checkbox" id="conflicts" /> Include conflicting
+                  source reports</label
+                >
+              </div>
+              <div id="semantic-controls" hidden>
+                <label for="question">Find passages about</label
+                ><textarea id="question" rows="4" maxlength="4000">
+Which browser agents use hierarchical planning and reusable skills?</textarea
+                >
+                <p class="help">
+                  Voyager embeds your question on search. Changing filters
+                  reuses that vector.
+                </p>
+                <label for="paper">Paper filter</label
+                ><select id="paper">
+                  <option value="">All indexed papers</option>
+                </select>
+                <label for="contract">Search contract</label
+                ><select id="contract">
+                  <option value="exact">Exact over stored vectors</option>
+                  <option value="approximate">Allow approximate search</option>
+                </select>
+                <div id="recall-control" hidden>
+                  <label for="recall">Minimum calibrated mean recall</label
+                  ><select id="recall">
+                    <option value="">No minimum</option>
+                    <option value="0.9" selected>90% mean recall at 5</option>
+                    <option value="0.95">95% mean recall at 5</option>
+                    <option value="1">100% measured mean recall at 5</option>
+                  </select>
+                  <p class="help">
+                    A development average, never a guarantee for this query.
+                    Calibrated targets apply only at k = 5.
+                  </p>
+                </div>
+              </div>
+              <div id="hybrid-controls" hidden>
+                <label for="predicate">Semantic condition</label
+                ><input id="predicate" readonly />
+                <p class="help" id="policy-help"></p>
+                <label class="check"
+                  ><input type="checkbox" id="distinct" checked /> One result
+                  per configuration</label
+                >
+              </div>
+              <div class="field-pair" id="ranking-controls">
+                <div>
+                  <label for="k">Result limit (k)</label
+                  ><input
+                    id="k"
+                    type="number"
+                    min="1"
+                    max="50"
+                    step="1"
+                    value="5"
+                    required
+                  />
+                </div>
+                <div id="direction-control">
+                  <label for="direction">Value order</label
+                  ><select id="direction">
+                    <option value="higher">Highest first</option>
+                    <option value="lower">Lowest first</option>
+                  </select>
+                </div>
+              </div>
+              <label class="check compare-check"
+                ><input type="checkbox" id="compare" checked /> Execute
+                alternative plans</label
+              >
+              <p class="help">
+                Runs the actual access paths to check agreement and compare
+                their work.
+              </p>
+              <button class="primary" id="run" type="submit">
+                Run query <span aria-hidden="true">→</span>
+              </button>
+            </fieldset>
+          </form>
+          <div id="examples" class="examples">
+            <h2>Try a different distribution</h2>
+            <p class="help">
+              Controlled mock studies isolate when each path helps.
+            </p>
+            <button type="button" data-example="bottom">
+              Rare matches, low scores
+              <span aria-hidden="true">↗</span></button
+            ><button type="button" data-example="top">
+              Frequent matches, high scores
+              <span aria-hidden="true">↗</span></button
+            ><button type="button" data-example="broad">
+              Broad aggregate <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </aside>
+        <div class="output-pane">
+          <div id="status" role="status" aria-live="polite">
+            Loading the local catalogue…
+          </div>
+          <div id="error" role="alert" hidden></div>
+          <div id="loading" class="loading" hidden aria-hidden="true">
+            <div></div>
+            <div></div>
+            <div></div>
+          </div>
+          <div id="results" hidden>
+            <section class="decision" aria-labelledby="decision-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow" id="query-context"></p>
+                  <h2 id="decision-title"></h2>
+                </div>
+                <span class="tag" id="exactness"></span>
+              </div>
+              <p id="decision-reason"></p>
+              <ol
+                id="pipeline"
+                class="pipeline"
+                aria-label="Selected operator pipeline"
+              ></ol>
+              <div id="timing" class="timing"></div>
+              <p id="embedding-note" class="help" hidden></p>
+            </section>
+            <section class="comparison" aria-labelledby="comparison-title">
+              <div class="section-heading">
+                <h2 id="comparison-title">Estimate meets execution</h2>
+                <div class="legend">
+                  <span><i class="estimate-key"></i> Estimated</span
+                  ><span><i class="actual-key"></i> Observed</span>
+                </div>
+              </div>
+              <p id="comparison-note" class="help"></p>
+              <div id="cost-chart" class="cost-chart"></div>
+              <p id="winner-note" class="insight"></p>
+              <details class="work-details">
+                <summary>Inspect actual operator work</summary>
+                <div id="work-table" class="table-scroll"></div>
+                <p class="help">
+                  Bytes count returned payloads, not physical disk I/O. ANN
+                  distance comparisons are not instrumented; zero does not mean
+                  no distance work.
+                </p>
+              </details>
+            </section>
+            <section id="distribution" aria-labelledby="distribution-title">
+              <div class="section-heading">
+                <h2 id="distribution-title">Where do the matches sit?</h2>
+                <span class="tag">Stored statistics</span>
+              </div>
+              <p id="histogram-description" class="help"></p>
+              <div id="histogram"></div>
+              <div class="axis-labels">
+                <span>Highest scores</span><span>Lowest scores</span>
+              </div>
+              <p id="distribution-lesson" class="help"></p>
+            </section>
+            <section aria-labelledby="evidence-title">
+              <div class="section-heading">
+                <h2 id="evidence-title">Follow the evidence</h2>
+                <span id="result-count" class="tag"></span>
+              </div>
+              <p id="evidence-note" class="help"></p>
+              <div id="evidence"></div>
+            </section>
+            <details class="diagnostics">
+              <summary>Inspect typed query & EXPLAIN</summary>
+              <button type="button" id="download" class="secondary">
+                Download this execution
+              </button>
+              <pre id="raw"></pre>
+            </details>
+          </div>
+        </div>
+      </div>
+      <section class="plan-library" aria-labelledby="library-title">
+        <div>
+          <h2 id="library-title">
+            Twelve plan families. Different kinds of work.
+          </h2>
+          <p>
+            Exactness limits which plans are eligible. A calibrated cost model
+            chooses among the valid alternatives.
+          </p>
+        </div>
+        <details>
+          <summary>Explore the plan library</summary>
+          <div id="plan-library"></div>
+        </details>
+      </section>
+      <footer>
+        <p>
+          Local development experiment. Mock observations are controlled
+          synthetic data. Real-paper extraction quality and experimental
+          comparability are separate from execution correctness.
+        </p>
+        <p id="footer-detail">Loading corpus details…</p>
+      </footer>
+    </main>
+  </body>
+</html>

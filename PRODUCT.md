@@ -1,0 +1,33 @@
+# Evidence Query Lab
+
+## Register
+
+product
+
+## Users
+
+Anish and CSE 510 reviewers explore a database implementation, compare execution strategies and inspect research evidence. The interface should teach the planner's decisions through real interactions and measured work.
+
+## Product Purpose
+
+Make cost-based planning observable across numerical, semantic and hybrid queries over RocksDB and FAISS. Users change query conditions, inspect estimates versus execution, and trace answers to their source. Controlled mock workloads and real-paper evidence remain clearly identified.
+
+## Brand Personality
+
+Visual, explanatory, exploratory. The user explicitly chose a visual teaching dashboard, with standard accessibility and no reference interface to imitate.
+
+## Anti-references
+
+No additional visual reference constraints were requested. Avoid an opaque wall of query logs, decorative metrics without evidence, and demonstrations that hide poor estimates or approximate-search failures.
+
+## Design Principles
+
+- Show the chosen access path and the work it performs before exposing raw diagnostics.
+- Teach how selectivity, score correlation, result limits and quality contracts change valid choices.
+- Compare estimates with real execution, including cases where the chosen plan loses.
+- Keep exactness, extraction reliability and source comparability distinct.
+- Make source evidence and frozen predicate provenance easy to inspect.
+
+## Accessibility & Inclusion
+
+Keyboard-operable native controls, readable contrast, visible focus, meaningful labels, accessible tables, non-color status indicators, reduced motion and responsive layouts. No additional accommodations were requested.
