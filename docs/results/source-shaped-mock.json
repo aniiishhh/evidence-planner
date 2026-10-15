@@ -1,0 +1,473 @@
+{
+  "protocol": "source_shaped_mock_v1",
+  "assumptions": {
+    "configuration_effect_relative_sd": 0.04,
+    "claim_noise_relative_sd": 0.045,
+    "missing_modality_probability": 0.08,
+    "duplicate_report_probability": 0.02,
+    "conflicting_report_probability": 0.01,
+    "behavior_distribution": "uniform over 384 declared fictional descriptions; not estimated from papers",
+    "source_shape": "joint bootstrap of accepted development-paper claims; selection-biased extraction subset",
+    "value_model": "empirical source value plus shared configuration effect and claim noise; preserve raw units/precision",
+    "comparison_controls": "fictional shared benchmark/cohort task sets, 30-step budget, evaluator v1; not inferred real-source equivalence"
+  },
+  "datasets": [
+    {
+      "seed": 510,
+      "dataset": "data/generated/source-shaped-510-f222090d8c3850e6.json",
+      "index": "data/indexes/source-shaped-510-f222090d8c3850e6",
+      "profile_sha256": "a9fe9f139b02dcb829be428144a1dfcb0671c13a5e2abf615a145f4623d9e5c0",
+      "profile_source_papers": 38,
+      "profile_source_observations": 1021,
+      "audit": {
+        "observations": 50000,
+        "entities": {
+          "paper": 1828,
+          "method_configuration": 20012,
+          "metric": 6,
+          "benchmark": 99,
+          "reporting_group": 8940,
+          "comparison_scope": 198,
+          "evaluation_context": 8940,
+          "evidence": 50000,
+          "source_conflict": 508,
+          "method": 384,
+          "model": 8,
+          "conflict_member": 1016,
+          "experiment_run": 48477
+        },
+        "papers_with_observations": 1828,
+        "metric_counts": {
+          "success": 35240,
+          "actions": 1261,
+          "accuracy": 7669,
+          "score": 3141,
+          "latency": 2245,
+          "tokens": 444
+        },
+        "raw_units": {
+          "percent": 42909,
+          "count": 1261,
+          "source_score": 3141,
+          "seconds": 954,
+          "milliseconds": 1291,
+          "tokens": 444
+        },
+        "normalization_pairs": {
+          "percent\u2192percent": 42909,
+          "count\u2192count": 1261,
+          "source_score\u2192source_score": 3141,
+          "seconds\u2192seconds": 954,
+          "milliseconds\u2192seconds": 1291,
+          "tokens\u2192tokens": 444
+        },
+        "printed_decimal_places": {
+          "1": 28198,
+          "2": 17041,
+          "0": 4761
+        },
+        "missing_modality": 4072,
+        "conflict_groups": 508,
+        "conflicting_claims": 1016,
+        "known_result_identities": 48477,
+        "observations_per_configuration": {
+          "n": 20012,
+          "min": 1,
+          "median": 1.0,
+          "p95": 7,
+          "max": 17
+        },
+        "observations_per_paper": {
+          "n": 1828,
+          "min": 2,
+          "median": 18.0,
+          "p95": 63,
+          "max": 97
+        },
+        "observations_per_evidence": {
+          "n": 50000,
+          "min": 1,
+          "median": 1.0,
+          "p95": 1,
+          "max": 1
+        },
+        "configurations_per_method": {
+          "n": 384,
+          "min": 32,
+          "median": 52.0,
+          "p95": 64,
+          "max": 75
+        },
+        "unique_configuration_descriptions": 384,
+        "description_records": 20012,
+        "serialized_observation_bytes": 35874076,
+        "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+      },
+      "distribution_total_variation": {
+        "metric_counts": 0.013759647404505413,
+        "raw_units": 0.014384309500489712,
+        "printed_decimal_places": 0.01645755142017631
+      },
+      "scales": [
+        {
+          "size": 1000,
+          "path": "data/generated/source-shaped-510-f222090d8c3850e6-1000.json",
+          "observations_sha256": "3cf1acbbaaf6d7cefaff9c53a211bdef376e97a57e742938dccab0ba1f094686"
+        },
+        {
+          "size": 10000,
+          "path": "data/generated/source-shaped-510-f222090d8c3850e6-10000.json",
+          "observations_sha256": "8c0d384dc0479abd671599819705517378b4d3ed3b5ffe585f0a4eb17f964bbd"
+        },
+        {
+          "size": 25000,
+          "path": "data/generated/source-shaped-510-f222090d8c3850e6-25000.json",
+          "observations_sha256": "8ef0a750d8958c51d06f82ff1df1a65f4d11b1e1d9eae98fbcf4b84a256ad23c"
+        },
+        {
+          "size": 50000,
+          "path": "data/generated/source-shaped-510-f222090d8c3850e6.json",
+          "observations_sha256": "bed0a22608d5aa48c0026c13d5a7e35b9cbd94584cf1bec650f45546e1e4423f"
+        }
+      ],
+      "sql_plan_checks": 400,
+      "vectors": {
+        "index": "data/indexes/source-shaped-510-text-c0e5af7c7826d899",
+        "manifest": {
+          "status": "complete",
+          "sha256": "daf58666fd1e51292f884495996ff46ae8a1c6f19c7879dbe50d3c4681055166",
+          "source_generation": "c0e5af7c7826d899",
+          "model": "qwen3-embedding-4b",
+          "dimension": 2560,
+          "count": 20012,
+          "metric": "cosine_via_normalized_float32_inner_product",
+          "build_ms": 511.7182908579707
+        },
+        "unique_inputs": 384,
+        "embedding_stage": {
+          "status": "complete",
+          "generation": "c0e5af7c7826d899",
+          "model": "qwen3-embedding-4b",
+          "records": 20012,
+          "embedding_inputs": 384,
+          "input_deduplication": "exact_content_identity",
+          "completed_inputs": 384,
+          "completed_records": 20012,
+          "completed_batches": 16,
+          "stage_hits": 0,
+          "provider_replays": 0,
+          "fresh_requests": 16,
+          "batch_size": 24,
+          "workers": 2,
+          "target": "data/indexes/source-shaped-510-text-c0e5af7c7826d899",
+          "elapsed_ms": 20331.945166923106
+        },
+        "ann": {
+          "build_ms": 2427.2134169004858,
+          "nlist": 64,
+          "M": 24,
+          "efConstruction": 80
+        },
+        "disk_bytes": 841896501,
+        "probes": [
+          {
+            "question": "Find agents that delegate subtasks from a high-level planner to an action executor.",
+            "relevance_label": "hierarchical",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which approaches separate task decomposition from low-level browser actions?",
+            "relevance_label": "hierarchical",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find controllers that read DOM or accessibility text without receiving screenshots.",
+            "relevance_label": "text",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods operate from text observations and no rendered page images?",
+            "relevance_label": "text",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find agents that retrieve traces remembered from earlier, separate tasks.",
+            "relevance_label": "episodic",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods keep an episodic store across tasks?",
+            "relevance_label": "episodic",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find agents that look up reusable browser routines in a skill library.",
+            "relevance_label": "retrieval",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods retrieve existing browser skills before acting?",
+            "relevance_label": "retrieval",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find descriptions where it is unknown whether a separate task planner is used.",
+            "relevance_label": "unknown",
+            "precision_at_5": 0.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which reports leave the organization of planning and execution unspecified?",
+            "relevance_label": "unknown",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          }
+        ]
+      },
+      "cost_model_development_diagnostic": {
+        "choices": {
+          "P04": 72,
+          "P02": 24
+        },
+        "qualification": "Existing development cost coefficients, no refitting. Single-order verification timings are diagnostics, not randomized final latency/regret evidence."
+      }
+    },
+    {
+      "seed": 911,
+      "dataset": "data/generated/source-shaped-911-46fece3968209d4a.json",
+      "index": "data/indexes/source-shaped-911-46fece3968209d4a",
+      "profile_sha256": "a9fe9f139b02dcb829be428144a1dfcb0671c13a5e2abf615a145f4623d9e5c0",
+      "profile_source_papers": 38,
+      "profile_source_observations": 1021,
+      "audit": {
+        "observations": 50000,
+        "entities": {
+          "paper": 1792,
+          "method_configuration": 20516,
+          "metric": 6,
+          "benchmark": 99,
+          "reporting_group": 8972,
+          "comparison_scope": 198,
+          "evaluation_context": 8972,
+          "evidence": 50000,
+          "source_conflict": 512,
+          "method": 384,
+          "model": 8,
+          "conflict_member": 1024,
+          "experiment_run": 48494
+        },
+        "papers_with_observations": 1792,
+        "metric_counts": {
+          "latency": 2168,
+          "accuracy": 7140,
+          "success": 36172,
+          "tokens": 437,
+          "actions": 1100,
+          "score": 2983
+        },
+        "raw_units": {
+          "milliseconds": 1272,
+          "percent": 43312,
+          "seconds": 896,
+          "tokens": 437,
+          "count": 1100,
+          "source_score": 2983
+        },
+        "normalization_pairs": {
+          "milliseconds\u2192seconds": 1272,
+          "percent\u2192percent": 43312,
+          "seconds\u2192seconds": 896,
+          "tokens\u2192tokens": 437,
+          "count\u2192count": 1100,
+          "source_score\u2192source_score": 2983
+        },
+        "printed_decimal_places": {
+          "2": 16120,
+          "0": 4771,
+          "1": 29109
+        },
+        "missing_modality": 3888,
+        "conflict_groups": 512,
+        "conflicting_claims": 1024,
+        "known_result_identities": 48494,
+        "observations_per_configuration": {
+          "n": 20516,
+          "min": 1,
+          "median": 1.0,
+          "p95": 7,
+          "max": 19
+        },
+        "observations_per_paper": {
+          "n": 1792,
+          "min": 2,
+          "median": 19.0,
+          "p95": 62,
+          "max": 99
+        },
+        "observations_per_evidence": {
+          "n": 50000,
+          "min": 1,
+          "median": 1.0,
+          "p95": 1,
+          "max": 1
+        },
+        "configurations_per_method": {
+          "n": 384,
+          "min": 28,
+          "median": 54.0,
+          "p95": 65,
+          "max": 73
+        },
+        "unique_configuration_descriptions": 384,
+        "description_records": 20516,
+        "serialized_observation_bytes": 35870484,
+        "qualification": "Descriptive stored-data audit. Controlled correlations and generator truth do not establish similarity to a random real-paper population."
+      },
+      "distribution_total_variation": {
+        "metric_counts": 0.01639490695396667,
+        "raw_units": 0.00992430950048973,
+        "printed_decimal_places": 0.03467755142017631
+      },
+      "scales": [
+        {
+          "size": 1000,
+          "path": "data/generated/source-shaped-911-46fece3968209d4a-1000.json",
+          "observations_sha256": "dbbe7f87b02564b935cf52837b52e1bac70504337680b339fa567316bf1e6f17"
+        },
+        {
+          "size": 10000,
+          "path": "data/generated/source-shaped-911-46fece3968209d4a-10000.json",
+          "observations_sha256": "3f0e882b3b8cc2af435e2e3b4e36abc6d2f4e6818d5420477e48d5dd690ae002"
+        },
+        {
+          "size": 25000,
+          "path": "data/generated/source-shaped-911-46fece3968209d4a-25000.json",
+          "observations_sha256": "a1d3ef3e8762407479e4567362acbd8bdec8246f149c383285d39c5277db36ff"
+        },
+        {
+          "size": 50000,
+          "path": "data/generated/source-shaped-911-46fece3968209d4a.json",
+          "observations_sha256": "a3ba80229541e5b80c98df819b6b3464aa237f66d4fb90d2623837aa24b1ff97"
+        }
+      ],
+      "sql_plan_checks": 400,
+      "vectors": {
+        "index": "data/indexes/source-shaped-911-text-32d77d09ede218f3",
+        "manifest": {
+          "status": "complete",
+          "sha256": "deabb2fcdd70607fd113c42b57be1cb9f7833d0d4c6a2f4c4cba128fdabc7cdc",
+          "source_generation": "32d77d09ede218f3",
+          "model": "qwen3-embedding-4b",
+          "dimension": 2560,
+          "count": 20516,
+          "metric": "cosine_via_normalized_float32_inner_product",
+          "build_ms": 581.779332831502
+        },
+        "unique_inputs": 384,
+        "embedding_stage": {
+          "status": "complete",
+          "generation": "32d77d09ede218f3",
+          "model": "qwen3-embedding-4b",
+          "records": 20516,
+          "embedding_inputs": 384,
+          "input_deduplication": "exact_content_identity",
+          "completed_inputs": 384,
+          "completed_records": 20516,
+          "completed_batches": 16,
+          "stage_hits": 0,
+          "provider_replays": 16,
+          "fresh_requests": 0,
+          "batch_size": 24,
+          "workers": 2,
+          "target": "data/indexes/source-shaped-911-text-32d77d09ede218f3",
+          "elapsed_ms": 998.7499169073999
+        },
+        "ann": {
+          "build_ms": 2221.4791658334434,
+          "nlist": 64,
+          "M": 24,
+          "efConstruction": 80
+        },
+        "disk_bytes": 863092515,
+        "probes": [
+          {
+            "question": "Find agents that delegate subtasks from a high-level planner to an action executor.",
+            "relevance_label": "hierarchical",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which approaches separate task decomposition from low-level browser actions?",
+            "relevance_label": "hierarchical",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find controllers that read DOM or accessibility text without receiving screenshots.",
+            "relevance_label": "text",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods operate from text observations and no rendered page images?",
+            "relevance_label": "text",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find agents that retrieve traces remembered from earlier, separate tasks.",
+            "relevance_label": "episodic",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods keep an episodic store across tasks?",
+            "relevance_label": "episodic",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find agents that look up reusable browser routines in a skill library.",
+            "relevance_label": "retrieval",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which methods retrieve existing browser skills before acting?",
+            "relevance_label": "retrieval",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Find descriptions where it is unknown whether a separate task planner is used.",
+            "relevance_label": "unknown",
+            "precision_at_5": 0.0,
+            "unique_returned_descriptions": 1
+          },
+          {
+            "question": "Which reports leave the organization of planning and execution unspecified?",
+            "relevance_label": "unknown",
+            "precision_at_5": 1.0,
+            "unique_returned_descriptions": 1
+          }
+        ]
+      },
+      "cost_model_development_diagnostic": {
+        "choices": {
+          "P04": 66,
+          "P02": 30
+        },
+        "qualification": "Existing development cost coefficients, no refitting. Single-order verification timings are diagnostics, not randomized final latency/regret evidence."
+      }
+    }
+  ],
+  "qualification": "Source-shaped development simulation, not a validated model of scientific-paper populations. Labels are generator truth; ten semantic probes are development diagnostics. Evaluation-paper measurements never fit this profile. Reused identical descriptions do not become independent relevance examples."
+}

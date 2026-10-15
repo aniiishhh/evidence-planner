@@ -61,3 +61,47 @@ def test_identical_batches_share_one_request(tmp_path):
     assert len(calls) == 1
     assert result["embedding_stage"]["stage_hits"] == 1
     assert len(VectorStore(result["index"]).ids) == 6
+
+
+def test_exact_text_dedup_preserves_distinct_ids_filters_and_vector_identity(tmp_path):
+    calls = []
+
+    class Provider:
+        def __init__(self, **kwargs):
+            pass
+
+        def close(self):
+            pass
+
+        def embed(self, texts, model):
+            calls.extend(texts)
+            return np.asarray([[len(t), ord(t[0]), 1] for t in texts], dtype="float32"), {
+                "elapsed_ms": 1,
+                "replayed": False,
+            }
+
+    records = [
+        {"id": str(i), "content": text, "paper_id": f"p-{i % 2}"}
+        for i, text in enumerate(["alpha", "beta", "alpha", "gamma", "beta", "alpha", "gamma"])
+    ]
+    result = build_text_index(
+        records,
+        root=tmp_path,
+        batch_size=2,
+        deduplicate_inputs=True,
+        provider_factory=Provider,
+    )
+    assert sorted(calls) == ["alpha", "beta", "gamma"]
+    assert result["embedding_stage"]["completed_inputs"] == 3
+    assert result["embedding_stage"]["completed_records"] == 7
+    store = VectorStore(result["index"])
+    try:
+        assert store.ids == [str(i) for i in range(7)]
+        assert np.array_equal(store.vectors[0], store.vectors[2])
+        assert np.array_equal(store.vectors[0], store.vectors[5])
+        assert store.record("5")["paper_id"] == "p-1"
+        reference = store.search(store.vectors[0], filters={"paper_id": "p-1"}, k=2, plan="P05")
+        other = store.search(store.vectors[0], filters={"paper_id": "p-1"}, k=2, plan="P06")
+        assert [h["id"] for h in reference["hits"]] == [h["id"] for h in other["hits"]]
+    finally:
+        store.close()

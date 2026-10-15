@@ -51,11 +51,32 @@ def audit(rows, entities):
             raise ValueError("Paper/source namespace mismatch")
         if records["evidence"][row.evidence_id]["paper_id"] != row.paper_id:
             raise ValueError("Evidence belongs to a different source paper")
+        if row.comparison_scope:
+            scope = records.get("comparison_scope", {}).get(row.comparison_scope)
+            if not scope or scope["benchmark_id"] != row.benchmark_id:
+                raise ValueError("Dangling or mismatched comparison scope")
+        if row.conflict_group and row.conflict_group not in records.get("source_conflict", {}):
+            raise ValueError("Dangling conflict group")
     for cfg in configs.values():
         if cfg["method_id"] not in records.get("method", {}):
             raise ValueError("Dangling method reference")
         if cfg.get("model_id") and cfg["model_id"] not in records.get("model", {}):
             raise ValueError("Dangling model reference")
+        if cfg.get("paper_id") and cfg["paper_id"] not in records.get("paper", {}):
+            raise ValueError("Dangling configuration paper")
+    for kind in ("reporting_group", "evaluation_context", "experiment_run"):
+        for record in records.get(kind, {}).values():
+            for field, target in (
+                ("paper_id", "paper"),
+                ("benchmark_id", "benchmark"),
+                ("comparison_scope", "comparison_scope"),
+                ("configuration_id", "method_configuration"),
+            ):
+                if record.get(field) and record[field] not in records.get(target, {}):
+                    raise ValueError(f"Dangling {kind}.{field}")
+    for evidence in records.get("evidence", {}).values():
+        if evidence.get("run_id") and evidence["run_id"] not in records.get("experiment_run", {}):
+            raise ValueError("Dangling evidence run")
     pairs = defaultdict(list)
     for row in rows:
         if row.conflict_group:
