@@ -1,0 +1,18 @@
+{
+  "protocol": "controlled-adaptive-v1",
+  "role": "evaluation",
+  "track": "controlled",
+  "size": 50000,
+  "scope": "mock-1",
+  "metric": "success",
+  "k": 17,
+  "filters": {"modality": "vision"},
+  "direction": "higher",
+  "budget": "max(32, twice the global-independence P03 prefix estimate)",
+  "start": "Force an ordered start as a controlled adaptation exercise; separately record what the stale cost planner would actually choose.",
+  "candidates": ["P03-static", "P02", "P03-adaptive"],
+  "repetitions": 5,
+  "plan_order_seed": 51727,
+  "overhead": "switch_setup_and_first_candidate_ms measures generator setup, seek and first fallback candidate retrieval. It is included in adaptive total time, not added again. Remaining posting work and deduplication remain execution work.",
+  "reference": "Independent SQLite top-k over the same frozen records."
+}
