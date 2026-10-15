@@ -23,6 +23,8 @@ def test_summary_policies_empty_populations_and_cache_generation(tmp_path):
         for agg in ("mean", "count", "sum", "min", "max"):
             query = q.model_copy(update={"aggregate": agg})
             assert execute(store, query, "P11").value == execute(store, query, "P04").value
+            if agg in ("min", "max"):
+                assert execute(store, query, "P11").witness_ids == execute(store, query, "P04").witness_ids
         unknown = q.model_copy(update={"filters": {"modality": "missing"}})
         materialize(store, unknown)
         assert execute(store, unknown.model_copy(update={"aggregate": "mean"}), "P11").value is None

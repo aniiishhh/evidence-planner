@@ -136,6 +136,15 @@ class Query(Contract):
         )
 
     @property
+    def ordered_requirement(self):
+        """Direction and qualifying-row demand for a valid ordered early stop."""
+        if self.operation == "topk":
+            return self.direction, self.k
+        if self.aggregate in ("min", "max"):
+            return ("lower" if self.aggregate == "min" else "higher"), 1
+        return None
+
+    @property
     def fingerprint(self):
         return hashlib.sha256(json.dumps(self.model_dump(), sort_keys=True).encode()).hexdigest()
 
@@ -159,10 +168,12 @@ class Execution(BaseModel):
     plan: str
     query_hash: str
     ids: list[str] = Field(default_factory=list)
+    witness_ids: list[str] = Field(default_factory=list)
     value: float | int | None = None
     elapsed_ms: float
     work: Work
     complete: bool = True
+    coverage_reason: str = "Exact result under the stored query policy; legacy proof details unavailable."
     qualification: str = (
         "Exact over stored source claims under the specified scope; extraction truth is separate."
     )
@@ -172,9 +183,26 @@ class PhysicalPlan(Contract):
     id: str
     operators: tuple[str, ...]
     operations: tuple[str, ...]
+    aggregate_functions: tuple[str, ...] = ("count", "sum", "mean", "min", "max")
     exact: bool = True
     ordered: bool = False
     covering: bool = False
+
+    def supports(self, query):
+        return query.operation in self.operations and (
+            query.operation != "aggregate" or query.aggregate in self.aggregate_functions
+        )
+
+    def operators_for(self, query):
+        operators = list(self.operators)
+        if query.operation == "aggregate":
+            operation = {"count": "Count", "sum": "Sum", "mean": "Mean", "min": "Minimum", "max": "Maximum"}[
+                query.aggregate
+            ]
+            operators = [operation if op == "TopKOrAggregate" else op for op in operators]
+            if self.ordered and query.ordered_requirement and "SafeStop" not in operators:
+                operators.append("SafeStop")
+        return tuple(operators)
 
 
 PLANS = {
@@ -191,7 +219,8 @@ PLANS = {
         PhysicalPlan(
             id="P03",
             operators=("ScoreScan", "Fetch", "Filter", "SafeStop"),
-            operations=("topk",),
+            operations=("topk", "aggregate"),
+            aggregate_functions=("min", "max"),
             ordered=True,
         ),
         PhysicalPlan(

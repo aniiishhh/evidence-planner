@@ -13,10 +13,16 @@ from evidence_planner.vectors import VectorStore
 
 def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
     rows, entities = synthetic(seed=51, n=1000)
+    entities["reporting_group"][0].update(
+        header="Success (%)", context_axes=[{"header": "Split", "text": "Test"}], table_index=7
+    )
+    for evidence in entities["evidence"]:
+        evidence["page"] = 4
     Store.build(tmp_path / "rocks", rows, entities)
     with Store(tmp_path / "rocks") as store:
         api = ExperimentAPI(
-            {"mock": store}, CostModel([0.01, 0.001, 0.004, 0.001, 0.001, 0.001, 0.001]), tmp_path
+            {"mock": store, "automatic": store},
+            CostModel([0.01, 0.001, 0.004, 0.001, 0.001, 0.001, 0.001]), tmp_path
         )
         server = HTTPServer(("127.0.0.1", 0), make_handler(api))
         thread = Thread(target=server.serve_forever, daemon=True)
@@ -26,6 +32,15 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
                 catalog = client.get("/api/catalog")
                 assert catalog.status_code == 200
                 assert catalog.json()["datasets"]["mock"]["manifest"]["rows"] == 1000
+                groups = catalog.json()["datasets"]["mock"]["groups"]
+                source_group = next(
+                    g for g in groups if g["scope_id"] == "mock-0" and g["scope_type"] == "reporting"
+                )
+                assert source_group["paper_id"] == "mock-0"
+                assert "Success (%) · Split: Test" in source_group["scope_label"]
+                assert source_group["table_index"] == 7  # An extraction index, not a printed table number.
+                automatic_groups = catalog.json()["datasets"]["automatic"]["groups"]
+                assert all(g["source_page"] == 4 and "page 4" in g["scope_label"] for g in automatic_groups)
                 response = client.post(
                     "/api/run",
                     json={
@@ -60,6 +75,26 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
                     == 400
                 )
                 assert "What would you like to know?" in client.get("/").text
+                maximum = client.post(
+                    "/api/run",
+                    json={
+                        "query": {
+                            "comparison_scope": "mock-0",
+                            "metric_id": "success",
+                            "operation": "aggregate",
+                            "aggregate": "max",
+                        }
+                    },
+                )
+                assert maximum.status_code == 200
+                extreme = maximum.json()
+                assert set(extreme["actual"]) == {"P01", "P02", "P03", "P04"}
+                assert len(extreme["evidence"]) == 1
+                assert (
+                    extreme["evidence"][0]["observation"]["id"]
+                    == extreme["selected_result"]["witness_ids"][0]
+                )
+                assert extreme["evidence"][0]["observation"]["value"] == extreme["selected_result"]["value"]
                 assert client.post("/api/run", json={"query": {"metric_id": "success"}}).status_code == 400
                 assert client.post("/api/run", content=b"x" * 70000).status_code == 400
                 assert client.get("/.env").status_code == 404

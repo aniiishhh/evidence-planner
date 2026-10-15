@@ -29,7 +29,7 @@ Visible nondecorative text contrast was checked from computed browser colors. Th
 
 ## Reproduction and artifacts
 
-Run `uv run evidence serve --warm-ann`, then use the three query tabs and the mock presets. Enable alternative execution to inspect comparisons, or disable it to run only the selected access path. Expand operator work, source evidence and typed query/EXPLAIN. Downloaded execution JSON contains the applied query, provenance and observed work; credentials are never part of it.
+Run `uv run evidence serve --warm-ann`, then ask a question or select one of three visible examples. Browse categories and expand more examples; structured query tabs and mock presets remain under collapsed Advanced query controls. Enable alternative execution to inspect comparisons, or disable it to run only the selected access path. Expand operator work, source evidence and typed query/EXPLAIN. Downloaded execution JSON contains the applied query, provenance and observed work; credentials are never part of it.
 
 Local screenshots are in ignored `output/playwright/`: numerical/semantic desktop, mobile controls/execution and automatic source evidence. Browser state/log files are ignored under `.playwright-cli/`. No simulated error response is part of product execution or benchmark results.
 
@@ -37,4 +37,4 @@ Validation also passed: 25 pytest tests, Ruff on changed Python files, JavaScrip
 
 ## Limits still visible
 
-The automatic structured database has only 32 claims; all 100 papers are fully text-indexed but not fully measurement-linked. The current semantic probes and ANN models are development operator tests. Final held-out templates/parameters, independently scored source QA/relevance and broader chart/diagram quality work remain. Mean-recall thresholds never guarantee recall for an individual query, and exact database execution does not certify PDF interpretation.
+The live automatic structured database now has 1,357 source-cell-grounded claims in 47 papers (246 reporting groups); all 100 papers are text-indexed. The 32-claim automatic pilot remains historical. See [corpus and extrema results](corpus-and-extrema.md) for the current checkpoint. Automatically interpreted measurement coverage and source accuracy remain limited. The current semantic probes and ANN models are development operator tests. Final held-out templates/parameters, independently scored source QA/relevance and broader chart/diagram quality work remain. Mean-recall thresholds never guarantee recall for an individual query, and exact database execution does not certify PDF interpretation.

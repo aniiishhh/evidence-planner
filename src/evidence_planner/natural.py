@@ -61,7 +61,20 @@ def scopes(catalog):
         for group in spec["groups"]:
             key = f"{dataset}:{group['scope_type']}:{group['scope_id']}"
             if key not in result:
-                result[key] = {k: group.get(k) for k in ("scope_type", "scope_id", "title")}
+                result[key] = {
+                    k: group.get(k)
+                    for k in (
+                        "scope_type",
+                        "scope_id",
+                        "title",
+                        "paper_id",
+                        "scope_label",
+                        "header",
+                        "context_axes",
+                        "table_index",
+                        "source_page",
+                    )
+                }
                 result[key].update(dataset=dataset, metrics=[])
             result[key]["metrics"].append({k: group.get(k) for k in ("metric_id", "unit", "direction")})
     return result
@@ -93,7 +106,9 @@ def scope_choices(available, metric=None, *, hybrid=False, policies=None):
             "id": key,
             "label": friendly.get(s["scope_id"], s.get("title") or s["scope_id"])
             if s["dataset"] == "fixture"
-            else (s.get("title") or s["scope_id"]).replace("Controlled synthetic study: ", "Mock study: ")
+            else (s.get("scope_label") or s.get("title") or s["scope_id"]).replace(
+                "Controlled synthetic study: ", "Mock study: "
+            )
             + (" (automatically linked)" if s["dataset"] == "automatic" else ""),
         }
         for key, s in available.items()
@@ -108,7 +123,7 @@ def scope_choices(available, metric=None, *, hybrid=False, policies=None):
     )
 
 
-def anchors(question, available):
+def anchors(question, available, papers=()):
     lower = question.lower().replace("success-rate", "success rate")
     result = {}
     count = re.search(
@@ -125,9 +140,9 @@ def anchors(question, available):
         result["k"] = WORDS[token] if token in WORDS else int(token)
         if not 1 <= result["k"] <= 50:
             raise ValueError("Please request between 1 and 50 results.")
-    if re.search(r"\b(highest|largest|best|most successful)\b", lower):
+    if re.search(r"\b(highest|largest|best|most successful|maximum)\b", lower):
         result["direction"] = "higher"
-    if re.search(r"\b(lowest|smallest|cheapest|fastest|least)\b", lower):
+    if re.search(r"\b(lowest|smallest|cheapest|fastest|least|minimum)\b", lower):
         if "direction" in result:
             raise ValueError("Ask for highest or lowest values in a single query.")
         result["direction"] = "lower"
@@ -135,6 +150,8 @@ def anchors(question, available):
         metric
         for metric, expression in (
             ("success", r"\bsuccess(?:\s+rates?)?\b"),
+            ("accuracy", r"\baccuracy\b"),
+            ("score", r"\bscores?\b"),
             ("cost", r"\bcost\b"),
             ("latency", r"\blatency\b"),
             ("tokens", r"\btokens?\b"),
@@ -152,6 +169,10 @@ def anchors(question, available):
         result["operation"] = "count"
     elif re.search(r"\bsum\b", lower):
         result["operation"] = "sum"
+    elif re.search(r"\bminimum\b", lower):
+        result["operation"] = "min"
+    elif re.search(r"\bmaximum\b", lower):
+        result["operation"] = "max"
     elif "direction" in result or "k" in result:
         result["operation"] = "topk"
     if re.search(r"\bvision\b", lower):
@@ -205,6 +226,24 @@ def anchors(question, available):
                 result["scope_key"] = key
     elif len(paper_matches) > 1:
         result["multiple_scopes"] = True
+    # Corpus IDs and full titles work without maintaining a paper-name lookup.
+    # A short title before a colon (e.g. WorkArena) is also an explicit anchor.
+    matched_ids = {values[1] for _, values in paper_matches}
+    for paper in papers:
+        title, pid = paper.get("title") or "", paper["paper_id"]
+        names = [pid, title]
+        short, separator, _ = title.partition(":")
+        if separator and 4 <= len(short) <= 70:
+            names.append(short)
+        if any(
+            name and re.search(r"(?<![\w-])" + re.escape(name.lower()) + r"(?![\w-])", lower)
+            for name in names
+        ):
+            matched_ids.add(pid)
+    if len(matched_ids) == 1:
+        result["paper_id"] = next(iter(matched_ids))
+    elif len(matched_ids) > 1:
+        result["multiple_scopes"] = True
     return result
 
 
@@ -212,7 +251,10 @@ def literal_intent(question, a, available):
     lower = question.lower()
     semantic = bool(
         re.search(r"\b(find|search|papers about|passages about|how does|how do|explain)\b", lower)
-    ) and not (("direction" in a and "metric_id" in a) or a.get("operation") in ("mean", "count", "sum"))
+    ) and not (
+        ("direction" in a and "metric_id" in a)
+        or a.get("operation") in ("mean", "count", "sum", "min", "max")
+    )
     hierarchical = hierarchical_condition(lower)
     base = dict(
         kind="semantic" if semantic else "hybrid" if hierarchical else "numerical",
@@ -235,11 +277,13 @@ def literal_intent(question, a, available):
         return Intent(**base)
     # A bounded vocabulary prevents the fast path from quietly ignoring added conditions.
     rest = lower
+    if a.get("paper_id"):
+        rest = rest.replace(a["paper_id"].lower(), " ")
     for scope in available.values():
         rest = rest.replace(scope["scope_id"], " ")
     for word in (*REGIMES, *PAPERS):
         rest = rest.replace(word, " ")
-    allowed = "please me rank compare by based values value observations observation configurations configuration show the top highest lowest largest smallest best worst most successful which what is are a an in on of for from with using have has and rate rates success cost latency actions tokens agent agents methods method claims claim results result machine human vision text only average mean count how many sum mock synthetic study paper main reporting group comparison scope hierarchical planning use uses that do include input"
+    allowed = "please me rank compare by based values value observations observation configurations configuration show the top highest lowest largest smallest best worst most successful which what is are a an in on of for from with using have has and rate rates success accuracy score scores cost latency actions tokens agent agents methods method claims claim results result machine human vision text only average mean count how many sum minimum maximum mock synthetic study paper main reporting group comparison scope hierarchical planning use uses that do include input"
     rest = re.sub(r"\b(?:" + "|".join(allowed.split() + list(WORDS)) + r")\b|\d+|[\s.,?!:;()\-]", "", rest)
     if rest:
         return None
@@ -264,13 +308,25 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
     if not question:
         raise ValueError("Enter a question about the evidence.")
     available = scopes(catalog)
-    a = anchors(question, available)
+    a = anchors(question, available, catalog["papers"])
     if scope_choice is not None:
         if scope_choice not in available:
             raise ValueError("This study choice is no longer available. Ask the question again.")
         if a.get("scope_key") and a["scope_key"] != scope_choice:
             raise ValueError("The chosen study conflicts with the study named in the question.")
+        if (
+            a.get("paper_id")
+            and available[scope_choice].get("paper_id") != a["paper_id"]
+            and scope_choice != a.get("scope_key")
+        ):
+            raise ValueError("The chosen study conflicts with the paper named in the question.")
         a["scope_key"] = scope_choice
+    candidates = {
+        key: scope
+        for key, scope in available.items()
+        if (not a.get("scope_key") or key == a["scope_key"])
+        and (a.get("scope_key") or not a.get("paper_id") or scope.get("paper_id") == a["paper_id"])
+    }
     proposal = literal_intent(question, a, available)
     if (
         (proposal is None or proposal.kind != "semantic")
@@ -305,6 +361,12 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
         }
     inference = None
     if proposal is None:
+        # Never send hundreds of unrelated source groups to a language model.
+        # A numerical query must identify its population through the question
+        # or a short follow-up. No truncated arbitrary subset becomes a default.
+        model_scopes = candidates if a.get("scope_key") or a.get("paper_id") else {}
+        if len(model_scopes) > 24:
+            model_scopes = {}
         api = provider_factory(timeout=120)
         try:
             response = api.chat(
@@ -327,7 +389,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
                             {
                                 "question": question,
                                 "required_anchors": a,
-                                "scopes": available,
+                                "scopes": model_scopes,
+                                "scope_selection_required": not bool(model_scopes),
                                 "papers": catalog["papers"],
                                 "predicate_policies": catalog["predicate_policies"],
                                 "supported_numerical_filters": {
@@ -355,7 +418,7 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
             proposal.clarification or "This condition is not supported by the current query operators."
         )
         choices = (
-            scope_choices(available, a.get("metric_id"))
+            scope_choices(candidates, a.get("metric_id"))
             if not a.get("scope_key")
             and re.search(r"\b(study|scope|reporting group|dataset|setting)\b", clarification, re.I)
             and not re.search(r"\b(memory|reflection|fine.tuned)\b", question, re.I)
@@ -380,7 +443,13 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
             "The language proposal changed an explicit limit, order or search contract. Please rephrase."
         )
     if proposal.kind == "semantic":
-        if ("direction" in a and "metric_id" in a) or a.get("operation") in ("count", "mean", "sum"):
+        if ("direction" in a and "metric_id" in a) or a.get("operation") in (
+            "count",
+            "mean",
+            "sum",
+            "min",
+            "max",
+        ):
             raise ValueError(
                 "A numerical request cannot be answered by a passage search. Specify one study to rank or aggregate."
             )
@@ -446,11 +515,11 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
     key = f"{proposal.dataset}:{proposal.scope_type}:{proposal.scope_id}"
     if a.get("scope_key") and key != a["scope_key"]:
         raise ValueError("The language proposal changed the study named in the question.")
-    if key not in available:
-        if any((proposal.scope_id, proposal.dataset, proposal.scope_type)):
+    if key not in available or not (a.get("scope_key") or a.get("paper_id")):
+        if key not in available and any((proposal.scope_id, proposal.dataset, proposal.scope_type)):
             raise ValueError("The language proposal named an unavailable study.")
         candidates = scope_choices(
-            available,
+            candidates,
             proposal.metric_id,
             hybrid=proposal.kind == "hybrid",
             policies=catalog["predicate_policies"],
@@ -464,6 +533,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
             "inference": inference,
         }
     scope = available[key]
+    if key not in candidates:
+        raise ValueError("The language proposal changed the paper named in the question.")
     if proposal.metric_id not in {m["metric_id"] for m in scope["metrics"]}:
         raise ValueError("This measurement is not available in that study.")
     if (
@@ -505,7 +576,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
         if proposal.operation == "topk"
         else f"{proposal.operation.title()} of {proposal.metric_id} over qualifying claims"
     )
-    summary = f"{action} in {scope.get('title') or scope['scope_id']}" + (
+    label = scope.get("scope_label") or scope.get("title") or scope["scope_id"]
+    summary = f"{action} in {label}" + (
         "; apply the hierarchical-planning condition." if proposal.kind == "hybrid" else "."
     )
     return {
@@ -513,7 +585,7 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
         "kind": proposal.kind,
         "request": {"dataset": proposal.dataset, "query": query.model_dump()},
         "summary": summary,
-        "scope_label": scope.get("title") or scope["scope_id"],
+        "scope_label": label,
         "scope_type": proposal.scope_type,
         "dataset": proposal.dataset,
         "interpretation_ms": (perf_counter() - started) * 1000,

@@ -43,12 +43,18 @@ def materialize(store, query):
         raise FileExistsError("Summary already exists for this generation and policy")
     start = perf_counter()
     values, work = [], Work(seeks=1)
+    extrema = {"min": None, "max": None}
     for _, raw in store.scan(prefix("cover", *query.scope, query.metric_id, "higher")):
         work.scanned += 1
         work.bytes_read += len(raw)
         row = json.loads(raw)
         if query.matches(row):
             values.append(row["value"])
+            for operation in ("min", "max"):
+                current = extrema[operation]
+                candidate = (row["value"] if operation == "min" else -row["value"], row["id"])
+                if current is None or candidate < current:
+                    extrema[operation] = candidate
     total = math.fsum(values)
     result = {
         "count": len(values),
@@ -59,6 +65,7 @@ def materialize(store, query):
     }
     summary = {
         "statistics": result,
+        "extremum_witnesses": {op: [entry[1]] if entry else [] for op, entry in extrema.items()},
         "population_ms": (perf_counter() - start) * 1000,
         "population_work": work.model_dump(),
         "query_policy": query.model_dump(),
@@ -97,6 +104,8 @@ def execute_reuse(store, query, plan):
             plan=plan,
             query_hash=query.fingerprint,
             value=cached["statistics"][query.aggregate],
+            witness_ids=cached.get("extremum_witnesses", {}).get(query.aggregate, []),
+            coverage_reason="Complete materialized summary for this corpus generation and exact query policy.",
             work=work,
             elapsed_ms=(perf_counter() - start) * 1000,
         )
@@ -105,8 +114,10 @@ def execute_reuse(store, query, plan):
         plan=plan,
         query_hash=query.fingerprint,
         ids=result["ids"],
+        witness_ids=result.get("witness_ids", []),
         value=result["value"],
         work=work,
         elapsed_ms=(perf_counter() - start) * 1000,
         qualification=result["qualification"],
+        coverage_reason="Complete cached result for this corpus generation and exact query policy.",
     )

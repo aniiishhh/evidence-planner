@@ -199,3 +199,117 @@ def test_model_cannot_add_an_unrequested_hybrid_predicate():
             catalog(),
             provider_factory=Fake,
         )
+
+
+def test_minimum_and_maximum_language_preserves_aggregate_semantics():
+    for word, function, direction in (("minimum", "min", "lower"), ("maximum", "max", "higher")):
+        result = interpret(
+            f"What is the {word} success rate in the WebArena paper?",
+            catalog(),
+            provider_factory=no_model,
+        )
+        q = result["request"]["query"]
+        assert q["operation"] == "aggregate" and q["aggregate"] == function
+        assert q["direction"] == direction and q["reporting_group"] == "wa-main"
+
+
+def corpus_catalog():
+    c = catalog()
+    c["datasets"]["automatic"] = {
+        "groups": [
+            {
+                "scope_type": "reporting",
+                "scope_id": f"group-{i}",
+                "paper_id": f"paper-{i // 2}",
+                "title": f"Study{i // 2}: Research results",
+                "scope_label": f"Study{i // 2} · {'Test' if i % 2 else 'Dev'} (%)",
+                "header": "Test (%)" if i % 2 else "Dev (%)",
+                "context_axes": [],
+                "metric_id": "success",
+                "unit": "percent",
+                "direction": "higher",
+            }
+            for i in range(100)
+        ]
+    }
+    c["papers"] += [{"paper_id": f"paper-{i}", "title": f"Study{i}: Research results"} for i in range(50)]
+    return c
+
+
+def test_named_paper_clarification_only_offers_its_groups_and_keeps_source_labels():
+    c = corpus_catalog()
+    result = interpret("Show the 3 highest success rates in paper-6.", c, provider_factory=no_model)
+    assert result["kind"] == "clarify"
+    assert {x["id"] for x in result["choices"]} == {
+        "automatic:reporting:group-12",
+        "automatic:reporting:group-13",
+    }
+    assert all("Study6" in x["label"] for x in result["choices"])
+    selected = interpret(
+        "Show the 3 highest success rates in paper-6.",
+        c,
+        provider_factory=no_model,
+        scope_choice="automatic:reporting:group-12",
+    )
+    assert selected["request"]["query"]["reporting_group"] == "group-12"
+    with pytest.raises(ValueError, match="conflicts"):
+        interpret(
+            "Show the 3 highest success rates in paper-6.",
+            c,
+            provider_factory=no_model,
+            scope_choice="automatic:reporting:group-14",
+        )
+
+
+def test_model_scope_context_is_bounded_to_named_paper_or_explicit_choice():
+    import json
+
+    calls = []
+
+    class Fake:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, messages, **kwargs):
+            payload = json.loads(messages[-1]["content"])
+            calls.append(payload)
+            proposal = {
+                "kind": "clarify",
+                "dataset": None,
+                "scope_type": None,
+                "scope_id": None,
+                "metric_id": "success",
+                "operation": "topk",
+                "direction": "higher",
+                "k": 3,
+                "filters": {},
+                "paper_id": None,
+                "mode": "exact",
+                "predicate_id": None,
+                "clarification": "Which study should provide these values?",
+            }
+            return {
+                "response": {
+                    "choices": [{"finish_reason": "stop", "message": {"content": json.dumps(proposal)}}]
+                },
+                "request": {"model": "fake"},
+                "elapsed_ms": 1,
+                "replayed": True,
+            }
+
+        def close(self):
+            pass
+
+    question = "Please provide an ordered list of the 3 highest success values in Study6."
+    result = interpret(question, corpus_catalog(), provider_factory=Fake)
+    assert len(calls[-1]["scopes"]) == 2
+    assert all(s["paper_id"] == "paper-6" for s in calls[-1]["scopes"].values())
+    assert len(result["choices"]) == 2
+    interpret(question, corpus_catalog(), provider_factory=Fake, scope_choice="automatic:reporting:group-12")
+    assert list(calls[-1]["scopes"]) == ["automatic:reporting:group-12"]
+    interpret(
+        "Please provide an ordered list of the 3 highest success values.",
+        corpus_catalog(),
+        provider_factory=Fake,
+    )
+    assert calls[-1]["scopes"] == {} and calls[-1]["scope_selection_required"]

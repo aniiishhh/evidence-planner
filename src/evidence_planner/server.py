@@ -43,6 +43,7 @@ class ExperimentAPI:
         self.planner = planner or UnifiedPlanner(numerical=model)
         self.vectors, self.predicates = vectors, predicates or {}
         self.provider_factory = provider_factory
+        self._catalog = None
 
     def interpret(self, request):
         from .provider import Voyager
@@ -81,6 +82,9 @@ class ExperimentAPI:
             api.close()
 
     def catalog(self):
+        # Index generations are immutable throughout this server's lifetime.
+        if self._catalog is not None:
+            return self._catalog
         datasets = {}
         for name, store in self.stores.items():
             groups = []
@@ -97,17 +101,56 @@ class ExperimentAPI:
                 )
                 paper_ids = stats["counts"]["paper_id"]
                 if len(paper_ids) == 1:
-                    paper = json.loads(store.db[prefix("entity", "paper") + segment(next(iter(paper_ids)))])
+                    paper_id = next(iter(paper_ids))
+                    paper = json.loads(store.db[prefix("entity", "paper") + segment(paper_id)])
                     groups[-1]["title"] = paper.get("title", scope)
+                    groups[-1]["paper_id"] = paper_id
+                context = store.db.get(
+                    prefix("entity", f"{kind}_group" if kind == "reporting" else "comparison_scope")
+                    + segment(scope)
+                )
+                if context:
+                    context = json.loads(context)
+                    groups[-1].update(
+                        {
+                            k: context[k]
+                            for k in ("header", "context_axes", "table_index", "coverage")
+                            if k in context
+                        }
+                    )
+                label = groups[-1].get("title", scope)
+                if groups[-1].get("header"):
+                    label += " · " + groups[-1]["header"]
+                for axis in groups[-1].get("context_axes", []):
+                    label += f" · {axis['header']}: {axis['text']}"
+                if name == "automatic":
+                    row = next(store.scan(prefix("score", kind, scope, metric, "higher")), None)
+                    if row:
+                        observation = json.loads(store.get(row[1].decode()))
+                        evidence = json.loads(
+                            store.db[prefix("entity", "evidence") + segment(observation["evidence_id"])]
+                        )
+                        groups[-1]["source_page"] = evidence.get("page")
+                        if evidence.get("page") is not None:
+                            label += f" · page {evidence['page']}"
+                groups[-1]["scope_label"] = label
                 metric_record = json.loads(store.db[prefix("entity", "metric") + segment(metric)])
                 groups[-1]["unit"] = metric_record.get("normalized_unit", metric_record.get("unit"))
                 groups[-1]["direction"] = metric_record.get("direction", "higher")
+            # Two extracted regions on the same page can have the same header.
+            # Region IDs are explicitly extraction indices, never invented paper labels.
+            labels = {}
+            for group in groups:
+                labels.setdefault(group["scope_label"], set()).add(group["scope_id"])
+            for group in groups:
+                if len(labels[group["scope_label"]]) > 1 and "table_index" in group:
+                    group["scope_label"] += f" · source region {group['table_index']}"
             datasets[name] = {"groups": groups, "manifest": json.loads(store.db[b"meta/manifest"])}
         manifest = self.root / "data/corpus/manifest.json"
         papers = json.loads(manifest.read_text())["papers"] if manifest.exists() else []
         extraction_report = self.root / "artifacts/extraction-corpus.json"
         extractions = json.loads(extraction_report.read_text()) if extraction_report.exists() else []
-        return {
+        self._catalog = {
             "datasets": datasets,
             "plans": plan_registry(),
             "vector_index": self.vectors.manifest if self.vectors else None,
@@ -136,6 +179,7 @@ class ExperimentAPI:
             },
             "qualification": "Live single-request local measurements. Curated synthetic regimes; extraction/source truth and final held-out evaluation remain separate.",
         }
+        return self._catalog
 
     def run(self, request):
         start = perf_counter()
@@ -161,10 +205,16 @@ class ExperimentAPI:
         if request.all_plans:
             if isinstance(q, Query):
                 for p, spec in PLANS.items():
-                    if p != selected["plan"] and q.operation in spec.operations:
+                    if p != selected["plan"] and spec.supports(q):
                         r = execute(store, q, p).model_dump()
                         if r["ids"] != selected["ids"] or r["value"] != selected["value"]:
                             raise RuntimeError("Plan disagreement: no answer may be displayed")
+                        if (
+                            r.get("witness_ids")
+                            and selected.get("witness_ids")
+                            and r["witness_ids"] != selected["witness_ids"]
+                        ):
+                            raise RuntimeError("Extreme-value source witnesses disagree")
                         actual[p] = r
             elif isinstance(q, HybridQuery):
                 for plan in ("P09", "P10"):
@@ -211,7 +261,7 @@ class ExperimentAPI:
         if isinstance(q, SemanticQuery):
             evidence = [self.vectors.record(h["id"]) for h in selected["hits"]]
         else:
-            for oid in selected["ids"]:
+            for oid in selected["ids"] or selected.get("witness_ids", []):
                 row = json.loads(store.get(oid))
                 config = json.loads(
                     store.db[prefix("entity", "method_configuration") + segment(row["configuration_id"])]
@@ -344,7 +394,9 @@ def serve(port=8765, *, warm_ann=False):
     weights = json.loads((root / "artifacts/planner/cost-model.json").read_text())["weights_ms"]
     stores = {}
     candidates = {"fixture": root / "data/indexes/pilot-v2", "mock": root / "data/indexes/mock-v2-911"}
-    automatic = root / "artifacts/automatic-pilot.json"
+    automatic = root / "artifacts/automatic-corpus.json"
+    if not automatic.exists():
+        automatic = root / "artifacts/automatic-pilot.json"
     if automatic.exists():
         candidates["automatic"] = root / json.loads(automatic.read_text())["index"]
     try:

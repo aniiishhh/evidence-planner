@@ -8,7 +8,7 @@ An answer summary appears before the pipeline, predicted/observed costs, work co
 
 `POST /api/interpret` uses a bounded parser for simple language and a schema-validated Voyager proposal for richer wording. It returns a typed numerical, semantic or hybrid request, or a clarification. `/api/run` uses the same common cost planner and executors as the structured interface. No example bypasses interpretation through a hidden canned execution result.
 
-All twelve example questions were submitted to the real interpretation endpoint and returned valid typed requests. Live browser executions passed for:
+The original twelve example questions were submitted to the real interpretation endpoint and returned valid typed requests. Live browser executions passed for:
 
 - A WebArena-paper numerical query, with a source-local answer and four numerical paths.
 - A paper-topic search over real embedded chunks, selecting P06.
@@ -19,9 +19,9 @@ All twelve example questions were submitted to the real interpretation endpoint 
 
 Free-form wording was also tested against the real language service. “Could you provide an ordered list of the three highest success values from the WebArena paper?” produced a validated numerical request, then executed successfully using P04. A polite variation about four vision configurations in the rare-bottom mock study compiles locally and executes using P02.
 
-An initial model proposal wrongly added a hierarchical condition to an ordinary numerical question. This was caught during implementation. Code now refuses an unrequested hybrid condition, and a regression test checks the refusal. Explicit result limits, directions, known scopes, measurements and supported metadata anchors constrain model proposals. Multiple measurements/populations and unsupported capability ranking are not silently reduced to a different question. Ambiguous studies use plain-language choice labels.
+An initial model proposal wrongly added a hierarchical condition to an ordinary numerical question. This was caught during implementation. Code now refuses an unrequested hybrid condition, and a regression test checks the refusal. Explicit result limits, directions, known scopes, measurements and supported metadata anchors constrain model proposals. Multiple measurements/populations and unsupported capability ranking are not silently reduced to a different question. Ambiguous studies use plain-language choice labels. Corpus choices now include source headers, context axes and pages. Model prompts contain only the explicitly selected scope or named paper, with a 24-group bound, rather than the full corpus of reporting groups. Two additional MIN/MAX examples execute ordered proof paths and expose their source witnesses; see [current corpus and extrema results](corpus-and-extrema.md).
 
-31 pytest tests pass, including real HTTP interpretation-to-execution, invalid scope choices, model-added/dropped conditions and source metadata. Ruff and JavaScript syntax checks pass. Browser screenshots are ignored local artifacts under `output/playwright/natural-*.png`.
+49 pytest tests pass, including real HTTP interpretation-to-execution, invalid scope choices, model-added/dropped conditions and source metadata. Ruff and JavaScript syntax checks pass. Browser screenshots are ignored local artifacts under `output/playwright/natural-*.png`.
 
 ## Limits
 

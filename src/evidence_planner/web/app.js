@@ -63,6 +63,11 @@ const operatorHelp = {
   CoveringScan: "RocksDB covering index",
   Filter: "Check query conditions",
   TopKOrAggregate: "Rank or summarize",
+  Minimum: "Smallest qualifying stored value",
+  Maximum: "Largest qualifying stored value",
+  Count: "Count qualifying claims",
+  Sum: "Sum qualifying claim values",
+  Mean: "Mean over qualifying claims",
   SafeStop: "Prove no better result remains",
   MetadataSubset: "RocksDB postings",
   BuildFlat: "Build subset FAISS index",
@@ -145,7 +150,7 @@ function scopeOptions(preferred) {
     .map((g) =>
       option(
         `${g.scope_type}:${g.scope_id}`,
-        `${g.title?.replace("Controlled synthetic study: ", "") || g.scope_id} · ${g.scope_id} (${g.scope_type})`,
+        `${(g.scope_label || g.title)?.replace("Controlled synthetic study: ", "") || g.scope_id} (${g.scope_type})`,
       ),
     )
     .join("");
@@ -452,6 +457,11 @@ function render(r) {
     .join("");
   $("timing").innerHTML =
     `<span><strong>${ms(e.planning_ms)}</strong> planning</span><span><strong>${ms(s.elapsed_ms)}</strong> chosen execution</span><span><strong>${ms(r.hydration_ms)}</strong> evidence read</span><span><strong>${ms(r.request_ms)}</strong> server request${state.applied.compared ? " incl. alternatives" : ""}</span>`;
+  $("coverage-note").textContent =
+    s.coverage_reason ||
+    (s.exactness_certificate
+      ? "Every IVF list was searched with an exact selector over unquantized vectors."
+      : s.qualification || "");
   $("embedding-note").hidden = kind !== "semantic";
   if (kind === "semantic") {
     const emb = state.applied.embedding;
@@ -584,7 +594,7 @@ function renderEvidence(r) {
     ? `Extracted passages for “${state.applied.question}”. Similarity is not a claim-verification score.`
     : `Stored source claims, including repeated runs unless the hybrid configuration rule applies. ${r.selected_result.qualification || ""}`;
   if (!semantic && q.operation === "aggregate")
-    note = `${q.aggregate} = ${fmt(r.selected_result.value, 6)}${q.aggregate !== "count" ? ` ${state.applied.group.unit || ""}` : " claims"}. Aggregate results do not hydrate individual observations.`;
+    note = `${q.aggregate} = ${fmt(r.selected_result.value, 6)}${q.aggregate !== "count" ? ` ${state.applied.group.unit || ""}` : " claims"}. ${n ? "The evidence below is a deterministic witness for this extreme value." : "This aggregate does not hydrate individual observations."}`;
   $("evidence-note").textContent = note;
   if (!n) {
     $("evidence").innerHTML =
@@ -749,6 +759,16 @@ const examples = [
     label: "Broad mock study",
     question:
       "What is the average success rate in the frequent-top mock study?",
+  },
+  {
+    kind: "numerical",
+    label: "Maximum with source proof",
+    question: "What is the maximum success rate in the WebArena paper?",
+  },
+  {
+    kind: "numerical",
+    label: "Minimum with source proof",
+    question: "What is the minimum success rate in the Agent-E paper?",
   },
   {
     kind: "numerical",
@@ -917,7 +937,7 @@ function renderAnswer(r) {
       max: "Maximum",
     }[q.aggregate];
     title = `${label}: ${fmt(r.selected_result.value, 6)}${q.aggregate === "count" ? " claims" : " " + (state.applied.group.unit || "")}`;
-    description = `Calculated over stored qualifying claims in ${state.applied.group.title || state.applied.group.scope_id}.`;
+    description = `Calculated over stored qualifying claims in ${state.applied.group.scope_label || state.applied.group.title || state.applied.group.scope_id}.`;
   } else if (r.evidence.length) {
     const first = r.evidence[0];
     title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${first.observation.unit}`;

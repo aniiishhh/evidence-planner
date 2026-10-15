@@ -117,7 +117,7 @@ def main():
                 # Warm once; randomize plan order and use measured medians.
                 rng = random.Random(510)
                 for q in workload():
-                    plans = [p for p in PLANS if q.operation in PLANS[p].operations]
+                    plans = [p for p in PLANS if PLANS[p].supports(q)]
                     rng.shuffle(plans)
                     for p in plans:
                         execute(store, q, p)
@@ -151,7 +151,7 @@ def main():
                     expected = reference(rows, q, ref)
                     timings = {}
                     actual = {}
-                    plans = [p for p in PLANS if q.operation in PLANS[p].operations]
+                    plans = [p for p in PLANS if PLANS[p].supports(q)]
                     for _ in range(5):
                         rng.shuffle(plans)
                         for p in plans:

@@ -101,6 +101,11 @@ def main():
     if args.max_tables is not None and args.max_tables < 1:
         parser.error("--max-tables must be positive")
     model = args.model or ("qwen3-vl-32b" if args.vision else "gemma4-31b-it")
+    package = Path(linking.__file__).parent
+    verification_code = {
+        name: hashlib.sha256((package / name).read_bytes()).hexdigest()
+        for name in ("corpus_linking.py", "models.py", "executor.py", "storage.py")
+    }
     papers = json.loads(Path("data/corpus/manifest.json").read_text())["papers"]
     extractions = json.loads(Path("artifacts/extraction-corpus.json").read_text())
     tables, selected = inventory(extractions, papers)
@@ -153,6 +158,12 @@ def main():
         if hashlib.sha256(implementation).hexdigest() != config["implementation_sha256"]:
             raise RuntimeError("Linker implementation changed while the run was starting")
         (cache / "linker.py").write_bytes(implementation)
+        verification_id = linking.sha(verification_code)[:16]
+        verification_snapshot = cache / "verification" / verification_id
+        verification_snapshot.mkdir(parents=True, exist_ok=True)
+        write_json(verification_snapshot / "manifest.json", verification_code)
+        for name in verification_code:
+            (verification_snapshot / name).write_bytes((package / name).read_bytes())
         started = perf_counter()
         results = {}
         run_id = linking.sha([config, selected])[:16]
@@ -203,6 +214,7 @@ def main():
                 "configuration": config,
                 "selection": "caption-and-numeral candidates, explicit-unit-first round robin per paper",
                 "status": "complete" if len(ordered) == len(selected) else "running",
+                "publication_status": "pending",
                 "selected_tables": len(selected),
                 "selected_papers": len({t["paper_id"] for t in selected}),
                 "finished_tables": len(ordered),
@@ -254,6 +266,16 @@ def main():
             {"configuration": config, "rows": [r.model_dump() for r in rows], "entities": entities}
         )[:16]
         target = Path(f"data/indexes/automatic-corpus-{digest}")
+        if any(
+            hashlib.sha256((package / name).read_bytes()).hexdigest() != digest
+            for name, digest in verification_code.items()
+        ):
+            summary["publication_status"] = "failed_code_changed"
+            write_json(report_file, summary)
+            write_json(run_report, summary)
+            raise RuntimeError(
+                "Verification code changed during inference; replay cached roles under one code version"
+            )
         checks = linking.publish_dataset(target, rows, entities)
         save_dataset(f"data/generated/automatic-corpus-{digest}.json", rows, entities)
         rejections = Counter(r["reason"] for report in reports for r in report.get("rejected", []))
@@ -265,6 +287,8 @@ def main():
             "reporting_groups": len(entities.get("reporting_group", [])),
             "metrics": dict(Counter(r.metric_id for r in rows)),
             "sql_plan_checks": checks,
+            "verification_code": verification_code,
+            "verification_snapshot": str(verification_snapshot),
             "rejection_reasons": dict(rejections),
             "processed_tables": len(reports),
             "role_reports": str(run_report),
@@ -272,6 +296,9 @@ def main():
             "qualification": "Automatically interpreted source-cell claims with unit/precision/geometry checks. Source-local groups are not verified experimental comparison scopes; cross-source identity/conflict resolution remains unverified.",
         }
         write_json("artifacts/automatic-corpus.json", publication)
+        summary.update(publication_status="verified", published_index=str(target), sql_plan_checks=checks)
+        write_json(report_file, summary)
+        write_json(run_report, summary)
         print(json.dumps(publication, indent=2), flush=True)
 
 

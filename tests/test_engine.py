@@ -71,7 +71,7 @@ def test_paths_unseen_queries(dataset):
         )
         want = expected(rows, q)
         for pid, p in PLANS.items():
-            if q.operation not in p.operations:
+            if not p.supports(q):
                 continue
             result = execute(store, q, pid)
             assert (result.ids if q.operation == "topk" else result.value) == want
@@ -191,3 +191,65 @@ def test_cost_planner_uses_rank_distribution(dataset):
     a = Query(metric_id="success", comparison_scope="mock-0", k=1, filters={"modality": "vision"})
     b = a.model_copy(update={"comparison_scope": "mock-1"})
     assert choose(store, a, model)["selected"] != choose(store, b, model)["selected"]
+
+
+def test_extrema_use_correct_index_direction_and_one_match_proof(dataset):
+    rows, _, store = dataset
+    for operation in ("min", "max"):
+        query = Query(
+            comparison_scope="mock-0",
+            metric_id="success",
+            operation="aggregate",
+            aggregate=operation,
+            direction="higher" if operation == "min" else "lower",
+            k=99,
+            filters={},
+            include_conflicts=True,
+        )
+        want = expected(rows, query)
+        for plan in ("P01", "P02", "P03", "P04"):
+            result = execute(store, query, plan)
+            assert result.value == want and result.ids == []
+            assert result.witness_ids == [
+                min(
+                    r.id
+                    for r in rows
+                    if r.comparison_scope == query.comparison_scope
+                    and r.metric_id == query.metric_id
+                    and r.value == want
+                )
+            ]
+            if plan in ("P03", "P04"):
+                assert result.work.scanned == 1
+                assert "score index established" in result.coverage_reason
+        model = CostModel([0.01, 0.002, 0.004, 0.001, 0.001, 0.001, 0.001])
+        explain = choose(store, query, model)
+        assert explain["selected"] in ("P03", "P04")
+        for candidate in explain["candidates"]:
+            if candidate["plan"] in ("P03", "P04"):
+                assert candidate["estimated_work"]["scanned"] == 1
+                assert candidate["ordered_requirement"]["qualifying_rows"] == 1
+
+
+def test_score_scan_aggregate_eligibility_and_empty_extrema(dataset):
+    rows, _, store = dataset
+    for operation in ("count", "sum", "mean"):
+        query = Query(
+            comparison_scope="mock-0", metric_id="success", operation="aggregate", aggregate=operation
+        )
+        assert not PLANS["P03"].supports(query)
+        with pytest.raises(ValueError, match="not applicable"):
+            execute(store, query, "P03")
+    for operation in ("min", "max"):
+        query = Query(
+            comparison_scope="mock-0",
+            metric_id="success",
+            operation="aggregate",
+            aggregate=operation,
+            filters={"modality": "absent"},
+        )
+        for plan in ("P01", "P02", "P03", "P04"):
+            result = execute(store, query, plan)
+            assert result.value is None
+            assert result.witness_ids == []
+            assert "score index established" not in result.coverage_reason

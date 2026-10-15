@@ -28,12 +28,13 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
         from .reuse import execute_reuse
 
         return execute_reuse(store, q, plan)
-    if plan not in PLANS or q.operation not in PLANS[plan].operations:
+    if plan not in PLANS or not PLANS[plan].supports(q):
         raise ValueError(f"Plan {plan} is not applicable to {q.operation}")
     work = Work()
     matches = []
     seen = set()
     ordered = plan in ("P03", "P04")
+    requirement = q.ordered_requirement
 
     def fetch(oid):
         raw = store.get(oid)
@@ -62,7 +63,12 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
         candidates = (
             (None if plan == "P04" else raw.decode(), raw)
             for _, raw in store.scan(
-                prefix("cover" if plan == "P04" else "score", *q.scope, q.metric_id, q.direction)
+                prefix(
+                    "cover" if plan == "P04" else "score",
+                    *q.scope,
+                    q.metric_id,
+                    requirement[0] if requirement else q.direction,
+                )
             )
         )
     else:
@@ -84,7 +90,7 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
             seen.add(row["id"])
         if q.matches(row):
             matches.append(row)
-            if ordered and q.operation == "topk" and len(matches) == q.k:
+            if ordered and requirement and len(matches) == requirement[1]:
                 break
         if adaptive_budget is not None and ordered and work.scanned >= adaptive_budget:
             # Switch once to a posting semijoin. Preserve visited work and matches.
@@ -98,6 +104,7 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
                     matches.append(extra)
             ordered = False
             break
+    witnesses = []
     if q.operation == "topk":
         if not ordered:
             work.sorted_rows += len(matches)
@@ -113,11 +120,19 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
             "min": lambda: min(vals) if vals else None,
             "max": lambda: max(vals) if vals else None,
         }[q.aggregate]()
+        if q.aggregate in ("min", "max") and matches:
+            witnesses = [min(row["id"] for row in matches if row["value"] == value)]
     return Execution(
         plan=plan,
         query_hash=q.fingerprint,
         ids=ids,
+        witness_ids=witnesses,
         value=value,
         work=work,
+        coverage_reason=(
+            f"Complete {requirement[0]} score index established the result after {requirement[1]} qualifying row(s)."
+            if ordered and requirement and len(matches) == requirement[1]
+            else "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work."
+        ),
         elapsed_ms=(perf_counter() - start) * 1000,
     )

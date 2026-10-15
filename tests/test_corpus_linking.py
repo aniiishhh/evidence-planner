@@ -160,7 +160,7 @@ def test_semantic_identities_share_configs_and_separate_contexts_and_metrics(tmp
     assert rows[0].benchmark_id == "WebArena" and rows[4].benchmark_id == "WebVoyager"
     Store.build(tmp_path / "rocks", rows, entities)
     with Store(tmp_path / "rocks") as store:
-        assert verify_execution(store, rows) == 4 * 2 * (8 + 15)
+        assert verify_execution(store, rows) == 4 * 2 * (8 + 17)
     altered = copy.deepcopy(report)
     altered["claims"][0]["raw_value"] = "99"
     with pytest.raises(ValueError, match="do not reproduce"):
@@ -180,7 +180,7 @@ def test_empty_machine_population_preserves_aggregate_contract(tmp_path):
     rows, entities = dataset_from_reports([report], papers)
     Store.build(tmp_path / "rocks", rows, entities)
     with Store(tmp_path / "rocks") as store:
-        assert verify_execution(store, rows) == 3 * 23
+        assert verify_execution(store, rows) == 3 * 25
 
 
 def test_publication_waits_for_reference_verification(tmp_path):
@@ -197,7 +197,7 @@ def test_publication_waits_for_reference_verification(tmp_path):
         publish_dataset(target, rows, entities, verifier=fail)
     assert not target.exists()
     assert not list(tmp_path.glob(".publication.building-*"))
-    assert publish_dataset(target, rows, entities) == 46
+    assert publish_dataset(target, rows, entities) == 50
     assert target.exists()
 
 
@@ -230,7 +230,7 @@ def test_transposed_methods_share_task_scope_and_keep_original_cells(tmp_path):
     assert {r.benchmark_id for r in rows} == {"MiniWoB++"}
     Store.build(tmp_path / "rocks", rows, entities)
     with Store(tmp_path / "rocks") as store:
-        assert verify_execution(store, rows) == 2 * 3 * 23
+        assert verify_execution(store, rows) == 2 * 3 * 25
 
 
 def test_transposed_mixed_metrics_and_ambiguous_units_are_refused(tmp_path):

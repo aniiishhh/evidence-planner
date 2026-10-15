@@ -55,11 +55,12 @@ class CostModel:
 def cardinality(store, q, *, correlated=True):
     s = store.stats[store.group(q)]
     n = s["n"]
+    direction, demand = q.ordered_requirement or (q.direction, q.k)
     if correlated:
-        parts = s["rank_bins"] if q.direction == "higher" else list(reversed(s["rank_bins"]))
+        parts = s["rank_bins"] if direction == "higher" else list(reversed(s["rank_bins"]))
     else:
         parts = [{"n": n, "counts": s["counts"], "valid": sum(b["valid"] for b in s["rank_bins"])}]
-    eligible, prefix_rows, remaining = 0.0, 0.0, float(q.k)
+    eligible, prefix_rows, remaining = 0.0, 0.0, float(demand)
     for part in parts:
         p = 1.0
         for f, v in q.filters.items():
@@ -90,7 +91,7 @@ def estimate(store, q, plan, *, correlated=True, cardinalities=None):
             sorted_rows=math.ceil(eligible) if q.operation == "topk" else 0,
             seeks=1,
         )
-    scanned = math.ceil(ordered_prefix) if q.operation == "topk" else n
+    scanned = math.ceil(ordered_prefix) if q.ordered_requirement else n
     return Work(scanned=scanned, fetches=scanned if plan == "P03" else 0, seeks=1)
 
 
@@ -100,13 +101,19 @@ def choose(store, q, model, *, correlated=True):
     candidates = []
     cardinalities = cardinality(store, q, correlated=correlated)
     for pid, plan in PLANS.items():
-        if q.operation not in plan.operations:
+        if not plan.supports(q):
             continue
         work = estimate(store, q, pid, correlated=correlated, cardinalities=cardinalities)
         candidates.append(
             {
                 "plan": pid,
-                "operators": plan.operators,
+                "operators": plan.operators_for(q),
+                "ordered_requirement": {
+                    "direction": q.ordered_requirement[0],
+                    "qualifying_rows": q.ordered_requirement[1],
+                }
+                if plan.ordered and q.ordered_requirement
+                else None,
                 "estimated_work": work.model_dump(),
                 "estimated_ms": model.predict(pid, work, q.k),
                 "exact": plan.exact,

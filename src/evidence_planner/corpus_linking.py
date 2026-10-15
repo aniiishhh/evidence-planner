@@ -18,8 +18,9 @@ from typing import Literal
 
 from pydantic import Field
 
+from .executor import execute
 from .language import content, intent_schema
-from .models import Contract, Observation, Query
+from .models import PLANS, Contract, Observation, Query
 from .storage import dumps
 
 PROTOCOL = "source_cell_column_roles_v1"
@@ -862,8 +863,6 @@ def verify_execution(store, rows):
     """Independent SQL ranking/aggregates for each group and agent population."""
     import sqlite3
 
-    from .executor import execute
-
     checks = 0
     with sqlite3.connect(":memory:") as db:
         db.execute("create table claims(id text, scope text, metric text, value real, agent text)")
@@ -909,7 +908,9 @@ def verify_execution(store, rows):
                         aggregate=operation,
                         filters=filters,
                     )
-                    for plan in ("P01", "P02", "P04"):
+                    for plan, specification in PLANS.items():
+                        if not specification.supports(q):
+                            continue
                         result = execute(store, q, plan).value
                         if result != expected and not (
                             result is not None
