@@ -1,0 +1,160 @@
+"""Canonical contracts. A reporting group is deliberately not a comparison scope."""
+
+import math
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+FILTER_FIELDS = ("benchmark_id", "configuration_id", "paper_id", "agent_kind", "modality", "origin")
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class ComparisonScope(Contract):
+    id: str
+    benchmark_id: str
+    task_set_id: str | None
+    evaluator_revision: str | None
+    protocol_id: str | None
+    verified: bool = False
+    synthetic: bool = False
+
+    @model_validator(mode="after")
+    def known_controls(self):
+        if self.verified and not all((self.task_set_id, self.evaluator_revision, self.protocol_id)):
+            raise ValueError("Verified comparison scope requires known task set, evaluator and protocol")
+        return self
+
+
+class Observation(Contract):
+    id: str
+    paper_id: str
+    configuration_id: str
+    reporting_group: str
+    comparison_scope: str | None = None
+    benchmark_id: str
+    metric_id: str
+    value: float
+    raw_value: str
+    unit: str
+    printed_decimal_places: int = Field(ge=0)
+    evidence_id: str
+    agent_kind: Literal["machine", "human"] = "machine"
+    modality: str | None = None
+    origin: str
+    conflict: bool = False
+    synthetic: bool = False
+    result_identity: str | None = None
+    annotation_status: str
+
+    @field_validator("value")
+    @classmethod
+    def finite_value(cls, v):
+        if not math.isfinite(v):
+            raise ValueError("Non-finite measurements cannot be indexed")
+        return 0.0 if v == 0 else v
+
+
+class Query(Contract):
+    metric_id: str
+    reporting_group: str | None = None
+    comparison_scope: str | None = None
+    filters: dict[str, str] = Field(default_factory=lambda: {"agent_kind": "machine"})
+    operation: Literal["topk", "aggregate"] = "topk"
+    aggregate: Literal["count", "sum", "mean", "min", "max"] = "count"
+    direction: Literal["higher", "lower"] = "higher"
+    k: int = Field(default=5, ge=1, le=10000)
+    include_conflicts: bool = False
+    mode: Literal["exact", "approximate"] = "exact"
+    result_unit: Literal["claims"] = "claims"
+    tie_policy: Literal["value_then_id"] = "value_then_id"
+    dedup_policy: Literal["source_claims"] = "source_claims"
+
+    @model_validator(mode="after")
+    def explicit_scope(self):
+        if (self.reporting_group is None) == (self.comparison_scope is None):
+            raise ValueError("Specify exactly one source reporting group or verified comparison scope")
+        if set(self.filters) - set(FILTER_FIELDS):
+            raise ValueError(f"Unsupported filter fields: {set(self.filters) - set(FILTER_FIELDS)}")
+        if self.mode != "exact":
+            raise ValueError("Numerical executor currently accepts exact queries only")
+        return self
+
+    @property
+    def scope(self):
+        return (
+            ("reporting", self.reporting_group)
+            if self.reporting_group
+            else ("comparison", self.comparison_scope)
+        )
+
+    def matches(self, row):
+        return (self.include_conflicts or not row["conflict"]) and all(
+            row.get(key) == value for key, value in self.filters.items()
+        )
+
+
+class Work(BaseModel):
+    scanned: int = 0
+    postings: int = 0
+    fetches: int = 0
+    bytes_read: int = 0
+    sorted_rows: int = 0
+    seeks: int = 0
+    hydrated: int = 0
+    vector_comparisons: int = 0
+    vector_build_rows: int = 0
+    semantic_decisions: int = 0
+    join_rows: int = 0
+    switches: int = 0
+
+
+class Execution(BaseModel):
+    plan: str
+    ids: list[str] = Field(default_factory=list)
+    value: float | int | None = None
+    elapsed_ms: float
+    work: Work
+    complete: bool = True
+    qualification: str = (
+        "Exact over stored source claims under the specified scope; extraction truth is separate."
+    )
+
+
+class PhysicalPlan(Contract):
+    id: str
+    operators: tuple[str, ...]
+    operations: tuple[str, ...]
+    exact: bool = True
+    ordered: bool = False
+    covering: bool = False
+
+
+PLANS = {
+    p.id: p
+    for p in (
+        PhysicalPlan(
+            id="P01", operators=("ScopeScan", "Filter", "TopKOrAggregate"), operations=("topk", "aggregate")
+        ),
+        PhysicalPlan(
+            id="P02",
+            operators=("PostingScan", "Fetch", "Filter", "TopKOrAggregate"),
+            operations=("topk", "aggregate"),
+        ),
+        PhysicalPlan(
+            id="P03",
+            operators=("ScoreScan", "Fetch", "Filter", "SafeStop"),
+            operations=("topk",),
+            ordered=True,
+        ),
+        PhysicalPlan(
+            id="P04",
+            operators=("CoveringScan", "Filter", "TopKOrAggregate"),
+            operations=("topk", "aggregate"),
+            ordered=True,
+            covering=True,
+        ),
+    )
+}
