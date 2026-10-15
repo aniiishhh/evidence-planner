@@ -1,0 +1,9 @@
+{
+  "protocol": "reopened-planner-v1",
+  "parent": "planner-numeric-hybrid-v1",
+  "selection": "First frozen request in each evaluation track/scale/family, before inspecting measured winners.",
+  "repetitions": 5,
+  "regime": "Fresh Python process and fresh RocksDB handles per request; OS cache state is uncontrolled. This is not cold storage.",
+  "measurements": ["parent process-launch-to-response", "index/model/policy resource loading", "first chosen execution including planning and evidence hydration", "peak process RSS"],
+  "reference": "Expected answers from the complete independently SQLite-verified warm evaluation; query and model hashes must match."
+}

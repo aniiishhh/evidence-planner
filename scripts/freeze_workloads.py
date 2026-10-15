@@ -61,7 +61,7 @@ def main():
                     scale = next(s for s in report["scales"] if s["size"] == size)
                     dataset = Path(scale["path"])
                     rows, related = load_dataset(dataset)
-                target = Path(f"data/indexes/evaluation-v1-{track}-{seed}-{size}")
+                target = Path(f"data/indexes/evaluation-v1-{track}-{seed}-{size}-groupstats-v1")
                 started = perf_counter()
                 built_now = not target.exists()
                 if built_now:

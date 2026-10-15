@@ -2,6 +2,7 @@
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
 import platform
 import random
@@ -78,16 +79,15 @@ def hydrate(store, execution):
 
 
 def run_path(store, policy, q, family, key):
+    started = perf_counter()
     if family == "numerical":
-        return execute(store, q, key).model_dump()
-    plan, join = key.split(":")
-    return hybrid_execute(
-        store,
-        HybridQuery(numerical=q, predicate_id=policy.predicate_id, policy_generation=policy.generation),
-        policy,
-        plan,
-        join=join,
-    )
+        result = execute(store, q, key).model_dump()
+    else:
+        plan, join = key.split(":")
+        result = hybrid_execute(store, q, policy, plan, join=join)
+    result["operator_elapsed_ms"] = result["elapsed_ms"]
+    result["elapsed_ms"] = (perf_counter() - started) * 1000
+    return result
 
 
 def rule_choice(store, q, family):
@@ -166,6 +166,11 @@ def run_stratum(workload_path, protocol, code, model=None):
         "platform": platform.platform(),
         "timing_regime": "warm-local; OS cache residency not controlled",
         "rss_peak_bytes": 0,
+        "package_versions": {
+            p: importlib.metadata.version(p) for p in ("numpy", "scipy", "rocksdict", "pydantic")
+        },
+        "python": sys.version,
+        "block_cache_capacity_bytes": store.db.property_int_value("rocksdb.block-cache-capacity"),
     }
     if target.exists():
         state = read(target)
@@ -177,6 +182,13 @@ def run_stratum(workload_path, protocol, code, model=None):
             rng = random.Random(protocol["plan_order_seed"] + workload["size"] + int(request["id"], 16))
             q = Query.model_validate(request["query"])
             family = request["family"]
+            typed = (
+                q
+                if family == "numerical"
+                else HybridQuery(
+                    numerical=q, predicate_id=policy.predicate_id, policy_generation=policy.generation
+                )
+            )
             plans = (
                 [p for p in protocol["numeric_candidates"] if PLANS[p].supports(q)]
                 if family == "numerical"
@@ -185,13 +197,13 @@ def run_stratum(workload_path, protocol, code, model=None):
             expected = oracle.answer(q, hybrid=family == "hybrid")
             for _ in range(protocol["warmups"]):
                 for key in rng.sample(plans, len(plans)):
-                    result = run_path(store, policy, q, family, key)
+                    result = run_path(store, policy, typed, family, key)
                     check_execution(result, expected, q, hybrid=family == "hybrid")
             timings = {p: [] for p in plans}
             examples = {}
             for _ in range(protocol["repetitions"]):
                 for key in rng.sample(plans, len(plans)):
-                    result = run_path(store, policy, q, family, key)
+                    result = run_path(store, policy, typed, family, key)
                     check_execution(result, expected, q, hybrid=family == "hybrid")
                     timings[key].append(result["elapsed_ms"])
                     examples[key] = result
@@ -208,13 +220,6 @@ def run_stratum(workload_path, protocol, code, model=None):
                 hydration = []
                 rules = []
                 selected = []
-                typed = (
-                    q
-                    if family == "numerical"
-                    else HybridQuery(
-                        numerical=q, predicate_id=policy.predicate_id, policy_generation=policy.generation
-                    )
-                )
                 for _ in range(protocol["repetitions"]):
                     begun = perf_counter()
                     run = planner.run(typed, store=store, predicates=policy)
@@ -229,7 +234,7 @@ def run_stratum(workload_path, protocol, code, model=None):
                     selected.append(key)
                     begun = perf_counter()
                     rule = rule_choice(store, q, family)
-                    rule_result = run_path(store, policy, q, family, rule)
+                    rule_result = run_path(store, policy, typed, family, rule)
                     hydrate(store, rule_result)
                     rules.append((perf_counter() - begun) * 1000)
                     check_execution(rule_result, expected, q, hybrid=family == "hybrid")
@@ -244,6 +249,10 @@ def run_stratum(workload_path, protocol, code, model=None):
                     rule=rule,
                     rule_total_ms=latency_summary(rules),
                     hydrated_records=count,
+                    selected_total_raw_ms=planned,
+                    planning_raw_ms=planning,
+                    hydration_raw_ms=hydration,
+                    rule_total_raw_ms=rules,
                 )
                 estimated = cardinality(store, q)[1]
                 eligible = oracle.answer(

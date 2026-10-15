@@ -3,6 +3,7 @@
 import heapq
 import json
 import math
+from itertools import chain
 from time import perf_counter
 
 from .models import PLANS, Execution, Query, Work
@@ -35,6 +36,7 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
     seen = set()
     ordered = plan in ("P03", "P04")
     requirement = q.ordered_requirement
+    transition_ms = 0.0
 
     def fetch(oid):
         raw = store.get(oid)
@@ -95,7 +97,11 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
         if adaptive_budget is not None and ordered and work.scanned >= adaptive_budget:
             # Switch once to a posting semijoin. Preserve visited work and matches.
             work.switches += 1
-            for extra_id in posting_rows():
+            transition_start = perf_counter()
+            fallback = iter(posting_rows())
+            first = next(fallback, None)
+            transition_ms += (perf_counter() - transition_start) * 1000
+            for extra_id in chain(() if first is None else (first,), fallback):
                 if extra_id in seen:
                     continue
                 work.scanned += 1
@@ -127,6 +133,7 @@ def execute(store: Store, q: Query, plan: str, *, adaptive_budget=None) -> Execu
         query_hash=q.fingerprint,
         ids=ids,
         witness_ids=witnesses,
+        switch_setup_and_first_candidate_ms=transition_ms,
         value=value,
         work=work,
         coverage_reason=(

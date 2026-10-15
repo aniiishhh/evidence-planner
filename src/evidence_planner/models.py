@@ -174,6 +174,7 @@ class Execution(BaseModel):
     work: Work
     complete: bool = True
     coverage_reason: str = "Exact result under the stored query policy; legacy proof details unavailable."
+    switch_setup_and_first_candidate_ms: float = 0.0
     qualification: str = (
         "Exact over stored source claims under the specified scope; extraction truth is separate."
     )

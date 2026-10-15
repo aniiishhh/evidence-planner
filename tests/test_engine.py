@@ -253,3 +253,35 @@ def test_score_scan_aggregate_eligibility_and_empty_extrema(dataset):
             assert result.value is None
             assert result.witness_ids == []
             assert "score index established" not in result.coverage_reason
+
+
+def test_per_group_statistics_load_exactly_and_legacy_layout_remains_readable(tmp_path):
+    import json
+
+    from evidence_planner.storage import dumps
+
+    rows, entities = synthetic(seed=517, n=1000)
+    target = tmp_path / "statistics"
+    Store.build(target, rows, entities)
+    with Store(target) as store:
+        expected = store.stats
+        assert store.db[b"meta/stats_layout"] == b"per-group-v1"
+        assert json.loads(store.db[b"meta/stats"])["groups"] == len(expected)
+        assert len(list(store.scan(b"statistics/"))) == len(expected)
+        # Simulate the original physical metadata layout without altering rows.
+        store.db[b"meta/stats"] = dumps(expected)
+        del store.db[b"meta/stats_layout"]
+    with Store(target) as legacy:
+        assert legacy.stats == expected
+        assert execute(legacy, Query(metric_id="success", comparison_scope="mock-0"), "P04").ids
+
+
+def test_incomplete_group_statistics_directory_is_rejected(tmp_path):
+    rows, entities = synthetic(seed=518, n=1000)
+    target = tmp_path / "incomplete-statistics"
+    Store.build(target, rows, entities)
+    with Store(target) as store:
+        key, _ = next(store.scan(b"statistics/"))
+        del store.db[key]
+    with pytest.raises(ValueError, match="Incomplete per-group statistics"):
+        Store(target)

@@ -54,7 +54,17 @@ class Store:
                 raise ValueError(
                     "Legacy generation: rebuild at a new path with explicit raw units and factors"
                 )
-            self.stats = json.loads(self.db[b"meta/stats"])
+            if self.db.get(b"meta/stats_layout") == b"per-group-v1":
+                stats_prefix = b"statistics/"
+                self.stats = {
+                    key[len(stats_prefix) :].decode(): json.loads(raw) for key, raw in self.scan(stats_prefix)
+                }
+                expected = json.loads(self.db[b"meta/stats"])["groups"]
+                if len(self.stats) != expected:
+                    self.close()
+                    raise ValueError("Incomplete per-group statistics directory")
+            else:
+                self.stats = json.loads(self.db[b"meta/stats"])
 
     def close(self):
         self.db.close()
@@ -207,9 +217,22 @@ class Store:
             for kind in sorted(entities):
                 digest.update(dumps({kind: sorted(entities[kind], key=dumps)}))
             final = WriteBatch(raw_mode=True)
-            final[b"meta/stats"] = dumps(stats)
+            # A single source-shaped statistics value can exceed 20 MB. Such a
+            # value shares an SST data block with nearby metadata, so negative
+            # probes can repeatedly decompress it even for tiny entity reads.
+            # Keep a small directory and isolate each group's statistics under
+            # its own prefix; canonical observation/index semantics are unchanged.
+            for group, values in stats.items():
+                final[b"statistics/" + group.encode()] = dumps(values)
+            final[b"meta/stats"] = dumps({"groups": len(stats)})
+            final[b"meta/stats_layout"] = b"per-group-v1"
             final[b"meta/manifest"] = dumps(
-                {"schema": "engine-v2", "rows": len(rows), "sha256": digest.hexdigest()}
+                {
+                    "schema": "engine-v2",
+                    "rows": len(rows),
+                    "sha256": digest.hexdigest(),
+                    "statistics_layout": "per-group-v1",
+                }
             )
             final[b"meta/ready"] = b"true"
             store.db.write(final)
