@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import time
+import uuid
 from pathlib import Path
 
 import httpx
@@ -52,7 +53,7 @@ class Voyager:
             "elapsed_ms": (time.perf_counter() - start) * 1000,
             "replayed": False,
         }
-        temp = target.with_suffix(f".{os.getpid()}.tmp")
+        temp = target.with_suffix(f".{os.getpid()}.{uuid.uuid4().hex}.tmp")
         temp.write_text(json.dumps(result, indent=2) + "\n")
         temp.replace(target)
         return result

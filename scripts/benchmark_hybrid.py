@@ -1,7 +1,6 @@
 """Measured semantic/numerical order and join choices on frozen generator labels."""
 
 import json
-import math
 import statistics
 from pathlib import Path
 
@@ -9,16 +8,11 @@ import numpy as np
 from scipy.optimize import nnls
 
 from evidence_planner.datasets import synthetic
+from evidence_planner.engine import estimate_hybrid
+from evidence_planner.engine import hybrid_features as features
 from evidence_planner.hybrid import HybridQuery, PredicateTable, hybrid_execute
 from evidence_planner.models import Query
-from evidence_planner.planner import cardinality
 from evidence_planner.storage import Store
-
-
-def features(w, k):
-    return np.asarray(
-        [1, w["scanned"], w["postings"], w["semantic_decisions"], w["sorted_rows"] * math.log2(k + 1)]
-    )
 
 
 def queries():
@@ -54,34 +48,6 @@ def reference(rows, entities, q):
         if len(result) == q.k:
             break
     return result
-
-
-def estimate(store, q, table, plan, join):
-    stats = store.stats[store.group(q)]
-    cfg_ids = stats["counts"]["configuration_id"]
-    sem_p = sum(table.entries[c]["decision"] == "true" for c in cfg_ids) / max(1, len(cfg_ids))
-    fanout = stats["n"] / max(1, len(cfg_ids))
-    n, eligible, _, posting_n = cardinality(store, q)
-    if plan == "P09":
-        return {
-            "scanned": posting_n,
-            "postings": posting_n,
-            "semantic_decisions": len(cfg_ids)
-            if join == "hash_semijoin"
-            else min(len(cfg_ids), math.ceil(eligible / fanout)),
-            "sorted_rows": math.ceil(eligible * sem_p / fanout),
-        }
-    demand = math.ceil(q.k / max(0.001, sem_p) * fanout)
-    inflated = q.model_copy(update={"k": demand})
-    _, _, prefix_n, _ = cardinality(store, inflated)
-    return {
-        "scanned": prefix_n,
-        "postings": 0,
-        "semantic_decisions": len(cfg_ids)
-        if join == "hash_semijoin"
-        else min(len(cfg_ids), math.ceil(q.k / max(0.001, sem_p))),
-        "sorted_rows": 0,
-    }
 
 
 def main():
@@ -124,7 +90,7 @@ def main():
                     if weights is None:
                         raise RuntimeError("Calibration must precede evaluation")
                     predictions = {
-                        f"{p}-{j}": float(features(estimate(store, q, table, p, j), q.k) @ weights)
+                        f"{p}-{j}": float(features(estimate_hybrid(store, hq, table, p, j), q.k) @ weights)
                         for p, j in options
                     }
                     selected = min(predictions, key=predictions.get)

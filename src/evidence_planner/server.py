@@ -1,7 +1,7 @@
 """Local read-only experiment API. Planner/executor run on every request.
 
-The optional web interface uses these endpoints; no inference or credentials are
-exposed by this server. Bind to loopback and accept only same-origin requests.
+The web interface uses these endpoints. Only /api/embed calls Voyager; credentials
+remain server-side. Bind to loopback and accept only same-origin requests.
 """
 
 import json
@@ -11,23 +11,57 @@ from time import perf_counter
 from typing import Literal
 from urllib.parse import parse_qs, unquote, urlparse
 
-from pydantic import ValidationError
+import httpx
+from pydantic import Field, ValidationError
 
+from .engine import SemanticQuery, UnifiedPlanner, plan_registry
 from .executor import execute
+from .hybrid import HybridQuery, PredicateTable, hybrid_execute
 from .models import PLANS, Contract, Query
-from .planner import CostModel, choose
+from .planner import CostModel
 from .storage import Store, prefix, segment
 
 
 class RunRequest(Contract):
     dataset: Literal["mock", "fixture", "automatic"] = "mock"
-    query: Query
+    query: Query | SemanticQuery | HybridQuery
     all_plans: bool = True
+    vector: list[float] | None = None
+    query_model: str | None = None
+
+
+class EmbeddingRequest(Contract):
+    question: str = Field(min_length=1, max_length=4000)
 
 
 class ExperimentAPI:
-    def __init__(self, stores, model, root):
+    def __init__(
+        self, stores, model, root, *, planner=None, vectors=None, predicates=None, provider_factory=None
+    ):
         self.stores, self.model, self.root = stores, model, Path(root).resolve()
+        self.planner = planner or UnifiedPlanner(numerical=model)
+        self.vectors, self.predicates = vectors, predicates or {}
+        self.provider_factory = provider_factory
+
+    def embed(self, request):
+        from .provider import Voyager
+
+        request = EmbeddingRequest.model_validate(request)
+        if not self.vectors:
+            raise ValueError("A vector generation must be built first")
+        started = perf_counter()
+        api = (self.provider_factory or Voyager)(timeout=120)
+        try:
+            vector, response = api.embed([request.question], model=self.vectors.manifest["model"])
+            return {
+                "vector": vector[0].tolist(),
+                "model": self.vectors.manifest["model"],
+                "replayed": response["replayed"],
+                "original_request_ms": response["elapsed_ms"],
+                "client_ms": (perf_counter() - started) * 1000,
+            }
+        finally:
+            api.close()
 
     def catalog(self):
         datasets = {}
@@ -42,14 +76,35 @@ class ExperimentAPI:
                         "metric_id": metric,
                         "rows": stats["n"],
                         "modalities": stats["counts"]["modality"],
+                        "filter_values": stats["counts"],
                     }
                 )
+                paper_ids = stats["counts"]["paper_id"]
+                if len(paper_ids) == 1:
+                    paper = json.loads(store.db[prefix("entity", "paper") + segment(next(iter(paper_ids)))])
+                    groups[-1]["title"] = paper.get("title", scope)
+                metric_record = json.loads(store.db[prefix("entity", "metric") + segment(metric)])
+                groups[-1]["unit"] = metric_record.get("normalized_unit", metric_record.get("unit"))
+                groups[-1]["direction"] = metric_record.get("direction", "higher")
             datasets[name] = {"groups": groups, "manifest": json.loads(store.db[b"meta/manifest"])}
         manifest = self.root / "data/corpus/manifest.json"
         papers = json.loads(manifest.read_text())["papers"] if manifest.exists() else []
         return {
             "datasets": datasets,
-            "plans": {k: v.model_dump() for k, v in PLANS.items()},
+            "plans": plan_registry(),
+            "vector_index": self.vectors.manifest if self.vectors else None,
+            "predicate_policies": {
+                name: {
+                    "predicate_id": p.predicate_id,
+                    "generation": p.generation,
+                    "provenance": p.provenance,
+                    "decisions": {
+                        decision: sum(e["decision"] == decision for e in p.entries.values())
+                        for decision in ("true", "false", "unknown")
+                    },
+                }
+                for name, p in self.predicates.items()
+            },
             "papers": [
                 {k: p.get(k) for k in ("paper_id", "title", "topic", "pages", "split", "abstract_url")}
                 for p in papers
@@ -63,41 +118,99 @@ class ExperimentAPI:
         if request.dataset not in self.stores:
             raise ValueError("Dataset generation has not been built")
         store, q = self.stores[request.dataset], request.query
-        explain = choose(store, q, self.model)
-        selected = execute(store, q, explain["selected"])
-        actual = {selected.plan: selected.model_dump()}
+        policy = self.predicates.get(request.dataset)
+        run = self.planner.run(
+            q,
+            store=store,
+            vectors=self.vectors,
+            predicates=policy,
+            vector=request.vector,
+            query_model=request.query_model,
+        )
+        explain, selected = run["explain"], run["execution"]
+        selected_key = selected["plan"] + (":" + selected["join"] if isinstance(q, HybridQuery) else "")
+        if isinstance(q, SemanticQuery) and selected["plan"] in ("P07", "P08"):
+            field = "ef_search" if selected["plan"] == "P07" else "nprobe"
+            selected_key += f":{field}={selected['parameters'][field]}"
+        actual = {selected_key: selected}
         if request.all_plans:
-            for p, spec in PLANS.items():
-                if p != selected.plan and q.operation in spec.operations:
-                    r = execute(store, q, p)
-                    if r.ids != selected.ids or r.value != selected.value:
-                        raise RuntimeError("Plan disagreement: no answer may be displayed")
-                    actual[p] = r.model_dump()
+            if isinstance(q, Query):
+                for p, spec in PLANS.items():
+                    if p != selected["plan"] and q.operation in spec.operations:
+                        r = execute(store, q, p).model_dump()
+                        if r["ids"] != selected["ids"] or r["value"] != selected["value"]:
+                            raise RuntimeError("Plan disagreement: no answer may be displayed")
+                        actual[p] = r
+            elif isinstance(q, HybridQuery):
+                for plan in ("P09", "P10"):
+                    for join in ("index_nested_loop", "hash_semijoin"):
+                        key = f"{plan}:{join}"
+                        if key not in actual:
+                            r = hybrid_execute(store, q, policy, plan, join=join)
+                            if r["ids"] != selected["ids"]:
+                                raise RuntimeError("Hybrid plan disagreement")
+                            actual[key] = r
+            else:
+                for plan in ("P05", "P06"):
+                    if plan not in actual:
+                        actual[plan] = self.vectors.search(
+                            request.vector, filters=q.filters, k=q.k, plan=plan
+                        )
+                for candidate in explain["candidates"]:
+                    plan = candidate["plan"]
+                    if plan not in ("P07", "P08"):
+                        continue
+                    field = "ef_search" if plan == "P07" else "nprobe"
+                    key = f"{plan}:{field}={candidate['parameters'][field]}"
+                    if key not in actual:
+                        actual[key] = self.vectors.search(
+                            request.vector,
+                            filters=q.filters,
+                            k=q.k,
+                            plan=plan,
+                            mode=q.mode,
+                            **candidate["parameters"],
+                        )
+                reference_ids = [h["id"] for h in actual["P05"]["hits"]]
+                if any(
+                    r["complete"] and [h["id"] for h in r["hits"]] != reference_ids for r in actual.values()
+                ):
+                    raise RuntimeError("Exact vector plan disagreement")
+                truth = {h["id"] for h in actual["P05"]["hits"]}
+                for result in actual.values():
+                    result["recall_vs_exact"] = (
+                        len({h["id"] for h in result["hits"]} & truth) / len(truth) if truth else 1
+                    )
         hydration_start = perf_counter()
-        evidence = []
-        for oid in selected.ids:
-            row = json.loads(store.get(oid))
-            config = json.loads(
-                store.db[prefix("entity", "method_configuration") + segment(row["configuration_id"])]
-            )
-            source = json.loads(store.db[prefix("entity", "evidence") + segment(row["evidence_id"])])
-            evidence.append({"observation": row, "configuration": config, "source": source})
-        hydration_ms = (perf_counter() - hydration_start) * 1000
-        stats = store.stats[store.group(q)]
-        histogram = [
-            {"n": b["n"], "matches": {f: b["counts"][f].get(v, 0) for f, v in q.filters.items()}}
-            for b in stats["rank_bins"]
-        ]
+        evidence, histogram = [], []
+        if isinstance(q, SemanticQuery):
+            evidence = [self.vectors.record(h["id"]) for h in selected["hits"]]
+        else:
+            for oid in selected["ids"]:
+                row = json.loads(store.get(oid))
+                config = json.loads(
+                    store.db[prefix("entity", "method_configuration") + segment(row["configuration_id"])]
+                )
+                source = json.loads(store.db[prefix("entity", "evidence") + segment(row["evidence_id"])])
+                evidence.append({"observation": row, "configuration": config, "source": source})
+            numeric = q.numerical if isinstance(q, HybridQuery) else q
+            stats = store.stats[store.group(numeric)]
+            histogram = [
+                {"n": b["n"], "matches": {f: b["counts"][f].get(v, 0) for f, v in numeric.filters.items()}}
+                for b in stats["rank_bins"]
+            ]
         return {
             "query": q.model_dump(),
+            "query_kind": explain["kind"],
             "explain": explain,
             "actual": actual,
             "evidence": evidence,
-            "selected_result": selected.model_dump(),
-            "hydration_ms": hydration_ms,
+            "selected_result": selected,
+            "hydration_ms": (perf_counter() - hydration_start) * 1000,
             "request_ms": (perf_counter() - start) * 1000,
             "rank_histogram": histogram,
-            "qualification": "Same query executed over the selected stored generation. Timings are single warm-process observations, not robust benchmark medians. Bytes read count payloads, not disk I/O.",
+            "qualification": "Actual single-request execution; compare robust benchmark medians separately. "
+            "Vector exactness refers to stored vectors; hybrid exactness refers to its frozen policy. No live inference is performed.",
         }
 
     def crop(self, dataset, observation_id):
@@ -175,7 +288,7 @@ def make_handler(api):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path != "/api/run":
+            if self.path not in ("/api/run", "/api/embed"):
                 self.send(404, {"error": "Route not found"})
                 return
             try:
@@ -183,16 +296,19 @@ def make_handler(api):
                 if not 0 < size <= 65536:
                     raise ValueError("Expected a JSON body of at most 64 KiB")
                 request = json.loads(self.rfile.read(size))
-                self.send(200, api.run(request))
+                self.send(200, api.embed(request) if self.path == "/api/embed" else api.run(request))
             except (ValueError, ValidationError, KeyError) as e:
                 self.send(400, {"error": str(e)})
-            except RuntimeError:
-                self.send(500, {"error": "Executor disagreement; inspect local diagnostics"})
+            except (RuntimeError, httpx.HTTPError):
+                if self.path == "/api/embed":
+                    self.send(502, {"error": "Voyager embedding request failed. Retry the search shortly."})
+                else:
+                    self.send(500, {"error": "Execution failed; inspect local diagnostics"})
 
     return Handler
 
 
-def serve(port=8765):
+def serve(port=8765, *, warm_ann=False):
     root = Path.cwd()
     from .planner import FEATURES
 
@@ -206,7 +322,33 @@ def serve(port=8765):
         for name, path in candidates.items():
             if path.exists():
                 stores[name] = Store(path)
-        api = ExperimentAPI(stores, CostModel([weights[f] for f in FEATURES]), root)
+        from .vectors import VectorStore
+
+        text_report = root / "artifacts/semantic-corpus.json"
+        if not text_report.exists():
+            text_report = root / "artifacts/semantic-pilot.json"
+        vectors = VectorStore(json.loads(text_report.read_text())["index"]) if text_report.exists() else None
+        if warm_ann and vectors:
+            print(json.dumps({"ann_preload_ms": vectors.preload_ann()}), flush=True)
+        policies = {}
+        mock_policy = root / "data/cache/predicates/mock-911-hierarchy-v2.json"
+        if mock_policy.exists():
+            policies["mock"] = PredicateTable(mock_policy)
+        live_policy = root / "artifacts/semantic-predicates-pilot.json"
+        if live_policy.exists():
+            gen = json.loads(live_policy.read_text())["generation"]
+            policies["fixture"] = PredicateTable(root / f"data/cache/predicates/pilot-{gen}.json")
+        for name, policy in policies.items():
+            if name in stores:
+                policy.attach(stores[name])
+        api = ExperimentAPI(
+            stores,
+            CostModel([weights[f] for f in FEATURES]),
+            root,
+            planner=UnifiedPlanner.from_artifacts(vector_manifest=vectors.manifest if vectors else None),
+            vectors=vectors,
+            predicates=policies,
+        )
         server = HTTPServer(("127.0.0.1", port), make_handler(api))
         print(f"Evidence planner: http://127.0.0.1:{port}", flush=True)
         server.serve_forever()

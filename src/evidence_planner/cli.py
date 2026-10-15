@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+from time import perf_counter
 
 from .datasets import pilot
 from .executor import execute
@@ -22,6 +23,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     server = commands.add_parser("serve", help="Serve the local live planner API/explorer")
     server.add_argument("--port", type=int, default=8765)
+    server.add_argument("--warm-ann", action="store_true", help="Preload ANN indexes and report startup time")
     build = commands.add_parser(
         "build-pilot", help="Build an immutable RocksDB generation from source-audited fixture"
     )
@@ -39,6 +41,14 @@ def main():
         command = commands.add_parser(name, help="Populate a versioned summary or complete query cache")
         command.add_argument("query")
         command.add_argument("--db", default="data/indexes/pilot-v2")
+    hybrid = commands.add_parser(
+        "hybrid", help="Cost-plan a numerical ranking with a frozen semantic predicate"
+    )
+    hybrid.add_argument("query", help="HybridQuery JSON or file")
+    hybrid.add_argument("--db", default="data/indexes/pilot-v2")
+    hybrid.add_argument(
+        "--policy", help="Frozen predicate manifest; defaults to the live-source pilot policy"
+    )
     extract = commands.add_parser(
         "extract", help="Automatically parse one PDF with Docling and crop its regions"
     )
@@ -53,8 +63,9 @@ def main():
         command.add_argument("--paper")
         command.add_argument("-k", type=int, default=5)
         if name == "search":
-            command.add_argument("--plan", choices=["P05", "P06", "P07", "P08"], default="P05")
+            command.add_argument("--plan", choices=["auto", "P05", "P06", "P07", "P08"], default="auto")
             command.add_argument("--approximate", action="store_true")
+            command.add_argument("--minimum-mean-recall", type=float)
     translate = commands.add_parser(
         "translate", help="Translate a natural-language request into a validated query contract"
     )
@@ -64,7 +75,7 @@ def main():
     if args.command == "serve":
         from .server import serve
 
-        serve(args.port)
+        serve(args.port, warm_ann=args.warm_ann)
         return
     if args.command == "build-pilot":
         rows, entities = pilot()
@@ -110,30 +121,68 @@ def main():
 
         with Store(args.db) as store:
             result = translate(args.question, store)
+    elif args.command == "hybrid":
+        from .engine import UnifiedPlanner
+        from .hybrid import HybridQuery, PredicateTable
+
+        query = HybridQuery.model_validate(read_json(args.query))
+        policy_path = args.policy
+        if policy_path is None:
+            generation = read_json("artifacts/semantic-predicates-pilot.json")["generation"]
+            policy_path = f"data/cache/predicates/pilot-{generation}.json"
+        policy = PredicateTable(policy_path)
+        with Store(args.db) as store:
+            policy.attach(store)
+            result = UnifiedPlanner.from_artifacts().run(query, store=store, predicates=policy)
     else:
         from .language import rag_answer
         from .provider import Voyager
         from .vectors import VectorStore
 
-        index = args.index or read_json("artifacts/semantic-pilot.json")["index"]
+        corpus_report = (
+            "artifacts/semantic-corpus.json"
+            if Path("artifacts/semantic-corpus.json").exists()
+            else "artifacts/semantic-pilot.json"
+        )
+        index = args.index or read_json(corpus_report)["index"]
         vectors = VectorStore(index)
         api = Voyager()
         try:
+            started = perf_counter()
             vector, metadata = api.embed([args.question], model=vectors.manifest["model"])
+            embedding_client_ms = (perf_counter() - started) * 1000
             eligible = [r["id"] for r in vectors.records if args.paper is None or r["paper_id"] == args.paper]
-            result = vectors.search(
-                vector[0],
-                eligible=eligible,
-                k=args.k,
-                plan=getattr(args, "plan", "P05"),
-                mode="approximate" if getattr(args, "approximate", False) else "exact",
-            )
-            result["embedding_ms"] = metadata["elapsed_ms"]
+            if getattr(args, "plan", "P05") == "auto":
+                from .engine import SemanticQuery, UnifiedPlanner
+
+                query = SemanticQuery(
+                    filters={"paper_id": args.paper} if args.paper else {},
+                    k=args.k,
+                    mode="approximate" if args.approximate else "exact",
+                    minimum_mean_recall=args.minimum_mean_recall,
+                )
+                run = UnifiedPlanner.from_artifacts(vector_manifest=vectors.manifest).run(
+                    query, vector=vector[0], vectors=vectors, query_model=vectors.manifest["model"]
+                )
+                result = dict(
+                    run["execution"], explain=run["explain"], planner_and_execution_ms=run["elapsed_ms"]
+                )
+            else:
+                result = vectors.search(
+                    vector[0],
+                    eligible=eligible,
+                    k=args.k,
+                    plan=getattr(args, "plan", "P05"),
+                    mode="approximate" if getattr(args, "approximate", False) else "exact",
+                )
+            result["embedding_original_request_ms"] = metadata["elapsed_ms"]
+            result["embedding_client_ms"] = embedding_client_ms
             result["embedding_replayed"] = metadata["replayed"]
-            evidence = [vectors.records[vectors.positions[h["id"]]] for h in result["hits"]]
+            evidence = [vectors.record(h["id"]) for h in result["hits"]]
             result["evidence"] = evidence
             if args.command == "ask":
                 result["answer"] = rag_answer(args.question, evidence, api)
+            result["end_to_end_ms"] = (perf_counter() - started) * 1000
         finally:
             api.close()
     print(json.dumps(result, indent=2, ensure_ascii=False))

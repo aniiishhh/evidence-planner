@@ -30,6 +30,12 @@ def features(plan, work, k):
 class CostModel:
     def __init__(self, weights):
         self.weights = np.asarray(weights, dtype="float64")
+        if (
+            self.weights.shape != (len(FEATURES),)
+            or not np.isfinite(self.weights).all()
+            or (self.weights < 0).any()
+        ):
+            raise ValueError("Expected finite nonnegative calibrated operator costs")
 
     @classmethod
     def fit(cls, samples):

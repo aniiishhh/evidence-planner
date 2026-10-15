@@ -2,11 +2,13 @@ from http.server import HTTPServer
 from threading import Thread
 
 import httpx
+import numpy as np
 
 from evidence_planner.datasets import synthetic
 from evidence_planner.planner import CostModel
 from evidence_planner.server import ExperimentAPI, make_handler
 from evidence_planner.storage import Store
+from evidence_planner.vectors import VectorStore
 
 
 def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
@@ -55,3 +57,51 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
             server.shutdown()
             thread.join(timeout=2)
             server.server_close()
+
+
+def test_embedding_endpoint_uses_index_model_and_sanitizes_provider_errors(tmp_path):
+    VectorStore.build(
+        tmp_path / "vectors",
+        [{"id": "a", "paper_id": "p"}],
+        np.ones((1, 4), dtype="float32"),
+        model="indexed-model",
+        source_generation="test",
+    )
+    vectors = VectorStore(tmp_path / "vectors")
+    calls = []
+
+    class Provider:
+        def __init__(self, **kwargs):
+            pass
+
+        def embed(self, texts, model):
+            calls.append((texts, model))
+            if texts == ["fail"]:
+                raise httpx.ConnectError("private-provider-diagnostic")
+            return np.ones((1, 4)), {"replayed": True, "elapsed_ms": 123}
+
+        def close(self):
+            calls.append("closed")
+
+    api = ExperimentAPI({}, None, tmp_path, vectors=vectors, provider_factory=Provider)
+    server = HTTPServer(("127.0.0.1", 0), make_handler(api))
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        with httpx.Client(base_url=f"http://127.0.0.1:{server.server_port}") as client:
+            result = client.post("/api/embed", json={"question": "planning"})
+            assert result.status_code == 200
+            assert result.json()["model"] == "indexed-model"
+            assert result.json()["vector"] == [1.0] * 4
+            assert result.json()["original_request_ms"] == 123
+            assert calls[:2] == [(["planning"], "indexed-model"), "closed"]
+            assert client.post("/api/embed", json={"question": ""}).status_code == 400
+            assert client.post("/api/embed", json={"question": "x" * 4001}).status_code == 400
+            error = client.post("/api/embed", json={"question": "fail"})
+            assert error.status_code == 502 and "private-provider" not in error.text
+            assert calls[-1] == "closed"
+    finally:
+        server.shutdown()
+        thread.join(timeout=2)
+        server.server_close()
+        vectors.close()

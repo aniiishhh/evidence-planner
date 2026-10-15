@@ -1,5 +1,6 @@
 """Real-embedding exact and ANN development benchmark, explicit recall contracts."""
 
+import argparse
 import json
 import random
 import statistics
@@ -8,29 +9,46 @@ from pathlib import Path
 import numpy as np
 from scipy.optimize import nnls
 
+from evidence_planner.engine import VECTOR_FEATURES, vector_work
 from evidence_planner.vectors import VectorStore
 
 
 def features(r):
     w = r["work"]
-    return [1, w["vector_build_rows"], w["vector_comparisons"], w["scanned"]]
+    return [1, w["vector_build_rows"], w["vector_comparisons"], w["scanned"], w["postings"], w["fetches"]]
 
 
 def main():
-    pilot = json.loads(Path("artifacts/semantic-pilot.json").read_text())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--corpus", action="store_true")
+    args = parser.parse_args()
+    report_file = "artifacts/semantic-corpus.json" if args.corpus else "artifacts/semantic-pilot.json"
+    pilot = json.loads(Path(report_file).read_text())
     store = VectorStore(pilot["index"])
     rng = random.Random(510)
     # Distinct real vectors stand in as semantic query vectors for operator calibration.
     train_positions = rng.sample(range(len(store.ids)), 8)
     eval_positions = rng.sample([i for i in range(len(store.ids)) if i not in train_positions], 8)
     subsets = {"all": store.ids, "sparse": store.ids[::30], "medium": store.ids[::4]}
-    for paper in sorted({r["paper_id"] for r in store.records}):
+    paper_ids = sorted(
+        {r["paper_id"] for r in store.records},
+        key=lambda p: (store.metadata.stats["counts"]["paper_id"][p], p),
+    )
+    if args.corpus:
+        paper_ids = [paper_ids[round(i * (len(paper_ids) - 1) / 4)] for i in range(5)]
+    for paper in paper_ids:
         subsets[paper] = [r["id"] for r in store.records if r["paper_id"] == paper]
+
+    def restriction(name, ids):
+        return {"filters": {"paper_id": name}} if name in paper_ids else {"eligible": ids}
+
     calibration, results = [], []
     for i in train_positions:
         for name, ids in subsets.items():
             for plan in ("P05", "P06"):
-                runs = [store.search(store.vectors[i], eligible=ids, k=5, plan=plan) for _ in range(3)]
+                runs = [
+                    store.search(store.vectors[i], **restriction(name, ids), k=5, plan=plan) for _ in range(3)
+                ]
                 r = dict(runs[0], elapsed_ms=statistics.median(x["elapsed_ms"] for x in runs))
                 calibration.append(r)
     x = np.asarray([features(r) for r in calibration], dtype=float)
@@ -42,36 +60,37 @@ def main():
         for name, ids in subsets.items():
             answers = {}
             for plan in ("P05", "P06"):
-                runs = [store.search(store.vectors[i], eligible=ids, k=5, plan=plan) for _ in range(3)]
+                runs = [
+                    store.search(store.vectors[i], **restriction(name, ids), k=5, plan=plan) for _ in range(3)
+                ]
                 answers[plan] = dict(runs[0], median_ms=statistics.median(r["elapsed_ms"] for r in runs))
             assert [h["id"] for h in answers["P05"]["hits"]] == [h["id"] for h in answers["P06"]["hits"]]
             truth = {h["id"] for h in answers["P05"]["hits"]}
             for plan in ("P07", "P08"):
-                for breadth in (4, 32):
+                for breadth in (4, 32, "all") if plan == "P08" else (4, 32):
+                    probe = store.ivf.nlist if breadth == "all" else breadth
                     result = store.search(
                         store.vectors[i],
-                        eligible=ids,
+                        **restriction(name, ids),
                         k=5,
                         plan=plan,
                         mode="approximate",
-                        ef_search=max(16, breadth),
-                        nprobe=breadth,
+                        ef_search=max(16, probe),
+                        nprobe=probe,
                     )
                     result["recall_at_5"] = (
                         len({h["id"] for h in result["hits"]} & truth) / len(truth) if truth else 1
                     )
+                    if result["complete"]:
+                        assert [h["id"] for h in result["hits"]] == [
+                            h["id"] for h in answers["P05"]["hits"]
+                        ], (i, name, plan)
                     answers[f"{plan}-{breadth}"] = result
             n, m = len(store.ids), len(ids)
-            # P06 prefix estimate uses independence, never hindsight vector ranks.
-            prefix = min(n, max(10, int(5 * n / max(1, m)) + 1))
-            expansions, current = 1, 10
-            while current < prefix:
-                current *= 2
-                expansions += 1
-            est = {
-                "P05": float(np.dot(weights, [1, m, m, min(m, 10)])),
-                "P06": float(np.dot(weights, [1, 0, n * expansions, min(n, current)])),
-            }
+            # Use the same cost feature contract as the live planner. Paper subsets
+            # pay actual RocksDB metadata costs; ordinal masks are explicit controls.
+            metadata = {"paper_id": name} if name in paper_ids else {}
+            est = {p: float(np.dot(weights, vector_work(n, m, 5, p, metadata))) for p in ("P05", "P06")}
             selected = min(est, key=est.get)
             results.append(
                 {
@@ -87,14 +106,19 @@ def main():
         "index_manifest": store.manifest,
         "calibration_queries": train_positions,
         "evaluation_queries": eval_positions,
-        "feature_names": ["setup", "subset_build_rows", "distance_rows", "returned_rows"],
+        "feature_names": VECTOR_FEATURES,
         "weights_ms": weights.tolist(),
         "ann_build": ann_build,
         "results": results,
         "qualification": "Real Voyager embeddings; query vectors sampled from corpus, development operator test, not independent relevance evaluation. "
         "ANN recall measured against exact vectors, not source truth; live inference costs excluded.",
     }
-    Path("artifacts/vector-benchmark.json").write_text(json.dumps(report, indent=2) + "\n")
+    output = Path(
+        "artifacts/vector-corpus-benchmark.json" if args.corpus else "artifacts/vector-benchmark.json"
+    )
+    temp = output.with_suffix(".tmp")
+    temp.write_text(json.dumps(report, indent=2) + "\n")
+    temp.replace(output)
     print(
         json.dumps(
             {

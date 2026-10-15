@@ -9,6 +9,7 @@ import faiss
 import numpy as np
 
 from .models import Work
+from .vector_metadata import FIELDS, VectorMetadata
 
 faiss.omp_set_num_threads(4)
 
@@ -31,9 +32,35 @@ class VectorStore:
         self.ids = [r["id"] for r in self.records]
         self.positions = {oid: i for i, oid in enumerate(self.ids)}
         self.vectors = np.load(self.path / "vectors.npy", mmap_mode="r")
+        loaded = perf_counter()
         self.flat = faiss.read_index(str(self.path / "flat.faiss"))
+        self.flat_load_ms = (perf_counter() - loaded) * 1000
         self.hnsw = None
         self.ivf = None
+        self.metadata = VectorMetadata(self.path, self.records, self.manifest["sha256"])
+
+    def record(self, oid):
+        return self.metadata.record(self.positions[oid])
+
+    def close(self):
+        self.metadata.close()
+
+    def estimated_ann_load_ms(self, plan):
+        if (plan == "P07" and self.hnsw is not None) or (plan == "P08" and self.ivf is not None):
+            return 0.0
+        file = self.path / ("hnsw.faiss" if plan == "P07" else "ivf.faiss")
+        # A measured local file-reader rate gives an initial startup estimate;
+        # it is explicitly separate from the calibrated warm search cost.
+        return self.flat_load_ms * file.stat().st_size / (self.path / "flat.faiss").stat().st_size
+
+    def preload_ann(self):
+        timings = {}
+        for plan, name, attribute in (("P07", "hnsw.faiss", "hnsw"), ("P08", "ivf.faiss", "ivf")):
+            if (self.path / name).exists() and getattr(self, attribute) is None:
+                start = perf_counter()
+                setattr(self, attribute, faiss.read_index(str(self.path / name)))
+                timings[plan] = (perf_counter() - start) * 1000
+        return timings
 
     @classmethod
     def build(cls, path, records, vectors, *, model, source_generation):
@@ -86,23 +113,36 @@ class VectorStore:
         faiss.write_index(self.ivf, str(self.path / "ivf.faiss"))
         return {"build_ms": (perf_counter() - start) * 1000, "nlist": nlist, "M": 24, "efConstruction": 80}
 
-    def search(self, vector, *, eligible=None, k=5, plan="P05", mode="exact", ef_search=64, nprobe=4):
+    def search(
+        self, vector, *, eligible=None, filters=None, k=5, plan="P05", mode="exact", ef_search=64, nprobe=4
+    ):
         if k < 1:
             raise ValueError("k must be positive")
         if plan not in ("P05", "P06", "P07", "P08") or mode not in ("exact", "approximate"):
             raise ValueError("Unknown retrieval plan or mode")
-        if plan in ("P07", "P08") and mode != "approximate":
+        if plan == "P07" and mode != "approximate":
             raise ValueError("ANN plans cannot satisfy an exact contract")
         query = normalize(np.asarray(vector).reshape(1, -1))
         if query.shape[1] != self.vectors.shape[1]:
             raise ValueError("Embedding dimension mismatch")
         start = perf_counter()
         work = Work()
-        allowed = set(self.ids if eligible is None else eligible)
-        unknown = allowed - self.positions.keys()
+        if filters is not None:
+            if (
+                eligible is not None
+                or set(filters) - set(FIELDS)
+                or any(not isinstance(v, str) for v in filters.values())
+            ):
+                raise ValueError("Use metadata filters or explicit eligible IDs with supported string fields")
+            if plan in ("P05", "P08"):
+                eligible = [self.ids[p] for p in self.metadata.positions(filters, work)]
+        decisions = {}
+        index_load_ms = 0.0
+        allowed = None if eligible is None else set(eligible)
+        unknown = allowed - self.positions.keys() if allowed is not None else set()
         if unknown:
             raise ValueError("Eligible IDs are not in this vector generation")
-        if not allowed:
+        if allowed is not None and not allowed:
             return {
                 "plan": plan,
                 "mode": mode,
@@ -111,7 +151,13 @@ class VectorStore:
                 "elapsed_ms": (perf_counter() - start) * 1000,
                 "complete": True,
             }
-        selected = np.asarray(sorted(self.positions[oid] for oid in allowed), dtype="int64")
+        selected = None
+        if plan in ("P05", "P08"):
+            selected = (
+                np.arange(len(self.ids), dtype="int64")
+                if allowed is None
+                else np.asarray(sorted(self.positions[oid] for oid in allowed), dtype="int64")
+            )
         if plan == "P05":
             subset = faiss.IndexFlatIP(query.shape[1])
             subset.add(np.ascontiguousarray(self.vectors[selected]))
@@ -121,21 +167,31 @@ class VectorStore:
             index, mapping, maxn = self.flat, np.arange(len(self.ids)), len(self.ids)
             if plan == "P07":
                 if self.hnsw is None:
+                    loading = perf_counter()
                     self.hnsw = faiss.read_index(str(self.path / "hnsw.faiss"))
+                    index_load_ms = (perf_counter() - loading) * 1000
                 self.hnsw.hnsw.efSearch = ef_search
                 index = self.hnsw
             elif plan == "P08":
                 if self.ivf is None:
+                    loading = perf_counter()
                     self.ivf = faiss.read_index(str(self.path / "ivf.faiss"))
+                    index_load_ms = (perf_counter() - loading) * 1000
                 index = self.ivf
+                if mode == "exact" and (
+                    not isinstance(index, faiss.IndexIVFFlat)
+                    or index.metric_type != faiss.METRIC_INNER_PRODUCT
+                    or nprobe < index.nlist
+                ):
+                    raise ValueError("Exact IVF requires probing every inverted list")
         budget = min(maxn, max(k + 1, 2 * k))
         while True:
             if plan == "P08":
                 selector = faiss.IDSelectorBatch(selected)
-                params = faiss.SearchParametersIVF(nprobe=min(nprobe, index.nlist), sel=selector)
+                params = faiss.SearchParametersIVF(nprobe=min(nprobe, index.nlist), max_codes=0, sel=selector)
                 distances, positions = index.search(query, budget, params=params)
-                # IVF real visited distance computations; global faiss counter reset per call.
-                # Do not invent a visited count: the external report uses Faiss stats below.
+                # Unfilled slots mean this fixed probe set has been exhausted;
+                # requesting a longer output prefix cannot discover new cells.
             else:
                 distances, positions = index.search(query, budget)
             work.scanned += len(positions[0])
@@ -146,24 +202,44 @@ class VectorStore:
                 if pos < 0:
                     continue
                 oid = self.ids[int(mapping[pos])]
-                if oid in allowed:
+                if allowed is None or oid in allowed:
+                    if filters and plan in ("P06", "P07"):
+                        position = int(mapping[pos])
+                        if position not in decisions:
+                            decisions[position] = self.metadata.matches(position, filters, work)
+                        if not decisions[position]:
+                            continue
                     hits.append({"id": oid, "score": float(dist)})
             hits.sort(key=lambda h: (-h["score"], h["id"]))
             boundary = float(distances[0][-1])
             # Strict boundary resolves ties before declaring exact filtered top-k.
-            if budget == maxn or (len(hits) >= k and hits[k - 1]["score"] > boundary):
+            if (
+                (plan == "P08" and np.any(positions[0] < 0))
+                or budget == maxn
+                or (len(hits) >= k and hits[k - 1]["score"] > boundary)
+            ):
                 break
             budget = min(maxn, budget * 2)
+        exact = plan in ("P05", "P06") or (
+            plan == "P08"
+            and isinstance(index, faiss.IndexIVFFlat)
+            and index.metric_type == faiss.METRIC_INNER_PRODUCT
+            and nprobe >= index.nlist
+        )
         return {
             "plan": plan,
             "mode": mode,
             "hits": hits[:k],
             "work": work.model_dump(),
             "elapsed_ms": (perf_counter() - start) * 1000,
-            "complete": plan in ("P05", "P06"),
+            "complete": exact,
             "distance_work_measured": plan in ("P05", "P06"),
+            "index_load_ms": index_load_ms,
             "qualification": "Exact over stored float32 cosine vectors"
-            if plan in ("P05", "P06")
+            if exact
             else "Approximate candidates; recall requires independent exact-reference evaluation",
             "parameters": {"ef_search": ef_search, "nprobe": nprobe},
+            "exactness_certificate": "all IVF lists probed; max_codes=0; exact selector; unquantized vectors"
+            if plan == "P08" and exact
+            else None,
         }

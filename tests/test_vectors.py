@@ -39,6 +39,7 @@ def test_exact_filtered_paths_ties_and_reload(tmp_path):
 def test_ann_contract_and_recall(tmp_path):
     rng = np.random.default_rng(17)
     matrix = rng.normal(size=(320, 24))
+    matrix[:6] = matrix[0]
     path = tmp_path / "vec"
     VectorStore.build(
         path, [{"id": str(i)} for i in range(320)], matrix, model="test", source_generation="test"
@@ -50,10 +51,18 @@ def test_ann_contract_and_recall(tmp_path):
     truth = {h["id"] for h in exact["hits"]}
     for plan in ("P07", "P08"):
         result = store.search(matrix[0], eligible=eligible, k=10, plan=plan, mode="approximate", nprobe=64)
-        assert not result["complete"]
+        assert result["complete"] == (plan == "P08")
         assert all(h["id"] in eligible for h in result["hits"])
         recall = len({h["id"] for h in result["hits"]} & truth) / 10
         assert recall >= 0.8
+    with pytest.raises(ValueError, match="every inverted list"):
+        store.search(matrix[0], eligible=eligible, plan="P08", mode="exact", nprobe=1)
+    exhaustive = store.search(
+        matrix[0], eligible=eligible, k=1, plan="P08", mode="exact", nprobe=store.ivf.nlist
+    )
+    assert exhaustive["complete"]
+    assert exhaustive["hits"][0]["id"] == "0"
+    assert "max_codes=0" in exhaustive["exactness_certificate"]
 
 
 def test_bad_vector_generation(tmp_path):
@@ -61,3 +70,28 @@ def test_bad_vector_generation(tmp_path):
         VectorStore.build(tmp_path / "bad", [{"id": "a"}], [[0, 0]], model="test", source_generation="t")
     with pytest.raises(ValueError):
         normalize([[float("nan"), 1]])
+
+
+def test_metadata_posting_vs_actual_vector_first_filter_order(tmp_path):
+    rng = np.random.default_rng(41)
+    matrix = rng.normal(size=(140, 16))
+    records = [
+        {"id": str(i), "paper_id": str(i % 3), "label": "text" if i % 2 else "caption"} for i in range(140)
+    ]
+    path = tmp_path / "meta"
+    VectorStore.build(path, records, matrix, model="test", source_generation="meta")
+    store = VectorStore(path)
+    second_reader = VectorStore(path)  # Immutable RocksDB metadata permits concurrent read-only handles.
+    try:
+        for filters in ({"paper_id": "1"}, {"paper_id": "2", "label": "text"}, {"paper_id": "absent"}):
+            subset = store.search(matrix[0], filters=filters, k=5, plan="P05")
+            global_first = store.search(matrix[0], filters=filters, k=5, plan="P06")
+            assert subset["hits"] == global_first["hits"]
+            assert global_first["work"]["postings"] == 0
+            assert all(all(store.record(h["id"])[k] == v for k, v in filters.items()) for h in subset["hits"])
+        assert store.search(matrix[0], filters={"paper_id": "1"}, plan="P05")["work"]["postings"] > 0
+        with pytest.raises(ValueError):
+            store.search(matrix[0], filters={"paper_id": None}, plan="P06")
+    finally:
+        second_reader.close()
+        store.close()
