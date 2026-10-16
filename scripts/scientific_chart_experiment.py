@@ -6,13 +6,24 @@ and extracted table. This script deliberately cannot launch held-out predictions
 
 import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 
 from evidence_planner.charts import DePlot, answer_from_table, vision_table
 from evidence_planner.source_references import file_sha
-from evidence_planner.text_indexing import atomic_json
 
 METHODS = ("qwen3-vl-32b", "gemma4-31b-it", "deplot")
+
+
+def atomic_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as handle:
+        json.dump(value, handle, indent=2)
+        handle.write("\n")
+        temporary = handle.name
+    os.replace(temporary, path)
 
 
 def main():
@@ -23,7 +34,7 @@ def main():
     qmap = {q["id"]: q for q in questions if q["split"] == "development"}
     revision = json.loads(Path("data/benchmarks/deplot-model.json").read_text())["revision"]
     identity = {
-        "protocol": "scientific-chart-development-v1",
+        "protocol": "scientific-chart-development-v2",
         "split": "development",
         "methods": METHODS,
         "deplot_revision": revision,
@@ -36,12 +47,12 @@ def main():
         "latency": "Provider cached replay flags and original-call times retained; not new live latency when replayed. Local DePlot load separate.",
         "qualification": "Four scientific-paper development figures. Preserve failures/truncations; no held-out or general model-ranking claim.",
     }
-    protocol = Path("docs/evaluation/scientific-chart-development-v1.json")
+    protocol = Path("docs/evaluation/scientific-chart-development-v2.json")
     # Refuse accidental overwrite under changed settings.
     if protocol.exists() and json.loads(protocol.read_text()) != json.loads(json.dumps(identity)):
         raise ValueError("Development chart settings changed; version the experiment")
     atomic_json(protocol, identity)
-    output = Path("artifacts/scientific-chart-development-v1.json")
+    output = Path("artifacts/scientific-chart-development-v2.json")
     report = dict(protocol=identity, results=[])
     deplot = None
     for region in selected:

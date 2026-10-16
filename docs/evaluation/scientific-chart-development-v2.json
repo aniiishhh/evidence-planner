@@ -1,0 +1,18 @@
+{
+  "protocol": "scientific-chart-development-v2",
+  "split": "development",
+  "methods": [
+    "qwen3-vl-32b",
+    "gemma4-31b-it",
+    "deplot"
+  ],
+  "deplot_revision": "6e76d62430da16986be3426bae32301fb9115397",
+  "adapter_sha256": "3378d2119a4bbbc8731f34756e4be99b0a846ffaef9ccd8fedd3484bd4eee821",
+  "provider_sha256": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3",
+  "runner_sha256": "d254221a132bed24ff0b7b2b814ae7c7bcf5a73cdc05024894b7dca9e00cdd4f",
+  "questions_sha256": "3a5cc21fd6f5fe4a063d69aec66b37ce3d283c0518821803c6a11c3d5d34e46d",
+  "audit_regions_sha256": "8ca9a4203c773ac18083905db21a18f5b458c3f4c3709c44ce73259f535ab3c1",
+  "inputs": "Original figure crops only for transcription; question plus extracted table for common qwen36-35b-a3b reasoner. No reference files, IDs, split or expected series/values in model prompts.",
+  "latency": "Provider cached replay flags and original-call times retained; not new live latency when replayed. Local DePlot load separate.",
+  "qualification": "Four scientific-paper development figures. Preserve failures/truncations; no held-out or general model-ranking claim."
+}
