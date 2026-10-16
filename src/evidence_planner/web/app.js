@@ -219,7 +219,7 @@ function kindChanged(kind, execute = true) {
     $("results").hidden = true;
   }
   $("error").hidden = true;
-  for (const tab of document.querySelectorAll("[role=tab]")) {
+  for (const tab of document.querySelectorAll("[role=tab][data-kind]")) {
     const selected = tab.dataset.kind === kind;
     tab.setAttribute("aria-selected", selected);
     tab.tabIndex = selected ? 0 : -1;
