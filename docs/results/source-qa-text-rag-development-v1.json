@@ -1,0 +1,706 @@
+{
+  "protocol": "source-qa-text-rag-development-v1",
+  "development_only": true,
+  "input_artifact_sha256": "4ca3cfcb56901a13d4b1cd055846d7db0309903ad0bb0d54ad5d8e7dfe8fda4e",
+  "reference_answers_sha256": "80a081fe15d9e5ec014b7af1dfe60650b89894ef7e254687e220ba486609e899",
+  "grading_provenance": "Codex review of saved answers, cited/retrieved chunks and source-bound references. Not independent human gold or held-out accuracy.",
+  "target_metric": "Requested numerical/semantic target or required refusal recovered. Extra unsupported claims and weak citations remain separately flagged; this count is not complete-answer faithfulness. Partial answers count as target failures when required facts/values are missing.",
+  "latency": "Client elapsed times reflect this development process with local dashboard active and a separate test-suite run during part of collection. Provider original-call times and replay flags are separate. No end-to-end planner speedup claim.",
+  "summary": {
+    "completed_outputs": 20,
+    "requested_targets_correct": 8,
+    "answerable_core_targets_correct": 5,
+    "answerable_questions": 17,
+    "correct_refusal_decisions": 3,
+    "unanswerable_questions": 3,
+    "excessive_or_partial_insufficiency_on_answerable": 10,
+    "response_flag_insufficient_total": 13,
+    "valid_citation_id_contracts": 20,
+    "source_support_not_equal_to_id_validity": true
+  },
+  "results": [
+    {
+      "question_id": "qa-development-001",
+      "requested_target_correct": false,
+      "diagnosis": "missing_table_values",
+      "review_note": "Abstains; prose/caption omits complete table and highest14.41 configuration.",
+      "answer": {
+        "answer": "The provided text chunks do not contain the full data for Table 2, so it is not possible to identify the three machine-agent configurations with the highest end-to-end task success rates. The text only mentions specific results for GPT-4 with CoT (11.70%), GPT-3.5 with CoT (8.75%), and TEXT-BISON-001 (5.05%), but does not list all configurations in Table 2 to determine the top three.",
+        "insufficient": true,
+        "source_ids": [
+          "2307.13854v4-text165-0",
+          "2307.13854v4-text145-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 4435.203375294805,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2307.13854v4-text7-1100",
+        "2307.13854v4-text165-0",
+        "2307.13854v4-text41-0",
+        "2307.13854v4-text145-0",
+        "2307.13854v4-text173-0",
+        "2307.13854v4-text281-0",
+        "2307.13854v4-text47-0",
+        "2307.13854v4-text14-0"
+      ],
+      "embedding_client_ms": 126.96299981325865,
+      "embedding_original_request_ms": 125.09295903146267,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.7528746500611305,
+      "client_end_to_end_ms": 4566.622999962419
+    },
+    {
+      "question_id": "qa-development-002",
+      "requested_target_correct": false,
+      "diagnosis": "missing_table_values",
+      "review_note": "Caption retrieved without Table2 numerical series; abstains.",
+      "answer": {
+        "answer": "The provided text chunks do not contain the specific numerical success rates for the machine methods listed in Table 2 of the SteP paper. The chunks only provide the caption for Table 2, which states that \"SteP achieves competitive success rates while using significantly less data than prior works,\" but do not list the actual rates or identify which specific method has the largest rate. Therefore, the evidence is inadequate to answer the question.",
+        "insufficient": true,
+        "source_ids": [
+          "2310.03720v4-text224-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 20106.662208680063,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2310.03720v4-text224-0",
+        "2310.03720v4-text236-0",
+        "2310.03720v4-text475-0",
+        "2310.03720v4-text232-0",
+        "2310.03720v4-text519-0",
+        "2310.03720v4-text397-0",
+        "2310.03720v4-text522-0",
+        "2310.03720v4-text401-0"
+      ],
+      "embedding_client_ms": 111.23620811849833,
+      "embedding_original_request_ms": 106.66858311742544,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.4956253580749035,
+      "client_end_to_end_ms": 20225.063083227724
+    },
+    {
+      "question_id": "qa-development-003",
+      "requested_target_correct": false,
+      "diagnosis": "missing_table_values",
+      "review_note": "Caption without2930.9 observation-token value; abstains.",
+      "answer": {
+        "answer": "The provided text chunks contain the caption for Table 4, which is titled \"Average observation tokens per step across WebArena sites.\" However, the actual data values within Table 4 are not included in the retrieved chunks. Therefore, the specific overall average observation-token count per step cannot be determined from the available information.",
+        "insufficient": true,
+        "source_ids": [
+          "2410.13825v2-text320-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 19250.85062533617,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2410.13825v2-text438-0",
+        "2410.13825v2-text444-0",
+        "2410.13825v2-text485-0",
+        "2410.13825v2-text491-0",
+        "2410.13825v2-text320-0",
+        "2410.13825v2-text437-0",
+        "2410.13825v2-text313-0",
+        "2410.13825v2-text319-0"
+      ],
+      "embedding_client_ms": 94.84437480568886,
+      "embedding_original_request_ms": 93.15787488594651,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9545832872390747,
+      "client_end_to_end_ms": 19352.360249962658
+    },
+    {
+      "question_id": "qa-development-004",
+      "requested_target_correct": true,
+      "diagnosis": "target_recovered",
+      "review_note": "Booking27.3% is explicit in cited prose.",
+      "answer": {
+        "answer": "Based on the provided text, the website with the lowest success rate in the Agent-E column is Booking, with a rate of 27.3%.",
+        "insufficient": false,
+        "source_ids": [
+          "2407.13032v1-text72-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 3102.180749643594,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2407.13032v1-text63-0",
+        "2407.13032v1-text72-0",
+        "2407.13032v1-text80-0",
+        "2407.13032v1-text120-0",
+        "2407.13032v1-text17-0",
+        "2407.13032v1-text68-0",
+        "2407.13032v1-text16-0",
+        "2407.13032v1-text49-0"
+      ],
+      "embedding_client_ms": 114.36970764771104,
+      "embedding_original_request_ms": 110.88858311995864,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.26662477850914,
+      "client_end_to_end_ms": 3223.3663331717253
+    },
+    {
+      "question_id": "qa-development-005",
+      "requested_target_correct": false,
+      "diagnosis": "missing_table_values",
+      "review_note": "Does not recover the three requested configurations; abstains.",
+      "answer": {
+        "answer": "The provided text chunks do not contain the specific data from Table 3 required to identify which machine-agent configurations have an Overall success rate above 10 percent. The text mentions that Table 3 summarizes baseline results and that the best VLM agents achieve a success rate of 16.4%, but it does not list the individual configurations or their specific rates from Table 3. Therefore, the evidence is inadequate.",
+        "insufficient": true,
+        "source_ids": [],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 2819.579165894538,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2401.13649v2-text119-0",
+        "2401.13649v2-text254-0",
+        "2401.13649v2-text252-0",
+        "2401.13649v2-text296-0",
+        "2401.13649v2-text101-0",
+        "2401.13649v2-text158-0",
+        "2401.13649v2-text114-0",
+        "2401.13649v2-text11-0"
+      ],
+      "embedding_client_ms": 95.91616690158844,
+      "embedding_original_request_ms": 92.69224992021918,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.4088335447013378,
+      "client_end_to_end_ms": 2922.427416779101
+    },
+    {
+      "question_id": "qa-development-006",
+      "requested_target_correct": true,
+      "diagnosis": "target_recovered_citation_partial",
+      "review_note": "Correct59.1 minus40.1 =19.0 points. Cited intro supports rates but does not itself identify human-evaluated versus automatic columns; evaluator attribution needs stronger citation.",
+      "answer": {
+        "answer": "Based on the provided text, WebVoyager achieves a Task Success Rate of 59.1% and the text-only setting achieves a rate of 40.1%. The difference is 59.1 - 40.1 = 19.0 percentage points. Note: The text explicitly states these results are from the evaluation on the new benchmark (likely Table 1 or Figure 5 context), and distinguishes them from automatic evaluation metrics. The prompt asks for the human-evaluated Overall row in Table 1. Chunk text37-0 provides the specific rates for WebVoyager (59.1%) and text-only (40.1%) which are described as outperforming baselines, consistent with the human evaluation context described in other chunks (e.g., text114-0 mentions comparing with human expert labels).",
+        "insufficient": false,
+        "source_ids": [
+          "2401.13919v4-text37-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 23768.29450018704,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2401.13919v4-text111-0",
+        "2401.13919v4-text114-0",
+        "2401.13919v4-text7-1100",
+        "2401.13919v4-text116-0",
+        "2401.13919v4-text37-0",
+        "2401.13919v4-text16-0",
+        "2401.13919v4-text35-0",
+        "2401.13919v4-text186-0"
+      ],
+      "embedding_client_ms": 108.95229084417224,
+      "embedding_original_request_ms": 105.639458168298,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9525828063488007,
+      "client_end_to_end_ms": 23883.05379077792
+    },
+    {
+      "question_id": "qa-development-007",
+      "requested_target_correct": true,
+      "diagnosis": "target_recovered",
+      "review_note": "Planner/browser roles and loop are supported by the cited method chunks.",
+      "answer": {
+        "answer": "Agent-E divides responsibility through a hierarchical architecture with a clear separation of roles between the planner agent and the browser navigation agent. The **planner agent** is responsible for high-level task planning and management; it decomposes the user's task into a sequence of sub-tasks and delegates them one at a time to the browser navigation agent. The **browser navigation agent** is responsible for the execution of these individual sub-tasks. It senses the page using DOM distillation capabilities, determines the next actions to take (using primitive skills like those provided by Playwright), and reports the success or failure of the task back to the planner. This design insulates the planner from the noisy details of the website DOM and frees the browser navigation agent from the complexities of overall task orchestration.",
+        "insufficient": false,
+        "source_ids": [
+          "2407.13032v1-text22-0",
+          "2407.13032v1-text36-0",
+          "2407.13032v1-text26-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 5290.724915917963,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2407.13032v1-text36-0",
+        "2407.13032v1-text26-0",
+        "2407.13032v1-text49-0",
+        "2407.13032v1-text1-0",
+        "2407.13032v1-text22-0",
+        "2407.13032v1-text34-0",
+        "2407.13032v1-text31-0",
+        "2407.13032v1-text110-0"
+      ],
+      "embedding_client_ms": 116.37012474238873,
+      "embedding_original_request_ms": 112.15833388268948,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9322077967226505,
+      "client_end_to_end_ms": 5412.498750258237
+    },
+    {
+      "question_id": "qa-development-008",
+      "requested_target_correct": true,
+      "diagnosis": "target_recovered",
+      "review_note": "Dynamic policy stack, push/call and pop/return supported by cited source.",
+      "answer": {
+        "answer": "SteP selects, composes, and returns between policies using a stack-based mechanism defined within a Markov Decision Process (MDP). Specifically:\n\n1.  **Selection and Composition**: SteP maintains a stack of policies to track the dynamic control state. At every timestep, the policy currently at the top of the stack makes a decision. It can either act directly on the webpage or invoke a new policy, which is then pushed onto the stack (composition).\n2.  **Returning/Transitioning**: If the current policy determines it should terminate, it pops out of the stack, effectively returning control to the policy that was previously on top (or continuing if the stack is not empty).\n\nThe source passage supporting this explanation is:\n\n\"We propose Stacked LLM Policies for Actions on the Web (SteP), a method to perform a diverse set of web tasks by dynamically composing policies. SteP defines a Markov Decision Process (MDP) where the state is a stack of policies. The stack stores the dynamic control state capturing the chain of policy calls that evolves over time. At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack.\"\n\nSource Chunk ID: 2310.03720v4-text49-0",
+        "insufficient": false,
+        "source_ids": [
+          "2310.03720v4-text49-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 6979.388041887432,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2310.03720v4-text73-0",
+        "2310.03720v4-text178-0",
+        "2310.03720v4-text52-0",
+        "2310.03720v4-text289-0",
+        "2310.03720v4-text217-0",
+        "2310.03720v4-text70-0",
+        "2310.03720v4-text49-0",
+        "2310.03720v4-text15-0"
+      ],
+      "embedding_client_ms": 100.21370882168412,
+      "embedding_original_request_ms": 97.9797919280827,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.619709026068449,
+      "client_end_to_end_ms": 7083.991083316505
+    },
+    {
+      "question_id": "qa-development-009",
+      "requested_target_correct": false,
+      "diagnosis": "method_retrieval_incomplete",
+      "review_note": "Only generic action/observation optimization recovered; concrete removal/restructuring/branch/prune/history changes missing. insufficient=false does not make it complete.",
+      "answer": {
+        "answer": "Based on the provided text, AgentOccam's method involves optimizing the **action and observation space** to improve performance. The specific changes and contributions are described as follows:\n\n1.  **Observation Space Changes**: The method utilizes \"processed and augmented observation\" spaces. The text notes that the agent lets the LLM issue actions within these processed spaces, which contributes to its success. The ablation study (Figure 5) evaluates the contribution of these components incrementally.\n2.  **Action Space Changes**: The method involves optimizing the action space. The text states that AgentOccam lets the LLM issue actions within the \"processed and augmented... action spaces.\" The ablation study assesses the marginal performance gain of these action space refinements.\n\nThe text explicitly contrasts this approach with baselines and other methods by stating that, unlike most prior work, AgentOccam does not use \"in-context examples, additional online search or sampling, nor specialized prompting templates or agent roles.\" Instead, it relies on these space optimizations. The performance gain is attributed to these changes, with the text noting that compared to a plain web agent without these changes, AgentOccam increases the success rate by 26.6 absolute points.\n\nHowever, the provided chunks do not detail the *specific* technical modifications to the observation or action space (e.g., specific formatting, filtering, or constraint additions) beyond describing them as \"processed and augmented\" and referencing an ablation study in Figure 5 and Table 17 for marginal gains. The text confirms that these changes are \"orthogonal and complementary\" to other strategies like SteP or LLM-as-a-judge.",
+        "insufficient": false,
+        "source_ids": [
+          "2410.13825v2-text313-0",
+          "2410.13825v2-text297-0",
+          "2410.13825v2-text312-0",
+          "2410.13825v2-text324-0",
+          "2410.13825v2-text77-0",
+          "2410.13825v2-text437-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 9762.651958037168,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2410.13825v2-text313-0",
+        "2410.13825v2-text297-0",
+        "2410.13825v2-text12-0",
+        "2410.13825v2-text312-0",
+        "2410.13825v2-text296-0",
+        "2410.13825v2-text324-0",
+        "2410.13825v2-text77-0",
+        "2410.13825v2-text437-0"
+      ],
+      "embedding_client_ms": 109.41916657611728,
+      "embedding_original_request_ms": 105.75066693127155,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.6342918388545513,
+      "client_end_to_end_ms": 9879.98208310455
+    },
+    {
+      "question_id": "qa-development-010",
+      "requested_target_correct": false,
+      "diagnosis": "method_retrieval_incomplete",
+      "review_note": "Visual observations/actions partly recovered, but accessibility-tree variant description missing; partial abstention.",
+      "answer": {
+        "answer": "The visual WebVoyager agent uses observations from **screenshots** (visual signals) and **textual content** (specifically the 'type' of web elements and their contents, derived from HTML elements) to formulate thoughts and execute actions such as clicking, typing, or scrolling. It also utilizes Set-of-Mark Prompting to mark interactive elements on screenshots to facilitate decision-making.\n\nThe provided text does not explicitly describe how a \"text-only variant\" of WebVoyager receives page information. It only mentions that WebVoyager outperforms \"text-only baselines\" and notes that dense text might be hard to recognize from screenshots, suggesting that extracting text from HTML could be a solution. It does not detail the specific input mechanism for a text-only version of the WebVoyager agent itself.",
+        "insufficient": true,
+        "source_ids": [
+          "2401.13919v4-text42-0",
+          "2401.13919v4-text16-0",
+          "2401.13919v4-text15-0",
+          "2401.13919v4-text111-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 21446.92587479949,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2401.13919v4-text42-0",
+        "2401.13919v4-text111-0",
+        "2401.13919v4-text16-0",
+        "2401.13919v4-text186-0",
+        "2401.13919v4-text15-0",
+        "2401.13919v4-text1-0",
+        "2401.13919v4-text40-1100",
+        "2401.13919v4-text263-0"
+      ],
+      "embedding_client_ms": 106.53954185545444,
+      "embedding_original_request_ms": 101.43354209139943,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.2320000678300858,
+      "client_end_to_end_ms": 21564.327999949455
+    },
+    {
+      "question_id": "qa-development-011",
+      "requested_target_correct": false,
+      "diagnosis": "wrong_experiment_after_abstention",
+      "review_note": "Cannot recover Table2 rate0.96, then substitutes book-flight0.90 from another experiment. Composite property and reporting scope must stay joined.",
+      "answer": {
+        "answer": "Based on the provided text, there is no 'SteP Table 2' or explicit success rates for specific machine methods listed in a table format. The text provides general performance comparisons and specific examples for the 'book-flight' task, but does not list a comprehensive table of configurations with explicit source evidence of composable policies and their success rates as requested.\n\nHowever, the text does provide evidence for the following configuration:\n\n1.  **Configuration**: SteP (Stacked LLM Policies) using composable policies (specifically `FILL_TEXT()` and `CHOOSE_DATE()` for the book-flight task).\n    *   **Evidence of Composable Policies**: The text states, \"SteP composes policies FILL_TEXT() to fill in the Flight-from and Flight-to box, and then CHOOSE_DATE() policies to pick a date from the datepicker.\" (Source: 2310.03720v4-text398-0). It also notes that \"SteP dynamically composes policies from a library\" (Source: 2310.03720v4-text73-0).\n    *   **Reported Success Rate**: For the book-flight task, SteP achieved a success rate of **0.90**, compared to the Flat baseline's 0.10. (Source: 2310.03720v4-text398-0). The text also mentions a general improvement from 0.15 to 0.33 for SteP compared to prior works, and from 0.23 to 0.33 compared to single policy baselines, but these are aggregate findings, not specific to a table of configurations. (Source: 2310.03720v4-text50-0).\n\nThe text does not provide a table (Table 2) listing multiple configurations with explicit source evidence and success rates. Therefore, a complete list as requested cannot be generated from the provided chunks. The only specific composable policy configuration with a reported success rate is the one described for the book-flight task.\n\n**Flagged Configurations**: The text does not list other specific machine methods in a table format to flag as having unestablished policy structures. The comparison is primarily between SteP (composable) and Flat/Single Policy baselines (non-composable or single policy).",
+        "insufficient": true,
+        "source_ids": [
+          "2310.03720v4-text73-0",
+          "2310.03720v4-text50-0",
+          "2310.03720v4-text187-0",
+          "2310.03720v4-text15-0",
+          "2310.03720v4-text398-0",
+          "2310.03720v4-text289-0",
+          "2310.03720v4-text184-0",
+          "2310.03720v4-text290-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 13496.908708009869,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2310.03720v4-text73-0",
+        "2310.03720v4-text50-0",
+        "2310.03720v4-text187-0",
+        "2310.03720v4-text15-0",
+        "2310.03720v4-text398-0",
+        "2310.03720v4-text289-0",
+        "2310.03720v4-text184-0",
+        "2310.03720v4-text290-0"
+      ],
+      "embedding_client_ms": 118.1411249563098,
+      "embedding_original_request_ms": 114.95116585865617,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.1692498810589314,
+      "client_end_to_end_ms": 13620.924166869372
+    },
+    {
+      "question_id": "qa-development-012",
+      "requested_target_correct": false,
+      "diagnosis": "prose_table_disagreement",
+      "review_note": "Returns narrative73.2% instead of the requested source-table Overall73.1. This is not an executor arithmetic failure.",
+      "answer": {
+        "answer": "The Agent-E configuration, which utilizes a hierarchical architecture with a clear separation of roles between a planner agent and a browser navigation agent, reports an overall human-evaluated WebVoyager success rate of 73.2% (also cited as 73% in one instance). This result is presented as a state-of-the-art achievement in the evaluation summaries found in Tables 2 and 3.",
+        "insufficient": false,
+        "source_ids": [
+          "2407.13032v1-text68-0",
+          "2407.13032v1-text120-0",
+          "2407.13032v1-text24-0",
+          "2407.13032v1-text29-0",
+          "2407.13032v1-text36-0",
+          "2407.13032v1-text26-0",
+          "2407.13032v1-text72-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 5560.630832798779,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2407.13032v1-text68-0",
+        "2407.13032v1-text120-0",
+        "2407.13032v1-text24-0",
+        "2407.13032v1-text29-0",
+        "2407.13032v1-text36-0",
+        "2407.13032v1-text26-0",
+        "2407.13032v1-text72-0",
+        "2407.13032v1-text39-0"
+      ],
+      "embedding_client_ms": 100.47008423134685,
+      "embedding_original_request_ms": 97.02799981459975,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9460416622459888,
+      "client_end_to_end_ms": 5666.237416677177
+    },
+    {
+      "question_id": "qa-development-013",
+      "requested_target_correct": true,
+      "diagnosis": "target_recovered_extra_false_claim",
+      "review_note": "Core AgentOccam own curation plus43.1% recovered. Extra claim calling37.2% the vanilla-agent baseline is false; it is a previous/concurrent best result (WebPilot in Table2). Target correctness here does not mean the full answer is faithful.",
+      "answer": {
+        "answer": "Based on the provided text, the configuration is **AGENTOCCAM** (the full agent described in Question 1). The text explicitly states that AGENTOCCAM \"optimizes the action and observation space\" (evidence of curation) and reports an overall success rate of **43.1%** on the WebArena benchmark. The text notes that this is an improvement from 37.2% (vanilla agent) and cites Table 2 for the comparison and Figure 5/Table 17 for the ablation details regarding the contributions of these components. Note: The provided chunks contain captions for Table 17 and Table 2, but not the tables themselves; however, the text in chunk `2410.13825v2-text312-0` explicitly provides the 43.1% figure for the agent that includes these optimizations.",
+        "insufficient": false,
+        "source_ids": [
+          "2410.13825v2-text312-0",
+          "2410.13825v2-text296-0",
+          "2410.13825v2-text297-0",
+          "2410.13825v2-text490-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 22641.48879190907,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2410.13825v2-text313-0",
+        "2410.13825v2-text492-0",
+        "2410.13825v2-text297-0",
+        "2410.13825v2-text296-0",
+        "2410.13825v2-text312-0",
+        "2410.13825v2-text490-0",
+        "2410.13825v2-text319-0",
+        "2410.13825v2-text330-0"
+      ],
+      "embedding_client_ms": 105.98533367738128,
+      "embedding_original_request_ms": 103.49408397451043,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.8394583128392696,
+      "client_end_to_end_ms": 22751.90083310008
+    },
+    {
+      "question_id": "qa-development-014",
+      "requested_target_correct": false,
+      "diagnosis": "missing_figure_and_name_error",
+      "review_note": "No image supplied; abstains. Frozen question misspells Browserable; original crop reference corrected separately.",
+      "answer": {
+        "answer": "The provided text chunks do not contain information about \"WebSight Figure 8\" or a \"Browsertable\" bar. The available text discusses Table 2 (WebVoyager Benchmark Success Rates), mentioning success rates for Browserable (90.4%), OpenAI (61%), and Anthropic (77.5%), as well as WebSight's accuracy on completed tasks (97.14%). There is no mention of Figure 8 or the specific bar chart data requested.",
+        "insufficient": true,
+        "source_ids": [],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 3177.45608324185,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2508.16987v1-text98-0",
+        "2508.16987v1-text99-0",
+        "2508.16987v1-text121-0",
+        "2508.16987v1-text150-0",
+        "2508.16987v1-text251-0",
+        "2508.16987v1-text128-0",
+        "2508.16987v1-text222-0",
+        "2508.16987v1-text236-0"
+      ],
+      "embedding_client_ms": 105.78870866447687,
+      "embedding_original_request_ms": 101.6066251322627,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9640832431614399,
+      "client_end_to_end_ms": 3289.601500146091
+    },
+    {
+      "question_id": "qa-development-015",
+      "requested_target_correct": false,
+      "diagnosis": "missing_figure_values",
+      "review_note": "Ours51.0 recovered, but previous48.6 and2.4 gap missing; partial abstention.",
+      "answer": {
+        "answer": "Based on the provided text, WebChallenger (referred to as \"Ours\" or \"WebChallenger\") achieves a score of 51.0% on Online-Mind2Web. The text states that this result \"sets new state-of-the-art results among open-model agents\" and that it \"outperforms all open-model baselines.\" Therefore, the bar for **Ours (zero-shot)** is higher than the previous open-weight SOTA. However, the provided text chunks **do not specify the exact score of the previous open-weight SOTA** for Online-Mind2Web, nor do they explicitly state the percentage-point gap for this specific benchmark (unlike WebArena where a 7.9-point gap is mentioned). Consequently, the approximate percentage-point gap cannot be determined from the given evidence.",
+        "insufficient": true,
+        "source_ids": [
+          "2606.10423v1-text91-0",
+          "2606.10423v1-text40-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 5225.022374652326,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2606.10423v1-text91-0",
+        "2606.10423v1-text83-0",
+        "2606.10423v1-text87-0",
+        "2606.10423v1-text15-0",
+        "2606.10423v1-text40-0",
+        "2606.10423v1-text108-0",
+        "2606.10423v1-text78-0",
+        "2606.10423v1-text122-0"
+      ],
+      "embedding_client_ms": 106.29704222083092,
+      "embedding_original_request_ms": 102.45029116049409,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.0515409521758556,
+      "client_end_to_end_ms": 5339.14720825851
+    },
+    {
+      "question_id": "qa-development-016",
+      "requested_target_correct": false,
+      "diagnosis": "missing_figure_values",
+      "review_note": "Trend text without requested right-axis numerical point; abstains.",
+      "answer": {
+        "answer": "The provided text chunks describe the trends shown in Figure 5 (e.g., that without grounding, the total reward is briefly higher at the very beginning and then drops, while with grounding it increases faster and remains higher). However, the text does not provide specific numerical values for the Total Reward at 200 steps, nor does it include the visual data from Figure 5 itself. Therefore, it is impossible to determine the approximate Total Reward from the given information.",
+        "insufficient": true,
+        "source_ids": [
+          "2602.14296v1-text221-0",
+          "2602.14296v1-text222-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 3952.4052920751274,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2602.14296v1-text221-0",
+        "2602.14296v1-text222-0",
+        "2602.14296v1-text411-0",
+        "2602.14296v1-text178-0",
+        "2602.14296v1-text189-0",
+        "2602.14296v1-text421-0",
+        "2602.14296v1-text400-0",
+        "2602.14296v1-text190-0"
+      ],
+      "embedding_client_ms": 163.60587486997247,
+      "embedding_original_request_ms": 160.21187463775277,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.9759156964719296,
+      "client_end_to_end_ms": 4122.855165973306
+    },
+    {
+      "question_id": "qa-development-017",
+      "requested_target_correct": false,
+      "diagnosis": "missing_figure_values",
+      "review_note": "Qualitative improvement text without requested43.3/40.9 Average values; abstains.",
+      "answer": {
+        "answer": "Based on the provided text, it is not possible to provide the specific approximate values for the Average bars in Figure 3 for the ToolQA panel. The text describes Figure 3 as comparing zero-shot ReAct (green) with BAGEL (blue) and reports that BAGEL leads to improvements of 'over 2%' on ToolQA compared to the zero-shot agent. However, the exact numerical values for the bars are not included in the text chunks.",
+        "insufficient": true,
+        "source_ids": [
+          "2403.08140v2-text127-0",
+          "2403.08140v2-text185-0",
+          "2403.08140v2-text66-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 4358.752917032689,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2403.08140v2-text127-0",
+        "2403.08140v2-text377-0",
+        "2403.08140v2-text185-0",
+        "2403.08140v2-text167-0",
+        "2403.08140v2-text177-0",
+        "2403.08140v2-text66-0",
+        "2403.08140v2-text380-0",
+        "2403.08140v2-text198-0"
+      ],
+      "embedding_client_ms": 110.3770830668509,
+      "embedding_original_request_ms": 106.09279107302427,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.6814589723944664,
+      "client_end_to_end_ms": 4478.141832631081
+    },
+    {
+      "question_id": "qa-development-018",
+      "requested_target_correct": true,
+      "diagnosis": "correct_refusal",
+      "review_note": "Rejects pooling and explains distinct benchmark/evaluator evidence without manufacturing ranking.",
+      "answer": {
+        "answer": "The comparison is not supported by the supplied evidence. The provided text chunks do not contain the necessary data to treat WebArena and WebVoyager as identical benchmarks with the same tasks and evaluator, nor do they provide the specific success rates for agents on a shared benchmark to generate a fair ranking. \n\nSpecifically:\n1. **Different Benchmarks**: The text describes WebArena as a \"standalone, self-hostable web environment\" with its own validators (Chunk 2307.13854v4-text14-0). WebVoyager introduces its own \"new benchmark\" (Chunk 2401.13919v4-text37-0) and also evaluates on GAIA and SeeAct tasks (Chunk 2401.13919v4-text92-0). There is no evidence that they share the same tasks.\n2. **Different Evaluators**: WebArena uses \"validators to programmatically validate the functional correctness\" (Chunk 2307.13854v4-text14-0). WebVoyager uses an \"automated evaluation protocol using GPT-4V\" (Chunk 2401.13919v4-text34-0) which achieves 85.3% agreement with human judgment. These are distinct evaluation methodologies.\n3. **Missing Data**: The chunks provide success rates for WebVoyager on its own benchmark (59.1%) and comparisons to baselines like GPT-4 (All Tools) on that specific benchmark, but they do not provide WebArena agent results on the WebVoyager benchmark or vice versa, nor do they provide a direct side-by-side comparison of agents on a single shared task set.\n\nTherefore, a fair best-agent ranking treating them as identical benchmarks cannot be constructed from the provided text.",
+        "insufficient": true,
+        "source_ids": [
+          "2401.13919v4-text7-1100",
+          "2401.13919v4-text114-0",
+          "2401.13919v4-text116-0",
+          "2401.13919v4-text111-0",
+          "2401.13919v4-text92-0",
+          "2307.13854v4-text14-0",
+          "2401.13919v4-text37-0",
+          "2401.13919v4-text34-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 11769.266958348453,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2401.13919v4-text7-1100",
+        "2401.13919v4-text114-0",
+        "2401.13919v4-text116-0",
+        "2401.13919v4-text111-0",
+        "2401.13919v4-text92-0",
+        "2307.13854v4-text14-0",
+        "2401.13919v4-text37-0",
+        "2401.13919v4-text34-0"
+      ],
+      "embedding_client_ms": 108.49941708147526,
+      "embedding_original_request_ms": 106.51316726580262,
+      "embedding_replayed": false,
+      "retrieval_ms": 1.0732500813901424,
+      "client_end_to_end_ms": 11881.323082838207
+    },
+    {
+      "question_id": "qa-development-019",
+      "requested_target_correct": true,
+      "diagnosis": "correct_refusal",
+      "review_note": "Does not invent measured energy from success/token counts.",
+      "answer": {
+        "answer": "The provided text chunks do not contain the measured energy consumption in kWh per completed task for AgentOccam from Table 2. The chunks mention Table 2 in the context of success rate (SR) comparisons on WebArena, and Table 16 in the context of token consumption, but no energy consumption data is present.",
+        "insufficient": true,
+        "source_ids": [
+          "2410.13825v2-text296-0",
+          "2410.13825v2-text312-0",
+          "2410.13825v2-text491-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 20261.023708153516,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2410.13825v2-text491-0",
+        "2410.13825v2-text444-0",
+        "2410.13825v2-text319-0",
+        "2410.13825v2-text424-0",
+        "2410.13825v2-text296-0",
+        "2410.13825v2-text312-0",
+        "2410.13825v2-text437-0",
+        "2410.13825v2-text330-0"
+      ],
+      "embedding_client_ms": 98.54233311489224,
+      "embedding_original_request_ms": 96.91125014796853,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.593957956880331,
+      "client_end_to_end_ms": 20363.62154223025
+    },
+    {
+      "question_id": "qa-development-020",
+      "requested_target_correct": true,
+      "diagnosis": "correct_refusal_explanation_incomplete",
+      "review_note": "Refuses hidden ten-decimal recovery and invents no digits. Explanation relies on missing retrieved table data; should also state that printed rounding cannot identify unreported precision even with the table.",
+      "answer": {
+        "answer": "The provided text chunks do not contain the data from Table 3, nor do they list the specific success rates for the agents. The chunks only include captions for Table 3, Table 4, and Table 5, as well as general text about difficulty levels and intended uses. Without the actual table content or numerical data, it is impossible to recover the true unreported success rates to ten decimal places.",
+        "insufficient": true,
+        "source_ids": [
+          "2401.13649v2-text119-0",
+          "2401.13649v2-text254-0",
+          "2401.13649v2-text252-0",
+          "2401.13649v2-text286-0",
+          "2401.13649v2-text158-0",
+          "2401.13649v2-text147-0",
+          "2401.13649v2-text269-0",
+          "2401.13649v2-text296-0"
+        ],
+        "model": "qwen36-35b-a3b",
+        "elapsed_ms": 20876.345458906144,
+        "replayed": false,
+        "qualification": "Model-generated answer with checked citation IDs, not independently verified factual accuracy."
+      },
+      "retrieved_ids": [
+        "2401.13649v2-text119-0",
+        "2401.13649v2-text254-0",
+        "2401.13649v2-text252-0",
+        "2401.13649v2-text286-0",
+        "2401.13649v2-text158-0",
+        "2401.13649v2-text147-0",
+        "2401.13649v2-text269-0",
+        "2401.13649v2-text296-0"
+      ],
+      "embedding_client_ms": 106.19591688737273,
+      "embedding_original_request_ms": 102.40874998271465,
+      "embedding_replayed": false,
+      "retrieval_ms": 0.7814592681825161,
+      "client_end_to_end_ms": 20986.98683269322
+    }
+  ]
+}

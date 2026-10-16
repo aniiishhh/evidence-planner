@@ -1,0 +1,22 @@
+{
+  "protocol": "source-qa-text-rag-development-v1",
+  "split": "development",
+  "questions_sha256": "3a5cc21fd6f5fe4a063d69aec66b37ce3d283c0518821803c6a11c3d5d34e46d",
+  "source_index_manifest": {
+    "status": "complete",
+    "sha256": "2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761",
+    "source_generation": "acc5cf848e3c7873",
+    "model": "qwen3-embedding-4b",
+    "dimension": 2560,
+    "count": 18153,
+    "metric": "cosine_via_normalized_float32_inner_product",
+    "build_ms": 450.21166699007154
+  },
+  "runner_sha256": "3c61eb4b2beda5e1527c53f4197edea1c34fc7a1196097cb3b5b13482e3a2ef8",
+  "answer_adapter_sha256": "ef49d5211f5ab6a717732c60b5c19f46906a17a0937e7391f4d645f6f38fa711",
+  "provider_sha256": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3",
+  "retrieval": "Exact P05, k=8, restricted to the question's declared paper IDs. Embedding only the question text. No category-specific settings.",
+  "model_inputs": "source_qa.model_input allowlists question and declared paper IDs/titles. Answering adds eight actual retrieved text chunks with citation IDs. No question IDs, split, category, source-region locators or reference files enter prompts.",
+  "reasoner": "qwen36-35b-a3b, temperature0, reasoning_effort none, max_tokens1400, existing rag_answer prompt/schema/citation checks",
+  "qualification": "Development-only diagnostic baseline. Citation ID validation does not prove source support. No evaluation predictions can run in this script."
+}

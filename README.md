@@ -108,3 +108,14 @@ uv run python scripts/link_corpus.py --workers 2
 ```
 
 This resumable stage classifies column roles, then grounds measurements in exact Docling cells. It preserves rejected tables/cells, explicit units, precision and uncertainty; it supports row-oriented and transposed source layouts. New source-local RocksDB generations publish only after independent SQL/plan agreement. See [source-cell linking](docs/results/source-cell-linking.md) for the current evidence and limits. It never reads the source-audited reference answers as extraction inputs.
+
+Source-quality development checks (scoring references never enter inference prompts):
+
+```sh
+uv run python scripts/verify_source_references.py
+uv run python scripts/verify_source_answers.py
+uv run python scripts/scientific_chart_experiment.py
+uv run python scripts/source_qa_development.py
+```
+
+[Source references](docs/results/source-answer-references-v1.md) cover all sixty frozen questions. The [scientific-chart development results](docs/results/scientific-chart-development-v2.md) retain weak outcomes and stage-specific errors. These development runners cannot launch final evaluation predictions; the overall delivery checklist remains active.
