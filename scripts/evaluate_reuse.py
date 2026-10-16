@@ -96,6 +96,7 @@ def checked(store, query, plan, reference):
 
 def measure(store, request, state, reference, protocol, planner):
     q = Query.model_validate(request["query"])
+    expected = reference.answer(q)
     plans = [p for p in protocol["candidates"] if p in PLANS and PLANS[p].supports(q)]
     plans += [p for p in ("P11", "P12") if available(store, q, p)]
     rng = random.Random(protocol["order_seed"] + int(request["id"], 16) + sum(map(ord, state)))
@@ -124,10 +125,10 @@ def measure(store, request, state, reference, protocol, planner):
         for _ in range(protocol["repetitions"]):
             started = perf_counter()
             run = planner.run(q, store=store)
-            check_execution(run["execution"], reference.answer(q), q)
             hydrate(store, run["execution"])
             totals.append((perf_counter() - started) * 1000)
             planning.append(run["explain"]["planning_ms"])
+            check_execution(run["execution"], expected, q)
         row.update(
             selected=run["explain"]["selected"],
             explain=run["explain"],
@@ -392,6 +393,8 @@ def run_stratum(spec, protocol, costs=None):
     state["store_load_ms"] = (perf_counter() - started) * 1000
     state["build"] = read(directory / "build.json")
     state["manifest"] = json.loads(store.db[b"meta/manifest"])
+    if state["manifest"] != read(spec["input_workload"])["manifest"]:
+        raise ValueError("Private reuse index differs from the frozen dataset generation")
     state["versions"] = {
         "python": platform.python_version(),
         "platform": platform.platform(),
@@ -467,6 +470,8 @@ def run_stratum(spec, protocol, costs=None):
                     if available(reopened, q, plan):
                         checked(reopened, q, plan, reference)
                         state["reopen_hits"].append({"id": request["id"], "plan": plan})
+        if implementation() != binding["implementation"]:
+            raise ValueError("Implementation changed during execution")
         state["status"] = "complete"
         atomic_json(destination, state)
     except Exception as error:
@@ -666,7 +671,12 @@ def main():
         costs = None
         if args.phase == "evaluation":
             model = read(ROOT / "model.json")
-            if model["implementation"] != implementation() or model["base_model_sha256"] != sha(BASE):
+            if (
+                model["implementation"] != implementation()
+                or model["base_model_sha256"] != sha(BASE)
+                or model["protocol_sha256"] != sha(PROTOCOL)
+                or model["workloads_sha256"] != sha(ROOT / "workloads.json")
+            ):
                 raise ValueError("Frozen fitted implementation/base model changed")
             costs = ReuseCosts(model["coefficients"])
         for spec in workloads["strata"]:

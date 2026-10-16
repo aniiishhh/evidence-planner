@@ -457,11 +457,20 @@ function render(r) {
     .join("");
   $("timing").innerHTML =
     `<span><strong>${ms(e.planning_ms)}</strong> planning</span><span><strong>${ms(s.elapsed_ms)}</strong> chosen execution</span><span><strong>${ms(r.hydration_ms)}</strong> evidence read</span><span><strong>${ms(r.request_ms)}</strong> server request${state.applied.compared ? " incl. alternatives" : ""}</span>`;
+  if (r.reuse?.status === "populated_after_complete_execution") {
+    $("timing").innerHTML += `<span><strong>${ms(r.reuse.population_ms)}</strong> save complete result</span>`;
+  }
   $("coverage-note").textContent =
     s.coverage_reason ||
     (s.exactness_certificate
       ? "Every IVF list was searched with an exact selector over unquantized vectors."
       : s.qualification || "");
+  const reuseNotes = {
+    populated_after_complete_execution: " This complete result was saved for identical repeats. Saving time is included in the server request; later cache eligibility still depends on generation, query policy and estimated cost.",
+    hit: " This request read a complete cached result for the identical query and data generation.",
+    present_but_bypassed_by_cost: " A complete cached result exists, but another route had a lower estimated cost.",
+  };
+  $("coverage-note").textContent += reuseNotes[r.reuse?.status] || "";
   $("embedding-note").hidden = kind !== "semantic";
   if (kind === "semantic") {
     const emb = state.applied.embedding;
@@ -477,6 +486,7 @@ function render(r) {
       query: r.query,
       explain: r.explain,
       selected_result: r.selected_result,
+      reuse: r.reuse,
       qualification: r.qualification,
     },
     null,

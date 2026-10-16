@@ -1,4 +1,4 @@
-"""Local read-only experiment API. Planner/executor run on every request.
+"""Local experiment API with generation-bound numerical result reuse.
 
 The web interface uses these endpoints. /api/embed and /api/interpret can call Voyager; credentials
 remain server-side. Bind to loopback and accept only same-origin requests.
@@ -6,6 +6,7 @@ remain server-side. Bind to loopback and accept only same-origin requests.
 
 import hashlib
 import json
+import math
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from time import perf_counter
@@ -18,7 +19,7 @@ from pydantic import Field, ValidationError
 from .engine import SemanticQuery, UnifiedPlanner, plan_registry
 from .executor import execute
 from .hybrid import HybridQuery, PredicateTable, hybrid_execute
-from .models import PLANS, Contract, Query
+from .models import PLANS, Contract, Execution, Query
 from .natural import InterpretRequest, interpret
 from .planner import CostModel
 from .storage import Store, prefix, segment
@@ -59,7 +60,51 @@ def runtime_planner(root, vector_manifest=None):
             + ". Vector recall is distinct from source relevance and answer accuracy."
         ),
     )
-    return planner
+    return _activate_reuse_evaluation(planner, root)
+
+
+def _activate_reuse_evaluation(planner, root):
+    from .reuse_planner import ReuseCosts, ReusePlanner
+
+    final = root / "artifacts/evaluation/reuse-v1"
+    if not (final / "summary.json").exists():
+        return planner
+    summary = json.loads((final / "summary.json").read_text())
+    if summary.get("status") != "complete":
+        return planner
+    payload = (final / "model.json").read_bytes()
+    if hashlib.sha256(payload).hexdigest() != summary["model_sha256"]:
+        raise ValueError("Completed reuse evaluation does not match its runtime model")
+    model = json.loads(payload)
+    if model["base_model_sha256"] != planner.calibration_provenance.get("model_sha256"):
+        raise ValueError("Reuse evaluation used another base numerical model")
+    if hashlib.sha256((final / "workloads.json").read_bytes()).hexdigest() != model["workloads_sha256"]:
+        raise ValueError("Reuse workload binding changed")
+    if {(s["track"], s["size"]) for s in summary["strata"]} != {
+        (t, n) for t in ("controlled", "source_shaped") for n in (10000, 50000)
+    }:
+        raise ValueError("Reuse evaluation strata are incomplete")
+    for source, expected in model["implementation"].items():
+        if source.startswith("src/evidence_planner/"):
+            if (
+                hashlib.sha256(Path(__file__).with_name(Path(source).name).read_bytes()).hexdigest()
+                != expected
+            ):
+                raise ValueError("Reuse implementation changed after frozen evaluation")
+    for stratum in summary["strata"]:
+        path = final / "evaluation" / f"{stratum['track']}-{stratum['size']}.json"
+        if hashlib.sha256(path.read_bytes()).hexdigest() != stratum["report_sha256"]:
+            raise ValueError("Reuse evaluation report changed")
+        report = json.loads(path.read_text())
+        if report["status"] != "complete" or report["binding"]["model_sha256"] != summary["model_sha256"]:
+            raise ValueError("Reuse evaluation is incomplete or used another model")
+    result = ReusePlanner.from_base(planner, ReuseCosts(model["coefficients"]))
+    result.calibration_provenance.update(
+        reuse="frozen-reuse-maintenance-evaluation-v1",
+        reuse_model_sha256=summary["model_sha256"],
+        reuse_qualification="Calibrated setup/payload-byte costs; probes and construction charged separately. Warm local reuse is not a free cold query.",
+    )
+    return result
 
 
 def _activate_vector_evaluation(planner, root, manifest):
@@ -124,6 +169,7 @@ class RunRequest(Contract):
     all_plans: bool = True
     vector: list[float] | None = None
     query_model: str | None = None
+    cache_result: bool = True
 
 
 class EmbeddingRequest(Contract):
@@ -249,6 +295,7 @@ class ExperimentAPI:
             "datasets": datasets,
             "plans": plan_registry(),
             "planner_calibration": getattr(self.planner, "calibration_provenance", None),
+            "reuse_policy": "Complete numerical results may populate a generation/policy-bound cache after execution when calibrated reuse is active and cache_result is true. Population costs are separate from chosen execution and included in request time.",
             "vector_index": self.vectors.manifest if self.vectors else None,
             "predicate_policies": {
                 name: {
@@ -300,10 +347,22 @@ class ExperimentAPI:
         actual = {selected_key: selected}
         if request.all_plans:
             if isinstance(q, Query):
-                for p, spec in PLANS.items():
-                    if p != selected["plan"] and spec.supports(q):
+                numerical_plans = [p for p, spec in PLANS.items() if spec.supports(q)]
+                numerical_plans += [c["plan"] for c in explain["candidates"] if c["plan"] in ("P11", "P12")]
+                for p in numerical_plans:
+                    if p != selected["plan"]:
                         r = execute(store, q, p).model_dump()
-                        if r["ids"] != selected["ids"] or r["value"] != selected["value"]:
+                        same_value = r["value"] == selected["value"]
+                        if (
+                            q.operation == "aggregate"
+                            and q.aggregate in ("sum", "mean")
+                            and r["value"] is not None
+                            and selected["value"] is not None
+                        ):
+                            same_value = math.isclose(
+                                r["value"], selected["value"], rel_tol=1e-12, abs_tol=1e-7
+                            )
+                        if r["ids"] != selected["ids"] or not same_value:
                             raise RuntimeError("Plan disagreement: no answer may be displayed")
                         if (
                             r.get("witness_ids")
@@ -373,6 +432,25 @@ class ExperimentAPI:
                 {"n": b["n"], "matches": {f: b["counts"][f].get(v, 0) for f, v in numeric.filters.items()}}
                 for b in stats["rank_bins"]
             ]
+        hydration_ms = (perf_counter() - hydration_start) * 1000
+        reuse = {"status": "not_applied", "population_ms": 0.0}
+        from .reuse import available, populate_cache
+        from .reuse_planner import ReusePlanner
+
+        if isinstance(q, Query) and isinstance(self.planner, ReusePlanner):
+            if selected["plan"] == "P12":
+                reuse["status"] = "hit"
+            elif available(store, q, "P12"):
+                reuse["status"] = "present_but_bypassed_by_cost"
+            elif request.cache_result:
+                population_start = perf_counter()
+                populate_cache(store, q, Execution.model_validate(selected))
+                reuse = {
+                    "status": "populated_after_complete_execution",
+                    "population_ms": (perf_counter() - population_start) * 1000,
+                }
+            else:
+                reuse["status"] = "population_disabled"
         return {
             "query": q.model_dump(),
             "query_kind": explain["kind"],
@@ -380,7 +458,8 @@ class ExperimentAPI:
             "actual": actual,
             "evidence": evidence,
             "selected_result": selected,
-            "hydration_ms": (perf_counter() - hydration_start) * 1000,
+            "hydration_ms": hydration_ms,
+            "reuse": reuse,
             "request_ms": (perf_counter() - start) * 1000,
             "rank_histogram": histogram,
             "qualification": "Actual single-request execution; compare robust benchmark medians separately. "

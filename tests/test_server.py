@@ -249,3 +249,89 @@ def test_runtime_vector_costs_require_completed_unchanged_ann_generation(tmp_pat
     (index / "hnsw.faiss").write_bytes(b"rebuilt-graph-same-core")
     with pytest.raises(ValueError, match="ANN generation changed"):
         runtime_planner(tmp_path, manifest)
+
+
+def test_api_populates_complete_numerical_cache_and_can_bypass_it(tmp_path):
+    from evidence_planner.engine import UnifiedPlanner
+    from evidence_planner.reuse import available, materialize
+    from evidence_planner.reuse_planner import ReuseCosts, ReusePlanner
+
+    rows, entities = synthetic(seed=1511, n=1000)
+    path = tmp_path / "cache-api"
+    Store.build(path, rows, entities)
+    base = UnifiedPlanner(numerical=CostModel([0.01, 0.001, 0.004, 0.001, 0.001, 0.001, 0.001]))
+    planner = ReusePlanner.from_base(base, ReuseCosts({"P11": [0.00001, 0], "P12": [0.000001, 0]}))
+    from evidence_planner.models import Query
+
+    q = Query(comparison_scope="mock-1", metric_id="success", filters={"modality": "vision"}, k=7)
+    with Store(path) as store:
+        api = ExperimentAPI({"mock": store}, base.numerical, tmp_path, planner=planner)
+        request = {"query": q.model_dump(), "dataset": "mock", "all_plans": True}
+        fresh = api.run(request)
+        assert fresh["reuse"]["status"] == "populated_after_complete_execution"
+        assert fresh["reuse"]["population_ms"] > 0
+        assert fresh["request_ms"] >= fresh["reuse"]["population_ms"]
+        repeated = api.run(request)
+        assert repeated["selected_result"]["plan"] == "P12"
+        assert repeated["reuse"]["status"] == "hit"
+        assert repeated["selected_result"]["ids"] == fresh["selected_result"]["ids"]
+        uncached = q.model_copy(update={"k": 9})
+        api.run(dict(request, query=uncached.model_dump(), cache_result=False))
+        assert not available(store, uncached, "P12")
+        aggregate = q.model_copy(update={"operation": "aggregate", "aggregate": "mean"})
+        materialize(store, aggregate)
+        api.run(dict(request, query=aggregate.model_dump()))
+        both = api.run(dict(request, query=aggregate.model_dump()))
+        from evidence_planner.models import PLANS
+
+        assert set(both["actual"]) >= {p for p, spec in PLANS.items() if spec.supports(aggregate)} | {
+            "P11",
+            "P12",
+        }
+        api.planner = ReusePlanner.from_base(base, ReuseCosts({"P11": [10000, 0], "P12": [10000, 0]}))
+        bypassed = api.run(request)
+        assert bypassed["reuse"]["status"] == "present_but_bypassed_by_cost"
+
+
+def test_runtime_reuse_requires_complete_matching_model_and_reports(tmp_path):
+    import hashlib
+    import json
+
+    import pytest
+
+    from evidence_planner.engine import UnifiedPlanner
+    from evidence_planner.reuse_planner import ReusePlanner
+    from evidence_planner.server import _activate_reuse_evaluation
+
+    final = tmp_path / "artifacts/evaluation/reuse-v1"
+    (final / "evaluation").mkdir(parents=True)
+
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    (final / "workloads.json").write_text("{}")
+    model = {
+        "implementation": {},
+        "coefficients": {"P11": [0.02, 0.00001], "P12": [0.04, 0.00002]},
+        "base_model_sha256": "base-numeric",
+        "workloads_sha256": digest(final / "workloads.json"),
+    }
+    (final / "model.json").write_text(json.dumps(model))
+    summary = {"status": "running", "model_sha256": digest(final / "model.json"), "strata": []}
+    for track in ("controlled", "source_shaped"):
+        for size in (10000, 50000):
+            path = final / "evaluation" / f"{track}-{size}.json"
+            path.write_text(
+                json.dumps({"status": "complete", "binding": {"model_sha256": summary["model_sha256"]}})
+            )
+            summary["strata"].append({"track": track, "size": size, "report_sha256": digest(path)})
+    (final / "summary.json").write_text(json.dumps(summary))
+    base = UnifiedPlanner()
+    base.calibration_provenance = {"model_sha256": "base-numeric"}
+    assert _activate_reuse_evaluation(base, tmp_path) is base
+    summary["status"] = "complete"
+    (final / "summary.json").write_text(json.dumps(summary))
+    assert isinstance(_activate_reuse_evaluation(base, tmp_path), ReusePlanner)
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="report changed"):
+        _activate_reuse_evaluation(base, tmp_path)
