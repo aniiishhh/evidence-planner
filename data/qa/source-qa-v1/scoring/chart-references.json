@@ -61,8 +61,8 @@
       "points": [
         {
           "panel": "Agent Success Rates",
-          "series": "Browsertable",
-          "x": "Browsertable",
+          "series": "Browserable",
+          "x": "Browserable",
           "y": "90",
           "y_unit": "percent",
           "value_kind": "visual_axis_reading",
@@ -71,9 +71,15 @@
         }
       ],
       "notes": [
-        "The named Browsertable bar is read from the percentage axis; there is no printed exact value on it.",
+        "The Browserable bar (misspelled Browsertable in the frozen question) is read from the percentage axis; there is no printed exact value on it.",
         "Tolerance is a visual reading tolerance, not a confidence interval: ticks are about 30 pixels per 20 percentage points; three-pixel reading uncertainty is about two points."
-      ]
+      ],
+      "question_name_alias": {
+        "question_id": "qa-development-014",
+        "frozen_question_name": "Browsertable",
+        "source_label": "Browserable",
+        "qualification": "Question spelling error; original source label corrected after development outputs prompted a reinspection. Numerical reference and tolerance unchanged. Keep the frozen question."
+      }
     },
     {
       "paper_id": "2606.10423v1",

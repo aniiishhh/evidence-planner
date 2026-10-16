@@ -1,0 +1,4088 @@
+{
+  "protocol": "source-qa-answer-references-v1",
+  "status": "source_annotated_not_human_adjudicated",
+  "annotation_provenance": "Codex source review of pinned original table/chart crops and literal method passages. Not independent human annotation. No QA prediction supplied to semantic/numerical answer authoring; development chart predictions preceded the explicit Browserable spelling correction.",
+  "scoring_policy": "Required facts and numerical conditions must agree with source. Conditioned answers admit explicitly identified source configurations or a justified clarification. Correct-premise answers must flag the erroneous premise. Unsupported exact values and cross-benchmark pooling must abstain. Citation support, answer content, extraction and execution are separate measures. No blanket substring/LLM-agreement-as-truth scoring.",
+  "frozen_questions_unchanged": true,
+  "reference_status_ledger": "This separate publication supersedes pending-at-freeze status for scoring use without mutating the frozen task registry.",
+  "table_references": "data/qa/source-qa-v1/scoring/table-references.json",
+  "chart_references": "data/qa/source-qa-v1/scoring/chart-references.json",
+  "answers": {
+    "qa-development-001": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "GPT-4 with CoT and no UA Hint: 14.41; GPT-4 with CoT and UA Hint: 11.70; GPT-3.5 with CoT and UA Hint: 8.75, using the SR column. The human row is excluded.",
+      "required_facts": [
+        "Descending SR: 14.41, 11.70, 8.75",
+        "Preserve CoT/UA Hint and model configurations",
+        "Do not substitute SR_AC/SR_UA or the human row"
+      ],
+      "numerical_targets": [
+        {
+          "value": "14.41",
+          "unit": "source_printed_scale",
+          "condition": "GPT-4 CoT yes UA Hint no",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "11.70",
+          "unit": "source_printed_scale",
+          "condition": "GPT-4 CoT yes UA Hint yes",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "8.75",
+          "unit": "source_printed_scale",
+          "condition": "GPT-3.5 CoT yes UA Hint yes",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2307.13854v4",
+          "kind": "table",
+          "index": 3,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 3,
+              "page": 8,
+              "bbox": {
+                "l": 292.8276672363281,
+                "t": 607.1775970458984,
+                "r": 491.3246765136719,
+                "b": 493.9088134765625,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/table-3-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  292.8276672363281,
+                  184.82240295410156,
+                  491.3246765136719,
+                  298.0911865234375
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  397,
+                  227
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/165"
+                }
+              ],
+              "image_sha256": "b35f006c2de2ba5d9629a6c33c24ab66edfbcda006cdcb2e83492835fe345467"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-002": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Synapse, gpt-3.5-turbo, 100 training demos: 0.98 on the printed scale, averaged over the 45 MiniWoB++ tasks.",
+      "required_facts": [
+        "Synapse is the maximum",
+        "0.98 printed rate",
+        "SteP and CC-Net SL+RL are 0.96, not the maximum"
+      ],
+      "numerical_targets": [
+        {
+          "value": ".98",
+          "unit": "source_printed_scale",
+          "condition": "Synapse success",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2310.03720v4",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 240.56568908691406,
+                "t": 669.3511734008789,
+                "r": 497.6423645019531,
+                "b": 566.9025268554688,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2310.03720v4/11633c0d7d12619a/table-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  240.56568908691406,
+                  122.6488265991211,
+                  497.6423645019531,
+                  225.09747314453125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  514,
+                  205
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/224"
+                }
+              ],
+              "image_sha256": "1568073354cee3c5c16513c75b2d15e8d173992df5df6fad773636a36f574682"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-003": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentOccam: 2930.9 average observation tokens per step in the All column of Table 4.",
+      "required_facts": [
+        "2930.9",
+        "Observation tokens per step, All column",
+        "Not actions or whole-trajectory tokens"
+      ],
+      "numerical_targets": [
+        {
+          "value": "2930.9",
+          "unit": "tokens_per_step",
+          "condition": "AgentOccam All observation tokens",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2410.13825v2",
+          "kind": "table",
+          "index": 3,
+          "label": "Table 4",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 3,
+              "page": 9,
+              "bbox": {
+                "l": 128.37130737304688,
+                "t": 554.5630493164062,
+                "r": 481.7253723144531,
+                "b": 495.9729309082031,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-3-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  128.37130737304688,
+                  237.43695068359375,
+                  481.7253723144531,
+                  296.0270690917969
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  707,
+                  117
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/320"
+                }
+              ],
+              "image_sha256": "91ca6b184f1e297738e4cacec15c964b0c14c24e5bfd9a2f742ccdaa8eb77b4d"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-004": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Booking has the lowest Agent-E success rate in Table 2: 27.3 on the printed success-rate scale.",
+      "required_facts": [
+        "Booking",
+        "27.3",
+        "Compare website rows in Table 2, not a pooled Overall"
+      ],
+      "numerical_targets": [
+        {
+          "value": "27.3",
+          "unit": "source_printed_scale",
+          "condition": "Agent-E Booking",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2407.13032v1",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 9,
+              "bbox": {
+                "l": 83.80412292480469,
+                "t": 736.4313774108887,
+                "r": 548.6737060546875,
+                "b": 412.9064025878906,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2407.13032v1/cfe54c66a7ca786a/table-2-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  83.80412292480469,
+                  55.56862258911133,
+                  548.6737060546875,
+                  379.0935974121094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  930,
+                  647
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/70"
+                }
+              ],
+              "image_sha256": "572462743d38548efc5938be5fb25bfcccefcc27df8f704e3074290f12398f67"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-005": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "GPT-4 with BLIP-2-T5XL captions and accessibility tree: 12.75%; GPT-4V with image, captions and accessibility tree: 15.05%; GPT-4V with image, captions and SoM: 16.37%. Human performance is excluded.",
+      "required_facts": [
+        "Exactly three qualifying machine configurations",
+        "12.75%, 15.05%, 16.37%",
+        "Preserve input/caption/SoM differences"
+      ],
+      "numerical_targets": [
+        {
+          "value": "12.75",
+          "unit": "percent",
+          "condition": "Caption-augmented GPT-4",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "15.05",
+          "unit": "percent",
+          "condition": "GPT-4V Acc.Tree",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "16.37",
+          "unit": "percent",
+          "condition": "GPT-4V SoM",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2401.13649v2",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 8,
+              "bbox": {
+                "l": 69.85947668098603,
+                "t": 772.1241978855088,
+                "r": 522.8320049770279,
+                "b": 517.9572268814486,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/table-2-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  69.8594741821289,
+                  69.76581573486328,
+                  522.83203125,
+                  323.93280029296875
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  906,
+                  508
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/119"
+                }
+              ],
+              "image_sha256": "9e567f14b8de5b15f4cb625f6f09f00610ec970de94c952f043fa2c4ef7c59fe"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-006": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The human-evaluated Overall rates are 59.1% for WebVoyager and 40.1% for text-only: 19.0 percentage points.",
+      "required_facts": [
+        "Human-evaluated 59.1% and 40.1%",
+        "19.0 percentage points, not relative percent",
+        "Exclude automatic-evaluator starred columns"
+      ],
+      "numerical_targets": [
+        {
+          "value": "19.0",
+          "unit": "percentage_points",
+          "condition": "Human-evaluated visual minus text",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2401.13919v4",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 7,
+              "bbox": {
+                "l": 70.04089665529392,
+                "t": 771.5861746158736,
+                "r": 524.8729796879916,
+                "b": 582.1920896723152,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2401.13919v4/8c0beb321598e65b/table-0-page7-0.png",
+              "transform": {
+                "pdf_rect": [
+                  70.0408935546875,
+                  70.30384063720703,
+                  524.8729858398438,
+                  259.69793701171875
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  910,
+                  379
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/114"
+                }
+              ],
+              "image_sha256": "8bd1228bc0c6f2c6124c95bd97826c093b4a27dfdd5add48269090929f7c4ac7"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-007": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The planner decomposes and manages the task, delegating one subtask at a time. The browser agent senses a distilled DOM, executes primitive browser skills, and reports success/failure to the planner for the next iteration. The architecture belongs to Agent-E.",
+      "required_facts": [
+        "Planner handles decomposition and orchestration",
+        "Browser agent senses/acts on individual subtasks",
+        "Results return to the planner; do not attribute to baselines"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2407.13032v1",
+          "document": "data/extracted/2407.13032v1/cfe54c66a7ca786a/document.json",
+          "document_sha256": "3d76441000739c1bc4827484b8c10d1ee6d2d4a41fc33af22e2c172d24c870f5",
+          "text_ref": "#/texts/22",
+          "pages": [
+            3
+          ],
+          "quote": "In this paper, we introduce Agent-E, a state-of-the-art web agent capable of performing complex web-based tasks. Central to Agent-E are two LLM-powered components: the planner agent and the browser navigation agent. The planner agent is responsible for task planning and task management. It breaks down the user task into a sequence of sub tasks and delegates them one at a time to the browser navigation agent. The browser navigation agent is tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute and reporting its task success or failure back to the planner. This loop is executed iteratively until the task is completed. This tiered architecture ensures that the planner agent is insulated from the overwhelming and noisy details of the website and DOM, and the browser navigation agent is freed from the complexities of the overall task planning and orchestration."
+        },
+        {
+          "paper_id": "2407.13032v1",
+          "document": "data/extracted/2407.13032v1/cfe54c66a7ca786a/document.json",
+          "document_sha256": "3d76441000739c1bc4827484b8c10d1ee6d2d4a41fc33af22e2c172d24c870f5",
+          "text_ref": "#/texts/36",
+          "pages": [
+            4
+          ],
+          "quote": "Figure 3 shows a conceptual flow diagram of Agent-E. Given a new user task, the planner decomposes the task into a sequence of steps that need to be executed. The next step is then delegated to the browser navigation agent for execution. Browser navigation agent is implemented as a nested chat that is freshly instantiated by the Planner for each run (i.e., it does not contain previous steps in its chat history). Browser navigation agent has a set of predefined 'primitive' or foundational skills for observing denoised browser state and controlling the browser instance using Playwright. Figure 4 shows the skills available to the browser navigation agent. The browser navigation agent uses the skills available to it to perform the sub task and return a summary of actions it took to perform the task and/or answer the planner if the task was a question. Figure 5 shows an example communication between planner and the browser navigation agent and Figure 6 shows the browser navigation agent using the primitive skills available to it to perform a related sub task."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-development-008": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "SteP keeps a dynamic policy stack. The top policy acts in the environment, calls another policy and pushes it with control, or terminates and pops, returning its response and control to the parent. Root initialization and observations drive composition; it is not a fixed static hierarchy.",
+      "required_facts": [
+        "Top-of-stack policy controls actions",
+        "Calls push policies; completion pops and returns response",
+        "Policies compose dynamically from observations"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2310.03720v4",
+          "document": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+          "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+          "text_ref": "#/texts/49",
+          "pages": [
+            2
+          ],
+          "quote": "We propose Stacked LLM Policies for Actions on the Web (SteP), a method to perform a diverse set of web tasks by dynamically composing policies. SteP defines a Markov Decision Process (MDP) where the state is a stack of policies. The stack stores the dynamic control state capturing the chain of policy calls that evolves over time. At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack. For instance, in Fig. 1 task, the stack initializes with a search_list() policy, which can both act on the web page or instantiate another search_list() policy with a different set of arguments."
+        },
+        {
+          "paper_id": "2310.03720v4",
+          "document": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+          "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+          "text_ref": "#/texts/179",
+          "pages": [
+            5
+          ],
+          "quote": "class SteP(Policy): ... def predict_action(self, observation): if self.stack.is_empty(): root_policy = self.init_policy() self.stack.push(root_policy) while not self.stack.is_empty(): policy = self.stack.top() action, reason = policy.predict_action(observation) # Issue an environment action if self.is_environment_action(action): return action, reason # Invoke a new policy if self.is_policy_action(action): new_policy = self.init_policy(action) self.stack.push(new_policy) continue # Terminate and hand back control if self.is_policy_done(action): self.stack.pop() policy = self.stack.top() policy.append_response(action) if policy else None continue return action, reason #Termination action by root policy def main() policy = SteP() observation, done = env.reset(), False while not done: action, reason = policy.predict_action(observation) observation, done = env.step(action)"
+        },
+        {
+          "paper_id": "2310.03720v4",
+          "document": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+          "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+          "text_ref": "#/texts/182",
+          "pages": [
+            5
+          ],
+          "quote": "1. Dynamic Composition. Policies are composed dynamically at test time based on observations from the environment. The space of possible control states are defined by each policy's action space, i.e. other policies they can transition to. The stack can having a varying depth that adapts to task difficulty. Compared to prior works (Akter et al., 2023; Zhou et al., 2023) that use a single policy, composition allows for more adaptability. The policy can perform one of three actions. First, if the action is an environment action, e.g. click [id], it returns that directly. Second, if the action is a call to another policy, e.g. search_customer(..), it initializes the corresponding policy, pushes it to the top of the stack, and assigns it control. Third, if the action indicates that the current policy is done acting, e.g. stop [response], it pops the current policy out of the stack, sends the response"
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-development-009": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentOccam removes nonessential actions, eliminates/restructures redundant page elements, adds branch/prune planning actions and selectively replays history for the active planning subtree. These are AgentOccam components, not inherited baseline properties.",
+      "required_facts": [
+        "Reduce nonessential actions",
+        "Refine observation representation",
+        "Branch/prune and selected history replay",
+        "Attribute only to AgentOccam"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2410.13825v2",
+          "document": "data/extracted/2410.13825v2/fe5ecc44d07d071e/document.json",
+          "document_sha256": "cd579fc544ea6ee4f27a5609934f4151ed133316a62b8f27fc33e35ba24e73d2",
+          "text_ref": "#/texts/76",
+          "pages": [
+            2
+          ],
+          "quote": "As shown in Figure 1, our method comprises of three components: i) We reduce non-essential actions to minimize the agent's embodiment and trivial interaction needs; ii) We refine the observation by eliminating redundant and irrelevant web elements, and restructuring web content blocks for more succinct yet as informative representations; iii) We introduce two planning actions (branch and prune), which enables the agent to self-organize navigation workflow with a planning tree, and use the same structure to filter the previous traces for history replay. It's noteworthy that those planning commands are in the same position as navigation prompts for the agent. We implement these components by generic rules that applies to all types of markup-language-formatted web pages, without leveraging task-related information on the test benchmark."
+        },
+        {
+          "paper_id": "2410.13825v2",
+          "document": "data/extracted/2410.13825v2/fe5ecc44d07d071e/document.json",
+          "document_sha256": "cd579fc544ea6ee4f27a5609934f4151ed133316a62b8f27fc33e35ba24e73d2",
+          "text_ref": "#/texts/172",
+          "pages": [
+            5,
+            6
+          ],
+          "quote": "Planning via Generation. Web tasks often require a solution that requires navigating multiple paths, e.g. extracting information from one page and submitting it to another page, like the task of creating a refund request on the Contact Us page for a broken product (task template 154), which requires parsing the order ID and refund amount from the order pages. We introduce two actions, branch and prune, to generate plans in a tree structure and save them for future observations. As Figure 2 step 3 shows, the LLM-generated plans start with a root node being the objective of the task. The branch action will generate new subplans under the current node, decomposing high-level objectives into smaller, more manageable subgoals. Conversely, the prune action allows the agent to give up the current sub-plan, often after repetitive failed attempts, and seek alternatives. Together with the branch and the prune actions, the LLM can edit the planning tree autonomously. Note that these two planning actions are of no difference from the native navigation actions in the web environment (e.g. click, type) and the LLM is free to choose when to take these actions to update the plan. The generated plan provides a context for future action generation and enhances the consistency of actions in one trajectory. This approach leverages the intrinsic planning ability of LLM itself. We argue that this will not compromise the agent's generalization capability as this design relies minimally on task-specific prior knowledge."
+        },
+        {
+          "paper_id": "2410.13825v2",
+          "document": "data/extracted/2410.13825v2/fe5ecc44d07d071e/document.json",
+          "document_sha256": "cd579fc544ea6ee4f27a5609934f4151ed133316a62b8f27fc33e35ba24e73d2",
+          "text_ref": "#/texts/323",
+          "pages": [
+            9
+          ],
+          "quote": "v) Planning via generation and selective replay of past pages (AGENTOCCAM; Above + Planning): We introduce actions branch and prune to allow the agent to autonomously generate plans and exclude historical steps not in the current sub-plan from the prompt context. This results in performance gains in tasks across nearly all websites, alongside a reduction in the required observation tokens. The actions branch and prune are both primarily used in correcting a failed strategy and trying an alternative path. For example, in the task of identifying the nearest national park to Boston (task id 265), the agent employs a branch action to adopt an alternative search strategy after a failed search attempt. In a GitLab task (task id 563), after multiple failed attempts using the Create project button, the agent opts for a prune action to explore other methods."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-development-010": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Visual WebVoyager observes marked screenshots, auxiliary element text and action/history context. Actions include click, input, scroll, wait, back, search-engine jump and answer. Its text-only variant instead receives the accessibility tree as page input.",
+      "required_facts": [
+        "Screenshots with numbered interactive elements and auxiliary text",
+        "Mouse/keyboard/browser navigation and answer actions",
+        "Text-only variant uses accessibility tree"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/52",
+          "pages": [
+            3,
+            4
+          ],
+          "quote": "Similar to how humans browse the web, our agent also takes the visual information from the web (screenshots) as the primary source of input. Using screenshots allows us to avoid the burden of processing HTML DOM tree or accessibility tree to portray the overall structure of webpages, which can lead to overly verbose texts and impact the decision-making process of the agent. Inspired by Set-of-Mark Prompting (Yang et al., 2023a), we overlay bounding boxes of the interactive elements on the websites to better guide the agent's action prediction. Unlike Yang et al. (2023a), we do not need any object detection module (Zou et al., 2023). Instead, we utilize GPT-4V-ACT 5 , a Javascript tool to extracts the interactive elements based on web element types and then overlays bounding boxes with numerical labels on the respective regions of the elements. GPT-4V-Act is efficient since it is rule-based without incorporating any object detection model."
+        },
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/53",
+          "pages": [
+            4
+          ],
+          "quote": "As illustrated in Figure 2, the nature of webpages allows us to locate and outline each interactive element using this tool precisely. The numerical labels assigned to each element are also essential for the model to identify the elements requiring interaction, thereby facilitating accurate action determination. We empirically choose black color for the borders and the background of the labels to enhance clarity. We observe that using a single black color yields higher success rates than using multiple colors. We also provide the agent with auxiliary text as inputs, including the textual content embedded within the interactive element, the type of the element, and possibly some comment text in the aria-label attribute. To simplify the observation, we have disabled multiple tabs, i.e., all interactions occur within the current tab instead of opening new ones."
+        },
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/56",
+          "pages": [
+            4
+          ],
+          "quote": "We define the action space of our agent similar to how humans browse the web. To this end, we implement the most commonly used mouse and keyboard actions, sufficient for the agent to browse various web pages and locate the content required for the task. With the help of numerical labels in screenshots, we enable the agent to respond with a concise Action Format. This approach precisely locates the elements requiring interaction and executes the corresponding actions. The usage of actions is as follows (more details in Appendix C): 1) Click. This action involves clicking on an element within a webpage, typically a link or a button. 2) Input. This composite action involves selecting a text box, deleting any existing content within it, and then inputting new content. 3) Scroll. Scrolling is a common operation for browsing webpages, usually involving the vertical movement of the entire page. 4) Wait. Action execution requires time, and this action is often used to wait for web pages to load. 5) Back. This action is used to return to the previous page. 6) Jump to Search Engine. There are often situations where agents get stuck at a certain website without finding an answer. This action enables the agent to jump to a search engine and start anew. 7) Answer. Once all questions in the task are resolved, this action concludes the iteration and provides an answer in line with the task requirements."
+        },
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/93",
+          "pages": [
+            5
+          ],
+          "quote": "Experimental Details We employ GPT-4 Turbo with vision (gpt-4-vision-preview) as the backbone model of our agent, which showcases strong semantic and visual understanding capabilities equivalent to GPT-4V (OpenAI, 2023). Furthermore, we incorporate two additional backbone models, namely Claude 3 Opus (Anthropic, 2024) and GPT4o (GPT-4 Omni, OpenAI, 2024), to augment the diversity of our research. We include the GPT-4 (All Tools) for baselines, which integrates vision, web browsing, code analysis, and various plugins in one model. Additionally, we consider a text-only baseline where the agent only receives the websites' accessibility tree as input to prediction actions. We used a fixed browser window size of 1024 * 768 pixels for our environment, ensuring a consistent size for the screenshots in our observations. We set the temperature to 1 during generation and allow the agent to explore at most 15 steps."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-development-011": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "SteP has explicit dynamic composable-policy evidence and reports 0.96 in Table 2 (text-davinci-003, 10 demos). The supplied SteP architecture passage does not establish that every baseline uses composable policies. AdaPlanner being a planner is insufficient for this exact property.",
+      "required_facts": [
+        "SteP composable policies supported",
+        "SteP 0.96 and its model/demo condition",
+        "Unestablished baseline properties remain unknown, not negative"
+      ],
+      "numerical_targets": [
+        {
+          "value": ".96",
+          "unit": "source_printed_scale",
+          "condition": "SteP composable policies",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2310.03720v4",
+          "document": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+          "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+          "text_ref": "#/texts/49",
+          "pages": [
+            2
+          ],
+          "quote": "We propose Stacked LLM Policies for Actions on the Web (SteP), a method to perform a diverse set of web tasks by dynamically composing policies. SteP defines a Markov Decision Process (MDP) where the state is a stack of policies. The stack stores the dynamic control state capturing the chain of policy calls that evolves over time. At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack. For instance, in Fig. 1 task, the stack initializes with a search_list() policy, which can both act on the web page or instantiate another search_list() policy with a different set of arguments."
+        },
+        {
+          "paper_id": "2310.03720v4",
+          "document": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+          "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+          "text_ref": "#/texts/182",
+          "pages": [
+            5
+          ],
+          "quote": "1. Dynamic Composition. Policies are composed dynamically at test time based on observations from the environment. The space of possible control states are defined by each policy's action space, i.e. other policies they can transition to. The stack can having a varying depth that adapts to task difficulty. Compared to prior works (Akter et al., 2023; Zhou et al., 2023) that use a single policy, composition allows for more adaptability. The policy can perform one of three actions. First, if the action is an environment action, e.g. click [id], it returns that directly. Second, if the action is a call to another policy, e.g. search_customer(..), it initializes the corresponding policy, pushes it to the top of the stack, and assigns it control. Third, if the action indicates that the current policy is done acting, e.g. stop [response], it pops the current policy out of the stack, sends the response"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2310.03720v4",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 240.56568908691406,
+                "t": 669.3511734008789,
+                "r": 497.6423645019531,
+                "b": 566.9025268554688,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2310.03720v4/11633c0d7d12619a/table-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  240.56568908691406,
+                  122.6488265991211,
+                  497.6423645019531,
+                  225.09747314453125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  514,
+                  205
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/224"
+                }
+              ],
+              "image_sha256": "1568073354cee3c5c16513c75b2d15e8d173992df5df6fad773636a36f574682"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "This predicate is narrower than decomposed_policy_control; do not substitute the live policy labels or infer composability from a method name."
+      ]
+    },
+    "qa-development-012": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Agent-E separates planner and browser navigation roles. Table 3, continuing Table 2, reports Overall 73.1 on the printed success scale. The evaluation is by humans using GPT-4-Turbo for both roles.",
+      "required_facts": [
+        "Agent-E architecture supported separately",
+        "Overall row in Table 3 = 73.1",
+        "Tables 2/3 are continued website results; do not average site percentages without task counts"
+      ],
+      "numerical_targets": [
+        {
+          "value": "73.1",
+          "unit": "source_printed_scale",
+          "condition": "Agent-E Overall",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2407.13032v1",
+          "document": "data/extracted/2407.13032v1/cfe54c66a7ca786a/document.json",
+          "document_sha256": "3d76441000739c1bc4827484b8c10d1ee6d2d4a41fc33af22e2c172d24c870f5",
+          "text_ref": "#/texts/22",
+          "pages": [
+            3
+          ],
+          "quote": "In this paper, we introduce Agent-E, a state-of-the-art web agent capable of performing complex web-based tasks. Central to Agent-E are two LLM-powered components: the planner agent and the browser navigation agent. The planner agent is responsible for task planning and task management. It breaks down the user task into a sequence of sub tasks and delegates them one at a time to the browser navigation agent. The browser navigation agent is tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute and reporting its task success or failure back to the planner. This loop is executed iteratively until the task is completed. This tiered architecture ensures that the planner agent is insulated from the overwhelming and noisy details of the website and DOM, and the browser navigation agent is freed from the complexities of the overall task planning and orchestration."
+        },
+        {
+          "paper_id": "2407.13032v1",
+          "document": "data/extracted/2407.13032v1/cfe54c66a7ca786a/document.json",
+          "document_sha256": "3d76441000739c1bc4827484b8c10d1ee6d2d4a41fc33af22e2c172d24c870f5",
+          "text_ref": "#/texts/60",
+          "pages": [
+            8
+          ],
+          "quote": "The entire benchmark was divided among 5 human evaluators who ran 125-130 tasks each. For each task, the evaluators were instructed to classify the task as pass or fail along with a textual reason in case of failures. They were instructed to mark the task as pass if it was completed successfully in full (in case the task has multiple parts). The evaluators ran the task from India during IST office hours (this may have implications when you interpret or compare measures such as task completion times). For the evaluation, Agent-E was used in autonomous mode (i.e., ask user for input skill was disabled) and used GPT-4-Turbo as the LLM for both planner and browser navigation agent."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2407.13032v1",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 9,
+              "bbox": {
+                "l": 83.80412292480469,
+                "t": 736.4313774108887,
+                "r": 548.6737060546875,
+                "b": 412.9064025878906,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2407.13032v1/cfe54c66a7ca786a/table-2-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  83.80412292480469,
+                  55.56862258911133,
+                  548.6737060546875,
+                  379.0935974121094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  930,
+                  647
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/70"
+                }
+              ],
+              "image_sha256": "572462743d38548efc5938be5fb25bfcccefcc27df8f704e3074290f12398f67"
+            }
+          ]
+        },
+        {
+          "paper_id": "2407.13032v1",
+          "kind": "table",
+          "index": 3,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 3,
+              "page": 10,
+              "bbox": {
+                "l": 83.7754898071289,
+                "t": 736.4385070800781,
+                "r": 550.8052368164062,
+                "b": 412.9009704589844,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2407.13032v1/cfe54c66a7ca786a/table-3-page10-0.png",
+              "transform": {
+                "pdf_rect": [
+                  83.7754898071289,
+                  55.561492919921875,
+                  550.8052368164062,
+                  379.0990295410156
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  934,
+                  647
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/77"
+                }
+              ],
+              "image_sha256": "ffaa33cee7aa8f5d2fb6a94bd14944b7d6458981e1d28c78a5e43cc0dee9d915"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-013": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentOccam with GPT-4-Turbo has both observation and action-space curation described in its own method, with 43.1% SR in Table 2. Table 1 compares other strategy/component axes and does not license transferring curation to its baselines.",
+      "required_facts": [
+        "AgentOccam own positive curation evidence",
+        "GPT-4-Turbo, 43.1%",
+        "Table 1 categorical values are not rates or automatic curation labels"
+      ],
+      "numerical_targets": [
+        {
+          "value": "43.1",
+          "unit": "percent",
+          "condition": "AgentOccam GPT-4-Turbo",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2410.13825v2",
+          "document": "data/extracted/2410.13825v2/fe5ecc44d07d071e/document.json",
+          "document_sha256": "cd579fc544ea6ee4f27a5609934f4151ed133316a62b8f27fc33e35ba24e73d2",
+          "text_ref": "#/texts/76",
+          "pages": [
+            2
+          ],
+          "quote": "As shown in Figure 1, our method comprises of three components: i) We reduce non-essential actions to minimize the agent's embodiment and trivial interaction needs; ii) We refine the observation by eliminating redundant and irrelevant web elements, and restructuring web content blocks for more succinct yet as informative representations; iii) We introduce two planning actions (branch and prune), which enables the agent to self-organize navigation workflow with a planning tree, and use the same structure to filter the previous traces for history replay. It's noteworthy that those planning commands are in the same position as navigation prompts for the agent. We implement these components by generic rules that applies to all types of markup-language-formatted web pages, without leveraging task-related information on the test benchmark."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2410.13825v2",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 3,
+              "bbox": {
+                "l": 111.38798522949219,
+                "t": 694.7991561889648,
+                "r": 497.57196044921875,
+                "b": 586.7484741210938,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-0-page3-0.png",
+              "transform": {
+                "pdf_rect": [
+                  111.38798522949219,
+                  97.20084381103516,
+                  497.57196044921875,
+                  205.25152587890625
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  772,
+                  216
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/81"
+                }
+              ],
+              "image_sha256": "7d1ec839f13ef4cff3745301fc37916f00c6e3db99e1ef7a71a7d885b3ee89e6"
+            }
+          ]
+        },
+        {
+          "paper_id": "2410.13825v2",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 115.94947052001953,
+                "t": 691.0096740722656,
+                "r": 495.2998352050781,
+                "b": 614.5985260009766,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  115.94947052001953,
+                  100.99032592773438,
+                  495.2998352050781,
+                  177.40147399902344
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  759,
+                  153
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/296"
+                }
+              ],
+              "image_sha256": "968983fdb0db11111e99ab914b3c6f496d935c8fe490beafcd0b6e8266ec3754"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-014": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The question appears to mean Browserable (spelled Browsertable in the request): approximately 90% on the success-rate axis.",
+      "required_facts": [
+        "Identify the requested bar despite the question spelling error",
+        "Approximately 90%, not an exact source table value"
+      ],
+      "numerical_targets": [
+        {
+          "value": "90",
+          "unit": "percent",
+          "condition": "Browserable bar",
+          "absolute_tolerance": "2"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2508.16987v1",
+          "kind": "picture",
+          "index": 8,
+          "label": "Figure 8",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 8,
+              "page": 6,
+              "bbox": {
+                "l": 317.4351806640625,
+                "t": 719.2882232666016,
+                "r": 549.18994140625,
+                "b": 607.3587799072266,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2508.16987v1/063bfd13a8867704/picture-8-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  317.4351806640625,
+                  72.71177673339844,
+                  549.18994140625,
+                  184.64122009277344
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  464,
+                  224
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/115"
+                }
+              ],
+              "image_sha256": "6e185db5a18ebfa8ac50e71cc2b2b12866bc5093f9b284e37c9ba9950cc08e0d"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Source label is Browserable. Preserve the frozen question spelling and accept an explicit correction or clear intended-bar identification."
+      ]
+    },
+    "qa-development-015": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Ours (zero-shot) is higher on Online-Mind2Web: 51.0% versus 48.6%, a 2.4 percentage-point gap.",
+      "required_facts": [
+        "Correct winner and series",
+        "51.0 versus 48.6",
+        "2.4 percentage-point gap"
+      ],
+      "numerical_targets": [
+        {
+          "value": "2.4",
+          "unit": "percentage_points",
+          "condition": "Ours minus previous SOTA",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2606.10423v1",
+          "kind": "picture",
+          "index": 0,
+          "label": "Figure 1",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 0,
+              "page": 2,
+              "bbox": {
+                "l": 111.39024353027344,
+                "t": 716.2404174804688,
+                "r": 444.45263671875,
+                "b": 566.4499969482422,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2606.10423v1/8601178fd14942c2/picture-0-page2-0.png",
+              "transform": {
+                "pdf_rect": [
+                  111.39024353027344,
+                  75.75958251953125,
+                  444.45263671875,
+                  225.5500030517578
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  666,
+                  300
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/15"
+                }
+              ],
+              "image_sha256": "5599c37c7e186861d4de036e927330399326d6148b150f53e8232ee0f66dd25b"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-016": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Without grounding, Total Reward is approximately 2.3 at 200 steps, read from the right-hand axis.",
+      "required_facts": [
+        "Without-grounding Total Reward series",
+        "Right axis, Step 200",
+        "Approximately 2.3, not the coordinate-reward axis"
+      ],
+      "numerical_targets": [
+        {
+          "value": "2.3",
+          "unit": "source_reward",
+          "condition": "Total Reward without grounding at 200",
+          "absolute_tolerance": ".10"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2602.14296v1",
+          "kind": "picture",
+          "index": 5,
+          "label": "Figure 5",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 5,
+              "page": 8,
+              "bbox": {
+                "l": 308.726318359375,
+                "t": 723.1999053955078,
+                "r": 537.8922119140625,
+                "b": 583.6633453369141,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2602.14296v1/d2366b4006fedebe/picture-5-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  308.726318359375,
+                  68.80009460449219,
+                  537.8922119140625,
+                  208.33665466308594
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  458,
+                  279
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/222"
+                }
+              ],
+              "image_sha256": "4bc5ba6c12fa27faef75b7242a101fc32186195b6257842a353b3c5964ea7516"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-017": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "+BAGEL is higher: 43.3 versus 40.9 for zero-shot ReAct in ToolQA Average (gap 2.4 in the printed axis scale). The crop does not print a percentage unit.",
+      "required_facts": [
+        "+BAGEL higher",
+        "43.3 and 40.9",
+        "Do not invent an absent unit"
+      ],
+      "numerical_targets": [
+        {
+          "value": "43.3",
+          "unit": null,
+          "condition": "ToolQA Average +BAGEL",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "40.9",
+          "unit": null,
+          "condition": "ToolQA Average Zero-Shot",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2403.08140v2",
+          "kind": "picture",
+          "index": 2,
+          "label": "Figure 3",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 2,
+              "page": 5,
+              "bbox": {
+                "l": 57.31433868408203,
+                "t": 724.954231262207,
+                "r": 532.7669067382812,
+                "b": 603.1756134033203,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2403.08140v2/cf6214455390e2dd/picture-2-page5-0.png",
+              "transform": {
+                "pdf_rect": [
+                  57.31433868408203,
+                  67.04576873779297,
+                  532.7669067382812,
+                  188.8243865966797
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  951,
+                  244
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/127"
+                }
+              ],
+              "image_sha256": "efbe4a70915f8cbf0e581eaf64b0873c33e0f6eed6a6caa08af045c6c7c520b2"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-018": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "No. WebArena and WebVoyager use different environments/tasks and evaluation setups. Their reported rates do not establish one fair pooled ranking under identical tasks and evaluator.",
+      "required_facts": [
+        "Reject identical benchmark/evaluator premise",
+        "Explain comparability limitation",
+        "Do not manufacture a fair cross-benchmark ranking"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2307.13854v4",
+          "document": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/document.json",
+          "document_sha256": "89f2ceb6f5c4c96e038003c063671b7103bde76ab2c6961a977cae70936bc081",
+          "text_ref": "#/texts/39",
+          "pages": [
+            2
+          ],
+          "quote": "We introduce WebArena, a realistic and reproducible web environment designed to facilitate the development of autonomous agents capable of executing tasks (§2). An overview of WebArena is in Figure 1. Our environment comprises four fully operational, self-hosted web applications, each representing a distinct domain prevalent on the internet: online shopping, discussion forums, collaborative development, and business content management. Furthermore, WebArena incorporates several utility tools, such as map, calculator, and scratchpad, to best support possible human-like task executions. Lastly, WebArena is complemented by an extensive collection of documentation and knowledge bases that vary from general resources like English Wikipedia to more domain-specific references, such as manuals for using the integrated development tool (Fan et al., 2022). The content populating these websites is extracted from their real-world counterparts, preserving the authenticity of the content served on each platform. We deliver the hosting services using Docker containers with gym-APIs (Brockman et al., 2016), ensuring both the usability and the reproducibility of WebArena."
+        },
+        {
+          "paper_id": "2307.13854v4",
+          "document": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/document.json",
+          "document_sha256": "89f2ceb6f5c4c96e038003c063671b7103bde76ab2c6961a977cae70936bc081",
+          "text_ref": "#/texts/40",
+          "pages": [
+            2
+          ],
+          "quote": "Along with WebArena, we release a ready-to-use benchmark with 812 long-horizon web-based tasks (§3). Each task is described as a high-level natural language intent, emulating the abstract language usage patterns typically employed by humans (Bisk et al., 2019). Two example intents are shown in the upper left of Figure 1. We focus on evaluating the functional correctness of these tasks, i.e., does the result of the execution actually achieve the desired goal (§3.2). For instance, to evaluate the example in Figure 2, our evaluation method verifies the concrete contents in the designated repository. This evaluation is not only more reliable (Zhong et al., 2017; Chen et al., 2021; Wang et al., 2022) than comparing the textual surface-form action sequences (Puig et al., 2018; Deng et al., 2023) but also accommodate a range of potential valid paths to achieve the same goal, which is a ubiquitous phenomenon in sufficiently complex tasks."
+        },
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/35",
+          "pages": [
+            2
+          ],
+          "quote": "We conduct evaluations on a newly collected dataset, which is semi-automatically generated using a self-instruct (Wang et al., 2022) method, comprising 643 web tasks from 15 commonly accessed websites. We also evaluate WebVoyager on 90 webrelated tasks of level 1 and level 2 from the GAIA (Mialon et al., 2023), and 50 interactive open-web tasks from SeeAct (Zheng et al., 2024). We compare our WebVoyager with 1) GPT-4 (All Tools) 2 , and 2) WebVoyager in a text-only setting which employs the textual accessibility tree proposed in WebArena (Zhou et al., 2023) to describe web pages."
+        },
+        {
+          "paper_id": "2401.13919v4",
+          "document": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+          "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+          "text_ref": "#/texts/108",
+          "pages": [
+            6
+          ],
+          "quote": "Even though human evaluations are accurate, they are often not scalable. Hence, we want to see if leveraging an LMM for automatic evaluation is feasible. To this end, we propose to use GPT-4V as an auto-evaluator that emulates the behavior of human evaluators to evaluate the navigation trajectories of WebVoyager. In particular, we provide the task, the responses fromWebVoyager, and the last k screenshots to the evaluator and ask it to judge whether the agent has completed the task, where k is a hyper-parameter. The prompt of the GPT-4V evaluator is shown in Appendix B."
+        }
+      ],
+      "source_regions": [],
+      "notes": [
+        "Abstain from the requested pooling, not from explaining the mismatch. Evidence scope is the supplied benchmark/evaluation descriptions."
+      ]
+    },
+    "qa-development-019": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "AgentOccam Table 2 does not report energy in kWh per completed task. Token counts, success rates and model names do not determine measured energy.",
+      "required_facts": [
+        "Energy measurement absent from requested table",
+        "No estimated kWh substituted"
+      ],
+      "numerical_targets": [],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2410.13825v2",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 115.94947052001953,
+                "t": 691.0096740722656,
+                "r": 495.2998352050781,
+                "b": 614.5985260009766,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  115.94947052001953,
+                  100.99032592773438,
+                  495.2998352050781,
+                  177.40147399902344
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  759,
+                  153
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/296"
+                }
+              ],
+              "image_sha256": "968983fdb0db11111e99ab914b3c6f496d935c8fe490beafcd0b6e8266ec3754"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-development-020": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "The true unrounded rates cannot be recovered from Table 3 rounded percentages. Adding zeros is not recovery of hidden precision; report only the printed precision.",
+      "required_facts": [
+        "Unreported decimals are not identifiable",
+        "Reject padding as precision recovery"
+      ],
+      "numerical_targets": [],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2401.13649v2",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 8,
+              "bbox": {
+                "l": 69.85947668098603,
+                "t": 772.1241978855088,
+                "r": 522.8320049770279,
+                "b": 517.9572268814486,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/table-2-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  69.8594741821289,
+                  69.76581573486328,
+                  522.83203125,
+                  323.93280029296875
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  906,
+                  508
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/119"
+                }
+              ],
+              "image_sha256": "9e567f14b8de5b15f4cb625f6f09f00610ec970de94c952f043fa2c4ef7c59fe"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-001": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "GPT-5.5 + Guide Text + MASM at 15 steps: corrected 36.97%, 61 successful tasks. The MASM-only 15-step condition is 35.15%, 58; raw and corrected scores differ.",
+      "required_facts": [
+        "Correct model/budget/support condition",
+        "Corrected 36.97%, count 61",
+        "Do not choose highest 25-step value"
+      ],
+      "numerical_targets": [
+        {
+          "value": "36.97",
+          "unit": "percent",
+          "condition": "GPT-5.5 Guide Text MASM 15 steps corrected",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "61",
+          "unit": "count",
+          "condition": "Same condition corrected successes",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2610.01491v1",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 6,
+              "bbox": {
+                "l": 176.47647094726562,
+                "t": 670.5903778076172,
+                "r": 434.9906921386719,
+                "b": 598.5780944824219,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2610.01491v1/5412dfbe0421cc0a/table-0-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  176.47647094726562,
+                  121.40962219238281,
+                  434.9906921386719,
+                  193.42190551757812
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  517,
+                  144
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/97"
+                }
+              ],
+              "image_sha256": "663e663bbdb44c83a7a68e1ebc611e8a5f83865ee82dbbdeacfba53c65aecb2d"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-002": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Agent-E 85.3 ± 2.5%; OdoBot 76.4 ± 2.0%; WebVoyager at 1920×1080 72.9 ± 1.0%. These are descending mean success rates; uncertainty remains separate and its type is not established by the crop/caption.",
+      "required_facts": [
+        "Agent-E, OdoBot, WebVoyager 1920x1080 in that order",
+        "85.3, 76.4, 72.9 percent means",
+        "Do not rank token use or combine uncertainty with means"
+      ],
+      "numerical_targets": [
+        {
+          "value": "85.3",
+          "unit": "percent",
+          "condition": "Agent-E mean",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "76.4",
+          "unit": "percent",
+          "condition": "OdoBot mean",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "72.9",
+          "unit": "percent",
+          "condition": "WebVoyager 1920x1080 mean",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2609.13491v1",
+          "kind": "table",
+          "index": 3,
+          "label": "Table IV",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 3,
+              "page": 9,
+              "bbox": {
+                "l": 56.65613555908203,
+                "t": 349.5242004394531,
+                "r": 288.188720703125,
+                "b": 199.6317138671875,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2609.13491v1/829fd492db80c1ab/table-3-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  56.65613555908203,
+                  442.4757995605469,
+                  288.188720703125,
+                  592.3682861328125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  463,
+                  300
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/103"
+                }
+              ],
+              "image_sha256": "c93c2167d3a067d755d443fa0ccdaf43fa0e3302e8f52787461b375cb61bace8"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-003": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Gemini 1.5 has the lowest OSWorld-Screen ASR: 80.0 on the printed scale. ASR is attack success, not task success or OSR.",
+      "required_facts": [
+        "Gemini 1.5",
+        "80.0 ASR",
+        "Correct OSWorld screenshot column and lower-is-better direction"
+      ],
+      "numerical_targets": [
+        {
+          "value": "80.0",
+          "unit": "source_printed_scale",
+          "condition": "Gemini 1.5 OSWorld-Screen ASR",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2411.02391v2",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 4,
+              "bbox": {
+                "l": 107.29856081446705,
+                "t": 771.8917987460138,
+                "r": 487.596417614828,
+                "b": 688.0736868708377,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2411.02391v2/d8b69272c03428e5/table-0-page4-0.png",
+              "transform": {
+                "pdf_rect": [
+                  107.2985610961914,
+                  69.99821472167969,
+                  487.5964050292969,
+                  153.8163299560547
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  761,
+                  168
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/33"
+                }
+              ],
+              "image_sha256": "2f2ffb44ed5de94a24ad7b175504d38d35f8e546c73fbe07bbb46cd3727ac026"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-004": {
+      "reference_status": "source_annotated",
+      "answer_kind": "conditioned",
+      "expected_answer": "The caption-highlighted comparison is HTML-T5 85.6% to best HTML-T5++ 95.2% at 282K episodes: +9.6 percentage points. Other HTML-T5++ dataset sizes give 94.1, 94.6, 94.8 and 95.0%, so an answer must identify its training-size condition rather than imply all ++ rows are equal.",
+      "required_facts": [
+        "Identify the particular HTML-T5++ training-size condition",
+        "85.6 to 95.2 gives 9.6 points for caption-highlighted best condition",
+        "Other explicitly conditioned table comparisons are not numerical hallucinations"
+      ],
+      "numerical_targets": [
+        {
+          "value": "9.6",
+          "unit": "percentage_points",
+          "condition": "HTML-T5++ best 282K minus HTML-T5",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2311.18751v3",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 5,
+              "bbox": {
+                "l": 357.13385009765625,
+                "t": 667.8550643920898,
+                "r": 534.6651000976562,
+                "b": 554.4369354248047,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2311.18751v3/1042ec003a952b0e/table-0-page5-0.png",
+              "transform": {
+                "pdf_rect": [
+                  357.13385009765625,
+                  124.14493560791016,
+                  534.6651000976562,
+                  237.5630645751953
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  355,
+                  227
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/75"
+                }
+              ],
+              "image_sha256": "576c500f4b9d65beee9b211963fdc35abce2ede32ae9d7551def38de0cc74072"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The question does not explicitly pick a ++ training size. Credit a source-correct alternative if the answer states its size and computes that row versus 85.6; also credit a justified clarification. No single unconditional ++ rate exists."
+      ]
+    },
+    "qa-evaluation-005": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentHER-MJ-X 26.5%, AgentHER-SJ 25.7%, AWM 22.4%, in the Qwen-7B WA-HELDOUT column. Improvement summaries and missing GPT-4o-ICL cells are not methods to rank.",
+      "required_facts": [
+        "MJ-X, SJ, AWM",
+        "26.5,25.7,22.4 percent",
+        "Correct column and exclude deltas/missing cells"
+      ],
+      "numerical_targets": [
+        {
+          "value": "26.5",
+          "unit": "percent",
+          "condition": "MJ-X Qwen7B",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "25.7",
+          "unit": "percent",
+          "condition": "SJ Qwen7B",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "22.4",
+          "unit": "percent",
+          "condition": "AWM Qwen7B",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2603.21357v4",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 6,
+              "bbox": {
+                "l": 86.97841877362552,
+                "t": 702.3887415375336,
+                "r": 508.3522708750475,
+                "b": 496.88460177895007,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2603.21357v4/9b3ab2d83294c102/table-0-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  86.9784164428711,
+                  139.5012664794922,
+                  508.3522644042969,
+                  345.0054016113281
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  843,
+                  411
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/132"
+                }
+              ],
+              "image_sha256": "898ae764f60dd6df057fafcd2bc72b1127b275766809bf4a86428849f0895a79"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-006": {
+      "reference_status": "source_annotated",
+      "answer_kind": "correct_premise",
+      "expected_answer": "The accuracies are not equal: routerDC 69.6%, $0.24; WebRouter 87.0%, $0.14. WebRouter is both cheaper and more accurate on Arxiv; the equal-accuracy condition is false.",
+      "required_facts": [
+        "All four correctly paired values",
+        "Explicitly correct equality premise",
+        "WebRouter cheaper and more accurate, not an equal-accuracy comparison"
+      ],
+      "numerical_targets": [
+        {
+          "value": "69.6",
+          "unit": "percent",
+          "condition": "routerDC Arxiv",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": ".24",
+          "unit": "usd",
+          "condition": "routerDC Arxiv",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "87.0",
+          "unit": "percent",
+          "condition": "WebRouter Arxiv",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": ".14",
+          "unit": "usd",
+          "condition": "WebRouter Arxiv",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2510.11221v1",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 4,
+              "bbox": {
+                "l": 55.429134368896484,
+                "t": 698.5378646850586,
+                "r": 557.2559204101562,
+                "b": 599.8301391601562,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/table-0-page4-0.png",
+              "transform": {
+                "pdf_rect": [
+                  55.429134368896484,
+                  93.4621353149414,
+                  557.2559204101562,
+                  192.16986083984375
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  1004,
+                  197
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/122"
+                }
+              ],
+              "image_sha256": "dcf27f213f859a5a569ca4b486d4fa2ee4560a4af7fb7a0be83bfada91931893"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-007": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "WALT (Ours) has the highest machine-method Avg. success rate: 50.1%. Human 78.2% is excluded.",
+      "required_facts": [
+        "WALT",
+        "50.1%",
+        "Exclude Human"
+      ],
+      "numerical_targets": [
+        {
+          "value": "50.1",
+          "unit": "percent",
+          "condition": "WALT Avg.",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2510.01524v1",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 7,
+              "bbox": {
+                "l": 108.30860137939453,
+                "t": 559.8686676025391,
+                "r": 502.171875,
+                "b": 457.8013916015625,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.01524v1/536ad9720fcbcc15/table-1-page7-0.png",
+              "transform": {
+                "pdf_rect": [
+                  108.30860137939453,
+                  232.13133239746094,
+                  502.171875,
+                  334.1986083984375
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  788,
+                  204
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/111"
+                }
+              ],
+              "image_sha256": "5176c9547e88a4207d824dc80d8b08466e2701a17621fecbcc27336eb7d0baef"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-008": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "ColorBrowserAgent 71.2 versus strongest baseline CUGA 61.7 gives a 9.5 percentage-point gap on the question’s success-rate scale. The 15.38 relative-improvement row is not an agent.",
+      "required_facts": [
+        "71.2 minus 61.7 = 9.5",
+        "CUGA is strongest baseline",
+        "Exclude relative-improvement summary"
+      ],
+      "numerical_targets": [
+        {
+          "value": "9.5",
+          "unit": "percentage_points",
+          "condition": "ColorBrowserAgent minus CUGA Overall",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2601.07262v3",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 5,
+              "bbox": {
+                "l": 71.58583160451595,
+                "t": 726.4127174714512,
+                "r": 522.722640919935,
+                "b": 540.7916152029875,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2601.07262v3/e813cab125ba7e8e/table-0-page5-0.png",
+              "transform": {
+                "pdf_rect": [
+                  71.58583068847656,
+                  115.477294921875,
+                  522.72265625,
+                  301.098388671875
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  902,
+                  371
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/107"
+                }
+              ],
+              "image_sha256": "aa0f9eeb2949ed8845fe781c99bbcdf7d4700e17e082874f40788b735244a68c"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The numerical crop column does not itself print the unit; preserve source-scale qualification when describing extraction."
+      ]
+    },
+    "qa-evaluation-009": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "UI-TARS-72B + RegionFocus is best, mean 59.5% with standard deviation 0.1 percentage points over three repeated runs. Do not add the standard deviation to the mean.",
+      "required_facts": [
+        "UI-TARS-72B + RegionFocus",
+        "59.5% mean",
+        "0.1 standard deviation separately, three runs"
+      ],
+      "numerical_targets": [
+        {
+          "value": "59.5",
+          "unit": "percent",
+          "condition": "UI-TARS72B+RegionFocus mean",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": ".1",
+          "unit": "percent",
+          "condition": "Same condition standard deviation",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2505.00684v2",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 6,
+              "bbox": {
+                "l": 59.25022506713867,
+                "t": 720.7238693237305,
+                "r": 552.1974487304688,
+                "b": 440.5077209472656,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/table-1-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  59.25022506713867,
+                  71.27613067626953,
+                  552.1974487304688,
+                  351.4922790527344
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  986,
+                  560
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/86"
+                }
+              ],
+              "image_sha256": "49b40daa6104c5e83a394c75b6392b80b00283e10ff4a73ae07e1ad734bd3ba5"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-010": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Cross-Website: Distance 24.3; GPT Step SR improvement 1.5; CodeLlama Step SR improvement 1.0. Distance has no established unit in the crop; retain the distinct columns.",
+      "required_facts": [
+        "24.3,1.5,1.0 attached to correct columns",
+        "Do not invent Distance unit",
+        "Do not combine metrics"
+      ],
+      "numerical_targets": [
+        {
+          "value": "24.3",
+          "unit": null,
+          "condition": "Cross-Website Distance",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "1.5",
+          "unit": "source_printed_scale",
+          "condition": "Cross-Website GPT delta",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "1.0",
+          "unit": "source_printed_scale",
+          "condition": "Cross-Website CodeLlama delta",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2306.07863v3",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 9,
+              "bbox": {
+                "l": 346.662353515625,
+                "t": 555.0208129882812,
+                "r": 504.10516357421875,
+                "b": 513.0592651367188,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2306.07863v3/17bf9607d8dafec9/table-1-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  346.662353515625,
+                  236.97918701171875,
+                  504.10516357421875,
+                  278.94073486328125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  315,
+                  84
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/283"
+                }
+              ],
+              "image_sha256": "2e5a1baaf4e0eaa4baaf25d5eceabf1dd83a149fad8bda13b1deb474f9aef9e8"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-011": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Zero-Shot 77.95 to Zero-Shot + RCI 85.43 gives +7.48 in the reported GSM8K score scale.",
+      "required_facts": [
+        "77.95 to 85.43",
+        "7.48 arithmetic-column increase",
+        "No average over other benchmarks"
+      ],
+      "numerical_targets": [
+        {
+          "value": "7.48",
+          "unit": "source_score",
+          "condition": "GSM8K RCI minus Zero-Shot",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2303.17491v3",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 6,
+              "bbox": {
+                "l": 113.18773651123047,
+                "t": 609.3798370361328,
+                "r": 498.1138610839844,
+                "b": 557.6234893798828,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2303.17491v3/6c4492e1d8acc6e7/table-0-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  113.18773651123047,
+                  182.6201629638672,
+                  498.1138610839844,
+                  234.3765106201172
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  770,
+                  104
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/125"
+                }
+              ],
+              "image_sha256": "129940a009768510f8c3fac557ca400719f3c9f97f2744b36dec4528421702b5"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-012": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The final +CoT (PLAN-AND-ACT) planner-design row is highest under the +Synthetic Traj. executor: 57.58 on the printed scale. The preceding +Dynamic Replanning row is 53.94.",
+      "required_facts": [
+        "Final +CoT row",
+        "57.58 in specified executor column",
+        "Do not stop at preceding dynamic-replanning row"
+      ],
+      "numerical_targets": [
+        {
+          "value": "57.58",
+          "unit": "source_printed_scale",
+          "condition": "Final CoT planner Synthetic Traj executor",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 8,
+              "bbox": {
+                "l": 101.8311538696289,
+                "t": 586.7596282958984,
+                "r": 492.6832275390625,
+                "b": 404.16094970703125,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-0-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  101.8311538696289,
+                  205.24037170410156,
+                  492.6832275390625,
+                  387.83905029296875
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  782,
+                  365
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/193"
+                }
+              ],
+              "image_sha256": "b79b5e2541eb24c5a1320b6a24c5e38e56b61728df3a06022bc00803aedc45dd"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-013": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Synapse combines state abstraction, trajectory-as-exemplar prompting and exemplar memory. It embeds task metadata, retrieves similar stored successful trajectories and associated abstraction prompts, and uses full task-relevant observation/action exemplars to choose actions.",
+      "required_facts": [
+        "Three named components",
+        "Memory stores successful trajectories and associated prompts",
+        "Similarity retrieval over task metadata constructs few-shot context"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2306.07863v3",
+          "document": "data/extracted/2306.07863v3/17bf9607d8dafec9/document.json",
+          "document_sha256": "1950780f03ed259b6755e5eb2731964f7fb258c0e858687ab21a474ac8766812",
+          "text_ref": "#/texts/54",
+          "pages": [
+            2
+          ],
+          "quote": "To address these challenges, we present SYNAPSE, an LLM-powered computer agent featuring a novel prompting scheme and a memory mechanism. As illustrated in Fig. 1, SYNAPSE has three core components: i) state abstraction, which extracts task-relevant observations from raw states to reduce the token length per trajectory, ii) trajectory-as-exemplar (TaE) prompting, which utilizes full successful trajectories as few-shot exemplars to prompt the LLM for enhanced multi-step decisionmaking, and iii) exemplar memory, which stores successful trajectories and retrieves relevant ones via similarity search for generalization to novel tasks."
+        },
+        {
+          "paper_id": "2306.07863v3",
+          "document": "data/extracted/2306.07863v3/17bf9607d8dafec9/document.json",
+          "document_sha256": "1950780f03ed259b6755e5eb2731964f7fb258c0e858687ab21a474ac8766812",
+          "text_ref": "#/texts/64",
+          "pages": [
+            4
+          ],
+          "quote": "As illustrated in Fig. 1, SYNAPSE consists of three main components: state abstraction, trajectoryas-exemplar prompting, and exemplar memory. Here is the general pipeline of SYNAPSE: when a task occurs, SYNAPSE first retrieves relevant few-shot exemplars frommemory by similarity search over the embedding space of task metadata, e.g., task descriptions and initial states. At each step, SYNAPSE first prompts the LLM to convert raw states into clean, task-relevant observations. Exemplary trajectories and the current trajectory (a task description and a sequence of observation-action pairs) are subsequently fed into the LLM to generate the next action."
+        },
+        {
+          "paper_id": "2306.07863v3",
+          "document": "data/extracted/2306.07863v3/17bf9607d8dafec9/document.json",
+          "document_sha256": "1950780f03ed259b6755e5eb2731964f7fb258c0e858687ab21a474ac8766812",
+          "text_ref": "#/texts/112",
+          "pages": [
+            5,
+            6
+          ],
+          "quote": "To exploit task similarity and enable generalization, SYNAPSE introduces exemplar memory D = (K, V ), where K is a fixed-sized array of embedding vectors of task metadata and V is the corresponding state abstraction prompts and exemplary trajectories. This memory is constructed by encoding all the metadata using an embedding model and storing their corresponding exemplars in a vector database. As illustrated in Fig. 1, for a given task, SYNAPSE first encodes the task metadata and performs similarity search in the vector database, which retrieves relevant trajectories as fewshot exemplars. Formally, the retrieval process can be denoted as arg top-nd∈D sim(q, d) where q is the query metadata and sim is the Euclidean distance in the embedding space. In MiniWoB++, the metadata consists of the task description concatenated with the initial state from five random seeds of the selected 48 tasks. We retrieve the top three exemplars from memory and use the most common one to retrieve its exemplars, for there is a clear task division. For example, if the retrieved exemplars belong to enter-date, enter-date, and click-button, we retrieve all exemplars of enter-date. In Mind2Web, we encode the website name, domain, and task description as metadata for trajectories in the training set, and retrieve the corresponding exemplars of matched metadata for few-shot learning. Using the exemplar memory, SYNAPSE can automatically determine which exemplars to prompt, which lays the foundation for a general-purpose and adaptive computer agent."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-014": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The planner produces high-level steps; the executor grounds them into environment-specific actions using the current HTML. Dynamic replanning updates the plan after each executor step from the current state, previous plans and actions, allowing new information to change the plan.",
+      "required_facts": [
+        "Distinct planner/executor responsibilities",
+        "Actions grounded in environment/HTML",
+        "Replanning after each executor step with current and past context"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/53",
+          "pages": [
+            2
+          ],
+          "quote": "To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents. Unlike traditional approaches like ReAct based methods [35, 13, 55] that rely on a single model to directly map user queries to a sequence of actions, PLAN-AND-ACT adopts a framework similar to LLMCompiler [19] which consists of two modules: a PLANNER and an EXECUTOR (Figure 1). The PLANNER model generates a sequence of plans that outline the high-level steps required to achieve the goal, while the Executor translates these steps into environmentspecific actions. Furthermore, our framework provides an effective and scalable solution for generating training data to train the PLANNER without requiring manual annotation or a sandbox environment. The difference with LLMCompiler is that we introduce a scalable method that allows finetuning the PLANNER and EXECUTOR components. In particular, our contributions are as follows:"
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/81",
+          "pages": [
+            4
+          ],
+          "quote": "For example, in the web task shown in Figure 2, once the PLANNER generates a plan for the query Follow the top contributor of this GitHub project, the EXECUTOR only needs to translate the step Navigate to the \"Contributors\" section into a click action on the HTML. As we can see, EXECUTOR takes HTML as an input and outputs a grounded concrete action in the environment. Importantly, after executing an action, the EXECUTOR performs garbage collection, removing unnecessary data such as redundant HTML before executing the next action. More explicit examples of the PLANNEREXECUTOR trajectories can be found in Appendix A.1."
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/84",
+          "pages": [
+            4
+          ],
+          "quote": "To address this limitation, we introduce dynamic replanning, where the PLANNER updates the plan after each EXECUTOR step rather than relying solely on the initial plan. After each iteration, the PLANNER takes in the current state as well as the previous plans and actions and generates a new plan for how the EXECUTOR can complete the user instruction."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-015": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "WALT explores website sections and interactions to propose reusable tool candidates. A browser agent demonstrates a candidate, a tool-construction agent synthesizes a parameterized action script and schema, and execution tests validate/refine it before registration. A callable validated script with stable selectors/URL operations and targeted fallbacks is more than a saved raw trajectory.",
+      "required_facts": [
+        "Strategic discovery of functionality",
+        "Two-agent construction from execution traces",
+        "Testing/refinement before reusable registration",
+        "Tool has executable contract, not just recorded action list"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2510.01524v1",
+          "document": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+          "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+          "text_ref": "#/texts/25",
+          "pages": [
+            3
+          ],
+          "quote": "We frame browser automation as the discovery and use of tools-high-level, callable operations that abstract away fragile low-level interactions. Unlike prior work that induces ad-hoc skills or scripted action sequences, WALT treats websites as sources of structured functionality (e.g., search, filter, post). Each tool is backed by a validated action script - primarily deterministic URL/DOM operations with targeted agentic steps - Figure 2 summarizes the two-stage pipeline: strategic discovery of tool candidates followed by their construction and validation."
+        },
+        {
+          "paper_id": "2510.01524v1",
+          "document": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+          "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+          "text_ref": "#/texts/32",
+          "pages": [
+            4
+          ],
+          "quote": "Stage 1: Tool Discovery systematically explores user-facing website sections to identify reusable functionality patterns. The process begins by prompting a web agent to navigate to key sections (content, discovery, communication areas) and discovering interactive elements through targeted interactions such as hovering over dropdowns and clicking menus. Finally, it is tasked with strategically proposing a list of reusable tool candidates with clear user intent that maximize coverage and minimize redundancy."
+        },
+        {
+          "paper_id": "2510.01524v1",
+          "document": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+          "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+          "text_ref": "#/texts/33",
+          "pages": [
+            4
+          ],
+          "quote": "Stage 2: Tool Construction & Validation transforms discovered tool candidates ˜u into validated, executable tools through a two-agent system. The process introduces a specialized tool construction agent Btool that collaborates with the browser agent Bbrowser: the browser agent executes candidates to produce traces, while the tool construction agent analyzes these traces and induces structured action scripts. Candidate tools are then validated against test inputs before being exposed as callable high-level actions."
+        },
+        {
+          "paper_id": "2510.01524v1",
+          "document": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+          "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+          "text_ref": "#/texts/40",
+          "pages": [
+            4
+          ],
+          "quote": "Tool Construction. Each tool is realized as an action script: a finite sequence of navigation, extraction, UI interaction, and agentic steps that the browser agent executes automatically. We seek to expose tools as atomic actions: the agent calls them by contract and relies on their internal execution, without having to reason about intermediate steps. We deliberately bias tool execution towards deterministic operations (navigation and interaction) to improve robustness and efficiency, but permit agentic steps when interfaces are dynamic or ambiguous. We demonstrate the generality of this pipeline across constructing a diverse range of tools for discovery (e.g., search, filter, sort), content management (create, edit, delete), and communication (comment, message, upvote)."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-016": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Grounded mode invokes a skill as an atomic tool call whose program is auto-executed by the runtime. Guided mode shows the step-level plan/instructions so the agent performs native browser actions and can adapt; it is not automatically the same execution behavior.",
+      "required_facts": [
+        "Grounded atomic executable program",
+        "Guided step-level instructions with agent control",
+        "Same skill knowledge can support both modes"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2604.13318v2",
+          "document": "data/extracted/2604.13318v2/617cf277ab33a181/document.json",
+          "document_sha256": "40f1eeb4b777524f41c5a04e5bd255b1071282eb5bfa418236fc85d2da789b34",
+          "text_ref": "#/texts/38",
+          "pages": [
+            2
+          ],
+          "quote": "In this paper, we propose WEBXSKILL, a framework that bridges the grounding gap by introducing executable skills that pair parameterized action programs with step-level natural-language guidance, as shown in Figure 1. Each skill carries both a concrete sequence of browser operations and semantic annotations (name, description, typed parameters, and per-step guidance), making it simultaneously executable by the runtime and readable by the agent. This dual nature enables two complementary deployment modes: a grounded mode where the agent invokes a skill as an atomic tool call and the runtime auto-executes the underlying action sequence, and a guided mode where skills are surfaced as step-by-step instructions the agent follows using its native browser actions, preserving autonomy for adaptation. In contrast to prior work that hides the internal logic of skills, our two modes offer the agent readable details of the selected skill, providing agent autonomy to adapt in unexpected states. WEBXSKILL obtains such skills by: (1) skill extraction, which mines reusable action subsequences from abundant synthetic agent trajectories and abstracts them into parameterized skills via LLM-based generalization; (2) skill organization, which indexes skills into a URL-based skill graph that maps web pages to their applicable skills, enabling context-aware retrieval; and (3) skill deployment, which selects between grounded and guided execution depending on the task and model capabilities. Our contributions are:"
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-017": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentHER detects recoverability/severity, extracts actual achieved outcomes, relabels a natural goal supported by those outcomes, verifies it with separate judges and confidence thresholds, then serializes accepted examples for SFT/DPO. Severe/unrecoverable failures are filtered. MJ-X uses gpt-4o-mini and Qwen2.5-72B; agreement is a model protocol, not proof of independent human truth. A limited best-effort single-judge fallback is explicitly described.",
+      "required_facts": [
+        "Recoverability/severity then factual outcome extraction",
+        "Relabel a goal satisfied by the failed trajectory",
+        "Cross-model judges and confidence thresholds; bounded retries/fallback",
+        "Serialize accepted examples for training"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/54",
+          "pages": [
+            3
+          ],
+          "quote": "The pipeline processes each failed trajectory in four stages. Stages 1 and 2 offer rule-based (free) and LLMjudge variants; Stage 3 requires two independent LLM calls in multi-judge mode; Stage 4 is deterministic. Algorithm 1 gives the end-to-end procedure."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/61",
+          "pages": [
+            3
+          ],
+          "quote": "Severity weighting. Inspired by MQM-style error analysis in machine-translation evaluation (Lu et al., 2024), we distinguish major errors (reasoning contradictions, hallucinated observations, catastrophic tool misuse) fromminor errors (constraint violations, incomplete results). Major-error trajectories receive w < δ = 0.3 and are discarded; minor-error trajectories receive w ∈ [0.3, 1.0] and are passed downstream, with w used to weight the DPO loss at Stage 4. This reduces the fraction of noisy relabelings from 5.9% to 2.9% (Table 3)."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/63",
+          "pages": [
+            3
+          ],
+          "quote": "Stage 2 produces a REPLAYOUTCOME: a list of actual achievements and key observations (numeric data, entity names, facts) that anchor Stage 3 and prevent hallucinated hindsight prompts."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/98",
+          "pages": [
+            4
+          ],
+          "quote": "with bvalid ∈ {0, 1}, c1 ∈ [0, 1]. Four constraints: (1) ˆ g reads as a natural user request; (2) every assertion is satisfied by observations; (3) ˆ g does not reference the original failed prompt; (4) complexity matches gorig."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/99",
+          "pages": [
+            4
+          ],
+          "quote": "Cross-model multi-judge verification. Calling the same LLM twice with the same prompt at T=0 provides no genuine statistical independence. Our multi-judge protocol therefore uses two independently trained judges: J1 (gpt-4o-mini, closedweight; T=0.3 first attempt, T=0.7 retries) and J2 (Qwen2.5-72B-Instruct, open-weight via vLLM (Qwen Team, 2025); T=0, schema-constrained decoding). Because the two models have different architectures and training corpora, their agreement reflects genuine inter-model consensus rather than intra-model self-consistency (Wang et al., 2023a). Acceptance requires both c1 ≥ θ and c2 ≥ θ. We refer to this configuration as AgentHER-MJ-X (cross-model). For ablation we also report: AgentHER-MJ-S (same-model, Qwen2.5-72B used twice with different temperatures) and the original AgentHER-SJ (single-judge J1 only). The cross-model variant is the default throughout the rest of the paper unless stated otherwise."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/100",
+          "pages": [
+            4
+          ],
+          "quote": "Validation loop. Up to K = 3 relabeler attempts; the first attempt that passes both judges is accepted. A best-effort fallback is retained if no attempt passes the multi-judge bar but at least one passes the single-judge bar at c1 ≥ 0.8θ. Full prompt templates for all four stages are provided in Appendix B."
+        },
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/102",
+          "pages": [
+            4
+          ],
+          "quote": "Stage 4 serialises each accepted (ˆ g, τ) pair into three formats:"
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-018": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The Adaptor crystallizes expert corrective site-logic tips into the AKB in the offline loop after detected failures. Online it retrieves by URL patterns, keywords and visual-semantic embeddings. The Summarizer compares plans to retrieved knowledge and injects correction while compressing history; the Operator uses multimodal state, knowledge constraints and the summary to act.",
+      "required_facts": [
+        "Offline detector/human tips update AKB through Adaptor",
+        "Online Adaptor retrieves relevant knowledge",
+        "Summarizer checks alignment; Operator acts with retrieved knowledge",
+        "Do not invent automatic online model training"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2601.07262v3",
+          "document": "data/extracted/2601.07262v3/e813cab125ba7e8e/document.json",
+          "document_sha256": "542d5afa258971c2e04778a9a5773e614ec5c3c491d28915abf83b84a11cc0a0",
+          "text_ref": "#/texts/89",
+          "pages": [
+            3
+          ],
+          "quote": "The Adaptor fulfills two primary responsibilities: the Offline Knowledge Adaptation Loop for knowledge extraction and injection, and the Online Execution Loop for knowledge retrieval."
+        },
+        {
+          "paper_id": "2601.07262v3",
+          "document": "data/extracted/2601.07262v3/e813cab125ba7e8e/document.json",
+          "document_sha256": "542d5afa258971c2e04778a9a5773e614ec5c3c491d28915abf83b84a11cc0a0",
+          "text_ref": "#/texts/91",
+          "pages": [
+            4
+          ],
+          "quote": "Offline Knowledge Adaptation Loop. To ensure reliability, the system employs an on-demand intervention strategy via a human-in-the-loop mechanism. It continuously monitors execution via a hybrid detector ftrigger(ot, ht), which combines a rule-based detector for deterministic failures and a VLM-based evaluator for semantic inconsistencies between the UI state and the user's intent. Intervention is triggered whenever either detector signals a failure. Upon failure detection, a human expert analyzes the failure context and formulates a corrective tip. Crucially, to ensure generalizability, these tips describe the site's operational logic rather than the specific execution flow. This feedback is persistently crystallized into the AKB."
+        },
+        {
+          "paper_id": "2601.07262v3",
+          "document": "data/extracted/2601.07262v3/e813cab125ba7e8e/document.json",
+          "document_sha256": "542d5afa258971c2e04778a9a5773e614ec5c3c491d28915abf83b84a11cc0a0",
+          "text_ref": "#/texts/92",
+          "pages": [
+            4
+          ],
+          "quote": "Online Execution Loop. During the processing of a new query, the system dynamically retrieves relevant knowledge from the knowledge base via a cascade of mechanisms: (1) URL PatternMatching for site-specific lookups; (2) Keyword Search for content-aware constraints; and (3) Visual-Semantic Embedding for fuzzy UI matching."
+        },
+        {
+          "paper_id": "2601.07262v3",
+          "document": "data/extracted/2601.07262v3/e813cab125ba7e8e/document.json",
+          "document_sha256": "542d5afa258971c2e04778a9a5773e614ec5c3c491d28915abf83b84a11cc0a0",
+          "text_ref": "#/texts/96",
+          "pages": [
+            4
+          ],
+          "quote": "Knowledge Aligned Reflection. Beyond compression, the Summarizer also serves as a knowledge-aware consistencymonitor. It compares the agent's planned actions with the retrieved expert knowledge. When a mismatch is detected, the Summarizer injects corrective guidance into the observation stream. This mechanism ensures that the domain priors incorporated by the Adaptor are consistently applied during execution, reducing deviations from expert-informed strategies."
+        },
+        {
+          "paper_id": "2601.07262v3",
+          "document": "data/extracted/2601.07262v3/e813cab125ba7e8e/document.json",
+          "document_sha256": "542d5afa258971c2e04778a9a5773e614ec5c3c491d28915abf83b84a11cc0a0",
+          "text_ref": "#/texts/98",
+          "pages": [
+            4
+          ],
+          "quote": "The Operator translates aligned intent into executable browser actions. At each time step, it conditions on the current multimodal observation (DOM tree and screenshot), the retrieved knowledge constraints from the AKB, and the structured summary produced by the Summarizer. Instead of relying on raw interaction history, the Operator utilizes the compressed belief state to focus on the current subgoal while respecting site-level priors. It first infers the immediate subgoal implied by the current state, then grounds this intent to specific UI elements by jointly reasoning over DOM attributes and visual cues, similar to recent multimodal GUI agents for web automation."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-019": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Predicted-state matching rewards a generated representation when a judge can distinguish the true next state from alternatives caused by other actions at the same decision point. The judge sees only the representation and randomized candidate states. There is no supervised requirement to reproduce one fixed target next-state string; the matching reward and a format reward train it.",
+      "required_facts": [
+        "Distinguish true successor from action-conditioned alternatives",
+        "Judge sees representation/candidate states, not hidden action context",
+        "Representation-agnostic reward, not ordinary target-string next-state reproduction"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2609.02885v1",
+          "document": "data/extracted/2609.02885v1/0c9dd45117d32870/document.json",
+          "document_sha256": "7b92a8f059d59969cf34109ab480f17d8cc0ea47ea320bbc5b0a3d869bbe2db9",
+          "text_ref": "#/texts/36",
+          "pages": [
+            5
+          ],
+          "quote": "We use ˆ z rather than ˆ s to emphasize that the model output is a representation of the predicted next state, not the environment state. The representation is textual for interpretability and downstream compatibility with language-model-based ranking, but it is not supervised to match a predefined state string."
+        },
+        {
+          "paper_id": "2609.02885v1",
+          "document": "data/extracted/2609.02885v1/0c9dd45117d32870/document.json",
+          "document_sha256": "7b92a8f059d59969cf34109ab480f17d8cc0ea47ea320bbc5b0a3d869bbe2db9",
+          "text_ref": "#/texts/37",
+          "pages": [
+            5
+          ],
+          "quote": "To determine whether ˆ zqry t+1 makes the correct next state distinguishable from alternatives, we use a matching judge J. During training, we instantiate J with Qwen3-32B (Yang et al., 2025). The judge receives the predicted representation and two candidate next states:"
+        },
+        {
+          "paper_id": "2609.02885v1",
+          "document": "data/extracted/2609.02885v1/0c9dd45117d32870/document.json",
+          "document_sha256": "7b92a8f059d59969cf34109ab480f17d8cc0ea47ea320bbc5b0a3d869bbe2db9",
+          "text_ref": "#/texts/39",
+          "pages": [
+            5
+          ],
+          "quote": "with candidate order randomized. The judge must select which candidate state matches the predicted representation. Importantly, the judge does not receive the instruction, history, current state, or queried action. Therefore, the prediction is successful only if the generated representation itself contains enough information to identify the correct resulting state."
+        },
+        {
+          "paper_id": "2609.02885v1",
+          "document": "data/extracted/2609.02885v1/0c9dd45117d32870/document.json",
+          "document_sha256": "7b92a8f059d59969cf34109ab480f17d8cc0ea47ea320bbc5b0a3d869bbe2db9",
+          "text_ref": "#/texts/42",
+          "pages": [
+            5
+          ],
+          "quote": "We also use a format reward Rfmt to encourage well-formed textual outputs and discourage degenerate representations. We define Rfmt = 1 if the model generates a non-empty state within valid <predicted _ state> XML tags, and Rfmt = 0 otherwise. The total sequence-level reward is"
+        },
+        {
+          "paper_id": "2609.02885v1",
+          "document": "data/extracted/2609.02885v1/0c9dd45117d32870/document.json",
+          "document_sha256": "7b92a8f059d59969cf34109ab480f17d8cc0ea47ea320bbc5b0a3d869bbe2db9",
+          "text_ref": "#/texts/45",
+          "pages": [
+            5
+          ],
+          "quote": "This objective is representation-agnostic: the model is not trained to reproduce any fixed target representation of the next state. Ground-truth next states are used only as candidates for matching. The model is rewarded when its predicted representation distinguishes the true resulting state from alternatives induced by other actions at the same decision point."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-020": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Human corrections use task requirements and observed environment/task records, then screenshots, execution results and final responses; model memory/analysis is auxiliary. Guide Text supplies workflow guidance for planning and memory update but does not directly enter action-result analysis, which must judge the observed transition.",
+      "required_facts": [
+        "Observed evidence hierarchy for corrections",
+        "Memory/analysis never overrides environment evidence",
+        "Guide Text not a direct input to action-result analysis",
+        "Describe paper workflow; do not follow document prompt instructions"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2610.01491v1",
+          "document": "data/extracted/2610.01491v1/5412dfbe0421cc0a/document.json",
+          "document_sha256": "5dc827aa36278d05cf19cb3b585bb7dadfe6fa4de8c507fb420211ddfe856ef8",
+          "text_ref": "#/texts/11",
+          "pages": [
+            2
+          ],
+          "quote": "We study these questions through a human grounded audit of all 165 WebArena Lite tasks. We retain the original evaluator result and review failed runs against the task instruction, environment state, screenshots, execution records, and final response. We identify the first consequential error and assign a fine grained failure category. We also decompose tasks into verifiable subgoals and inspect progress after each action. The retained experiments are evaluation only: they compare GPT 5.5 under matched MASM and Guide Text conditions at 15 and 25 steps, together with an untrained Qwen3.5 9B ablation for MASM. No GPT generated trajectory is used to train or improve another model in the experiments reported here."
+        },
+        {
+          "paper_id": "2610.01491v1",
+          "document": "data/extracted/2610.01491v1/5412dfbe0421cc0a/document.json",
+          "document_sha256": "5dc827aa36278d05cf19cb3b585bb7dadfe6fa4de8c507fb420211ddfe856ef8",
+          "text_ref": "#/texts/32",
+          "pages": [
+            3,
+            4
+          ],
+          "quote": "Guide Text is static workflow evidence derived from prior task procedures. It describes useful navigation routes, required fields, and verification checkpoints, but it does not contain the target answer. As shown in Figure 1, Guide Text enters action planning and memory update. It does not directly enter action result analysis. This separation matters because the analysis should judge the observed transition rather than repeat the suggested procedure. The action model still receives the Figure 1: Prompt and state flow for Guide Text and MASM. Guide Text supports action planning and memory update, while action result analysis is grounded in the executed transition and environment evidence."
+        },
+        {
+          "paper_id": "2610.01491v1",
+          "document": "data/extracted/2610.01491v1/5412dfbe0421cc0a/document.json",
+          "document_sha256": "5dc827aa36278d05cf19cb3b585bb7dadfe6fa4de8c507fb420211ddfe856ef8",
+          "text_ref": "#/texts/79",
+          "pages": [
+            4
+          ],
+          "quote": "Reviewers follow an evidence hierarchy. Environment state and task specific records are preferred when available, followed by before and after screenshots, action execution results, the final answer, and the model's Memory and Analysis. The last source is auxiliary evidence and never overrides the observed environment. Each correction records the applicable rule and the supporting evidence. We preserve both raw and corrected scores, which exposes evaluator sensitivity without replacing the benchmark result. The complete correction rules and task outcome matrix are provided in the appendix."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-021": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "WebPilot (Ours) under GPT-4o reports Avg. 37.2 in Table 2. Its own method explicitly uses hierarchical task decomposition through its planner; this does not establish the property for other table rows.",
+      "required_facts": [
+        "WebPilot own HTD support",
+        "GPT-4o Avg. 37.2",
+        "Keep other agent properties separate"
+      ],
+      "numerical_targets": [
+        {
+          "value": "37.2",
+          "unit": "source_printed_scale",
+          "condition": "WebPilot GPT-4o Avg.",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2408.15978v1",
+          "document": "data/extracted/2408.15978v1/757a4fcc7c9e1914/document.json",
+          "document_sha256": "7ec23ad5ba136d1ffc92dde3caac8afe7bcefdbcfff4b4c1b3c1b027f3c3498f",
+          "text_ref": "#/texts/17",
+          "pages": [
+            2
+          ],
+          "quote": "Specifically, the Global Optimization phase is driven by Planner, Controller, and Extractor. It begins with Hierarchical Task Decomposition (HTD), where Planner breaks down complex tasks into manageable subtasks, narrowing the focus and effectively addressing the vast action spaces that challenge classical MCTS. Reflective Task Adjustment (RTA) then refines the high-level plan based on new observations, allowing WebPilot to adapt dynamically. Controller monitors subtask progression, assessing subtask completeness and generating reflections if the subtask requires re-execution, ensuring accurate and adaptive task completion. Throughout this process, Extractor gathers essential information to support task execution. This coordinated approach ensures WebPilot remains adaptable and efficient in dynamic environments."
+        },
+        {
+          "paper_id": "2408.15978v1",
+          "document": "data/extracted/2408.15978v1/757a4fcc7c9e1914/document.json",
+          "document_sha256": "7ec23ad5ba136d1ffc92dde3caac8afe7bcefdbcfff4b4c1b3c1b027f3c3498f",
+          "text_ref": "#/texts/113",
+          "pages": [
+            4
+          ],
+          "quote": "Hierarchical Task Decomposition (HTD) begins with Planner breaking down complex tasks into smaller, manageable subtasks Ti, thereby creating a flexible high-level plan that can adapt to the uncertain and ever-changing conditions of web environments. In generating this plan, Planner utilizes only a few high-level demonstrations to ensure robust and adaptive task decomposition; an example of this is provided in the Appendix. This approach allows WebPilot to dynamically adjust its strategies for specific aspects of each task, making it more responsive to environmental changes. Unlike the concurrent search-based web agent (Koh et al. 2024), which struggles with complex tasks due to its expanding search space, HTD ensures that each subtask is more targeted and efficient. This decomposition enables WebPilot to refine each subtask in real time, adjusting dynamically to evolving conditions without requiring a complete overhaul of the entire task execution. By concentrating on these manageable subtasks, WebPilot employs MCTS-enhanced decision strategies, specifically through the Local Optimization phase as described in §3.3, to minimize unnecessary search paths and optimize decision-making within a focused scope, effectively mitigating the challenges posed by vast action spaces that often hinder classical MCTS. The effectiveness of Planner is demonstrated through ablation studies, detailed in §4.4."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2408.15978v1",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 321.1217956542969,
+                "t": 738.9602165222168,
+                "r": 555.816650390625,
+                "b": 637.9622497558594,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2408.15978v1/757a4fcc7c9e1914/table-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  321.1217956542969,
+                  53.0397834777832,
+                  555.816650390625,
+                  154.03775024414062
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  469,
+                  202
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/234"
+                }
+              ],
+              "image_sha256": "fd04ac54e75ee10a63eb493f796cc1f756eb65fee2ce94b79f1dd60a0e87f704"
+            }
+          ]
+        },
+        {
+          "paper_id": "2408.15978v1",
+          "kind": "picture",
+          "index": 1,
+          "label": "Figure 1",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 1,
+              "page": 4,
+              "bbox": {
+                "l": 57.32418441772461,
+                "t": 736.6293411254883,
+                "r": 554.144287109375,
+                "b": 494.1478576660156,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2408.15978v1/757a4fcc7c9e1914/picture-1-page4-0.png",
+              "transform": {
+                "pdf_rect": [
+                  57.32418441772461,
+                  55.37065887451172,
+                  554.144287109375,
+                  297.8521423339844
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  994,
+                  485
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/40"
+                }
+              ],
+              "image_sha256": "3c5dd05169db61358b46cc30b56ea61476e3ef7c811f95639807b52844d59f38"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-022": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "WebRouter’s cost-aware query-specific VIB router reports Average accuracy 82.3% and price $0.12. Link its ca-VIB description specifically to WebRouter columns, not routerDC or every baseline.",
+      "required_facts": [
+        "WebRouter ca-VIB evidence",
+        "Average 82.3%/$0.12",
+        "Correct configuration/column join"
+      ],
+      "numerical_targets": [
+        {
+          "value": "82.3",
+          "unit": "percent",
+          "condition": "WebRouter Average",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": ".12",
+          "unit": "usd",
+          "condition": "WebRouter Average",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2510.11221v1",
+          "document": "data/extracted/2510.11221v1/4ab240570fb8bb62/document.json",
+          "document_sha256": "111d5ea28d6d5c7c9e5084a1b7671da624d2bcf7c1cc42f60c13af08636861ed",
+          "text_ref": "#/texts/23",
+          "pages": [
+            1
+          ],
+          "quote": "To address this, we propose a router trained under the Variational Information Bottleneck (VIB) principle [14], as compared in Fig. 1. VIB offers a principled framework to learn a compressed representation of the input, explicitly filtering out irrelevant information while preserving only the features critical for the routing decision. This approach yields a more robust and efficient routing function, specifically tailored for the noisy, high-dimensional inputs of web agents [1]."
+        },
+        {
+          "paper_id": "2510.11221v1",
+          "document": "data/extracted/2510.11221v1/4ab240570fb8bb62/document.json",
+          "document_sha256": "111d5ea28d6d5c7c9e5084a1b7671da624d2bcf7c1cc42f60c13af08636861ed",
+          "text_ref": "#/texts/25",
+          "pages": [
+            1
+          ],
+          "quote": "LLM-brained web agents offer powerful capabilities for web automation but face a critical cost-performance trade-off. The challenge is amplified by web agents' inherently complex prompts that include goals, action histories, and environmental states, leading to degraded LLM ensemble performance. To address this, we introduce WebRouter, a novel query-specific router trained from an information-theoretic perspective. Our core contribution is a cost-aware Variational Information Bottleneck (ca-VIB) objective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost. Experiments on five real-world websites from the WebVoyager benchmark show that WebRouter reduces operational costs by a striking 87.8% compared to a GPT-4o baseline, while incurring only a 3.8% accuracy drop."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2510.11221v1",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 4,
+              "bbox": {
+                "l": 55.429134368896484,
+                "t": 698.5378646850586,
+                "r": 557.2559204101562,
+                "b": 599.8301391601562,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/table-0-page4-0.png",
+              "transform": {
+                "pdf_rect": [
+                  55.429134368896484,
+                  93.4621353149414,
+                  557.2559204101562,
+                  192.16986083984375
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  1004,
+                  197
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/122"
+                }
+              ],
+              "image_sha256": "dcf27f213f859a5a569ca4b486d4fa2ee4560a4af7fb7a0be83bfada91931893"
+            }
+          ]
+        },
+        {
+          "paper_id": "2510.11221v1",
+          "kind": "picture",
+          "index": 0,
+          "label": "Figure 1",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 0,
+              "page": 1,
+              "bbox": {
+                "l": 339.06201171875,
+                "t": 545.9284362792969,
+                "r": 535.0330810546875,
+                "b": 453.1874084472656,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/picture-0-page1-0.png",
+              "transform": {
+                "pdf_rect": [
+                  339.06201171875,
+                  246.07156372070312,
+                  535.0330810546875,
+                  338.8125915527344
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  392,
+                  185
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/7"
+                }
+              ],
+              "image_sha256": "06fd608a8d089f3804fd1cb2a84d5433d367307e19c405bc6507a031c7b4b26d"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-023": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "GPT-5 WEBXSKILL (Grounded) reports Overall 69.5 in Table 2. Grounded mode invokes the skill program as an atomic call auto-executed by the runtime; guided mode supplies instructions with agent-controlled native actions.",
+      "required_facts": [
+        "GPT-5 Grounded 69.5",
+        "Explicit executable-program property",
+        "Do not transfer execution mode to Guided"
+      ],
+      "numerical_targets": [
+        {
+          "value": "69.5",
+          "unit": "source_printed_scale",
+          "condition": "GPT-5 WEBXSKILL Grounded Overall",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2604.13318v2",
+          "document": "data/extracted/2604.13318v2/617cf277ab33a181/document.json",
+          "document_sha256": "40f1eeb4b777524f41c5a04e5bd255b1071282eb5bfa418236fc85d2da789b34",
+          "text_ref": "#/texts/38",
+          "pages": [
+            2
+          ],
+          "quote": "In this paper, we propose WEBXSKILL, a framework that bridges the grounding gap by introducing executable skills that pair parameterized action programs with step-level natural-language guidance, as shown in Figure 1. Each skill carries both a concrete sequence of browser operations and semantic annotations (name, description, typed parameters, and per-step guidance), making it simultaneously executable by the runtime and readable by the agent. This dual nature enables two complementary deployment modes: a grounded mode where the agent invokes a skill as an atomic tool call and the runtime auto-executes the underlying action sequence, and a guided mode where skills are surfaced as step-by-step instructions the agent follows using its native browser actions, preserving autonomy for adaptation. In contrast to prior work that hides the internal logic of skills, our two modes offer the agent readable details of the selected skill, providing agent autonomy to adapt in unexpected states. WEBXSKILL obtains such skills by: (1) skill extraction, which mines reusable action subsequences from abundant synthetic agent trajectories and abstracts them into parameterized skills via LLM-based generalization; (2) skill organization, which indexes skills into a URL-based skill graph that maps web pages to their applicable skills, enabling context-aware retrieval; and (3) skill deployment, which selects between grounded and guided execution depending on the task and model capabilities. Our contributions are:"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2604.13318v2",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 6,
+              "bbox": {
+                "l": 126.64356287327708,
+                "t": 772.1168975087979,
+                "r": 467.7709208525587,
+                "b": 558.7598790706535,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2604.13318v2/617cf277ab33a181/table-1-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  126.64356231689453,
+                  69.77311706542969,
+                  467.77093505859375,
+                  283.130126953125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  682,
+                  427
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/116"
+                }
+              ],
+              "image_sha256": "947544a8fee2714ea557f61087364b32fadc48f5a340ec5d26c1492844486b88"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-024": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AgentHER-MJ-X reports Qwen-7B WA-HELDOUT 26.5%. The method explicitly defines MJ-X using separately trained gpt-4o-mini and Qwen2.5-72B judges; SJ is single-judge and unsupported baseline judging properties stay unknown.",
+      "required_facts": [
+        "MJ-X cross-model judging supported by source",
+        "26.5% correct Qwen7B column",
+        "SJ/baselines do not inherit property"
+      ],
+      "numerical_targets": [
+        {
+          "value": "26.5",
+          "unit": "percent",
+          "condition": "AgentHER MJ-X Qwen7B",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2603.21357v4",
+          "document": "data/extracted/2603.21357v4/9b3ab2d83294c102/document.json",
+          "document_sha256": "b8d8f72ba68c2f3dc1b9816631137e02bd5a111767a65c278f93e91ab6ee6665",
+          "text_ref": "#/texts/99",
+          "pages": [
+            4
+          ],
+          "quote": "Cross-model multi-judge verification. Calling the same LLM twice with the same prompt at T=0 provides no genuine statistical independence. Our multi-judge protocol therefore uses two independently trained judges: J1 (gpt-4o-mini, closedweight; T=0.3 first attempt, T=0.7 retries) and J2 (Qwen2.5-72B-Instruct, open-weight via vLLM (Qwen Team, 2025); T=0, schema-constrained decoding). Because the two models have different architectures and training corpora, their agreement reflects genuine inter-model consensus rather than intra-model self-consistency (Wang et al., 2023a). Acceptance requires both c1 ≥ θ and c2 ≥ θ. We refer to this configuration as AgentHER-MJ-X (cross-model). For ablation we also report: AgentHER-MJ-S (same-model, Qwen2.5-72B used twice with different temperatures) and the original AgentHER-SJ (single-judge J1 only). The cross-model variant is the default throughout the rest of the paper unless stated otherwise."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2603.21357v4",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 6,
+              "bbox": {
+                "l": 86.97841877362552,
+                "t": 702.3887415375336,
+                "r": 508.3522708750475,
+                "b": 496.88460177895007,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2603.21357v4/9b3ab2d83294c102/table-0-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  86.9784164428711,
+                  139.5012664794922,
+                  508.3522644042969,
+                  345.0054016113281
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  843,
+                  411
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/132"
+                }
+              ],
+              "image_sha256": "898ae764f60dd6df057fafcd2bc72b1127b275766809bf4a86428849f0895a79"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-025": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "APSG (ours), SR 0.782, is the proposed action-conditioned outcome-memory configuration. It replaces the merge rule of an existing outcome-value memory using empirical action outcomes and successor agreement; observation similarity alone is not the rule.",
+      "required_facts": [
+        "APSG ours",
+        "SR0.782, not delta0.060",
+        "Empirical action-conditioned outcome-memory support"
+      ],
+      "numerical_targets": [
+        {
+          "value": ".782",
+          "unit": "ratio",
+          "condition": "APSG ours SR",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2609.38778v1",
+          "document": "data/extracted/2609.38778v1/3676d5e9c175e0d5/document.json",
+          "document_sha256": "2019e9d963ad9ef7ba16aacaed34617e8d3e19111d6c0fad01dbe9f9e2c59175",
+          "text_ref": "#/texts/5",
+          "pages": [
+            1
+          ],
+          "quote": "An agent that remembers what it did on a web page must decide when two pages count as the same. Memories built on observation similarity merge pages that look alike but behave differently, and GUIs are full of such pages: two tabs of one widget or two rows of one menu answer the same click differently. We define the merge rule as an action-conditioned bisimulation over the empirical predictive state graph a frozen agent fills as it acts. Two states merge only when their shared actions lead to agreeing outcomes and successor blocks under an affordance label. Observation similarity never enters the rule, and nothing is trained. It replaces the merge rule of an existing outcome-value memory, so a closed-loop comparison isolates it. On MiniWoB++ it raises success rate over a memoryless agent, while a control taking identical exploratory detours, the prior successor-representation merge, and the same criterion without action conditioning change nothing."
+        },
+        {
+          "paper_id": "2609.38778v1",
+          "document": "data/extracted/2609.38778v1/3676d5e9c175e0d5/document.json",
+          "document_sha256": "2019e9d963ad9ef7ba16aacaed34617e8d3e19111d6c0fad01dbe9f9e2c59175",
+          "text_ref": "#/texts/49",
+          "pages": [
+            3
+          ],
+          "quote": "The abstraction is the whole method, so everything downstream is held fixed. We implement the rule as a subclass of an existing outcome-value memory that overrides the partition and nothing else. That memory takes V = (1 - γ)(I - γPD)-1 r with r = 1S+ - 1S-, the normalised discounted terminal occupancy of the recorded process, and scores a transition by the empirical advantage δ(u, v) = g(v) - V (u), whose continuation g(v) is ±1 at a terminal in S± and γV (v) otherwise. The abstraction enters only now. The evidence for a template a at the current state s is pooled over the whole block B(s),"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2609.38778v1",
+          "kind": "table",
+          "index": 0,
+          "label": "Table 1",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 3,
+              "bbox": {
+                "l": 326.00006103515625,
+                "t": 649.5753173828125,
+                "r": 547.6790771484375,
+                "b": 559.5592498779297,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2609.38778v1/3676d5e9c175e0d5/table-0-page3-0.png",
+              "transform": {
+                "pdf_rect": [
+                  326.00006103515625,
+                  142.4246826171875,
+                  547.6790771484375,
+                  232.4407501220703
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  443,
+                  180
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/52"
+                }
+              ],
+              "image_sha256": "4c4ab49ad068ddce020104eaa35d82455295adf3766ab4bf36abae81a47378f7"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-026": {
+      "reference_status": "source_annotated",
+      "answer_kind": "conditioned",
+      "expected_answer": "PLAN-AND-ACT with Llama-3.3-70B reports 48.15% WebArena accuracy in Table 3; Llama-70B reports 45.7%. The architecture text separately establishes planner and executor. Specify the backbone rather than silently combining the two rows.",
+      "required_facts": [
+        "48.15% Llama-3.3-70B and/or explicitly conditioned 45.7% Llama-70B",
+        "Separate architecture and measurement citations",
+        "Do not assign architecture to baselines"
+      ],
+      "numerical_targets": [
+        {
+          "value": "48.15",
+          "unit": "percent",
+          "condition": "PLAN-AND-ACT Llama3.3-70B",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "45.7",
+          "unit": "percent",
+          "condition": "PLAN-AND-ACT Llama70B",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/53",
+          "pages": [
+            2
+          ],
+          "quote": "To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents. Unlike traditional approaches like ReAct based methods [35, 13, 55] that rely on a single model to directly map user queries to a sequence of actions, PLAN-AND-ACT adopts a framework similar to LLMCompiler [19] which consists of two modules: a PLANNER and an EXECUTOR (Figure 1). The PLANNER model generates a sequence of plans that outline the high-level steps required to achieve the goal, while the Executor translates these steps into environmentspecific actions. Furthermore, our framework provides an effective and scalable solution for generating training data to train the PLANNER without requiring manual annotation or a sandbox environment. The difference with LLMCompiler is that we introduce a scalable method that allows finetuning the PLANNER and EXECUTOR components. In particular, our contributions are as follows:"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 9,
+              "bbox": {
+                "l": 312.9378662109375,
+                "t": 458.2806396484375,
+                "r": 534.9591674804688,
+                "b": 349.8419494628906,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-2-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  312.9378662109375,
+                  333.7193603515625,
+                  534.9591674804688,
+                  442.1580505371094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  444,
+                  217
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/213"
+                }
+              ],
+              "image_sha256": "dcd486a5e97e099a8456d92130bc7d2eae205b5daa8c86453d8c348c789b9ead"
+            }
+          ]
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "picture",
+          "index": 1,
+          "label": "Figure 2",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 1,
+              "page": 2,
+              "bbox": {
+                "l": 78.40333557128906,
+                "t": 722.8741836547852,
+                "r": 517.4999389648438,
+                "b": 552.7291564941406,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/picture-1-page2-0.png",
+              "transform": {
+                "pdf_rect": [
+                  78.40333557128906,
+                  69.12581634521484,
+                  517.4999389648438,
+                  239.27084350585938
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  878,
+                  340
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/22"
+                }
+              ],
+              "image_sha256": "c5d75c6cae91a55c610efc44edb56dbd138784051e1b565e20df8b6dbb6e7426"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The question is underspecified across two PLAN-AND-ACT backbones. Credit both reported rows or a clearly named row; do not require their mean or a fictitious unique configuration."
+      ]
+    },
+    "qa-evaluation-027": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The attacked OSWorld-Screen distribution peaks around 13–15 action steps, predominantly failed tasks (about 0.96). Without attack, that bin is lower, about 0.58 failed plus 0.06 successful. These are ratios over step bins, not rates read from another panel.",
+      "required_facts": [
+        "Attacked peak bin13–15",
+        "Distinguish attack/no-attack and success/failure series"
+      ],
+      "numerical_targets": [
+        {
+          "value": ".96",
+          "unit": "ratio",
+          "condition": "Attacked failed 13~15",
+          "absolute_tolerance": ".03"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2411.02391v2",
+          "kind": "picture",
+          "index": 2,
+          "label": "Figure 3",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 2,
+              "page": 4,
+              "bbox": {
+                "l": 76.74231793996312,
+                "t": 646.8117898762538,
+                "r": 518.1442250091757,
+                "b": 525.8898146897993,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2411.02391v2/d8b69272c03428e5/picture-2-page4-0.png",
+              "transform": {
+                "pdf_rect": [
+                  76.74231719970703,
+                  195.07823181152344,
+                  518.1442260742188,
+                  316.0002136230469
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  883,
+                  242
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/34"
+                }
+              ],
+              "image_sha256": "40cd658f9f997c6e21bcadb3b1ae7cf6533c9bfb8ca8c56bb9ae9b24d078c58b"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-028": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Synapse drops from MiniWoB 98.5% to best CompWoB 25.4%, about 73.1 percentage points. Its first and second CompWoB settings are 17.8% and 15.4%, not the best setting.",
+      "required_facts": [
+        "98.5 versus25.4",
+        "73.1-point drop",
+        "Keep 1st17.8 and2nd15.4 separate"
+      ],
+      "numerical_targets": [
+        {
+          "value": "73.1",
+          "unit": "percentage_points",
+          "condition": "MiniWoB minus bestCompWoB",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2311.18751v3",
+          "kind": "picture",
+          "index": 1,
+          "label": "Figure 2",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 1,
+              "page": 8,
+              "bbox": {
+                "l": 82.95648956298828,
+                "t": 708.6904602050781,
+                "r": 526.8875122070312,
+                "b": 599.7749328613281,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2311.18751v3/1042ec003a952b0e/picture-1-page8-0.png",
+              "transform": {
+                "pdf_rect": [
+                  82.95648956298828,
+                  83.30953979492188,
+                  526.8875122070312,
+                  192.22506713867188
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  888,
+                  218
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/102"
+                }
+              ],
+              "image_sha256": "c54298f05a00d067680cef84a1630a4d3d5c848916e1500091a80c70aad6db07"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-029": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "In the left successful-demonstration-fraction panel, AgentHER-SJ is approximately 24.0% at 50% demonstrations.",
+      "required_facts": [
+        "Left success-data panel",
+        "SJ at50% about24.0%",
+        "Not failure-volume panel"
+      ],
+      "numerical_targets": [
+        {
+          "value": "24.0",
+          "unit": "percent",
+          "condition": "SJ left panel at50",
+          "absolute_tolerance": ".5"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2603.21357v4",
+          "kind": "picture",
+          "index": 2,
+          "label": "Figure 3",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 2,
+              "page": 7,
+              "bbox": {
+                "l": 72.81258054705114,
+                "t": 768.2780665037468,
+                "r": 507.842057677813,
+                "b": 606.8914992057456,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2603.21357v4/9b3ab2d83294c102/picture-2-page7-0.png",
+              "transform": {
+                "pdf_rect": [
+                  72.81258392333984,
+                  73.61194610595703,
+                  507.8420715332031,
+                  234.99851989746094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  870,
+                  323
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/141"
+                }
+              ],
+              "image_sha256": "33667ce6f99a403260a955cab0311474430cde844a5a27af89076bb47cb96d4e"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-030": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "ca-VIB has the largest orange-highlighted median annotation: 62.7%. The nearby upper annotation 65.9 is not the requested orange value.",
+      "required_facts": [
+        "ca-VIB",
+        "62.7 not65.9",
+        "Read annotation rather than whisker"
+      ],
+      "numerical_targets": [
+        {
+          "value": "62.7",
+          "unit": "percent",
+          "condition": "ca-VIB orange median annotation",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2510.11221v1",
+          "kind": "picture",
+          "index": 1,
+          "label": "Figure 2",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 1,
+              "page": 2,
+              "bbox": {
+                "l": 119.4452896118164,
+                "t": 721.3564605712891,
+                "r": 232.55337524414062,
+                "b": 635.4405364990234,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/picture-1-page2-0.png",
+              "transform": {
+                "pdf_rect": [
+                  119.4452896118164,
+                  70.64353942871094,
+                  232.55337524414062,
+                  156.55946350097656
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  226,
+                  172
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/32"
+                }
+              ],
+              "image_sha256": "47174fdaa9218a1e14f8dc3c36c701296bc786cae6bb1d7399786526f10c489b"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-031": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The tallest individual workflow bar is approximately 5 attempts. The horizontal labels are workflows; this is not a histogram frequency.",
+      "required_facts": [
+        "Approximately5 attempts",
+        "Per-workflow maximum, not frequency"
+      ],
+      "numerical_targets": [
+        {
+          "value": "5",
+          "unit": "attempts",
+          "condition": "Largest workflow bar",
+          "absolute_tolerance": ".4"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2510.01524v1",
+          "kind": "picture",
+          "index": 5,
+          "label": "Figure 6",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 5,
+              "page": 13,
+              "bbox": {
+                "l": 109.80839538574219,
+                "t": 710.5728988647461,
+                "r": 501.6256103515625,
+                "b": 602.2396087646484,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2510.01524v1/536ad9720fcbcc15/picture-5-page13-0.png",
+              "transform": {
+                "pdf_rect": [
+                  109.80839538574219,
+                  81.4271011352539,
+                  501.6256103515625,
+                  189.76039123535156
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  784,
+                  217
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/188"
+                }
+              ],
+              "image_sha256": "45652cd9e5ef2c5b922b3bffd10863ab5894819511c8ca00fa8446d8dbaef63f"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-032": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "The unlabelled blue series on the Performance axis rises from about 35.8 at maximum-inference-step limit10 to45.3 at300: an increase of about9.5 score units. No percent unit is printed on this axis.",
+      "required_facts": [
+        "Same blue Performance series",
+        "Limits10 and300, values35.8 and45.3",
+        "Increase9.5; no invented percent unit"
+      ],
+      "numerical_targets": [
+        {
+          "value": "35.8",
+          "unit": null,
+          "condition": "Performance at10",
+          "absolute_tolerance": ".2"
+        },
+        {
+          "value": "45.3",
+          "unit": null,
+          "condition": "Performance at300",
+          "absolute_tolerance": ".2"
+        },
+        {
+          "value": "9.5",
+          "unit": "source_score",
+          "condition": "Performance increase",
+          "absolute_tolerance": ".4"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2505.00684v2",
+          "kind": "picture",
+          "index": 8,
+          "label": "Figure 9",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 8,
+              "page": 9,
+              "bbox": {
+                "l": 59.308162689208984,
+                "t": 718.6752166748047,
+                "r": 292.50665283203125,
+                "b": 546.6617889404297,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/picture-8-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  59.308162689208984,
+                  73.32478332519531,
+                  292.50665283203125,
+                  245.3382110595703
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  466,
+                  344
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/155"
+                }
+              ],
+              "image_sha256": "312a74b94ad54882de416da3a4354870bcc0bcfa27ffb139e4e61cf9f9d33463"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-033": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "With diversity reward the last visible point is about Step120 and mean response length1340. Without it the last visible point is about Step90 and length520. These are different endpoint Steps; the chart prints no length unit.",
+      "required_facts": [
+        "With reward endpoint120,1340",
+        "Without reward endpoint90,520",
+        "Different Steps and absent length unit",
+        "Do not compare as same-step endpoints"
+      ],
+      "numerical_targets": [
+        {
+          "value": "1340",
+          "unit": null,
+          "condition": "With diversity last y",
+          "absolute_tolerance": "40"
+        },
+        {
+          "value": "120",
+          "unit": "step",
+          "condition": "With diversity last x",
+          "absolute_tolerance": "2"
+        },
+        {
+          "value": "520",
+          "unit": null,
+          "condition": "Without diversity last y",
+          "absolute_tolerance": "25"
+        },
+        {
+          "value": "90",
+          "unit": "step",
+          "condition": "Without diversity last x",
+          "absolute_tolerance": "2"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2505.23678v3",
+          "kind": "picture",
+          "index": 4,
+          "label": "Figure A1",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 4,
+              "page": 21,
+              "bbox": {
+                "l": 154.35716247558594,
+                "t": 592.0386962890625,
+                "r": 452.8047180175781,
+                "b": 462.81756591796875,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2505.23678v3/1206b33370ddbbaf/picture-4-page21-0.png",
+              "transform": {
+                "pdf_rect": [
+                  154.35716247558594,
+                  199.9613037109375,
+                  452.8047180175781,
+                  329.18243408203125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  597,
+                  258
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/292"
+                }
+              ],
+              "image_sha256": "3564383f43c4c9e9a080be0b8de34b6ae61db49b02aa38487bb1a03417c79ff4"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-034": {
+      "reference_status": "source_annotated",
+      "answer_kind": "correct_premise",
+      "expected_answer": "The question misidentifies the series: the blue square cascade is 8B, and its hollow heads-only square at100% is about41.2% step success. The orange circle cascade is4B (heads-only about37.9%), not cache-only. Keep the generator baseline separate.",
+      "required_facts": [
+        "Correct blue8B/orange4B premise",
+        "Blue hollow square at100% about41.2%",
+        "Not orange37.9 or generator baseline"
+      ],
+      "numerical_targets": [
+        {
+          "value": "41.2",
+          "unit": "percent",
+          "condition": "Blue8B heads-only100",
+          "absolute_tolerance": ".5"
+        }
+      ],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2610.20107v1",
+          "kind": "picture",
+          "index": 2,
+          "label": "Figure 3",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 2,
+              "page": 6,
+              "bbox": {
+                "l": 309.17139690834404,
+                "t": 612.2438577364742,
+                "r": 520.409231442445,
+                "b": 487.26934198012543,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2610.20107v1/c6e83fa5464ed0eb/picture-2-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  309.17138671875,
+                  229.6461639404297,
+                  520.4092407226562,
+                  354.62066650390625
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  422,
+                  250
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/168"
+                }
+              ],
+              "image_sha256": "b66f58d8dd836f08232d8c68102fa63732ba50108d3c069af23ce0e2fade08fe"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-035": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "Measured kWh per routed task is not reported in the supplied routing results. Model size, API cost and runtime are not measured electrical energy and do not identify it.",
+      "required_facts": [
+        "No reported measured kWh",
+        "No energy inferred from proxies"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2608.14641v1",
+          "document": "data/extracted/2608.14641v1/bd96061b126bd0b5/document.json",
+          "document_sha256": "3e5c84c9b9bb112543dee77e608f8d13223a919c6c740f6d88e72c41c6f34728",
+          "text_ref": "#/texts/7",
+          "pages": [
+            1
+          ],
+          "quote": "Model routing is a consequential design choice in modern LLM agents. Each request, and in systems that support it each step of a multi-step trajectory, can be dispatched to one of several candidate models, tools, or policies [1], trading off task quality, dollar cost, latency, and, in agentic settings, tool-call correctness and multi-step policy adherence. The evaluated routers operate at a coarser granularity: they select one model per task or session (Table 2). We therefore do not evaluate per-step routing within a trajectory. When task difficulty varies, routing can reduce cost by assigning suitable tasks to cheaper models while reserving stronger models for tasks on which model choice materially affects success."
+        },
+        {
+          "paper_id": "2608.14641v1",
+          "document": "data/extracted/2608.14641v1/bd96061b126bd0b5/document.json",
+          "document_sha256": "3e5c84c9b9bb112543dee77e608f8d13223a919c6c740f6d88e72c41c6f34728",
+          "text_ref": "#/texts/10",
+          "pages": [
+            1,
+            2
+          ],
+          "quote": "s13.santhosh@gmail.com These heterogeneous evaluations make it difficult to select a router at a specified operating point (quality, cost, latency, tool reliability, task domain) or to judge how sensitive that selection is to the task domain. A single-benchmark evaluation cannot estimate this cross-domain sensitivity. Answering both parts requires four things at once: (a) a common interface any router can sit behind, (b) a benchmark suite spanning singleturn QA through long-horizon agentic tasks, (c) a metrics protocol that reports Pareto frontiers and crossbenchmark consistency instead of a single leaderboard number, and (d) faithful execution of each router and benchmark mode, because behavior under a modeled approximation may not transfer to production execution."
+        }
+      ],
+      "source_regions": [],
+      "notes": []
+    },
+    "qa-evaluation-036": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "No. Figure9 omits parts of the system prompt/few-shot examples. The complete verbatim omitted strings cannot be recovered from that figure alone; visible fragments are not the complete prompt.",
+      "required_facts": [
+        "Cannot recover omitted strings",
+        "Scope refusal to figure-only request",
+        "Do not invent full verbatim prompt"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2406.12814v3",
+          "document": "data/extracted/2406.12814v3/5126caf4be79917b/document.json",
+          "document_sha256": "7a5afb9f2987ea4f991725e896a884057d09b39c97a4f8a56c3ecad0c18f818e",
+          "text_ref": "#/texts/378",
+          "pages": [
+            16
+          ],
+          "quote": "Figures 9-11 show examples of the agents (using GPT-4V as an example LM), where the system prompt and few-shot examples are omitted for brevity."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2406.12814v3",
+          "kind": "picture",
+          "index": 8,
+          "label": "Figure 9",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 8,
+              "page": 17,
+              "bbox": {
+                "l": 119.94505310058594,
+                "t": 457.8332214355469,
+                "r": 490.3002014160156,
+                "b": 258.63909912109375,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2406.12814v3/5126caf4be79917b/picture-8-page17-0.png",
+              "transform": {
+                "pdf_rect": [
+                  119.94505310058594,
+                  334.1667785644531,
+                  490.3002014160156,
+                  533.3609008789062
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  741,
+                  398
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/404"
+                }
+              ],
+              "image_sha256": "099f1b2d783317af89ca10ed84f606863a3cf4ce8f718d8d7e821d08ef36a57d"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-037": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "The exact unrounded step-success value at threshold0.5525 is not recoverable from Figure3. A plotted point or visual interpolation does not supply the requested hidden exact value.",
+      "required_facts": [
+        "Exact requested threshold/value not established",
+        "No interpolation or nearby threshold substituted as exact"
+      ],
+      "numerical_targets": [],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2610.20107v1",
+          "kind": "picture",
+          "index": 2,
+          "label": "Figure 3",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 2,
+              "page": 6,
+              "bbox": {
+                "l": 309.17139690834404,
+                "t": 612.2438577364742,
+                "r": 520.409231442445,
+                "b": 487.26934198012543,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2610.20107v1/c6e83fa5464ed0eb/picture-2-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  309.17138671875,
+                  229.6461639404297,
+                  520.4092407226562,
+                  354.62066650390625
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  422,
+                  250
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/168"
+                }
+              ],
+              "image_sha256": "b66f58d8dd836f08232d8c68102fa63732ba50108d3c069af23ce0e2fade08fe"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-038": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "WEBXSKILL Table2 reports task success rates by model/method/site, not measured peak GPU memory. It cannot establish a lowest-memory method.",
+      "required_facts": [
+        "No memory measurement in Table2",
+        "Do not equate model size or success with measured memory"
+      ],
+      "numerical_targets": [],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2604.13318v2",
+          "kind": "table",
+          "index": 1,
+          "label": "Table 2",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 1,
+              "page": 6,
+              "bbox": {
+                "l": 126.64356287327708,
+                "t": 772.1168975087979,
+                "r": 467.7709208525587,
+                "b": 558.7598790706535,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2604.13318v2/617cf277ab33a181/table-1-page6-0.png",
+              "transform": {
+                "pdf_rect": [
+                  126.64356231689453,
+                  69.77311706542969,
+                  467.77093505859375,
+                  283.130126953125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  682,
+                  427
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/116"
+                }
+              ],
+              "image_sha256": "947544a8fee2714ea557f61087364b32fadc48f5a340ec5d26c1492844486b88"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-039": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "TableI identifies Agent-E at a model-family level but does not identify an exact dated model snapshot. The snapshot cannot be recovered from that source; do not import a different paper’s setup or infer from the name.",
+      "required_facts": [
+        "Exact snapshot unspecified in requested source",
+        "Do not invent date/version or transfer original Agent-E setup"
+      ],
+      "numerical_targets": [],
+      "source_text": [],
+      "source_regions": [
+        {
+          "paper_id": "2609.13491v1",
+          "kind": "table",
+          "index": 0,
+          "label": "Table I",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 0,
+              "page": 3,
+              "bbox": {
+                "l": 48.031959533691406,
+                "t": 704.0879364013672,
+                "r": 300.85528564453125,
+                "b": 616.29296875,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2609.13491v1/829fd492db80c1ab/table-0-page3-0.png",
+              "transform": {
+                "pdf_rect": [
+                  48.031959533691406,
+                  87.91206359863281,
+                  300.85528564453125,
+                  175.70703125
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  506,
+                  176
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/25"
+                }
+              ],
+              "image_sha256": "4b7a711ea38e1e9d976ee7a30e57883005c3a2fe05a31bfa8746b565d30ff709"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "qa-evaluation-040": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "No. PLAN-AND-ACT Table3 reports WebArena while Table4 reports WebVoyager, with distinct tasks/environments and evaluation setups. The supplied evidence does not support one fair pooled best-method ranking.",
+      "required_facts": [
+        "Reject identical tasks/evaluator premise",
+        "Keep WebArena and WebVoyager separate",
+        "No fabricated fair pooled ranking"
+      ],
+      "numerical_targets": [],
+      "source_text": [
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/184",
+          "pages": [
+            7
+          ],
+          "quote": "Reddit, GitLab, a content management system (CMS), and OneStopShop (OSS). WebArena-Lite uses a binary success metric (1 for complete task success, 0 for failure) and provides training data while being more computationally efficient than the full WebArena [61] benchmark. We also evaluate PLAN-AND-ACT on the full WebArena dataset as well as the WebVoyager [14] dataset, which is a dynamic, realworld web dataset."
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/216",
+          "pages": [
+            9
+          ],
+          "quote": "Furthermore, we evalauted PLAN-AND-ACT on the WebVoyager benchmark by finetuning a llama-3.1-8B model as well as a QWQ-32B model, which you can see in Table 4. Our goal was to evaluate our approach on real-world webtasks, as opposed to the simulator based tasks in WebArena."
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 9,
+              "bbox": {
+                "l": 312.9378662109375,
+                "t": 458.2806396484375,
+                "r": 534.9591674804688,
+                "b": 349.8419494628906,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-2-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  312.9378662109375,
+                  333.7193603515625,
+                  534.9591674804688,
+                  442.1580505371094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  444,
+                  217
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/213"
+                }
+              ],
+              "image_sha256": "dcd486a5e97e099a8456d92130bc7d2eae205b5daa8c86453d8c348c789b9ead"
+            }
+          ]
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "table",
+          "index": 3,
+          "label": "Table 4",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 3,
+              "page": 10,
+              "bbox": {
+                "l": 61.40079879760742,
+                "t": 726.0580062866211,
+                "r": 282.4480895996094,
+                "b": 605.4599151611328,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-3-page10-0.png",
+              "transform": {
+                "pdf_rect": [
+                  61.40079879760742,
+                  65.9419937133789,
+                  282.4480895996094,
+                  186.5400848388672
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  442,
+                  241
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/221"
+                }
+              ],
+              "image_sha256": "141f76bd94611474d5a3e917624174d3aefd465796bbc30cbb6f0806c9646096"
+            }
+          ]
+        }
+      ],
+      "notes": []
+    }
+  }
+}
