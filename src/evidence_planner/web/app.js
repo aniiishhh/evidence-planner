@@ -1011,7 +1011,7 @@ function renderAnswer(r) {
     : "Structured query execution";
   let title, description;
   if (state.applied.kind === "semantic") {
-    title = `${r.evidence.length} relevant passages found`;
+    title = `${r.evidence.length} matching passages`;
     description =
       "Ranked by text similarity; scientific claims are unverified.";
   } else if (q.operation === "difference") {
@@ -1041,7 +1041,9 @@ function renderAnswer(r) {
     description = `Calculated over stored qualifying claims in ${state.applied.group.scope_label || state.applied.group.title || state.applied.group.scope_id}.`;
   } else if (r.evidence.length) {
     const first = r.evidence[0];
-    title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${unitLabel(first.observation.unit)}`;
+    title = r.evidence.length === 1
+      ? `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${unitLabel(first.observation.unit)}`
+      : `${r.evidence.length} results · ${q.direction === "higher" ? "highest" : "lowest"} first`;
     description = `${q.direction === "higher" ? "Highest" : "Lowest"} qualifying value. ${state.applied.dataset === "mock" ? "Synthetic study." : "Within-source ranking; cross-paper comparability is unverified."}${state.applied.kind === "hybrid" && r.query.distinct_configurations ? " One result per configuration." : ""}`;
   } else {
     title = "No matching claims found";
