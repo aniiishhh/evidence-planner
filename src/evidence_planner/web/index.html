@@ -27,12 +27,8 @@
     <main>
       <div class="intro">
         <div>
-          <p class="eyebrow">RocksDB + FAISS</p>
-          <h1>Ask the evidence.</h1>
-          <p>
-            Start with a question. Follow the answer through every planner
-            decision.
-          </p>
+          <h1>Search the papers</h1>
+          <p>Compare results, find methods, and inspect the sources.</p>
         </div>
         <p class="corpus-note" id="corpus-note">Loading indexed generations…</p>
       </div>
@@ -40,7 +36,7 @@
         <form id="language-form">
           <fieldset id="natural-controls" disabled>
             <label id="question-label" for="natural-question"
-              >What would you like to know?</label
+              >Your question</label
             >
             <textarea
               id="natural-question"
@@ -50,13 +46,7 @@
               placeholder="Which agents have the highest success rate in the WebArena paper?"
             ></textarea>
             <div class="composer-actions">
-              <p class="help">
-                Ask in your own words. The engine chooses the query type.<span
-                  class="keyboard-hint"
-                >
-                  ⌘ / Ctrl + Enter to run</span
-                >
-              </p>
+              <p class="help keyboard-hint">⌘ / Ctrl + Enter to run</p>
               <button id="ask" class="primary" type="submit">
                 Ask question <span aria-hidden="true">→</span>
               </button>
@@ -103,10 +93,7 @@
         <div id="scope-choices"></div>
       </div>
       <details class="advanced-query" id="advanced-query">
-        <summary>
-          Advanced query controls
-          <span>Optional: inspect or edit the structured query</span>
-        </summary>
+        <summary>Query settings</summary>
         <div class="tabs" role="tablist" aria-label="Query type">
           <button
             id="tab-numerical"
@@ -194,8 +181,7 @@
               <div id="semantic-controls" hidden>
                 <label for="question">Find passages about</label
                 ><textarea id="question" rows="4" maxlength="4000">
-Which browser agents use hierarchical planning and reusable skills?</textarea
-                >
+Which browser agents use hierarchical planning and reusable skills?</textarea>
                 <p class="help">
                   Voyager embeds your question on search. Changing filters
                   reuses that vector.
@@ -299,20 +285,7 @@ Which browser agents use hierarchical planning and reusable skills?</textarea
             <div></div>
             <div></div>
           </div>
-          <div id="welcome" class="welcome">
-            <h2>Your question starts the experiment.</h2>
-            <p>
-              Ask about results, explore the papers, or combine a performance
-              question with a method’s capabilities. Select an example to see
-              the real engine execute.
-            </p>
-            <div class="welcome-flow" aria-label="Query lifecycle">
-              <span>Understand the question</span
-              ><span aria-hidden="true">→</span><span>Choose a plan</span
-              ><span aria-hidden="true">→</span
-              ><span>Inspect the evidence</span>
-            </div>
-          </div>
+          <div id="welcome" hidden></div>
           <div id="results" hidden>
             <section class="answer-overview" aria-labelledby="answer-title">
               <a class="edit-question" href="#natural-question"
@@ -321,99 +294,173 @@ Which browser agents use hierarchical planning and reusable skills?</textarea
               <p id="applied-question" class="help"></p>
               <h2 id="answer-title" tabindex="-1"></h2>
               <p id="answer-description"></p>
-              <div id="interpretation-note" class="help"></div>
-            </section>
-            <section class="decision" aria-labelledby="decision-title">
-              <div class="section-heading">
-                <div>
-                  <p class="eyebrow" id="query-context"></p>
-                  <h2 id="decision-title"></h2>
-                </div>
-                <span class="tag" id="exactness"></span>
+              <div class="answer-meta">
+                <span id="result-contract" class="tag"></span>
+                <button
+                  id="plan-shortcut"
+                  type="button"
+                  class="text-button"
+                  aria-controls="planner-panel"
+                ></button>
               </div>
-              <p id="decision-reason"></p>
-              <ol
-                id="pipeline"
-                class="pipeline"
-                aria-label="Selected operator pipeline"
-              ></ol>
-              <div id="timing" class="timing"></div>
-              <p id="coverage-note" class="help"></p>
-              <p id="embedding-note" class="help" hidden></p>
             </section>
-            <section class="comparison" aria-labelledby="comparison-title">
-              <div class="section-heading">
-                <h2 id="comparison-title">Estimate meets execution</h2>
-                <div class="legend">
-                  <span><i class="estimate-key"></i> Estimated</span
-                  ><span><i class="actual-key"></i> Observed</span>
-                </div>
-              </div>
-              <p id="comparison-note" class="help"></p>
-              <div id="cost-chart" class="cost-chart"></div>
-              <p id="winner-note" class="insight"></p>
-              <details class="work-details">
-                <summary>Inspect actual operator work</summary>
-                <div id="work-table" class="table-scroll"></div>
-                <p class="help">
-                  Bytes count returned payloads, not physical disk I/O. ANN
-                  distance comparisons are not instrumented; zero does not mean
-                  no distance work.
-                </p>
-              </details>
-            </section>
-            <section id="distribution" aria-labelledby="distribution-title">
-              <div class="section-heading">
-                <h2 id="distribution-title">Where do the matches sit?</h2>
-                <span class="tag">Stored statistics</span>
-              </div>
-              <p id="histogram-description" class="help"></p>
-              <div id="histogram"></div>
-              <div class="axis-labels">
-                <span>Highest scores</span><span>Lowest scores</span>
-              </div>
-              <p id="distribution-lesson" class="help"></p>
-            </section>
-            <section class="evidence-section" aria-labelledby="evidence-title">
-              <div class="section-heading">
-                <h2 id="evidence-title">Follow the evidence</h2>
-                <span id="result-count" class="tag"></span>
-              </div>
-              <p id="evidence-note" class="help"></p>
-              <div id="evidence"></div>
-            </section>
-            <details class="diagnostics">
-              <summary>Inspect typed query & EXPLAIN</summary>
-              <button type="button" id="download" class="secondary">
-                Download this execution
+            <div
+              class="result-tabs"
+              role="tablist"
+              aria-label="Explore this result"
+            >
+              <button
+                id="result-tab-answer"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="answer-panel"
+                data-result-view="answer"
+              >
+                Results
               </button>
-              <pre id="raw"></pre>
-            </details>
+              <button
+                id="result-tab-planner"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="planner-panel"
+                tabindex="-1"
+                data-result-view="planner"
+              >
+                Planner
+              </button>
+              <button
+                id="result-tab-query"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="query-panel"
+                tabindex="-1"
+                data-result-view="query"
+              >
+                Query details
+              </button>
+            </div>
+            <div
+              id="planner-panel"
+              class="result-panel planner-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-planner"
+              tabindex="0"
+              hidden
+            >
+              <section class="decision" aria-labelledby="decision-title">
+                <div class="section-heading">
+                  <div>
+                    <p class="eyebrow" id="query-context"></p>
+                    <h2 id="decision-title"></h2>
+                  </div>
+                  <span class="tag" id="exactness"></span>
+                </div>
+                <p id="decision-reason"></p>
+                <ol
+                  id="pipeline"
+                  class="pipeline"
+                  aria-label="Selected operator pipeline"
+                ></ol>
+                <div id="timing" class="timing"></div>
+                <p id="coverage-note" class="help"></p>
+                <p id="embedding-note" class="help" hidden></p>
+              </section>
+              <section class="comparison" aria-labelledby="comparison-title">
+                <div class="section-heading">
+                  <h2 id="comparison-title">Plan costs</h2>
+                  <div class="legend">
+                    <span><i class="estimate-key"></i> Estimated</span
+                    ><span><i class="actual-key"></i> Observed</span>
+                  </div>
+                </div>
+                <p id="comparison-note" class="help"></p>
+                <div id="cost-chart" class="cost-chart"></div>
+                <p id="winner-note" class="insight"></p>
+                <details class="work-details">
+                  <summary>Operator counters</summary>
+                  <div id="work-table" class="table-scroll"></div>
+                  <p class="help">
+                    Bytes count returned payloads, not physical disk I/O. ANN
+                    distance comparisons are not instrumented; zero does not
+                    mean no distance work.
+                  </p>
+                </details>
+              </section>
+              <section id="distribution" aria-labelledby="distribution-title">
+                <div class="section-heading">
+                  <h2 id="distribution-title">Match distribution</h2>
+                  <span class="tag">Stored statistics</span>
+                </div>
+                <p id="histogram-description" class="help"></p>
+                <div id="histogram"></div>
+                <div class="axis-labels">
+                  <span>Highest scores</span><span>Lowest scores</span>
+                </div>
+                <p id="distribution-lesson" class="help"></p>
+              </section>
+            </div>
+            <div
+              id="answer-panel"
+              class="result-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-answer"
+              tabindex="0"
+            >
+              <section
+                class="evidence-section"
+                aria-labelledby="evidence-title"
+              >
+                <div class="section-heading">
+                  <h2 id="evidence-title">Source results</h2>
+                  <span id="result-count" class="tag"></span>
+                </div>
+                <p id="evidence-note" class="help"></p>
+                <div id="evidence"></div>
+              </section>
+            </div>
+            <div
+              id="query-panel"
+              class="result-panel"
+              role="tabpanel"
+              aria-labelledby="result-tab-query"
+              tabindex="0"
+              hidden
+            >
+              <section
+                class="diagnostics"
+                aria-label="Typed query and execution diagnostics"
+              >
+                <h2>Query &amp; EXPLAIN</h2>
+                <div id="interpretation-note" class="help"></div>
+                <button type="button" id="download" class="secondary">
+                  Download execution JSON
+                </button>
+                <pre id="raw"></pre>
+              </section>
+            </div>
           </div>
         </div>
       </div>
       <section class="plan-library" aria-labelledby="library-title">
-        <div>
-          <h2 id="library-title">
-            Twelve plan families. Different kinds of work.
-          </h2>
-          <p>
-            Exactness limits which plans are eligible. A calibrated cost model
-            chooses among the valid alternatives.
-          </p>
-        </div>
         <details>
-          <summary>Explore the plan library</summary>
+          <summary id="library-title">Plan reference</summary>
           <div id="plan-library"></div>
         </details>
       </section>
       <footer>
-        <p>
-          Local development experiment. Mock observations are controlled
-          synthetic data. Real-paper extraction quality and experimental
-          comparability are separate from execution correctness.
-        </p>
-        <p id="footer-detail">Loading corpus details…</p>
+        <span>CSE 510 · RocksDB + FAISS</span>
+        <details class="data-details">
+          <summary>About the data</summary>
+          <p>
+            Real-paper extractions and synthetic studies are separate. Exact
+            execution does not establish extraction accuracy or cross-paper
+            comparability.
+          </p>
+          <p id="footer-detail">Loading corpus details…</p>
+        </details>
       </footer>
     </main>
   </body>

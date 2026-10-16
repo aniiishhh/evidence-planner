@@ -29,6 +29,8 @@ No additional visual reference constraints were requested. Avoid an opaque wall 
 - Compare estimates with real execution, including cases where the chosen plan loses.
 - Keep exactness, extraction reliability and source comparability distinct.
 - Make source evidence and frozen predicate provenance easy to inspect.
+- Keep the default result compact. Separate Results, Planner and Query details with keyboard-operable tabs; place the selected-plan shortcut beside the answer.
+- Avoid repeated onboarding copy, promotional headings and exposed implementation IDs. Keep detailed work counters and provenance available on demand.
 
 ## Accessibility & Inclusion
 

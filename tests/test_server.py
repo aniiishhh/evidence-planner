@@ -75,7 +75,7 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
                     ).status_code
                     == 400
                 )
-                assert "What would you like to know?" in client.get("/").text
+                assert 'id="natural-question"' in client.get("/").text
                 maximum = client.post(
                     "/api/run",
                     json={
