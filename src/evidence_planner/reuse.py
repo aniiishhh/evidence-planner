@@ -28,10 +28,89 @@ def available(store, query, plan):
     if plan not in store.reuse_kinds:
         return False
     if plan == "P11":
-        return query.operation == "aggregate" and store.db.get(key(store, query, "summary")) is not None
+        return query.operation == "aggregate" and _probe(store, key(store, query, "summary")) is not None
     if plan == "P12":
-        return store.db.get(key(store, query, "query-cache")) is not None
+        return _probe(store, key(store, query, "query-cache")) is not None
     return False
+
+
+def _probe(store, target):
+    probes = getattr(store, "_reuse_probes", None)
+    if probes is None:
+        return store.db.get(target)
+    if target not in probes:
+        probes[target] = store.db.get(target)
+    return probes[target]
+
+
+def materialize_rollup(store, query, *, children):
+    """Combine complete, disjoint nonnullable agent_kind partitions safely."""
+    from .models import Query
+
+    started = perf_counter()
+    children = list(children)
+    if query.operation != "aggregate" or "agent_kind" in query.filters:
+        raise ValueError("Rollup requires an aggregate parent without an agent_kind filter")
+    store.validate(query)
+    target = key(store, query, "summary")
+    if store.db.get(target) is not None:
+        raise FileExistsError("Summary already exists for this generation and policy")
+    domain = set(store.stats[store.group(query)]["counts"]["agent_kind"])
+    partitions, parts, work = [], [], Work()
+    for child in children:
+        child = Query.model_validate(child.model_dump())
+        value = child.filters.get("agent_kind")
+        expected = query.model_copy(update={"filters": {**query.filters, "agent_kind": value}})
+        if value not in domain or key(store, child, "summary") != key(store, expected, "summary"):
+            raise ValueError("Rollup child does not match parent generation/scope/filter policy")
+        if value in partitions:
+            raise ValueError("Rollup partitions must be disjoint")
+        raw = store.db.get(key(store, child, "summary"))
+        if raw is None:
+            raise ValueError("Rollup requires complete stored child summaries")
+        entry = json.loads(raw)
+        if not entry["complete_over_generation"]:
+            raise ValueError("Incomplete rollup child")
+        partitions.append(value)
+        parts.append(entry)
+        work.fetches += 1
+        work.seeks += 1
+        work.bytes_read += len(raw)
+    if set(partitions) != domain:
+        raise ValueError("Rollup partitions do not cover the complete generation domain")
+    count = sum(p["statistics"]["count"] for p in parts)
+    total = math.fsum(p["statistics"]["sum"] for p in parts)
+    extrema = {}
+    for operation in ("min", "max"):
+        candidates = [
+            (
+                p["statistics"][operation] * (1 if operation == "min" else -1),
+                p["extremum_witnesses"][operation][0],
+            )
+            for p in parts
+            if p["statistics"]["count"]
+        ]
+        extrema[operation] = min(candidates) if candidates else None
+    summary = {
+        "statistics": {
+            "count": count,
+            "sum": total,
+            "mean": total / count if count else None,
+            "min": extrema["min"][0] if extrema["min"] else None,
+            "max": -extrema["max"][0] if extrema["max"] else None,
+        },
+        "extremum_witnesses": {op: [v[1]] if v else [] for op, v in extrema.items()},
+        "population_ms": (perf_counter() - started) * 1000,
+        "population_work": work.model_dump(),
+        "query_policy": query.model_dump(),
+        "complete_over_generation": True,
+        "construction": "disjoint_agent_kind_rollup",
+        "child_summary_keys": [key(store, c, "summary").decode() for c in children],
+    }
+    store.db[target] = dumps(summary)
+    store.db[b"meta/reuse/P11"] = b"true"
+    store.reuse_kinds.add("P11")
+    return summary
 
 
 def materialize(store, query):
