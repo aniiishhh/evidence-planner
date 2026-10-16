@@ -466,9 +466,8 @@ function render(r) {
       ? "Every IVF list was searched with an exact selector over unquantized vectors."
       : s.qualification || "");
   const reuseNotes = {
-    populated_after_complete_execution: " This complete result was saved for identical repeats. Saving time is included in the server request; later cache eligibility still depends on generation, query policy and estimated cost.",
-    hit: " This request read a complete cached result for the identical query and data generation.",
-    present_but_bypassed_by_cost: " A complete cached result exists, but another route had a lower estimated cost.",
+    populated_after_complete_execution: " Saved for identical repeats. Saving time is included in the server request; the planner still compares costs on a repeat.",
+    present_but_bypassed_by_cost: " A cached result was available. The chosen route had lower estimated cost.",
   };
   $("coverage-note").textContent += reuseNotes[r.reuse?.status] || "";
   $("embedding-note").hidden = kind !== "semantic";

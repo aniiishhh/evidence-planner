@@ -8,7 +8,8 @@ from time import perf_counter
 from .datasets import pilot
 from .executor import execute
 from .models import Query
-from .planner import CostModel, choose
+from .planner import CostModel
+from .server import runtime_planner
 from .storage import Store
 
 
@@ -32,7 +33,9 @@ def main():
         command = commands.add_parser(name)
         command.add_argument("query", help="Query JSON object or path to a JSON file")
         command.add_argument("--db", default="data/indexes/pilot-v2")
-        command.add_argument("--cost-model", default="artifacts/planner/cost-model.json")
+        command.add_argument(
+            "--cost-model", help="Explicit numerical cost override; defaults to the verified runtime model"
+        )
         if name == "query":
             command.add_argument(
                 "--plan", choices=["auto", "P01", "P02", "P03", "P04", "P11", "P12"], default="auto"
@@ -94,35 +97,43 @@ def main():
 
         q = Query.model_validate(read_json(args.query))
         with Store(args.db) as store:
+            population_start = perf_counter()
             if args.command == "materialize":
                 result = materialize(store, q)
             else:
                 execution = execute(store, q, "P04")
                 populate_cache(store, q, execution)
                 result = {"populated": True, "population": execution.model_dump()}
+            result["population_wall_ms"] = (perf_counter() - population_start) * 1000
     elif args.command in ("query", "explain"):
         q = Query.model_validate(read_json(args.query))
-        weights = read_json(args.cost_model)["weights_ms"]
-        from .planner import FEATURES
+        planner = runtime_planner(Path.cwd())
+        if args.cost_model:
+            from .planner import FEATURES
 
-        model = CostModel([weights[f] for f in FEATURES])
+            weights = read_json(args.cost_model)["weights_ms"]
+            planner.numerical = CostModel([weights[f] for f in FEATURES])
+            planner.calibration_provenance["numerical_hybrid"] = "explicit_numerical_cost_override"
+            planner.calibration_provenance["numerical_cost_override"] = str(Path(args.cost_model))
+            planner.calibration_provenance["qualification"] = (
+                "Explicit numerical coefficients override the evaluated selection model; published planner performance does not apply to this override. Other operator models retain their named provenance."
+            )
+        if planner.numerical is None:
+            raise ValueError("Build a calibrated numerical model or supply --cost-model")
         with Store(args.db) as store:
-            result = choose(store, q, model)
+            result = planner.explain(q, store=store)
+            result["planner_calibration"] = planner.calibration_provenance
             if args.command == "query":
                 plan = result["selected"] if args.plan == "auto" else args.plan
                 execution = execute(store, q, plan)
                 result["execution"] = execution.model_dump()
                 result["evidence"] = [json.loads(store.get(oid)) for oid in execution.ids]
-                result["calibration_note"] = (
-                    "Current local coefficients fitted on controlled mock data; real-corpus calibration remains separate."
-                )
     elif args.command == "translate":
         from .language import translate
 
         with Store(args.db) as store:
             result = translate(args.question, store)
     elif args.command == "hybrid":
-        from .engine import UnifiedPlanner
         from .hybrid import HybridQuery, PredicateTable
 
         query = HybridQuery.model_validate(read_json(args.query))
@@ -133,7 +144,9 @@ def main():
         policy = PredicateTable(policy_path)
         with Store(args.db) as store:
             policy.attach(store)
-            result = UnifiedPlanner.from_artifacts().run(query, store=store, predicates=policy)
+            planner = runtime_planner(Path.cwd())
+            result = planner.run(query, store=store, predicates=policy)
+            result["planner_calibration"] = planner.calibration_provenance
     else:
         from .language import rag_answer
         from .provider import Voyager
@@ -153,7 +166,7 @@ def main():
             embedding_client_ms = (perf_counter() - started) * 1000
             eligible = [r["id"] for r in vectors.records if args.paper is None or r["paper_id"] == args.paper]
             if getattr(args, "plan", "P05") == "auto":
-                from .engine import SemanticQuery, UnifiedPlanner
+                from .engine import SemanticQuery
 
                 query = SemanticQuery(
                     filters={"paper_id": args.paper} if args.paper else {},
@@ -161,12 +174,14 @@ def main():
                     mode="approximate" if args.approximate else "exact",
                     minimum_mean_recall=args.minimum_mean_recall,
                 )
-                run = UnifiedPlanner.from_artifacts(vector_manifest=vectors.manifest).run(
+                planner = runtime_planner(Path.cwd(), vectors.manifest)
+                run = planner.run(
                     query, vector=vector[0], vectors=vectors, query_model=vectors.manifest["model"]
                 )
                 result = dict(
                     run["execution"], explain=run["explain"], planner_and_execution_ms=run["elapsed_ms"]
                 )
+                result["planner_calibration"] = planner.calibration_provenance
             else:
                 result = vectors.search(
                     vector[0],
@@ -185,6 +200,7 @@ def main():
             result["end_to_end_ms"] = (perf_counter() - started) * 1000
         finally:
             api.close()
+            vectors.close()
     print(json.dumps(result, indent=2, ensure_ascii=False))
 
 
