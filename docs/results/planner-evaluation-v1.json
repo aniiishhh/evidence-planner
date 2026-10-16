@@ -1,0 +1,5499 @@
+{
+  "status": "complete",
+  "scope": "Numerical and hybrid frozen-template/seed evaluation, not completion of source QA, vector quality, reuse or the entire project.",
+  "protocol_sha256": "332f96b83cef1f0f3621ae2ab3ba7125c5c8d8eda6b82d9b38e54f576ba7ee64",
+  "model_sha256": "2681fdd1f0e182724ab8e04aed5fdcda46ec0b57798dbe0a526c0c9fef54bb5b",
+  "calibration_requests": 1276,
+  "evaluation_requests": 1276,
+  "calibration_samples": {
+    "numerical": 2860,
+    "hybrid": 2112
+  },
+  "independently_checked_execution_calls": 72519,
+  "report_sha256": {
+    "artifacts/evaluation/v1/calibration/controlled-1000.json": "5961a8db14f304549c6e3a3dc3532eb0e2647d11faad5ac714409c91b2e22ed5",
+    "artifacts/evaluation/v1/calibration/controlled-10000.json": "69062d0a7cc06c0f99df361a1510bd8469dff1578f7410dd3d9b1609ca36ceea",
+    "artifacts/evaluation/v1/calibration/controlled-25000.json": "4a36e5896c8ec8aa1f4bdb09bef89d2c2084f4a634c2a8bf11da04311513b826",
+    "artifacts/evaluation/v1/calibration/controlled-50000.json": "13f18b32b93cc764d680c5b83d090fe95b1dcd08243d3a26d67c4c60d1f9f52c",
+    "artifacts/evaluation/v1/calibration/source_shaped-1000.json": "d88698a0852183942b4ec1351a18bc5181a37da6c33ccb9d8e3d7d86835ae106",
+    "artifacts/evaluation/v1/calibration/source_shaped-10000.json": "520e7f50ef01d43dc982ed15d58dd8f316075eea75c673b7829380962878342e",
+    "artifacts/evaluation/v1/calibration/source_shaped-25000.json": "a8ebedab9d51a19ac3bf4e5d83f214088552c737e2be2c8c7723502ffb10f941",
+    "artifacts/evaluation/v1/calibration/source_shaped-50000.json": "08854e30005bf19ad76a696ac169a77e432691fe58d6b26429e5ac069430ade1",
+    "artifacts/evaluation/v1/evaluation/controlled-1000.json": "b80e5b50bac3af8509371f7eea31fcd797a66f73b175bac5fe254922e51e2152",
+    "artifacts/evaluation/v1/evaluation/controlled-10000.json": "c5e58424cce8bd76931a3bb54261b62f6df7fe696e8b929f15f5c3dfdca07a4c",
+    "artifacts/evaluation/v1/evaluation/controlled-25000.json": "122291042d9ff44b121669c1a76c21b949e9b8030775d3e512531632f0bd622a",
+    "artifacts/evaluation/v1/evaluation/controlled-50000.json": "f272c0da5c1cbdbc1aad1097c25cc6ebdda68407e7b8937cbb0a291b0f64e6e9",
+    "artifacts/evaluation/v1/evaluation/source_shaped-1000.json": "51fc00b09d7efa3b82348c90c42bb04b0b4031f25174a2e05ee23e7e52dafb4d",
+    "artifacts/evaluation/v1/evaluation/source_shaped-10000.json": "ce5a37e5a049b38ea1730bfb069cfa6a38d710e6b32127cc452531b938137fe5",
+    "artifacts/evaluation/v1/evaluation/source_shaped-25000.json": "e7fec5f0aadce703cb6844d18dad10a5fc77314aeeb4cc7dafdcaee4b0dc966d",
+    "artifacts/evaluation/v1/evaluation/source_shaped-50000.json": "3835ab220796135fa6c1afcf3e58756e3bcbebdcd4aa4da007d6671e31a2124d"
+  },
+  "strata": [
+    {
+      "track": "controlled",
+      "size": 1000,
+      "family": "numerical",
+      "queries": 85,
+      "fixed_execution_totals_ms": {
+        "P01": 23.148206528276205,
+        "P02": 7.451121229678392,
+        "P04": 8.70745349675417
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 29.276999179273844,
+        "P02": 13.579913880676031,
+        "P04": 14.836246147751808
+      },
+      "best_fixed": "P02",
+      "planner_total_ms": 14.369710814207792,
+      "planning_ms": 3.077675588428974,
+      "hydration_ms": 6.128792650997639,
+      "oracle_execution_ms": 4.866997245699167,
+      "oracle_with_hydration_ms": 10.995789896696806,
+      "rule_total_ms": 13.867880683392286,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P04": 33,
+        "P02": 52
+      },
+      "within_10_percent_of_oracle": 85,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 1.0581592004538134,
+      "best_fixed_over_planner": 0.9450373814933796,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.07867609338570583,
+        "p95": 0.7771059424819761,
+        "min": 0.00019032712110915104,
+        "max": 1.0
+      },
+      "worst_cases": [
+        {
+          "id": "75266c527a4caf1c9881",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "configuration_id": "mock-2-c00060",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.2692500129342079,
+            "P02": 0.0489172525703907,
+            "P03": 0.04595797508955002,
+            "P04": 0.029958318918943405
+          },
+          "selected_total_ms": {
+            "median": 0.12812530621886253,
+            "p95": 0.5422080866992474,
+            "min": 0.12329220771789551,
+            "max": 0.5422080866992474
+          }
+        },
+        {
+          "id": "033d1851a5dc521342c8",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "configuration_id": "mock-0-c00007",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.28024986386299133,
+            "P02": 0.0504995696246624,
+            "P03": 0.2737496979534626,
+            "P04": 0.1193750649690628
+          },
+          "selected_total_ms": {
+            "median": 0.16262521967291832,
+            "p95": 0.1744166947901249,
+            "min": 0.15783309936523438,
+            "max": 0.1744166947901249
+          }
+        },
+        {
+          "id": "be92023e84ccbcc91b00",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "min",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.27233269065618515,
+            "P02": 0.19829161465168,
+            "P03": 0.09866710752248764,
+            "P04": 0.05304114893078804
+          },
+          "selected_total_ms": {
+            "median": 0.10958407074213028,
+            "p95": 0.1300419680774212,
+            "min": 0.10454095900058746,
+            "max": 0.1300419680774212
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 119.37554087489843,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 5.754750221967697,
+      "index_disk_bytes": 865735,
+      "warm_process_peak_rss_so_far_bytes": 140607488,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 1000,
+      "family": "hybrid",
+      "queries": 60,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 7.741245906800032,
+        "P09:index_nested_loop": 5.080958362668753,
+        "P10:hash_semijoin": 18.673713319003582,
+        "P10:index_nested_loop": 16.06704480946064
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 8.335657883435488,
+        "P09:index_nested_loop": 5.675370339304209,
+        "P10:hash_semijoin": 19.268125295639038,
+        "P10:index_nested_loop": 16.661456786096096
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 14.181374106556177,
+      "planning_ms": 8.095547091215849,
+      "hydration_ms": 0.5944119766354561,
+      "oracle_execution_ms": 5.080958362668753,
+      "oracle_with_hydration_ms": 5.675370339304209,
+      "rule_total_ms": 15.67942462861538,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P09:index_nested_loop": 60
+      },
+      "within_10_percent_of_oracle": 60,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 2.498757483427027,
+      "best_fixed_over_planner": 0.40019890150704324,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.0946090518644915,
+        "p95": 0.34667213944283837,
+        "min": 0.0010678639494814055,
+        "max": 1.0
+      },
+      "worst_cases": [
+        {
+          "id": "61e77afc17393ba7d15c",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.04595797508955002,
+            "P09:hash_semijoin": 0.09408267214894295,
+            "P10:index_nested_loop": 0.2508750185370445,
+            "P10:hash_semijoin": 0.2904171124100685
+          },
+          "selected_total_ms": {
+            "median": 0.20304229110479355,
+            "p95": 0.35737501457333565,
+            "min": 0.19975006580352783,
+            "max": 0.35737501457333565
+          }
+        },
+        {
+          "id": "3fb18abd9004a9faca01",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.23954221978783607,
+            "P09:hash_semijoin": 0.2505411393940449,
+            "P10:index_nested_loop": 0.3003338351845741,
+            "P10:hash_semijoin": 0.3139167092740536
+          },
+          "selected_total_ms": {
+            "median": 0.40954165160655975,
+            "p95": 0.43187476694583893,
+            "min": 0.4063751548528671,
+            "max": 0.43187476694583893
+          }
+        },
+        {
+          "id": "4b9fea417f306ee70740",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-4",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.19204197451472282,
+            "P09:hash_semijoin": 0.2210834063589573,
+            "P10:index_nested_loop": 0.2905838191509247,
+            "P10:hash_semijoin": 0.30791573226451874
+          },
+          "selected_total_ms": {
+            "median": 0.3736251965165138,
+            "p95": 0.40133437141776085,
+            "min": 0.3550001420080662,
+            "max": 0.40133437141776085
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 119.37554087489843,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 5.754750221967697,
+      "index_disk_bytes": 865735,
+      "warm_process_peak_rss_so_far_bytes": 140607488,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 10000,
+      "family": "numerical",
+      "queries": 85,
+      "fixed_execution_totals_ms": {
+        "P01": 223.94712502136827,
+        "P02": 51.17845395579934,
+        "P04": 59.904458466917276
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 232.34920855611563,
+        "P02": 59.5805374905467,
+        "P04": 68.30654200166464
+      },
+      "best_fixed": "P02",
+      "planner_total_ms": 27.490501292049885,
+      "planning_ms": 3.3362479880452156,
+      "hydration_ms": 8.402083534747362,
+      "oracle_execution_ms": 15.775119885802269,
+      "oracle_with_hydration_ms": 24.17720342054963,
+      "rule_total_ms": 25.805044919252396,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.2284284693148166
+      },
+      "selected_counts": {
+        "P02": 46,
+        "P04": 39
+      },
+      "within_10_percent_of_oracle": 84,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.4614006930771922,
+      "best_fixed_over_planner": 2.1673136061646536,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.7142857142857142,
+        "min": 1.0,
+        "max": 1.7142857142857142
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.08664196881851942,
+        "p95": 0.6311380438507295,
+        "min": 0.0003189715393591502,
+        "max": 37.58877440984991
+      },
+      "worst_cases": [
+        {
+          "id": "54e97d52fffd00b6d45e",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-3",
+            "filters": {
+              "configuration_id": "mock-3-c00006",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 2.600249834358692,
+            "P02": 0.05041714757680893,
+            "P03": 0.07195817306637764,
+            "P04": 0.041041988879442215
+          },
+          "selected_total_ms": {
+            "median": 0.15891622751951218,
+            "p95": 0.1898328773677349,
+            "min": 0.15595927834510803,
+            "max": 0.1898328773677349
+          }
+        },
+        {
+          "id": "951f13ce4418535b9a8b",
+          "template": "eval-aggregate-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 2.5219167582690716,
+            "P02": 0.04833284765481949,
+            "P04": 1.0277917608618736
+          },
+          "selected_total_ms": {
+            "median": 0.08250027894973755,
+            "p95": 0.11208327487111092,
+            "min": 0.0789170153439045,
+            "max": 0.11208327487111092
+          }
+        },
+        {
+          "id": "d64ba8e813bfcc4c92fe",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-3",
+            "filters": {
+              "configuration_id": "mock-3-c00006",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 2.5596669875085354,
+            "P02": 0.05195802077651024,
+            "P03": 2.5191246531903744,
+            "P04": 1.0438337922096252
+          },
+          "selected_total_ms": {
+            "median": 0.16254186630249023,
+            "p95": 0.35612471401691437,
+            "min": 0.1532919704914093,
+            "max": 0.35612471401691437
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 916.149833239615,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 8.323166985064745,
+      "index_disk_bytes": 7223155,
+      "warm_process_peak_rss_so_far_bytes": 224559104,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 10000,
+      "family": "hybrid",
+      "queries": 60,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 61.24070938676596,
+        "P09:index_nested_loop": 34.16237188503146,
+        "P10:hash_semijoin": 172.49578842893243,
+        "P10:index_nested_loop": 144.11004213616252
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 63.978252466768026,
+        "P09:index_nested_loop": 36.89991496503353,
+        "P10:hash_semijoin": 175.2333315089345,
+        "P10:index_nested_loop": 146.8475852161646
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 41.48183623328805,
+      "planning_ms": 10.463334619998932,
+      "hydration_ms": 2.7375430800020695,
+      "oracle_execution_ms": 27.993373572826385,
+      "oracle_with_hydration_ms": 30.730916652828455,
+      "rule_total_ms": 45.570708345621824,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P09:index_nested_loop": 55,
+        "P10:index_nested_loop": 5
+      },
+      "within_10_percent_of_oracle": 60,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 1.124171594232571,
+      "best_fixed_over_planner": 0.8895439140522509,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.7142857142857142,
+        "min": 1.0,
+        "max": 1.7142857142857142
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.1625273706328691,
+        "p95": 0.3618945179264569,
+        "min": 0.012438194530991294,
+        "max": 1.167674990704251
+      },
+      "worst_cases": [
+        {
+          "id": "2f06b49ee45a5d210d5e",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "configuration_id": "mock-2-c00000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.04808325320482254,
+            "P09:hash_semijoin": 0.6047501228749752,
+            "P10:index_nested_loop": 2.457208000123501,
+            "P10:hash_semijoin": 3.0103339813649654
+          },
+          "selected_total_ms": {
+            "median": 0.2310420386493206,
+            "p95": 0.29083387926220894,
+            "min": 0.2204589545726776,
+            "max": 0.29083387926220894
+          }
+        },
+        {
+          "id": "9bae2cb2a6826426d614",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "configuration_id": "mock-0-c00001",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.04812516272068024,
+            "P09:hash_semijoin": 0.5855830386281013,
+            "P10:index_nested_loop": 2.4451669305562973,
+            "P10:hash_semijoin": 2.976291812956333
+          },
+          "selected_total_ms": {
+            "median": 0.2481658011674881,
+            "p95": 0.2815420739352703,
+            "min": 0.23587513715028763,
+            "max": 0.2815420739352703
+          }
+        },
+        {
+          "id": "c4cc4f0e3a162dabac09",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-4",
+            "filters": {
+              "configuration_id": "mock-4-c00012",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.04804227501153946,
+            "P09:hash_semijoin": 0.5976250395178795,
+            "P10:index_nested_loop": 2.48970789834857,
+            "P10:hash_semijoin": 3.0092080123722553
+          },
+          "selected_total_ms": {
+            "median": 0.22808369249105453,
+            "p95": 0.25166571140289307,
+            "min": 0.22262521088123322,
+            "max": 0.25166571140289307
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 916.149833239615,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 8.323166985064745,
+      "index_disk_bytes": 7223155,
+      "warm_process_peak_rss_so_far_bytes": 224559104,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 25000,
+      "family": "numerical",
+      "queries": 85,
+      "fixed_execution_totals_ms": {
+        "P01": 574.3630891665816,
+        "P02": 133.85204318910837,
+        "P04": 138.77195864915848
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 584.6995492465794,
+        "P02": 144.18850326910615,
+        "P04": 149.10841872915626
+      },
+      "best_fixed": "P02",
+      "planner_total_ms": 45.04970507696271,
+      "planning_ms": 3.424714785069227,
+      "hydration_ms": 10.336460079997778,
+      "oracle_execution_ms": 31.520497519522905,
+      "oracle_with_hydration_ms": 41.85695759952068,
+      "rule_total_ms": 46.268829610198736,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.276524042292039
+      },
+      "selected_counts": {
+        "P02": 49,
+        "P04": 36
+      },
+      "within_10_percent_of_oracle": 83,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.31243617941497187,
+      "best_fixed_over_planner": 3.2006536562842127,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.7142857142857142,
+        "min": 1.0,
+        "max": 1.7142857142857142
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.06794033515224944,
+        "p95": 0.6027258680359963,
+        "min": 0.00021394860803271854,
+        "max": 93.87803851678117
+      },
+      "worst_cases": [
+        {
+          "id": "6213403ad3543ab42d87",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-3",
+            "filters": {
+              "configuration_id": "mock-3-c00001",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 6.762499921023846,
+            "P02": 0.055209267884492874,
+            "P03": 0.07316702976822853,
+            "P04": 0.04324968904256821
+          },
+          "selected_total_ms": {
+            "median": 0.17233379185199738,
+            "p95": 0.24704216048121452,
+            "min": 0.16875006258487701,
+            "max": 0.24704216048121452
+          }
+        },
+        {
+          "id": "fa8232f17ed260b03e72",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-1",
+            "filters": {
+              "configuration_id": "mock-1-c00002",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 6.819208152592182,
+            "P02": 0.051915645599365234,
+            "P03": 0.08799973875284195,
+            "P04": 0.0466248020529747
+          },
+          "selected_total_ms": {
+            "median": 0.15037506818771362,
+            "p95": 0.21420791745185852,
+            "min": 0.14625024050474167,
+            "max": 0.21420791745185852
+          }
+        },
+        {
+          "id": "6ac559c6fe7fa7f41cfe",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "configuration_id": "mock-0-c00001",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 6.740083917975426,
+            "P02": 0.05441717803478241,
+            "P03": 0.09479094296693802,
+            "P04": 0.050667207688093185
+          },
+          "selected_total_ms": {
+            "median": 0.16916589811444283,
+            "p95": 0.1971251331269741,
+            "min": 0.16266712918877602,
+            "max": 0.1971251331269741
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 2267.9013749584556,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 10.960791260004044,
+      "index_disk_bytes": 17730047,
+      "warm_process_peak_rss_so_far_bytes": 342327296,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 25000,
+      "family": "hybrid",
+      "queries": 60,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 160.952293779701,
+        "P09:index_nested_loop": 90.13349795714021,
+        "P10:hash_semijoin": 428.3683327957988,
+        "P10:index_nested_loop": 348.4223806299269
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 165.89479614049196,
+        "P09:index_nested_loop": 95.07600031793118,
+        "P10:hash_semijoin": 433.31083515658975,
+        "P10:index_nested_loop": 353.3648829907179
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 70.6822881475091,
+      "planning_ms": 12.505168560892344,
+      "hydration_ms": 4.942502360790968,
+      "oracle_execution_ms": 53.040788508951664,
+      "oracle_with_hydration_ms": 57.98329086974263,
+      "rule_total_ms": 82.30153704062104,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P10:index_nested_loop": 10,
+        "P09:index_nested_loop": 50
+      },
+      "within_10_percent_of_oracle": 60,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.7434293398034176,
+      "best_fixed_over_planner": 1.3451177488696189,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.7142857142857142,
+        "min": 1.0,
+        "max": 1.7142857142857142
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.09955905458801953,
+        "p95": 0.3452335330491988,
+        "min": 0.000963918490062144,
+        "max": 1.0917131771372566
+      },
+      "worst_cases": [
+        {
+          "id": "2ea9c309b38cc36b5fa4",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 6.657416932284832,
+            "P09:hash_semijoin": 6.876708939671516,
+            "P10:index_nested_loop": 0.49850018694996834,
+            "P10:hash_semijoin": 1.849666703492403
+          },
+          "selected_total_ms": {
+            "median": 0.763957854360342,
+            "p95": 0.8140420541167259,
+            "min": 0.754624605178833,
+            "max": 0.8140420541167259
+          }
+        },
+        {
+          "id": "539edf09e4e46f8b04b7",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 6.812334060668945,
+            "P09:hash_semijoin": 7.004832848906517,
+            "P10:index_nested_loop": 2.0106667652726173,
+            "P10:hash_semijoin": 3.062584437429905
+          },
+          "selected_total_ms": {
+            "median": 2.4492908269166946,
+            "p95": 3.2199579291045666,
+            "min": 2.392041962593794,
+            "max": 3.2199579291045666
+          }
+        },
+        {
+          "id": "f166c505c44ba5fdaaaa",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-3",
+            "filters": {
+              "configuration_id": "mock-3-c00001",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.055666081607341766,
+            "P09:hash_semijoin": 1.5280838124454021,
+            "P10:index_nested_loop": 6.3673751428723335,
+            "P10:hash_semijoin": 7.8775836154818535
+          },
+          "selected_total_ms": {
+            "median": 0.2870829775929451,
+            "p95": 1.172542106360197,
+            "min": 0.26912521570920944,
+            "max": 1.172542106360197
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 2267.9013749584556,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 10.960791260004044,
+      "index_disk_bytes": 17730047,
+      "warm_process_peak_rss_so_far_bytes": 342327296,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 50000,
+      "family": "numerical",
+      "queries": 85,
+      "fixed_execution_totals_ms": {
+        "P01": 1065.8906656317413,
+        "P02": 251.5322989784181,
+        "P04": 265.4198780655861
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 1075.414081569761,
+        "P02": 261.05571491643786,
+        "P04": 274.94329400360584
+      },
+      "best_fixed": "P02",
+      "planner_total_ms": 70.07236825302243,
+      "planning_ms": 3.4623383544385433,
+      "hydration_ms": 9.523415938019753,
+      "oracle_execution_ms": 58.13741870224476,
+      "oracle_with_hydration_ms": 67.66083464026451,
+      "rule_total_ms": 76.25892199575901,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.3469968977266948
+      },
+      "selected_counts": {
+        "P04": 38,
+        "P02": 47
+      },
+      "within_10_percent_of_oracle": 83,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.268419208043203,
+      "best_fixed_over_planner": 3.7255157978077578,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 2.0460358056265986,
+        "min": 1.0,
+        "max": 2.0460358056265986
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.1086157950277339,
+        "p95": 0.5867148545739546,
+        "min": 0.0008715184530417098,
+        "max": 107.18643290612782
+      },
+      "worst_cases": [
+        {
+          "id": "b0be8910d5c0a8134331",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-4",
+            "filters": {
+              "configuration_id": "mock-4-c00000",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 12.254166882485151,
+            "P02": 0.04933401942253113,
+            "P03": 0.060791149735450745,
+            "P04": 0.03662519156932831
+          },
+          "selected_total_ms": {
+            "median": 0.15629082918167114,
+            "p95": 0.23558316752314568,
+            "min": 0.15033269301056862,
+            "max": 0.23558316752314568
+          }
+        },
+        {
+          "id": "e4dd0fb6ceaa0b725445",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-4",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "min",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 14.243208803236485,
+            "P02": 10.77158423140645,
+            "P03": 0.03300001844763756,
+            "P04": 0.038582831621170044
+          },
+          "selected_total_ms": {
+            "median": 0.09191595017910004,
+            "p95": 0.16399985179305077,
+            "min": 0.08095800876617432,
+            "max": 0.16399985179305077
+          }
+        },
+        {
+          "id": "0ebf93a80a0ca4e8d486",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-1",
+            "filters": {
+              "configuration_id": "mock-1-c00000",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 12.136708945035934,
+            "P02": 0.04937499761581421,
+            "P03": 0.07849978283047676,
+            "P04": 0.04491675645112991
+          },
+          "selected_total_ms": {
+            "median": 0.15962496399879456,
+            "p95": 0.22854190319776535,
+            "min": 0.14979206025600433,
+            "max": 0.22854190319776535
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 4477.936542127281,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 15.573584008961916,
+      "index_disk_bytes": 37283143,
+      "warm_process_peak_rss_so_far_bytes": 551550976,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "controlled",
+      "size": 50000,
+      "family": "hybrid",
+      "queries": 60,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 298.70407842099667,
+        "P09:index_nested_loop": 167.48153837397695,
+        "P10:hash_semijoin": 755.2803684957325,
+        "P10:index_nested_loop": 600.6231317296624
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 303.5179991275072,
+        "P09:index_nested_loop": 172.2954590804875,
+        "P10:hash_semijoin": 760.0942892022431,
+        "P10:index_nested_loop": 605.437052436173
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 92.06245234236121,
+      "planning_ms": 15.751457307487726,
+      "hydration_ms": 4.813920706510544,
+      "oracle_execution_ms": 71.26191724091768,
+      "oracle_with_hydration_ms": 76.07583794742823,
+      "rule_total_ms": 105.04563013091683,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P10:index_nested_loop": 14,
+        "P09:index_nested_loop": 46
+      },
+      "within_10_percent_of_oracle": 60,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.5343289534946735,
+      "best_fixed_over_planner": 1.871506294876399,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0000337290879655,
+        "p95": 2.0460358056265986,
+        "min": 1.0,
+        "max": 2.0460358056265986
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.1599998265476022,
+        "p95": 0.31116498371251083,
+        "min": 0.005858405917551447,
+        "max": 0.6381906573482934
+      },
+      "worst_cases": [
+        {
+          "id": "58d0dabddec6869f1bae",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 11.985166929662228,
+            "P09:hash_semijoin": 12.216249946504831,
+            "P10:index_nested_loop": 4.953875206410885,
+            "P10:hash_semijoin": 6.617166101932526
+          },
+          "selected_total_ms": {
+            "median": 5.628000013530254,
+            "p95": 5.7759578339755535,
+            "min": 5.616582930088043,
+            "max": 5.7759578339755535
+          }
+        },
+        {
+          "id": "2884fd06b611e36c0930",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-3",
+            "filters": {
+              "configuration_id": "mock-3-c00000",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.04841713234782219,
+            "P09:hash_semijoin": 2.7947919443249702,
+            "P10:index_nested_loop": 11.975834146142006,
+            "P10:hash_semijoin": 14.72554076462984
+          },
+          "selected_total_ms": {
+            "median": 0.3269156441092491,
+            "p95": 0.3775409422814846,
+            "min": 0.3181248903274536,
+            "max": 0.3775409422814846
+          }
+        },
+        {
+          "id": "89ea1aed7990e716e640",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.38916710764169693,
+            "P09:hash_semijoin": 3.046541940420866,
+            "P10:index_nested_loop": 12.050625402480364,
+            "P10:hash_semijoin": 14.566583093255758
+          },
+          "selected_total_ms": {
+            "median": 0.6900420412421227,
+            "p95": 0.7775421254336834,
+            "min": 0.6845002062618732,
+            "max": 0.7775421254336834
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 4477.936542127281,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 15.573584008961916,
+      "index_disk_bytes": 37283143,
+      "warm_process_peak_rss_so_far_bytes": 551550976,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 1000,
+      "family": "numerical",
+      "queries": 102,
+      "fixed_execution_totals_ms": {
+        "P01": 29.82858056202531,
+        "P02": 12.057119980454445,
+        "P04": 9.797292295843363
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 36.632001865655184,
+        "P02": 18.86054128408432,
+        "P04": 16.600713599473238
+      },
+      "best_fixed": "P04",
+      "planner_total_ms": 16.793339513242245,
+      "planning_ms": 3.2937461510300636,
+      "hydration_ms": 6.803421303629875,
+      "oracle_execution_ms": 6.21666619554162,
+      "oracle_with_hydration_ms": 13.020087499171495,
+      "rule_total_ms": 13.328284490853548,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P04": 78,
+        "P02": 24
+      },
+      "within_10_percent_of_oracle": 102,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 1.0116034718998537,
+      "best_fixed_over_planner": 0.9885296242824655,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.2,
+        "min": 1.0,
+        "max": 1.2
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.5178387603654923,
+        "p95": 0.8191119721385942,
+        "min": 0.000874153281831771,
+        "max": 0.9081482086762382
+      },
+      "worst_cases": [
+        {
+          "id": "298a00e1110bcc988a12",
+          "template": "eval-rank-modality-agent",
+          "selected": "P04",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-67-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.027416739612817764,
+            "P02": 0.030207913368940353,
+            "P03": 0.02604164183139801,
+            "P04": 0.02133287489414215
+          },
+          "selected_total_ms": {
+            "median": 0.07737474516034126,
+            "p95": 0.45224977657198906,
+            "min": 0.0726659782230854,
+            "max": 0.45224977657198906
+          }
+        },
+        {
+          "id": "0202cf4d60af5c523aca",
+          "template": "eval-rank-modality-agent",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.41120825335383415,
+            "P02": 0.23016612976789474,
+            "P03": 0.05479203537106514,
+            "P04": 0.03474997356534004
+          },
+          "selected_total_ms": {
+            "median": 0.1415829174220562,
+            "p95": 0.32908283174037933,
+            "min": 0.13299984857439995,
+            "max": 0.32908283174037933
+          }
+        },
+        {
+          "id": "3e34ac7b692fae927249",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.4404578357934952,
+            "P02": 0.23066624999046326,
+            "P04": 0.1877499744296074
+          },
+          "selected_total_ms": {
+            "median": 0.21299999207258224,
+            "p95": 0.22958405315876007,
+            "min": 0.20450027659535408,
+            "max": 0.22958405315876007
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 130.30570792034268,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 6.633833050727844,
+      "index_disk_bytes": 1289832,
+      "warm_process_peak_rss_so_far_bytes": 551600128,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 1000,
+      "family": "hybrid",
+      "queries": 72,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 18.84045172482729,
+        "P09:index_nested_loop": 10.10183896869421,
+        "P10:hash_semijoin": 31.031583435833454,
+        "P10:index_nested_loop": 21.799995563924313
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 20.397450774908066,
+        "P09:index_nested_loop": 11.658838018774986,
+        "P10:hash_semijoin": 32.58858248591423,
+        "P10:index_nested_loop": 23.35699461400509
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 19.991334062069654,
+      "planning_ms": 8.112506940960884,
+      "hydration_ms": 1.5569990500807762,
+      "oracle_execution_ms": 9.332044050097466,
+      "oracle_with_hydration_ms": 10.889043100178242,
+      "rule_total_ms": 14.648463111370802,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0933486859929558,
+        "min": 1.0,
+        "max": 2.9854245946393116
+      },
+      "selected_counts": {
+        "P09:index_nested_loop": 70,
+        "P10:index_nested_loop": 2
+      },
+      "within_10_percent_of_oracle": 69,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 1.7146935251931887,
+      "best_fixed_over_planner": 0.5831945973478457,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0,
+        "p95": 1.2,
+        "min": 1.0,
+        "max": 1.2
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.24287948218650068,
+        "p95": 0.6005916256734831,
+        "min": 0.001098714586003854,
+        "max": 2.499625265875624
+      },
+      "worst_cases": [
+        {
+          "id": "fe12bef41ee46ba6b22d",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-7-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.5377503111958504,
+            "P09:hash_semijoin": 0.684875063598156,
+            "P10:index_nested_loop": 0.18012523651123047,
+            "P10:hash_semijoin": 0.44733379036188126
+          },
+          "selected_total_ms": {
+            "median": 0.7778331637382507,
+            "p95": 0.79708406701684,
+            "min": 0.7496667094528675,
+            "max": 0.79708406701684
+          }
+        },
+        {
+          "id": "00a408b002261d3339ad",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-7-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.5475841462612152,
+            "P09:hash_semijoin": 0.7241247221827507,
+            "P10:index_nested_loop": 0.3888336941599846,
+            "P10:hash_semijoin": 0.6537092849612236
+          },
+          "selected_total_ms": {
+            "median": 0.7997076027095318,
+            "p95": 0.8728750981390476,
+            "min": 0.7869577966630459,
+            "max": 0.8728750981390476
+          }
+        },
+        {
+          "id": "bbc263a1e7eaee9ef707",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-80-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.03816606476902962,
+            "P09:hash_semijoin": 0.038582831621170044,
+            "P10:index_nested_loop": 0.0350000336766243,
+            "P10:hash_semijoin": 0.03312528133392334
+          },
+          "selected_total_ms": {
+            "median": 0.11070864275097847,
+            "p95": 0.14787493273615837,
+            "min": 0.10341592133045197,
+            "max": 0.14787493273615837
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 130.30570792034268,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 6.633833050727844,
+      "index_disk_bytes": 1289832,
+      "warm_process_peak_rss_so_far_bytes": 551600128,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 10000,
+      "family": "numerical",
+      "queries": 102,
+      "fixed_execution_totals_ms": {
+        "P01": 238.7338327243924,
+        "P02": 73.59208120033145,
+        "P04": 55.43020786717534
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 247.11441481485963,
+        "P02": 81.97266329079866,
+        "P04": 63.810789957642555
+      },
+      "best_fixed": "P04",
+      "planner_total_ms": 34.611708484590054,
+      "planning_ms": 3.6913384683430195,
+      "hydration_ms": 8.380582090467215,
+      "oracle_execution_ms": 22.557329386472702,
+      "oracle_with_hydration_ms": 30.937911476939917,
+      "rule_total_ms": 30.82645870745182,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P02": 36,
+        "P04": 66
+      },
+      "within_10_percent_of_oracle": 102,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.5424115342807262,
+      "best_fixed_over_planner": 1.8436186120674343,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0017814726840855,
+        "p95": 1.3684210526315788,
+        "min": 1.0,
+        "max": 1.3684210526315788
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.08043651161116588,
+        "p95": 0.8135836963617702,
+        "min": 0.0002608616663733521,
+        "max": 0.9007689057552993
+      },
+      "worst_cases": [
+        {
+          "id": "d02e92c8c32df92401b1",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-0",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00005-cfg-000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 4.78333281353116,
+            "P02": 0.03308383747935295,
+            "P03": 4.757166374474764,
+            "P04": 1.950582955032587
+          },
+          "selected_total_ms": {
+            "median": 0.08462509140372276,
+            "p95": 1.3942909426987171,
+            "min": 0.07712515071034431,
+            "max": 1.3942909426987171
+          }
+        },
+        {
+          "id": "ae101e9605cae31435c0",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "min",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 4.4154999777674675,
+            "P02": 1.9490839913487434,
+            "P03": 0.042541418224573135,
+            "P04": 0.04008272662758827
+          },
+          "selected_total_ms": {
+            "median": 0.08270842954516411,
+            "p95": 0.17079198732972145,
+            "min": 0.07724994793534279,
+            "max": 0.17079198732972145
+          }
+        },
+        {
+          "id": "b9c6acf59497206b7ceb",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P02",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-20-cohort-1",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00176-cfg-000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.056167133152484894,
+            "P02": 0.029250048100948334,
+            "P03": 0.051958952099084854,
+            "P04": 0.03437511622905731
+          },
+          "selected_total_ms": {
+            "median": 0.07329089567065239,
+            "p95": 0.08754199370741844,
+            "min": 0.06541609764099121,
+            "max": 0.08754199370741844
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 1286.2332910299301,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 45.242832973599434,
+      "index_disk_bytes": 11654206,
+      "warm_process_peak_rss_so_far_bytes": 551600128,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 10000,
+      "family": "hybrid",
+      "queries": 72,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 156.61804378032684,
+        "P09:index_nested_loop": 69.08233789727092,
+        "P10:hash_semijoin": 231.6479180008173,
+        "P10:index_nested_loop": 129.40817046910524
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 162.67553716897964,
+        "P09:index_nested_loop": 75.13983128592372,
+        "P10:hash_semijoin": 237.7054113894701,
+        "P10:index_nested_loop": 135.46566385775805
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 61.655253637582064,
+      "planning_ms": 14.104960486292839,
+      "hydration_ms": 6.0574933886528015,
+      "oracle_execution_ms": 41.0055466927588,
+      "oracle_with_hydration_ms": 47.0630400814116,
+      "rule_total_ms": 54.606706369668245,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.2221816333948796
+      },
+      "selected_counts": {
+        "P10:index_nested_loop": 14,
+        "P09:index_nested_loop": 58
+      },
+      "within_10_percent_of_oracle": 71,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.8205402192476339,
+      "best_fixed_over_planner": 1.2187093046053437,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0017814726840855,
+        "p95": 1.3684210526315788,
+        "min": 1.0,
+        "max": 1.3684210526315788
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.11538549025409832,
+        "p95": 0.6317894374709562,
+        "min": 0.003007044473790979,
+        "max": 1.2623002431231367
+      },
+      "worst_cases": [
+        {
+          "id": "9d3a4ac83bb9b52a1e0d",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 3.8624578155577183,
+            "P09:hash_semijoin": 5.855292081832886,
+            "P10:index_nested_loop": 4.720625001937151,
+            "P10:hash_semijoin": 7.180207874625921
+          },
+          "selected_total_ms": {
+            "median": 5.6586661376059055,
+            "p95": 8.195000234991312,
+            "min": 5.576209165155888,
+            "max": 8.195000234991312
+          }
+        },
+        {
+          "id": "af2ede964f1a04a006c2",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 3.2673333771526814,
+            "P09:hash_semijoin": 4.8409998416900635,
+            "P10:index_nested_loop": 3.3161253668367863,
+            "P10:hash_semijoin": 4.037833772599697
+          },
+          "selected_total_ms": {
+            "median": 3.4527918323874474,
+            "p95": 8.03529191762209,
+            "min": 2.880374900996685,
+            "max": 8.03529191762209
+          }
+        },
+        {
+          "id": "035c084e24635072b31e",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-55-cohort-0",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00111-cfg-000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.02833409234881401,
+            "P09:hash_semijoin": 0.29949983581900597,
+            "P10:index_nested_loop": 0.2725417725741863,
+            "P10:hash_semijoin": 0.5412911996245384
+          },
+          "selected_total_ms": {
+            "median": 0.173875130712986,
+            "p95": 0.20695803686976433,
+            "min": 0.1687919721007347,
+            "max": 0.20695803686976433
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 1286.2332910299301,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 45.242832973599434,
+      "index_disk_bytes": 11654206,
+      "warm_process_peak_rss_so_far_bytes": 551600128,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 25000,
+      "family": "numerical",
+      "queries": 102,
+      "fixed_execution_totals_ms": {
+        "P01": 641.5089969523251,
+        "P02": 198.123084846884,
+        "P04": 149.49775440618396
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 650.3307879902422,
+        "P02": 206.94487588480115,
+        "P04": 158.3195454441011
+      },
+      "best_fixed": "P04",
+      "planner_total_ms": 66.31895713508129,
+      "planning_ms": 3.869829699397087,
+      "hydration_ms": 8.821791037917137,
+      "oracle_execution_ms": 54.43724803626537,
+      "oracle_with_hydration_ms": 63.25903907418251,
+      "rule_total_ms": 62.43750313296914,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0669729869937377
+      },
+      "selected_counts": {
+        "P02": 43,
+        "P04": 59
+      },
+      "within_10_percent_of_oracle": 102,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.4188930491750114,
+      "best_fixed_over_planner": 2.387244195074254,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0033997703775683,
+        "p95": 1.5217391304347827,
+        "min": 1.0,
+        "max": 1.5217391304347827
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.09364636837378663,
+        "p95": 0.7977415510631835,
+        "min": 0.00012617522850148929,
+        "max": 0.9092051994125799
+      },
+      "worst_cases": [
+        {
+          "id": "a8c6bf1c3c41772081b9",
+          "template": "eval-rank-modality-agent",
+          "selected": "P04",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-75-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.1254160888493061,
+            "P02": 0.0628340058028698,
+            "P03": 0.12974999845027924,
+            "P04": 0.06704218685626984
+          },
+          "selected_total_ms": {
+            "median": 0.2215830609202385,
+            "p95": 0.27900002896785736,
+            "min": 0.2071661874651909,
+            "max": 0.27900002896785736
+          }
+        },
+        {
+          "id": "91730cc46a8806e3b940",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-75-cohort-1",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.1310831867158413,
+            "P02": 0.0661252997815609,
+            "P04": 0.06729224696755409
+          },
+          "selected_total_ms": {
+            "median": 0.09466707706451416,
+            "p95": 0.10608416050672531,
+            "min": 0.08600018918514252,
+            "max": 0.10608416050672531
+          }
+        },
+        {
+          "id": "d3b88923d39d6736fe6d",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-75-cohort-1",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "sum",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.131125096231699,
+            "P02": 0.06699981167912483,
+            "P04": 0.06804196164011955
+          },
+          "selected_total_ms": {
+            "median": 0.09541679173707962,
+            "p95": 0.10533304885029793,
+            "min": 0.09241607040166855,
+            "max": 0.10533304885029793
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 3062.872000038624,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 91.35125018656254,
+      "index_disk_bytes": 46598699,
+      "warm_process_peak_rss_so_far_bytes": 696320000,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 25000,
+      "family": "hybrid",
+      "queries": 72,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 423.04662335664034,
+        "P09:index_nested_loop": 189.57470310851932,
+        "P10:hash_semijoin": 567.9056262597442,
+        "P10:index_nested_loop": 266.84366073459387
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 429.3327387422323,
+        "P09:index_nested_loop": 195.8608184941113,
+        "P10:hash_semijoin": 574.1917416453362,
+        "P10:index_nested_loop": 273.12977612018585
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 74.61329968646169,
+      "planning_ms": 23.175246082246304,
+      "hydration_ms": 6.286115385591984,
+      "oracle_execution_ms": 44.74995145574212,
+      "oracle_with_hydration_ms": 51.036066841334105,
+      "rule_total_ms": 52.91046341881156,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P09:index_nested_loop": 52,
+        "P10:index_nested_loop": 20
+      },
+      "within_10_percent_of_oracle": 72,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.38095061717872375,
+      "best_fixed_over_planner": 2.6250121535591266,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0033997703775683,
+        "p95": 1.5217391304347827,
+        "min": 1.0,
+        "max": 1.5217391304347827
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.14468333089078791,
+        "p95": 0.9554098051825669,
+        "min": 0.00033272333614903785,
+        "max": 1.4483295994441236
+      },
+      "worst_cases": [
+        {
+          "id": "67e4675d98e8e99bf896",
+          "template": "eval-rank-modality-agent",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-47-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.20470935851335526,
+            "P09:hash_semijoin": 0.41575031355023384,
+            "P10:index_nested_loop": 0.3821253776550293,
+            "P10:hash_semijoin": 0.5882498808205128
+          },
+          "selected_total_ms": {
+            "median": 0.41974987834692,
+            "p95": 0.4885410889983177,
+            "min": 0.41554076597094536,
+            "max": 0.4885410889983177
+          }
+        },
+        {
+          "id": "ac42684bd58fe550825e",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 8.606292307376862,
+            "P09:hash_semijoin": 12.103207875043154,
+            "P10:index_nested_loop": 4.3489160016179085,
+            "P10:hash_semijoin": 10.365125257521868
+          },
+          "selected_total_ms": {
+            "median": 5.366124678403139,
+            "p95": 5.676750093698502,
+            "min": 5.3622908890247345,
+            "max": 5.676750093698502
+          }
+        },
+        {
+          "id": "5eabd2c9d16cac4d3861",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 11.038292199373245,
+            "P09:hash_semijoin": 15.744542237371206,
+            "P10:index_nested_loop": 1.0650409385561943,
+            "P10:hash_semijoin": 10.127250105142593
+          },
+          "selected_total_ms": {
+            "median": 1.8506250344216824,
+            "p95": 1.9625830464065075,
+            "min": 1.8083751201629639,
+            "max": 1.9625830464065075
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 3062.872000038624,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 91.35125018656254,
+      "index_disk_bytes": 46598699,
+      "warm_process_peak_rss_so_far_bytes": 696320000,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 50000,
+      "family": "numerical",
+      "queries": 102,
+      "fixed_execution_totals_ms": {
+        "P01": 1371.9395399093628,
+        "P02": 424.71496015787125,
+        "P04": 288.7335433624685
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P01": 1383.6129144765437,
+        "P02": 436.3883347250521,
+        "P04": 300.40691792964935
+      },
+      "best_fixed": "P04",
+      "planner_total_ms": 112.61566309258342,
+      "planning_ms": 4.034132696688175,
+      "hydration_ms": 11.673374567180872,
+      "oracle_execution_ms": 102.01016860082746,
+      "oracle_with_hydration_ms": 113.68354316800833,
+      "rule_total_ms": 108.2853707484901,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P04": 66,
+        "P02": 36
+      },
+      "within_10_percent_of_oracle": 102,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.3748770629808075,
+      "best_fixed_over_planner": 2.6675411721607434,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0038150031479844,
+        "p95": 1.4893617021276595,
+        "min": 1.0,
+        "max": 1.4893617021276595
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.06433060526950662,
+        "p95": 0.8218113037268879,
+        "min": 0.00046488280787257,
+        "max": 0.9106667357675586
+      },
+      "worst_cases": [
+        {
+          "id": "31ca4b203f1cb2e39bb5",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "max",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 26.55566716566682,
+            "P02": 12.688458897173405,
+            "P03": 0.05075009539723396,
+            "P04": 0.03691716119647026
+          },
+          "selected_total_ms": {
+            "median": 0.0988328829407692,
+            "p95": 0.5642091855406761,
+            "min": 0.09245891124010086,
+            "max": 0.5642091855406761
+          }
+        },
+        {
+          "id": "36b5a8c59c8603b92d56",
+          "template": "eval-rank-modality-agent",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 27.94050006195903,
+            "P02": 13.343041762709618,
+            "P03": 0.7428335957229137,
+            "P04": 0.31120888888835907
+          },
+          "selected_total_ms": {
+            "median": 0.873291864991188,
+            "p95": 5.588333122432232,
+            "min": 0.8561252616345882,
+            "max": 5.588333122432232
+          }
+        },
+        {
+          "id": "1d5228b0e3b1423213a6",
+          "template": "eval-aggregate-modality",
+          "selected": "P04",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-34-cohort-1",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "sum",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P01": 0.23250002413988113,
+            "P02": 0.1527504064142704,
+            "P04": 0.10858289897441864
+          },
+          "selected_total_ms": {
+            "median": 0.12300023809075356,
+            "p95": 0.13570813462138176,
+            "min": 0.11708401143550873,
+            "max": 0.13570813462138176
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 5929.9289169721305,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 209.58787482231855,
+      "index_disk_bytes": 53097255,
+      "warm_process_peak_rss_so_far_bytes": 1085587456,
+      "block_cache_capacity_bytes": 8388608
+    },
+    {
+      "track": "source_shaped",
+      "size": 50000,
+      "family": "hybrid",
+      "queries": 72,
+      "fixed_execution_totals_ms": {
+        "P09:hash_semijoin": 962.8740809857845,
+        "P09:index_nested_loop": 429.55613462254405,
+        "P10:hash_semijoin": 1268.0489597842097,
+        "P10:index_nested_loop": 561.5252433344722
+      },
+      "fixed_with_hydration_totals_ms": {
+        "P09:hash_semijoin": 971.0857453756034,
+        "P09:index_nested_loop": 437.76779901236296,
+        "P10:hash_semijoin": 1276.2606241740286,
+        "P10:index_nested_loop": 569.7369077242911
+      },
+      "best_fixed": "P09:index_nested_loop",
+      "planner_total_ms": 96.36187879368663,
+      "planning_ms": 36.381212528795004,
+      "hydration_ms": 8.211664389818907,
+      "oracle_execution_ms": 54.75667491555214,
+      "oracle_with_hydration_ms": 62.968339305371046,
+      "rule_total_ms": 62.424421310424805,
+      "regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "selected_counts": {
+        "P10:index_nested_loop": 22,
+        "P09:index_nested_loop": 50
+      },
+      "within_10_percent_of_oracle": 72,
+      "qualification": "Medians over five warm repetitions; planning/hydration included in planner total. Fixed/oracle execution totals exclude planning and hydration and are separately labeled.",
+      "planner_vs_best_fixed_ratio": 0.22012098425486357,
+      "best_fixed_over_planner": 4.542956244653921,
+      "cardinality_q_error_plus_one": {
+        "median": 1.0052183970404793,
+        "p95": 1.4893617021276595,
+        "min": 1.0,
+        "max": 1.4893617021276595
+      },
+      "cost_absolute_relative_error": {
+        "median": 0.06585093411324511,
+        "p95": 0.7537427109794098,
+        "min": 2.434310623789317e-05,
+        "max": 1.227302295577733
+      },
+      "worst_cases": [
+        {
+          "id": "1aaa90189f9e6baf511d",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 24.086833000183105,
+            "P09:hash_semijoin": 33.525625243783,
+            "P10:index_nested_loop": 3.5084160044789314,
+            "P10:hash_semijoin": 22.551499772816896
+          },
+          "selected_total_ms": {
+            "median": 4.259041044861078,
+            "p95": 6.542957853525877,
+            "min": 4.248084034770727,
+            "max": 6.542957853525877
+          }
+        },
+        {
+          "id": "f52b964cbf8ff6c8a579",
+          "template": "eval-rank-configuration-modality",
+          "selected": "P09:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00005-cfg-016",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 0.05795806646347046,
+            "P09:hash_semijoin": 21.213083062320948,
+            "P10:index_nested_loop": 28.59229175373912,
+            "P10:hash_semijoin": 49.922457896173
+          },
+          "selected_total_ms": {
+            "median": 0.9172083809971809,
+            "p95": 1.9132914021611214,
+            "min": 0.8897078223526478,
+            "max": 1.9132914021611214
+          }
+        },
+        {
+          "id": "b1a1d1e51a443e75cdab",
+          "template": "eval-rank-modality-agent",
+          "selected": "P10:index_nested_loop",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-4-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "median_ms": {
+            "P09:index_nested_loop": 20.21420793607831,
+            "P09:hash_semijoin": 28.027459047734737,
+            "P10:index_nested_loop": 0.7124170660972595,
+            "P10:hash_semijoin": 16.128709074109793
+          },
+          "selected_total_ms": {
+            "median": 1.4668749645352364,
+            "p95": 1.5748748555779457,
+            "min": 1.460584346204996,
+            "max": 1.5748748555779457
+          }
+        }
+      ],
+      "build": {
+        "build_and_policy_ms": 5929.9289169721305,
+        "qualification": "Fresh local RocksDB build and predicate publication; excludes source generation and embedding."
+      },
+      "store_load_ms": 209.58787482231855,
+      "index_disk_bytes": 53097255,
+      "warm_process_peak_rss_so_far_bytes": 1085587456,
+      "block_cache_capacity_bytes": 8388608
+    }
+  ],
+  "reopened": {
+    "protocol": {
+      "protocol": "reopened-planner-v1",
+      "parent": "planner-numeric-hybrid-v1",
+      "selection": "First frozen request in each evaluation track/scale/family, before inspecting measured winners.",
+      "repetitions": 5,
+      "regime": "Fresh Python process and fresh RocksDB handles per request; OS cache state is uncontrolled. This is not cold storage.",
+      "measurements": [
+        "parent process-launch-to-response",
+        "index/model/policy resource loading",
+        "first chosen execution including planning and evidence hydration",
+        "peak process RSS"
+      ],
+      "reference": "Expected answers from the complete independently SQLite-verified warm evaluation; query and model hashes must match."
+    },
+    "worker_sha256": "567f7f24ca0e064c75ae8ad18a9d8ffa103c89602aecb90e14e506c3686ef0aa",
+    "model_sha256": "2681fdd1f0e182724ab8e04aed5fdcda46ec0b57798dbe0a526c0c9fef54bb5b",
+    "status": "complete",
+    "results": [
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 1000,
+        "family": "numerical",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 1000,
+          "template": "eval-rank-configuration-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "configuration_id": "mock-2-c00060",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "75266c527a4caf1c9881"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 6.336249876767397,
+            "selected_total_ms": 0.9590000845491886,
+            "planning_ms": 0.3293748013675213,
+            "hydration_ms": 0.3886250779032707,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 123994112,
+            "process_wall_ms": 290.3972500935197
+          },
+          {
+            "resource_load_ms": 4.729624837636948,
+            "selected_total_ms": 0.41300011798739433,
+            "planning_ms": 0.22224988788366318,
+            "hydration_ms": 0.09416695684194565,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 123813888,
+            "process_wall_ms": 290.6042500399053
+          },
+          {
+            "resource_load_ms": 4.949375055730343,
+            "selected_total_ms": 0.4314156249165535,
+            "planning_ms": 0.2288329415023327,
+            "hydration_ms": 0.0949581153690815,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 123781120,
+            "process_wall_ms": 283.4613751620054
+          },
+          {
+            "resource_load_ms": 4.9191671423614025,
+            "selected_total_ms": 0.4513328894972801,
+            "planning_ms": 0.23745885118842125,
+            "hydration_ms": 0.10675005614757538,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 124583936,
+            "process_wall_ms": 294.317957945168
+          },
+          {
+            "resource_load_ms": 4.973708186298609,
+            "selected_total_ms": 0.3936672583222389,
+            "planning_ms": 0.20529190078377724,
+            "hydration_ms": 0.09449990466237068,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 123912192,
+            "process_wall_ms": 288.88704208657146
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 4.949375055730343,
+            "p95": 6.336249876767397,
+            "min": 4.729624837636948,
+            "max": 6.336249876767397
+          },
+          "selected_total_ms": {
+            "median": 0.4314156249165535,
+            "p95": 0.9590000845491886,
+            "min": 0.3936672583222389,
+            "max": 0.9590000845491886
+          },
+          "planning_ms": {
+            "median": 0.2288329415023327,
+            "p95": 0.3293748013675213,
+            "min": 0.20529190078377724,
+            "max": 0.3293748013675213
+          },
+          "hydration_ms": {
+            "median": 0.0949581153690815,
+            "p95": 0.3886250779032707,
+            "min": 0.09416695684194565,
+            "max": 0.3886250779032707
+          },
+          "process_wall_ms": {
+            "median": 290.3972500935197,
+            "p95": 294.317957945168,
+            "min": 283.4613751620054,
+            "max": 294.317957945168
+          },
+          "rss_peak_bytes": {
+            "median": 123912192,
+            "p95": 124583936,
+            "min": 123781120,
+            "max": 124583936
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 1000,
+        "family": "hybrid",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 1000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "61e77afc17393ba7d15c"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 4.950542002916336,
+            "selected_total_ms": 0.7018330506980419,
+            "planning_ms": 0.22516679018735886,
+            "hydration_ms": 0.02224976196885109,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 123764736,
+            "process_wall_ms": 285.3972092270851
+          },
+          {
+            "resource_load_ms": 4.7265407629311085,
+            "selected_total_ms": 0.4103332757949829,
+            "planning_ms": 0.23650005459785461,
+            "hydration_ms": 0.023791100829839706,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 123912192,
+            "process_wall_ms": 283.6765409447253
+          },
+          {
+            "resource_load_ms": 5.040416028350592,
+            "selected_total_ms": 0.3653746098279953,
+            "planning_ms": 0.21616695448756218,
+            "hydration_ms": 0.021750107407569885,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 124846080,
+            "process_wall_ms": 290.4981249012053
+          },
+          {
+            "resource_load_ms": 4.944833926856518,
+            "selected_total_ms": 0.41291583329439163,
+            "planning_ms": 0.23420806974172592,
+            "hydration_ms": 0.02512522041797638,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 123912192,
+            "process_wall_ms": 290.68054212257266
+          },
+          {
+            "resource_load_ms": 4.899666644632816,
+            "selected_total_ms": 0.38295891135931015,
+            "planning_ms": 0.2259998582303524,
+            "hydration_ms": 0.021541956812143326,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 124010496,
+            "process_wall_ms": 284.83991604298353
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 4.944833926856518,
+            "p95": 5.040416028350592,
+            "min": 4.7265407629311085,
+            "max": 5.040416028350592
+          },
+          "selected_total_ms": {
+            "median": 0.4103332757949829,
+            "p95": 0.7018330506980419,
+            "min": 0.3653746098279953,
+            "max": 0.7018330506980419
+          },
+          "planning_ms": {
+            "median": 0.2259998582303524,
+            "p95": 0.23650005459785461,
+            "min": 0.21616695448756218,
+            "max": 0.23650005459785461
+          },
+          "hydration_ms": {
+            "median": 0.02224976196885109,
+            "p95": 0.02512522041797638,
+            "min": 0.021541956812143326,
+            "max": 0.02512522041797638
+          },
+          "process_wall_ms": {
+            "median": 285.3972092270851,
+            "p95": 290.68054212257266,
+            "min": 283.6765409447253,
+            "max": 290.68054212257266
+          },
+          "rss_peak_bytes": {
+            "median": 123912192,
+            "p95": 124846080,
+            "min": 123764736,
+            "max": 124846080
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 10000,
+        "family": "numerical",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 10000,
+          "template": "eval-aggregate-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "951f13ce4418535b9a8b"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 8.152292110025883,
+            "selected_total_ms": 0.7216669619083405,
+            "planning_ms": 0.3492920659482479,
+            "hydration_ms": 0.0005844049155712128,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 126140416,
+            "process_wall_ms": 290.7628328539431
+          },
+          {
+            "resource_load_ms": 7.045249920338392,
+            "selected_total_ms": 0.35687489435076714,
+            "planning_ms": 0.20529096946120262,
+            "hydration_ms": 0.0004577450454235077,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 126107648,
+            "process_wall_ms": 287.7250839956105
+          },
+          {
+            "resource_load_ms": 6.980624981224537,
+            "selected_total_ms": 0.3566672094166279,
+            "planning_ms": 0.1977081410586834,
+            "hydration_ms": 0.0006249174475669861,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 126074880,
+            "process_wall_ms": 294.4577089510858
+          },
+          {
+            "resource_load_ms": 6.846667267382145,
+            "selected_total_ms": 0.3759590908885002,
+            "planning_ms": 0.22799987345933914,
+            "hydration_ms": 0.0005406327545642853,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 125861888,
+            "process_wall_ms": 292.32533322647214
+          },
+          {
+            "resource_load_ms": 6.953124888241291,
+            "selected_total_ms": 0.39245886728167534,
+            "planning_ms": 0.2471250481903553,
+            "hydration_ms": 0.00045821070671081543,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 126107648,
+            "process_wall_ms": 290.45379208400846
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 6.980624981224537,
+            "p95": 8.152292110025883,
+            "min": 6.846667267382145,
+            "max": 8.152292110025883
+          },
+          "selected_total_ms": {
+            "median": 0.3759590908885002,
+            "p95": 0.7216669619083405,
+            "min": 0.3566672094166279,
+            "max": 0.7216669619083405
+          },
+          "planning_ms": {
+            "median": 0.22799987345933914,
+            "p95": 0.3492920659482479,
+            "min": 0.1977081410586834,
+            "max": 0.3492920659482479
+          },
+          "hydration_ms": {
+            "median": 0.0005406327545642853,
+            "p95": 0.0006249174475669861,
+            "min": 0.0004577450454235077,
+            "max": 0.0006249174475669861
+          },
+          "process_wall_ms": {
+            "median": 290.7628328539431,
+            "p95": 294.4577089510858,
+            "min": 287.7250839956105,
+            "max": 294.4577089510858
+          },
+          "rss_peak_bytes": {
+            "median": 126107648,
+            "p95": 126140416,
+            "min": 125861888,
+            "max": 126140416
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 10000,
+        "family": "hybrid",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 10000,
+          "template": "eval-rank-configuration-modality",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "configuration_id": "mock-2-c00000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "2f06b49ee45a5d210d5e"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 6.907375063747168,
+            "selected_total_ms": 0.902458094060421,
+            "planning_ms": 0.2642502076923847,
+            "hydration_ms": 0.0003748573362827301,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126025728,
+            "process_wall_ms": 290.4426250606775
+          },
+          {
+            "resource_load_ms": 6.7079998552799225,
+            "selected_total_ms": 0.43191714212298393,
+            "planning_ms": 0.2882909029722214,
+            "hydration_ms": 0.00045821070671081543,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126140416,
+            "process_wall_ms": 293.72170893475413
+          },
+          {
+            "resource_load_ms": 6.834500003606081,
+            "selected_total_ms": 0.39845891296863556,
+            "planning_ms": 0.26074983179569244,
+            "hydration_ms": 0.0004163011908531189,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126238720,
+            "process_wall_ms": 288.223875220865
+          },
+          {
+            "resource_load_ms": 6.658749654889107,
+            "selected_total_ms": 0.3936667926609516,
+            "planning_ms": 0.25412486866116524,
+            "hydration_ms": 0.0004591420292854309,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126238720,
+            "process_wall_ms": 287.79708314687014
+          },
+          {
+            "resource_load_ms": 6.862542126327753,
+            "selected_total_ms": 0.4205838777124882,
+            "planning_ms": 0.2719578333199024,
+            "hydration_ms": 0.000500120222568512,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 125960192,
+            "process_wall_ms": 286.80412471294403
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 6.834500003606081,
+            "p95": 6.907375063747168,
+            "min": 6.658749654889107,
+            "max": 6.907375063747168
+          },
+          "selected_total_ms": {
+            "median": 0.4205838777124882,
+            "p95": 0.902458094060421,
+            "min": 0.3936667926609516,
+            "max": 0.902458094060421
+          },
+          "planning_ms": {
+            "median": 0.2642502076923847,
+            "p95": 0.2882909029722214,
+            "min": 0.25412486866116524,
+            "max": 0.2882909029722214
+          },
+          "hydration_ms": {
+            "median": 0.00045821070671081543,
+            "p95": 0.000500120222568512,
+            "min": 0.0003748573362827301,
+            "max": 0.000500120222568512
+          },
+          "process_wall_ms": {
+            "median": 288.223875220865,
+            "p95": 293.72170893475413,
+            "min": 286.80412471294403,
+            "max": 293.72170893475413
+          },
+          "rss_peak_bytes": {
+            "median": 126140416,
+            "p95": 126238720,
+            "min": 125960192,
+            "max": 126238720
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 25000,
+        "family": "numerical",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 25000,
+          "template": "eval-aggregate-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-2",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "mean",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "89e34be56db5ff757494"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 11.057165917009115,
+            "selected_total_ms": 0.9030420333147049,
+            "planning_ms": 0.35895779728889465,
+            "hydration_ms": 0.0005830079317092896,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 127254528,
+            "process_wall_ms": 293.1163338944316
+          },
+          {
+            "resource_load_ms": 8.72462522238493,
+            "selected_total_ms": 0.4736250266432762,
+            "planning_ms": 0.24237530305981636,
+            "hydration_ms": 0.0005420297384262085,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 127090688,
+            "process_wall_ms": 288.2674168795347
+          },
+          {
+            "resource_load_ms": 8.786665741354227,
+            "selected_total_ms": 0.4503331147134304,
+            "planning_ms": 0.22729067131876945,
+            "hydration_ms": 0.0005420297384262085,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 127238144,
+            "process_wall_ms": 292.2498327679932
+          },
+          {
+            "resource_load_ms": 8.7654166854918,
+            "selected_total_ms": 0.43124984949827194,
+            "planning_ms": 0.21929200738668442,
+            "hydration_ms": 0.00041583552956581116,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 127287296,
+            "process_wall_ms": 288.7966660782695
+          },
+          {
+            "resource_load_ms": 8.696583099663258,
+            "selected_total_ms": 0.4414999857544899,
+            "planning_ms": 0.22579217329621315,
+            "hydration_ms": 0.0005420297384262085,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 127270912,
+            "process_wall_ms": 293.9400002360344
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 8.7654166854918,
+            "p95": 11.057165917009115,
+            "min": 8.696583099663258,
+            "max": 11.057165917009115
+          },
+          "selected_total_ms": {
+            "median": 0.4503331147134304,
+            "p95": 0.9030420333147049,
+            "min": 0.43124984949827194,
+            "max": 0.9030420333147049
+          },
+          "planning_ms": {
+            "median": 0.22729067131876945,
+            "p95": 0.35895779728889465,
+            "min": 0.21929200738668442,
+            "max": 0.35895779728889465
+          },
+          "hydration_ms": {
+            "median": 0.0005420297384262085,
+            "p95": 0.0005830079317092896,
+            "min": 0.00041583552956581116,
+            "max": 0.0005830079317092896
+          },
+          "process_wall_ms": {
+            "median": 292.2498327679932,
+            "p95": 293.9400002360344,
+            "min": 288.2674168795347,
+            "max": 293.9400002360344
+          },
+          "rss_peak_bytes": {
+            "median": 127254528,
+            "p95": 127287296,
+            "min": 127090688,
+            "max": 127287296
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 25000,
+        "family": "hybrid",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 25000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "2ea9c309b38cc36b5fa4"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 8.834249805659056,
+            "selected_total_ms": 2.3226668126881123,
+            "planning_ms": 0.2805418334901333,
+            "hydration_ms": 0.27470802888274193,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127418368,
+            "process_wall_ms": 296.20145820081234
+          },
+          {
+            "resource_load_ms": 9.220374748110771,
+            "selected_total_ms": 1.1417502537369728,
+            "planning_ms": 0.28283288702368736,
+            "hydration_ms": 0.0954996794462204,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127500288,
+            "process_wall_ms": 298.9001669920981
+          },
+          {
+            "resource_load_ms": 8.9460420422256,
+            "selected_total_ms": 1.0189590975642204,
+            "planning_ms": 0.2726246602833271,
+            "hydration_ms": 0.0837910920381546,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127483904,
+            "process_wall_ms": 294.8652910999954
+          },
+          {
+            "resource_load_ms": 8.933249861001968,
+            "selected_total_ms": 1.0639997199177742,
+            "planning_ms": 0.2682497724890709,
+            "hydration_ms": 0.0839591957628727,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127401984,
+            "process_wall_ms": 294.2812079563737
+          },
+          {
+            "resource_load_ms": 8.822332601994276,
+            "selected_total_ms": 1.0962076485157013,
+            "planning_ms": 0.2864580601453781,
+            "hydration_ms": 0.08808309212327003,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127434752,
+            "process_wall_ms": 294.511332642287
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 8.933249861001968,
+            "p95": 9.220374748110771,
+            "min": 8.822332601994276,
+            "max": 9.220374748110771
+          },
+          "selected_total_ms": {
+            "median": 1.0962076485157013,
+            "p95": 2.3226668126881123,
+            "min": 1.0189590975642204,
+            "max": 2.3226668126881123
+          },
+          "planning_ms": {
+            "median": 0.2805418334901333,
+            "p95": 0.2864580601453781,
+            "min": 0.2682497724890709,
+            "max": 0.2864580601453781
+          },
+          "hydration_ms": {
+            "median": 0.08808309212327003,
+            "p95": 0.27470802888274193,
+            "min": 0.0837910920381546,
+            "max": 0.27470802888274193
+          },
+          "process_wall_ms": {
+            "median": 294.8652910999954,
+            "p95": 298.9001669920981,
+            "min": 294.2812079563737,
+            "max": 298.9001669920981
+          },
+          "rss_peak_bytes": {
+            "median": 127434752,
+            "p95": 127500288,
+            "min": 127401984,
+            "max": 127500288
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 50000,
+        "family": "numerical",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 50000,
+          "template": "eval-aggregate-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "latency",
+            "reporting_group": null,
+            "comparison_scope": "mock-4",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "min",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "e4dd0fb6ceaa0b725445"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 12.716999743133783,
+            "selected_total_ms": 1.0695001110434532,
+            "planning_ms": 0.38570817559957504,
+            "hydration_ms": 0.48058293759822845,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 130564096,
+            "process_wall_ms": 296.5722503140569
+          },
+          {
+            "resource_load_ms": 12.640584260225296,
+            "selected_total_ms": 0.39462512359023094,
+            "planning_ms": 0.26187486946582794,
+            "hydration_ms": 0.03416696563363075,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 130580480,
+            "process_wall_ms": 295.4098326154053
+          },
+          {
+            "resource_load_ms": 12.715167365968227,
+            "selected_total_ms": 0.39462512359023094,
+            "planning_ms": 0.2559171989560127,
+            "hydration_ms": 0.035375356674194336,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 130580480,
+            "process_wall_ms": 294.55037508159876
+          },
+          {
+            "resource_load_ms": 12.352250050753355,
+            "selected_total_ms": 0.3981250338256359,
+            "planning_ms": 0.23562507703900337,
+            "hydration_ms": 0.047540757805109024,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 130613248,
+            "process_wall_ms": 293.86204201728106
+          },
+          {
+            "resource_load_ms": 12.763625010848045,
+            "selected_total_ms": 0.42891688644886017,
+            "planning_ms": 0.2744169905781746,
+            "hydration_ms": 0.03837514668703079,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 130564096,
+            "process_wall_ms": 295.4774172976613
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 12.715167365968227,
+            "p95": 12.763625010848045,
+            "min": 12.352250050753355,
+            "max": 12.763625010848045
+          },
+          "selected_total_ms": {
+            "median": 0.3981250338256359,
+            "p95": 1.0695001110434532,
+            "min": 0.39462512359023094,
+            "max": 1.0695001110434532
+          },
+          "planning_ms": {
+            "median": 0.26187486946582794,
+            "p95": 0.38570817559957504,
+            "min": 0.23562507703900337,
+            "max": 0.38570817559957504
+          },
+          "hydration_ms": {
+            "median": 0.03837514668703079,
+            "p95": 0.48058293759822845,
+            "min": 0.03416696563363075,
+            "max": 0.48058293759822845
+          },
+          "process_wall_ms": {
+            "median": 295.4098326154053,
+            "p95": 296.5722503140569,
+            "min": 293.86204201728106,
+            "max": 296.5722503140569
+          },
+          "rss_peak_bytes": {
+            "median": 130580480,
+            "p95": 130613248,
+            "min": 130564096,
+            "max": 130613248
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "controlled",
+        "size": 50000,
+        "family": "hybrid",
+        "request": {
+          "track": "controlled",
+          "role": "evaluation",
+          "size": 50000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "mock-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "58d0dabddec6869f1bae"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 12.432083021849394,
+            "selected_total_ms": 9.125083219259977,
+            "planning_ms": 0.3227503038942814,
+            "hydration_ms": 0.884834211319685,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 133513216,
+            "process_wall_ms": 303.22533287107944
+          },
+          {
+            "resource_load_ms": 12.463042046874762,
+            "selected_total_ms": 6.845416966825724,
+            "planning_ms": 0.33575017005205154,
+            "hydration_ms": 0.5742921493947506,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 133496832,
+            "process_wall_ms": 300.92841666191816
+          },
+          {
+            "resource_load_ms": 12.633499689400196,
+            "selected_total_ms": 6.936667021363974,
+            "planning_ms": 0.34220796078443527,
+            "hydration_ms": 0.5916659720242023,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 133529600,
+            "process_wall_ms": 307.4512081220746
+          },
+          {
+            "resource_load_ms": 12.220417149364948,
+            "selected_total_ms": 6.810666993260384,
+            "planning_ms": 0.3370000049471855,
+            "hydration_ms": 0.5740001797676086,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 133414912,
+            "process_wall_ms": 304.7062917612493
+          },
+          {
+            "resource_load_ms": 12.471874710172415,
+            "selected_total_ms": 6.6916667856276035,
+            "planning_ms": 0.31558284536004066,
+            "hydration_ms": 0.5873339250683784,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 133726208,
+            "process_wall_ms": 309.70245925709605
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 12.463042046874762,
+            "p95": 12.633499689400196,
+            "min": 12.220417149364948,
+            "max": 12.633499689400196
+          },
+          "selected_total_ms": {
+            "median": 6.845416966825724,
+            "p95": 9.125083219259977,
+            "min": 6.6916667856276035,
+            "max": 9.125083219259977
+          },
+          "planning_ms": {
+            "median": 0.33575017005205154,
+            "p95": 0.34220796078443527,
+            "min": 0.31558284536004066,
+            "max": 0.34220796078443527
+          },
+          "hydration_ms": {
+            "median": 0.5873339250683784,
+            "p95": 0.884834211319685,
+            "min": 0.5740001797676086,
+            "max": 0.884834211319685
+          },
+          "process_wall_ms": {
+            "median": 304.7062917612493,
+            "p95": 309.70245925709605,
+            "min": 300.92841666191816,
+            "max": 309.70245925709605
+          },
+          "rss_peak_bytes": {
+            "median": 133513216,
+            "p95": 133726208,
+            "min": 133414912,
+            "max": 133726208
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 1000,
+        "family": "numerical",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 1000,
+          "template": "eval-rank-modality-agent",
+          "family": "numerical",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-67-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "298a00e1110bcc988a12"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 7.633582688868046,
+            "selected_total_ms": 1.0298341512680054,
+            "planning_ms": 0.36225002259016037,
+            "hydration_ms": 0.4354999400675297,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 126763008,
+            "process_wall_ms": 299.08808413892984
+          },
+          {
+            "resource_load_ms": 6.320958025753498,
+            "selected_total_ms": 0.39395876228809357,
+            "planning_ms": 0.23837480694055557,
+            "hydration_ms": 0.05170796066522598,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 127238144,
+            "process_wall_ms": 292.10029216483235
+          },
+          {
+            "resource_load_ms": 6.028958130627871,
+            "selected_total_ms": 0.376374926418066,
+            "planning_ms": 0.22900011390447617,
+            "hydration_ms": 0.05208374932408333,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 126763008,
+            "process_wall_ms": 289.7324590012431
+          },
+          {
+            "resource_load_ms": 5.704542156308889,
+            "selected_total_ms": 0.3505838103592396,
+            "planning_ms": 0.2049165777862072,
+            "hydration_ms": 0.05041714757680893,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 127008768,
+            "process_wall_ms": 289.65083323419094
+          },
+          {
+            "resource_load_ms": 5.692250095307827,
+            "selected_total_ms": 0.3497921861708164,
+            "planning_ms": 0.2087908796966076,
+            "hydration_ms": 0.0499160960316658,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 126746624,
+            "process_wall_ms": 291.0897908732295
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 6.028958130627871,
+            "p95": 7.633582688868046,
+            "min": 5.692250095307827,
+            "max": 7.633582688868046
+          },
+          "selected_total_ms": {
+            "median": 0.376374926418066,
+            "p95": 1.0298341512680054,
+            "min": 0.3497921861708164,
+            "max": 1.0298341512680054
+          },
+          "planning_ms": {
+            "median": 0.22900011390447617,
+            "p95": 0.36225002259016037,
+            "min": 0.2049165777862072,
+            "max": 0.36225002259016037
+          },
+          "hydration_ms": {
+            "median": 0.05170796066522598,
+            "p95": 0.4354999400675297,
+            "min": 0.0499160960316658,
+            "max": 0.4354999400675297
+          },
+          "process_wall_ms": {
+            "median": 291.0897908732295,
+            "p95": 299.08808413892984,
+            "min": 289.65083323419094,
+            "max": 299.08808413892984
+          },
+          "rss_peak_bytes": {
+            "median": 126763008,
+            "p95": 127238144,
+            "min": 126746624,
+            "max": 127238144
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 1000,
+        "family": "hybrid",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 1000,
+          "template": "eval-rank-configuration-modality",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-7-cohort-1",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00003-cfg-000",
+              "modality": "vision"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "0fd2998615fad1a946c8"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 5.888167303055525,
+            "selected_total_ms": 0.9000413119792938,
+            "planning_ms": 0.26412494480609894,
+            "hydration_ms": 0.00037532299757003784,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126926848,
+            "process_wall_ms": 290.68216728046536
+          },
+          {
+            "resource_load_ms": 5.728375166654587,
+            "selected_total_ms": 0.3715828061103821,
+            "planning_ms": 0.24362513795495033,
+            "hydration_ms": 0.000500120222568512,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127893504,
+            "process_wall_ms": 290.45354202389717
+          },
+          {
+            "resource_load_ms": 5.6810830719769,
+            "selected_total_ms": 0.36345934495329857,
+            "planning_ms": 0.2420833334326744,
+            "hydration_ms": 0.0003748573362827301,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 127008768,
+            "process_wall_ms": 289.8473753593862
+          },
+          {
+            "resource_load_ms": 5.646708887070417,
+            "selected_total_ms": 0.37833303213119507,
+            "planning_ms": 0.24899980053305626,
+            "hydration_ms": 0.0004577450454235077,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126746624,
+            "process_wall_ms": 288.8617920689285
+          },
+          {
+            "resource_load_ms": 5.813333205878735,
+            "selected_total_ms": 0.3636246547102928,
+            "planning_ms": 0.24216622114181519,
+            "hydration_ms": 0.00033387914299964905,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 126779392,
+            "process_wall_ms": 289.276959374547
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 5.728375166654587,
+            "p95": 5.888167303055525,
+            "min": 5.646708887070417,
+            "max": 5.888167303055525
+          },
+          "selected_total_ms": {
+            "median": 0.3715828061103821,
+            "p95": 0.9000413119792938,
+            "min": 0.36345934495329857,
+            "max": 0.9000413119792938
+          },
+          "planning_ms": {
+            "median": 0.24362513795495033,
+            "p95": 0.26412494480609894,
+            "min": 0.2420833334326744,
+            "max": 0.26412494480609894
+          },
+          "hydration_ms": {
+            "median": 0.00037532299757003784,
+            "p95": 0.000500120222568512,
+            "min": 0.00033387914299964905,
+            "max": 0.000500120222568512
+          },
+          "process_wall_ms": {
+            "median": 289.8473753593862,
+            "p95": 290.68216728046536,
+            "min": 288.8617920689285,
+            "max": 290.68216728046536
+          },
+          "rss_peak_bytes": {
+            "median": 126926848,
+            "p95": 127893504,
+            "min": 126746624,
+            "max": 127893504
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 10000,
+        "family": "numerical",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 10000,
+          "template": "eval-rank-configuration-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-0",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00005-cfg-000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "d02e92c8c32df92401b1"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 40.156917180866,
+            "selected_total_ms": 1.1937078088521957,
+            "planning_ms": 0.48225000500679016,
+            "hydration_ms": 0.344250351190567,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 161480704,
+            "process_wall_ms": 328.2690420746803
+          },
+          {
+            "resource_load_ms": 37.08716621622443,
+            "selected_total_ms": 0.44408394023776054,
+            "planning_ms": 0.2876250073313713,
+            "hydration_ms": 0.03300001844763756,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 161562624,
+            "process_wall_ms": 324.1575420834124
+          },
+          {
+            "resource_load_ms": 38.655958604067564,
+            "selected_total_ms": 0.6677089259028435,
+            "planning_ms": 0.36508310586214066,
+            "hydration_ms": 0.038708094507455826,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 161611776,
+            "process_wall_ms": 330.57129196822643
+          },
+          {
+            "resource_load_ms": 38.22587477043271,
+            "selected_total_ms": 0.4354165866971016,
+            "planning_ms": 0.27908291667699814,
+            "hydration_ms": 0.03195879980921745,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 161562624,
+            "process_wall_ms": 327.4961248971522
+          },
+          {
+            "resource_load_ms": 40.90062482282519,
+            "selected_total_ms": 0.4721670411527157,
+            "planning_ms": 0.3076251596212387,
+            "hydration_ms": 0.036667101085186005,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 161644544,
+            "process_wall_ms": 331.6310839727521
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 38.655958604067564,
+            "p95": 40.90062482282519,
+            "min": 37.08716621622443,
+            "max": 40.90062482282519
+          },
+          "selected_total_ms": {
+            "median": 0.4721670411527157,
+            "p95": 1.1937078088521957,
+            "min": 0.4354165866971016,
+            "max": 1.1937078088521957
+          },
+          "planning_ms": {
+            "median": 0.3076251596212387,
+            "p95": 0.48225000500679016,
+            "min": 0.27908291667699814,
+            "max": 0.48225000500679016
+          },
+          "hydration_ms": {
+            "median": 0.036667101085186005,
+            "p95": 0.344250351190567,
+            "min": 0.03195879980921745,
+            "max": 0.344250351190567
+          },
+          "process_wall_ms": {
+            "median": 328.2690420746803,
+            "p95": 331.6310839727521,
+            "min": 324.1575420834124,
+            "max": 331.6310839727521
+          },
+          "rss_peak_bytes": {
+            "median": 161562624,
+            "p95": 161644544,
+            "min": 161480704,
+            "max": 161644544
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 10000,
+        "family": "hybrid",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 10000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 41,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "9d3a4ac83bb9b52a1e0d"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 37.96670865267515,
+            "selected_total_ms": 19.70195770263672,
+            "planning_ms": 0.3914162516593933,
+            "hydration_ms": 2.7431659400463104,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 163840000,
+            "process_wall_ms": 351.29679227247834
+          },
+          {
+            "resource_load_ms": 37.48362511396408,
+            "selected_total_ms": 6.908416748046875,
+            "planning_ms": 0.3810417838394642,
+            "hydration_ms": 0.6774580106139183,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 163987456,
+            "process_wall_ms": 332.74445915594697
+          },
+          {
+            "resource_load_ms": 37.80241683125496,
+            "selected_total_ms": 6.76095811650157,
+            "planning_ms": 0.3953748382627964,
+            "hydration_ms": 0.6902087479829788,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 163840000,
+            "process_wall_ms": 335.53541684523225
+          },
+          {
+            "resource_load_ms": 38.38379215449095,
+            "selected_total_ms": 6.593166850507259,
+            "planning_ms": 0.36341696977615356,
+            "hydration_ms": 0.6563332863152027,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 163921920,
+            "process_wall_ms": 333.425875287503
+          },
+          {
+            "resource_load_ms": 37.72350028157234,
+            "selected_total_ms": 6.823915988206863,
+            "planning_ms": 0.380499754101038,
+            "hydration_ms": 0.6629172712564468,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 164446208,
+            "process_wall_ms": 331.0515829361975
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 37.80241683125496,
+            "p95": 38.38379215449095,
+            "min": 37.48362511396408,
+            "max": 38.38379215449095
+          },
+          "selected_total_ms": {
+            "median": 6.823915988206863,
+            "p95": 19.70195770263672,
+            "min": 6.593166850507259,
+            "max": 19.70195770263672
+          },
+          "planning_ms": {
+            "median": 0.3810417838394642,
+            "p95": 0.3953748382627964,
+            "min": 0.36341696977615356,
+            "max": 0.3953748382627964
+          },
+          "hydration_ms": {
+            "median": 0.6774580106139183,
+            "p95": 2.7431659400463104,
+            "min": 0.6563332863152027,
+            "max": 2.7431659400463104
+          },
+          "process_wall_ms": {
+            "median": 333.425875287503,
+            "p95": 351.29679227247834,
+            "min": 331.0515829361975,
+            "max": 351.29679227247834
+          },
+          "rss_peak_bytes": {
+            "median": 163921920,
+            "p95": 164446208,
+            "min": 163840000,
+            "max": 164446208
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 25000,
+        "family": "numerical",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 25000,
+          "template": "eval-rank-configuration-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-47-cohort-0",
+            "filters": {
+              "configuration_id": "sim-20267-paper-00066-cfg-000",
+              "modality": "text"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "higher",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "885aa90f64a99f164acb"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 113.71562536805868,
+            "selected_total_ms": 0.48016710206866264,
+            "planning_ms": 0.31187525019049644,
+            "hydration_ms": 0.033542048186063766,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 211714048,
+            "process_wall_ms": 409.97462486848235
+          },
+          {
+            "resource_load_ms": 99.2396674118936,
+            "selected_total_ms": 0.4687919281423092,
+            "planning_ms": 0.30562514439225197,
+            "hydration_ms": 0.03083283081650734,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 211681280,
+            "process_wall_ms": 390.4315419495106
+          },
+          {
+            "resource_load_ms": 102.80512506142259,
+            "selected_total_ms": 0.5234582349658012,
+            "planning_ms": 0.3436249680817127,
+            "hydration_ms": 0.034207943826913834,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 211697664,
+            "process_wall_ms": 394.3644161336124
+          },
+          {
+            "resource_load_ms": 105.75741622596979,
+            "selected_total_ms": 0.5334592424333096,
+            "planning_ms": 0.3582499921321869,
+            "hydration_ms": 0.03595789894461632,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 212582400,
+            "process_wall_ms": 397.1503749489784
+          },
+          {
+            "resource_load_ms": 104.79170782491565,
+            "selected_total_ms": 0.5234582349658012,
+            "planning_ms": 0.3527919761836529,
+            "hydration_ms": 0.03516674041748047,
+            "selected": "P02",
+            "selected_join": null,
+            "rss_peak_bytes": 211828736,
+            "process_wall_ms": 400.31629195436835
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 104.79170782491565,
+            "p95": 113.71562536805868,
+            "min": 99.2396674118936,
+            "max": 113.71562536805868
+          },
+          "selected_total_ms": {
+            "median": 0.5234582349658012,
+            "p95": 0.5334592424333096,
+            "min": 0.4687919281423092,
+            "max": 0.5334592424333096
+          },
+          "planning_ms": {
+            "median": 0.3436249680817127,
+            "p95": 0.3582499921321869,
+            "min": 0.30562514439225197,
+            "max": 0.3582499921321869
+          },
+          "hydration_ms": {
+            "median": 0.034207943826913834,
+            "p95": 0.03595789894461632,
+            "min": 0.03083283081650734,
+            "max": 0.03595789894461632
+          },
+          "process_wall_ms": {
+            "median": 397.1503749489784,
+            "p95": 409.97462486848235,
+            "min": 390.4315419495106,
+            "max": 409.97462486848235
+          },
+          "rss_peak_bytes": {
+            "median": 211714048,
+            "p95": 212582400,
+            "min": 211681280,
+            "max": 212582400
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 25000,
+        "family": "hybrid",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 25000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "accuracy",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-47-cohort-0",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "67e4675d98e8e99bf896"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 105.11145927011967,
+            "selected_total_ms": 0.7016249001026154,
+            "planning_ms": 0.26475032791495323,
+            "hydration_ms": 0.056875403970479965,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 211812352,
+            "process_wall_ms": 399.616917129606
+          },
+          {
+            "resource_load_ms": 99.9839580617845,
+            "selected_total_ms": 0.6997077725827694,
+            "planning_ms": 0.2608327195048332,
+            "hydration_ms": 0.057042110711336136,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 211681280,
+            "process_wall_ms": 394.6275827474892
+          },
+          {
+            "resource_load_ms": 99.84545782208443,
+            "selected_total_ms": 0.6814580410718918,
+            "planning_ms": 0.25891605764627457,
+            "hydration_ms": 0.05683302879333496,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 211828736,
+            "process_wall_ms": 391.676917206496
+          },
+          {
+            "resource_load_ms": 99.35137489810586,
+            "selected_total_ms": 0.6866250187158585,
+            "planning_ms": 0.26187486946582794,
+            "hydration_ms": 0.05708308890461922,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 212123648,
+            "process_wall_ms": 396.78124990314245
+          },
+          {
+            "resource_load_ms": 98.96670840680599,
+            "selected_total_ms": 0.7101250812411308,
+            "planning_ms": 0.26950007304549217,
+            "hydration_ms": 0.05933409556746483,
+            "selected": "P09",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 211861504,
+            "process_wall_ms": 392.0790827833116
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 99.84545782208443,
+            "p95": 105.11145927011967,
+            "min": 98.96670840680599,
+            "max": 105.11145927011967
+          },
+          "selected_total_ms": {
+            "median": 0.6997077725827694,
+            "p95": 0.7101250812411308,
+            "min": 0.6814580410718918,
+            "max": 0.7101250812411308
+          },
+          "planning_ms": {
+            "median": 0.26187486946582794,
+            "p95": 0.26950007304549217,
+            "min": 0.25891605764627457,
+            "max": 0.26950007304549217
+          },
+          "hydration_ms": {
+            "median": 0.057042110711336136,
+            "p95": 0.05933409556746483,
+            "min": 0.05683302879333496,
+            "max": 0.05933409556746483
+          },
+          "process_wall_ms": {
+            "median": 394.6275827474892,
+            "p95": 399.616917129606,
+            "min": 391.676917206496,
+            "max": 399.616917129606
+          },
+          "rss_peak_bytes": {
+            "median": 211828736,
+            "p95": 212123648,
+            "min": 211681280,
+            "max": 212123648
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 50000,
+        "family": "numerical",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 50000,
+          "template": "eval-aggregate-modality",
+          "family": "numerical",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "modality": "vision"
+            },
+            "operation": "aggregate",
+            "aggregate": "max",
+            "direction": "higher",
+            "k": 5,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "31ca4b203f1cb2e39bb5"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 182.28062521666288,
+            "selected_total_ms": 0.4886249080300331,
+            "planning_ms": 0.32179197296500206,
+            "hydration_ms": 0.03824988380074501,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 287621120,
+            "process_wall_ms": 484.43720769137144
+          },
+          {
+            "resource_load_ms": 181.94191623479128,
+            "selected_total_ms": 0.48070820048451424,
+            "planning_ms": 0.31250016763806343,
+            "hydration_ms": 0.04133302718400955,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 287850496,
+            "process_wall_ms": 482.6414999552071
+          },
+          {
+            "resource_load_ms": 180.47749996185303,
+            "selected_total_ms": 0.48954226076602936,
+            "planning_ms": 0.3177500329911709,
+            "hydration_ms": 0.04041707143187523,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 287784960,
+            "process_wall_ms": 482.3229578323662
+          },
+          {
+            "resource_load_ms": 207.64958392828703,
+            "selected_total_ms": 0.5266671068966389,
+            "planning_ms": 0.3353329375386238,
+            "hydration_ms": 0.049625057727098465,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 287932416,
+            "process_wall_ms": 515.7301248982549
+          },
+          {
+            "resource_load_ms": 205.98591724410653,
+            "selected_total_ms": 0.514499843120575,
+            "planning_ms": 0.3360407426953316,
+            "hydration_ms": 0.04529207944869995,
+            "selected": "P04",
+            "selected_join": null,
+            "rss_peak_bytes": 290029568,
+            "process_wall_ms": 557.9662919044495
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 182.28062521666288,
+            "p95": 207.64958392828703,
+            "min": 180.47749996185303,
+            "max": 207.64958392828703
+          },
+          "selected_total_ms": {
+            "median": 0.48954226076602936,
+            "p95": 0.5266671068966389,
+            "min": 0.48070820048451424,
+            "max": 0.5266671068966389
+          },
+          "planning_ms": {
+            "median": 0.32179197296500206,
+            "p95": 0.3360407426953316,
+            "min": 0.31250016763806343,
+            "max": 0.3360407426953316
+          },
+          "hydration_ms": {
+            "median": 0.04133302718400955,
+            "p95": 0.049625057727098465,
+            "min": 0.03824988380074501,
+            "max": 0.049625057727098465
+          },
+          "process_wall_ms": {
+            "median": 484.43720769137144,
+            "p95": 557.9662919044495,
+            "min": 482.3229578323662,
+            "max": 557.9662919044495
+          },
+          "rss_peak_bytes": {
+            "median": 287850496,
+            "p95": 290029568,
+            "min": 287621120,
+            "max": 290029568
+          }
+        }
+      },
+      {
+        "role": "evaluation",
+        "track": "source_shaped",
+        "size": 50000,
+        "family": "hybrid",
+        "request": {
+          "track": "source_shaped",
+          "role": "evaluation",
+          "size": 50000,
+          "template": "eval-rank-modality-agent",
+          "family": "hybrid",
+          "query": {
+            "metric_id": "success",
+            "reporting_group": null,
+            "comparison_scope": "sim-20267-benchmark-5-cohort-1",
+            "filters": {
+              "modality": "vision",
+              "agent_kind": "machine"
+            },
+            "operation": "topk",
+            "aggregate": "count",
+            "direction": "lower",
+            "k": 17,
+            "include_conflicts": false,
+            "mode": "exact",
+            "result_unit": "claims",
+            "tie_policy": "value_then_id",
+            "dedup_policy": "source_claims"
+          },
+          "id": "1aaa90189f9e6baf511d"
+        },
+        "runs": [
+          {
+            "resource_load_ms": 178.82299982011318,
+            "selected_total_ms": 5.716291721910238,
+            "planning_ms": 1.0110423900187016,
+            "hydration_ms": 0.32779108732938766,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 290897920,
+            "process_wall_ms": 492.1327088959515
+          },
+          {
+            "resource_load_ms": 181.80137500166893,
+            "selected_total_ms": 5.726207979023457,
+            "planning_ms": 1.0174578055739403,
+            "hydration_ms": 0.340375117957592,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 289259520,
+            "process_wall_ms": 510.8432499691844
+          },
+          {
+            "resource_load_ms": 178.97474998608232,
+            "selected_total_ms": 5.664750002324581,
+            "planning_ms": 1.0018753819167614,
+            "hydration_ms": 0.32070884481072426,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 289325056,
+            "process_wall_ms": 489.84341602772474
+          },
+          {
+            "resource_load_ms": 180.6171671487391,
+            "selected_total_ms": 5.669000092893839,
+            "planning_ms": 0.9957496076822281,
+            "hydration_ms": 0.3272080793976784,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 289800192,
+            "process_wall_ms": 498.0081249959767
+          },
+          {
+            "resource_load_ms": 181.87524983659387,
+            "selected_total_ms": 5.634500179439783,
+            "planning_ms": 0.9981249459087849,
+            "hydration_ms": 0.3176247701048851,
+            "selected": "P10",
+            "selected_join": "index_nested_loop",
+            "rss_peak_bytes": 289570816,
+            "process_wall_ms": 494.58333291113377
+          }
+        ],
+        "summary": {
+          "resource_load_ms": {
+            "median": 180.6171671487391,
+            "p95": 181.87524983659387,
+            "min": 178.82299982011318,
+            "max": 181.87524983659387
+          },
+          "selected_total_ms": {
+            "median": 5.669000092893839,
+            "p95": 5.726207979023457,
+            "min": 5.634500179439783,
+            "max": 5.726207979023457
+          },
+          "planning_ms": {
+            "median": 1.0018753819167614,
+            "p95": 1.0174578055739403,
+            "min": 0.9957496076822281,
+            "max": 1.0174578055739403
+          },
+          "hydration_ms": {
+            "median": 0.3272080793976784,
+            "p95": 0.340375117957592,
+            "min": 0.3176247701048851,
+            "max": 0.340375117957592
+          },
+          "process_wall_ms": {
+            "median": 494.58333291113377,
+            "p95": 510.8432499691844,
+            "min": 489.84341602772474,
+            "max": 510.8432499691844
+          },
+          "rss_peak_bytes": {
+            "median": 289570816,
+            "p95": 290897920,
+            "min": 289259520,
+            "max": 290897920
+          }
+        }
+      }
+    ]
+  },
+  "adaptive": {
+    "protocol": {
+      "protocol": "controlled-adaptive-v1",
+      "role": "evaluation",
+      "track": "controlled",
+      "size": 50000,
+      "scope": "mock-1",
+      "metric": "success",
+      "k": 17,
+      "filters": {
+        "modality": "vision"
+      },
+      "direction": "higher",
+      "budget": "max(32, twice the global-independence P03 prefix estimate)",
+      "start": "Force an ordered start as a controlled adaptation exercise; separately record what the stale cost planner would actually choose.",
+      "candidates": [
+        "P03-static",
+        "P02",
+        "P03-adaptive"
+      ],
+      "repetitions": 5,
+      "plan_order_seed": 51727,
+      "overhead": "switch_setup_and_first_candidate_ms measures generator setup, seek and first fallback candidate retrieval. It is included in adaptive total time, not added again. Remaining posting work and deduplication remain execution work.",
+      "reference": "Independent SQLite top-k over the same frozen records."
+    },
+    "model_sha256": "2681fdd1f0e182724ab8e04aed5fdcda46ec0b57798dbe0a526c0c9fef54bb5b",
+    "stale_explain": {
+      "selected": "P02",
+      "planning_ms": 0.571040902286768,
+      "candidates": [
+        {
+          "plan": "P01",
+          "operators": [
+            "ScopeScan",
+            "Filter",
+            "TopKOrAggregate"
+          ],
+          "ordered_requirement": null,
+          "estimated_work": {
+            "scanned": 2500,
+            "postings": 0,
+            "fetches": 2500,
+            "bytes_read": 0,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "estimated_ms": 13.883888537016922,
+          "exact": true
+        },
+        {
+          "plan": "P02",
+          "operators": [
+            "PostingScan",
+            "Fetch",
+            "Filter",
+            "TopKOrAggregate"
+          ],
+          "ordered_requirement": null,
+          "estimated_work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 0,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "estimated_ms": 0.36098110196244,
+          "exact": true
+        },
+        {
+          "plan": "P03",
+          "operators": [
+            "ScoreScan",
+            "Fetch",
+            "Filter",
+            "SafeStop"
+          ],
+          "ordered_requirement": {
+            "direction": "higher",
+            "qualifying_rows": 17
+          },
+          "estimated_work": {
+            "scanned": 659,
+            "postings": 0,
+            "fetches": 659,
+            "bytes_read": 0,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "estimated_ms": 3.659793018357661,
+          "exact": true
+        },
+        {
+          "plan": "P04",
+          "operators": [
+            "CoveringScan",
+            "Filter",
+            "TopKOrAggregate"
+          ],
+          "ordered_requirement": {
+            "direction": "higher",
+            "qualifying_rows": 17
+          },
+          "estimated_work": {
+            "scanned": 659,
+            "postings": 0,
+            "fetches": 0,
+            "bytes_read": 0,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "estimated_ms": 1.457756213791036,
+          "exact": true
+        }
+      ],
+      "statistics": "global independence"
+    },
+    "budget": 1318,
+    "query": {
+      "metric_id": "success",
+      "reporting_group": null,
+      "comparison_scope": "mock-1",
+      "filters": {
+        "modality": "vision"
+      },
+      "operation": "topk",
+      "aggregate": "count",
+      "direction": "higher",
+      "k": 17,
+      "include_conflicts": false,
+      "mode": "exact",
+      "result_unit": "claims",
+      "tie_policy": "value_then_id",
+      "dedup_policy": "source_claims"
+    },
+    "runs": {
+      "P03-static": [
+        {
+          "total_ms": 14.094042126089334,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 14.082416892051697,
+          "work": {
+            "scanned": 2452,
+            "postings": 0,
+            "fetches": 2452,
+            "bytes_read": 1506447,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete higher score index established the result after 17 qualifying row(s).",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 11.76166720688343,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 11.748250108212233,
+          "work": {
+            "scanned": 2452,
+            "postings": 0,
+            "fetches": 2452,
+            "bytes_read": 1506447,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete higher score index established the result after 17 qualifying row(s).",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 12.460500001907349,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 12.44020787999034,
+          "work": {
+            "scanned": 2452,
+            "postings": 0,
+            "fetches": 2452,
+            "bytes_read": 1506447,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete higher score index established the result after 17 qualifying row(s).",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 11.66483387351036,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 11.655707843601704,
+          "work": {
+            "scanned": 2452,
+            "postings": 0,
+            "fetches": 2452,
+            "bytes_read": 1506447,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete higher score index established the result after 17 qualifying row(s).",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 12.233708053827286,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 12.22245767712593,
+          "work": {
+            "scanned": 2452,
+            "postings": 0,
+            "fetches": 2452,
+            "bytes_read": 1506447,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete higher score index established the result after 17 qualifying row(s).",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        }
+      ],
+      "P02": [
+        {
+          "total_ms": 0.35833287984132767,
+          "plan": "P02",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 0.34845806658267975,
+          "work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 39950,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 0.36225002259016037,
+          "plan": "P02",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 0.35304203629493713,
+          "work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 39950,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 0.44229207560420036,
+          "plan": "P02",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 0.43337466195225716,
+          "work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 39950,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 0.36616669967770576,
+          "plan": "P02",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 0.35741738975048065,
+          "work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 39950,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 0.3759590908885002,
+          "plan": "P02",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 0.3676251508295536,
+          "work": {
+            "scanned": 65,
+            "postings": 65,
+            "fetches": 65,
+            "bytes_read": 39950,
+            "sorted_rows": 65,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.0,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        }
+      ],
+      "P03-adaptive": [
+        {
+          "total_ms": 10.954875033348799,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 10.92270901426673,
+          "work": {
+            "scanned": 1383,
+            "postings": 65,
+            "fetches": 1383,
+            "bytes_read": 849746,
+            "sorted_rows": 65,
+            "seeks": 2,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 1
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.11870777234435081,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 6.663000211119652,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 6.636207923293114,
+          "work": {
+            "scanned": 1383,
+            "postings": 65,
+            "fetches": 1383,
+            "bytes_read": 849746,
+            "sorted_rows": 65,
+            "seeks": 2,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 1
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.010624993592500687,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 6.635458674281836,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 6.613124627619982,
+          "work": {
+            "scanned": 1383,
+            "postings": 65,
+            "fetches": 1383,
+            "bytes_read": 849746,
+            "sorted_rows": 65,
+            "seeks": 2,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 1
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.009125098586082458,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 6.81925006210804,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 6.7976671271026134,
+          "work": {
+            "scanned": 1383,
+            "postings": 65,
+            "fetches": 1383,
+            "bytes_read": 849746,
+            "sorted_rows": 65,
+            "seeks": 2,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 1
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.008250121027231216,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        },
+        {
+          "total_ms": 6.769041996449232,
+          "plan": "P03",
+          "query_hash": "a526293beeecdf52b256c5395954bfafd06bfd5fa70fd7cc6ef8063c72240eb7",
+          "ids": [
+            "mock-1-c00012-run0-success",
+            "mock-1-c00012-run3-success",
+            "mock-1-c00011-run1-success",
+            "mock-1-c00012-run1-success",
+            "mock-1-c00012-run2-success",
+            "mock-1-c00009-run2-success",
+            "mock-1-c00010-run1-success",
+            "mock-1-c00011-run0-success",
+            "mock-1-c00011-run2-success",
+            "mock-1-c00008-run3-success",
+            "mock-1-c00010-run4-success",
+            "mock-1-c00008-run0-success",
+            "mock-1-c00011-run4-success",
+            "mock-1-c00009-run3-success",
+            "mock-1-c00009-run0-success",
+            "mock-1-c00006-run0-success",
+            "mock-1-c00009-run4-success"
+          ],
+          "witness_ids": [],
+          "value": null,
+          "elapsed_ms": 6.749041844159365,
+          "work": {
+            "scanned": 1383,
+            "postings": 65,
+            "fetches": 1383,
+            "bytes_read": 849746,
+            "sorted_rows": 65,
+            "seeks": 2,
+            "hydrated": 0,
+            "vector_comparisons": 0,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 1
+          },
+          "complete": true,
+          "coverage_reason": "Complete enumeration of the eligible stored scope or posting set, including any retained pre-switch work.",
+          "switch_setup_and_first_candidate_ms": 0.008041970431804657,
+          "qualification": "Exact over stored source claims under the specified scope; extraction truth is separate."
+        }
+      ]
+    },
+    "summary": {
+      "P03-static": {
+        "median": 12.233708053827286,
+        "p95": 14.094042126089334,
+        "min": 11.66483387351036,
+        "max": 14.094042126089334
+      },
+      "P02": {
+        "median": 0.36616669967770576,
+        "p95": 0.44229207560420036,
+        "min": 0.35833287984132767,
+        "max": 0.44229207560420036
+      },
+      "P03-adaptive": {
+        "median": 6.769041996449232,
+        "p95": 10.954875033348799,
+        "min": 6.635458674281836,
+        "max": 10.954875033348799
+      }
+    },
+    "qualification": "Forced stale ordered start, not a claim that the cost planner selected the ordered path. All sunk work and transition setup remain in total elapsed time. Warm-local experiment, not cold storage."
+  },
+  "qualifications": [
+    "Five warm repetitions per frozen request. Repeated timings are not independent accuracy examples.",
+    "Fixed totals include the same evidence-read cost; planner/rule totals include their actual selection overhead.",
+    "Fresh-process runs do not control OS caches and are not cold-disk measurements.",
+    "Warm-process peak RSS includes loaded datasets/reference state and prior strata; fresh-process RSS provides a separate view.",
+    "Generator families and source profile are shared; unseen templates, result limits and seeds do not establish arbitrary-workload generalization.",
+    "All losing cases and failed estimates remain in their complete raw reports."
+  ]
+}

@@ -4,6 +4,7 @@ The web interface uses these endpoints. /api/embed and /api/interpret can call V
 remain server-side. Bind to loopback and accept only same-origin requests.
 """
 
+import hashlib
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -21,6 +22,39 @@ from .models import PLANS, Contract, Query
 from .natural import InterpretRequest, interpret
 from .planner import CostModel
 from .storage import Store, prefix, segment
+
+
+def runtime_planner(root, vector_manifest=None):
+    """Activate completed numeric/hybrid evaluation without changing vector evidence."""
+    from .planner import FEATURES
+
+    root = Path(root)
+    planner = UnifiedPlanner.from_artifacts(root / "artifacts", vector_manifest=vector_manifest)
+    planner.calibration_provenance = {"numerical_hybrid": "development", "semantic": "development"}
+    final = root / "artifacts/evaluation/v1"
+    summary_path = final / "summary.json"
+    if not summary_path.exists():
+        return planner
+    summary = json.loads(summary_path.read_text())
+    if summary.get("status") != "complete":
+        return planner
+    model_bytes = (final / "models.json").read_bytes()
+    if hashlib.sha256(model_bytes).hexdigest() != summary["model_sha256"]:
+        raise ValueError("Completed evaluation does not match the runtime cost model")
+    model = json.loads(model_bytes)
+    for source, expected in model.get("implementation", {}).items():
+        if source.startswith("src/evidence_planner/"):
+            runtime = Path(__file__).with_name(Path(source).name)
+            if hashlib.sha256(runtime.read_bytes()).hexdigest() != expected:
+                raise ValueError("Planner implementation changed after frozen evaluation")
+    planner.numerical = CostModel([model["numeric"][f] for f in FEATURES])
+    planner.hybrid_report = model["hybrid"]
+    planner.calibration_provenance.update(
+        numerical_hybrid="frozen-template-and-seed-evaluation-v1",
+        model_sha256=summary["model_sha256"],
+        qualification="Numerical/hybrid calibration only. Semantic index quality retains its separate development evidence.",
+    )
+    return planner
 
 
 class RunRequest(Contract):
@@ -153,6 +187,7 @@ class ExperimentAPI:
         self._catalog = {
             "datasets": datasets,
             "plans": plan_registry(),
+            "planner_calibration": getattr(self.planner, "calibration_provenance", None),
             "vector_index": self.vectors.manifest if self.vectors else None,
             "predicate_policies": {
                 name: {
@@ -389,9 +424,6 @@ def make_handler(api):
 
 def serve(port=8765, *, warm_ann=False):
     root = Path.cwd()
-    from .planner import FEATURES
-
-    weights = json.loads((root / "artifacts/planner/cost-model.json").read_text())["weights_ms"]
     stores = {}
     candidates = {"fixture": root / "data/indexes/pilot-v2", "mock": root / "data/indexes/mock-v2-911"}
     automatic = root / "artifacts/automatic-corpus.json"
@@ -422,11 +454,12 @@ def serve(port=8765, *, warm_ann=False):
         for name, policy in policies.items():
             if name in stores:
                 policy.attach(stores[name])
+        planner = runtime_planner(root, vectors.manifest if vectors else None)
         api = ExperimentAPI(
             stores,
-            CostModel([weights[f] for f in FEATURES]),
+            planner.numerical,
             root,
-            planner=UnifiedPlanner.from_artifacts(vector_manifest=vectors.manifest if vectors else None),
+            planner=planner,
             vectors=vectors,
             predicates=policies,
         )

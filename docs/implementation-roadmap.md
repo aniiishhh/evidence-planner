@@ -24,8 +24,8 @@ The [planner demonstration protocol](planner-demonstration.md) makes a sophistic
 | M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Exact/ANN/vector, hybrid and RAG prototypes running |
 | M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs parsed; controlled and source-shaped 50K seeds, nested scales and genuine mock embeddings built; final workloads pending |
 | M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Development experiments implemented; integration/maintenance study pending |
-| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Unified numerical/vector/hybrid planner running; final frozen calibration/evaluation pending |
-| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Natural-language visual dashboard verified; final evaluation and report pending |
+| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Unified planner running; numerical/hybrid frozen-seed/template evaluation complete; final vector/reuse studies pending |
+| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Natural-language dashboard and numerical/hybrid scaling report verified; source QA, remaining evaluations and final delivery pending |
 
 The dependency graph allows M4 planner/access-path work on fixture/generated records while Docling and chart handling are developed. It does not require simultaneous workers or reduced scope. Establish a preliminary planner demonstration in M4/M5 before full-corpus ingestion; record actual throughput to guide execution order.
 

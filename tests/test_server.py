@@ -22,7 +22,8 @@ def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
     with Store(tmp_path / "rocks") as store:
         api = ExperimentAPI(
             {"mock": store, "automatic": store},
-            CostModel([0.01, 0.001, 0.004, 0.001, 0.001, 0.001, 0.001]), tmp_path
+            CostModel([0.01, 0.001, 0.004, 0.001, 0.001, 0.001, 0.001]),
+            tmp_path,
         )
         server = HTTPServer(("127.0.0.1", 0), make_handler(api))
         thread = Thread(target=server.serve_forever, daemon=True)
@@ -157,3 +158,34 @@ def test_embedding_endpoint_uses_index_model_and_sanitizes_provider_errors(tmp_p
         thread.join(timeout=2)
         server.server_close()
         vectors.close()
+
+
+def test_runtime_costs_require_completed_matching_evaluation(tmp_path):
+    import hashlib
+    import json
+
+    import pytest
+
+    from evidence_planner.engine import HYBRID_FEATURES
+    from evidence_planner.planner import FEATURES
+    from evidence_planner.server import runtime_planner
+
+    final = tmp_path / "artifacts/evaluation/v1"
+    final.mkdir(parents=True)
+    assert runtime_planner(tmp_path).calibration_provenance["numerical_hybrid"] == "development"
+    model = {
+        "numeric": {f: 0.125 for f in FEATURES},
+        "hybrid": {"feature_names": list(HYBRID_FEATURES), "weights_ms": [0.1] * 5},
+    }
+    payload = json.dumps(model).encode()
+    (final / "models.json").write_bytes(payload)
+    (final / "summary.json").write_text(
+        json.dumps({"status": "complete", "model_sha256": hashlib.sha256(payload).hexdigest()})
+    )
+    planner = runtime_planner(tmp_path)
+    assert planner.numerical.as_dict() == model["numeric"]
+    assert planner.hybrid_report == model["hybrid"]
+    assert planner.calibration_provenance["semantic"] == "development"
+    (final / "models.json").write_bytes(payload + b" ")
+    with pytest.raises(ValueError, match="does not match"):
+        runtime_planner(tmp_path)

@@ -1,0 +1,53 @@
+{
+  "numeric": {
+    "setup": 0.0,
+    "scan": 0.0,
+    "fetch": 0.005553555414806769,
+    "posting": 0.0,
+    "topk_work": 0.0,
+    "cover_decode": 0.0022120731620501304,
+    "seek": 0.0
+  },
+  "hybrid": {
+    "feature_names": [
+      "setup",
+      "fetch_scans",
+      "postings",
+      "distinct_configuration_decisions",
+      "topk_work"
+    ],
+    "weights_ms": [
+      0.0,
+      0.005375773655465289,
+      0.0,
+      0.006905771517277901,
+      0.0004948774322348458
+    ]
+  },
+  "calibration_reports_sha256": {
+    "artifacts/evaluation/v1/calibration/controlled-1000.json": "5961a8db14f304549c6e3a3dc3532eb0e2647d11faad5ac714409c91b2e22ed5",
+    "artifacts/evaluation/v1/calibration/controlled-10000.json": "69062d0a7cc06c0f99df361a1510bd8469dff1578f7410dd3d9b1609ca36ceea",
+    "artifacts/evaluation/v1/calibration/controlled-25000.json": "4a36e5896c8ec8aa1f4bdb09bef89d2c2084f4a634c2a8bf11da04311513b826",
+    "artifacts/evaluation/v1/calibration/controlled-50000.json": "13f18b32b93cc764d680c5b83d090fe95b1dcd08243d3a26d67c4c60d1f9f52c",
+    "artifacts/evaluation/v1/calibration/source_shaped-1000.json": "d88698a0852183942b4ec1351a18bc5181a37da6c33ccb9d8e3d7d86835ae106",
+    "artifacts/evaluation/v1/calibration/source_shaped-10000.json": "520e7f50ef01d43dc982ed15d58dd8f316075eea75c673b7829380962878342e",
+    "artifacts/evaluation/v1/calibration/source_shaped-25000.json": "a8ebedab9d51a19ac3bf4e5d83f214088552c737e2be2c8c7723502ffb10f941",
+    "artifacts/evaluation/v1/calibration/source_shaped-50000.json": "08854e30005bf19ad76a696ac169a77e432691fe58d6b26429e5ac069430ade1"
+  },
+  "protocol_sha256": "332f96b83cef1f0f3621ae2ab3ba7125c5c8d8eda6b82d9b38e54f576ba7ee64",
+  "implementation": {
+    "scripts/evaluate_planner.py": "54006fdafac5d4e8a6b85df286a8bf68cfba33f21f71380f7e14e5fa82d9c864",
+    "src/evidence_planner/evaluation.py": "62833127eab1113e1146002332c0f8f4148c618f0781797febaa7e2747961bc9",
+    "src/evidence_planner/executor.py": "313b6663f88a61958496f5253c8f7b9913e94fe782a51c859be42a8375248f03",
+    "src/evidence_planner/planner.py": "6d100eedc0ad05080a3c43314cbd3953c83fd8514eb70a450da2e0e44401759f",
+    "src/evidence_planner/engine.py": "1e84eec8b45f91d02189e042b52a81f018a673e81b4270abd1aa8e3366dc64c5",
+    "src/evidence_planner/hybrid.py": "aa600be019605e3cb77fd4505a116a172acdc0cc0cdcbafb25f3d7927b3fea30",
+    "src/evidence_planner/models.py": "07018fa8863ced373899f647bf434caa312a83ebb5c4148016c2ee288c321c4d",
+    "src/evidence_planner/storage.py": "2817d07c80208e650d3e74036fde1787ad4a74c6df3606c75633c25695ee77f1"
+  },
+  "samples": {
+    "numerical": 2860,
+    "hybrid": 2112
+  },
+  "qualification": "Fit exclusively on the protocol calibration templates, seeds and datasets; evaluation timings never enter fitting."
+}
