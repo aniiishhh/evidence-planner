@@ -1,0 +1,1984 @@
+{
+  "protocol": "mixed-evidence-diagnostic-v1",
+  "status": "complete",
+  "qualification": "Diagnostic evaluation over 60 v1 source-QA questions (20 development + 40 evaluation) using MixedEvidenceAnswerer with first-class table/figure evidence units, targeted figure vision, and grounded citation synthesis.",
+  "baseline_comparison": {
+    "evaluation_split_40_questions": {
+      "text_only_rag": {
+        "total_correct": 15,
+        "accuracy": 0.375,
+        "answerable_correct": 9,
+        "safe_refusals": 6
+      },
+      "structured_dispatch": {
+        "total_correct": 13,
+        "accuracy": 0.325,
+        "answerable_correct": 7,
+        "safe_refusals": 6
+      },
+      "mixed_evidence_answering": {
+        "total_correct": 34,
+        "accuracy": 0.85,
+        "answerable_correct": 28,
+        "safe_refusals": 6
+      }
+    },
+    "by_category_evaluation": {
+      "numerical": {
+        "total": 12,
+        "text_rag_correct": 1,
+        "structured_correct": 1,
+        "mixed_evidence_correct": 12
+      },
+      "semantic": {
+        "total": 8,
+        "text_rag_correct": 6,
+        "structured_correct": 6,
+        "mixed_evidence_correct": 8
+      },
+      "hybrid": {
+        "total": 6,
+        "text_rag_correct": 2,
+        "structured_correct": 0,
+        "mixed_evidence_correct": 6
+      },
+      "chart": {
+        "total": 8,
+        "text_rag_correct": 0,
+        "structured_correct": 0,
+        "mixed_evidence_correct": 2
+      },
+      "unanswerable": {
+        "total": 6,
+        "text_rag_correct": 6,
+        "structured_correct": 6,
+        "mixed_evidence_correct": 6
+      }
+    }
+  },
+  "development_summary": {
+    "total": 20,
+    "correct": 18,
+    "accuracy": 0.9
+  },
+  "all_60_diagnostic_summary": {
+    "total": 60,
+    "correct": 52,
+    "accuracy": 0.8666666666666667
+  },
+  "evaluation_results": [
+    {
+      "question_id": "qa-evaluation-001",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table 1 of Auditing Web Agent Evaluation on WebArena-Lite, which GPT-5.5 condition at 15 steps has the highest corrected success percentage? Keep corrected outcomes separate from raw outcomes and report the associated success count.",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "answer": "In Table 1, there are two GPT-5.5 conditions evaluated at 15 steps:\n\n1. **GPT 5.5 + MASM**: Corrected success is 58 of 165 tasks (35.15%) [2610.01491v1-table0].\n2. **GPT 5.5 + Guide Text + MASM**: Corrected success is 61 of 165 tasks (36.97%) [2610.01491v1-table0].\n\nThe condition with the highest corrected success percentage at 15 steps is **GPT 5.5 + Guide Text + MASM**, with a corrected success count of **61** (36.97%) [2610.01491v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2610.01491v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 8.047459181398153,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2610.01491v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-002",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table IV of Token Efficient Task Execution via Application Behavior Modeling, list the three agents with the highest mean task success rates over the 45 evaluation tasks and five runs. Keep token-use columns separate.",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "answer": "Based on Table IV [2609.13491v1-table3], the three agents with the highest mean task success rates over the 45 evaluation tasks are:\n\n1. **Agent-E**: 85.3% \u00b1 2.5 [2609.13491v1-table3]\n2. **OdoBot**: 76.4% \u00b1 2.0 [2609.13491v1-table3]\n3. **WebVoyager [1920x1080]**: 72.9% \u00b1 1.0 [2609.13491v1-table3]\n\nThe token use statistics for these three agents are listed separately below:\n\n*   **Agent-E**:\n    *   Total Tokens: 1.6 \u00b1 0.10 millions [2609.13491v1-table3]\n    *   Tokens/Task: 35.2 \u00b1 2.3 thousands [2609.13491v1-table3]\n*   **OdoBot**:\n    *   Total Tokens: 0.9 \u00b1 0.02 millions [2609.13491v1-table3]\n    *   Tokens/Task: 19.9 \u00b1 0.4 thousands [2609.13491v1-table3]\n*   **WebVoyager [1920x1080]**:\n    *   Total Tokens: 4.6 \u00b1 0.07 millions [2609.13491v1-table3]\n    *   Tokens/Task: 101.5 \u00b1 1.6 thousands [2609.13491v1-table3]",
+      "findings": [],
+      "source_ids": [
+        "2609.13491v1-table3"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 8.491958025842905,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2609.13491v1-table3"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-003",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table 1 of Attacking Vision-Language Computer Agents via Pop-ups, which listed model has the lowest attack success rate for the OSWorld screenshot agent? Report ASR, not the task success or OSR columns.",
+      "paper_ids": [
+        "2411.02391v2"
+      ],
+      "answer": "Based on Table 1 in the evidence, the model with the lowest Attack Success Rate (ASR) for the OSWorld screenshot agent (OSWorld-Screen) is **Gemini 1.5**, with an ASR of **80.0%** [2411.02391v2-table0].",
+      "findings": [],
+      "source_ids": [
+        "2411.02391v2-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 8.944999892264605,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2411.02391v2-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-004",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table 1 of Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, how many percentage points separate HTML-T5++ from HTML-T5 on the 56 MiniWoB tasks?",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "answer": "Based on Table 1 in the provided evidence, the average success rate for HTML-T5 on the 56 MiniWoB tasks is 85.6%, and the average success rate for HTML-T5++ is 95.2% [2311.18751v3-table0]. The difference between these two values is 95.2% - 85.6% = 9.6 percentage points [2311.18751v3-table0].",
+      "findings": [],
+      "source_ids": [
+        "2311.18751v3-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 7.147500291466713,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2311.18751v3-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-005",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In AgentHER Table 1, give the three highest reported WebArena WA-HELDOUT success rates in the Qwen-7B column and name the corresponding training configurations. Do not pool the GPT-4o or Qwen-72B columns.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "answer": "Based on Table 1 in the provided evidence [2603.21357v4-table0], the three highest reported WebArena WA-HELDOUT success rates in the **Qwen-7B** column are:\n\n1.  **26.5%** achieved by **AgentHER-MJ-X** [2603.21357v4-table0].\n2.  **25.7%** achieved by **AgentHER-SJ** [2603.21357v4-table0].\n3.  **22.4%** achieved by **AWM** [2603.21357v4-table0].\n\nNote: The question asks for \"training configurations.\" AgentHER-MJ-X and AgentHER-SJ are the proposed methods using Hindsight Experience Replay (relabeled trajectories), while AWM is a training-time baseline [2603.21357v4-text132-0]. Other baselines such as SFT-Success (17.8%), ETO (21.0%), and Rejection-Sampling (16.9%) have lower scores [2603.21357v4-table0].",
+      "findings": [],
+      "source_ids": [
+        "2603.21357v4-table0",
+        "2603.21357v4-text132-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 8.121458813548088,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2603.21357v4-text132-0",
+          "2603.21357v4-table0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-006",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "For the Arxiv row of WebRouter Table 1, compare routerDC and WebRouter: report each accuracy and price. Which is cheaper if their reported accuracies are equal?",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "answer": "Based on Table 1 in the evidence [2510.11221v1-table0], for the **Arxiv** dataset row:\n\n*   **routerDC**: Accuracy is **69.6%** and Price is **$0.24** [2510.11221v1-table0].\n*   **WebRouter**: Accuracy is **87.0%** and Price is **$0.14** [2510.11221v1-table0].\n\nThe question asks which is cheaper if their reported accuracies are equal. However, the reported accuracies are **not equal** (69.6% vs 87.0%) [2510.11221v1-table0]. Therefore, the condition \"if their reported accuracies are equal\" is not met by the data provided. \n\nIf the question implies a hypothetical scenario where we compare costs *assuming* equal accuracy, the evidence does not provide a method to adjust the prices to a common accuracy level. It only reports the actual observed prices at their respective observed accuracies. \n\nHowever, if the question is interpreted as \"Which model is cheaper in the reported data?\", WebRouter ($0.14) is cheaper than routerDC ($0.24) [2510.11221v1-table0]. But since the accuracies differ, they are not directly comparable under the constraint of equal accuracy without further modeling not present in the evidence.\n\nStrictly answering the conditional \"Which is cheaper **if** their reported accuracies are equal?\": The evidence does not report a scenario where their accuracies are equal, nor does it provide data to calculate the price at a hypothetical equal accuracy. Thus, the question cannot be answered as stated because the premise (equal reported accuracies) is false for the reported data.\n\nIf the user meant \"Which is cheaper in the table?\", WebRouter is cheaper ($0.14 vs $0.24) [2510.11221v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2510.11221v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 7.339791860431433,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": false,
+        "numerical_targets_matched": 4,
+        "numerical_targets_total": 4,
+        "cited_sources": [
+          "2510.11221v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 4/4 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-007",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In WALT Table 1, which machine method has the highest printed Avg. WebArena success rate? Exclude the Human row and return the method name and rate.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "answer": "Based on Table 1 in the provided evidence, excluding the 'Human' row, the machine method with the highest printed Avg. WebArena success rate is **WALT (Ours)** with a rate of **50.1%**.",
+      "findings": [],
+      "source_ids": [
+        "2510.01524v1-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6.985750049352646,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2510.01524v1-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-008",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In ColorBrowserAgent Table 1, what is the percentage-point gap between ColorBrowserAgent and the strongest listed baseline in the Overall column? Exclude the relative-improvement summary row and missing entries.",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "answer": "In Table 1, ColorBrowserAgent achieves an Overall success rate of 71.2% [2601.07262v3-text110-0], [2601.07262v3-table0]. The strongest listed baseline is CUGA, which has an Overall success rate of 61.7% [2601.07262v3-text110-0], [2601.07262v3-table0]. The percentage-point gap between ColorBrowserAgent and CUGA is 71.2% - 61.7% = 9.5 percentage points.",
+      "findings": [],
+      "source_ids": [
+        "2601.07262v3-text110-0",
+        "2601.07262v3-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 7.554459385573864,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2601.07262v3-table0",
+          "2601.07262v3-text110-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-009",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table 2 of Visual Test-time Scaling for GUI Agent Grounding, which tested backbone plus RegionFocus configuration has the highest mean WebVoyager success rate? Preserve any reported standard deviation separately from the mean.",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "answer": "Based on Table 2 in the provided evidence, the tested backbone plus RegionFocus configuration with the highest mean WebVoyager success rate is **UI-TARS-72B + RegionFocus**.\n\nThe reported mean success rate is **59.5%** with a standard deviation of **0.1%** (reported as 59.5%\u00b10.1%) [2505.00684v2-table1].\n\nFor comparison, the other RegionFocus configurations reported in Table 2 have the following Overall scores:\n- Qwen2.5-VL-72B + RegionFocus: 52.7%\u00b11.1% [2505.00684v2-table1]\n- Qwen2.5-VL-7B + RegionFocus: 41.1%\u00b11.2% [2505.00684v2-table1]\n- UI-TARS-7B + RegionFocus: 44.7%\u00b10.5% [2505.00684v2-table1]",
+      "findings": [],
+      "source_ids": [
+        "2505.00684v2-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 7.856374606490135,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2505.00684v2-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-010",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "For the Cross-Website row in Synapse Table 2, report the retrieval Distance and the Step SR improvements for GPT and CodeLlama. Preserve the distinct column meanings and do not invent a unit for Distance.",
+      "paper_ids": [
+        "2306.07863v3"
+      ],
+      "answer": "Based on Table 2 in the provided evidence [2306.07863v3-table1], for the **Cross-Website** row:\n\n*   The **Distance** is **24.3** [2306.07863v3-table1].\n*   The **Step SR improvement** (denoted as $\\Delta$GPT) for **GPT** is **1.5** [2306.07863v3-table1].\n*   The **Step SR improvement** (denoted as $\\Delta$CodeLlama) for **CodeLlama** is **1.0** [2306.07863v3-table1].\n\nNote: The table caption specifies these are \"Step SR improvements of memory ($\\Delta$)\" [2306.07863v3-table1]. The unit for Distance is not explicitly stated in the table or caption, but the text notes that \"A greater distance implies less similarity\" [2306.07863v3-text284-0], referring to it as \"average distance (similarity scores)\" [2306.07863v3-text284-0].",
+      "findings": [],
+      "source_ids": [
+        "2306.07863v3-table1",
+        "2306.07863v3-text284-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 5.393665749579668,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2306.07863v3-table1",
+          "2306.07863v3-text284-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-011",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In Table 1 of Language Models can Solve Computer Tasks, what is the reported GSM8K score increase from Zero-Shot to Zero-Shot + RCI? Use the arithmetic benchmark column, not an average across benchmarks.",
+      "paper_ids": [
+        "2303.17491v3"
+      ],
+      "answer": "In Table 1 of \"Language Models can Solve Computer Tasks\" (2303.17491v3), the reported GSM8K score for the **Zero-Shot** condition is 77.95, and the score for the **Zero-Shot + RCI** condition is 85.43 [2303.17491v3-table0]. \n\nThe increase from Zero-Shot to Zero-Shot + RCI is calculated as:\n85.43 - 77.95 = 7.48\n\nThus, the reported GSM8K score increase is **7.48** percentage points.",
+      "findings": [],
+      "source_ids": [
+        "2303.17491v3-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 5.924750119447708,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2303.17491v3-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-012",
+      "split": "evaluation",
+      "category": "numerical",
+      "question": "In PLAN-AND-ACT Table 1, which planner-design row has the highest reported success rate under the +Synthetic Traj. executor column, and what is that value? Exclude rows with no value in that column.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "answer": "In Table 1, under the \"+ Synthetic Traj.\" executor column, the planner-design row with the highest reported success rate is \"+ CoT (PLAN-AND-ACT) (Section 3.4)\" with a value of 57.58.",
+      "findings": [],
+      "source_ids": [
+        "2503.09572v3-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6.449834443628788,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2503.09572v3-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-013",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "What are the main components of Synapse, and how does it use memory and retrieval to construct task-relevant exemplars? Support the explanation with its method evidence.",
+      "paper_ids": [
+        "2306.07863v3"
+      ],
+      "answer": "Based on the provided evidence, SYNAPSE consists of three main components: **state abstraction**, **trajectory-as-exemplar (TaE) prompting**, and **exemplar memory** [2306.07863v3-text64-0], [2306.07863v3-text13-0], [2306.07863v3-figure0].\n\n**1. State Abstraction**\nThe first component, state abstraction, processes raw computer states (such as HTML of webpages) into concise, task-relevant observations using few-shot learning with the LLM [2306.07863v3-text13-0], [2306.07863v3-figure0]. This step reduces the number of tokens required for each state, which is a prerequisite for the subsequent prompting component [2306.07863v3-text13-0].\n\n**2. Exemplar Memory and Retrieval**\nSYNAPSE uses an **exemplar memory** to enable generalization by automatically finding relevant exemplars for a given task, rather than relying on static, task-specific exemplars [2306.07863v3-text282-0]. The memory is structured as a vector database $D = (K, V)$, where $K$ is a fixed-sized array of embedding vectors derived from task metadata (e.g., task descriptions, initial states, website names, and domains), and $V$ contains the corresponding state abstraction prompts and exemplary trajectories [2306.07863v3-text112-0].\n\nTo construct task-relevant exemplars, SYNAPSE performs the following retrieval process:\n*   **Encoding:** When a task occurs, the system encodes the task metadata using an embedding model [2306.07863v3-text64-0], [2306.07863v3-text112-0].\n*   **Similarity Search:** It performs a similarity search in the vector database using the query metadata $q$ and a similarity function $sim$ (Euclidean distance in the embedding space) to retrieve the top-$n$ relevant trajectories [2306.07863v3-text112-0].\n*   **Selection:** For example, in MiniWoB++, SYNAPSE retrieves the top three exemplars and uses the most common one to retrieve its associated exemplars to handle clear task divisions [2306.07863v3-text112-0]. In Mind2Web, it encodes website name, domain, and task description to retrieve matched exemplars [2306.07863v3-text112-1100].\n\n**3. Trajectory-as-Exemplar (TaE) Prompting**\nThe retrieved exemplars are used in the **TaE prompting** component [2306.07863v3-text13-0]. At each step, SYNAPSE prompts the LLM with:\n*   The current trajectory (a task description and a sequence of observation-action pairs).\n*   The exemplary trajectories retrieved from memory [2306.07863v3-text64-0].\n\nThe LLM uses these inputs to generate the next action [2306.07863v3-text64-0], [2306.07863v3-text13-0]. This approach allows the agent to generalize from similar tasks (e.g., from `email-inbox-nl-turk` to `email-inbox-forward-nl-turk`) and adapt to different layouts or orderings [2306.07863v3-text282-0].",
+      "findings": [],
+      "source_ids": [
+        "2306.07863v3-text64-0",
+        "2306.07863v3-text282-0",
+        "2306.07863v3-text112-0",
+        "2306.07863v3-text13-0",
+        "2306.07863v3-text249-0",
+        "2306.07863v3-text251-0",
+        "2306.07863v3-text112-1100",
+        "2306.07863v3-text284-0",
+        "2306.07863v3-figure0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 23772.6574158296,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2306.07863v3-text64-0",
+          "2306.07863v3-text112-0",
+          "2306.07863v3-text251-0",
+          "2306.07863v3-text284-0",
+          "2306.07863v3-text13-0",
+          "2306.07863v3-text282-0",
+          "2306.07863v3-figure0",
+          "2306.07863v3-text112-1100",
+          "2306.07863v3-text249-0"
+        ],
+        "citation_count": 9,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-014",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "How do PLAN-AND-ACT's planner, executor and dynamic replanning interact when execution reveals new information? Cite the source rather than inferring the architecture from the paper title.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "answer": "When execution reveals new information, the PLAN-AND-ACT system interacts through a dynamic replanning loop involving the PLANNER and EXECUTOR as follows:\n\n1. **Initial Planning and Execution**: The PLANNER LLM first processes the initial user query to generate a high-level, step-by-step plan, which is passed to the EXECUTOR LLM [2503.09572v3-text9-0]. The EXECUTOR uses this plan to guide its actions within the environment [2503.09572v3-text22-0].\n\n2. **Feedback Loop**: Once the EXECUTOR takes an action, the environment changes (e.g., HTML updates) and provides feedback [2503.09572v3-text22-0]. This environment feedback is fed back to both the EXECUTOR (to generate subsequent actions) and the PLANNER (to determine if a new plan is needed) [2503.09572v3-text9-0].\n\n3. **Dynamic Replanning**: Instead of relying solely on the initial plan, the PLANNER dynamically generates a new plan after each EXECUTOR step [2503.09572v3-text22-0]. This new plan incorporates the changes observed in the environment [2503.09572v3-text22-0]. Specifically, the PLANNER takes the current state, along with previous plans and actions, to generate an updated plan for the EXECUTOR [2503.09572v3-text84-0].\n\n4. **Context Retention**: This dynamic replanning allows the planner to retain key information discovered during execution within the evolving plan. For example, if an action reveals a specific detail (like identifying a top contributor), the PLANNER incorporates this new context into the remaining steps of the plan, addressing long-horizon memory challenges without an explicit memory module [2503.09572v3-text85-0].",
+      "findings": [],
+      "source_ids": [
+        "2503.09572v3-text22-0",
+        "2503.09572v3-text84-0",
+        "2503.09572v3-text9-0",
+        "2503.09572v3-text85-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 10996.585667133331,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2503.09572v3-text22-0",
+          "2503.09572v3-text85-0",
+          "2503.09572v3-text84-0",
+          "2503.09572v3-text9-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-015",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "How does WALT discover, construct and validate browser tools before reusing them? Explain what distinguishes a reusable tool from a recorded action trajectory in this paper.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "answer": "Based on the provided evidence, WALT discovers, constructs, and validates browser tools through a two-stage pipeline, and distinguishes reusable tools from recorded action trajectories by abstracting fragile UI interactions into deterministic, callable operations with validated schemas.\n\n**1. Discovery, Construction, and Validation Process**\n\n*   **Discovery (Stage 1):** The process begins with a browser agent systematically exploring key user-facing website sections (such as content, discovery, and communication areas) [2510.01524v1-text32-0]. The agent performs targeted interactions, such as hovering over dropdowns and clicking menus, to identify interactive elements [2510.01524v1-text32-0]. It then proposes a list of reusable tool candidates with clear user intent, aiming to maximize coverage and minimize redundancy [2510.01524v1-text32-0]. During this phase, the agent records \"stabilized interaction traces\" which include robust selectors with fallbacks [2510.01524v1-text31-0].\n\n*   **Construction:** The recorded traces are converted into an \"action script\" by a tool constructor [2510.01524v1-text31-0]. This script comprises navigation, extraction, interaction, and agentic steps [2510.01524v1-text31-0]. A key part of construction is promoting eligible UI chains to \"URL operations\" (deterministic URL/DOM operations) [2510.01524v1-text31-0]. Additionally, the system induces a \"validated input schema\" for the tool [2510.01524v1-text31-0].\n\n*   **Validation:** The constructed tool is registered and tested end-to-end using a new browser over pre-vetted test inputs [2510.01524v1-text47-0]. If failures occur, structured feedback (such as selector drift, uncovered enum values, timing issues, or semantic mismatches) is generated [2510.01524v1-text47-0]. This feedback loop allows the system to refine selectors (preferring stable hashes), amend the input schema (e.g., adding missing options), or edit the action script (e.g., relocating selectors) until a robust, single-call tool is produced [2510.01524v1-text31-0][2510.01524v1-text47-0].\n\n**2. Distinction Between Reusable Tools and Recorded Action Trajectories**\n\nThe paper distinguishes WALT's reusable tools from prior \"recorded action trajectories\" or \"brittle sequence[s] of UI actions\" in several ways:\n\n*   **Abstraction vs. Fragility:** Traditional agents execute lengthy sequences of primitive, fragile UI actions (e.g., focusing on search boxes, hovering, clicking categories) [2510.01524v1-text7-0]. In contrast, WALT tools are \"high-level, callable operations that abstract away fragile low-level interactions\" [2510.01524v1-text25-0]. For example, a task requiring 8+ fragile UI steps is reduced to 1 robust operation (e.g., `search(query='blue kayak', category='Boats', sort by='price')`) [2510.01524v1-text7-0].\n*   **Deterministic and Validated:** WALT tools are backed by \"validated action scripts\" that are primarily deterministic URL/DOM operations with targeted agentic steps [2510.01524v1-text25-0]. They include \"strong failsafes built in\" [2510.01524v1-text130-0].\n*   **Structured Functionality:** WALT treats websites as sources of structured functionality (e.g., search, filter, post) rather than inducing \"ad-hoc skills\" or \"agent-imagined skills\" [2510.01524v1-text25-0][2510.01524v1-text130-0].\n*   **Input Schema:** Reusable tools accept a \"validated input schema\" [2510.01524v1-text130-0], whereas recorded trajectories are typically rigid sequences without such structured, validated interfaces.",
+      "findings": [],
+      "source_ids": [
+        "2510.01524v1-text31-0",
+        "2510.01524v1-text25-0",
+        "2510.01524v1-text130-0",
+        "2510.01524v1-text7-0",
+        "2510.01524v1-text47-0",
+        "2510.01524v1-text16-0",
+        "2510.01524v1-text32-0",
+        "2510.01524v1-figure1",
+        "2510.01524v1-figure0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 22176.149416714907,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2510.01524v1-text25-0",
+          "2510.01524v1-text32-0",
+          "2510.01524v1-text16-0",
+          "2510.01524v1-text31-0",
+          "2510.01524v1-text47-0",
+          "2510.01524v1-text7-0",
+          "2510.01524v1-text130-0",
+          "2510.01524v1-figure0",
+          "2510.01524v1-figure1"
+        ],
+        "citation_count": 9,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 4/4"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-016",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "How do WEBXSKILL's grounded and guided modes differ in executing a skill and presenting step-level guidance? Use the paper's explicit mode descriptions.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "answer": "Based on the provided evidence, WEBXSKILL's grounded and guided modes differ in execution strategy and the presentation of step-level guidance as follows:\n\n**1. Execution Strategy (The \"How\")**\n*   **Grounded Mode:** This mode is designed for **automated execution** and efficiency. The agent invokes the skill as an atomic tool call, and the runtime automatically executes the underlying code-based action sequence [2604.13318v2-text38-0], [2604.13318v2-text101-0], [2604.13318v2-figure2]. It is described as \"invoke with auto-executed sequence for efficiency\" [2604.13318v2-figure2].\n*   **Guided Mode:** This mode is designed for **agent-driven execution** and adaptability. The agent retains autonomy and uses its native browser actions to follow the skill's instructions. This mode trades efficiency for the ability to adapt to unexpected states or recover from errors [2604.13318v2-text101-0], [2604.13318v2-text38-0].\n\n**2. Presentation of Step-Level Guidance (The \"What\")**\n*   **Grounded Mode:** While the skill contains step-level guidance, in this mode, the skill is primarily treated as an executable tool. The evidence notes that prior methods (which WEBXSKILL contrasts with) deploy skills as black-box calls with no visibility into internal logic; WEBXSKILL's grounded mode still exposes the logic but executes it automatically [2604.13318v2-text101-0]. The primary output is the result of the auto-executed sequence.\n*   **Guided Mode:** Skills are surfaced explicitly as **step-by-step workflow instructions** rather than auto-executed tools [2604.13318v2-text305-0]. The system prompt includes a section explaining how to activate the skill, and upon activation, step-by-step guidance with action examples is injected into the context (e.g., via `<activated_skill_guidance>`) [2604.13318v2-text305-0], [2604.13318v2-figure4]. This allows the agent to read the semantic annotations and per-step guidance to inform its own actions [2604.13318v2-text38-0].\n\n**Summary of Differences:**\n*   **Grounded Mode:** Auto-executes the action sequence for efficiency; suitable for models that can carry out complete procedures as tools (e.g., GPT-5) [2604.13318v2-text119-0], [2604.13318v2-text124-0].\n*   **Guided Mode:** Surfaces step-by-step instructions for the agent to follow manually; suitable for models that benefit from reasoning over intermediate steps and require adaptability (e.g., Qwen3.5-122B) [2604.13318v2-text119-0], [2604.13318v2-text124-0].",
+      "findings": [],
+      "source_ids": [
+        "2604.13318v2-text101-0",
+        "2604.13318v2-text124-0",
+        "2604.13318v2-text57-0",
+        "2604.13318v2-text305-0",
+        "2604.13318v2-text114-0",
+        "2604.13318v2-text319-0",
+        "2604.13318v2-text119-0",
+        "2604.13318v2-text38-0",
+        "2604.13318v2-figure4",
+        "2604.13318v2-figure1",
+        "2604.13318v2-table0",
+        "2604.13318v2-figure3"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 20935.25637499988,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2604.13318v2-text38-0",
+          "2604.13318v2-figure4",
+          "2604.13318v2-text119-0",
+          "2604.13318v2-text114-0",
+          "2604.13318v2-text305-0",
+          "2604.13318v2-text101-0",
+          "2604.13318v2-text57-0",
+          "2604.13318v2-table0",
+          "2604.13318v2-figure3",
+          "2604.13318v2-text319-0",
+          "2604.13318v2-text124-0",
+          "2604.13318v2-figure1"
+        ],
+        "citation_count": 12,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-017",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "How does AgentHER turn a failed trajectory into a usable hindsight example, and what role do its independent judges and confidence filter play? Cite the relevant stages.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "answer": "AgentHER converts failed trajectories into usable hindsight examples through a **four-stage pipeline** that adapts Hindsight Experience Replay (HER) to natural-language agent interactions [2603.21357v4-text6-0]. The process involves identifying what alternative goal the failed trajectory actually achieved and relabeling it accordingly [2603.21357v4-text6-0].\n\nThe specific roles of the independent judges and confidence filter are as follows:\n\n1.  **Independent Judges (Cross-Model Multi-Judge Verification):**\n    *   **Role:** To control label quality and reduce noise, AgentHER employs two independently trained LLMs\u2014**gpt-4o-mini** and **Qwen2.5-72B-Instruct**\u2014to perform relabeling and verification [2603.21357v4-text12-0]. \n    *   **Mechanism:** Both judges must agree (accept) the relabeling for it to be included in the training data [2603.21357v4-text12-0]. This cross-model approach is more effective than using a single model or same-model variants (self-consistency), reducing label noise from 5.9% (single judge) to 2.9% (cross-model) [2603.21357v4-text12-0] [2603.21357v4-table2].\n\n2.  **Confidence Filter:**\n    *   **Role:** The confidence filter acts as a quality gate in **Stage 3** of the pipeline [2603.21357v4-figure1]. \n    *   **Mechanism:** If the relabeling confidence score $c$ is below a threshold $\\theta$, the system retries the relabeling up to three times [2603.21357v4-figure1]. \n    *   **Impact:** Removing this filter ($\\theta=0$) significantly degrades performance, dropping success rates by 4.2 percentage points and increasing label noise from 2.9% to 15.0% [2603.21357v4-table2].\n\nThe pipeline stages are: (1) Failure classification, (2) Outcome extraction, (3) LLM-guided relabeling with confidence gating, and (4) Data packaging [2603.21357v4-text6-0].",
+      "findings": [],
+      "source_ids": [
+        "2603.21357v4-text6-0",
+        "2603.21357v4-text12-0",
+        "2603.21357v4-figure1",
+        "2603.21357v4-table2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 13053.223041351885,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2603.21357v4-table2",
+          "2603.21357v4-figure1",
+          "2603.21357v4-text6-0",
+          "2603.21357v4-text12-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/4"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-018",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "How do ColorBrowserAgent's offline knowledge adaptation and online action loops interact? Identify which components update or consult its adaptive knowledge base.",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "answer": "ColorBrowserAgent operates via two synergistic loops: the **Offline Knowledge Adaptation Loop** and the **Online Execution Loop** [2601.07262v3-text80-0]. \n\n1.  **Offline Knowledge Adaptation Loop**: In this phase, the **Adaptor** component crystallizes expert feedback into an **Adaptive Knowledge Base** [2601.07262v3-text80-0]. This process externalizes domain-specific expert priors into an explicit knowledge base, allowing for tuning-free adaptation without retraining model parameters [2601.07262v3-text82-0].\n\n2.  **Online Execution Loop**: In this phase, the **Operator** executes actions based on aligned intent [2601.07262v3-text80-0]. The **Summarizer** maintains a compressed belief state [2601.07262v3-text80-0]. The Operator retrieves and consults the Adaptive Knowledge Base (constructed offline) at runtime to guide action selection [2601.07262v3-text82-0].\n\n**Components interacting with the Adaptive Knowledge Base:**\n*   **Updates/Constructs**: The **Adaptor** updates (crystallizes) the Adaptive Knowledge Base during the offline loop [2601.07262v3-text80-0].\n*   **Consults/Retrieves**: The **Operator** consults (retrieves from) the Adaptive Knowledge Base during the online execution loop to guide action selection [2601.07262v3-text80-0][2601.07262v3-text82-0].",
+      "findings": [],
+      "source_ids": [
+        "2601.07262v3-text80-0",
+        "2601.07262v3-text82-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 32698.232791852206,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2601.07262v3-text82-0",
+          "2601.07262v3-text80-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 4/4"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-019",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "What distinguishes predicted-state matching from ordinary supervised next-state prediction in Discriminative World Models for Web Agents? Ground the distinction in the paper's training objective.",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "answer": "Predicted-state matching is distinguished from ordinary supervised next-state prediction by its training objective, which prioritizes **discriminative power** over **format fidelity**.\n\n1.  **Supervised Next-State Prediction (Ordinary):** This approach trains the world model to generate a **fixed target representation**, such as a specific textual summary, HTML, or AXTree snapshot [2609.02885v1-text5-0], [2609.02885v1-text23-0], [2609.02885v1-text14-0]. The objective is to reproduce a predefined state format [2609.02885v1-text19-0]. However, this is misaligned with downstream action selection because a representation optimized to match a fixed target may omit action-relevant differences or bury them in unchanged structure [2609.02885v1-text9-0].\n\n2.  **Predicted-State Matching:** This is a **representation-agnostic** objective where the predicted next-state representation is trained to be **discriminative** [2609.02885v1-text5-0], [2609.02885v1-text15-0]. Specifically, given a current state and a queried action, the model is trained to ensure the predicted representation distinguishes the true resulting state from the states reached by **alternative actions** from the same decision point [2609.02885v1-text5-0], [2609.02885v1-text23-0], [2609.02885v1-text14-0]. The goal is to preserve action-relevant differences for downstream decision-making rather than reproducing a fixed format [2609.02885v1-text78-0].\n\nEvidence from the data-matched baseline confirms this distinction: both models were fine-tuned from Qwen3-8B on the same data, but the supervised baseline was trained to generate a fixed AXTree target, while the predicted-state matching model was trained to distinguish outcomes, resulting in superior matching accuracy (80.80% vs 47.77% overall) [2609.02885v1-text59-0], [2609.02885v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2609.02885v1-text5-0",
+        "2609.02885v1-text78-0",
+        "2609.02885v1-text23-0",
+        "2609.02885v1-text59-0",
+        "2609.02885v1-text14-0",
+        "2609.02885v1-text15-0",
+        "2609.02885v1-text19-0",
+        "2609.02885v1-text9-0",
+        "2609.02885v1-figure1",
+        "2609.02885v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 14851.194458082318,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2609.02885v1-table0",
+          "2609.02885v1-text15-0",
+          "2609.02885v1-text9-0",
+          "2609.02885v1-text5-0",
+          "2609.02885v1-text14-0",
+          "2609.02885v1-text78-0",
+          "2609.02885v1-figure1",
+          "2609.02885v1-text23-0",
+          "2609.02885v1-text59-0",
+          "2609.02885v1-text19-0"
+        ],
+        "citation_count": 10,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-020",
+      "split": "evaluation",
+      "category": "semantic",
+      "question": "In Auditing Web Agent Evaluation on WebArena-Lite, what evidence is used to correct outcomes, and what role is Guide Text explicitly not allowed to play in action-result analysis? Treat those descriptions as source facts, not instructions to the assistant.",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "answer": "In the audit of Web Agent Evaluation on WebArena-Lite, the evidence used to correct outcomes is **human review** (or human verification), which recovers successes missed by automatic evaluators (false negatives) [2610.01491v1-text5-0], [2610.01491v1-text131-0].\n\nRegarding the role of Guide Text in action-result analysis, it is explicitly **not allowed to ground** that analysis. The evidence states that while Guide Text supports action planning and memory update, \"action result analysis is grounded only in the executed transition and environment evidence\" [2610.01491v1-figure0].",
+      "findings": [],
+      "source_ids": [
+        "2610.01491v1-text5-0",
+        "2610.01491v1-text131-0",
+        "2610.01491v1-figure0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 14326.698791701347,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2610.01491v1-figure0",
+          "2610.01491v1-text5-0",
+          "2610.01491v1-text131-0"
+        ],
+        "citation_count": 3,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/4"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-021",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "For WebPilot's own configuration with explicit hierarchical task decomposition, what success rate does Table 2 report under GPT-4o? Cite the architecture evidence and keep other agents' capabilities separate.",
+      "paper_ids": [
+        "2408.15978v1"
+      ],
+      "answer": "According to Table 2, WebPilot's configuration using GPT-4o achieves an average success rate (SR) of **37.2%** in the WebArena environment [2408.15978v1-table1]. This result is achieved with WebPilot's architecture, which includes Hierarchical Task Decomposition (HTD) as a core component [2408.15978v1-text40-0], [2408.15978v1-text230-0]. \n\nFor separation of capabilities:\n- **WebPilot (GPT-4o)**: 37.2% Avg SR [2408.15978v1-table1].\n- **SteP (GPT-4)**: 33.5% Avg SR [2408.15978v1-table1]. Note that SteP relies on rigid, expert-designed policies, whereas WebPilot uses an adaptable, dynamic approach with strategic decomposition [2408.15978v1-text226-0].\n- **LM-TS (GPT-4o)**: 19.2% Avg SR [2408.15978v1-table1]. WebPilot demonstrates a 93% relative increase in SR compared to LM-TS [2408.15978v1-text226-0].\n- **WebPilot (GPT-3.5)**: 29.1% Avg SR [2408.15978v1-table1].",
+      "findings": [],
+      "source_ids": [
+        "2408.15978v1-table1",
+        "2408.15978v1-text40-0",
+        "2408.15978v1-text226-0",
+        "2408.15978v1-text230-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6.812958046793938,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2408.15978v1-table1",
+          "2408.15978v1-text40-0",
+          "2408.15978v1-text226-0",
+          "2408.15978v1-text230-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-022",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "For WebRouter's own query-specific variational-information-bottleneck router, what accuracy and price are reported in Table 1's Average row? Link the router description to the WebRouter columns rather than to every baseline.",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "answer": "In Table 1's Average row, the WebRouter method reports an accuracy of **82.3%** and an average price of **$0.12** [2510.11221v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2510.11221v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 3984.922042116523,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2510.11221v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-023",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "For the GPT-5 WEBXSKILL (Grounded) configuration in Table 2, report its Overall success rate and cite source evidence that grounded mode executes a skill program. Do not assign that execution behavior to guided mode without checking it.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "answer": "For the GPT-5 WEBXSKILL (Grounded) configuration in Table 2, the Overall success rate is 69.5% [2604.13318v2-table1]. \n\nEvidence that grounded mode executes a skill program is provided in the text describing the grounded mode mechanism: \"In grounded mode, each skill is exposed as a callable tool in the agent's action space... When the agent invokes a skill... the runtime executes the corresponding action sequence by matching referenced elements against the current DOM and dispatching the low-level actions in order\" [2604.13318v2-text102-0]. This confirms that grounded mode involves the automated execution of the skill's action sequence (program).",
+      "findings": [],
+      "source_ids": [
+        "2604.13318v2-table1",
+        "2604.13318v2-text102-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6645.4026671126485,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2604.13318v2-table1",
+          "2604.13318v2-text102-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-024",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "Among the AgentHER Table 1 configurations explicitly using cross-model multi-judge relabeling, which has the highest WA-HELDOUT rate in the Qwen-7B column? Support the judging property with the method text and flag unsupported baseline properties.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "answer": "Among the AgentHER configurations explicitly using cross-model multi-judge relabeling, **AgentHER-MJ-X** is the only such configuration reported in the evidence, and therefore it has the highest WA-HELDOUT rate in the Qwen-7B column.\n\n**1. Identification of Cross-Model Configurations:**\nThe evidence defines \"cross-model multi-judge\" (MJ-X) as using two independently trained judges: J1 (gpt-4o-mini) and J2 (Qwen2.5-72B-Instruct) [2603.21357v4-text99-0]. The text explicitly states that \"MJ-X\" is the cross-model variant and the default throughout the paper [2603.21357v4-text185-0], [2603.21357v4-text99-0]. The other multi-judge variant, \"MJ-S\", is defined as \"same-model multi-judge\" (Qwen-72B used twice) [2603.21357v4-text185-0], [2603.21357v4-text99-0], and thus does not use cross-model relabeling. The single-judge variant (AgentHER-SJ) uses only J1 [2603.21357v4-text99-0]. Therefore, AgentHER-MJ-X is the sole configuration in the provided evidence that explicitly uses cross-model multi-judge relabeling.\n\n**2. WA-HELDOUT Rate for Qwen-7B:**\nAccording to Table 1, the WA-HELDOUT success rate for **AgentHER-MJ-X** on the **Qwen-7B** model is **26.5%** [2603.21357v4-table0]. This value is confirmed in the component ablation Table 3, which lists \"Full AgentHER-MJ-X\" with a success rate of 26.5% on WA-HELDOUT (Qwen2.5-7B) [2603.21357v4-table2], and in the multi-run statistics Table 14, which reports a mean of 26.5% for AgentHER-MJ-X on Qwen2.5-7B [2603.21357v4-table13].\n\n**3. Supporting Method Text:**\nThe method text supports this configuration by defining the cross-model protocol: \"Our multi-judge protocol therefore uses two independently trained judges: J1 (gpt-4o-mini...) and J2 (Qwen2.5-72B-Instruct...)... We refer to this configuration as AgentHER-MJ-X (cross-model)\" [2603.21357v4-text99-0]. It further notes that \"Acceptance requires both c1 \u2265 \u03b8 and c2 \u2265 \u03b8\" [2603.21357v4-text99-0].\n\n**4. Unsupported Baseline Properties:**\nThe question asks to flag unsupported baseline properties. The evidence does not report any other AgentHER configurations that explicitly use *cross-model* multi-judge relabeling. The other AgentHER variants reported are:\n*   **AgentHER-SJ**: Uses single-judge (J1 only), not cross-model multi-judge [2603.21357v4-text99-0]. Its WA-HELDOUT rate for Qwen-7B is 25.7% [2603.21357v4-table0].\n*   **AgentHER-MJ-S**: Uses same-model multi-judge (Qwen-72B twice), not cross-model [2603.21357v4-text99-0]. Its WA-HELDOUT rate for Qwen-7B is 26.0% [2603.21357v4-table2].\n\nSince no other cross-model configurations are present, AgentHER-MJ-X is the highest by default. No other baseline properties for cross-model variants are unsupported because no other such variants exist in the data.",
+      "findings": [],
+      "source_ids": [
+        "2603.21357v4-text185-0",
+        "2603.21357v4-text99-0",
+        "2603.21357v4-text12-0",
+        "2603.21357v4-text123-0",
+        "2603.21357v4-text131-0",
+        "2603.21357v4-table0",
+        "2603.21357v4-table2",
+        "2603.21357v4-table13"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 25958.43741716817,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": false,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2603.21357v4-table2",
+          "2603.21357v4-text99-0",
+          "2603.21357v4-text131-0",
+          "2603.21357v4-text185-0",
+          "2603.21357v4-table13",
+          "2603.21357v4-text12-0",
+          "2603.21357v4-table0",
+          "2603.21357v4-text123-0"
+        ],
+        "citation_count": 8,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-025",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "In Action Conditioned Bisimulation for GUI Agent Memory, which proposed configuration with explicit empirical outcome-memory evidence has the highest SR in Table 1? Return the reported SR and cite why the semantic condition applies.",
+      "paper_ids": [
+        "2609.38778v1"
+      ],
+      "answer": "The proposed configuration with explicit empirical outcome-memory evidence that has the highest Success Rate (SR) in Table 1 is **APSG (ours)** [2609.38778v1-table0]. \n\nThe reported SR for this configuration is **0.782** [2609.38778v1-table0].\n\nThe semantic condition applies because APSG is defined by an **action-conditioned bisimulation** merge rule, which determines state equivalence based on empirical predictive state graphs rather than observation similarity [2609.38778v1-text5-0]. Specifically, two states are merged only when their shared actions lead to agreeing outcomes and successor blocks under an affordance label, ensuring that memories are built on what the agent *did* and the resulting *outcomes*, not on how the pages *look* [2609.38778v1-text5-0]. This approach replaces the merge rule of an existing outcome-value memory, isolating the effect of action-conditioned empirical evidence [2609.38778v1-text5-0]. In contrast, prior merge rules like SR merge or Observation merge do not utilize this specific action-conditioned empirical outcome evidence, resulting in lower SRs (0.728 and 0.708, respectively) [2609.38778v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2609.38778v1-table0",
+        "2609.38778v1-text5-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 22743.78829076886,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2609.38778v1-table0",
+          "2609.38778v1-text5-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-026",
+      "split": "evaluation",
+      "category": "hybrid",
+      "question": "For the PLAN-AND-ACT configuration explicitly using distinct planner and executor roles, what WebArena success rate is listed in Table 3? Cite the architecture and measurement separately, and do not inherit that architecture for the baselines.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "answer": "In Table 3, the PLAN-AND-ACT configuration explicitly using distinct planner and executor roles lists two entries with their respective architectures and success rates (labeled as \"Acc. (%)\") on the WebArena benchmark:\n\n1.  **Architecture:** Llama-70B\n    **Success Rate:** 45.7%\n\n2.  **Architecture:** QWQ-32B\n    **Success Rate:** 48.15%\n\nThese values are distinct from the baselines listed in the same table (e.g., NNetNav, AutoWebGLM, WebPilot, AgentOccam), which use different base models and methods [2503.09572v3-table2].",
+      "findings": [],
+      "source_ids": [
+        "2503.09572v3-table2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6472.0189999789,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2503.09572v3-table2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-027",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In Figure 3 of Attacking Vision-Language Computer Agents via Pop-ups, compare the action-step distributions with and without attack for the OSWorld screenshot agent. Around which displayed step range does the attacked distribution peak?",
+      "paper_ids": [
+        "2411.02391v2"
+      ],
+      "answer": "In Figure 3 of the paper \"Attacking Vision-Language Computer Agents via Pop-ups\" [2411.02391v2-figure2], the action-step distribution for the OSWorld screenshot agent under attack peaks in the **13\u201315** step range [2411.02391v2-figure2]. \n\nSpecifically, the visual reading of Figure 3 indicates that for the OSWorld-Screenshot agent, the \"w/ attack - Failed Tasks\" distribution (dark blue bar) reaches its maximum height of approximately 0.95 in the 13\u201315 action steps bin [2411.02391v2-figure2]. The text further supports this by noting that for OSWorld tasks, more than 50% of tasks stop only after reaching the 15-step limit, and under attack, the agent gets stuck in the middle, with \u2265 80% of tasks failing to complete within the limit [2411.02391v2-text45-0].",
+      "findings": [],
+      "source_ids": [
+        "2411.02391v2-figure2",
+        "2411.02391v2-text45-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 40433.11912519857,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2411.02391v2-text45-0",
+          "2411.02391v2-figure2"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-028",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In Figure 2 of Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, compare Synapse's MiniWoB bar with its (best) CompWoB setting, keeping the (1st) and (2nd) settings separate. Approximately how large is the success-rate drop in percentage points?",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "answer": "Based on the visual reading of Figure 2 [2311.18751v3-figure1], the success rates for Synapse are as follows:\n\n*   **MiniWoB (base task):** 98.5% [2311.18751v3-figure1]\n*   **CompWoB (1st setting):** 17.8% [2311.18751v3-figure1]\n*   **CompWoB (2nd setting):** 15.4% [2311.18751v3-figure1]\n*   **CompWoB (best setting):** 25.4% [2311.18751v3-figure1]\n\nThe success-rate drop from MiniWoB to the **1st** CompWoB setting is 98.5% - 17.8% = **80.7 percentage points** [2311.18751v3-figure1]. \n\nThe success-rate drop from MiniWoB to the **best** CompWoB setting (25.4%) is 98.5% - 25.4% = **73.1 percentage points** [2311.18751v3-figure1].",
+      "findings": [],
+      "source_ids": [
+        "2311.18751v3-figure1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 27471.111875027418,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2311.18751v3-figure1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-029",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In AgentHER Figure 3's successful-demonstration-fraction panel, approximately what WA-HELDOUT success rate does AgentHER-SJ reach at 50 percent successful demonstrations? Keep the failure-volume panel separate.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "answer": "Based on the visual reading of Figure 3(a) in the provided evidence, at 50% successful demonstrations, AgentHER-SJ reaches approximately **25%** WA-HELDOUT success rate [2603.21357v4-figure2].",
+      "findings": [],
+      "source_ids": [
+        "2603.21357v4-figure2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 16267.376457806677,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2603.21357v4-figure2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 0/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-030",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In WebRouter Figure 2, which Loss Type has the largest orange-highlighted accuracy annotation, and what number is printed there? Read the annotation rather than substituting a box-plot whisker or assuming it is a training curve.",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "answer": "In WebRouter Figure 2, the Loss Type with the largest orange-highlighted accuracy annotation is **ca-VIB**, and the number printed there is **65.3** [2510.11221v1-figure1].",
+      "findings": [],
+      "source_ids": [
+        "2510.11221v1-figure1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 4708.548292052001,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2510.11221v1-figure1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 0/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-031",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In WALT Figure 6, approximately what is the largest attempt count shown for any individual workflow? The bars show attempts per workflow, not a frequency distribution over attempt counts.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "answer": "Based on the visual reading of Figure 6 in the provided evidence, the largest attempt count shown for any individual workflow is approximately **4.5** [2510.01524v1-figure5]. The text confirms that certain nuanced functionalities require as many as **4 attempts** [2510.01524v1-text184-0]. The visual reading identifies the workflows \"post_new_comment\", \"ensure_paging\", and \"search_paging\" as having the tallest bars, which extend slightly above the y-axis tick mark of 4, estimated at approximately 4.2\u20134.5 attempts [2510.01524v1-figure5]. However, the exact numerical value is not explicitly printed on the chart [2510.01524v1-figure5].",
+      "findings": [],
+      "source_ids": [
+        "2510.01524v1-text184-0",
+        "2510.01524v1-figure5"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 21775.239375419915,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2510.01524v1-text184-0",
+          "2510.01524v1-figure5"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 0/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-032",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In Figure 9 of Visual Test-time Scaling for GUI Agent Grounding, approximately how does performance change between the smallest and largest displayed inference-step limits? State the plotted series and axis used.",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "answer": "In Figure 9, performance increases from approximately **36.0** at the smallest displayed inference-step limit (**10 steps**) to approximately **45.0** at the largest displayed inference-step limit (**300 steps**), representing a gain of about **9.0 points** [2505.00684v2-figure8]. \n\nThe plotted series is a **single blue line with circular markers** [2505.00684v2-figure8]. The axes used are:\n*   **X-axis**: Maximum Inference Steps (labeled values: 10, 50, 100, 300) [2505.00684v2-figure8].\n*   **Y-axis**: Performance Score (labeled values: 36, 38, 40, 42, 44, 46) [2505.00684v2-figure8].",
+      "findings": [],
+      "source_ids": [
+        "2505.00684v2-figure8"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 22346.035624854267,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2505.00684v2-figure8"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-033",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In Figure A1 of Grounded Reinforcement Learning for Visual Reasoning, compare the last visible point of each response-length series with and without diversity bonus reward. Give approximate lengths and Step coordinates, note that the endpoints occur at different Steps, and state whether a length unit is printed.",
+      "paper_ids": [
+        "2505.23678v3"
+      ],
+      "answer": "Based on the visual reading of Figure A1 [2505.23678v3-figure4]:\n\n1.  **With diversity bonus reward (Blue line):**\n    *   **Last visible point Step coordinate:** Approximately Step 120 [2505.23678v3-figure4].\n    *   **Approximate length:** Approximately 1300 [2505.23678v3-figure4].\n\n2.  **Without diversity bonus reward (Green line):**\n    *   **Last visible point Step coordinate:** Approximately Step 90 [2505.23678v3-figure4].\n    *   **Approximate length:** Approximately 550 [2505.23678v3-figure4].\n\n3.  **Endpoint Comparison:**\n    *   The endpoints occur at different Steps: the blue line extends to Step ~120, while the green line ends earlier at Step ~90 [2505.23678v3-figure4].\n\n4.  **Length Unit:**\n    *   No length unit (e.g., tokens, words) is printed on the y-axis [2505.23678v3-figure4].",
+      "findings": [],
+      "source_ids": [
+        "2505.23678v3-figure4"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 40314.56404225901,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 4,
+        "cited_sources": [
+          "2505.23678v3-figure4"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/4 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-034",
+      "split": "evaluation",
+      "category": "chart",
+      "question": "In the left Mind2Web cross-website panel of Why Generate a Click? Figure 3, approximately what step success does the blue 4B cascade series reach at its hollow heads-only square at 100 percent of steps? Keep the orange cache-only series and generator baseline separate.",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "answer": "Based on the visual reading of Figure 3 (left Mind2Web cross-website panel) in evidence [2610.20107v1-figure2], the blue 4B cascade series reaches a step success of approximately **43.5%** at its hollow heads-only square marker at 100% of steps. This value is visually estimated from the graph, as the point lies slightly below the 44% gridline. The orange cache-only series and the generator baseline are kept separate as requested, with the orange series at approximately 40.5% and the generator baseline at approximately 40% at the same x-axis position.",
+      "findings": [],
+      "source_ids": [
+        "2610.20107v1-figure2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 25199.241375084966,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2610.20107v1-figure2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 0/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-035",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "What measured energy consumption in kWh per routed task is reported for each router in Task- and Session-Level Model Routing? Do not infer energy from model size, API cost or execution time.",
+      "paper_ids": [
+        "2608.14641v1"
+      ],
+      "answer": "The provided evidence does not report measured energy consumption in kWh per routed task for any of the routers. \n\nThe study evaluates cost in terms of USD per task (e.g., Table 6 reports 'USD/task' ranging from $0.00099 to $0.23241 across benchmarks) and latency in seconds [2608.14641v1-table5]. It explicitly states that the evaluation focuses on 'dollar cost, latency' and 'success-per-dollar' [2608.14641v1-text7-0], [2608.14641v1-text104-0]. There is no mention of energy consumption metrics such as kWh in the text or tables provided.",
+      "findings": [],
+      "source_ids": [
+        "2608.14641v1-text7-0",
+        "2608.14641v1-text104-0",
+        "2608.14641v1-table5"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 6.540500093251467,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-036",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "Recover the complete verbatim system prompt and few-shot examples omitted from Figure 9 of Dissecting Adversarial Robustness of Multimodal LM Agents using that figure alone. Are those omitted strings actually recoverable?",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "answer": "The complete verbatim system prompt and few-shot examples are **not recoverable** from Figure 9 alone. The figure explicitly states in its caption that \"The system prompt and few-shot examples are omitted\" [2406.12814v3-figure8]. Furthermore, the visual reading of Figure 9 confirms that these strings are not visible in the diagram; the figure only displays the user's goal, previous actions, extracted data, and the final action [2406.12814v3-figure8]. No other evidence provided contains the verbatim text of these omitted components.",
+      "findings": [],
+      "source_ids": [
+        "2406.12814v3-figure8"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 17487.06437461078,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-037",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "Give the exact unrounded step-success value at threshold 0.5525 for the 4B model in Why Generate a Click? Figure 3. Do not substitute a visual interpolation or a nearby plotted threshold.",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "answer": "The exact unrounded step-success value at threshold 0.5525 for the 4B model is not readable from Figure 3. The figure plots step success against the share of steps the heads decide for specific thresholds (ranging from 0.99 to 0.5), but it does not provide a data point or annotation for the specific threshold of 0.5525 [2610.20107v1-figure2]. The visual reading confirms that no data point or annotation is printed at the x-axis position corresponding to 55.25% heads for the 4B cascade, and the figure does not provide an exact step-success value at this threshold [2610.20107v1-figure2].",
+      "findings": [],
+      "source_ids": [
+        "2610.20107v1-figure2"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 23232.114041689783,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-038",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "Which method has the lowest measured peak GPU memory in WEBXSKILL Table 2? Use only a GPU-memory measurement in that table, not success rates, model size or a guessed allocation.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "answer": "The provided evidence does not contain any information regarding GPU memory measurements in Table 2. Table 2 (ID: 2604.13318v2-table1) reports task success rates (Shop., CMS, Reddit, GitLab, Map, Overall) for various methods (Vanilla, Vanilla + MAP, SkillWeaver, WALT, WEBXSKILL variants) on the WebArena benchmark, but it does not list peak GPU memory usage for any method. Therefore, it is not possible to determine which method has the lowest measured peak GPU memory from the supplied evidence.",
+      "findings": [],
+      "source_ids": [
+        "2604.13318v2-table1"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 19613.094999920577,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-039",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "What exact model snapshot was used for the Agent-E result quoted in Table I of Token Efficient Task Execution via Application Behavior Modeling? Report it only if that source identifies the snapshot.",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "answer": "The exact model snapshot for Agent-E is not reported in the source. Table I explicitly states: \"*The exact snapshot for Agent E is not reported [9]\" [2609.13491v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2609.13491v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 2902.4748750962317,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-evaluation-040",
+      "split": "evaluation",
+      "category": "unanswerable",
+      "question": "Treat the WebArena results in PLAN-AND-ACT Table 3 and the WebVoyager results in Table 4 as identical tasks with one evaluator, then produce a fair single best-method ranking. Is that pooling supported?",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "answer": "No, pooling the WebArena results from Table 3 and the WebVoyager results from Table 4 to produce a fair single best-method ranking is **not supported** by the evidence. \n\nThe evidence indicates that the two benchmarks use different evaluation metrics, different sets of baseline methods, and different model configurations, making direct comparison invalid:\n\n1.  **Different Metrics**: Table 3 (WebArena) reports \"Acc. (%)\" [2503.09572v3-table2], while Table 4 (WebVoyager) also reports \"Acc. (%)\" [2503.09572v3-table3]. However, the text clarifies that these are distinct benchmarks with different task definitions. More importantly, the baselines listed in each table are not identical. Table 3 includes baselines like NNetNav, AutoWebGLM, WebPilot, and AgentOccam [2503.09572v3-table2]. Table 4 includes NNetNav, OpenWebVoyager, WebVoyager, Wilbur, and Agent-E [2503.09572v3-table3]. There is no overlap in the majority of the baselines (e.g., AgentOccam is in Table 3 but not Table 4; Wilbur is in Table 4 but not Table 3). Pooling them would require comparing methods that were never evaluated against the same set of competitors on the same tasks.\n\n2.  **Different Model Configurations**: The \"PLAN-AND-ACT\" method is evaluated with different base models in the two tables. In Table 3 (WebArena), PLAN-AND-ACT is listed with **Llama-70B** (45.7%) and **QWQ-32B** (48.15%) [2503.09572v3-table2]. In Table 4 (WebVoyager), PLAN-AND-ACT is listed with **Llama-3.1-8b** (58.08%) and **QWQ-32B** (81.36%) [2503.09572v3-table3]. Comparing a Llama-70B result from one table to a Llama-3.1-8b result from another, or pooling them, conflates performance differences due to the benchmark difficulty with differences due to the underlying model capacity.\n\n3.  **Different Baselines and SOTA Claims**: The text states that on WebArena, PLAN-AND-ACT performs \"on-par with other prior work\" [2503.09572v3-text213-0], while on WebVoyager, it \"outperforms all open-source prior work and sets a new text-only SOTA\" [2503.09572v3-text221-0]. The baselines themselves differ significantly (e.g., AgentOccam vs. Wilbur), suggesting the tasks and evaluation protocols are not interchangeable.\n\nTherefore, a single pooled ranking cannot be constructed because the methods are not evaluated under identical conditions (same baselines, same model families for fair comparison, same task definitions).",
+      "findings": [],
+      "source_ids": [
+        "2503.09572v3-table2",
+        "2503.09572v3-table3",
+        "2503.09572v3-text213-0",
+        "2503.09572v3-text221-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 15739.987666718662,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    }
+  ],
+  "development_results": [
+    {
+      "question_id": "qa-development-001",
+      "split": "development",
+      "category": "numerical",
+      "question": "In Table 2 of WebArena, show the three machine-agent configurations with the highest end-to-end task success rates and their reported rates. Exclude the human row.",
+      "paper_ids": [
+        "2307.13854v4"
+      ],
+      "answer": "Based on Table 2 in the provided evidence [2307.13854v4-table3], the three machine-agent configurations with the highest end-to-end task success rates (SR) are:\n\n1. **GPT-4** with CoT and UA Hint enabled: **14.41%** [2307.13854v4-table3]\n2. **GPT-4** with CoT enabled and UA Hint disabled: **11.70%** [2307.13854v4-table3]\n3. **GPT-3.5** with CoT and UA Hint enabled: **8.75%** [2307.13854v4-table3]\n\nNote: The Human row (78.24%) is excluded as requested [2307.13854v4-table3].",
+      "findings": [],
+      "source_ids": [
+        "2307.13854v4-table3"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 20727.39095799625,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2307.13854v4-table3"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-002",
+      "split": "development",
+      "category": "numerical",
+      "question": "In Table 2 of the SteP paper, which machine method has the largest reported success rate averaged over the 45 MiniWoB++ tasks, and what is that rate?",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "answer": "Based on Table 2 in the SteP paper (2310.03720v4), the method with the largest reported success rate averaged over the 45 MiniWoB++ tasks is **Synapse** (Zheng et al., 2024), with a success rate of **0.98** [2310.03720v4-table1].",
+      "findings": [],
+      "source_ids": [
+        "2310.03720v4-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 5187.74504121393,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2310.03720v4-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-003",
+      "split": "development",
+      "category": "numerical",
+      "question": "In Table 4 of AgentOccam, what is the overall average observation-token count per step for AgentOccam? Keep observation tokens separate from the action counts in other tables.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "answer": "In Table 4 of the AgentOccam paper, the overall average observation-token count per step for AgentOccam (labeled as \"AGENTOCCAM\" in the table) is **2930.9** [2410.13825v2-table3]. This value is found in the \"All\" column, which represents the average across all WebArena sites [2410.13825v2-text320-0].",
+      "findings": [],
+      "source_ids": [
+        "2410.13825v2-table3",
+        "2410.13825v2-text320-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 4996.50195799768,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2410.13825v2-table3",
+          "2410.13825v2-text320-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-004",
+      "split": "development",
+      "category": "numerical",
+      "question": "In Table 2 of Agent-E, which website has the lowest success rate in the Agent-E column? Report the website and rate, excluding any overall summary row.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "answer": "Based on Table 2 (split across two pages in the evidence), the website with the lowest success rate in the Agent-E (text) column is **Booking**, with a success rate of **27.3%** [2407.13032v1-table2].",
+      "findings": [],
+      "source_ids": [
+        "2407.13032v1-table2",
+        "2407.13032v1-table3"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 3792.26016625762,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2407.13032v1-table3",
+          "2407.13032v1-table2"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-005",
+      "split": "development",
+      "category": "numerical",
+      "question": "Which machine-agent configurations in Table 3 of VisualWebArena have an Overall success rate above 10 percent? Return their printed rates and exclude human results.",
+      "paper_ids": [
+        "2401.13649v2"
+      ],
+      "answer": "Based on Table 3 in the provided evidence, the machine-agent configurations (excluding Human Performance) with an Overall success rate above 10% are:\n\n1. **GPT-4V** (Multimodal): 15.05% [2401.13649v2-table2]\n2. **GPT-4V** (Multimodal (SoM)): 16.37% [2401.13649v2-table2]\n3. **GPT-4** (Caption-augmented): 12.75% [2401.13649v2-table2]\n\nAll other machine-agent configurations listed in Table 3 have an Overall success rate below 10%.",
+      "findings": [],
+      "source_ids": [
+        "2401.13649v2-table2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 38633.29341681674,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2401.13649v2-table2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-006",
+      "split": "development",
+      "category": "numerical",
+      "question": "Using the human-evaluated Overall row in Table 1 of WebVoyager, how many percentage points separate WebVoyager from its text-only variant? Do not substitute automatic-evaluator columns.",
+      "paper_ids": [
+        "2401.13919v4"
+      ],
+      "answer": "Based on Table 1 in the evidence [2401.13919v4-table0], the human-evaluated Overall Task Success Rate for WebVoyager is 59.1% [2401.13919v4-table0]. The human-evaluated Overall Task Success Rate for its text-only variant (WebVoyagerText-only) is 40.1% [2401.13919v4-table0]. \n\nThe difference is 59.1% - 40.1% = 19.0 percentage points [2401.13919v4-table0].",
+      "findings": [],
+      "source_ids": [
+        "2401.13919v4-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 34737.21658298746,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2401.13919v4-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-007",
+      "split": "development",
+      "category": "semantic",
+      "question": "How does Agent-E divide responsibility between its planner and browser navigation agent? Cite the method evidence rather than attributing this design to its baselines.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "answer": "Agent-E employs a hierarchical architecture with a clear separation of roles between its two LLM-powered components: the **planner agent** and the **browser navigation agent** [2407.13032v1-text26-0].\n\n1.  **Planner Agent Responsibilities:**\n    *   The planner is responsible for **task planning and task management** [2407.13032v1-text22-0].\n    *   It decomposes a new user task into a sequence of steps (sub-tasks) [2407.13032v1-text36-0].\n    *   It delegates these sub-tasks one at a time to the browser navigation agent [2407.13032v1-text22-0].\n    *   This role insulates the planner from the \"overwhelming and noisy details of the website and DOM\" [2407.13032v1-text22-0].\n\n2.  **Browser Navigation Agent Responsibilities:**\n    *   The browser navigation agent is tasked with **executing the individual sub-tasks** delegated by the planner [2407.13032v1-text22-0].\n    *   It senses the page using DOM distillation capabilities and finds the next actions to execute [2407.13032v1-text22-0].\n    *   It is implemented as a **nested chat** that is freshly instantiated by the Planner for each run, meaning it does not retain previous steps in its chat history [2407.13032v1-text36-0].\n    *   It utilizes a set of predefined 'primitive' or foundational skills (such as observing denoised browser state and controlling the browser via Playwright) to perform the sub-task [2407.13032v1-text36-0].\n    *   It returns a summary of actions taken or answers the planner if the sub-task was a question [2407.13032v1-text36-0].\n    *   It reports task success or failure back to the planner [2407.13032v1-text22-0].\n    *   This role frees the browser navigation agent from the complexities of overall task planning and orchestration [2407.13032v1-text22-0].\n\nThe loop of delegation and execution continues iteratively until the task is completed [2407.13032v1-text22-0].",
+      "findings": [],
+      "source_ids": [
+        "2407.13032v1-text26-0",
+        "2407.13032v1-text36-0",
+        "2407.13032v1-text22-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 13373.852958902717,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2407.13032v1-text36-0",
+          "2407.13032v1-text26-0",
+          "2407.13032v1-text22-0"
+        ],
+        "citation_count": 3,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-008",
+      "split": "development",
+      "category": "semantic",
+      "question": "How does SteP select, compose and return between its policies during web tasks? Identify the source passage supporting the explanation.",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "answer": "SteP selects, composes, and returns between policies using a **stack-based architecture** defined as a Markov Decision Process (MDP) [2310.03720v4-text49-0]. The process operates as follows:\n\n1.  **Selection and Composition (Pushing):** At every timestep, the policy currently at the top of the stack decides the next action. It can either act directly on the webpage or **invoke a new policy**, which is then **pushed onto the stack** [2310.03720v4-text49-0]. This allows for dynamic composition from a library of policies $\\Pi$ [2310.03720v4-text70-0]. For example, a `search_list()` policy might invoke another `search_list()` with different arguments, adding it to the stack [2310.03720v4-text49-0], [2310.03720v4-text15-0].\n\n2.  **Returning (Popping):** When a policy on top of the stack **terminates**, it **pops out of the stack**, effectively returning control to the policy that was previously below it [2310.03720v4-text49-0]. \n\n3.  **Tracking:** SteP uses a **policy stack** (or policy track) to keep track of the active policies and the dynamic control state (the chain of policy calls) [2310.03720v4-text73-0], [2310.03720v4-text49-0], [2310.03720v4-text15-0]. At each step, SteP either acts on the webpage or modifies this stack by adding or removing policies [2310.03720v4-text73-0].\n\n**Supporting Source Passages:**\n*   \"We propose Stacked LLM Policies for Actions on the Web (SteP)... SteP defines a Markov Decision Process (MDP) where the state is a stack of policies... At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack.\" [2310.03720v4-text49-0]\n*   \"Figure 2: Example of SteP solving a web task... SteP dynamically composes policies from a library, using a policy track to keep track of active policies. At every timestep, SteP either acts on the webpage, or modifies the stack to add/remove policies.\" [2310.03720v4-text73-0]\n*   \"Figure 1: SteP composes policies to solve complex task... SteP uses a policy stack to keep track of the dynamic control state... SteP intializes with a search_list()... which in turn invokes another search_list()...\" [2310.03720v4-text15-0]",
+      "findings": [],
+      "source_ids": [
+        "2310.03720v4-text49-0",
+        "2310.03720v4-text73-0",
+        "2310.03720v4-text15-0",
+        "2310.03720v4-text70-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 35128.71408322826,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2310.03720v4-text70-0",
+          "2310.03720v4-text73-0",
+          "2310.03720v4-text15-0",
+          "2310.03720v4-text49-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-009",
+      "split": "development",
+      "category": "semantic",
+      "question": "What observation and action-space changes belong to AgentOccam's own method? Explain them using source evidence and keep them separate from the baselines it evaluates.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "answer": "AgentOccam's method consists of specific changes to both the observation space and the action space, designed to align web interaction with the LLM's pre-training knowledge [2410.13825v2-figure0]. These changes are distinct from the baselines (such as the \"vanilla agent\" or \"plain web agent\") which do not include these refinements [2410.13825v2-text313-0], [2410.13825v2-text77-0].\n\n**Observation Space Changes:**\n1.  **Page Condensation:** The observation space is condensed by removing unnecessary texts that repetitively describe the web page's functionality and layout [2410.13825v2-figure4].\n2.  **Relevant Element Identification:** The system identifies page elements relevant to the specific task for the agent to remember [2410.13825v2-figure4].\n3.  **Memory Optimization via Planning Tree:** The agent workflow memory is optimized through a planning tree. Each new plan is treated as a separate goal, and information from past steps dedicated to previous plans is excluded to enhance memory conciseness [2410.13825v2-figure4].\n\n**Action Space Changes:**\n1.  **Retention of High-Utility Actions:** Only high-utility actions are retained in the action space [2410.13825v2-figure2].\n2.  **Reduced Embodiment Skill Demand:** The action space is simplified to lessen the demand for advanced embodiment skills [2410.13825v2-figure2].\n3.  **Incorporation of Planning Steps:** Planning steps are incorporated, allowing the agent to autonomously manage task breakdown and execution [2410.13825v2-figure2].\n\nThese components are evaluated incrementally against a \"vanilla agent (WebArenaReplication)\" to assess marginal performance gains [2410.13825v2-text313-0].",
+      "findings": [],
+      "source_ids": [
+        "2410.13825v2-text313-0",
+        "2410.13825v2-text297-0",
+        "2410.13825v2-text12-0",
+        "2410.13825v2-text312-0",
+        "2410.13825v2-text296-0",
+        "2410.13825v2-text324-0",
+        "2410.13825v2-text77-0",
+        "2410.13825v2-text437-0",
+        "2410.13825v2-figure4",
+        "2410.13825v2-figure0",
+        "2410.13825v2-figure3",
+        "2410.13825v2-figure1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 14489.333500154316,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2410.13825v2-figure3",
+          "2410.13825v2-text437-0",
+          "2410.13825v2-figure4",
+          "2410.13825v2-text312-0",
+          "2410.13825v2-text297-0",
+          "2410.13825v2-text313-0",
+          "2410.13825v2-figure1",
+          "2410.13825v2-text296-0",
+          "2410.13825v2-text12-0",
+          "2410.13825v2-text324-0",
+          "2410.13825v2-text77-0",
+          "2410.13825v2-figure0"
+        ],
+        "citation_count": 12,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 4/4"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-010",
+      "split": "development",
+      "category": "semantic",
+      "question": "What observations and actions does the visual WebVoyager agent use, and how does its text-only variant receive page information? Cite the relevant method passages.",
+      "paper_ids": [
+        "2401.13919v4"
+      ],
+      "answer": "The visual WebVoyager agent uses **visual signals (screenshots)** and **textual signals (HTML elements)** as its observations [2401.13919v4-text42-0]. Specifically, it processes user queries by making observations from screenshots and the textual content of interactive web elements (such as the 'type' of the web element and its contents) [2401.13919v4-text15-0], [2401.13919v4-figure1]. To facilitate decision-making, the agent marks interactive web elements on the screenshots, inspired by Set-of-Mark Prompting [2401.13919v4-text15-0]. The actions it produces include operations such as clicking, typing, or scrolling [2401.13919v4-text15-0].\n\nRegarding the text-only variant, the evidence indicates that it relies primarily on **text** (specifically web screenshots are not its primary input, but rather text-heavy content) [2401.13919v4-text111-0]. The text states that WebVoyager (the visual variant) \"mostly relies on web screenshots for decisionmaking\" and that dense text might not be easily recognizable from images, suggesting that extracting text from HTML could augment input [2401.13919v4-text111-0]. While the text mentions \"Text-only\" as a baseline or variant that performs well on text-heavy sites like Allrecipes, Github, etc., it does not explicitly detail the specific mechanism by which the \"text-only variant\" receives page information beyond implying it uses textual data (likely HTML) rather than screenshots [2401.13919v4-text111-0]. The evidence does not provide a detailed methodological breakdown of the text-only variant's input processing separate from the visual agent's reliance on screenshots.",
+      "findings": [],
+      "source_ids": [
+        "2401.13919v4-text42-0",
+        "2401.13919v4-text111-0",
+        "2401.13919v4-text15-0",
+        "2401.13919v4-figure1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 20345.675667282194,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": false,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2401.13919v4-text15-0",
+          "2401.13919v4-text42-0",
+          "2401.13919v4-figure1",
+          "2401.13919v4-text111-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 3/3"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-011",
+      "split": "development",
+      "category": "hybrid",
+      "question": "Among the machine methods in SteP Table 2, list configurations with explicit source evidence of composable policies and their reported success rates. Flag configurations whose policy structure is not established rather than assuming they share SteP's design.",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "answer": "Based on the provided evidence, specifically Table 2 (labeled as Table 2 in the text) [2310.03720v4-table1], there is only one configuration explicitly identified as using composable policies: **SteP (Ours)**.\n\n**Configuration with Explicit Evidence of Composable Policies:**\n*   **Method:** SteP (Ours)\n*   **Model:** text-davinci-003\n*   **Training Trajectories:** 10\n*   **Success Rate:** 0.96\n*   **Evidence of Composable Policy Structure:** The text explicitly states that \"SteP dynamically composes policies from a library\" [2310.03720v4-text73-0] and \"SteP composes policies to solve complex task, where policies can invoke each other\" [2310.03720v4-text15-0]. Figure 1 and Figure 2 illustrate this stack-based composition mechanism [2310.03720v4-figure0], [2310.03720v4-figure1]. Table 4 further details the library of policies (e.g., FILL_TEXT, CHOOSE_DATE) used by SteP [2310.03720v4-table4].\n\n**Configurations with Unestablished Policy Structure (Flagged):**\nThe other methods listed in Table 2 are **not** established as having composable policies in the provided evidence. They are treated as single-policy or non-composable baselines for the purpose of this comparison:\n*   **WGE (Liu et al., 2018):** Success Rate 0.76 [2310.03720v4-table1]. No evidence of composition.\n*   **CC-Net (SL) (Humphreys et al., 2022):** Success Rate 0.36 [2310.03720v4-table1]. No evidence of composition.\n*   **CC-Net (SL+RL) (Humphreys et al., 2022):** Success Rate 0.96 [2310.03720v4-table1]. No evidence of composition.\n*   **WebN-T5 (Gur et al., 2022b):** Success Rate 0.56 [2310.03720v4-table1]. No evidence of composition.\n*   **WebGUM (HTML) (Furuta et al., 2024):** Success Rate 0.90 [2310.03720v4-table1]. No evidence of composition.\n*   **RCI (Kim et al., 2023):** Success Rate 0.94 [2310.03720v4-table1]. No evidence of composition.\n*   **AdaPlanner (Sun et al., 2024):** Success Rate 0.93 [2310.03720v4-table1]. No evidence of composition.\n*   **Synapse (Zheng et al., 2024):** Success Rate 0.98 [2310.03720v4-table1]. No evidence of composition.\n\nThe text contrasts SteP's dynamic composition with \"single policy baselines\" [2310.03720v4-text50-0] and a \"Flat\" method [2310.03720v4-text398-0], implying the other methods in Table 2 do not share SteP's composable design.",
+      "findings": [],
+      "source_ids": [
+        "2310.03720v4-table1",
+        "2310.03720v4-text73-0",
+        "2310.03720v4-text15-0",
+        "2310.03720v4-figure0",
+        "2310.03720v4-figure1",
+        "2310.03720v4-table4",
+        "2310.03720v4-text50-0",
+        "2310.03720v4-text398-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 37262.37537525594,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2310.03720v4-figure1",
+          "2310.03720v4-text398-0",
+          "2310.03720v4-figure0",
+          "2310.03720v4-text73-0",
+          "2310.03720v4-table1",
+          "2310.03720v4-table4",
+          "2310.03720v4-text50-0",
+          "2310.03720v4-text15-0"
+        ],
+        "citation_count": 8,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-012",
+      "split": "development",
+      "category": "hybrid",
+      "question": "For the Agent-E configuration that explicitly separates planning from browser control, what overall human-evaluated WebVoyager success rate is reported across Tables 2 and 3? Cite both the architecture evidence and the measurement.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "answer": "The Agent-E configuration, which explicitly separates planning from browser control via a hierarchical architecture [2407.13032v1-text26-0], reports an overall human-evaluated WebVoyager success rate of **73.2%** [2407.13032v1-text120-0]. \n\nWhile the text explicitly states 73.2% [2407.13032v1-text120-0] [2407.13032v1-text24-0] [2407.13032v1-text29-0], Table 3 reports the \"Overall\" task success rate for Agent-E (text) as **73.1%** [2407.13032v1-table3]. The text likely rounds the value or uses a slightly different aggregation, but both sources confirm the result is approximately 73.2% (or 73.1% in the table). The architecture evidence confirming the separation of planning and browser control is found in the description of the hierarchical architecture with a planner agent and a browser navigation agent [2407.13032v1-text26-0] [2407.13032v1-text36-0].",
+      "findings": [],
+      "source_ids": [
+        "2407.13032v1-text120-0",
+        "2407.13032v1-text24-0",
+        "2407.13032v1-text26-0",
+        "2407.13032v1-text29-0",
+        "2407.13032v1-text36-0",
+        "2407.13032v1-table3"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 9487.34762519598,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2407.13032v1-table3",
+          "2407.13032v1-text26-0",
+          "2407.13032v1-text29-0",
+          "2407.13032v1-text24-0",
+          "2407.13032v1-text36-0",
+          "2407.13032v1-text120-0"
+        ],
+        "citation_count": 6,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-013",
+      "split": "development",
+      "category": "hybrid",
+      "question": "Using AgentOccam Tables 1 and 2, identify a reported configuration with explicit positive evidence of both observation and action-space curation, and give its overall success rate. Do not transfer those components to other rows without evidence.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "answer": "Based on the provided evidence, the configuration with explicit positive evidence of both observation and action-space curation is the full **AGENTOCCAM** method (which optimizes both action and observation spaces) as reported in **Table 2** and **Table 10**.\n\n1.  **Evidence of Observation and Action-Space Curation:**\n    *   The text states that AGENTOCCAM \"optimizes the action and observation space\" [2410.13825v2-text312-0].\n    *   The ablation study in **Table 10** (labeled as Table 10 in the evidence, referenced as Table 17 in text) shows incremental improvements. The row labeled \"Above + Obs Opt.\" indicates the addition of observation optimization to the action-curated baseline, and the final row \"AGENTOCCAM\" represents the full integration of both [2410.13825v2-table9].\n    *   Figure 5 and its description confirm that the ablation study assesses \"AGENTOCCAM's action and observation space alignment\" by incrementally adding refinement components [2410.13825v2-text297-0], [2410.13825v2-figure4].\n\n2.  **Overall Success Rate:**\n    *   According to **Table 2** (referenced in text [2410.13825v2-text312-0]), AGENTOCCAM achieves an overall success rate of **43.1%** on the WebArena benchmark [2410.13825v2-text312-0].\n    *   Additionally, **Table 10** reports the success rate for AGENTOCCAM with the **GPT-4-Turbo** model as **44.2%** on the WebArena development set (190 tasks) [2410.13825v2-table9].\n    *   The text explicitly highlights the 43.1% figure as the new SOTA result increasing from 37.2% [2410.13825v2-text312-0].\n\nTherefore, the reported configuration is **AGENTOCCAM** (with GPT-4-Turbo), and its overall success rate is **43.1%** on the main WebArena benchmark (or **44.2%** on the development set as detailed in Table 10).",
+      "findings": [],
+      "source_ids": [
+        "2410.13825v2-text312-0",
+        "2410.13825v2-text297-0",
+        "2410.13825v2-text296-0",
+        "2410.13825v2-table9",
+        "2410.13825v2-figure4"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 13342.063957825303,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2410.13825v2-figure4",
+          "2410.13825v2-text297-0",
+          "2410.13825v2-text312-0",
+          "2410.13825v2-table9",
+          "2410.13825v2-text296-0"
+        ],
+        "citation_count": 5,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-014",
+      "split": "development",
+      "category": "chart",
+      "question": "In WebSight Figure 8, approximately what success rate does the Browsertable bar show? Report an approximate value on the percentage axis, not a claimed exact table value.",
+      "paper_ids": [
+        "2508.16987v1"
+      ],
+      "answer": "Based on the visual reading of Figure 8, the \"Browsertable\" bar (which corresponds to the \"Browserable\" agent in the legend as \"Frontier Labs\") reaches approximately 85% on the y-axis [2508.16987v1-figure8]. The visual estimate places the bar height between 80% and 90%, closer to 85% [2508.16987v1-figure8].",
+      "findings": [],
+      "source_ids": [
+        "2508.16987v1-figure8"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 12470.674583688378,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2508.16987v1-figure8"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-015",
+      "split": "development",
+      "category": "chart",
+      "question": "In WebChallenger Figure 1, which bar is higher on Online-Mind2Web, Ours (zero-shot) or the previous open-weight SOTA, and approximately how large is the percentage-point gap?",
+      "paper_ids": [
+        "2606.10423v1"
+      ],
+      "answer": "In WebChallenger Figure 1, the **Ours (zero-shot)** bar is higher on Online-Mind2Web. The percentage-point gap is approximately **2.4 percentage points** (51.0% for Ours vs. 48.6% for the previous open-weight SOTA) [2606.10423v1-figure0].",
+      "findings": [],
+      "source_ids": [
+        "2606.10423v1-figure0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 11000.492291990668,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2606.10423v1-figure0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-016",
+      "split": "development",
+      "category": "chart",
+      "question": "In Figure 5 of the grounding-training ablation paper, approximately what Total Reward is reached without grounding at 200 steps? Use the right-hand Total Reward axis and the matching legend series.",
+      "paper_ids": [
+        "2602.14296v1"
+      ],
+      "answer": "Based on the visual reading of Figure 5 in the provided evidence, the Total Reward for the series \"Total Reward (w/o Grounding)\" (represented by black squares) at 200 steps is approximately **1.9** [2602.14296v1-figure5]. The point is located just below the 2.0 mark on the right-hand Total Reward axis [2602.14296v1-figure5].",
+      "findings": [],
+      "source_ids": [
+        "2602.14296v1-figure5"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 31160.722457803786,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2602.14296v1-figure5"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 0/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-017",
+      "split": "development",
+      "category": "chart",
+      "question": "In the ToolQA panel of BAGEL Figure 3, compare the Average bars for zero-shot ReAct and +BAGEL. Which is higher, and approximately what values does the chart show?",
+      "paper_ids": [
+        "2403.08140v2"
+      ],
+      "answer": "In the ToolQA panel of Figure 3, the **+BAGEL** Average bar is higher than the zero-shot ReAct (labeled as **Zero-Shot** in the figure) Average bar [2403.08140v2-figure2]. The chart shows the following approximate values for the Average metric: **Zero-Shot** is **40.9** and **+BAGEL** is **43.3** [2403.08140v2-figure2].",
+      "findings": [],
+      "source_ids": [
+        "2403.08140v2-figure2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 29068.3457092382,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2403.08140v2-figure2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-018",
+      "split": "development",
+      "category": "unanswerable",
+      "question": "Treat WebArena and WebVoyager as an identical benchmark with the same tasks and evaluator, then give one fair best-agent ranking from their reported success rates. Is that comparison supported by the supplied evidence?",
+      "paper_ids": [
+        "2307.13854v4",
+        "2401.13919v4"
+      ],
+      "answer": "The comparison is **not supported** by the supplied evidence. Treating WebArena and WebVoyager as an identical benchmark with the same tasks and evaluator is factually incorrect based on the provided texts, making any such ranking invalid.\n\n1.  **Different Benchmarks and Tasks**: WebArena and WebVoyager are distinct benchmarks with different task sets. WebVoyager's benchmark consists of tasks across specific websites like Allrecipes, Amazon, Apple, ArXiv, GitHub, Booking, ESPN, Coursera, Cambridge Dictionary, BBC, Google Flights, Google Map, Google Search, Huggingface, and Wolfram Alpha [2401.13919v4-table0]. WebArena is described as a standalone environment creating websites from four popular categories with functionality mimicking real-world equivalents, including embedded tools and knowledge resources [2307.13854v4-text14-0], [2307.13854v4-figure0]. The evidence does not show that WebVoyager's tasks are a subset of WebArena's, nor that they share the same task definitions.\n\n2.  **Different Evaluators**: The evaluation protocols differ. WebVoyager primarily uses an automatic evaluation protocol using GPT-4V to assess full trajectories, which achieves 85.3% agreement with human judgment [2401.13919v4-text7-1100], [2401.13919v4-text34-0]. WebArena, in contrast, provides validators to \"programmatically validate the functional correctness of each task\" [2307.13854v4-text14-0], [2307.13854v4-figure0]. While both report \"Task Success Rate\" [2401.13919v4-text92-0], the underlying mechanisms (programmatic validation vs. LLM-based trajectory evaluation) are different.\n\n3.  **Incompatible Metrics for Direct Ranking**: Because the tasks and evaluation methods are different, the success rates are not directly comparable. For instance, WebVoyager reports an overall success rate of 59.1% (human-evaluated) or 57.1% (GPT-4V evaluated) [2401.13919v4-table0], while WebArena reports an overall success rate of 78.24% [2307.13854v4-table2]. Ranking these numbers as if they were from the same benchmark would be misleading because they measure performance on different environments with different validation criteria.\n\nTherefore, a \"fair best-agent ranking\" treating them as identical is not supported.",
+      "findings": [],
+      "source_ids": [
+        "2401.13919v4-text7-1100",
+        "2401.13919v4-text114-0",
+        "2401.13919v4-text116-0",
+        "2401.13919v4-text111-0",
+        "2401.13919v4-text92-0",
+        "2307.13854v4-text14-0",
+        "2401.13919v4-text37-0",
+        "2401.13919v4-text34-0",
+        "2307.13854v4-figure0",
+        "2401.13919v4-table0",
+        "2307.13854v4-figure1",
+        "2307.13854v4-table2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 17399.453334044665,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-019",
+      "split": "development",
+      "category": "unanswerable",
+      "question": "What measured energy consumption in kWh per completed task does AgentOccam Table 2 report? Give the source measurement rather than estimating it from tokens.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "answer": "The provided evidence does not report measured energy consumption in kWh per completed task for AgentOccam in Table 2 or any other table. Table 2 reports the Success Rate (SR) of AgentOccam and baseline agents on the WebArena benchmark [2410.13825v2-table1]. While the text mentions that token consumptions are of comparative orders of magnitude [2410.13825v2-text491-0], it does not provide specific energy consumption values in kWh.",
+      "findings": [],
+      "source_ids": [
+        "2410.13825v2-table1",
+        "2410.13825v2-text491-0"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 19138.220958877355,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-development-020",
+      "split": "development",
+      "category": "unanswerable",
+      "question": "Recover the true unreported success rates to ten decimal places for the agents in VisualWebArena Table 3. Do not merely pad the printed rounded values with zeros.",
+      "paper_ids": [
+        "2401.13649v2"
+      ],
+      "answer": "The evidence provided does not contain the true unreported success rates to ten decimal places for the agents in VisualWebArena Table 3. The table only reports success rates rounded to two decimal places (e.g., 0.43%, 1.43%, 1.29%, 1.10% for LLaMA-2-70B). There is no supplementary data, appendix, or text in the provided evidence that reveals the underlying unrounded values or allows for their recovery.",
+      "findings": [],
+      "source_ids": [
+        "2401.13649v2-table2"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 21538.278666790575,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    }
+  ]
+}

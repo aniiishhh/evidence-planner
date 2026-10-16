@@ -185,6 +185,11 @@ class SourceTableRunRequest(Contract):
     all_plans: bool = True
 
 
+class AnswerRequest(Contract):
+    question: str = Field(min_length=1, max_length=4000)
+    paper_ids: list[str] | None = None
+
+
 class ExperimentAPI:
     def __init__(
         self,
@@ -198,6 +203,7 @@ class ExperimentAPI:
         provider_factory=None,
         method_links=None,
         source_tables=None,
+        answerer=None,
     ):
         self.stores, self.model, self.root = stores, model, Path(root).resolve()
         self.planner = planner or UnifiedPlanner(numerical=model)
@@ -206,6 +212,7 @@ class ExperimentAPI:
         self.provider_factory = provider_factory
         self.method_links = method_links or {}
         self.source_tables = source_tables
+        self.answerer = answerer
         self._catalog = None
 
     def interpret(self, request):
@@ -239,6 +246,18 @@ class ExperimentAPI:
             numeric = query.numerical if isinstance(query, HybridQuery) else query
             self.stores[result["request"]["dataset"]].validate(numeric)
         return result
+
+    def answer(self, request):
+        from .provider import Voyager
+
+        request = AnswerRequest.model_validate(request)
+        if self.answerer is None:
+            raise ValueError("Mixed-evidence answering is unavailable on this server")
+        api = (self.provider_factory or Voyager)(timeout=120)
+        try:
+            return self.answerer.answer(request.question, paper_ids=request.paper_ids, api=api)
+        finally:
+            api.close()
 
     def table_run(self, request):
         from .source_table_contracts import SourceTableQuery
@@ -421,6 +440,13 @@ class ExperimentAPI:
             },
             "qualification": "Live single-request local measurements. Curated synthetic regimes; extraction/source truth and final held-out evaluation remain separate.",
         }
+        if self.answerer:
+            self._catalog["mixed_evidence_answering"] = {
+                "status": "ready",
+                "units_count": len(self.answerer.unit_store.records),
+                "endpoint": "POST /api/answer",
+                "qualification": "Grounded multi-collection answering across paper text, tables, and figures with verified citations.",
+            }
         return self._catalog
 
     def run(self, request):
@@ -599,6 +625,16 @@ class ExperimentAPI:
         }
 
     def crop(self, dataset, observation_id):
+        if dataset in ("unit", "evidence_unit"):
+            crop_path = (self.root / observation_id).resolve()
+            if not crop_path.exists() or not crop_path.is_relative_to(self.root / "data/extracted") or crop_path.suffix != ".png":
+                if self.answerer and observation_id in self.answerer.unit_records_by_id:
+                    u = self.answerer.unit_records_by_id[observation_id]
+                    if u.get("crop"):
+                        crop_path = (self.root / u["crop"]).resolve()
+            if not crop_path.exists() or not crop_path.is_relative_to(self.root / "data/extracted"):
+                raise ValueError("Evidence crop unavailable")
+            return crop_path.read_bytes()
         if dataset not in self.stores:
             raise ValueError("Unknown dataset")
         store = self.stores[dataset]
@@ -676,7 +712,7 @@ def make_handler(api):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path not in ("/api/run", "/api/embed", "/api/interpret", "/api/table-run"):
+            if self.path not in ("/api/run", "/api/embed", "/api/interpret", "/api/table-run", "/api/answer"):
                 self.send(404, {"error": "Route not found"})
                 return
             try:
@@ -689,12 +725,13 @@ def make_handler(api):
                     "/api/interpret": api.interpret,
                     "/api/run": api.run,
                     "/api/table-run": api.table_run,
+                    "/api/answer": api.answer,
                 }
                 self.send(200, endpoint[self.path](request))
             except (ValueError, ValidationError, KeyError) as e:
                 self.send(400, {"error": str(e)})
             except (RuntimeError, httpx.HTTPError):
-                if self.path in ("/api/embed", "/api/interpret"):
+                if self.path in ("/api/embed", "/api/interpret", "/api/answer"):
                     self.send(502, {"error": "Voyager language request failed. Retry shortly."})
                 else:
                     self.send(500, {"error": "Execution failed; inspect local diagnostics"})
@@ -751,6 +788,19 @@ def serve(port=8765, *, warm_ann=False):
             if "automatic" in stores
             else None
         )
+        answerer = None
+        units_report = root / "artifacts/evidence-units-corpus.json"
+        manifest_path = root / "data/corpus/manifest.json"
+        if units_report.exists() and text_report.exists() and manifest_path.exists():
+            from .answering import MixedEvidenceAnswerer
+
+            manifest_papers = {p["paper_id"]: p for p in json.loads(manifest_path.read_text())["papers"]}
+            answerer = MixedEvidenceAnswerer(
+                json.loads(text_report.read_text())["index"],
+                json.loads(units_report.read_text())["index"],
+                manifest_papers,
+                root=root,
+            )
         api = ExperimentAPI(
             stores,
             planner.numerical,
@@ -760,6 +810,7 @@ def serve(port=8765, *, warm_ann=False):
             predicates=policies,
             method_links=method_links,
             source_tables=source_tables,
+            answerer=answerer,
         )
         server = HTTPServer(("127.0.0.1", port), make_handler(api))
         print(f"Evidence planner: http://127.0.0.1:{port}", flush=True)

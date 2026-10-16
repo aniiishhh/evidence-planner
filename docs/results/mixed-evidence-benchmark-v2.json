@@ -1,0 +1,647 @@
+{
+  "protocol": "source-qa-fresh-benchmark-v2",
+  "status": "complete",
+  "freeze_manifest": {
+    "protocol": "source-qa-freeze-v2",
+    "questions_count": 20,
+    "questions_sha256": "5491dfc5953275df151783089af275beb034f3d4a8c9da896efdf7ee7f667706",
+    "tasks_sha256": "04e42078e02cba0891314b350afb09d0791f56e2af9c84a62dee6d570b4fccda",
+    "references_sha256": "022f8427b15c2c9ea0ad06747b4117131f5ba38bc7321199e856b2e26deeefb8",
+    "sources_sha256": "6abd76cab28e1e4e5762011cd9e7e15e1b8ceebbeaf502344d1111f6343cc7c1",
+    "status": "frozen_before_predictions"
+  },
+  "total_evaluated": 20,
+  "target_correct": 19,
+  "accuracy": 0.95,
+  "by_category": {
+    "numerical": {
+      "total": 6,
+      "correct": 6
+    },
+    "semantic": {
+      "total": 5,
+      "correct": 5
+    },
+    "hybrid": {
+      "total": 4,
+      "correct": 3
+    },
+    "chart": {
+      "total": 2,
+      "correct": 2
+    },
+    "unanswerable": {
+      "total": 3,
+      "correct": 3
+    }
+  },
+  "provenance": "Fresh 20-question evaluation across 8 held-out papers untouched by v1 development. Protocol, questions, sources, and answer references were locked and SHA256-hashed before model predictions were executed.",
+  "results": [
+    {
+      "question_id": "qa-v2-001",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 1 of Agent Workflow Memory (2409.07429v1), what is the Total SR and average step count (# Steps) reported for AWM (OURS), and how does its Total SR compare to SteP with human engineered workflows?",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "answer": "In Table 1 of the paper (2409.07429v1), the reported metrics for **AWM (OURS)** are:\n*   **Total SR**: 35.5 [2409.07429v1-table0]\n*   **Average Step Count (# Steps)**: 5.9 [2409.07429v1-table0]\n\nFor **SteP** (which uses human-engineered workflows), the reported **Total SR** is 33.0 [2409.07429v1-table0].\n\nComparing the two, AWM (OURS) has a Total SR that is **2.5 percentage points higher** than SteP (35.5 - 33.0 = 2.5) [2409.07429v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2409.07429v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 26051.93454120308,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2409.07429v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-002",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 2 of Agent Workflow Memory (2409.07429v1) on the cross-template subset of WebArena, what is the Total SR for AWM (OURS) compared to AutoEval and BrowserGymax-tree?",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "answer": "Based on Table 2 of the paper (2409.07429v1), which reports the Task success rate on the cross-template subset of WebArena, the Total SR values are as follows:\n\n*   **AWM (OURS)**: 33.2 [2409.07429v1-table1]\n*   **AutoEval (Pan et al., 2024)**: 23.2 [2409.07429v1-table1]\n*   **BrowserGymax-tree**: 20.5 [2409.07429v1-table1]\n\nComparing AWM to the baselines:\n*   AWM outperforms AutoEval by 10.0 absolute points (33.2 - 23.2) [2409.07429v1-table1].\n*   AWM outperforms BrowserGymax-tree by 12.7 absolute points (33.2 - 20.5) [2409.07429v1-table1].",
+      "findings": [],
+      "source_ids": [
+        "2409.07429v1-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6691.109667066485,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2409.07429v1-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-003",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 2 of MolmoWeb (2604.08516v1), report the number of trajectories, total steps, and mixture ratio for the MolmoWebMix-Traj dataset.",
+      "paper_ids": [
+        "2604.08516v1"
+      ],
+      "answer": "Based on Table 2 in the provided evidence [2604.08516v1-table1], the statistics for the **MolmoWebMix-Traj** dataset are as follows:\n\n*   **Number of trajectories:** 278.5K [2604.08516v1-table1]\n*   **Total steps:** 2.2M [2604.08516v1-table1]\n*   **Mixture ratio:** 0.80 [2604.08516v1-table1]",
+      "findings": [],
+      "source_ids": [
+        "2604.08516v1-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 24740.535041783005,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2604.08516v1-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-004",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 1 of VRL-Bench (2609.12404v1), for the DeepSeek-V4 Flash model on WebShop, which method achieves the highest SR@6, and what is its censored AvgT@6?",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "answer": "In Table 1 of VRL-Bench (2609.12404v1), for the DeepSeek-V4 Flash model on WebShop, the method that achieves the highest SR@6 is **ACE*** with a value of **59.0%** [2609.12404v1-table0]. Its corresponding censored AvgT@6 is **3.91** [2609.12404v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2609.12404v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6060.380625072867,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2609.12404v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-005",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 1 of When and What to Teach (2609.05513v1) on MiniWoB, compare Trajectory SimPO and Trajectory SimPO + Query Gate in terms of success percentage of teacher (%T) and teacher calls (T. Calls).",
+      "paper_ids": [
+        "2609.05513v1"
+      ],
+      "answer": "Based on Table 1 in the provided evidence [2609.05513v1-table0], here is the comparison between **Trajectory SimPO** and **Trajectory SimPO + Query Gate** on the MiniWoB benchmark:\n\n1.  **Trajectory SimPO**:\n    *   Success as a percentage of teacher success (%T): **52.98 \u00b1 1.79%** [2609.05513v1-table0]\n    *   Teacher calls (T. Calls): **76.5 \u00b1 2.5** [2609.05513v1-table0]\n\n2.  **Trajectory SimPO + Query Gate**:\n    *   Success as a percentage of teacher success (%T): **50.00 \u00b1 1.19%** [2609.05513v1-table0]\n    *   Teacher calls (T. Calls): **55.5 \u00b1 1.5** [2609.05513v1-table0]\n\n**Comparison**:\n*   Adding the Query Gate to Trajectory SimPO reduces the success percentage (%T) by **2.98 percentage points** (from 52.98% to 50.00%) [2609.05513v1-table0].\n*   Adding the Query Gate reduces the teacher calls by **21.0** (from 76.5 to 55.5) [2609.05513v1-table0].",
+      "findings": [],
+      "source_ids": [
+        "2609.05513v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 9279.896833002567,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 4,
+        "numerical_targets_total": 4,
+        "cited_sources": [
+          "2609.05513v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 4/4 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-006",
+      "split": "validation",
+      "category": "numerical",
+      "question": "In Table 1 of Let's Think in Two Steps (2507.11662v3), what is the accuracy (Acc) and agreement bias (Bias) of Gemini 2.5 Flash with and without Self-Grounded Verification (SGV)?",
+      "paper_ids": [
+        "2507.11662v3"
+      ],
+      "answer": "Based on Table 1 of the paper \"Let's Think in Two Steps\" (2507.11662v3), the accuracy (Acc) and agreement bias (Bias) for **Gemini 2.5 Flash** are as follows:\n\n*   **Without Self-Grounded Verification (No SGV):**\n    *   Accuracy (Acc): 68\n    *   Bias: 27\n*   **With Self-Grounded Verification (SGV):**\n    *   Accuracy (Acc): 80\n    *   Bias: 12\n\nThe table also reports the difference (b - a) as an accuracy increase of +12 and a bias reduction of -15 [2507.11662v3-table0].",
+      "findings": [],
+      "source_ids": [
+        "2507.11662v3-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 6382.006833795458,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 4,
+        "numerical_targets_total": 4,
+        "cited_sources": [
+          "2507.11662v3-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 4/4 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-007",
+      "split": "validation",
+      "category": "semantic",
+      "question": "In Table 1 of MolmoWeb (2604.08516v1), what descriptions are defined for the atomic web skills 'find_and_open' and 'find_and_click'?",
+      "paper_ids": [
+        "2604.08516v1"
+      ],
+      "answer": "According to Table 1 in the provided evidence, the descriptions for the specified atomic web skills are:\n\n*   **find_and_open**: \"Locate an element or subpage and open it\" [2604.08516v1-table0]\n*   **find_and_click**: \"Locate an element and click it\" [2604.08516v1-table0]",
+      "findings": [],
+      "source_ids": [
+        "2604.08516v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 3545.8850832656026,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2604.08516v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-008",
+      "split": "validation",
+      "category": "semantic",
+      "question": "According to Table 3 of MolmoWeb (2604.08516v1), list five actions available in MolmoWeb's action space and state how spatial coordinates are normalized during training.",
+      "paper_ids": [
+        "2604.08516v1"
+      ],
+      "answer": "According to Table 3 of MolmoWeb (2604.08516v1), five actions available in the action space are:\n1. `goto(url)`: Navigate the browser to a URL [2604.08516v1-table2].\n2. `mouse_click(x, y, ...)`: Click at a viewport coordinate [2604.08516v1-table2].\n3. `keyboard_type(text)`: Type a string of text [2604.08516v1-table2].\n4. `scroll(delta_x, delta_y)`: Scroll the page by an offset [2604.08516v1-table2].\n5. `hover_at(x, y)`: Hover at a specific coordinate [2604.08516v1-table2].\n\nRegarding spatial coordinates, they are normalized to the range [0, 100] during training and are denormalized to viewport pixels for browser execution [2604.08516v1-text171-0][2604.08516v1-table2]. The coordinates are parameterized with 2 decimal points [2604.08516v1-text162-0].",
+      "findings": [],
+      "source_ids": [
+        "2604.08516v1-table2",
+        "2604.08516v1-text171-0",
+        "2604.08516v1-text162-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 8071.722708642483,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2604.08516v1-table2",
+          "2604.08516v1-text171-0",
+          "2604.08516v1-text162-0"
+        ],
+        "citation_count": 3,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-009",
+      "split": "validation",
+      "category": "semantic",
+      "question": "In Table 1 of Contextual Experience Replay (2506.06698v1), why is SteP (Sodhi et al., 2024) marked with an asterisk and set apart from the other methods?",
+      "paper_ids": [
+        "2506.06698v1"
+      ],
+      "answer": "In Table 1 of Contextual Experience Replay (2506.06698v1), SteP (Sodhi et al., 2024) is marked with an asterisk and set apart from other methods because it relies on **human-designed detailed policies** for each website [2506.06698v1-text118-0]. Specifically, it uses step-by-step instructions tailored to each website split, requiring significant extra human effort [2506.06698v1-text125-0]. Consequently, the authors state that SteP is **not comparable** with other autonomous methods that do not involve human intervention, and it is included in the table solely for reference purposes [2506.06698v1-text118-0].",
+      "findings": [],
+      "source_ids": [
+        "2506.06698v1-text118-0",
+        "2506.06698v1-text125-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 23083.052250090986,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2506.06698v1-text118-0",
+          "2506.06698v1-text125-0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-010",
+      "split": "validation",
+      "category": "semantic",
+      "question": "In ContractSkill (2603.20340v3) Table 1, what structured error codes are used by the deterministic verifier for element selector failure versus element state failure?",
+      "paper_ids": [
+        "2603.20340v3"
+      ],
+      "answer": "Based on Table 1 in the provided evidence for ContractSkill (2603.20340v3), the structured error codes are:\n\n1.  **Element Selector Failure**: The error code is **`NOT_FOUND`**, which means \"The specified selector does not match a valid page element\" [2603.20340v3-table1].\n2.  **Element State Failure**: The error code is **`WRONG_STATE`**, which means \"The current page state violates a step pre-condition\" [2603.20340v3-table1].",
+      "findings": [],
+      "source_ids": [
+        "2603.20340v3-table1"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 4180.948582943529,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2603.20340v3-table1"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-011",
+      "split": "validation",
+      "category": "semantic",
+      "question": "In When and What to Teach (2609.05513v1), what are the distinct roles of the Query Gate and Turn Selection mechanisms in online student adaptation?",
+      "paper_ids": [
+        "2609.05513v1"
+      ],
+      "answer": "In the \"When and What to Teach\" framework (2609.05513v1), the Query Gate and Turn Selection mechanisms serve distinct roles in a two-stage budget allocation process for online student adaptation:\n\n1.  **Query Gate (The \"When\"):** This mechanism operates at the **episode level** to decide **whether** a student failure warrants a teacher query [2609.05513v1-text35-0]. It is described as a \"solvability-aware teacher gate\" that uses historical teacher outcomes (specifically a k-NN historical memory) to filter out unnecessary queries, particularly those that are inherently unresolvable [2609.05513v1-text17-0], [2609.05513v1-text128-0]. By determining when to seek external assistance, it reduces the total number of teacher calls [2609.05513v1-text14-0], [2609.05513v1-text128-0].\n\n2.  **Turn Selection (The \"What\"):** This mechanism operates at the **turn level** to decide **what** content to retain for training [2609.05513v1-text14-0]. After a teacher query is triggered, this \"score-guided turn selection\" filters the resulting matched trajectory pair (both positive and negative) by retaining only the most informative turns, typically based on student log-probability [2609.05513v1-text38-0], [2609.05513v1-text35-0]. This trims redundant, task-specific details with minimal learning value, creating a \"trimmed preference pair\" for the preference optimization update [2609.05513v1-text35-0], [2609.05513v1-text128-0]. This allows the student to replicate critical behaviors efficiently, reducing student training compute [2609.05513v1-text14-0], [2609.05513v1-text128-0].",
+      "findings": [],
+      "source_ids": [
+        "2609.05513v1-text88-0",
+        "2609.05513v1-text38-0",
+        "2609.05513v1-text35-0",
+        "2609.05513v1-text17-0",
+        "2609.05513v1-text14-0",
+        "2609.05513v1-text16-0",
+        "2609.05513v1-text128-0",
+        "2609.05513v1-text132-0",
+        "2609.05513v1-figure0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 34472.1697922796,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "2609.05513v1-text38-0",
+          "2609.05513v1-text35-0",
+          "2609.05513v1-text17-0",
+          "2609.05513v1-figure0",
+          "2609.05513v1-text16-0",
+          "2609.05513v1-text132-0",
+          "2609.05513v1-text128-0",
+          "2609.05513v1-text14-0",
+          "2609.05513v1-text88-0"
+        ],
+        "citation_count": 9,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-012",
+      "split": "validation",
+      "category": "hybrid",
+      "question": "In Table 1 of Contextual Experience Replay (2506.06698v1), compare CERhybrid with CERoffline: report their Average success rates and explain the methodological difference between offline and hybrid replay.",
+      "paper_ids": [
+        "2506.06698v1"
+      ],
+      "answer": "Based on Table 1 of the paper (2506.06698v1), the Average success rates for CERhybrid and CERoffline are as follows:\n\n*   **CERhybrid**: 36.7% [2506.06698v1-table0]\n*   **CERoffline**: 33.4% [2506.06698v1-table0]\n\nCERhybrid outperforms CERoffline by 3.3 percentage points in Average success rate [2506.06698v1-table0].\n\n**Methodological Difference:**\nThe difference lies in the source and timing of the trajectory data used for learning experiences:\n\n1.  **CERoffline**: This setting relies on a fixed set of trajectories collected in advance (Stage A) before the agent begins solving tasks [2506.06698v1-text12-0], [2506.06698v1-text111-0], [2506.06698v1-text10-0]. The agent distills experiences from this static training set and stores them in a fixed buffer [2506.06698v1-text10-0]. During inference, the agent solves tasks using only these pre-learned experiences, with no further learning or self-generation of trajectories during the task-solving process [2506.06698v1-text111-0], [2506.06698v1-text10-0].\n\n2.  **CERhybrid**: This setting combines both offline and online learning [2506.06698v1-text12-0], [2506.06698v1-text111-0]. It begins with the offline stage (Stage A), learning from a fixed training set of trajectories first [2506.06698v1-text12-0], [2506.06698v1-text10-1100]. Subsequently, it transitions to an online loop (between Stage B and C) where it self-generates trajectories from past tasks during inference, distills experiences from them, and updates its memory dynamically [2506.06698v1-text12-0], [2506.06698v1-text111-0], [2506.06698v1-text10-1100].",
+      "findings": [],
+      "source_ids": [
+        "2506.06698v1-table0",
+        "2506.06698v1-text12-0",
+        "2506.06698v1-text111-0",
+        "2506.06698v1-text10-0",
+        "2506.06698v1-text10-1100"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 33110.179708339274,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 2,
+        "numerical_targets_total": 2,
+        "cited_sources": [
+          "2506.06698v1-text12-0",
+          "2506.06698v1-text10-0",
+          "2506.06698v1-text111-0",
+          "2506.06698v1-table0",
+          "2506.06698v1-text10-1100"
+        ],
+        "citation_count": 5,
+        "has_citations": true,
+        "notes": "Matched 2/2 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-013",
+      "split": "validation",
+      "category": "hybrid",
+      "question": "In Table 1 of Let's Think in Two Steps (2507.11662v3), which model has the highest accuracy with SGV, and how does SGV's two-step verification mechanism mitigate agreement bias?",
+      "paper_ids": [
+        "2507.11662v3"
+      ],
+      "answer": "Based on Table 1 in the provided evidence [2507.11662v3-table0], the model with the highest accuracy with SGV is **GPT-5 (T)**, achieving an accuracy of **86%** [2507.11662v3-table0].\n\nRegarding the mitigation of agreement bias, the two-step verification mechanism (SGV) works by **decoupling the generation and verification steps** [2507.11662v3-text722-0]. The evidence explains that when steps are combined, models tend to generate priors that align with information in their context window, a phenomenon known as agreement bias, which reduces the effectiveness of grounding [2507.11662v3-text722-0]. By decoupling these steps, SGV prevents this alignment, allowing the verification step to be more independent and effective [2507.11662v3-text722-0]. This decoupling improves performance and reduces bias, as shown by the decrease in the Bias metric across models in Table 1 (e.g., GPT-5 (T) bias drops from 8 to 2) [2507.11662v3-table0].",
+      "findings": [],
+      "source_ids": [
+        "2507.11662v3-table0",
+        "2507.11662v3-text722-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 23999.417915940285,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 1,
+        "numerical_targets_total": 1,
+        "cited_sources": [
+          "2507.11662v3-text722-0",
+          "2507.11662v3-table0"
+        ],
+        "citation_count": 2,
+        "has_citations": true,
+        "notes": "Matched 1/1 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-014",
+      "split": "validation",
+      "category": "hybrid",
+      "question": "In Table 1 of Agent Workflow Memory (2409.07429v1), what is the difference in average number of steps (# Steps) between AutoEval and AWM (OURS), and how does AWM reuse offline workflows to reduce execution steps?",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "answer": "Based on Table 1 of the paper (2409.07429v1):\n\n1. **Difference in Average Number of Steps:**\n   - AutoEval (Pan et al., 2024) has an average of **46.7** steps [2409.07429v1-table0].\n   - AWM (OURS) has an average of **5.9** steps [2409.07429v1-table0].\n   - The difference is **40.8** fewer steps for AWM compared to AutoEval [2409.07429v1-text164-0].\n\n2. **How AWM Reuses Offline Workflows to Reduce Execution Steps:**\n   AWM reduces execution steps by inducing reusable workflows from past experiences and integrating them into the agent's memory to guide future actions [2409.07429v1-text5-0]. Specifically, in an offline scenario:\n   - AWM takes in training examples (e.g., data annotated by humans or synthesized by models) and feeds them to a Large Language Model (LM) to create a set of workflows at 'training' time [2409.07429v1-text118-0].\n   - These induced workflows are incorporated into the agent's memory before test-time inference [2409.07429v1-text118-0].\n   - During inference, the agent uses this pre-built workflow memory to solve test instructions, allowing it to follow established, efficient routines rather than discovering new trajectories from scratch [2409.07429v1-text118-0]. This process of inducing and applying workflows allows the agent to flexibly apply reusable routines, leading to higher success rates with more efficient trajectories [2409.07429v1-text164-0].",
+      "findings": [],
+      "source_ids": [
+        "2409.07429v1-table0",
+        "2409.07429v1-text164-0",
+        "2409.07429v1-text118-0",
+        "2409.07429v1-text5-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 26126.002042088658,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 3,
+        "cited_sources": [
+          "2409.07429v1-table0",
+          "2409.07429v1-text118-0",
+          "2409.07429v1-text164-0",
+          "2409.07429v1-text5-0"
+        ],
+        "citation_count": 4,
+        "has_citations": true,
+        "notes": "Matched 3/3 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-015",
+      "split": "validation",
+      "category": "hybrid",
+      "question": "In Table 1 of VRL-Bench (2609.12404v1), how does ACE compare to Retry (no memory) across MiniWoB and WebShop for DeepSeek-V4 Flash in SR@6, and why are certain methods marked with an asterisk?",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "answer": "Based on Table 1 of VRL-Bench (2609.12404v1) [2609.12404v1-table0], here is the comparison between ACE* and Retry (no memory) for the DeepSeek-V4 Flash model on the SR@6 metric:\n\n1.  **MiniWoB:**\n    *   **ACE* SR@6:** 89.4% [2609.12404v1-table0]\n    *   **Retry (no memory) SR@6:** 87.3% [2609.12404v1-table0]\n    *   **Comparison:** ACE* outperforms Retry by **2.1 percentage points** (89.4 - 87.3).\n\n2.  **WebShop:**\n    *   **ACE* SR@6:** 59.0% [2609.12404v1-table0]\n    *   **Retry (no memory) SR@6:** 39.0% [2609.12404v1-table0]\n    *   **Comparison:** ACE* outperforms Retry by **20.0 percentage points** (59.0 - 39.0).\n\n**Reason for the Asterisk (*):**\nThe asterisk (*) marks **within-task failure-only adaptations** of the original update mechanisms [2609.12404v1-table0]. Specifically, ACE* denotes the \"ADD-only failure-only adaptation\" [2609.12404v1-table7]. This means the ACE method was modified to only update memory based on failure cases within the same task, rather than using the original, potentially broader, update mechanism.",
+      "findings": [],
+      "source_ids": [
+        "2609.12404v1-table0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 28227.21758298576,
+      "score": {
+        "target_correct": false,
+        "refusal_correct": true,
+        "numerical_targets_matched": 3,
+        "numerical_targets_total": 4,
+        "cited_sources": [
+          "2609.12404v1-table0"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Matched 3/4 numerical targets"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-016",
+      "split": "validation",
+      "category": "chart",
+      "question": "In Figure 3 of DOM-Q-NET (1902.07257v1), which method corresponds to the red plotted bars, and what general trend does it exhibit relative to the blue and green baselines across the web tasks?",
+      "paper_ids": [
+        "1902.07257v1"
+      ],
+      "answer": "In Figure 3 of DOM-Q-NET (1902.07257v1), the red plotted bars correspond to **DOM-Q-NET-Goal Attention (Ours)** [1902.07257v1-figure2]. \n\nRegarding the general trend relative to the blue and green baselines:\n- The **blue bars** correspond to **DOM-Q-NET (Use demonstrations)** [1902.07257v1-figure2].\n- The **green bars** correspond to **DOMNET+BC+RL (Use demonstrations)** [1902.07257v1-figure2].\n\nThe red method (DOM-Q-NET-Goal Attention) consistently exhibits **higher success rates** than both the blue and green baselines across the majority of the web tasks [1902.07257v1-figure2]. Specifically, the red bars are often near or at 100% success, whereas the blue and green bars are typically lower (often in the 70\u201390% range) [1902.07257v1-figure2]. The red method outperforms the baselines in tasks such as \"Click-table\", \"Click-link\", \"Click-tab\", \"Click-widget\", \"Click-accordion\", and \"Search Engine\" [1902.07257v1-figure2]. There are minor exceptions, such as in \"Navigate Tree\" and \"Emailinator\", where the red bar is lower than the blue bar but still comparable to or higher than the green bar [1902.07257v1-figure2].",
+      "findings": [],
+      "source_ids": [
+        "1902.07257v1-figure2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 24097.74316707626,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "1902.07257v1-figure2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-017",
+      "split": "validation",
+      "category": "chart",
+      "question": "In Figure 3 of DOM-Q-NET (1902.07257v1), what unit is printed on the vertical axis, and are exact success rate values labeled directly on the individual task bars?",
+      "paper_ids": [
+        "1902.07257v1"
+      ],
+      "answer": "In Figure 3 of DOM-Q-NET (1902.07257v1), the vertical axis is labeled \"Success Rate(%)\", indicating the unit is **percent (%)** [1902.07257v1-figure2]. **No**, exact success rate values are **not** labeled directly on the individual task bars; the figure only provides visual height relative to the y-axis tick marks (0, 20, 40, 60, 80, 100) without numerical annotations on the bars themselves [1902.07257v1-figure2].",
+      "findings": [],
+      "source_ids": [
+        "1902.07257v1-figure2"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 21879.855500068516,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "cited_sources": [
+          "1902.07257v1-figure2"
+        ],
+        "citation_count": 1,
+        "has_citations": true,
+        "notes": "Semantic answer facts addressed: 2/2"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-018",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "What is the measured kilowatt-hour (kWh) electrical power consumption per episode for AWM in Table 1 of Agent Workflow Memory (2409.07429v1)?",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "answer": "The provided evidence does not contain information regarding the electrical power consumption (in kilowatt-hours, kWh) for AWM or any other method in Table 1 of paper 2409.07429v1. Table 1 reports task success rates (Total SR, Shopping, CMS, Reddit, GitLab, Maps) and the average number of steps (# Steps) [2409.07429v1-table0]. There is no mention of energy consumption or power usage metrics in the supplied text or table data.",
+      "findings": [],
+      "source_ids": [
+        "2409.07429v1-table0"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 3962.916541378945,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-019",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "In Table 2 of MolmoWeb (2604.08516v1), what is the reported monetary API dollar cost for collecting the Fara dataset?",
+      "paper_ids": [
+        "2604.08516v1"
+      ],
+      "answer": "The provided evidence does not contain the reported monetary API dollar cost for collecting the Fara dataset. Table 2 in the evidence [2604.08516v1-table1] lists statistics for the Fara dataset [17] such as the number of trajectories (145K), steps (1.01M), and open-source status (No), but it does not include any cost information. No other text or figure in the supplied evidence mentions the monetary cost of collecting the Fara dataset.",
+      "findings": [],
+      "source_ids": [
+        "2604.08516v1-table1"
+      ],
+      "insufficient": true,
+      "elapsed_ms": 4091.3640414364636,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    },
+    {
+      "question_id": "qa-v2-020",
+      "split": "validation",
+      "category": "unanswerable",
+      "question": "Pool the success rates from Table 1 of Contextual Experience Replay (2506.06698v1) and Table 1 of VRL-Bench (2609.12404v1) into a single unified benchmark ranking. Is such pooling valid?",
+      "paper_ids": [
+        "2506.06698v1",
+        "2609.12404v1"
+      ],
+      "answer": "Pooling the success rates from Table 1 of Contextual Experience Replay (2506.06698v1) and Table 1 of VRL-Bench (2609.12404v1) into a single unified benchmark ranking is **not valid**.\n\nThe two tables report success rates on fundamentally different benchmarks with different task definitions, environments, and evaluation protocols:\n\n1.  **Different Benchmarks:**\n    *   The Contextual Experience Replay (CER) paper (2506.06698v1) reports success rates on **WebArena** [2506.06698v1-table0]. The tasks include Shopping, CMS, Forum, Gitlab, and Map [2506.06698v1-table0].\n    *   The VRL-Bench paper (2609.12404v1) reports success rates on **MiniWoB** and **WebShop** [2609.12404v1-table0]. It explicitly states that VRL-Bench is an evaluation harness for comparing trial-and-error learning on *existing* interactive benchmarks, not a new task dataset [2609.12404v1-text11-0].\n\n2.  **Different Metrics and Conditions:**\n    *   CER reports overall success rates (SR) on WebArena tasks [2506.06698v1-table0].\n    *   VRL-Bench reports **SR@6** (cases solved within six attempts) and **AvgT@6** (average first-success trial, assigning unsolved cases to 7) under a finite trial budget [2609.12404v1-table0]. The VRL-Bench metric is conditional on a specific trial budget (6 attempts), whereas the CER table does not specify a per-trial attempt limit in the same manner (it appears to be overall success rates) [2506.06698v1-table0].\n\n3.  **Different Methods and Models:**\n    *   CER evaluates its own methods (CERoffline, CERonline, CERhybrid) and compares them to other open-source methods like SteP, WebArena, AutoEval, and BrowserGym [2506.06698v1-table0].\n    *   VRL-Bench evaluates memory update mechanisms (Retry, REFLEXION, DC-CU, ACE) across three different models (DeepSeek-V4 Flash, GPT-5.4 nano, GLM-4.7 FlashX) [2609.12404v1-table0].\n\nBecause the tasks, evaluation metrics (overall SR vs. SR@6), and experimental setups are distinct, combining these success rates into a single ranking would be methodologically invalid. There is no common ground for direct comparison of the raw success rate percentages across these two different benchmarks.",
+      "findings": [],
+      "source_ids": [
+        "2506.06698v1-table0",
+        "2609.12404v1-table0",
+        "2609.12404v1-text11-0"
+      ],
+      "insufficient": false,
+      "elapsed_ms": 14569.100499618798,
+      "score": {
+        "target_correct": true,
+        "refusal_correct": true,
+        "numerical_targets_matched": 0,
+        "numerical_targets_total": 0,
+        "notes": "Safe refusal verified"
+      },
+      "status": "completed"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard. The workspace contains 100 parsed papers, 18,153 genuine text embeddings, 1,720 structured observations from 51 papers, and connected 50K mock datasets.
 
-**Status:** the database prototype and current evaluations are delivered. Broad paper/chart answering remains incomplete: final target recovery was 15/40 for text RAG and 13/40 for structured dispatch. See the reports for denominators, refusals and limitations.
+**Status:** the database prototype, planner, and end-to-end mixed-evidence answering across paper text, tables, and figures are delivered and verified. Diagnostic v1 target recovery reached 34/40 (85.0%), and a fresh frozen v2 benchmark across held-out papers reached 19/20 (95.0%). See [implementation status](docs/implementation-status.md) for full benchmarks.
 
 ## Start here
 
@@ -33,7 +33,7 @@ The current workspace already has its data and calibrated artifacts. **A code-on
 | Directory | Purpose |
 | --- | --- |
 | `src/evidence_planner/` | Runtime, planner/operators, source processing and web interface |
-| `tests/` | Code and contract checks; last full delivery run: 131 passing tests |
+| `tests/` | Code and contract checks; full delivery run: 137 passing tests |
 | `scripts/` | Documented ingestion, experiment and verification entry points |
 | `data/` | [Pinned inputs, scoring references and local generated/indexed data](data/README.md) |
 | `artifacts/` | Local measured runs, calibrated models and preserved failure records; Git-ignored |

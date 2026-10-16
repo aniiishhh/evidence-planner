@@ -1328,3 +1328,47 @@ footer p {
   font-weight: 400;
   color: var(--muted);
 }
+
+.grounded-answer-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.grounded-answer-card h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+  color: var(--brand);
+}
+
+.grounded-answer-card p {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+}
+
+.grounded-answer-card .citations {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.grounded-answer-card .citations strong {
+  color: var(--ink);
+}
+
+.grounded-answer-card .tag-refusal {
+  display: inline-block;
+  background: oklch(0.92 0.04 25);
+  color: var(--danger);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}

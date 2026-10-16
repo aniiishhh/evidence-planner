@@ -59,11 +59,18 @@ def files(root):
             add(path)
     for path in Path('data/qa/source-qa-v1').rglob('*.json'):
         add(path)
+    for path in Path('data/qa/source-qa-v2').rglob('*.json'):
+        add(path)
     for path in Path('docs/results').glob('*.json'):
         add(path)
     descriptor=json.loads(Path('artifacts/semantic-corpus.json').read_text())
     for name in ('manifest.json','records.json','vectors.npy','flat.faiss','hnsw.faiss','ivf.faiss'):
         add(Path(descriptor['index'])/name)
+    units_report = Path('artifacts/evidence-units-corpus.json')
+    if units_report.exists():
+        units_desc = json.loads(units_report.read_text())
+        for name in ('manifest.json','records.json','vectors.npy','flat.faiss','hnsw.faiss','ivf.faiss'):
+            add(Path(units_desc['index'])/name)
     return sorted(paths)
 
 

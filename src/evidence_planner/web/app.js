@@ -980,15 +980,22 @@ async function runNatural(scopeChoice = null) {
       const choices = intent.choices || [];
       const choiceMarkup = (c) =>
         `<button type="button" class="secondary" data-scope-choice="${esc(c.id)}">${esc(c.label)}</button>`;
+      const mixedButton = state.catalog.mixed_evidence_answering
+        ? `<div style="margin-top:0.75rem;"><button type="button" class="primary" id="btn-mixed-answer">Synthesize grounded answer across papers & tables <span aria-hidden="true">→</span></button></div>`
+        : "";
       $("scope-choices").innerHTML =
         choices.slice(0, 3).map(choiceMarkup).join("") +
         (choices.length > 3
           ? `<details><summary>More studies</summary>${choices.slice(3).map(choiceMarkup).join("")}</details>`
-          : "");
+          : "") +
+        mixedButton;
       for (const button of document.querySelectorAll("[data-scope-choice]"))
         button.addEventListener("click", () =>
           runNatural(button.dataset.scopeChoice),
         );
+      if ($("btn-mixed-answer")) {
+        $("btn-mixed-answer").addEventListener("click", () => runMixedAnswer(question));
+      }
       $("clarification").hidden = false;
       status(
         "One detail is needed before this query can run. Previous results, if any, remain below.",
@@ -1001,6 +1008,16 @@ async function runNatural(scopeChoice = null) {
     }
     synchronizeControls(intent);
     state.interpretation = intent;
+    if (intent.kind === "semantic" && state.catalog.mixed_evidence_answering) {
+      status("Searching text, tables, and figures and synthesizing cited answer…");
+      try {
+        state.appliedAnswer = await api("/api/answer", { question });
+      } catch (err) {
+        state.appliedAnswer = null;
+      }
+    } else {
+      state.appliedAnswer = null;
+    }
     busy(false);
     await runQuery(intent.request, intent);
   } catch (error) {
@@ -1038,6 +1055,20 @@ function renderAnswer(r) {
   $("applied-question").textContent = state.applied.question
     ? `You asked: “${state.applied.question}”`
     : "Structured query execution";
+  if (state.appliedAnswer) {
+    const a = state.appliedAnswer;
+    $("grounded-answer-card").innerHTML = `
+      <h3>${a.insufficient ? '<span class="tag-refusal">Inadequate Evidence</span>' : ''}Grounded Findings</h3>
+      <p>${esc(a.answer)}</p>
+      <div class="citations">
+        <strong>Cited Sources:</strong> ${a.source_ids.length ? a.source_ids.map(id => `<code>[${esc(id)}]</code>`).join(", ") : "None cited"}
+        · <small>${fmt(a.elapsed_ms || 0, 1)} ms using ${esc(a.model || "qwen")}</small>
+      </div>
+    `;
+    $("grounded-answer-card").hidden = false;
+  } else {
+    $("grounded-answer-card").hidden = true;
+  }
   let title, description;
   if (state.applied.kind === "source_table") {
     const s = r.selected_result;
@@ -1218,4 +1249,75 @@ function renderSourceCells(r) {
     }).join("")}</details>`;
   };
   $("evidence").innerHTML = s.rows.length ? `<div class="table-scroll"><table><caption>Stored source measurements</caption><thead><tr><th scope="col">Configuration</th>${s.columns.map(c => `<th scope="col">${esc(c.header)}<small> ${esc(unitLabel(c.unit))}</small><details><summary>Condition</summary><span class="help">${esc((c.context_axes || []).map(a => `${a.header}: ${a.text}`).join(" · ") || "No additional condition recorded" )}</span></details></th>`).join("")}</tr></thead><tbody>${s.rows.map(row => `<tr><th scope="row">${esc(label(row.row))}</th>${s.columns.map(c => `<td>${value(row.cells[c.id])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : '<p class="help">No stored rows match these conditions.</p>';
+}
+
+async function runMixedAnswer(question) {
+  $("error").hidden = true;
+  $("clarification").hidden = true;
+  busy(true);
+  status("Searching text, tables, and figures and synthesizing cited answer…");
+  try {
+    const ans = await api("/api/answer", { question });
+    state.applied = {
+      dataset: "automatic",
+      kind: "mixed_answer",
+      question,
+      answer: ans,
+    };
+    renderMixedAnswer(ans);
+    status("Answer synthesized with verified citations.");
+  } catch (error) {
+    $("error").textContent = error.message || "Failed to synthesize answer.";
+    $("error").hidden = false;
+    status("Failed to synthesize answer.");
+  } finally {
+    busy(false);
+  }
+}
+
+function renderMixedAnswer(ans) {
+  $("applied-question").textContent = `You asked: “${ans.question}”`;
+  $("answer-title").textContent = ans.insufficient ? "Evidence Inadequate / Refusal" : "Grounded Research Answer";
+  $("answer-description").textContent = "Synthesized across retrieved text, tables, and figures with verified citations.";
+  $("result-contract").textContent = ans.insufficient ? "Safe Refusal" : "Grounded Synthesis";
+  $("plan-shortcut").textContent = `Multi-Collection (${ans.retrieval?.units_retrieved || 0} units, ${ans.retrieval?.texts_retrieved || 0} chunks)`;
+
+  const card = $("grounded-answer-card");
+  card.innerHTML = `
+    <h3>${ans.insufficient ? '<span class="tag-refusal">Inadequate Evidence</span>' : ''}Grounded Findings</h3>
+    <p>${esc(ans.answer)}</p>
+    <div class="citations">
+      <strong>Cited Sources:</strong> ${ans.source_ids.length ? ans.source_ids.map(id => `<code>[${esc(id)}]</code>`).join(", ") : "None cited"}
+      · <small>${fmt(ans.elapsed_ms || 0, 1)} ms using ${esc(ans.model || "qwen")}</small>
+    </div>
+  `;
+  card.hidden = false;
+  $("arithmetic").hidden = true;
+
+  const items = ans.evidence || [];
+  $("result-count").textContent = `${items.length} items`;
+  $("evidence-note").textContent = "Retrieved paper text chunks, table grids, and figures.";
+  $("evidence").innerHTML = items.map((item, i) => {
+    const isUnit = item.kind === "table" || item.kind === "figure";
+    const title = isUnit ? (item.printed_label || `${item.kind.toUpperCase()} (${item.id})`) : `Text Chunk [${item.id}]`;
+    const cropImg = isUnit && item.crop ? `<img class="source-crop" loading="lazy" src="/api/crop?dataset=unit&id=${encodeURIComponent(item.id)}" alt="Crop for ${esc(title)}">` : "";
+    const bodyContent = isUnit ? (item.body || item.visual_reading || "") : (item.content || "");
+    return `
+      <details class="evidence-item" ${i === 0 ? "open" : ""}>
+        <summary>
+          <span class="rank">${i + 1}</span>
+          <span class="evidence-heading">${esc(title)}<small>${esc(item.paper_id)}${item.page != null ? ` · page ${item.page}` : ""}</small></span>
+          <span class="tag">${esc(item.kind)}</span>
+        </summary>
+        <div class="evidence-body">
+          <p style="white-space: pre-wrap; font-family: monospace; font-size: 0.85rem;">${esc(bodyContent)}</p>
+          ${cropImg}
+          ${sourceLink(item.paper_id)}
+        </div>
+      </details>
+    `;
+  }).join("");
+
+  $("results").hidden = false;
+  resultView("answer");
 }
