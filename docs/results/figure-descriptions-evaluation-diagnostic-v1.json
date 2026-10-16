@@ -1,0 +1,28 @@
+{
+  "qualification": "Cache-only diagnosis. Original held-out descriptions and failures retained; no model, prompt or output repaired.",
+  "results": [
+    {
+      "source_id": "2510.01524v1-picture-5",
+      "original_failure": {
+        "status": "failed",
+        "source_id": "2510.01524v1-picture-5",
+        "source_sha256": "b7a1de66b32e0953a41a44f764cb82d98d2da21e905682ab4ae45319f2d78868",
+        "error_type": "ValueError",
+        "qualification": "Model/request/validation failure preserved; no substitute label."
+      },
+      "new_network_requests": 0,
+      "diagnostic_error_type": "ValueError",
+      "diagnostic_error": "Language output incomplete; no query/answer may be executed",
+      "finish_reason": "length",
+      "usage": {
+        "prompt_tokens": 464,
+        "total_tokens": 1464,
+        "completion_tokens": 1000,
+        "prompt_tokens_details": null
+      },
+      "replayed": true,
+      "response_content_characters": 4802,
+      "content_parse": "invalid_or_truncated"
+    }
+  ]
+}

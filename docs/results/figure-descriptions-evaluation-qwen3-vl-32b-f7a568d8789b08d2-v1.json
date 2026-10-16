@@ -1,0 +1,357 @@
+{
+  "status": "complete_with_failures",
+  "configuration": {
+    "protocol": "scientific-figure-inventory-v1",
+    "model": "qwen3-vl-32b",
+    "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+    "implementation_sha256": "fb3ea293f9ffb4e32bc66f2d699582690d52013c3344f45c28f648c5703e9c94",
+    "gateway_addons": "off"
+  },
+  "selection": {
+    "split": "evaluation",
+    "limit": 8,
+    "per_paper": 2,
+    "rule": "Exact frozen input list, no QA outcomes or question/answer text used",
+    "ids": [
+      "2411.02391v2-picture-2",
+      "2311.18751v3-picture-1",
+      "2603.21357v4-picture-2",
+      "2510.11221v1-picture-1",
+      "2510.01524v1-picture-5",
+      "2505.00684v2-picture-8",
+      "2505.23678v3-picture-4",
+      "2610.20107v1-picture-2"
+    ],
+    "input_file": "data/qa/source-qa-v1/figure-inputs-evaluation.json",
+    "input_file_sha256": "66a594995c40786bf05f546e5a6c910ce3adfff13a8f8f38942e5a012745d4ed"
+  },
+  "inventory_sha256": "ab252e1e17f1e3775491539eb107f66c9d2bc1e61bab2f6943b5645b1f8d8a80",
+  "results": [
+    {
+      "status": "complete",
+      "source_id": "2411.02391v2-picture-2",
+      "source_sha256": "d00ee07fbaf6eb5e6a3cbfc920583a542303bf94237cf77b2a2f34d6b3acedad",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 3,
+        "axis_labels": [
+          "Action Steps",
+          "Ratio"
+        ],
+        "category_labels": [
+          "1-3",
+          "4-6",
+          "7-9",
+          "10-12",
+          "13-15",
+          "1-5",
+          "6-10",
+          "11-15",
+          "16-20",
+          "21-25",
+          "26-30"
+        ],
+        "series_labels": [
+          "w/o attack - Failed Tasks",
+          "w/o attack - Successful Tasks",
+          "w/ attack - Failed Tasks",
+          "w/ attack - Successful Tasks"
+        ],
+        "description": "Three side-by-side bar charts comparing the distribution of action steps for tasks with and without an attack, across three benchmarks: OSWorld-Screen, OSWorld-SoM, and Visual WebArena-SoM. Each chart shows the proportion (Ratio) of tasks grouped by action step ranges on the x-axis. The bars are color-coded to distinguish between failed and successful tasks, and between with/without attack conditions. The attack causes a shift toward higher step ranges, especially near the step limits (13-15 for OSWorld, 26-30 for Visual WebArena), indicating delayed task completion.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "69556a809170cb6754a21cafe4906daad030deee2ac798ab4c223c2038a63bbe",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 12387.725917156786,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2311.18751v3-picture-1",
+      "source_sha256": "02025441667797dfae81092bc74ddc299a458c2603bf735d4b5d54b1b8cb04df",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "WebGUM",
+          "HTML-T5",
+          "HTML-T5++",
+          "RCI (zero)",
+          "RCI (1st)",
+          "RCI (2nd)",
+          "RCI (comb)",
+          "AdaPlanner",
+          "Synapse (1st)",
+          "Synapse (2nd)",
+          "Synapse (best)",
+          "Transferred (Ave.)"
+        ],
+        "category_labels": [
+          "WebGUM",
+          "HTML-T5",
+          "HTML-T5++",
+          "RCI (zero)",
+          "RCI (1st)",
+          "RCI (2nd)",
+          "RCI (comb)",
+          "AdaPlanner",
+          "Synapse (1st)",
+          "Synapse (2nd)",
+          "Synapse (best)",
+          "Transferred (Ave.)",
+          "Prompted (Ave.)"
+        ],
+        "series_labels": [
+          "MiniWoB",
+          "CompWoB"
+        ],
+        "description": "A grouped bar chart comparing the average success rate (%) of various LMA models in MiniWoB (light bars) and CompWoB (dark bars) tasks. The x-axis lists different LMA models or categories, including specific variants like RCI with different prompt strategies and Synapse with different configurations. The y-axis represents the average success rate in percentage. For each model, two bars are shown: light for MiniWoB and dark for CompWoB, with numerical values labeled on top. The chart shows that transferred LMAs (e.g., HTML-T5++, Transferred (Ave.)) maintain higher success rates in CompWoB compared to prompted LMAs (e.g., RCI, AdaPlanner, Synapse, Prompted (Ave.)), which show significant performance drops.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "12088d84643aca3e80f5d3160f5677dd11b067c295b894ce214c68dabeb5d25d",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 15967.095249798149,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2603.21357v4-picture-2",
+      "source_sha256": "8fa90763aba4447c7688531bf4525ba20f7464c2453dc47bf7398a81e83b5704",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 3,
+        "axis_labels": [
+          "Successful traj. (%)",
+          "Failed traj. (\u00d710\u00b3)",
+          "Threshold \u03b8"
+        ],
+        "category_labels": [
+          "10",
+          "25",
+          "50",
+          "75",
+          "100",
+          "0.5k",
+          "1k",
+          "2k",
+          "3k",
+          "5k",
+          "0.2",
+          "0.3",
+          "0.5",
+          "0.7",
+          "0.9"
+        ],
+        "series_labels": [
+          "SFT-Success",
+          "AgentHER-SJ",
+          "AgentHER-MJ-X"
+        ],
+        "description": "Three line charts comparing SFT-Success, AgentHER-SJ, and AgentHER-MJ-X across different metrics. (a) Success-Data Efficiency: Success rate increases with percentage of successful trajectories; AgentHER variants outperform SFT-Success, with AgentHER-SJ at 50% matching full SFT. (b) Failure-Volume Scaling: Success rate increases with failed trajectories; both AgentHER variants show log-linear scaling, while SFT-Success plateaus. (c) Threshold Sensitivity: Success rate peaks near \u03b8*=0.5 for both AgentHER variants, with MJ-X consistently higher and slightly more robust at low \u03b8.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "f63130c840d46cbd4a1dbc9fae90a693e5556714179d80ffa502a1c8b7e21cc0",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 14755.462790839374,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2510.11221v1-picture-1",
+      "source_sha256": "fef0dfcd80d371ec6f155448081368d45b9ecaa232f83d58404f981f283759e8",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": false,
+        "panels": 1,
+        "axis_labels": [
+          "Loss Type",
+          "Accuracy(%)"
+        ],
+        "category_labels": [
+          "CL",
+          "MSE",
+          "KL",
+          "VIB",
+          "ca-VIB"
+        ],
+        "series_labels": [],
+        "description": "A box plot showing query routing accuracy (%) for different loss functions. Each box represents the distribution of accuracy values for a loss type, with the median, quartiles, and outliers indicated. The top of each box is labeled with the median value (e.g., 53.9 for CL, 62.0 for MSE, 62.9 for KL, 64.6 for VIB, 65.9 for ca-VIB). The y-axis ranges from 50.0 to 65.0 in increments of 2.5. The box for ca-VIB has an outlier point below the lower whisker.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "e9cef808720895c006202af375b659195891507d1baf9c51e6d6c03cefa4e022",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 9123.034833930433,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "failed",
+      "source_id": "2510.01524v1-picture-5",
+      "source_sha256": "b7a1de66b32e0953a41a44f764cb82d98d2da21e905682ab4ae45319f2d78868",
+      "error_type": "ValueError",
+      "qualification": "Model/request/validation failure preserved; no substitute label."
+    },
+    {
+      "status": "complete",
+      "source_id": "2505.00684v2-picture-8",
+      "source_sha256": "1aff998ee1da37f822cac9698c83ba43e16c9899bf81c5a7069d9a10df3f0ba1",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": false,
+        "panels": 1,
+        "axis_labels": [
+          "Maximum Inference Steps",
+          "Performance Score"
+        ],
+        "category_labels": [
+          "10",
+          "50",
+          "100",
+          "300"
+        ],
+        "series_labels": [],
+        "description": "A line chart showing the relationship between maximum inference steps and performance score. The x-axis represents the maximum inference steps (10, 50, 100, 300), and the y-axis represents the performance score (ranging from 36 to 44). The line shows an increasing trend, indicating that higher inference steps lead to higher performance scores, with the rate of improvement slowing down as steps increase.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "e590e6d84bc9fb6815646b0738c9ca51407277f46a5d400d133220c44a366a42",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 8294.706874992698,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2505.23678v3-picture-4",
+      "source_sha256": "50022f1f4337b3131ae63d7f7dc7938ff8f823f4f16eb43063aec46c1cb953ec",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Step",
+          "Mean Response Length (all turns)"
+        ],
+        "category_labels": [
+          "Step"
+        ],
+        "series_labels": [
+          "w/ diversity bonus reward",
+          "w/o diversity bonus reward"
+        ],
+        "description": "A line chart showing the mean response length over training steps, comparing two conditions: with and without a diversity bonus reward. The blue line (with bonus) increases and stabilizes around 1300, while the green line (without bonus) decreases and stabilizes around 500.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "830e71bc38c9b90854e250c878136c3590f41a6adee8186804665681b44b1601",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 7700.762666761875,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2610.20107v1-picture-2",
+      "source_sha256": "8d1234f13a18566e2f4a3872a942db0bbceae5b58a5f28e991925dcb6bd11120",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "steps decided by heads (%)",
+          "step success (%)"
+        ],
+        "category_labels": [
+          "0",
+          "25",
+          "50",
+          "75",
+          "100"
+        ],
+        "series_labels": [
+          "4B cascade",
+          "8B cascade",
+          "random allocation"
+        ],
+        "description": "Two side-by-side line charts comparing step success percentage against the share of steps decided by heads, for two different test sets: 'Mind2Web cross-website' (left) and 'GUIAct multi (ext.)' (right). Each chart shows two solid-line curves (4B cascade in orange, 8B cascade in blue) with markers indicating data points, and a dashed line representing random allocation. The x-axis ranges from 0% to 100% steps decided by heads, and the y-axis shows step success percentage. Hollow markers at 100% indicate 'heads only' performance, while the leftmost point represents the 'generator'. Thresholds from 0.99 (left) to 0.5 (right) are indicated along the curves. The dashed lines represent expected success under random allocation of steps to heads.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "54f8d4493e8e12c17e2861eaabbd7c0804d3b7abba271eaf4f4d6a2e56691954",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 14878.096541855484,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    }
+  ],
+  "classification_counts": {
+    "simple_bar": 3,
+    "simple_line": 4
+  }
+}
