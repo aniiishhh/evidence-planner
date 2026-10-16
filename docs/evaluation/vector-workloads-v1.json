@@ -1,0 +1,5624 @@
+{
+  "protocol_sha256": "8f5dfee04ec1cf2f478b7e6641b9bc8e4a5f9e2ce89da98c9f8fbfb7bea1dbd7",
+  "tracks": {
+    "corpus": {
+      "index": "data/indexes/corpus-text-acc5cf848e3c7873",
+      "descriptor": "artifacts/semantic-corpus.json",
+      "descriptor_sha256": "bba709b991f5d7b431c0529230688ead219d5b5fdc3384ff334f04f80070048c",
+      "manifest": {
+        "status": "complete",
+        "sha256": "2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761",
+        "source_generation": "acc5cf848e3c7873",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 18153,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 450.21166699007154
+      },
+      "index_files_sha256": {
+        "manifest.json": "af70e25f77e2f563fa6dadb4f50afc61db799d215f79462989c85744bee4bd94",
+        "records.json": "d5d901f094bce0d8dab4feca0fddc3b5977f0c5e225eea0172553b3fdbbe7a2d",
+        "vectors.npy": "b66a34bc0a52da99113e379b42a5bab6b500898f2560c3fc5ca81c55b73a5c50",
+        "flat.faiss": "aaa151d52e4b64d58621b99d1cc8c4656c4415b6bcccc69dbe62360ad1ff5c55",
+        "hnsw.faiss": "8b59a6fe848b9ca7fe8cd003f565055afc67e34099319064dfb34c728ed40997",
+        "ivf.faiss": "dffd7102a4a24c49e3269ef8d22f846a81790f819f930325aaeacc69c1a8b825"
+      },
+      "index_files_bytes": {
+        "ivf.faiss": 186687955,
+        "flat.faiss": 185886765,
+        "vectors.npy": 185886848,
+        "hnsw.faiss": 189664666,
+        "manifest.json": 315,
+        "records.json": 18308894
+      },
+      "requests": [
+        {
+          "id": "calibration-0-all-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-most_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-least_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0.5-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_1-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-all-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-most_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-least_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0.5-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_1-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-all-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-most_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-least_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0.5-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_1-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-all-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-most_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-least_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0.5-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_1-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-all-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-most_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-least_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0.5-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_1-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-all-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-most_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-least_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0.5-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_1-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-all-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-most_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-least_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0.5-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_1-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-all-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-most_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "text"
+          },
+          "eligible": 9487,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-least_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "footnote"
+          },
+          "eligible": 146,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "eligible": 56,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0.5-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "eligible": 171,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_1-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "eligible": 474,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-middle_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-middle_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-absent_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-absent_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-all-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-all-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-middle_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-middle_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-absent_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-absent_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-all-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-all-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-middle_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-middle_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-absent_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-absent_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-all-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-all-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-middle_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-middle_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-absent_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-absent_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-all-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-all-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-middle_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-middle_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-absent_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-absent_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-all-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-all-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-middle_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-middle_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-absent_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-absent_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-all-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-all-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-middle_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-middle_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-absent_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-absent_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-all-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-all-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 18153,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-middle_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-middle_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "caption"
+          },
+          "eligible": 1406,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "2407.13032v1"
+          },
+          "eligible": 126,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "2311.18751v3"
+          },
+          "eligible": 231,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "2507.11662v3",
+            "label": "text"
+          },
+          "eligible": 208,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-absent_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-absent_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        }
+      ]
+    },
+    "source_shaped_20261": {
+      "index": "data/indexes/source-shaped-20261-text-509d264d8539a30b",
+      "descriptor": "artifacts/semantic-mock-20261.json",
+      "descriptor_sha256": "cf3aac47282026f1fe1d22971a89f0aa565b326f3cca50cf4796ee6c19dc27d4",
+      "manifest": {
+        "status": "complete",
+        "sha256": "b980d745b4bb93655ece11ee3a4d5319ca642a0ce2bdccbdd7a57018be524906",
+        "source_generation": "509d264d8539a30b",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 20574,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 698.7577909603715
+      },
+      "index_files_sha256": {
+        "manifest.json": "f13ebfa4d2caa578ed6ca2a99d4910f7bd2adc2cd6fd4f1d4340b0d1809c693a",
+        "records.json": "7251bb40343c7801ea7b9397dc5e7bb3f6df78edd58ed9a05fa57ac182dc7c12",
+        "vectors.npy": "a4f932593ff2369510192641ac542060a81101adb46166aa1d6b0ed49bc482ed",
+        "flat.faiss": "681324685827e04483551aadcf14f75032c27cc7c702c6eec5dce313b723d6a0",
+        "hnsw.faiss": "19b623d5b0eb726f14cc8c7acd04dd129917eb3110632053c2e0e5c88d66d208",
+        "ivf.faiss": "cd585d4917c15a495036c0f3c6a446006ca4b9bb306d93bcf4e424ca5ee86295"
+      },
+      "index_files_bytes": {
+        "ivf.faiss": 211498363,
+        "flat.faiss": 210677805,
+        "vectors.npy": 210677888,
+        "hnsw.faiss": 214958998,
+        "manifest.json": 314,
+        "records.json": 13035850
+      },
+      "requests": [
+        {
+          "id": "calibration-0-all-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-most_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-least_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0.5-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_1-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-all-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-most_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-least_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0.5-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_1-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-all-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-most_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-least_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0.5-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_1-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-all-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-most_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-least_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0.5-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_1-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-all-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-most_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-least_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0.5-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_1-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-all-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-most_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-least_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0.5-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_1-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-all-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-most_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-least_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0.5-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_1-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-all-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-most_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-least_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20261-paper-00195"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0.5-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20261-paper-01811"
+          },
+          "eligible": 9,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_1-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-middle_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-middle_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-absent_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-absent_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-all-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-all-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-middle_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-middle_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-absent_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-absent_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-all-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-all-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-middle_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-middle_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-absent_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-absent_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-all-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-all-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-middle_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-middle_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-absent_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-absent_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-all-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-all-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-middle_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-middle_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-absent_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-absent_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-all-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-all-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-middle_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-middle_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-absent_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-absent_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-all-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-all-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-middle_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-middle_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-absent_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-absent_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-all-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-all-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-middle_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-middle_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20574,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20261-paper-01807"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20261-paper-01079"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20261-paper-01856",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-absent_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-absent_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        }
+      ]
+    },
+    "source_shaped_20267": {
+      "index": "data/indexes/source-shaped-20267-text-97c09be50b018555",
+      "descriptor": "artifacts/semantic-mock-20267.json",
+      "descriptor_sha256": "5536b49b218147874c758e1455d84770fe2d7a09861de812383614fb309e691c",
+      "manifest": {
+        "status": "complete",
+        "sha256": "c85ec9b290f6f35eb1b9df40b9b95d82aec8373ae73706d44a473cb80611fde0",
+        "source_generation": "97c09be50b018555",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 20181,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 561.3747918978333
+      },
+      "index_files_sha256": {
+        "manifest.json": "1debca93c7d87de0f022b6452b46a966a3d9376e9f2946c693a54a1ef630b4b0",
+        "records.json": "e153337666e54846acd6bcf1a33f339bc1adca5d76c42633c37c42152cb6cb84",
+        "vectors.npy": "9ce734e204f3eaf0a3fa4fb663a32e901a0ef4c36084ff26ee0489fbb9ef6487",
+        "flat.faiss": "8d391e480fde89aaf7cd5b96454a82a54d0db256f95ddda2cefba510f31a66b1",
+        "hnsw.faiss": "c9304bec7ef6c4c0cac7f6c229c56d937ad7c4f5018623f12c97231077c663c8",
+        "ivf.faiss": "611292e0b5d47bb2b239261a7ac302f1e08a3395b5a480b62be17b3c60b208cb"
+      },
+      "index_files_bytes": {
+        "ivf.faiss": 207470899,
+        "flat.faiss": 206653485,
+        "vectors.npy": 206653568,
+        "hnsw.faiss": 210852682,
+        "manifest.json": 314,
+        "records.json": 12783182
+      },
+      "requests": [
+        {
+          "id": "calibration-0-all-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-most_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-least_common_label-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_0.5-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-0-paper_quantile_1-k5",
+          "query_id": "calibration-0",
+          "text": "How do browser agents decompose a long task into a sequence of smaller goals?",
+          "vector_position": 0,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-all-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-most_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-least_common_label-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_0.5-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-1-paper_quantile_1-k5",
+          "query_id": "calibration-1",
+          "text": "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+          "vector_position": 1,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-all-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-most_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-least_common_label-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_0.5-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-2-paper_quantile_1-k5",
+          "query_id": "calibration-2",
+          "text": "Which systems retrieve reusable tool routines from a library of past skills?",
+          "vector_position": 2,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-all-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-most_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-least_common_label-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_0.5-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-3-paper_quantile_1-k5",
+          "query_id": "calibration-3",
+          "text": "How is task completion measured in web navigation benchmarks?",
+          "vector_position": 3,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-all-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-most_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-least_common_label-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_0.5-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-4-paper_quantile_1-k5",
+          "query_id": "calibration-4",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "vector_position": 4,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-all-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-most_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-least_common_label-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_0.5-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-5-paper_quantile_1-k5",
+          "query_id": "calibration-5",
+          "text": "Which methods use an accessibility tree as their observation?",
+          "vector_position": 5,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-all-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-most_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-least_common_label-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_0.5-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-6-paper_quantile_1-k5",
+          "query_id": "calibration-6",
+          "text": "Find evidence about persistent memories of earlier tasks.",
+          "vector_position": 6,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-all-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-most_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "most_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-least_common_label-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "least_common_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0",
+          "filters": {
+            "paper_id": "sim-20267-paper-00120"
+          },
+          "eligible": 1,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_0.5-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_0.5",
+          "filters": {
+            "paper_id": "sim-20267-paper-00034"
+          },
+          "eligible": 10,
+          "k": 5
+        },
+        {
+          "id": "calibration-7-paper_quantile_1-k5",
+          "query_id": "calibration-7",
+          "text": "What limitations arise when a language agent has a fixed action budget?",
+          "vector_position": 7,
+          "role": "calibration",
+          "template": "paper_quantile_1",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-all-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-middle_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-middle_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.2-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-paper_quantile_0.8-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-0-absent_label-k5",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-0-absent_label-k23",
+          "query_id": "evaluation-0",
+          "text": "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+          "vector_position": 8,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-all-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-all-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-middle_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-middle_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.2-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-paper_quantile_0.8-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-1-absent_label-k5",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-1-absent_label-k23",
+          "query_id": "evaluation-1",
+          "text": "Which approaches combine page images with textual browser observations?",
+          "vector_position": 9,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-all-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-all-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-middle_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-middle_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.2-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-paper_quantile_0.8-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-2-absent_label-k5",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-2-absent_label-k23",
+          "query_id": "evaluation-2",
+          "text": "Find agents that keep experience across separate sessions and consult it later.",
+          "vector_position": 10,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-all-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-all-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-middle_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-middle_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.2-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-paper_quantile_0.8-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-3-absent_label-k5",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-3-absent_label-k23",
+          "query_id": "evaluation-3",
+          "text": "How do researchers distinguish a successful environment state from a plausible final answer?",
+          "vector_position": 11,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-all-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-all-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-middle_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-middle_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.2-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-paper_quantile_0.8-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-4-absent_label-k5",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-4-absent_label-k23",
+          "query_id": "evaluation-4",
+          "text": "Which methods operate entirely from text without receiving rendered page pixels?",
+          "vector_position": 12,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-all-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-all-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-middle_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-middle_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.2-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-paper_quantile_0.8-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-5-absent_label-k5",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-5-absent_label-k23",
+          "query_id": "evaluation-5",
+          "text": "Find explanations of how agents select previously stored browser procedures.",
+          "vector_position": 13,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-all-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-all-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-middle_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-middle_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.2-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-paper_quantile_0.8-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-6-absent_label-k5",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-6-absent_label-k23",
+          "query_id": "evaluation-6",
+          "text": "Which reports leave it unclear whether planning is separate from execution?",
+          "vector_position": 14,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-all-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-all-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "all",
+          "filters": {},
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-middle_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-middle_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "middle_label",
+          "filters": {
+            "label": "method_configuration"
+          },
+          "eligible": 20181,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.2-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.2",
+          "filters": {
+            "paper_id": "sim-20267-paper-01431"
+          },
+          "eligible": 4,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-paper_quantile_0.8-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "paper_quantile_0.8",
+          "filters": {
+            "paper_id": "sim-20267-paper-01096"
+          },
+          "eligible": 18,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-largest_paper_and_common_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "largest_paper_and_common_label",
+          "filters": {
+            "paper_id": "sim-20267-paper-01788",
+            "label": "method_configuration"
+          },
+          "eligible": 28,
+          "k": 23
+        },
+        {
+          "id": "evaluation-7-absent_label-k5",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 5
+        },
+        {
+          "id": "evaluation-7-absent_label-k23",
+          "query_id": "evaluation-7",
+          "text": "Find discussions of repeated actions, execution failures and retry limits.",
+          "vector_position": 15,
+          "role": "evaluation",
+          "template": "absent_label",
+          "filters": {
+            "label": "absent-vector-v1-label"
+          },
+          "eligible": 0,
+          "k": 23
+        }
+      ]
+    }
+  }
+}

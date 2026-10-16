@@ -1,0 +1,1914 @@
+{
+  "scope": "Read-only audit of frozen numerical/hybrid v1 evaluation; no refit or new timing.",
+  "source_sha256": {
+    "artifacts/evaluation/v1/evaluation/controlled-1000.json": "b80e5b50bac3af8509371f7eea31fcd797a66f73b175bac5fe254922e51e2152",
+    "artifacts/evaluation/v1/evaluation/controlled-10000.json": "c5e58424cce8bd76931a3bb54261b62f6df7fe696e8b929f15f5c3dfdca07a4c",
+    "artifacts/evaluation/v1/evaluation/controlled-25000.json": "122291042d9ff44b121669c1a76c21b949e9b8030775d3e512531632f0bd622a",
+    "artifacts/evaluation/v1/evaluation/controlled-50000.json": "f272c0da5c1cbdbc1aad1097c25cc6ebdda68407e7b8937cbb0a291b0f64e6e9",
+    "artifacts/evaluation/v1/evaluation/source_shaped-1000.json": "51fc00b09d7efa3b82348c90c42bb04b0b4031f25174a2e05ee23e7e52dafb4d",
+    "artifacts/evaluation/v1/evaluation/source_shaped-10000.json": "ce5a37e5a049b38ea1730bfb069cfa6a38d710e6b32127cc452531b938137fe5",
+    "artifacts/evaluation/v1/evaluation/source_shaped-25000.json": "e7fec5f0aadce703cb6844d18dad10a5fc77314aeeb4cc7dafdcaee4b0dc966d",
+    "artifacts/evaluation/v1/evaluation/source_shaped-50000.json": "3835ab220796135fa6c1afcf3e58756e3bcbebdcd4aa4da007d6671e31a2124d"
+  },
+  "policy": "Deterministic minimum estimated valid cost. No randomness, forced alternation or quotas. Investigate chosen dominance against measured fastest and template composition.",
+  "diagnostic_thresholds": {
+    "investigate": "chosen largest share >80%, measured fastest largest share <70%",
+    "dominant_workload_winner": "measured fastest largest share >80%",
+    "qualification": "Descriptive flags, not acceptance targets or statistical tests. Tiny timing differences can change the fastest ID; retain the 10% practical-tie count."
+  },
+  "strata": [
+    {
+      "track": "controlled",
+      "size": 1000,
+      "family": "numerical",
+      "requests": 85,
+      "chosen": {
+        "counts": {
+          "P02": 52,
+          "P04": 33
+        },
+        "largest_share": 0.611764705882353,
+        "entropy_bits": 0.9636512739945753
+      },
+      "fastest": {
+        "counts": {
+          "P02": 52,
+          "P04": 33
+        },
+        "largest_share": 0.611764705882353,
+        "entropy_bits": 0.9636512739945753
+      },
+      "within_10_percent_of_fastest": 85,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.07867609338570583,
+        "p95": 0.7771059424819761,
+        "min": 0.00019032712110915104,
+        "max": 1.0
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 25,
+          "chosen": {
+            "counts": {
+              "P02": 12,
+              "P04": 13
+            },
+            "largest_share": 0.52,
+            "entropy_bits": 0.9988455359952018
+          },
+          "fastest": {
+            "counts": {
+              "P02": 12,
+              "P04": 13
+            },
+            "largest_share": 0.52,
+            "entropy_bits": 0.9988455359952018
+          },
+          "within_10_percent_of_fastest": 25,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07861085819051138,
+            "p95": 1.0,
+            "min": 0.0016957395829149222,
+            "max": 1.0
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 25,
+              "P04": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "fastest": {
+            "counts": {
+              "P02": 25,
+              "P04": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.09387303801746352,
+            "p95": 0.4528476913327006,
+            "min": 0.0005741610389997751,
+            "max": 0.6363754635883107
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 15,
+              "P04": 15
+            },
+            "largest_share": 0.5,
+            "entropy_bits": 1.0
+          },
+          "fastest": {
+            "counts": {
+              "P02": 15,
+              "P04": 15
+            },
+            "largest_share": 0.5,
+            "entropy_bits": 1.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.0698551181620847,
+            "p95": 0.644170803157832,
+            "min": 0.00019032712110915104,
+            "max": 1.0
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 1000,
+      "family": "hybrid",
+      "requests": 60,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 60
+        },
+        "largest_share": 1.0,
+        "entropy_bits": -0.0
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 60
+        },
+        "largest_share": 1.0,
+        "entropy_bits": -0.0
+      },
+      "within_10_percent_of_fastest": 60,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.0946090518644915,
+        "p95": 0.34667213944283837,
+        "min": 0.0010678639494814055,
+        "max": 1.0
+      },
+      "diagnostic": "dominant_workload_winner",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.1465066032561197,
+            "p95": 0.3154314065485666,
+            "min": 0.0010678639494814055,
+            "max": 0.4165490929348799
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.0778109361549569,
+            "p95": 0.45388302544743353,
+            "min": 0.002050836869092402,
+            "max": 1.0
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 10000,
+      "family": "numerical",
+      "requests": 85,
+      "chosen": {
+        "counts": {
+          "P02": 46,
+          "P04": 39
+        },
+        "largest_share": 0.5411764705882353,
+        "entropy_bits": 0.9951022712641691
+      },
+      "fastest": {
+        "counts": {
+          "P02": 45,
+          "P04": 40
+        },
+        "largest_share": 0.5294117647058824,
+        "entropy_bits": 0.9975025463691152
+      },
+      "within_10_percent_of_fastest": 84,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.2284284693148166
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.08664196881851942,
+        "p95": 0.6311380438507295,
+        "min": 0.0003189715393591502,
+        "max": 37.58877440984991
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 25,
+          "chosen": {
+            "counts": {
+              "P02": 11,
+              "P04": 14
+            },
+            "largest_share": 0.56,
+            "entropy_bits": 0.9895875212220556
+          },
+          "fastest": {
+            "counts": {
+              "P02": 11,
+              "P04": 14
+            },
+            "largest_share": 0.56,
+            "entropy_bits": 0.9895875212220556
+          },
+          "within_10_percent_of_fastest": 25,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07960790689391209,
+            "p95": 0.7949420659979473,
+            "min": 0.007378681960697418,
+            "max": 0.9135333562008352
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 26,
+              "P04": 4
+            },
+            "largest_share": 0.8666666666666667,
+            "entropy_bits": 0.5665095065529053
+          },
+          "fastest": {
+            "counts": {
+              "P02": 25,
+              "P04": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "within_10_percent_of_fastest": 29,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.2284284693148166
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.10210546060146483,
+            "p95": 0.48257772757582074,
+            "min": 0.02593646626937497,
+            "max": 37.58877440984991
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 9,
+              "P04": 21
+            },
+            "largest_share": 0.7,
+            "entropy_bits": 0.8812908992306927
+          },
+          "fastest": {
+            "counts": {
+              "P02": 9,
+              "P04": 21
+            },
+            "largest_share": 0.7,
+            "entropy_bits": 0.8812908992306927
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07240831233217429,
+            "p95": 0.4418573241000678,
+            "min": 0.0003189715393591502,
+            "max": 0.6622784769172252
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 10000,
+      "family": "hybrid",
+      "requests": 60,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 55,
+          "P10:index_nested_loop": 5
+        },
+        "largest_share": 0.9166666666666666,
+        "entropy_bits": 0.41381685030363374
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 55,
+          "P10:index_nested_loop": 5
+        },
+        "largest_share": 0.9166666666666666,
+        "entropy_bits": 0.41381685030363374
+      },
+      "within_10_percent_of_fastest": 60,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.1625273706328691,
+        "p95": 0.3618945179264569,
+        "min": 0.012438194530991294,
+        "max": 1.167674990704251
+      },
+      "diagnostic": "dominant_workload_winner",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.2080429679625924,
+            "p95": 0.3592234166127815,
+            "min": 0.07902216780301127,
+            "max": 0.3902904874026015
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 25,
+              "P10:index_nested_loop": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 25,
+              "P10:index_nested_loop": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.12008753022973628,
+            "p95": 0.3618945179264569,
+            "min": 0.012438194530991294,
+            "max": 1.167674990704251
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 25000,
+      "family": "numerical",
+      "requests": 85,
+      "chosen": {
+        "counts": {
+          "P02": 49,
+          "P04": 36
+        },
+        "largest_share": 0.5764705882352941,
+        "entropy_bits": 0.9830605548016024
+      },
+      "fastest": {
+        "counts": {
+          "P02": 45,
+          "P04": 40
+        },
+        "largest_share": 0.5294117647058824,
+        "entropy_bits": 0.9975025463691152
+      },
+      "within_10_percent_of_fastest": 83,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.276524042292039
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.06794033515224944,
+        "p95": 0.6027258680359963,
+        "min": 0.00021394860803271854,
+        "max": 93.87803851678117
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 25,
+          "chosen": {
+            "counts": {
+              "P02": 11,
+              "P04": 14
+            },
+            "largest_share": 0.56,
+            "entropy_bits": 0.9895875212220556
+          },
+          "fastest": {
+            "counts": {
+              "P02": 11,
+              "P04": 14
+            },
+            "largest_share": 0.56,
+            "entropy_bits": 0.9895875212220556
+          },
+          "within_10_percent_of_fastest": 25,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.06583250162396331,
+            "p95": 0.8141067173520888,
+            "min": 0.0018400789146990452,
+            "max": 0.9169178000999998
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 29,
+              "P04": 1
+            },
+            "largest_share": 0.9666666666666667,
+            "entropy_bits": 0.21084230031853213
+          },
+          "fastest": {
+            "counts": {
+              "P02": 25,
+              "P04": 5
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "within_10_percent_of_fastest": 28,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.1134770189561154,
+            "min": 1.0,
+            "max": 1.276524042292039
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07925787213220005,
+            "p95": 0.549408358777103,
+            "min": 0.00021394860803271854,
+            "max": 93.87803851678117
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 9,
+              "P04": 21
+            },
+            "largest_share": 0.7,
+            "entropy_bits": 0.8812908992306927
+          },
+          "fastest": {
+            "counts": {
+              "P02": 9,
+              "P04": 21
+            },
+            "largest_share": 0.7,
+            "entropy_bits": 0.8812908992306927
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.04919333487143165,
+            "p95": 0.4769559199662737,
+            "min": 0.0005719401360488939,
+            "max": 0.7037449208170785
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 25000,
+      "family": "hybrid",
+      "requests": 60,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 50,
+          "P10:index_nested_loop": 10
+        },
+        "largest_share": 0.8333333333333334,
+        "entropy_bits": 0.6500224216483541
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 50,
+          "P10:index_nested_loop": 10
+        },
+        "largest_share": 0.8333333333333334,
+        "entropy_bits": 0.6500224216483541
+      },
+      "within_10_percent_of_fastest": 60,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.09955905458801953,
+        "p95": 0.3452335330491988,
+        "min": 0.000963918490062144,
+        "max": 1.0917131771372566
+      },
+      "diagnostic": "dominant_workload_winner",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.15105994371479758,
+            "p95": 0.35985238040168716,
+            "min": 0.02942322064690626,
+            "max": 0.39674810814101297
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 20,
+              "P10:index_nested_loop": 10
+            },
+            "largest_share": 0.6666666666666666,
+            "entropy_bits": 0.9182958340544896
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 20,
+              "P10:index_nested_loop": 10
+            },
+            "largest_share": 0.6666666666666666,
+            "entropy_bits": 0.9182958340544896
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07343421034165758,
+            "p95": 0.22395662236498579,
+            "min": 0.000963918490062144,
+            "max": 1.0917131771372566
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 50000,
+      "family": "numerical",
+      "requests": 85,
+      "chosen": {
+        "counts": {
+          "P02": 47,
+          "P04": 38
+        },
+        "largest_share": 0.5529411764705883,
+        "entropy_bits": 0.9918977415529346
+      },
+      "fastest": {
+        "counts": {
+          "P02": 45,
+          "P03": 1,
+          "P04": 39
+        },
+        "largest_share": 0.5294117647058824,
+        "entropy_bits": 1.0768723964851954
+      },
+      "within_10_percent_of_fastest": 83,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.3469968977266948
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.1086157950277339,
+        "p95": 0.5867148545739546,
+        "min": 0.0008715184530417098,
+        "max": 107.18643290612782
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 25,
+          "chosen": {
+            "counts": {
+              "P02": 11,
+              "P04": 14
+            },
+            "largest_share": 0.56,
+            "entropy_bits": 0.9895875212220556
+          },
+          "fastest": {
+            "counts": {
+              "P02": 11,
+              "P03": 1,
+              "P04": 13
+            },
+            "largest_share": 0.52,
+            "entropy_bits": 1.1974776241409462
+          },
+          "within_10_percent_of_fastest": 24,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.1691760622010245
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.09278764140774527,
+            "p95": 0.815983306462045,
+            "min": 0.0028382843898704453,
+            "max": 0.942666904705968
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P02": 28,
+              "P04": 2
+            },
+            "largest_share": 0.9333333333333333,
+            "entropy_bits": 0.35335933502142136
+          },
+          "within_10_percent_of_fastest": 29,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.099255634576707,
+            "min": 1.0,
+            "max": 1.3469968977266948
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.13710137229133373,
+            "p95": 0.5503190087416429,
+            "min": 0.015034327130500479,
+            "max": 107.18643290612782
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 6,
+              "P04": 24
+            },
+            "largest_share": 0.8,
+            "entropy_bits": 0.7219280948873623
+          },
+          "fastest": {
+            "counts": {
+              "P02": 6,
+              "P04": 24
+            },
+            "largest_share": 0.8,
+            "entropy_bits": 0.7219280948873623
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.08540750177758993,
+            "p95": 0.4715123482687072,
+            "min": 0.0008715184530417098,
+            "max": 0.7377436524386339
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "controlled",
+      "size": 50000,
+      "family": "hybrid",
+      "requests": 60,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 46,
+          "P10:index_nested_loop": 14
+        },
+        "largest_share": 0.7666666666666667,
+        "entropy_bits": 0.783776947484701
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 46,
+          "P10:index_nested_loop": 14
+        },
+        "largest_share": 0.7666666666666667,
+        "entropy_bits": 0.783776947484701
+      },
+      "within_10_percent_of_fastest": 60,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.1599998265476022,
+        "p95": 0.31116498371251083,
+        "min": 0.005858405917551447,
+        "max": 0.6381906573482934
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.22899275857530463,
+            "p95": 0.31638864042685383,
+            "min": 0.09485333088895073,
+            "max": 0.5046860827268079
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 16,
+              "P10:index_nested_loop": 14
+            },
+            "largest_share": 0.5333333333333333,
+            "entropy_bits": 0.9967916319816366
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 16,
+              "P10:index_nested_loop": 14
+            },
+            "largest_share": 0.5333333333333333,
+            "entropy_bits": 0.9967916319816366
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.14004543534663277,
+            "p95": 0.2759274785033192,
+            "min": 0.005858405917551447,
+            "max": 0.6381906573482934
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 1000,
+      "family": "numerical",
+      "requests": 102,
+      "chosen": {
+        "counts": {
+          "P02": 24,
+          "P04": 78
+        },
+        "largest_share": 0.7647058823529411,
+        "entropy_bits": 0.7871265862012691
+      },
+      "fastest": {
+        "counts": {
+          "P02": 24,
+          "P04": 78
+        },
+        "largest_share": 0.7647058823529411,
+        "entropy_bits": 0.7871265862012691
+      },
+      "within_10_percent_of_fastest": 102,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.5178387603654923,
+        "p95": 0.8191119721385942,
+        "min": 0.000874153281831771,
+        "max": 0.9081482086762382
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.5629952280730453,
+            "p95": 0.8948679662790238,
+            "min": 0.0015472492591600206,
+            "max": 0.9081482086762382
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P02": 24,
+              "P04": 12
+            },
+            "largest_share": 0.6666666666666666,
+            "entropy_bits": 0.9182958340544896
+          },
+          "fastest": {
+            "counts": {
+              "P02": 24,
+              "P04": 12
+            },
+            "largest_share": 0.6666666666666666,
+            "entropy_bits": 0.9182958340544896
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.5981394934010104,
+            "p95": 0.8191119721385942,
+            "min": 0.004486641137328993,
+            "max": 0.8577525382383394
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.37540294758910375,
+            "p95": 0.8026426695603528,
+            "min": 0.000874153281831771,
+            "max": 0.8500271209571488
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 1000,
+      "family": "hybrid",
+      "requests": 72,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 70,
+          "P10:index_nested_loop": 2
+        },
+        "largest_share": 0.9722222222222222,
+        "entropy_bits": 0.18312206830137276
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 56,
+          "P10:hash_semijoin": 1,
+          "P10:index_nested_loop": 15
+        },
+        "largest_share": 0.7777777777777778,
+        "entropy_bits": 0.8391578546457344
+      },
+      "within_10_percent_of_fastest": 69,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0933486859929558,
+        "min": 1.0,
+        "max": 2.9854245946393116
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.24287948218650068,
+        "p95": 0.6005916256734831,
+        "min": 0.001098714586003854,
+        "max": 2.499625265875624
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.27034729514212985,
+            "p95": 0.6435224732853959,
+            "min": 0.001098714586003854,
+            "max": 1.098944317740954
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 34,
+              "P10:index_nested_loop": 2
+            },
+            "largest_share": 0.9444444444444444,
+            "entropy_bits": 0.3095434291503252
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 20,
+              "P10:hash_semijoin": 1,
+              "P10:index_nested_loop": 15
+            },
+            "largest_share": 0.5555555555555556,
+            "entropy_bits": 1.1409827561124506
+          },
+          "within_10_percent_of_fastest": 33,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.4082733942185401,
+            "min": 1.0,
+            "max": 2.9854245946393116
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.22235072360165023,
+            "p95": 0.4014995760903311,
+            "min": 0.005332669257908465,
+            "max": 2.499625265875624
+          },
+          "diagnostic": "investigate_estimator_dominance"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 10000,
+      "family": "numerical",
+      "requests": 102,
+      "chosen": {
+        "counts": {
+          "P02": 36,
+          "P04": 66
+        },
+        "largest_share": 0.6470588235294118,
+        "entropy_bits": 0.9366673818775626
+      },
+      "fastest": {
+        "counts": {
+          "P02": 36,
+          "P04": 66
+        },
+        "largest_share": 0.6470588235294118,
+        "entropy_bits": 0.9366673818775626
+      },
+      "within_10_percent_of_fastest": 102,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.08043651161116588,
+        "p95": 0.8135836963617702,
+        "min": 0.0002608616663733521,
+        "max": 0.9007689057552993
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.09148833515691723,
+            "p95": 0.8531404960758564,
+            "min": 0.0002608616663733521,
+            "max": 0.9007689057552993
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.07488784366718111,
+            "p95": 0.8275767776781259,
+            "min": 0.0006066535104656564,
+            "max": 0.8788311072119217
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.0867746214989892,
+            "p95": 0.5526026078438185,
+            "min": 0.0013187523982648864,
+            "max": 0.6749572842111365
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 10000,
+      "family": "hybrid",
+      "requests": 72,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 58,
+          "P10:index_nested_loop": 14
+        },
+        "largest_share": 0.8055555555555556,
+        "entropy_bits": 0.710676853856123
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 60,
+          "P10:index_nested_loop": 12
+        },
+        "largest_share": 0.8333333333333334,
+        "entropy_bits": 0.6500224216483541
+      },
+      "within_10_percent_of_fastest": 71,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.2221816333948796
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.11538549025409832,
+        "p95": 0.6317894374709562,
+        "min": 0.003007044473790979,
+        "max": 1.2623002431231367
+      },
+      "diagnostic": "dominant_workload_winner",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.15121259103447754,
+            "p95": 1.0633204866201573,
+            "min": 0.009219287725092075,
+            "max": 1.2623002431231367
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 22,
+              "P10:index_nested_loop": 14
+            },
+            "largest_share": 0.6111111111111112,
+            "entropy_bits": 0.964078764808229
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 24,
+              "P10:index_nested_loop": 12
+            },
+            "largest_share": 0.6666666666666666,
+            "entropy_bits": 0.9182958340544896
+          },
+          "within_10_percent_of_fastest": 35,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0149332755651108,
+            "min": 1.0,
+            "max": 1.2221816333948796
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.09442055315873732,
+            "p95": 0.4613481781039082,
+            "min": 0.003007044473790979,
+            "max": 0.681972059573902
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 25000,
+      "family": "numerical",
+      "requests": 102,
+      "chosen": {
+        "counts": {
+          "P02": 43,
+          "P04": 59
+        },
+        "largest_share": 0.5784313725490197,
+        "entropy_bits": 0.9821770638877814
+      },
+      "fastest": {
+        "counts": {
+          "P02": 48,
+          "P04": 54
+        },
+        "largest_share": 0.5294117647058824,
+        "entropy_bits": 0.9975025463691152
+      },
+      "within_10_percent_of_fastest": 102,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0669729869937377
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.09364636837378663,
+        "p95": 0.7977415510631835,
+        "min": 0.00012617522850148929,
+        "max": 0.9092051994125799
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P02": 3,
+              "P04": 27
+            },
+            "largest_share": 0.9,
+            "entropy_bits": 0.4689955935892812
+          },
+          "fastest": {
+            "counts": {
+              "P02": 6,
+              "P04": 24
+            },
+            "largest_share": 0.8,
+            "entropy_bits": 0.7219280948873623
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0155545207497862,
+            "min": 1.0,
+            "max": 1.0176475144891306
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.09514796623505126,
+            "p95": 0.7708335692178924,
+            "min": 0.00012617522850148929,
+            "max": 0.8994498572584388
+          },
+          "diagnostic": "multiple_measured_winners"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.10626393283992971,
+            "p95": 0.8196420500331283,
+            "min": 0.0034349631561039007,
+            "max": 0.9092051994125799
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P02": 4,
+              "P04": 32
+            },
+            "largest_share": 0.8888888888888888,
+            "entropy_bits": 0.5032583347756457
+          },
+          "fastest": {
+            "counts": {
+              "P02": 6,
+              "P04": 30
+            },
+            "largest_share": 0.8333333333333334,
+            "entropy_bits": 0.6500224216483541
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0060505382007752,
+            "min": 1.0,
+            "max": 1.0669729869937377
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.08022765867156537,
+            "p95": 0.4048272749995019,
+            "min": 0.0017319646687109554,
+            "max": 0.5643327751254336
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 25000,
+      "family": "hybrid",
+      "requests": 72,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 52,
+          "P10:index_nested_loop": 20
+        },
+        "largest_share": 0.7222222222222222,
+        "entropy_bits": 0.8524051786494786
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 52,
+          "P10:index_nested_loop": 20
+        },
+        "largest_share": 0.7222222222222222,
+        "entropy_bits": 0.8524051786494786
+      },
+      "within_10_percent_of_fastest": 72,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.14468333089078791,
+        "p95": 0.9554098051825669,
+        "min": 0.00033272333614903785,
+        "max": 1.4483295994441236
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.17034013003823625,
+            "p95": 1.2665222194700412,
+            "min": 0.03029275605016793,
+            "max": 1.4483295994441236
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 16,
+              "P10:index_nested_loop": 20
+            },
+            "largest_share": 0.5555555555555556,
+            "entropy_bits": 0.9910760598382222
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 16,
+              "P10:index_nested_loop": 20
+            },
+            "largest_share": 0.5555555555555556,
+            "entropy_bits": 0.9910760598382222
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.12689913089921848,
+            "p95": 0.5279612779965172,
+            "min": 0.00033272333614903785,
+            "max": 0.9558915609398112
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 50000,
+      "family": "numerical",
+      "requests": 102,
+      "chosen": {
+        "counts": {
+          "P02": 36,
+          "P04": 66
+        },
+        "largest_share": 0.6470588235294118,
+        "entropy_bits": 0.9366673818775626
+      },
+      "fastest": {
+        "counts": {
+          "P02": 36,
+          "P04": 66
+        },
+        "largest_share": 0.6470588235294118,
+        "entropy_bits": 0.9366673818775626
+      },
+      "within_10_percent_of_fastest": 102,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.06433060526950662,
+        "p95": 0.8218113037268879,
+        "min": 0.00046488280787257,
+        "max": 0.9106667357675586
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-aggregate-modality": {
+          "requests": 30,
+          "chosen": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 30
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 30,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.059175597114901585,
+            "p95": 0.8273495450150898,
+            "min": 0.0040344835041519495,
+            "max": 0.9070246228704066
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P02": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.03734725772902554,
+            "p95": 0.8684241188693925,
+            "min": 0.00046488280787257,
+            "max": 0.9106667357675586
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P04": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.1039163144116228,
+            "p95": 0.5015068005999991,
+            "min": 0.0024882183911198704,
+            "max": 0.6216837581352024
+          },
+          "diagnostic": "dominant_workload_winner"
+        }
+      }
+    },
+    {
+      "track": "source_shaped",
+      "size": 50000,
+      "family": "hybrid",
+      "requests": 72,
+      "chosen": {
+        "counts": {
+          "P09:index_nested_loop": 50,
+          "P10:index_nested_loop": 22
+        },
+        "largest_share": 0.6944444444444444,
+        "entropy_bits": 0.8879763195151349
+      },
+      "fastest": {
+        "counts": {
+          "P09:index_nested_loop": 50,
+          "P10:index_nested_loop": 22
+        },
+        "largest_share": 0.6944444444444444,
+        "entropy_bits": 0.8879763195151349
+      },
+      "within_10_percent_of_fastest": 72,
+      "execution_regret": {
+        "median": 1.0,
+        "p95": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "candidate_absolute_relative_cost_error": {
+        "median": 0.06585093411324511,
+        "p95": 0.7537427109794098,
+        "min": 2.434310623789317e-05,
+        "max": 1.227302295577733
+      },
+      "diagnostic": "multiple_measured_winners",
+      "templates": {
+        "eval-rank-configuration-modality": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 36
+            },
+            "largest_share": 1.0,
+            "entropy_bits": -0.0
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.08875994859213904,
+            "p95": 1.008191630558639,
+            "min": 0.0015212900939532922,
+            "max": 1.227302295577733
+          },
+          "diagnostic": "dominant_workload_winner"
+        },
+        "eval-rank-modality-agent": {
+          "requests": 36,
+          "chosen": {
+            "counts": {
+              "P09:index_nested_loop": 14,
+              "P10:index_nested_loop": 22
+            },
+            "largest_share": 0.6111111111111112,
+            "entropy_bits": 0.964078764808229
+          },
+          "fastest": {
+            "counts": {
+              "P09:index_nested_loop": 14,
+              "P10:index_nested_loop": 22
+            },
+            "largest_share": 0.6111111111111112,
+            "entropy_bits": 0.964078764808229
+          },
+          "within_10_percent_of_fastest": 36,
+          "execution_regret": {
+            "median": 1.0,
+            "p95": 1.0,
+            "min": 1.0,
+            "max": 1.0
+          },
+          "candidate_absolute_relative_cost_error": {
+            "median": 0.05092008578525044,
+            "p95": 0.3776639453521364,
+            "min": 2.434310623789317e-05,
+            "max": 0.6505308684726472
+          },
+          "diagnostic": "multiple_measured_winners"
+        }
+      }
+    }
+  ]
+}

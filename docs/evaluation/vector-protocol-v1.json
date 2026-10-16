@@ -1,0 +1,53 @@
+{
+  "protocol": "vector-external-text-v1",
+  "frozen_date": "2026-10-15",
+  "purpose": "Measured cost routing and nearest-vector recall on fresh authored question text; separate from source answer accuracy.",
+  "tracks": {
+    "corpus": "artifacts/semantic-corpus.json",
+    "source_shaped_20261": "artifacts/semantic-mock-20261.json",
+    "source_shaped_20267": "artifacts/semantic-mock-20267.json"
+  },
+  "model": "qwen3-embedding-4b",
+  "query_authorship": "Coding agent authored before measuring this study; not copied corpus vectors, not human relevance labels. Both query splits search each named index; mock seeds are separate robustness tracks, not held-out datasets for ANN calibration.",
+  "calibration_questions": [
+    "How do browser agents decompose a long task into a sequence of smaller goals?",
+    "Find descriptions of an agent inspecting screenshots before choosing its next action.",
+    "Which systems retrieve reusable tool routines from a library of past skills?",
+    "How is task completion measured in web navigation benchmarks?",
+    "Find accounts of an agent recovering after an invalid browser interaction.",
+    "Which methods use an accessibility tree as their observation?",
+    "Find evidence about persistent memories of earlier tasks.",
+    "What limitations arise when a language agent has a fixed action budget?"
+  ],
+  "evaluation_questions": [
+    "Find methods with a supervisor that assigns subgoals to a separate action worker.",
+    "Which approaches combine page images with textual browser observations?",
+    "Find agents that keep experience across separate sessions and consult it later.",
+    "How do researchers distinguish a successful environment state from a plausible final answer?",
+    "Which methods operate entirely from text without receiving rendered page pixels?",
+    "Find explanations of how agents select previously stored browser procedures.",
+    "Which reports leave it unclear whether planning is separate from execution?",
+    "Find discussions of repeated actions, execution failures and retry limits."
+  ],
+  "filter_selection": {
+    "rule": "Use metadata counts and lexical IDs only; never scores, winners or timings.",
+    "calibration": ["all", "most_common_label", "least_common_label", "paper_quantile_0", "paper_quantile_0.5", "paper_quantile_1"],
+    "evaluation": ["all", "middle_label", "paper_quantile_0.2", "paper_quantile_0.8", "largest_paper_and_common_label", "absent_label"],
+    "qualification": "Intersections and empty matches are held-out templates. All-data is a shared anchor. A single mock label creates identical eligible populations with different access overhead; report this rather than counting independent semantic populations. Break metadata frequency ties by lexical ID."
+  },
+  "calibration_k": [5],
+  "evaluation_k": [5, 23],
+  "evaluation_contracts_at_k5": ["exact", "approximate_unconstrained", "approximate_mean_0.90", "approximate_mean_0.99"],
+  "evaluation_contracts_at_k23": ["exact"],
+  "variants_k5": ["P05", "P06", "P07-4", "P07-32", "P08-4", "P08-32", "P08-all"],
+  "variants_k23": ["P05", "P06", "P08-all"],
+  "warmups": 1,
+  "repetitions": 5,
+  "random_order_seed": 31991,
+  "timing": "Shuffle cases and alternatives per repetition. Retain search wall time including query normalization, returned execution counters, planning and RocksDB result hydration separately. Embeddings excluded from local search and recorded as a separate cached/fresh stage. Preload existing ANN indexes; record actual load time and file hashes without rebuilding the live corpus generation.",
+  "reference": "P05 exact filtered results, checked against independent NumPy dot products with 0.00002 float32 tolerance, eligibility, count and boundary tests. All exact alternatives must agree on stable score/id results. Strict ID recall remains primary; duplicate-content and tolerance-based boundary recall are separately labeled diagnostics.",
+  "fitting": "Nonnegative exact operator cost model and existing ANN setup/work regression, calibration rows only. Freeze all three models before evaluation. ANN mean recall is same-index calibration at k5, not a per-query guarantee; report held-out violations without removing them.",
+  "resource_scope": "4 FAISS CPU threads, local warm search, resource load/index disk bytes/process peak RSS, library versions. OS cache uncontrolled, no cold-disk claim. Existing ANN build evidence retained in descriptors; study does not rebuild indexes.",
+  "routing_audit": "Counts of chosen and actual fastest variants and families per filter/contract; practical ties within 10%, cost errors, regret, best universally valid fixed plan. Empty matches reported separately. No quotas, randomness in routing or removal of losing methods.",
+  "limits": "Only 16 authored texts; descriptions duplicated across fictional configurations are not independent relevance judgments. Nearest-vector agreement and exact stored-record execution do not establish source accuracy or semantic predicate correctness. Preserve v1 numerical/hybrid evaluation unchanged."
+}
