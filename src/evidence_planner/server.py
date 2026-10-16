@@ -16,6 +16,9 @@ from urllib.parse import parse_qs, unquote, urlparse
 import httpx
 from pydantic import Field, ValidationError
 
+from .analytical_access import ANALYTICAL_PLANS, execute_analytical
+from .analytical_contracts import AnalyticalQuery
+from .analytical_planner import AnalyticalPlanner, PlannerFacade
 from .engine import SemanticQuery, UnifiedPlanner, plan_registry
 from .executor import execute
 from .hybrid import HybridQuery, PredicateTable, hybrid_execute
@@ -165,7 +168,7 @@ def _activate_vector_evaluation(planner, root, manifest):
 
 class RunRequest(Contract):
     dataset: Literal["mock", "fixture", "automatic"] = "mock"
-    query: Query | SemanticQuery | HybridQuery
+    query: AnalyticalQuery | Query | SemanticQuery | HybridQuery
     all_plans: bool = True
     vector: list[float] | None = None
     query_model: str | None = None
@@ -182,6 +185,7 @@ class ExperimentAPI:
     ):
         self.stores, self.model, self.root = stores, model, Path(root).resolve()
         self.planner = planner or UnifiedPlanner(numerical=model)
+        self.analytical = AnalyticalPlanner.from_artifacts(self.root, stores)
         self.vectors, self.predicates = vectors, predicates or {}
         self.provider_factory = provider_factory
         self._catalog = None
@@ -296,7 +300,7 @@ class ExperimentAPI:
         self._catalog = {
             "datasets": datasets,
             "plans": plan_registry(),
-            "planner_calibration": getattr(self.planner, "calibration_provenance", None),
+            "planner_calibration": PlannerFacade(self.planner, self.analytical).calibration_provenance,
             "reuse_policy": "Complete numerical results may populate a generation/policy-bound cache after execution when calibrated reuse is active and cache_result is true. Population costs are separate from chosen execution and included in request time.",
             "vector_index": self.vectors.manifest if self.vectors else None,
             "predicate_policies": {
@@ -333,7 +337,7 @@ class ExperimentAPI:
             raise ValueError("Dataset generation has not been built")
         store, q = self.stores[request.dataset], request.query
         policy = self.predicates.get(request.dataset)
-        run = self.planner.run(
+        run = PlannerFacade(self.planner, self.analytical).run(
             q,
             store=store,
             vectors=self.vectors,
@@ -348,7 +352,24 @@ class ExperimentAPI:
             selected_key += f":{field}={selected['parameters'][field]}"
         actual = {selected_key: selected}
         if request.all_plans:
-            if isinstance(q, Query):
+            if isinstance(q, AnalyticalQuery):
+                keys = (
+                    "ids",
+                    "witness_ids",
+                    "exact_rational",
+                    "has_more",
+                    "next_cursor",
+                    "unit",
+                    "arithmetic_status",
+                )
+                for p in ANALYTICAL_PLANS:
+                    if p == selected["plan"]:
+                        continue
+                    r = execute_analytical(store, q, p)
+                    if any(r.get(key) != selected.get(key) for key in keys):
+                        raise RuntimeError("Analytical plan disagreement: no answer may be displayed")
+                    actual[p] = r
+            elif isinstance(q, Query):
                 numerical_plans = [p for p, spec in PLANS.items() if spec.supports(q)]
                 numerical_plans += [c["plan"] for c in explain["candidates"] if c["plan"] in ("P11", "P12")]
                 for p in numerical_plans:
@@ -439,7 +460,9 @@ class ExperimentAPI:
         from .reuse import available, populate_cache
         from .reuse_planner import ReusePlanner
 
-        if isinstance(q, Query) and isinstance(self.planner, ReusePlanner):
+        if isinstance(q, AnalyticalQuery):
+            reuse["status"] = "inapplicable_analytical_contract"
+        elif isinstance(q, Query) and isinstance(self.planner, ReusePlanner):
             if selected["plan"] == "P12":
                 reuse["status"] = "hit"
             elif available(store, q, "P12"):

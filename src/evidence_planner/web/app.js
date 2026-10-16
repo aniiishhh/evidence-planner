@@ -35,6 +35,8 @@ const state = {
   applied: null,
   category: "all",
   interpretation: null,
+  pages: [],
+  pageIndex: 0,
 };
 const names = {
   P01: "Full scope scan",
@@ -96,6 +98,9 @@ const operatorHelp = {
   ScoreOrder: "RocksDB score order",
   VersionedMaterializedSummary: "Generation-bound aggregate",
   VersionedFullQueryCache: "Generation-bound result",
+  IntervalSeek: "Jump to the value boundary",
+  RangePage: "Return one exact page",
+  ExactDifference: "Subtract explicit operands",
 };
 
 async function api(path, body) {
@@ -304,7 +309,7 @@ function busy(value) {
     : `${state.kind === "semantic" ? "Search paper text" : "Run query"} <span aria-hidden="true">→</span>`;
   if (!value) contractChanged();
 }
-async function runQuery(prepared = null, interpretation = null) {
+async function runQuery(prepared = null, interpretation = null, pageIndex = null) {
   if (state.busy || !state.catalog) return;
   if (!prepared && !$("query-form").reportValidity()) return;
   $("error").hidden = true;
@@ -365,6 +370,10 @@ async function runQuery(prepared = null, interpretation = null) {
     request.all_plans = $("compare").checked;
     const result = await api("/api/run", request);
     state.result = result;
+    const appliedNumeric = state.kind === "hybrid" ? request.query.numerical : request.query;
+    const appliedGroup = state.kind === "semantic" ? null : state.catalog.datasets[request.dataset].groups.find(g =>
+      g.metric_id === appliedNumeric.metric_id && g.scope_id === (appliedNumeric.comparison_scope || appliedNumeric.reporting_group) &&
+      g.scope_type === (appliedNumeric.comparison_scope ? "comparison" : "reporting"));
     state.applied = {
       dataset: request.dataset || "corpus",
       kind: state.kind,
@@ -379,8 +388,15 @@ async function runQuery(prepared = null, interpretation = null) {
           }
         : null,
       compared: request.all_plans,
-      group: state.kind === "semantic" ? null : { ...group() },
+      group: appliedGroup ? { ...appliedGroup } : null,
     };
+    if (pageIndex === null) {
+      state.pages = [structuredClone(request)];
+      state.pageIndex = 0;
+    } else {
+      state.pages[pageIndex] = structuredClone(request);
+      state.pageIndex = pageIndex;
+    }
     render(result);
     $("example-browser").open = false;
     $("advanced-query").open = false;
@@ -498,6 +514,11 @@ function render(r) {
   renderCosts(r);
   renderHistogram(r, numeric);
   renderEvidence(r);
+  renderArithmetic(r);
+  $("page-actions").hidden = numeric.operation !== "range";
+  $("previous-page").disabled = state.pageIndex === 0;
+  $("next-page").disabled = !s.has_more;
+  $("page-label").textContent = `Page ${state.pageIndex + 1}${s.has_more ? " · more results available" : " · end of results"}`;
   $("raw").textContent = JSON.stringify(
     {
       applied: state.applied,
@@ -619,6 +640,7 @@ function renderEvidence(r) {
     `${n} ${semantic ? "chunks" : "claims"} returned`;
   const q = state.applied.kind === "hybrid" ? r.query.numerical : r.query;
   let note = "";
+  if (q.operation === "difference") note = "Source samples for the two operands. Counts include all matching claims.";
   if (!semantic && q.operation === "aggregate")
     note = n ? "Source for the reported extreme value." : "Calculated over qualifying claims; individual records are not loaded for this aggregate.";
   $("evidence-note").textContent = note;
@@ -648,7 +670,7 @@ function renderEvidence(r) {
       const crop = s.crop
         ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
         : null;
-      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)} · page ${esc(s.page ?? "unknown")}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}<details class="evidence-metadata"><summary>Record details</summary><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl></details>${sourceLink(o.paper_id)}</div></details>`;
+      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)}${s.page == null ? "" : ` · page ${esc(s.page)}`}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}<details class="evidence-metadata"><summary>Record details</summary><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl></details>${sourceLink(o.paper_id)}</div></details>`;
     })
     .join("");
 }
@@ -789,6 +811,21 @@ const examples = [
     label: "Broad mock study",
     question:
       "What is the average success rate in the frequent-top mock study?",
+  },
+  {
+    kind: "numerical",
+    label: "Value range",
+    question: "Find success rates between 20 and 60 percent in the frequent-top mock study.",
+  },
+  {
+    kind: "numerical",
+    label: "Value threshold",
+    question: "How many success rates are above 10 percent in the WebArena paper?",
+  },
+  {
+    kind: "numerical",
+    label: "Difference",
+    question: "What is the difference between the highest and lowest success rates in the WebArena paper?",
   },
   {
     kind: "numerical",
@@ -965,6 +1002,21 @@ function renderAnswer(r) {
     title = `${r.evidence.length} relevant passages found`;
     description =
       "Ranked by text similarity; scientific claims are unverified.";
+  } else if (q.operation === "difference") {
+    const s = r.selected_result;
+    title = s.arithmetic_status === "defined"
+      ? `Difference: ${s.value == null ? s.decimal_value : fmt(s.value, 6)} ${unitLabel(s.unit)}`
+      : "Difference is undefined";
+    description = s.arithmetic_status === "undefined_zero_reference"
+      ? "The right operand is zero; relative change cannot be calculated."
+      : s.arithmetic_status === "undefined_empty_operand"
+        ? "One operand has no qualifying measurements."
+        : q.difference_mode === "relative_percent"
+          ? "100 × (left − right) / right. Both operands use the same stored study and metric."
+          : "Left minus right, within one stored study and metric.";
+  } else if (q.operation === "range") {
+    title = `${r.evidence.length} qualifying ${r.evidence.length === 1 ? "claim" : "claims"}`;
+    description = `Page ${state.pageIndex + 1}, ${q.direction === "higher" ? "highest" : "lowest"} values first.${r.selected_result.has_more ? " More matches are available." : " End of matching results."} ${state.applied.dataset === "mock" ? "Synthetic study." : "Within-source selection; source accuracy is unverified."}`;
   } else if (q.operation === "aggregate") {
     const label = {
       count: "Claim count",
@@ -994,6 +1046,26 @@ function renderAnswer(r) {
     ? `Interpreted as: ${i.summary} · ${ms(i.interpretation_ms)} interpretation${i.inference ? " using " + i.inference.model + (i.inference.replayed ? " (cached response)" : "") : " using the bounded language parser"}.`
     : "Executed directly from the structured query controls.";
 }
+
+function renderArithmetic(r) {
+  const s = r.selected_result;
+  $("arithmetic").hidden = !s.operands;
+  if (!s.operands) return;
+  $("arithmetic").innerHTML = s.operands.map((operand, i) =>
+    `<div><span>${i ? "Right" : "Left"} · ${esc(operand.aggregate)}</span><strong>${esc(operand.decimal_value ?? "Undefined")}</strong><small>${fmt(operand.count, 0)} qualifying ${operand.count === 1 ? "claim" : "claims"}</small></div>`
+  ).join('<span class="subtract" aria-hidden="true">−</span>');
+}
+
+$("previous-page").addEventListener("click", () => {
+  if (state.busy || state.pageIndex === 0) return;
+  runQuery(state.pages[state.pageIndex - 1], state.applied.interpretation, state.pageIndex - 1);
+});
+$("next-page").addEventListener("click", () => {
+  if (state.busy || !state.result?.selected_result.next_cursor) return;
+  const request = structuredClone(state.pages[state.pageIndex]);
+  request.query.after = state.result.selected_result.next_cursor;
+  runQuery(request, state.applied.interpretation, state.pageIndex + 1);
+});
 
 function resultView(view, focus = false) {
   for (const tab of document.querySelectorAll("[data-result-view]")) {

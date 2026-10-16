@@ -1,0 +1,18 @@
+{
+  "protocol": "bounded-and-difference-queries-v1",
+  "frozen_date": "2026-10-16",
+  "purpose": "Separate physical execution and cost evaluation for literal thresholds, bounded ranking/aggregation, exact range pages and two-operand arithmetic. Source accuracy remains a separate experiment.",
+  "calibration_seed": 202610161,
+  "evaluation_seed": 202610167,
+  "repetitions": 3,
+  "plans": ["P01", "P02", "P03", "P04"],
+  "tracks": ["controlled-50K", "source-shaped-50K", "automatic-source-1720", "audited-fixture-39"],
+  "separation": "Controlled and source-shaped populations have distinct independently seeded calibration/evaluation generations. Real-source and fixture populations use separately seeded requests over the same stored records, with different literal bounds and demands. No source-QA scoring labels enter this experiment.",
+  "query_generation": "Freeze selected groups and literal bounds from data distributions before observing any timing. Six groups per track, eight templates each; fewer groups if fewer eligible groups exist. Calibration uses quantiles .12/.37/.73 and k or page sizes 2/8/24 or 3/11/31; evaluation uses .19/.41/.81 and 5/17/41 or 5/17/37. Range, bounded top-k, count, mean, extrema, mean differences and observation-point differences remain separate templates.",
+  "timing": "Warm local execution, three randomized plan-order repetitions per request. Independent SQLite selection and high-precision decimal arithmetic checks, including second-page checks, are outside timing. Planning is separately measured and reported.",
+  "cost_fit": "Nonnegative linear measured work coefficients with per-plan setup, visited/fetched/posting rows, heap demand, covering decode, value/cursor predicates, rational additions and seeks. Only calibration executions fit coefficients.",
+  "statistics": "Offline generation-bound value-bin min/max, endpoint frequencies and distinct counts augment legacy rank-block marginals. Interior values interpolate uniformly; metadata conjunctions use marginal independence. These estimates never determine answer membership. Report sidecar build costs separately.",
+  "eligibility": "Only the four new exact variants. Legacy summary/cache paths do not cover analytical contracts and are inapplicable.",
+  "report": "Chosen and fastest distribution by track, p50/p95 regret, within-10-percent count, chosen execution plus planning and every fixed path total. Retain concentrated regimes, estimation losses and empty/undefined results. No route quotas or forced rotation.",
+  "limitations": "This is a bounded extension study at 50K and current source scales, not a rerun or replacement of prior scaling, semantic, hybrid or reuse studies. Warm medians do not establish cold physical disk performance. Three repetitions give descriptive local timings, not narrow statistical confidence. Do not retune on evaluation losses. Any repair needs a new version and fresh confirmation workload."
+}

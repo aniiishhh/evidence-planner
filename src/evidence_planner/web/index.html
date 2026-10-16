@@ -409,6 +409,7 @@ Which browser agents use hierarchical planning and reusable skills?</textarea>
               aria-labelledby="result-tab-answer"
               tabindex="0"
             >
+              <div id="arithmetic" class="arithmetic" hidden></div>
               <section
                 class="evidence-section"
                 aria-labelledby="evidence-title"
@@ -419,6 +420,11 @@ Which browser agents use hierarchical planning and reusable skills?</textarea>
                 </div>
                 <p id="evidence-note" class="help"></p>
                 <div id="evidence"></div>
+                <nav id="page-actions" class="page-actions" aria-label="Result pages" hidden>
+                  <button id="previous-page" class="secondary" type="button">Previous page</button>
+                  <span id="page-label"></span>
+                  <button id="next-page" class="secondary" type="button">Next page</button>
+                </nav>
               </section>
             </div>
             <div

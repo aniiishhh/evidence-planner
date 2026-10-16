@@ -334,11 +334,23 @@ def literal_intent(question, a, available):
     return Intent(**base)
 
 
-def interpret(question, catalog, *, provider_factory, scope_choice=None):
+def interpret(question, catalog, *, provider_factory, scope_choice=None, _analytical=True):
     started = perf_counter()
     question = question.strip()
     if not question:
         raise ValueError("Enter a question about the evidence.")
+    if _analytical:
+        from .analytical_language import analytical_intent
+
+        bounded = analytical_intent(
+            question,
+            catalog,
+            provider_factory=provider_factory,
+            scope_choice=scope_choice,
+            base_interpret=interpret,
+        )
+        if bounded is not None:
+            return bounded
     available = scopes(catalog)
     a = anchors(question, available, catalog["papers"])
     if scope_choice is not None:

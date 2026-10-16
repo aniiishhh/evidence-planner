@@ -1,0 +1,157 @@
+{
+  "status": "complete",
+  "protocol": "bounded-and-difference-queries-v1",
+  "model_sha256": "328fcb4246c6b34d9f3335d2d74014bec11cc36dc1e83f09097d90826f8e8646",
+  "evaluation_sha256": "56015a9fc2b3a7d9bcd96dfd90c0b55176eab066378d5648d27d51a2f26eec60",
+  "sql_checks": 1040,
+  "requests": 192,
+  "strata": [
+    {
+      "dataset": "automatic",
+      "queries": 48,
+      "chosen": {
+        "P02": 33,
+        "P04": 15
+      },
+      "fastest": {
+        "P02": 35,
+        "P04": 13
+      },
+      "regret_p50": 1.0,
+      "regret_p95": 1.0,
+      "within_10_percent": 48,
+      "chosen_execution_ms": 1.9444948993623257,
+      "planning_ms": 3.198748454451561,
+      "fixed_execution_ms": {
+        "P01": 4.112958442419767,
+        "P02": 2.431659959256649,
+        "P03": 3.3103767782449722,
+        "P04": 2.4542040191590786
+      }
+    },
+    {
+      "dataset": "controlled",
+      "queries": 48,
+      "chosen": {
+        "P04": 32,
+        "P02": 16
+      },
+      "fastest": {
+        "P04": 32,
+        "P02": 16
+      },
+      "regret_p50": 1.0,
+      "regret_p95": 1.0,
+      "within_10_percent": 48,
+      "chosen_execution_ms": 100.41853785514832,
+      "planning_ms": 7.353705819696188,
+      "fixed_execution_ms": {
+        "P01": 664.4468321464956,
+        "P02": 395.2733692713082,
+        "P03": 306.5175861120224,
+        "P04": 164.48991699144244
+      }
+    },
+    {
+      "dataset": "fixture",
+      "queries": 48,
+      "chosen": {
+        "P02": 30,
+        "P04": 18
+      },
+      "fastest": {
+        "P02": 31,
+        "P04": 17
+      },
+      "regret_p50": 1.0,
+      "regret_p95": 1.0,
+      "within_10_percent": 48,
+      "chosen_execution_ms": 1.7982488498091698,
+      "planning_ms": 2.9861237853765488,
+      "fixed_execution_ms": {
+        "P01": 2.913252916187048,
+        "P02": 2.054874785244465,
+        "P03": 2.509959042072296,
+        "P04": 2.0287521183490753
+      }
+    },
+    {
+      "dataset": "source_shaped",
+      "queries": 48,
+      "chosen": {
+        "P04": 36,
+        "P02": 12
+      },
+      "fastest": {
+        "P04": 36,
+        "P02": 12
+      },
+      "regret_p50": 1.0,
+      "regret_p95": 1.0,
+      "within_10_percent": 48,
+      "chosen_execution_ms": 7.332044187933207,
+      "planning_ms": 4.774711560457945,
+      "fixed_execution_ms": {
+        "P01": 32.8719993121922,
+        "P02": 20.84904257208109,
+        "P03": 18.179744947701693,
+        "P04": 9.877087082713842
+      }
+    }
+  ],
+  "calibration_requests": 192,
+  "calibration_sql_checks": 852,
+  "total_sql_checks": 1892,
+  "prediction": {
+    "candidates": 768,
+    "zero_estimates": 48,
+    "median_absolute_ms": 0.037172679950555676,
+    "p95_absolute_ms": 1.28182680259318,
+    "nonzero_qerror_p50": 1.735062572821568,
+    "nonzero_qerror_p95": 7.978144120168393
+  },
+  "statistics_sidecars": [
+    {
+      "dataset": "controlled-calibration",
+      "generation": "15fcdaacdc14f9f185b2afec8cb0a5de29dcc817cec492bd58cccb013055cc5a",
+      "build_ms": 176.86287499964237,
+      "serialized_bytes": 423192
+    },
+    {
+      "dataset": "controlled-evaluation",
+      "generation": "8bfe597e095515f57fcf88068a16baf857eaa36c3958735a7a29d0d8657936aa",
+      "build_ms": 178.02550038322806,
+      "serialized_bytes": 423142
+    },
+    {
+      "dataset": "source_shaped-calibration",
+      "generation": "c0e51e9eb3998340bb7072e926c20c5484c1f02f7a446f4ea15dbd2d75dea23c",
+      "build_ms": 366.46020831540227,
+      "serialized_bytes": 10323455
+    },
+    {
+      "dataset": "source_shaped-evaluation",
+      "generation": "b033b9b871e260ed7b1ab109385ba3e654956133bb21d53485f4506e7621f0d9",
+      "build_ms": 377.26679211482406,
+      "serialized_bytes": 10297707
+    },
+    {
+      "dataset": "automatic",
+      "generation": "36a584022c39481a461bfb163e55efe27aaecab435277dc5babccecc3273da71",
+      "build_ms": 9.38945822417736,
+      "serialized_bytes": 304674
+    },
+    {
+      "dataset": "fixture",
+      "generation": "f3b70139e3b36f84efcad36f25510da7afe4a703ede8f4c0de1ef27520c8eaf1",
+      "build_ms": 0.3992919810116291,
+      "serialized_bytes": 7088
+    },
+    {
+      "dataset": "live-mock",
+      "generation": "1415c49271f9411858b6496e63fbec1d8a04a07d09d627b6319a4e0f550ac9fe",
+      "build_ms": 182.71962506696582,
+      "serialized_bytes": 423144
+    }
+  ]
+}

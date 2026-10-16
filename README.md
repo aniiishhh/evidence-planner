@@ -27,6 +27,14 @@ uv run evidence explain '{"metric_id":"success","comparison_scope":"mock-1","fil
 
 The current canonical schema is engine-v2, with explicit raw units, conversion factors, precision and paired conflict claims. Old engine-v1 outputs are preserved; rebuild them under new paths. Generations are immutable: `build-pilot` intentionally refuses an existing output path. Existing generations can be queried directly; use `--db` with a new path to rebuild. The benchmark resumes existing deterministic generations.
 
+Thresholds, bounded top-k/aggregates, range pages and same-study differences are also available. For example, ask “Find success rates between 20 and 60 percent in the frequent-top mock study” or “What is the difference between the highest and lowest success rates in the WebArena paper?” Range results have next/previous pages. Configuration operands require one unambiguous claim unless an aggregate is explicitly requested. Arithmetic runs in code; percentage-point differences and relative changes are distinct.
+
+```sh
+uv run evidence query '{"metric_id":"success","reporting_group":"wa-main","operation":"range","bounds":{"lower":10},"page_size":10}'
+```
+
+Read-only query/explain handles can run alongside the dashboard. New analytical operators use a [separate frozen cost study](docs/results/analytical-evaluation-v1.md); unmatched generations use an explicit exact fallback. Legacy summaries/caches do not cover analytical contracts. Existing planner studies remain unchanged.
+
 Actual paper text and automatic extraction:
 
 ```sh
@@ -71,7 +79,7 @@ Open the live visual teaching dashboard:
 uv run evidence serve --warm-ann
 ```
 
-Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). **Ask a question in natural language.** Three examples are visible; category buttons and a “More example questions” list help explore additional queries. The answer appears first, followed by the operator pipeline, estimated/observed costs, work counters, score-rank distribution and source evidence. Technical dropdowns live in an optional advanced section.
+Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). **Ask a question in natural language.** Three examples are visible; category buttons and a “More example questions” list help explore additional queries. Examples collapse after a successful run. The answer and source evidence appear first; Planner and Query details tabs expose execution costs, work counters, distributions and diagnostics. Source crops precede optional record metadata. Technical dropdowns live in an optional advanced section.
 
 Simple language is parsed locally; richer wording uses a validated Voyager proposal. Numerical requests with an unclear population ask one short study question. Unsupported capability ranking is explained instead of silently dropping the condition or substituting a passage search. The current bounded interface is not a claim of arbitrary natural-language accuracy. JSON diagnostics show exactly what was executed.
 

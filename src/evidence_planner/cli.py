@@ -106,7 +106,14 @@ def main():
                 result = {"populated": True, "population": execution.model_dump()}
             result["population_wall_ms"] = (perf_counter() - population_start) * 1000
     elif args.command in ("query", "explain"):
-        q = Query.model_validate(read_json(args.query))
+        from .analytical_access import execute_analytical
+        from .analytical_contracts import AnalyticalQuery
+        from .analytical_planner import AnalyticalPlanner
+        from .readonly_store import ReadOnlyStore
+
+        payload = read_json(args.query)
+        analytical = payload.get("operation") in ("range", "difference") or payload.get("bounds") is not None
+        q = (AnalyticalQuery if analytical else Query).model_validate(payload)
         planner = runtime_planner(Path.cwd())
         if args.cost_model:
             from .planner import FEATURES
@@ -120,14 +127,21 @@ def main():
             )
         if planner.numerical is None:
             raise ValueError("Build a calibrated numerical model or supply --cost-model")
-        with Store(args.db) as store:
-            result = planner.explain(q, store=store)
-            result["planner_calibration"] = planner.calibration_provenance
+        with ReadOnlyStore(args.db) as store:
+            extension = AnalyticalPlanner.from_artifacts(Path.cwd(), {"query": store}) if analytical else None
+            result = extension.choose(store, q) if extension else planner.explain(q, store=store)
+            result["planner_calibration"] = (
+                extension.provenance if extension else planner.calibration_provenance
+            )
             if args.command == "query":
                 plan = result["selected"] if args.plan == "auto" else args.plan
-                execution = execute(store, q, plan)
-                result["execution"] = execution.model_dump()
-                result["evidence"] = [json.loads(store.get(oid)) for oid in execution.ids]
+                result["execution"] = (
+                    execute_analytical(store, q, plan) if analytical else execute(store, q, plan).model_dump()
+                )
+                result["evidence"] = [
+                    json.loads(store.get(oid))
+                    for oid in (result["execution"]["ids"] or result["execution"].get("witness_ids", []))
+                ]
     elif args.command == "translate":
         from .language import translate
 
