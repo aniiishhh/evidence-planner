@@ -16,7 +16,7 @@ This is the executable logical design used by the five-paper planning fixture. [
 
 All five papers have selected evidence. The populated fixture has 39 observations, 29 method configurations, eight source-local evaluation contexts, five metric definitions and one unresolved source conflict. The fixture is real-source data, not synthetic. The planned 50K generator must populate the same entity relationships and truth/unknown/conflict fields.
 
-**Production correction identified during review:** preserve this v0 fixture as a source-local reference, but separate a reporting group from verified experimental comparison scope in M1. Externally reported baseline claims and a paper's own runs cannot inherit equivalence from sharing an `evaluation_context` reporting row. Neither the fixture's table count nor its current entity boundaries are frozen production requirements. See [plan-review.md](../plan-review.md).
+**Production correction identified during review:** preserve this v0 fixture as a source-local reference, but separate a reporting group from verified experimental comparison scope in M1. Externally reported baseline claims and a paper's own runs cannot inherit equivalence from sharing an `evaluation_context` reporting row. Neither the fixture's table count nor its current entity boundaries are frozen production requirements. See [plan-review.md](../design/plan-review.md).
 
 ## Example: why this exceeds a small score table
 

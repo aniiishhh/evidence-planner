@@ -1,12 +1,14 @@
 # Plan review and reference commitments
 
-Review date: October 14, 2026. Implementation is active; see [current status](implementation-status.md) for executed checks and measured development results. No new architecture-blocking question remains. This is a review of the current design, fixture/schema and roadmap; it does not certify unimplemented components or measured performance.
+> **Historical design record.** This file preserves planning decisions and earlier checkpoint statements. For current behavior, results and remaining work, start with [the handoff](../AGENT_HANDOFF.md) and [implementation status](../implementation-status.md). Do not treat old “next step” text as a new instruction.
+
+Review date: October 14, 2026. Implementation is active; see [current status](../implementation-status.md) for executed checks and measured development results. No new architecture-blocking question remains. This is a review of the current design, fixture/schema and roadmap; it does not certify unimplemented components or measured performance.
 
 ## Goal, sources and scope
 
 Build a useful completeness-aware research-evidence query engine for a database implementations class. One implementer; no assumed deadline. Keep roughly 100 real papers, 50K realistic mock observations, RocksDB, FAISS, several relevant execution methods, measured cost estimation and reproducible evaluation.
 
-Reviewed the [master design](master-plan.md), [implementation roadmap](implementation-roadmap.md), [method/cost contract](pilot/query-methods-and-costs.md), [schema](pilot/schema.md), [SQL schema](../schemas/pilot.sql) and existing reference-checker behavior. Earlier PDF reviews are recorded in [research notes](research-notes.md). The M0 reference is useful development data but does not prove automatic extraction quality or production-engine behavior.
+Reviewed the [master design](master-plan.md), [implementation roadmap](implementation-roadmap.md), [method/cost contract](../pilot/query-methods-and-costs.md), [schema](../pilot/schema.md), [SQL schema](../../schemas/pilot.sql) and existing reference-checker behavior. Earlier PDF reviews are recorded in [research notes](research-notes.md). The M0 reference is useful development data but does not prove automatic extraction quality or production-engine behavior.
 
 Out of initial scope: model training, arbitrary diagram-to-graph reconstruction, distributed execution, a new general-purpose database optimizer and universal semantic completeness. Preserve all twelve candidate physical plan families as staged applicability/measurement tasks; do not demand that every plan be useful for every query.
 

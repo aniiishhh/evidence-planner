@@ -3,7 +3,7 @@
 **Snapshot:** October 16, 2026, America/Phoenix.  
 **Owner and implementer:** Anish.  
 **Workspace:** `/Users/anishk/Documents/ASU Class Files/CSE510/Group Project`.  
-**Implementation baseline:** Git commits `61e696c` and `48cb601`, immediately before this documentation handoff.
+**Implementation baseline:** Git commits `61e696c` and `48cb601`; handoff commit `59bd6b6`. The subsequent cleanup reorganizes documentation and removes temporary files without changing measured engine behavior.
 
 > **Read this distinction first:** the database research prototype, its current evaluations and delivery materials are finished. The broader goal of reliably answering ordinary research questions across paper text, tables and charts is **not fully achieved**. Do not interpret a completed milestone/checklist/agent goal as proof that general paper answering works. The latest progress discussion with Anish explicitly clarified this.
 
@@ -33,7 +33,7 @@ The original sources are:
 
 - [Original two-page proposal](../Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf), titled *Completeness-Aware Query Processing for Research Tables and Charts*. Preserve the original PDF; implementation changes are recorded separately.
 - [Background ChatGPT Q&A](</Users/anishk/Downloads/Explain CSE 510 Proposal.pdf>), 51 pages. This exists outside the repository and must be transferred separately if the next agent runs elsewhere.
-- [Master design](master-plan.md), [research notes](research-notes.md), [plan critique](plan-review.md), [query-method/cost specification](pilot/query-methods-and-costs.md), and [logical schema](pilot/schema.md).
+- [Master design](design/master-plan.md), [research notes](design/research-notes.md), [plan critique](design/plan-review.md), [query-method/cost specification](pilot/query-methods-and-costs.md), and [logical schema](pilot/schema.md).
 
 The proposal supplied the completeness-aware focus, typed evidence comparisons, real PDFs, RocksDB/FAISS and evaluation direction. The Q&A expanded storage/search distinctions, synthetic-data rationale and candidate execution methods. Its example values/timings are explanatory examples, **not project measurements**.
 
@@ -68,7 +68,7 @@ Recommended reading order:
 4. [Replay/rebuild guide](replay-and-rebuild.md), [demo](demo.md), and the relevant code modules.
 5. Original proposal, Q&A, master plan and historical research/development reports for rationale.
 
-**Stale-document warning:** [project-context.md](project-context.md), [next-implementation.md](next-implementation.md), and sections of the original research notes/plan critique retain early checkpoint statements. Examples include 32 automatic claims, 31 tests, unrun inference, pending UI preferences, and instructions to continue an old active goal. Those are historical snapshots. Current figures are 1,720 automatic observations and 131 tests at the last code-delivery check. The UI preferences were answered. Do not restart ingestion or repeat completed studies because an old note says they are pending.
+**Historical-document warning:** the superseded `docs/project-context.md` and `docs/next-implementation.md` checkpoints were removed during cleanup; their useful guidance is consolidated here and their originals remain in Git history. The old design/review/research records now live under [design/](design/README.md), explicitly marked historical. Their statements about 32 claims, 31 tests, pending UI preferences or unrun inference are not current instructions. Use 1,720 automatic observations and the recorded 131-test delivery result; do not restart completed studies because an old plan says they are pending.
 
 The latest status conversation is also more qualified than the delivery checklist: **the prototype is delivered; the full reliable evidence-assistant vision is unfinished**.
 
@@ -431,7 +431,7 @@ node --check src/evidence_planner/web/app.js
 
 The final prediction runners resume compatible complete reports; read [replay/rebuild instructions](replay-and-rebuild.md) before invoking them. Do not run them merely to confirm a documented result again. The final source-QA runner needs the local server catalog even when resuming.
 
-Large PDFs, extracted data, generated datasets, indexes, inference caches and raw artifacts are mostly **Git-ignored**. The workspace has them; a bare clone does not. Preserve the local data directories and `artifacts/`, or reconstruct them from pinned manifests/caches. `delivery-manifest.json` records saved-input/code/document hashes; it is not a backup archive. This handoff update refreshes that manifest's inventory, without changing benchmark measurements.
+Large PDFs, extracted data, generated datasets, indexes, inference caches and raw artifacts are mostly **Git-ignored**. The workspace has them; a bare clone does not. Preserve the local data directories and `artifacts/`, or reconstruct them from pinned manifests/caches. `delivery-manifest.json` records saved-input/code/document hashes; it is not a backup archive. Documentation/cleanup updates refresh that manifest's inventory, without changing benchmark measurements. See [the cleanup record](cleanup.md) for removed files and relocated historical inputs.
 
 ## 11. Source-specific caveats
 

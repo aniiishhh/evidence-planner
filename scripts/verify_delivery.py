@@ -54,6 +54,9 @@ def files(root):
         for key in ('source_document','crop'):
             if source.get(key):
                 add(source[key])
+    for path in Path('data/benchmarks').rglob('*'):
+        if path.is_file():
+            add(path)
     for path in Path('data/qa/source-qa-v1').rglob('*.json'):
         add(path)
     for path in Path('docs/results').glob('*.json'):

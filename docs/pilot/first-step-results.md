@@ -30,7 +30,7 @@ These are related browser-agent papers with useful overlap and deliberate negati
 
 ## Findings that changed the design
 
-**Version identity matters.** During inspection, WebArena v1 had a different headline result than v4, and the early version of the SteP identifier was titled HeaP. The selected corpus uses the verified final versions above; early downloads are retained only under `tmp/pilot/version-audit`. Paper IDs without versions are insufficient evidence identifiers.
+**Version identity matters.** During inspection, WebArena v1 had a different headline result than v4, and the early version of the SteP identifier was titled HeaP. The selected corpus uses the verified final versions above; early downloads are retained only under `artifacts/development-history/paper-version-audit`. Paper IDs without versions are insufficient evidence identifiers.
 
 **Benchmark names alone are insufficient.** SteP Table 1 and setup describe 804 WebArena tasks; AgentOccam describes 812 and evaluator corrections. Equalizing their benchmark names would erase relevant experimental differences. The fixture's rejection guard catches the known task-count mismatch and retains unknown task-set/evaluator IDs. Agent-E is evaluated on WebVoyager and must not enter an unqualified WebArena ranking.
 

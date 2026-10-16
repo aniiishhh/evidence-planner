@@ -1,8 +1,10 @@
 # Research notes and evidence
 
+> **Historical design record.** This file preserves planning decisions and earlier checkpoint statements. For current behavior, results and remaining work, start with [the handoff](../AGENT_HANDOFF.md) and [implementation status](../implementation-status.md). Do not treat old “next step” text as a new instruction.
+
 Checked October 14, 2026. Primary sources below informed the plan. This was a design/feasibility review, not a reproduction of research-paper results.
 
-The subsequent [first-step review](pilot/first-step-results.md) selected and downloaded five pinned papers, audited a bounded set of source claims and added executable SQLite reference checks. See its source table for exact versions/pages and [the expanded methods/cost specification](pilot/query-methods-and-costs.md) for all seven relevant Q&A strategies and additional variants. Earlier statements below about unrun physical benchmarks and inference remain true; the new SQL fixture is explicitly a reference checker.
+The subsequent [first-step review](../pilot/first-step-results.md) selected and downloaded five pinned papers, audited a bounded set of source claims and added executable SQLite reference checks. See its source table for exact versions/pages and [the expanded methods/cost specification](../pilot/query-methods-and-costs.md) for all seven relevant Q&A strategies and additional variants. Earlier statements below about unrun physical benchmarks and inference remain true; the new SQL fixture is explicitly a reference checker.
 
 The [plan critique](plan-review.md) makes ChartQA evaluation and a bounded DePlot baseline explicit, documents AxCell/ACORN research roles, and records the user's agreement to independent sample review. The ChartQA repository, official DePlot model card and AxCell implementation were checked for inputs/runtime assumptions. These remain planned experiments; no new extraction, inference or planner run occurred during the critique.
 

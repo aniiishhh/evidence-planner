@@ -1,6 +1,8 @@
 # Implementation roadmap
 
-Updated October 16, 2026. Current delivery: [final report](final-report.md) and [status](implementation-status.md). Historical milestone exit targets below remain design context; unsupported methods and negative source-quality results are explicit in the delivered scope. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. Implementation now spans M1–M8 prototypes. [Implementation status](implementation-status.md) and [development measurements](results/development-checkpoint.json) identify executed work; prototypes do not automatically satisfy every milestone exit check.
+> **Historical design record.** This file preserves planning decisions and earlier checkpoint statements. For current behavior, results and remaining work, start with [the handoff](../AGENT_HANDOFF.md) and [implementation status](../implementation-status.md). Do not treat old “next step” text as a new instruction.
+
+Updated October 16, 2026. Current delivery: [final report](../final-report.md) and [status](../implementation-status.md). Historical milestone exit targets below remain design context; unsupported methods and negative source-quality results are explicit in the delivered scope. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. Implementation now spans M1–M8 prototypes. [Implementation status](../implementation-status.md) and [development measurements](../results/development-checkpoint.json) identify executed work; prototypes do not automatically satisfy every milestone exit check.
 
 ## Overall approach
 
@@ -31,7 +33,7 @@ The dependency graph allows M4 planner/access-path work on fixture/generated rec
 
 ## M0 — What already exists
 
-Deliverables are the [first-step report](pilot/first-step-results.md), [schema draft](pilot/schema.md), [query-method/cost specification](pilot/query-methods-and-costs.md), five version-pinned PDFs, a 39-claim fixture, and 18 query examples. Fourteen SQL reference queries and three rejection/abstention guards pass. One semantic retrieval contract is pending.
+Deliverables are the [first-step report](../pilot/first-step-results.md), [schema draft](../pilot/schema.md), [query-method/cost specification](../pilot/query-methods-and-costs.md), five version-pinned PDFs, a 39-claim fixture, and 18 query examples. Fourteen SQL reference queries and three rejection/abstention guards pass. One semantic retrieval contract is pending.
 
 This milestone does not establish automated extraction quality, vector retrieval quality, RocksDB/FAISS correctness, model quality, or planner performance. These remain explicit work below.
 
@@ -160,7 +162,7 @@ This milestone does not establish automated extraction quality, vector retrieval
 **Work**
 
 1. Build generation-specific statistics: counts, selected joint frequencies, posting sizes, value histograms, vector/list statistics, distinct configurations, join fan-out and cache regimes. Charge query-specific statistics work to planning.
-2. Fit the small empirical operation models defined in [the cost specification](pilot/query-methods-and-costs.md): scans, intersections, batched/locality-sensitive fetches, vectors, joins, top-k and uncached semantic decisions. Measure model requests separately from local execution.
+2. Fit the small empirical operation models defined in [the cost specification](../pilot/query-methods-and-costs.md): scans, intersections, batched/locality-sensitive fetches, vectors, joins, top-k and uncached semantic decisions. Measure model requests separately from local execution.
 3. Split calibration and test queries/templates/seeds. Fit interpretable nonnegative/piecewise estimates before considering a learned optimizer. Treat missing calibration as unavailable, not invented milliseconds.
 4. Enumerate only valid plans, estimate their work/latency and resource needs, select the cheapest estimated candidate, and retain an explanation of rejected alternatives.
 5. Measure prediction error, cardinality error, p50/p95 time, planning overhead and regret against the fastest measured valid plan. Compare with fixed plans and a simple selectivity-rule planner. Report practical ties/noise and bad cases.
@@ -220,7 +222,7 @@ The [plan critique](plan-review.md) provides the reference-use matrix, priority 
 
 ## Immediate next milestone
 
-M1/M2 and the numerical/hybrid/vector/reuse/analytical implementations and studies are executed. The 60 source-QA questions are frozen, and geometric source recovery and the simpler dashboard are live. Contextual configuration-to-text links and their frozen predicate policy are published. Next finish source reference annotations and held-out answers, then the end-to-end baselines. Preserve completed v1 evaluation evidence; estimation improvements need fresh confirmation. Finish the method applicability matrix, clean rebuild orchestration and the final report using [the wrap-up checklist](final-delivery-checklist.md). Optional user review does not block these stages. See [implementation status](implementation-status.md), [analytical results](results/analytical-evaluation-v1.md), [reuse results](results/reuse-evaluation-v1.md), [vector results](results/vector-evaluation-v1.md) and the [route audit](results/routing-audit-v1.md).
+M1/M2 and the numerical/hybrid/vector/reuse/analytical implementations and studies are executed. The 60 source-QA questions are frozen, and geometric source recovery and the simpler dashboard are live. Contextual configuration-to-text links and their frozen predicate policy are published. Next finish source reference annotations and held-out answers, then the end-to-end baselines. Preserve completed v1 evaluation evidence; estimation improvements need fresh confirmation. Finish the method applicability matrix, clean rebuild orchestration and the final report using [the wrap-up checklist](../final-delivery-checklist.md). Optional user review does not block these stages. See [implementation status](../implementation-status.md), [analytical results](../results/analytical-evaluation-v1.md), [reuse results](../results/reuse-evaluation-v1.md), [vector results](../results/vector-evaluation-v1.md) and the [route audit](../results/routing-audit-v1.md).
 
 ## Documentation checked for this plan
 
@@ -230,4 +232,4 @@ M1/M2 and the numerical/hybrid/vector/reuse/analytical implementations and studi
 - [ASU LLM API](https://docs.rc.asu.edu/ai/api): provider interface. The existing [research notes](research-notes.md) document the catalog inspection and its limitations.
 - [ChartQA data](https://github.com/vis-nlp/ChartQA), [DePlot model card](https://huggingface.co/google/deplot), and [AxCell implementation](https://github.com/paperswithcode/axcell): checked for dataset inputs, chart-to-table baseline availability and runtime differences during the plan critique.
 
-The [master design](master-plan.md), [physical methods/cost specification](pilot/query-methods-and-costs.md) and [source fixture report](pilot/first-step-results.md) provide the detailed existing contracts. This roadmap is the authoritative milestone sequence going forward.
+The [master design](master-plan.md), [physical methods/cost specification](../pilot/query-methods-and-costs.md) and [source fixture report](../pilot/first-step-results.md) provide the detailed existing contracts. This roadmap is the authoritative milestone sequence going forward.

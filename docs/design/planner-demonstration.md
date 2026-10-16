@@ -1,5 +1,7 @@
 # Planner demonstration protocol
 
+> **Historical design record.** This file preserves planning decisions and earlier checkpoint statements. For current behavior, results and remaining work, start with [the handoff](../AGENT_HANDOFF.md) and [implementation status](../implementation-status.md). Do not treat old “next step” text as a new instruction.
+
 User direction, October 14, 2026: an observable, sophisticated planner is central to project success. Purposefully select papers and construct controlled mock workloads that exercise meaningful execution alternatives. Retain the agreed scope. Manual review is optional and must not block implementation or experiments.
 
 ## What the planner must demonstrate

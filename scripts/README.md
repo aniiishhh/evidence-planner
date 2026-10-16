@@ -1,0 +1,53 @@
+# Script entry points
+
+Run from the repository root with `.venv/bin/python scripts/<name>.py` or `uv run python scripts/<name>.py`. The dashboard itself is `uv run evidence serve --warm-ann`.
+
+A script not imported by the server can still be necessary for reproducibility. Frozen experiment entry points stay at their existing paths. Do not run every script to “refresh” the project; most ingestion/inference/evaluation work is already complete.
+
+## Ordinary verification and saved-result summaries
+
+| Entry point | Purpose |
+| --- | --- |
+| `verify_delivery.py` | Check saved-input hashes and runtime model compatibility; no inference. `--write-manifest` deliberately refreshes the local delivery inventory after changes. |
+| `verify_source_references.py`, `verify_source_answers.py` | Check source-bound annotation files and arithmetic, not new accuracy predictions |
+| `verify_rebuild.py` | Fresh isolated physical rebuild from saved canonical data/embeddings; no inference |
+| `summarize_source_qa.py`, `summarize_scientific_charts.py` | Read saved final predictions and publish source reviews |
+| `summarize_evaluation.py`, `audit_routes.py` | Summarize the numerical/hybrid study and route distributions |
+| `validate_pilot.py`, `audit_datasets.py`, `verify_automatic_hybrid.py` | Reference/record/execution checks; distinct from independent source accuracy |
+
+## Corpus and source pipeline
+
+- Collect/convert/embed: `collect_corpus.py`, `extract_corpus.py`, `embed_corpus.py`.
+- Source-shaped mock build/embeddings: `build_realistic.py`, `embed_mock.py`.
+- Source linking: `link_corpus.py`, `link_configuration_text.py`.
+- Difficult-table recovery: `ground_source_tables.py`, `interpret_grounded_tables.py`, `recover_geometric_tables.py`, `validate_grounded_layouts.py`, `publish_geometric_tables.py`.
+- Figure/source-QA inventory and freeze: `inventory_figures.py`, `source_qa_inventory.py`, `freeze_source_qa.py`.
+
+These can download, perform actual Voyager inference or publish new data. Preserve versions, caches and rejection ledgers. Review arguments and the relevant report before running them.
+
+## Frozen physical experiments
+
+| Family | Entry points |
+| --- | --- |
+| Numerical/hybrid | `freeze_workloads.py`, `evaluate_planner.py`, `evaluate_reopened.py`, `evaluate_adaptive.py` |
+| Vectors | `freeze_vector_workloads.py`, `evaluate_vectors.py` |
+| Numerical reuse | `freeze_reuse_workloads.py`, `evaluate_reuse.py` |
+| Analytical extension | `evaluate_analytical.py` |
+| Source composition | `calibrate_source_tables.py` (development calibration only) |
+| Plots | `plot_evaluation.py`, `plot_vectors.py`, `plot_reuse.py` |
+
+Exact reproduction commands/settings are in [the result reports](../docs/results/README.md). Completed checkpoints resume only with matching bindings. Changed code/data/models require preserved/versioned experiments, not overwriting the original evidence.
+
+## Source answering and chart experiments
+
+- Final: `evaluate_source_qa.py`, `evaluate_scientific_charts.py`.
+- Development: `source_qa_development.py`, `scientific_chart_experiment.py`.
+- ChartQA auxiliary: `chart_experiment.py`; its original selection input now lives at `data/benchmarks/chartqa/selection-source.json`, outside disposable `tmp/`.
+
+Final question sets have already been inspected. They are useful regression cases, not untouched new confirmation data after tuning. Final source-QA replay needs the local server catalog. Keep chart/PyTorch work in its isolated runner to avoid importing FAISS's runtime into that process.
+
+## Earlier pilot/development utilities
+
+`build_pilot_fixture.py`, `build_automatic_pilot.py`, `extract_pilot.py`, `embed_pilot.py`, `link_pilot_tables.py`, `label_pilot_predicates.py`, `evaluate_extraction.py`, `benchmark_planner.py`, `benchmark_hybrid.py`, `benchmark_vectors.py`, `benchmark_reuse.py`, and `smoke_voyager.py` preserve development/rebuild capabilities. Their original results are not current source-quality evidence. The obsolete `report_progress.py` was removed because it regenerated a hard-coded early status from outdated pilot inputs.
+
+Do not delete ignored data or older generation directories based on filename age alone. Models, frozen workloads, failure records and source provenance can still depend on them.

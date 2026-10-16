@@ -19,7 +19,7 @@ def dataset():
     manifest = root / "manifest.json"
     if manifest.exists():
         return json.loads(manifest.read_text())
-    source = json.loads(Path("tmp/chartqa-source.json").read_text())
+    source = json.loads(Path("data/benchmarks/chartqa/selection-source.json").read_text())
     revision = source["revision"]
     selected = []
     seen = set()

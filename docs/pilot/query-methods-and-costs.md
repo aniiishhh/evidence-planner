@@ -37,7 +37,7 @@ Classify a configuration once per predicate/evidence/model policy and reuse that
 
 ### Legality before cost
 
-An observation's source reporting group is not automatically a verified comparison scope. Preserve baseline origin, task-set/evaluator identity, aggregation and required controls before selecting P03/P04 or building P11/P12. Source-local descriptive queries must remain explicitly scoped; unknown controls and duplicate source claims cannot silently become one pooled experiment. See the [plan review](../plan-review.md).
+An observation's source reporting group is not automatically a verified comparison scope. Preserve baseline origin, task-set/evaluator identity, aggregation and required controls before selecting P03/P04 or building P11/P12. Source-local descriptive queries must remain explicitly scoped; unknown controls and duplicate source claims cannot silently become one pooled experiment. See the [plan review](../design/plan-review.md).
 
 Pure numerical maximum/average/count queries cannot use semantic top-k as a candidate restriction. P07/P08 do not enter an exact query merely because their measured recall is high. P10 cannot answer an unrestricted AVG by stopping after k matches. P11/P12 are ineligible when stale or when residual filters are not covered.
 

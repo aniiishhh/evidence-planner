@@ -1,10 +1,19 @@
 # Evidence Planner
 
-A CSE 510 research-evidence engine built around measured plan choices over RocksDB and FAISS. One cost-based planner and a visual teaching dashboard cover numerical ranking/aggregation, exact/approximate vector search, hybrid semantic semijoins, and versioned summaries/caches. All 100 collected papers have been parsed and 18,153 actual text chunks embedded; automatic structured measurement linking remains a separate, smaller subset.
+CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard. The workspace contains 100 parsed papers, 18,153 genuine text embeddings, 1,720 structured observations from 51 papers, and connected 50K mock datasets.
 
-The current research-prototype delivery is complete. Start with the [final report](docs/final-report.md), [five-minute demo](docs/demo.md), and [replay/rebuild guide](docs/replay-and-rebuild.md). The planner has measured crossovers; final source QA remains weak (15/40 text-only, 13/40 structured), with failures preserved. See [implementation status](docs/implementation-status.md) for scope and limits.
+**Status:** the database prototype and current evaluations are delivered. Broad paper/chart answering remains incomplete: final target recovery was 15/40 for text RAG and 13/40 for structured dispatch. See the reports for denominators, refusals and limitations.
 
-For an incoming agent, start with the [project handoff](docs/AGENT_HANDOFF.md): user guidance, proposal references, decision rationale, failed approaches, current limits and continuation priorities.
+## Start here
+
+| Need | Read |
+| --- | --- |
+| Continue as another agent | [Project handoff](docs/AGENT_HANDOFF.md) |
+| Understand current capabilities | [Implementation status](docs/implementation-status.md) |
+| Read results and limitations | [Final report](docs/final-report.md) |
+| Present the project | [Five-minute demo](docs/demo.md) |
+| Restore data, replay or rebuild | [Replay/rebuild guide](docs/replay-and-rebuild.md) |
+| Find a document or script | [Documentation](docs/README.md) · [Scripts](scripts/README.md) |
 
 ## Run locally
 
@@ -12,112 +21,25 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv sync --locked --all-extras
-uv run pytest -q
-uv run python scripts/validate_pilot.py
-```
-
-The existing `.env` supplies Voyager credentials. Credentials, model-response caches, model files, large PDFs and generated indexes are excluded from Git. The five development PDFs and six bounded ChartQA development images are versioned.
-
-Build or reproduce the numerical planner demonstration:
-
-```sh
-uv run python scripts/benchmark_planner.py
-uv run evidence build-pilot
-uv run evidence query '{"metric_id":"success","reporting_group":"wa-main","k":3}'
-uv run evidence explain '{"metric_id":"success","comparison_scope":"mock-1","filters":{"modality":"vision"},"k":10}' --db data/indexes/mock-v2-911
-```
-
-The current canonical schema is engine-v2, with explicit raw units, conversion factors, precision and paired conflict claims. Old engine-v1 outputs are preserved; rebuild them under new paths. Generations are immutable: `build-pilot` intentionally refuses an existing output path. Existing generations can be queried directly; use `--db` with a new path to rebuild. The benchmark resumes existing deterministic generations.
-
-Thresholds, bounded top-k/aggregates, range pages and same-study differences are also available. For example, ask “Find success rates between 20 and 60 percent in the frequent-top mock study” or “What is the difference between the highest and lowest success rates in the WebArena paper?” Range results have next/previous pages. Configuration operands require one unambiguous claim unless an aggregate is explicitly requested. Arithmetic runs in code; percentage-point differences and relative changes are distinct.
-
-```sh
-uv run evidence query '{"metric_id":"success","reporting_group":"wa-main","operation":"range","bounds":{"lower":10},"page_size":10}'
-```
-
-Read-only query/explain handles can run alongside the dashboard. New analytical operators use a [separate frozen cost study](docs/results/analytical-evaluation-v1.md); unmatched generations use an explicit exact fallback. Legacy summaries/caches do not cover analytical contracts. Existing planner studies remain unchanged.
-
-Actual paper text and automatic extraction:
-
-```sh
-uv run python scripts/smoke_voyager.py
-uv run python scripts/extract_pilot.py
-uv run python scripts/evaluate_extraction.py
-uv run python scripts/link_pilot_tables.py
-uv run python scripts/build_automatic_pilot.py
-uv run python scripts/embed_pilot.py
-uv run evidence search 'Which agents delegate subtasks to a browser executor?'
-uv run evidence ask 'How does Agent-E divide work between planner and executor?' --paper 2407.13032v1
-```
-
-The automatic database path is recorded in `artifacts/automatic-pilot.json`; pass that path through `--db` to query its reporting groups. It is separate from the manually transcribed development fixture. Unsupported units, structural issues and uncertain model roles are retained in extraction reports rather than silently repaired using reference answers.
-
-Development execution/quality experiments (preserved separately from frozen evaluations):
-
-```sh
-uv run python scripts/benchmark_vectors.py
-uv run python scripts/benchmark_vectors.py --corpus
-uv run python scripts/benchmark_hybrid.py
-uv run python scripts/benchmark_reuse.py
-uv run python scripts/label_pilot_predicates.py
-uv run python scripts/chart_experiment.py
-```
-
-The chart comparison loads the pinned DePlot revision from `data/benchmarks/deplot-model.json`, downloading weights if absent. The six ChartQA inputs and references are pinned in `data/benchmarks/chartqa/manifest.json`. Source crops are generated by the preceding pilot extraction command. Completed frozen studies have their own commands, protocols and results: [numerical/hybrid evaluation](docs/results/planner-evaluation-v1.md), [vector evaluation](docs/results/vector-evaluation-v1.md), [reuse/maintenance evaluation](docs/results/reuse-evaluation-v1.md) and [routing audit](docs/results/routing-audit-v1.md). Do not overwrite their completed evidence by retuning against held-out results.
-
-Expand and parse the pinned 100-paper collection:
-
-```sh
-uv run python scripts/collect_corpus.py
-uv run python scripts/extract_corpus.py
-uv run python scripts/embed_corpus.py
-```
-
-The collector resumes downloads, verifies PDF files, pins versioned URLs and SHA-256 hashes, and records exclusions. It spaces arXiv requests by at least three seconds. The converter resumes complete per-paper runs. Corpus embedding uses bounded concurrent batches, checksummed caches and atomic publication; interrupted runs preserve successful batches. The current full-corpus generation is recorded in `artifacts/semantic-corpus.json` and is reused by default by search, ask and the dashboard.
-
-Open the live visual teaching dashboard:
-
-```sh
 uv run evidence serve --warm-ann
 ```
 
-Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). **Ask a question in natural language.** Three examples are visible; category buttons and a “More example questions” list help explore additional queries. Examples collapse after a successful run. The answer and source evidence appear first; Planner and Query details tabs expose execution costs, work counters, distributions and diagnostics. Source crops precede optional record metadata. Technical dropdowns live in an optional advanced section.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What is the best success rate reported in the WebArena paper?” or “Which website is Agent-E least successful on?” No table number is required.
 
-Simple language is parsed locally; richer wording uses a validated Voyager proposal. Numerical requests with an unclear population ask one short study question. Unsupported capability ranking is explained instead of silently dropping the condition or substituting a passage search. Paper-level numerical questions also resolve source tables automatically: “What is the best success rate reported in the WebArena paper?” and “Which website is Agent-E least successful on?” need no table number. A stronger Voyager translator supplies a validated source-local query, then C01/C02/C03 composition chooses actual RocksDB access. The current bounded interface is not a claim of arbitrary natural-language accuracy. JSON diagnostics show exactly what was executed.
+The current workspace already has its data and calibrated artifacts. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
 
-You can explicitly ask for the automatic extraction, for example “From the automatic extraction of SteP, which 3 agents using hierarchical planning have the highest success rate?” A unique matching source group is resolved directly; ambiguous groups get a short source choice. The [published method links](docs/results/configuration-method-links-v1.md) use checked source sentences for named configurations, preserving unknowns and avoiding reporter-to-baseline inheritance. Method evidence stays collapsed beside record details. This is auditable model interpretation, not established semantic truth.
+## Project layout
 
-`GET /api/catalog` describes generations and contracts. `POST /api/interpret` accepts `question` and an optional `scope_choice`, returning a validated typed request or clarification. `POST /api/table-run` executes source-local projection, ranking or differences; `POST /api/run` executes a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager. Interpretation and embedding can perform inference, with credentials kept server-side and costs separated from planner/executor timings. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
+| Directory | Purpose |
+| --- | --- |
+| `src/evidence_planner/` | Runtime, planner/operators, source processing and web interface |
+| `tests/` | Code and contract checks; last full delivery run: 131 passing tests |
+| `scripts/` | Documented ingestion, experiment and verification entry points |
+| `data/` | [Pinned inputs, scoring references and local generated/indexed data](data/README.md) |
+| `artifacts/` | Local measured runs, calibrated models and preserved failure records; Git-ignored |
+| `docs/` | Current handoff, reports, operating instructions and indexed design history |
+| `Proposal/` | Original proposal PDF |
 
-Completed numerical results can populate a generation/policy-bound query cache after execution. Saving time is shown separately and included in request time. Repeats can select P12 or keep a cheaper index; changed query policies/generations cannot inherit stale entries. API `cache_result: false` disables new population, while existing entries remain cost-based candidates. Whole-query semantic/hybrid caching is unsupported. CLI automatic planning uses the same verified models; explicit numerical cost overrides are labeled.
+The application implements twelve physical plan families plus bounded analytical and source-composition extensions. Choices use eligibility and measured costs; routes are not artificially rotated. Exact execution over stored claims does not establish correct/complete PDF extraction or scientific comparability. Read the [method boundaries](docs/method-applicability.md) before extending a query.
 
-## What the measurements mean
-
-- Numerical plans are exact over stored claims under explicit source/comparison policies. A source reporting table never establishes experimental equivalence.
-- Exact FAISS results use canonical inner products over stored normalized float32 vectors, with conservative roundoff-aware stopping and stable IDs. HNSW and partially probed IVF require an approximate contract. Unquantized exhaustive IVF can satisfy an exact contract under checked conditions. Empirical mean-recall targets are calibration averages, never per-query guarantees.
-- Controlled mocks have 50,000 observations, 2,500 configurations, shared methods/models, provenance, unknown metadata and deliberate filter/score correlation. Source-shaped mocks bootstrap development source distributions and have about 20K configurations per 50K observations; behavioral rates remain explicit simulation assumptions. Genuine embeddings are reused only for identical description text.
-- Purposeful workloads demonstrate measured crossovers. They are not a random sample of all research workloads. Frozen numerical/hybrid, vector and numerical reuse studies are complete, including missed estimates, approximate-recall failures, construction costs and always-warm fixed-cache wins. Final source-QA and chart evaluations are complete, with weak outcomes and no end-to-end QA speedup established.
-- Warm local execution, live model latency, cached replay, extraction accuracy and semantic relevance are separate measurements. Read the qualifications in every report.
-- Human review is optional and never blocks execution, collection, calibration or demonstrations.
-
-Raw experimental outputs are under `artifacts/`. Durable summaries are under `docs/results/`. No speedup or extracted result is fabricated to make a plan win.
-
-Corpus source-cell linking (separate from text indexing):
-
-```sh
-uv run python scripts/link_corpus.py --inventory-only
-uv run python scripts/link_corpus.py --workers 2
-```
-
-This resumable stage classifies column roles, then grounds measurements in exact Docling cells. It preserves rejected tables/cells, explicit units, precision and uncertainty; it supports row-oriented and transposed source layouts. New source-local RocksDB generations publish only after independent SQL/plan agreement. See [source-cell linking](docs/results/source-cell-linking.md) for the current evidence and limits. It never reads the source-audited reference answers as extraction inputs.
-
-Source-quality development checks (scoring references never enter inference prompts):
-
-```sh
-uv run python scripts/verify_source_references.py
-uv run python scripts/verify_source_answers.py
-uv run python scripts/scientific_chart_experiment.py
-uv run python scripts/source_qa_development.py
-```
-
-[Source references](docs/results/source-answer-references-v1.md) cover all sixty frozen questions. The [scientific-chart development results](docs/results/scientific-chart-development-v2.md) retain weak outcomes and stage-specific errors. These development runners cannot launch final evaluation predictions. The separate frozen final runners and saved-result replay are documented in [the delivery guide](docs/replay-and-rebuild.md).
+For code changes, run appropriate tests and `uv run ruff check src tests scripts`. Existing studies are frozen: preserve their inputs, measurements and model/hash bindings. Use the [script guide](scripts/README.md) instead of launching every historical benchmark again.
