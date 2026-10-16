@@ -1,0 +1,40 @@
+{
+  "implementation": {
+    "scripts/evaluate_reuse.py": "2d60c3ea3e868631de195cb7382ec829ac7733889648e8472a55f4e0f0694431",
+    "scripts/evaluate_planner.py": "54006fdafac5d4e8a6b85df286a8bf68cfba33f21f71380f7e14e5fa82d9c864",
+    "src/evidence_planner/reuse.py": "fcce1ebb564c38bfdbe9dbf1661892767e7ad7ca95b1a04216b4a1122cc6d719",
+    "src/evidence_planner/reuse_planner.py": "ebfd4c3065af4d62684d173c8aa693c39e8c067d29756903db3e891f4e4c229a",
+    "src/evidence_planner/engine.py": "1e84eec8b45f91d02189e042b52a81f018a673e81b4270abd1aa8e3366dc64c5",
+    "src/evidence_planner/planner.py": "6d100eedc0ad05080a3c43314cbd3953c83fd8514eb70a450da2e0e44401759f",
+    "src/evidence_planner/executor.py": "313b6663f88a61958496f5253c8f7b9913e94fe782a51c859be42a8375248f03",
+    "src/evidence_planner/models.py": "07018fa8863ced373899f647bf434caa312a83ebb5c4148016c2ee288c321c4d",
+    "src/evidence_planner/storage.py": "2817d07c80208e650d3e74036fde1787ad4a74c6df3606c75633c25695ee77f1",
+    "src/evidence_planner/evaluation.py": "62833127eab1113e1146002332c0f8f4148c618f0781797febaa7e2747961bc9",
+    "src/evidence_planner/hybrid.py": "aa600be019605e3cb77fd4505a116a172acdc0cc0cdcbafb25f3d7927b3fea30"
+  },
+  "protocol_sha256": "80981b82a909a86b99c4804fe321cd1be679dae2478c4459220b537e9d34ce22",
+  "workloads_sha256": "910685bd5057bcc59c6d384321f0b590f996499e7c230d0844bd9820a894425f",
+  "base_model_sha256": "2681fdd1f0e182724ab8e04aed5fdcda46ec0b57798dbe0a526c0c9fef54bb5b",
+  "calibration_sha256": {
+    "artifacts/evaluation/reuse-v1/calibration/controlled-10000.json": "b4efa6bc807883b6852b44930a0f9b81e9b85ea7a97c29e427c458fbfd675697",
+    "artifacts/evaluation/reuse-v1/calibration/controlled-50000.json": "40d274ac2e063fe835284976ed4eb8fb8c2384d0798902e90faa44e2fdf87b20",
+    "artifacts/evaluation/reuse-v1/calibration/source_shaped-10000.json": "c2bf97f4737d730ee72388f456d2e0e6635ca37d47b891cb1530fe0e54a49509",
+    "artifacts/evaluation/reuse-v1/calibration/source_shaped-50000.json": "6b3da375c6852e73ebadc0620fc70225a4c6a5d5ecbea63a71445453be95ab46"
+  },
+  "feature_names": [
+    "setup",
+    "payload_bytes"
+  ],
+  "coefficients": {
+    "P11": [
+      0.0,
+      5.509395184151997e-05
+    ],
+    "P12": [
+      0.03409496592621672,
+      1.0167990473525654e-05
+    ]
+  },
+  "samples": 528,
+  "model_sha256": "2097baaea09d831620d0bf186620105e8fe7e3cc104b73c33afc1d975dbdc21c"
+}
