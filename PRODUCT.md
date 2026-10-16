@@ -36,3 +36,7 @@ No additional visual reference constraints were requested. Avoid an opaque wall 
 ## Accessibility & Inclusion
 
 Keyboard-operable native controls, readable contrast, visible focus, meaningful labels, accessible tables, non-color status indicators, reduced motion and responsive layouts. No additional accommodations were requested.
+
+## Natural question scope
+
+Users do not need table/figure numbers or extraction IDs. Resolve ordinary paper- or method-level questions from titles, captions, metrics and configuration fields; expose the source location with the answer. Ask about a benchmark or metric only when the question is genuinely ambiguous. Explicit table/figure references remain optional constraints, chiefly useful for reproducible evaluation.

@@ -7,6 +7,7 @@ remain server-side. Bind to loopback and accept only same-origin requests.
 import hashlib
 import json
 import math
+import re
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from time import perf_counter
@@ -179,6 +180,11 @@ class EmbeddingRequest(Contract):
     question: str = Field(min_length=1, max_length=4000)
 
 
+class SourceTableRunRequest(Contract):
+    query: dict
+    all_plans: bool = True
+
+
 class ExperimentAPI:
     def __init__(
         self,
@@ -191,6 +197,7 @@ class ExperimentAPI:
         predicates=None,
         provider_factory=None,
         method_links=None,
+        source_tables=None,
     ):
         self.stores, self.model, self.root = stores, model, Path(root).resolve()
         self.planner = planner or UnifiedPlanner(numerical=model)
@@ -198,12 +205,29 @@ class ExperimentAPI:
         self.vectors, self.predicates = vectors, predicates or {}
         self.provider_factory = provider_factory
         self.method_links = method_links or {}
+        self.source_tables = source_tables
         self._catalog = None
 
     def interpret(self, request):
         from .provider import Voyager
 
         request = InterpretRequest.model_validate(request)
+        needs_method_evidence = bool(re.search(
+            r"\b(?:cite|architecture|hierarchical|composable|relabeling)\b|\b(?:source|method) evidence\b|\boutcome.memory\b",
+            request.question, re.I,
+        ))
+        if self.source_tables and request.scope_choice is None and not needs_method_evidence:
+            from .source_table_runtime import interpret_table
+
+            table = interpret_table(
+                request.question,
+                self.catalog(),
+                self.source_tables,
+                self.root,
+                self.provider_factory or Voyager,
+            )
+            if table is not None:
+                return table
         result = interpret(
             request.question,
             self.catalog(),
@@ -215,6 +239,65 @@ class ExperimentAPI:
             numeric = query.numerical if isinstance(query, HybridQuery) else query
             self.stores[result["request"]["dataset"]].validate(numeric)
         return result
+
+    def table_run(self, request):
+        from .source_table_contracts import SourceTableQuery
+
+        if self.source_tables is None:
+            raise ValueError("Source table composition is unavailable")
+        start = perf_counter()
+        request = SourceTableRunRequest.model_validate(request)
+        query = SourceTableQuery.model_validate(request.query)
+        report = self.source_tables.run(self.stores["automatic"], query, compare=request.all_plans)
+        codes = {"column_scans": "C01", "row_probes": "C02", "rank_then_project": "C03"}
+        operators = {
+            "column_scans": ["SourceColumns", "NativeColumnScan", "LiteralRowJoin", "ProjectCells"],
+            "row_probes": ["SourceRows", "MetadataPostingProbes", "LiteralRowJoin", "ProjectCells"],
+            "rank_then_project": ["NativeTopK", "LateRowProbes", "LiteralRowJoin", "ProjectCells"],
+        }
+
+        def result(execution):
+            work = {}
+            for child in execution["child_executions"]:
+                for key, value in child["work"].items():
+                    work[key] = work.get(key, 0) + value
+            work["fetches"] = work.get("fetches", 0) + execution["outer_work"]["hydrations"]
+            work["bytes_read"] = work.get("bytes_read", 0) + execution["outer_work"]["hydrated_bytes"]
+            return dict(
+                execution,
+                plan=codes[execution["strategy"]],
+                complete=True,
+                work=work,
+                coverage_reason=execution["qualification"],
+            )
+
+        selected = result(report["execution"])
+        candidates = [
+            dict(c, plan=codes[c["strategy"]], exact=True, operators=operators[c["strategy"]])
+            for c in report["explain"]["candidates"]
+        ]
+        sources = {}
+        for row in selected["rows"]:
+            for cell in row["cells"].values():
+                for claim in cell["claims"]:
+                    raw = self.stores["automatic"].db.get(
+                        prefix("entity", "evidence") + segment(claim["evidence_id"])
+                    )
+                    if raw:
+                        sources[claim["id"]] = json.loads(raw)
+        return dict(
+            query=query.model_dump(),
+            explain=dict(report["explain"], selected=selected["plan"], candidates=candidates),
+            selected_result=selected,
+            actual={
+                selected["plan"]: selected,
+                **{codes[k]: result(v) for k, v in report["alternatives"].items()},
+            },
+            source_evidence=sources,
+            evidence=[],
+            request_ms=(perf_counter() - start) * 1000,
+            qualification=selected["qualification"],
+        )
 
     def embed(self, request):
         from .provider import Voyager
@@ -593,7 +676,7 @@ def make_handler(api):
         def do_POST(self):
             if not self.allowed():
                 return
-            if self.path not in ("/api/run", "/api/embed", "/api/interpret"):
+            if self.path not in ("/api/run", "/api/embed", "/api/interpret", "/api/table-run"):
                 self.send(404, {"error": "Route not found"})
                 return
             try:
@@ -601,7 +684,12 @@ def make_handler(api):
                 if not 0 < size <= 65536:
                     raise ValueError("Expected a JSON body of at most 64 KiB")
                 request = json.loads(self.rfile.read(size))
-                endpoint = {"/api/embed": api.embed, "/api/interpret": api.interpret, "/api/run": api.run}
+                endpoint = {
+                    "/api/embed": api.embed,
+                    "/api/interpret": api.interpret,
+                    "/api/run": api.run,
+                    "/api/table-run": api.table_run,
+                }
                 self.send(200, endpoint[self.path](request))
             except (ValueError, ValidationError, KeyError) as e:
                 self.send(400, {"error": str(e)})
@@ -656,6 +744,13 @@ def serve(port=8765, *, warm_ann=False):
             if name in stores:
                 policy.attach(stores[name])
         planner = runtime_planner(root, vectors.manifest if vectors else None)
+        from .source_table_runtime import load_source_tables
+
+        source_tables = (
+            load_source_tables(root, stores["automatic"], planner.numerical)
+            if "automatic" in stores
+            else None
+        )
         api = ExperimentAPI(
             stores,
             planner.numerical,
@@ -664,6 +759,7 @@ def serve(port=8765, *, warm_ann=False):
             vectors=vectors,
             predicates=policies,
             method_links=method_links,
+            source_tables=source_tables,
         )
         server = HTTPServer(("127.0.0.1", port), make_handler(api))
         print(f"Evidence planner: http://127.0.0.1:{port}", flush=True)

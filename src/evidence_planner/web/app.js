@@ -51,6 +51,9 @@ const names = {
   P10: "Score order first",
   P11: "Materialized summary",
   P12: "Versioned query cache",
+  C01: "Scan source columns",
+  C02: "Probe named rows",
+  C03: "Rank, then project",
 };
 const lessons = {
   P01: "Reads every observation in the scope, then applies filters and ranks or aggregates.",
@@ -65,8 +68,19 @@ const lessons = {
   P10: "Walks score order first and checks the frozen semantic condition until enough qualifying configurations are found.",
   P11: "Reads a previously populated aggregate summary, tied to this corpus generation and query policy.",
   P12: "Reads the full result of an identical query from a generation-bound cache.",
+  C01: "Reads the selected source columns and joins their literal row fields.",
+  C02: "Uses configuration postings to fetch the named rows in each source column.",
+  C03: "Ranks on one source column before fetching the other columns for the winning rows.",
 };
 const operatorHelp = {
+  SourceColumns: "Explicit paper, tables and measurements",
+  SourceRows: "Literal source configuration fields",
+  NativeColumnScan: "Cost-selected RocksDB access",
+  MetadataPostingProbes: "Configuration postings and fetches",
+  LiteralRowJoin: "Keep variants and conditions distinct",
+  ProjectCells: "Preserve units and missing values",
+  NativeTopK: "Rank within one source column",
+  LateRowProbes: "Fetch only the selected rows",
   ScopeScan: "RocksDB observations",
   PostingScan: "RocksDB metadata index",
   Fetch: "Full observation reads",
@@ -489,6 +503,8 @@ function render(r) {
     .join("");
   $("timing").innerHTML =
     `<span><strong>${ms(e.planning_ms)}</strong> planning</span><span><strong>${ms(s.elapsed_ms)}</strong> chosen execution</span><span><strong>${ms(r.hydration_ms)}</strong> evidence read</span><span><strong>${ms(r.request_ms)}</strong> server request${state.applied.compared ? " incl. alternatives" : ""}</span>`;
+  if (kind === "source_table")
+    $("timing").innerHTML = `<span><strong>${ms(e.planning_ms)}</strong> planning</span><span><strong>${ms(s.child_elapsed_ms)}</strong> access paths</span><span><strong>${ms(s.outer_elapsed_ms)}</strong> projection & join</span><span><strong>${ms(r.request_ms)}</strong> server request${state.applied.compared ? " incl. alternatives" : ""}</span>`;
   if (r.reuse?.status === "populated_after_complete_execution") {
     $("timing").innerHTML +=
       `<span><strong>${ms(r.reuse.population_ms)}</strong> save complete result</span>`;
@@ -634,6 +650,10 @@ function paperTitle(id) {
   return state.catalog.papers.find((p) => p.paper_id === id)?.title || id;
 }
 function renderEvidence(r) {
+  if (state.applied.kind === "source_table") {
+    renderSourceCells(r);
+    return;
+  }
   const semantic = state.applied.kind === "semantic";
   const n = r.evidence.length;
   $("result-count").textContent =
@@ -793,7 +813,7 @@ const examples = [
   {
     kind: "numerical",
     label: "Compare results",
-    question: "Show the 5 highest success rates in the WebArena paper.",
+    question: "What is the best success rate reported in the WebArena paper?",
   },
   {
     kind: "semantic",
@@ -806,6 +826,11 @@ const examples = [
     label: "Combine conditions",
     question:
       "In the rare-bottom mock study, which 5 vision agents using hierarchical planning have the highest success rate?",
+  },
+  {
+    kind: "numerical",
+    label: "Compare websites",
+    question: "Which website is Agent-E least successful on?",
   },
   {
     kind: "numerical",
@@ -970,6 +995,10 @@ async function runNatural(scopeChoice = null) {
       );
       return;
     }
+    if (intent.kind === "source_table") {
+      await runSourceTable(intent);
+      return;
+    }
     synchronizeControls(intent);
     state.interpretation = intent;
     busy(false);
@@ -1010,7 +1039,25 @@ function renderAnswer(r) {
     ? `You asked: “${state.applied.question}”`
     : "Structured query execution";
   let title, description;
-  if (state.applied.kind === "semantic") {
+  if (state.applied.kind === "source_table") {
+    const s = r.selected_result;
+    title = q.operation === "difference"
+      ? s.answer.arithmetic_status === "defined"
+        ? `${s.answer.decimal_value} ${unitLabel(s.answer.unit)}`
+        : "Difference is undefined"
+      : `${s.rows.length} source ${s.rows.length === 1 ? "row" : "rows"}${q.operation === "rank" && q.rank_axis === "columns" ? ` · ${s.columns.length} ranked columns` : ""}`;
+    description = "Source conditions and units are preserved. Extraction completeness is unverified.";
+    if (q.operation === "rank" && s.rows.length === 1 && s.columns.length === 1) {
+      const column = s.columns[0], row = s.rows[0];
+      const claims = row.cells[column.id].claims;
+      if (claims.length === 1) {
+        title = `${q.rank_axis === "columns" ? column.header + ": " : ""}${claims[0].raw_value} ${unitLabel(claims[0].unit)}`;
+        description = row.row.source_axes.map(a => `${a.header}: ${a.text}`).join(" · ") + ".";
+      }
+    }
+    if (s.missing_rank_rows.length || s.missing_rank_columns.length)
+      description += " Some rows or columns lack a stored ranking measurement.";
+  } else if (state.applied.kind === "semantic") {
     title = `${r.evidence.length} matching passages`;
     description =
       "Ranked by text similarity; scientific claims are unverified.";
@@ -1132,3 +1179,43 @@ for (const button of document.querySelectorAll("[data-category]"))
   });
 
 init();
+
+async function runSourceTable(intent) {
+  status("Planning source column access and row joins…");
+  try {
+    const request = {...intent.request, all_plans: $("compare").checked};
+    const result = await api("/api/table-run", request);
+    state.result = result;
+    state.applied = {dataset: "automatic", kind: "source_table", question: intent.question,
+      interpretation: intent, compared: request.all_plans,
+      group: {metric_name: "Source table columns", unit: result.selected_result.columns[0]?.unit}};
+    state.pages = [];
+    state.pageIndex = 0;
+    render(result);
+    $("example-browser").open = false;
+    $("advanced-query").open = false;
+    status(`Query complete. ${Object.keys(result.actual).length} execution paths measured.`);
+    $("answer-title").focus({preventScroll:true});
+    document.querySelector(".answer-overview").scrollIntoView({behavior:"auto",block:"start"});
+  } finally {
+    busy(false);
+  }
+}
+
+function renderSourceCells(r) {
+  const s = r.selected_result;
+  $("result-count").textContent = `${s.rows.length} ${s.rows.length === 1 ? "row" : "rows"}`;
+  $("evidence-note").textContent = s.has_more_rows ? "Showing the selected row limit. Name fewer rows to narrow the result." : "Open a value to inspect its source.";
+  $("evidence-note").hidden = false;
+  const label = (row) => row.source_axes?.length
+    ? row.source_axes.map(a => a.header === "unlabeled_source_axis" ? a.text : `${a.header}: ${a.text}`).join(" · ")
+    : row.label;
+  const value = (cell) => {
+    if (cell.status === "missing_stored_claim") return '<span class="help">Not extracted</span>';
+    return `<details><summary>${cell.claims.length === 1 ? esc(fmt(cell.claims[0].value,6)) : `${cell.claims.length} claims`}</summary>${cell.claims.map(o => {
+      const source = r.source_evidence[o.id];
+      return `<div class="help"><p>Printed: ${esc(o.raw_value)} ${esc(unitLabel(o.raw_unit))}${source?.uncertainty_raw ? ` · uncertainty ${esc(source.uncertainty_raw)}` : ""}</p>${source?.crop ? `<a href="/api/crop?dataset=automatic&id=${encodeURIComponent(o.id)}" target="_blank" rel="noopener noreferrer">View source crop ↗</a> · ` : ""}${sourceLink(o.paper_id)}</div>`;
+    }).join("")}</details>`;
+  };
+  $("evidence").innerHTML = s.rows.length ? `<div class="table-scroll"><table><caption>Stored source measurements</caption><thead><tr><th scope="col">Configuration</th>${s.columns.map(c => `<th scope="col">${esc(c.header)}<small> ${esc(unitLabel(c.unit))}</small><details><summary>Condition</summary><span class="help">${esc((c.context_axes || []).map(a => `${a.header}: ${a.text}`).join(" · ") || "No additional condition recorded" )}</span></details></th>`).join("")}</tr></thead><tbody>${s.rows.map(row => `<tr><th scope="row">${esc(label(row.row))}</th>${s.columns.map(c => `<td>${value(row.cells[c.id])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : '<p class="help">No stored rows match these conditions.</p>';
+}

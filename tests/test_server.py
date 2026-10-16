@@ -355,3 +355,18 @@ def test_runtime_reuse_requires_complete_matching_model_and_reports(tmp_path):
     path.write_text("{}")
     with pytest.raises(ValueError, match="report changed"):
         _activate_reuse_evaluation(base, tmp_path)
+
+
+def test_source_projection_does_not_silently_replace_method_evidence(monkeypatch, tmp_path):
+    import evidence_planner.server as server_module
+    import evidence_planner.source_table_runtime as table_runtime
+
+    api = ExperimentAPI({}, CostModel([0.1] * 7), tmp_path, source_tables=object())
+    api._catalog = {}
+    calls = []
+    monkeypatch.setattr(server_module, 'interpret', lambda *args, **kwargs: {'kind':'clarify','clarification':'Method evidence is required.'})
+    monkeypatch.setattr(table_runtime, 'interpret_table', lambda *args, **kwargs: calls.append(True) or {'kind':'source_table'})
+    out = api.interpret({'question':'Among configurations explicitly using cross-model multi-judge relabeling, which has the highest rate? Cite the method evidence.'})
+    assert out['kind'] == 'clarify' and calls == []
+    assert api.interpret({'question':'What is the best score in DemoBench?'})['kind'] == 'source_table'
+    assert calls == [True]
