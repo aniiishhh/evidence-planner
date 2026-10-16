@@ -76,8 +76,40 @@ def scopes(catalog):
                     )
                 }
                 result[key].update(dataset=dataset, metrics=[])
-            result[key]["metrics"].append({k: group.get(k) for k in ("metric_id", "unit", "direction")})
+            result[key]["metrics"].append(
+                {k: group.get(k) for k in ("metric_id", "unit", "direction", "base_metric", "metric_name")}
+            )
     return result
+
+
+def metric_matches(spec, requested):
+    return isinstance(requested, str) and requested in (spec["metric_id"], spec.get("base_metric"))
+
+
+def resolve_metric(scope, requested):
+    exact = [m for m in scope["metrics"] if m["metric_id"] == requested]
+    matches = exact or [m for m in scope["metrics"] if metric_matches(m, requested)]
+    if len(matches) != 1:
+        raise ValueError("Choose one measurement and scale available in this study.")
+    return matches[0]
+
+
+def validate_unit_request(question, measurement):
+    if measurement["unit"] == "source_scale_unresolved" and re.search(
+        r"%|\bpercent(?:age)?s?\b|\bratio\b", question, re.I
+    ):
+        raise ValueError(
+            "This source's measurement scale is unresolved. Ask for its printed values, or choose a study with explicit units."
+        )
+    if measurement["unit"] in ("tokens_per_step", "tokens_per_action") and re.search(
+        r"\btotal\s+(?:observation\s+)?tokens?\b", question, re.I
+    ):
+        raise ValueError(
+            "This study reports tokens per step or action; it does not establish total token consumption."
+        )
+    denominator = re.search(r"\btokens?\s*(?:per|/)\s*(step|action)s?\b", question, re.I)
+    if denominator and measurement["unit"] != "tokens_per_" + denominator[1].lower():
+        raise ValueError("The requested token denominator does not match this source's measurement unit.")
 
 
 def hierarchical_condition(question):
@@ -112,7 +144,7 @@ def scope_choices(available, metric=None, *, hybrid=False, policies=None):
             + (" (automatically linked)" if s["dataset"] == "automatic" else ""),
         }
         for key, s in available.items()
-        if (not metric or metric in {m["metric_id"] for m in s["metrics"]})
+        if (not metric or any(metric_matches(m, metric) for m in s["metrics"]))
         and (s["dataset"] != "mock" or s["scope_type"] == "comparison")
         and (not hybrid or s["dataset"] in (policies or {}))
     ]
@@ -327,6 +359,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
         if (not a.get("scope_key") or key == a["scope_key"])
         and (a.get("scope_key") or not a.get("paper_id") or scope.get("paper_id") == a["paper_id"])
     }
+    if a.get("scope_key") and a.get("metric_id") and (a.get("direction") or a.get("operation")):
+        validate_unit_request(question, resolve_metric(available[a["scope_key"]], a["metric_id"]))
     proposal = literal_intent(question, a, available)
     if (
         (proposal is None or proposal.kind != "semantic")
@@ -506,7 +540,14 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
             "The language proposal added a capability condition you did not request. Please rephrase."
         )
     if a.get("metric_id") and proposal.metric_id != a["metric_id"]:
-        raise ValueError("The language proposal changed the requested measurement. Please rephrase.")
+        compatible = {
+            m["metric_id"]
+            for s in available.values()
+            for m in s["metrics"]
+            if metric_matches(m, a["metric_id"])
+        }
+        if proposal.metric_id not in compatible:
+            raise ValueError("The language proposal changed the requested measurement. Please rephrase.")
     if a.get("operation") and proposal.operation != a["operation"]:
         raise ValueError("The language proposal changed the requested operation. Please rephrase.")
     for field in ("modality", "agent_kind"):
@@ -535,8 +576,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
     scope = available[key]
     if key not in candidates:
         raise ValueError("The language proposal changed the paper named in the question.")
-    if proposal.metric_id not in {m["metric_id"] for m in scope["metrics"]}:
-        raise ValueError("This measurement is not available in that study.")
+    measurement = resolve_metric(scope, proposal.metric_id)
+    validate_unit_request(question, measurement)
     if (
         set(proposal.filters) - {"modality", "agent_kind"}
         or any(v not in {"vision", "text"} for f, v in proposal.filters.items() if f == "modality")
@@ -551,7 +592,7 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None):
     if "agent_kind" not in a and filters["agent_kind"] != "machine":
         raise ValueError("The language proposal changed the default machine-claim population.")
     numeric = Query(
-        metric_id=proposal.metric_id,
+        metric_id=measurement["metric_id"],
         **{
             "comparison_scope"
             if proposal.scope_type == "comparison"

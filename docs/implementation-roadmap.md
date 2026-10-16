@@ -18,7 +18,7 @@ The [planner demonstration protocol](planner-demonstration.md) makes a sophistic
 | --- | --- | --- | --- |
 | M0. Planning fixture | Five papers, schema draft, queries and independent references | None | Complete, with documented annotation limitations |
 | M1. Reproducible foundation | Installable stack, verified endpoints, frozen query/data contracts | M0 | Runtime/API checks and explicit normalization/conflict contracts pass |
-| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | 100 papers parsed; 1,357 source-cell claims published; method/context coverage ongoing |
+| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | 100 papers parsed; 1,720 automatic claims published, including six-region PDF-word recovery; method/text links and source accuracy pending |
 | M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Six-question ChartQA and two scientific-chart comparisons run; broader audit pending |
 | M4. Durable storage and numerical execution | RocksDB indexes, exact numerical plans and early planner/crossover prototype | M1 contracts; M0/generated records initially, M2 records as available | Working, tested, measured crossovers and adaptive fallback |
 | M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Exact/ANN/vector, hybrid and RAG prototypes running |

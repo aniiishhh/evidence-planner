@@ -278,6 +278,8 @@ class ExperimentAPI:
                 metric_record = json.loads(store.db[prefix("entity", "metric") + segment(metric)])
                 groups[-1]["unit"] = metric_record.get("normalized_unit", metric_record.get("unit"))
                 groups[-1]["direction"] = metric_record.get("direction", "higher")
+                groups[-1]["metric_name"] = metric_record.get("name", metric)
+                groups[-1]["base_metric"] = metric_record.get("base_metric", metric)
             # Two extracted regions on the same page can have the same header.
             # Region IDs are explicitly extraction indices, never invented paper labels.
             labels = {}
@@ -477,7 +479,10 @@ class ExperimentAPI:
         path = (self.root / evidence["crop"]).resolve()
         if not path.is_relative_to(self.root / "data/extracted") or path.suffix != ".png":
             raise ValueError("Invalid evidence crop location")
-        return path.read_bytes()
+        raw = path.read_bytes()
+        if evidence.get("crop_sha256") and hashlib.sha256(raw).hexdigest() != evidence["crop_sha256"]:
+            raise ValueError("Source crop changed after publication")
+        return raw
 
 
 def make_handler(api):

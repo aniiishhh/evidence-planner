@@ -15,6 +15,12 @@ const fmt = (n, digits = 2) =>
     : "—";
 const ms = (n) =>
   Number.isFinite(n) ? `${fmt(n, n < 1 ? 3 : 2)} ms` : "Uncalibrated";
+const unitLabel = (unit) =>
+  ({
+    source_scale_unresolved: "printed scale",
+    tokens_per_step: "tokens / step",
+    tokens_per_action: "tokens / action",
+  })[unit] || unit;
 const option = (value, label) =>
   `<option value="${esc(value)}">${esc(label)}</option>`;
 const state = {
@@ -186,7 +192,7 @@ function metricOptions() {
     .map((g) =>
       option(
         g.metric_id,
-        `${g.metric_id.replaceAll("-", " ")}${g.unit ? ` (${g.unit})` : ""}`,
+        `${g.metric_name || g.metric_id.replaceAll("-", " ")}${g.unit && g.unit !== "source_scale_unresolved" ? ` (${unitLabel(g.unit)})` : ""}`,
       ),
     )
     .join("");
@@ -638,7 +644,7 @@ function renderEvidence(r) {
       const crop = s.crop
         ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
         : null;
-      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)} · page ${esc(s.page ?? "unknown")}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(o.unit)}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || "No configuration description is stored.")}</p><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}${sourceLink(o.paper_id)}</div></details>`;
+      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)} · page ${esc(s.page ?? "unknown")}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}${sourceLink(o.paper_id)}</div></details>`;
     })
     .join("");
 }
@@ -929,6 +935,13 @@ async function runNatural(scopeChoice = null) {
 }
 function evidenceName(item) {
   const c = item.configuration;
+  const methods = (c.source_axes || []).filter((a) => a.role === "method");
+  const variant = (c.source_axes || []).find((a) => a.role === "configuration");
+  if (methods.length)
+    return (
+      methods.map((a) => a.text).join("; ") +
+      (variant ? ` · ${variant.header}: ${variant.text}` : "")
+    );
   return (
     c.name ||
     c.method_name ||
@@ -956,17 +969,20 @@ function renderAnswer(r) {
       min: "Minimum",
       max: "Maximum",
     }[q.aggregate];
-    title = `${label}: ${fmt(r.selected_result.value, 6)}${q.aggregate === "count" ? " claims" : " " + (state.applied.group.unit || "")}`;
+    title = `${label}: ${fmt(r.selected_result.value, 6)}${q.aggregate === "count" ? " claims" : " " + unitLabel(state.applied.group.unit || "")}`;
     description = `Calculated over stored qualifying claims in ${state.applied.group.scope_label || state.applied.group.title || state.applied.group.scope_id}.`;
   } else if (r.evidence.length) {
     const first = r.evidence[0];
-    title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${first.observation.unit}`;
+    title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${unitLabel(first.observation.unit)}`;
     description = `${q.direction === "higher" ? "Highest" : "Lowest"} qualifying stored value. ${state.applied.kind === "hybrid" && r.query.distinct_configurations ? "One result per configuration. " : "Repeated runs may share a configuration. "}${state.applied.dataset === "mock" ? "Synthetic study data." : "Within-source ranking; cross-paper comparability is unverified."}`;
   } else {
     title = "No matching claims found";
     description =
       "Try a broader condition or a different study. Unknown semantic labels remain excluded.";
   }
+  if (state.applied.group?.unit === "source_scale_unresolved")
+    description +=
+      " The source scale is unresolved; no percentage conversion was applied.";
   $("answer-title").textContent = title;
   $("answer-description").textContent = description;
   const i = state.applied.interpretation;

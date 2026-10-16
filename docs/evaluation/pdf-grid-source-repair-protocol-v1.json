@@ -1,0 +1,51 @@
+{
+  "schema": "pdf-grid-source-repair-protocol-v1",
+  "status": "development-frozen-before-evaluation-source-use",
+  "protocols": [
+    "pdf-ruled-word-grid-v1",
+    "pdf-grid-semantic-roles-v3",
+    "pdf-grid-publication-v1"
+  ],
+  "implementation_sha256": {
+    "src/evidence_planner/geometric_tables.py": "dbaf4418eb07ba5b41cdeeebd88509e721f06b25dd033a794c8cceea64d18fdc",
+    "src/evidence_planner/grid_roles.py": "689be3c617ab5490e91273c13611a1b0a55f7ea5f7de9183f458063e423f247c",
+    "src/evidence_planner/grid_publication.py": "d1aeed0f0ea5f231c11db40cd473dba2310c5d13d4dd42991a8995859d719930",
+    "src/evidence_planner/pdf_tokens.py": "46461560927756e205ca99ebdcf0c71b2c7d2a57a12ce38d184094bd098aa3b0",
+    "src/evidence_planner/corpus_linking.py": "d6d4630c0a49f8a00d39d2fdbe06ef842caed0caf7c4ac0a53623e52a06f1435",
+    "src/evidence_planner/provider.py": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3"
+  },
+  "role_prompt_sha256": "84a6dfa0d75920a74b3b95421071ae0b9aee4710cdc55cdad4b3c96f887ff8ea",
+  "model": "gemma4-31b-it",
+  "temperature": 0,
+  "max_tokens": 2600,
+  "gateway_addons": "off",
+  "development_cohort_sha256": "b2ad74cd4ec3318b692f8a99548ffbd2f9e7ed5039e5679874ad908e1ad48d57",
+  "allowed_inputs": [
+    "Pinned source PDF words and vector rules",
+    "Docling source table locator and caption",
+    "Printed metadata labels, result headers and section titles"
+  ],
+  "forbidden_inputs": [
+    "QA questions",
+    "Scoring categories/operations",
+    "Reference answers",
+    "Measured QA outcomes"
+  ],
+  "geometry": {
+    "numeric_columns": "strict majority of numeric rows, minimum two",
+    "x_cluster_tolerance_points": "max(3,min(12,0.022*region_width))",
+    "numeric_column_assignment_points": "max(4,min(15,0.03*region_width))",
+    "horizontal_rule_min_region_overlap": 0.7,
+    "double_rule_merge_points": 2.2,
+    "numeric_row_min_column_fraction": 0.6,
+    "row_word_overlap_fraction": 0.35
+  },
+  "role_repairs": [
+    "Declared method fields override contradictory section-owner guesses, with original output retained",
+    "Literal human baseline identity can supply the method field",
+    "Condition owners must match one literal source method in the same table section; no reporting-paper inheritance"
+  ],
+  "units": "Explicitly supported conversions only. Preserve unresolved printed scales and composite denominators; never infer percent/ratio from magnitude.",
+  "selection": "Bounded source-only cohort; failures retained. Frozen evaluation sources must not be used to alter these rules.",
+  "qualification": "This freezes a repair method, not source correctness. Geometry, source-role interpretation, SQL execution and QA accuracy require separate evidence."
+}

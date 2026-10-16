@@ -11,6 +11,26 @@ from evidence_planner.storage import Store
 from evidence_planner.vectors import VectorStore
 
 
+def test_source_crop_must_match_its_published_hash(tmp_path):
+    import hashlib
+
+    import pytest
+
+    rows, entities = synthetic(seed=51, n=1000)
+    path = tmp_path / "data/extracted/crop.png"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"source crop bytes")
+    evidence = next(e for e in entities["evidence"] if e["id"] == rows[0].evidence_id)
+    evidence.update(crop="data/extracted/crop.png", crop_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    Store.build(tmp_path / "rocks", rows, entities)
+    with Store(tmp_path / "rocks") as store:
+        api = ExperimentAPI({"mock": store}, CostModel([0.1] * 7), tmp_path)
+        assert api.crop("mock", rows[0].id) == b"source crop bytes"
+        path.write_bytes(b"changed after publication")
+        with pytest.raises(ValueError, match="crop changed"):
+            api.crop("mock", rows[0].id)
+
+
 def test_live_api_executes_and_rejects_invalid_requests(tmp_path):
     rows, entities = synthetic(seed=51, n=1000)
     entities["reporting_group"][0].update(

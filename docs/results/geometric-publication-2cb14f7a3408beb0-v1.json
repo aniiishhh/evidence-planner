@@ -1,0 +1,98 @@
+{
+  "publication_protocol": "pdf-grid-publication-v1",
+  "index": "data/indexes/automatic-corpus-2cb14f7a3408beb0",
+  "base_dataset": "data/generated/automatic-corpus-9826002d259265a5.json",
+  "dataset": "data/generated/automatic-corpus-2cb14f7a3408beb0.json",
+  "dataset_sha256": "2cb14f7a3408beb0",
+  "dataset_file_sha256": "a5c11a29910bb3a33859bebfd95f5393d6e3f48ff6fb52a6d882d192da43992d",
+  "observations": 1720,
+  "papers_with_claims": 51,
+  "reporting_groups": 349,
+  "metrics": {
+    "success__source_scale_unresolved": 65,
+    "success": 1242,
+    "calls": 24,
+    "failure_rate": 24,
+    "tokens__tokens_per_step": 42,
+    "latency": 60,
+    "accuracy": 166,
+    "score": 58,
+    "actions": 26,
+    "tokens": 13
+  },
+  "sql_plan_checks": 18025,
+  "new_observations": 363,
+  "replaced_observations": 0,
+  "source_report": "artifacts/geometric-grid-development.json",
+  "source_report_sha256": "29ebccb63d258178595bb0b8bb1faa4c91cf8e43214875f767b9c32d2bbb9668",
+  "verification_code": {
+    "src/evidence_planner/grid_publication.py": "d1aeed0f0ea5f231c11db40cd473dba2310c5d13d4dd42991a8995859d719930",
+    "src/evidence_planner/geometric_tables.py": "dbaf4418eb07ba5b41cdeeebd88509e721f06b25dd033a794c8cceea64d18fdc",
+    "src/evidence_planner/grid_roles.py": "689be3c617ab5490e91273c13611a1b0a55f7ea5f7de9183f458063e423f247c",
+    "src/evidence_planner/pdf_tokens.py": "46461560927756e205ca99ebdcf0c71b2c7d2a57a12ce38d184094bd098aa3b0",
+    "src/evidence_planner/models.py": "07018fa8863ced373899f647bf434caa312a83ebb5c4148016c2ee288c321c4d",
+    "src/evidence_planner/executor.py": "313b6663f88a61958496f5253c8f7b9913e94fe782a51c859be42a8375248f03",
+    "src/evidence_planner/storage.py": "2817d07c80208e650d3e74036fde1787ad4a74c6df3606c75633c25695ee77f1",
+    "src/evidence_planner/readonly_store.py": "824633dd2ee327ce1ff737c15f936765191893b68fe90e46a864bfac4f66307a"
+  },
+  "source_results": [
+    {
+      "paper_id": "2307.13854v4",
+      "table_index": 3,
+      "observations": 24,
+      "refused": [],
+      "metrics": {
+        "success__source_scale_unresolved": 24
+      }
+    },
+    {
+      "paper_id": "2310.03720v4",
+      "table_index": 1,
+      "observations": 9,
+      "refused": [],
+      "metrics": {
+        "success__source_scale_unresolved": 9
+      }
+    },
+    {
+      "paper_id": "2401.13649v2",
+      "table_index": 2,
+      "observations": 80,
+      "refused": [],
+      "metrics": {
+        "success": 80
+      }
+    },
+    {
+      "paper_id": "2401.13919v4",
+      "table_index": 0,
+      "observations": 112,
+      "refused": [],
+      "metrics": {
+        "success": 112
+      }
+    },
+    {
+      "paper_id": "2407.13032v1",
+      "table_index": 2,
+      "observations": 96,
+      "refused": [],
+      "metrics": {
+        "success__source_scale_unresolved": 32,
+        "failure_rate": 24,
+        "latency": 16,
+        "calls": 24
+      }
+    },
+    {
+      "paper_id": "2410.13825v2",
+      "table_index": 3,
+      "observations": 42,
+      "refused": [],
+      "metrics": {
+        "tokens__tokens_per_step": 42
+      }
+    }
+  ],
+  "qualification": "Automatically interpreted source claims. Printed unresolved scales and composite units remain distinct. Reporting groups are not verified comparison scopes; row/configuration roles and source truth remain separate from exact execution checks."
+}

@@ -28,6 +28,40 @@ def no_model(**kwargs):
     raise AssertionError("Simple supported language should not need inference")
 
 
+def test_base_metric_alias_keeps_the_stored_scale_in_the_executable_query():
+    from evidence_planner.natural import resolve_metric, scope_choices, scopes
+
+    c = catalog()
+    c["datasets"]["fixture"]["groups"][0].update(
+        metric_id="success__source_scale_unresolved",
+        base_metric="success",
+        unit="source_scale_unresolved",
+        metric_name="Success rate (printed scale)",
+    )
+    out = interpret("Show the 3 highest success rates in the WebArena paper.", c, provider_factory=no_model)
+    assert out["request"]["query"]["metric_id"] == "success__source_scale_unresolved"
+    available = scopes(c)
+    assert any(q["id"] == "fixture:reporting:wa-main" for q in scope_choices(available, "success"))
+    spec = available["fixture:reporting:wa-main"]
+    with pytest.raises(ValueError, match="measurement and scale"):
+        resolve_metric(spec, None)
+    spec["metrics"].append({"metric_id": "success__ratio", "base_metric": "success", "unit": "ratio"})
+    with pytest.raises(ValueError, match="measurement and scale"):
+        resolve_metric(spec, "success")
+
+
+def test_explicit_percentage_cannot_be_imposed_on_a_source_with_unknown_scale():
+    c = catalog()
+    c["datasets"]["fixture"]["groups"][0].update(
+        metric_id="success__source_scale_unresolved", base_metric="success", unit="source_scale_unresolved"
+    )
+
+    with pytest.raises(ValueError, match="scale is unresolved"):
+        interpret(
+            "Show the 3 highest success percentages in the WebArena paper.", c, provider_factory=no_model
+        )
+
+
 def test_natural_examples_compile_without_canned_query_lookup():
     c = catalog()
     numeric = interpret(
