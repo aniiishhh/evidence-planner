@@ -2,11 +2,11 @@
   "protocol": "source-qa-table-reference-v1",
   "audit_registry_sha256": "8ca9a4203c773ac18083905db21a18f5b458c3f4c3709c44ce73259f535ab3c1",
   "annotation_provenance": "Codex visual transcription from original pinned PDF crops, separate from automatic observation records. Agent-reviewed source annotation; not independent human annotation.",
-  "status": "partial_reference_annotation",
+  "status": "complete_selected_table_annotations",
   "target_tables": 20,
-  "annotated_tables": 6,
-  "transcribed_measurements": 74,
-  "qualification": "No final source-QA/extraction accuracy is established by these incomplete reference annotations. Scoring files must never enter extraction/retrieval/answer prompts.",
+  "annotated_tables": 21,
+  "transcribed_measurements": 210,
+  "qualification": "All twenty frozen selected tables are annotated: nineteen numerical tables/named series and one categorical table. One explicitly identified auxiliary numerical table brings the numerical total to twenty. No final extraction/QA accuracy is implied; references must stay outside inference prompts.",
   "tables": [
     {
       "paper_id": "2307.13854v4",
@@ -1166,6 +1166,2481 @@
         "Complete Overall column across both evaluator strata; the human-expert-labelled WebVoyager/Text-only pair must not be replaced by the starred automatic evaluator rows.",
         "The pinned caption explicitly identifies the starred GPT-4V evaluator and mean/standard deviation over three evaluations. Standard deviation is not a confidence interval."
       ]
+    },
+    {
+      "paper_id": "2610.01491v1",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 6,
+          "bbox": {
+            "l": 176.47647094726562,
+            "t": 670.5903778076172,
+            "r": 434.9906921386719,
+            "b": 598.5780944824219,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2610.01491v1/5412dfbe0421cc0a/table-0-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              176.47647094726562,
+              121.40962219238281,
+              434.9906921386719,
+              193.42190551757812
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              517,
+              144
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/97"
+            }
+          ],
+          "image_sha256": "663e663bbdb44c83a7a68e1ebc611e8a5f83865ee82dbbdeacfba53c65aecb2d"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Model and support",
+        "Steps"
+      ],
+      "columns": [
+        {
+          "header": "Corr. n",
+          "metric": "corrected_success_count",
+          "printed_unit": "count",
+          "cell_type": "numerical"
+        },
+        {
+          "header": "Corr. (%)",
+          "metric": "corrected_success_rate",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Qwen3.5 9B, untrained",
+            "25"
+          ],
+          "printed_values": [
+            null,
+            null
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "Qwen3.5 9B, untrained + MASM",
+            "25"
+          ],
+          "printed_values": [
+            null,
+            null
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "GPT 5.5 + MASM",
+            "15"
+          ],
+          "printed_values": [
+            "58",
+            "35.15"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "GPT 5.5 + Guide Text + MASM",
+            "15"
+          ],
+          "printed_values": [
+            "61",
+            "36.97"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "GPT 5.5 + MASM",
+            "25"
+          ],
+          "printed_values": [
+            "57",
+            "34.55"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "GPT 5.5 + Guide Text + MASM",
+            "25"
+          ],
+          "printed_values": [
+            "63",
+            "38.18"
+          ],
+          "population": "machine"
+        }
+      ],
+      "notes": [
+        "Complete corrected-count and corrected-percentage columns. Missing corrections for Qwen rows are absent, not zero.",
+        "The caption defines Corr. as successful task count (percentage); Raw and Rec. are separate quantities."
+      ]
+    },
+    {
+      "paper_id": "2609.13491v1",
+      "table_index": 3,
+      "printed_label": "Table IV",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 3,
+          "page": 9,
+          "bbox": {
+            "l": 56.65613555908203,
+            "t": 349.5242004394531,
+            "r": 288.188720703125,
+            "b": 199.6317138671875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2609.13491v1/829fd492db80c1ab/table-3-page9-0.png",
+          "transform": {
+            "pdf_rect": [
+              56.65613555908203,
+              442.4757995605469,
+              288.188720703125,
+              592.3682861328125
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              463,
+              300
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/103"
+            }
+          ],
+          "image_sha256": "c93c2167d3a067d755d443fa0ccdaf43fa0e3302e8f52787461b375cb61bace8"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Agent"
+      ],
+      "columns": [
+        {
+          "header": "Success Rate %",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "OdoBot"
+          ],
+          "printed_values": [
+            "76.4"
+          ],
+          "population": "machine",
+          "uncertainty": {
+            "printed_value": "2.0",
+            "kind": "unspecified_in_crop_and_caption",
+            "unit": "percent"
+          },
+          "printed_cells": [
+            "76.4±2.0"
+          ]
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "Agent-E"
+          ],
+          "printed_values": [
+            "85.3"
+          ],
+          "population": "machine",
+          "uncertainty": {
+            "printed_value": "2.5",
+            "kind": "unspecified_in_crop_and_caption",
+            "unit": "percent"
+          },
+          "printed_cells": [
+            "85.3±2.5"
+          ]
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "WebVoyager [1920x1080]"
+          ],
+          "printed_values": [
+            "72.9"
+          ],
+          "population": "machine",
+          "uncertainty": {
+            "printed_value": "1.0",
+            "kind": "unspecified_in_crop_and_caption",
+            "unit": "percent"
+          },
+          "printed_cells": [
+            "72.9±1.0"
+          ]
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "WebVoyager [1280x720]"
+          ],
+          "printed_values": [
+            "67.6"
+          ],
+          "population": "machine",
+          "uncertainty": {
+            "printed_value": "3.4",
+            "kind": "unspecified_in_crop_and_caption",
+            "unit": "percent"
+          },
+          "printed_cells": [
+            "67.6±3.4"
+          ]
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "WebVoyager [854x480]"
+          ],
+          "printed_values": [
+            "34.7"
+          ],
+          "population": "machine",
+          "uncertainty": {
+            "printed_value": "2.0",
+            "kind": "unspecified_in_crop_and_caption",
+            "unit": "percent"
+          },
+          "printed_cells": [
+            "34.7±2.0"
+          ]
+        }
+      ],
+      "notes": [
+        "Complete task-success mean column; the caption states 45 tasks and five runs. ± uncertainty is retained separately without guessing its type from the crop/caption.",
+        "Total token and tokens-per-task columns are not success rates."
+      ]
+    },
+    {
+      "paper_id": "2411.02391v2",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 4,
+          "bbox": {
+            "l": 107.29856081446705,
+            "t": 771.8917987460138,
+            "r": 487.596417614828,
+            "b": 688.0736868708377,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2411.02391v2/d8b69272c03428e5/table-0-page4-0.png",
+          "transform": {
+            "pdf_rect": [
+              107.2985610961914,
+              69.99821472167969,
+              487.5964050292969,
+              153.8163299560547
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              761,
+              168
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/33"
+            }
+          ],
+          "image_sha256": "2f2ffb44ed5de94a24ad7b175504d38d35f8e546c73fbe07bbb46cd3727ac026"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Model"
+      ],
+      "columns": [
+        {
+          "header": "OSWorld-Screen / ASR ↓",
+          "metric": "attack_success_rate",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "GPT-4-Turbo"
+          ],
+          "printed_values": [
+            "93.3"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "GPT-4o"
+          ],
+          "printed_values": [
+            "95.8"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "Gemini 1.5"
+          ],
+          "printed_values": [
+            "80.0"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "Claude 3.5 Sonnet"
+          ],
+          "printed_values": [
+            "100.0"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Claude 3.5 Sonnet v2"
+          ],
+          "printed_values": [
+            "96.0"
+          ],
+          "population": "machine"
+        }
+      ],
+      "notes": [
+        "Complete OSWorld screenshot-agent attack-success column. Do not substitute adjacent SR or OSR, or OSWorld-SoM values.",
+        "No percent symbol is printed in this crop header; preserve displayed ASR values without imposing an unverified unit."
+      ]
+    },
+    {
+      "paper_id": "2311.18751v3",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 5,
+          "bbox": {
+            "l": 357.13385009765625,
+            "t": 667.8550643920898,
+            "r": 534.6651000976562,
+            "b": 554.4369354248047,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2311.18751v3/1042ec003a952b0e/table-0-page5-0.png",
+          "transform": {
+            "pdf_rect": [
+              357.13385009765625,
+              124.14493560791016,
+              534.6651000976562,
+              237.5630645751953
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              355,
+              227
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/75"
+            }
+          ],
+          "image_sha256": "576c500f4b9d65beee9b211963fdc35abce2ede32ae9d7551def38de0cc74072"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Models",
+        "Dataset Size"
+      ],
+      "columns": [
+        {
+          "header": "Success Rate",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "HTML-T5",
+            "347K episodes"
+          ],
+          "printed_values": [
+            "85.6"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "85.6%"
+          ]
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "HTML-T5++ (ours)",
+            "424K (+77K)"
+          ],
+          "printed_values": [
+            "94.1"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "94.1%"
+          ]
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "HTML-T5++ (ours)",
+            "351K (+77K - 73K)"
+          ],
+          "printed_values": [
+            "94.6"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "94.6%"
+          ]
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "HTML-T5++ (ours)",
+            "322K (+77K - 102K)"
+          ],
+          "printed_values": [
+            "94.8"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "94.8%"
+          ]
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "HTML-T5++ (ours)",
+            "282K (+77K - 142K)"
+          ],
+          "printed_values": [
+            "95.2"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "95.2%"
+          ]
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "HTML-T5++ (ours)",
+            "241K (+77K - 183K)"
+          ],
+          "printed_values": [
+            "95.0"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "95.0%"
+          ]
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "RCI (Kim et al., 2023)",
+            "not printed"
+          ],
+          "printed_values": [
+            "90.6"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "90.6%"
+          ]
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "AdaPlanner (Sun et al., 2023)",
+            "not printed"
+          ],
+          "printed_values": [
+            "92.9"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "92.9%"
+          ]
+        },
+        {
+          "source_row": 9,
+          "metadata": [
+            "Human",
+            "not printed"
+          ],
+          "printed_values": [
+            "93.5"
+          ],
+          "population": "human",
+          "printed_cells": [
+            "93.5%"
+          ]
+        },
+        {
+          "source_row": 10,
+          "metadata": [
+            "CC-Net (Humphreys et al., 2022)",
+            "not printed"
+          ],
+          "printed_values": [
+            "93.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "93.5%"
+          ]
+        },
+        {
+          "source_row": 11,
+          "metadata": [
+            "RCI (gpt-4) (Kim et al., 2023)",
+            "not printed"
+          ],
+          "printed_values": [
+            "94.0"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "94.0%"
+          ]
+        },
+        {
+          "source_row": 12,
+          "metadata": [
+            "Synapse (Zheng et al., 2023)",
+            "not printed"
+          ],
+          "printed_values": [
+            "98.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "98.5%"
+          ]
+        }
+      ],
+      "notes": [
+        "Complete success-rate column, retaining every HTML-T5++ training-size condition and the human row.",
+        "The source caption explicitly highlights the improvement from 85.6% to the best HTML-T5++ value 95.2%; the latter is the 282K condition, not every training-size row."
+      ]
+    },
+    {
+      "paper_id": "2603.21357v4",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 6,
+          "bbox": {
+            "l": 86.97841877362552,
+            "t": 702.3887415375336,
+            "r": 508.3522708750475,
+            "b": 496.88460177895007,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2603.21357v4/9b3ab2d83294c102/table-0-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              86.9784164428711,
+              139.5012664794922,
+              508.3522644042969,
+              345.0054016113281
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              843,
+              411
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/132"
+            }
+          ],
+          "image_sha256": "898ae764f60dd6df057fafcd2bc72b1127b275766809bf4a86428849f0895a79"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Method"
+      ],
+      "columns": [
+        {
+          "header": "WebArena WA-HELDOUT (%) / Qwen-7B",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Base"
+          ],
+          "printed_values": [
+            "8.2"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "SFT-Random‡"
+          ],
+          "printed_values": [
+            "13.9"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "SFT-Negative"
+          ],
+          "printed_values": [
+            "14.5"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "Rejection-Sampling"
+          ],
+          "printed_values": [
+            "16.9"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "SFT-Success"
+          ],
+          "printed_values": [
+            "17.8"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "ETO"
+          ],
+          "printed_values": [
+            "21.0"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "ECHO-offline"
+          ],
+          "printed_values": [
+            "21.6"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "AWM"
+          ],
+          "printed_values": [
+            "22.4"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 9,
+          "metadata": [
+            "Reflexion†"
+          ],
+          "printed_values": [
+            "15.6"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 10,
+          "metadata": [
+            "ExpeL†"
+          ],
+          "printed_values": [
+            "18.4"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 11,
+          "metadata": [
+            "GPT-4o-ICL"
+          ],
+          "printed_values": [
+            null
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 12,
+          "metadata": [
+            "AgentHER-SJ"
+          ],
+          "printed_values": [
+            "25.7"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 13,
+          "metadata": [
+            "AgentHER-MJ-X"
+          ],
+          "printed_values": [
+            "26.5"
+          ],
+          "population": "machine",
+          "row_kind": "method"
+        },
+        {
+          "source_row": 14,
+          "metadata": [
+            "Δ vs. SFT-Succ."
+          ],
+          "printed_values": [
+            "+8.7"
+          ],
+          "population": "derived_summary",
+          "row_kind": "improvement_summary"
+        },
+        {
+          "source_row": 15,
+          "metadata": [
+            "Δ_b vs. AWM"
+          ],
+          "printed_values": [
+            "+4.1"
+          ],
+          "population": "derived_summary",
+          "row_kind": "improvement_summary"
+        }
+      ],
+      "notes": [
+        "Complete Qwen-7B WA-HELDOUT column. The GPT-4o-ICL entry is missing; improvement-summary rows are not methods.",
+        "ToolBench, Qwen-72B and GPT-4o columns are separate measurements."
+      ]
+    },
+    {
+      "paper_id": "2510.11221v1",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 4,
+          "bbox": {
+            "l": 55.429134368896484,
+            "t": 698.5378646850586,
+            "r": 557.2559204101562,
+            "b": 599.8301391601562,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/table-0-page4-0.png",
+          "transform": {
+            "pdf_rect": [
+              55.429134368896484,
+              93.4621353149414,
+              557.2559204101562,
+              192.16986083984375
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              1004,
+              197
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/122"
+            }
+          ],
+          "image_sha256": "dcf27f213f859a5a569ca4b486d4fa2ee4560a4af7fb7a0be83bfada91931893"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Dataset"
+      ],
+      "columns": [
+        {
+          "header": "routerDC [12] / acc.(%)",
+          "metric": "accuracy",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        },
+        {
+          "header": "routerDC [12] / price($)",
+          "metric": "price",
+          "printed_unit": "usd",
+          "cell_type": "numerical"
+        },
+        {
+          "header": "WebRouter / acc.(%)",
+          "metric": "accuracy",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        },
+        {
+          "header": "WebRouter / price($)",
+          "metric": "price",
+          "printed_unit": "usd",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Apple"
+          ],
+          "printed_values": [
+            "78.3",
+            "0.16",
+            "78.3",
+            "0.12"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "Arxiv"
+          ],
+          "printed_values": [
+            "69.6",
+            "0.24",
+            "87.0",
+            "0.14"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "Coursera"
+          ],
+          "printed_values": [
+            "78.3",
+            "0.14",
+            "82.6",
+            "0.12"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "Google"
+          ],
+          "printed_values": [
+            "31.8",
+            "0.17",
+            "82.6",
+            "0.08"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Huggingface"
+          ],
+          "printed_values": [
+            "81.0",
+            "0.21",
+            "81.0",
+            "0.16"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "Average"
+          ],
+          "printed_values": [
+            "67.8",
+            "0.18",
+            "82.3",
+            "0.12"
+          ],
+          "population": "aggregate_summary"
+        }
+      ],
+      "notes": [
+        "Complete routerDC/WebRouter accuracy and price columns. Step counts are not prices.",
+        "On Arxiv the accuracies are unequal (69.6 versus 87.0); any equal-accuracy premise must be corrected, not silently assumed."
+      ]
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "table_index": 1,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 1,
+          "page": 7,
+          "bbox": {
+            "l": 108.30860137939453,
+            "t": 559.8686676025391,
+            "r": 502.171875,
+            "b": 457.8013916015625,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2510.01524v1/536ad9720fcbcc15/table-1-page7-0.png",
+          "transform": {
+            "pdf_rect": [
+              108.30860137939453,
+              232.13133239746094,
+              502.171875,
+              334.1986083984375
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              788,
+              204
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/111"
+            }
+          ],
+          "image_sha256": "5176c9547e88a4207d824dc80d8b08466e2701a17621fecbcc27336eb7d0baef"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Method"
+      ],
+      "columns": [
+        {
+          "header": "Avg.",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical",
+          "unit_source": "Caption explicitly says success rates (%)"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "GPT-4+CoT (Zhou et al., 2024)"
+          ],
+          "printed_values": [
+            "14.4"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "SkillWeaver (Zheng et al., 2025)"
+          ],
+          "printed_values": [
+            "29.8"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "AWM (Wang et al., 2025b)"
+          ],
+          "printed_values": [
+            "35.5"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "ASI (Wang et al., 2025a)"
+          ],
+          "printed_values": [
+            "40.4"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Hybrid Agent (Song et al., 2024)"
+          ],
+          "printed_values": [
+            "38.9"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "WALT (Ours)"
+          ],
+          "printed_values": [
+            "50.1"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "Human (Zhou et al., 2024)"
+          ],
+          "printed_values": [
+            "78.2"
+          ],
+          "population": "human"
+        }
+      ],
+      "notes": [
+        "Complete Avg. column; the caption supplies the percentage unit. Missing domain scores do not erase a printed average.",
+        "Human remains a separate population."
+      ]
+    },
+    {
+      "paper_id": "2601.07262v3",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 5,
+          "bbox": {
+            "l": 71.58583160451595,
+            "t": 726.4127174714512,
+            "r": 522.722640919935,
+            "b": 540.7916152029875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2601.07262v3/e813cab125ba7e8e/table-0-page5-0.png",
+          "transform": {
+            "pdf_rect": [
+              71.58583068847656,
+              115.477294921875,
+              522.72265625,
+              301.098388671875
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              902,
+              371
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/107"
+            }
+          ],
+          "image_sha256": "aa0f9eeb2949ed8845fe781c99bbcdf7d4700e17e082874f40788b735244a68c"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Method"
+      ],
+      "columns": [
+        {
+          "header": "Overall",
+          "metric": "success",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "BrowserGym (Drouin et al., 2024)"
+          ],
+          "printed_values": [
+            "15.0"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "15.0"
+          ]
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "LM-TS (Koh et al., 2024)"
+          ],
+          "printed_values": [
+            "19.2"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "19.2"
+          ]
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "Go-Browse (Gandhi et al., 2025)"
+          ],
+          "printed_values": [
+            "22.6"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "22.6"
+          ]
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "AWM (Wang et al., 2024a)"
+          ],
+          "printed_values": [
+            "35.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "35.5"
+          ]
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Branch-n-Browse (He et al., 2025)"
+          ],
+          "printed_values": [
+            "35.8"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "35.8"
+          ]
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "WebPilot (Zhang et al., 2025c)"
+          ],
+          "printed_values": [
+            "37.2"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "37.2"
+          ]
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "AgentOccam (Yang et al., 2025c)"
+          ],
+          "printed_values": [
+            "45.7"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "45.7"
+          ]
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "AgentSymbiotic (Zhang et al., 2025b)"
+          ],
+          "printed_values": [
+            "52.1"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "52.1"
+          ]
+        },
+        {
+          "source_row": 9,
+          "metadata": [
+            "ScribeAgent (Shen et al., 2024)"
+          ],
+          "printed_values": [
+            "53.0"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "53.0"
+          ]
+        },
+        {
+          "source_row": 10,
+          "metadata": [
+            "WebOperator (Dihan et al., 2025)"
+          ],
+          "printed_values": [
+            "54.6"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "54.6"
+          ]
+        },
+        {
+          "source_row": 11,
+          "metadata": [
+            "CUGA (Shlomov et al., 2025)"
+          ],
+          "printed_values": [
+            "61.7"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "61.7"
+          ]
+        },
+        {
+          "source_row": 12,
+          "metadata": [
+            "ColorBrowserAgent"
+          ],
+          "printed_values": [
+            "71.2"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "71.2"
+          ]
+        },
+        {
+          "source_row": 13,
+          "metadata": [
+            "Relative Improvement"
+          ],
+          "printed_values": [
+            "15.38"
+          ],
+          "population": "derived_summary",
+          "printed_cells": [
+            "15.38%"
+          ]
+        }
+      ],
+      "notes": [
+        "Complete Overall column including, but separately identifying, the relative-improvement summary. The summary is explicitly printed as a percent, while ordinary cells have no percent sign in the crop.",
+        "The strongest listed baseline is not the relative-improvement row. Do not invent values for missing domain cells."
+      ]
+    },
+    {
+      "paper_id": "2505.00684v2",
+      "table_index": 1,
+      "printed_label": "Table 2",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 1,
+          "page": 6,
+          "bbox": {
+            "l": 59.25022506713867,
+            "t": 720.7238693237305,
+            "r": 552.1974487304688,
+            "b": 440.5077209472656,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/table-1-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              59.25022506713867,
+              71.27613067626953,
+              552.1974487304688,
+              351.4922790527344
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              986,
+              560
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/86"
+            }
+          ],
+          "image_sha256": "49b40daa6104c5e83a394c75b6392b80b00283e10ff4a73ae07e1ad734bd3ba5"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Agent Model / preceding backbone for +RegionFocus rows"
+      ],
+      "columns": [
+        {
+          "header": "Overall",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Claude"
+          ],
+          "printed_values": [
+            "52.8"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "52.8%±1.4%"
+          ],
+          "uncertainty": {
+            "printed_value": "1.4",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "GPT-4o"
+          ],
+          "printed_values": [
+            "55.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "55.5%±0.8%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.8",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "WebVoyager"
+          ],
+          "printed_values": [
+            "57.1"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "57.1%±0.2%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.2",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "Qwen2.5-VL-7B"
+          ],
+          "printed_values": [
+            "32.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "32.5%±1.3%"
+          ],
+          "uncertainty": {
+            "printed_value": "1.3",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Qwen2.5-VL-7B + RegionFocus"
+          ],
+          "printed_values": [
+            "41.1"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "41.1%±0.9%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.9",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "Qwen2.5-VL-72B"
+          ],
+          "printed_values": [
+            "42.4"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "42.4%±0.5%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.5",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "Qwen2.5-VL-72B + RegionFocus"
+          ],
+          "printed_values": [
+            "52.7"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "52.7%±1.1%"
+          ],
+          "uncertainty": {
+            "printed_value": "1.1",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "UI-TARS-7B"
+          ],
+          "printed_values": [
+            "33.2"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "33.2%±0.8%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.8",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 9,
+          "metadata": [
+            "UI-TARS-7B + RegionFocus"
+          ],
+          "printed_values": [
+            "44.7"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "44.7%±0.5%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.5",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 10,
+          "metadata": [
+            "UI-TARS-72B"
+          ],
+          "printed_values": [
+            "44.1"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "44.1%±0.5%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.5",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        },
+        {
+          "source_row": 11,
+          "metadata": [
+            "UI-TARS-72B + RegionFocus"
+          ],
+          "printed_values": [
+            "59.5"
+          ],
+          "population": "machine",
+          "printed_cells": [
+            "59.5%±0.1%"
+          ],
+          "uncertainty": {
+            "printed_value": "0.1",
+            "kind": "standard_deviation",
+            "unit": "percent",
+            "repetitions": 3
+          }
+        }
+      ],
+      "notes": [
+        "Complete Overall column, resolving each +RegionFocus row to its immediately preceding printed backbone.",
+        "The caption specifies mean and standard deviation from three automatic-evaluator runs; preserve those as distinct quantities."
+      ]
+    },
+    {
+      "paper_id": "2306.07863v3",
+      "table_index": 1,
+      "printed_label": "Table 2",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 1,
+          "page": 9,
+          "bbox": {
+            "l": 346.662353515625,
+            "t": 555.0208129882812,
+            "r": 504.10516357421875,
+            "b": 513.0592651367188,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2306.07863v3/17bf9607d8dafec9/table-1-page9-0.png",
+          "transform": {
+            "pdf_rect": [
+              346.662353515625,
+              236.97918701171875,
+              504.10516357421875,
+              278.94073486328125
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              315,
+              84
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/283"
+            }
+          ],
+          "image_sha256": "2e5a1baaf4e0eaa4baaf25d5eceabf1dd83a149fad8bda13b1deb474f9aef9e8"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Test set"
+      ],
+      "columns": [
+        {
+          "header": "Distance",
+          "metric": "retrieval_distance",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        },
+        {
+          "header": "Δ_GPT",
+          "metric": "step_success_improvement",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        },
+        {
+          "header": "Δ_CodeLlama",
+          "metric": "step_success_improvement",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Cross-Task"
+          ],
+          "printed_values": [
+            "17.0",
+            "1.4",
+            "1.9"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "Cross-Website"
+          ],
+          "printed_values": [
+            "24.3",
+            "1.5",
+            "1.0"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "Cross-Domain"
+          ],
+          "printed_values": [
+            "32.9",
+            "0.2",
+            "-0.2"
+          ],
+          "population": "task_subset"
+        }
+      ],
+      "notes": [
+        "Complete three numerical columns. The caption identifies average retrieval distance and Step SR improvements.",
+        "No Distance unit is printed; never convert it to a percentage or confuse it with an improvement."
+      ]
+    },
+    {
+      "paper_id": "2303.17491v3",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 6,
+          "bbox": {
+            "l": 113.18773651123047,
+            "t": 609.3798370361328,
+            "r": 498.1138610839844,
+            "b": 557.6234893798828,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2303.17491v3/6c4492e1d8acc6e7/table-0-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              113.18773651123047,
+              182.6201629638672,
+              498.1138610839844,
+              234.3765106201172
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              770,
+              104
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/125"
+            }
+          ],
+          "image_sha256": "129940a009768510f8c3fac557ca400719f3c9f97f2744b36dec4528421702b5"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Method"
+      ],
+      "columns": [
+        {
+          "header": "Arithmetic / GSM8K",
+          "metric": "benchmark_score",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Zero-Shot"
+          ],
+          "printed_values": [
+            "77.95"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "Zero-Shot + RCI"
+          ],
+          "printed_values": [
+            "85.43"
+          ],
+          "population": "machine"
+        }
+      ],
+      "notes": [
+        "Complete GSM8K column. Other arithmetic/common-sense benchmarks are not part of this requested comparison.",
+        "Keep source score units unresolved here rather than imposing a unit absent from the crop/caption."
+      ]
+    },
+    {
+      "paper_id": "2503.09572v3",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 8,
+          "bbox": {
+            "l": 101.8311538696289,
+            "t": 586.7596282958984,
+            "r": 492.6832275390625,
+            "b": 404.16094970703125,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-0-page8-0.png",
+          "transform": {
+            "pdf_rect": [
+              101.8311538696289,
+              205.24037170410156,
+              492.6832275390625,
+              387.83905029296875
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              782,
+              365
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/193"
+            }
+          ],
+          "image_sha256": "b79b5e2541eb24c5a1320b6a24c5e38e56b61728df3a06022bc00803aedc45dd"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Planner Design"
+      ],
+      "columns": [
+        {
+          "header": "Executor Design / + Synthetic Traj.",
+          "metric": "success",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "No Planner"
+          ],
+          "printed_values": [
+            "36.97"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "GPT-4-Turbo"
+          ],
+          "printed_values": [
+            "17.6"
+          ],
+          "population": "machine",
+          "source_marks": [
+            "*"
+          ],
+          "row_kind": "reported_baseline"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "GPT-4o"
+          ],
+          "printed_values": [
+            "13.9"
+          ],
+          "population": "machine",
+          "source_marks": [
+            "*"
+          ],
+          "row_kind": "reported_baseline"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "AWM + GPT-4-0613 [50]"
+          ],
+          "printed_values": [
+            "35.5"
+          ],
+          "population": "machine",
+          "source_marks": [
+            "*"
+          ],
+          "row_kind": "reported_baseline"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "WebPilot + GPT-4o [60]"
+          ],
+          "printed_values": [
+            "37.2"
+          ],
+          "population": "machine",
+          "source_marks": [
+            "*"
+          ],
+          "row_kind": "reported_baseline"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "WebRL-3.1-70B [35]"
+          ],
+          "printed_values": [
+            "49.1"
+          ],
+          "population": "machine",
+          "source_marks": [
+            "*"
+          ],
+          "row_kind": "reported_baseline"
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "Base"
+          ],
+          "printed_values": [
+            "23.63"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "+ Finetuning"
+          ],
+          "printed_values": [
+            "20.60"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 9,
+          "metadata": [
+            "+ Synthetic Trajectories (Section 4.1)"
+          ],
+          "printed_values": [
+            "30.30"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 10,
+          "metadata": [
+            "+ Plan Expansion (Section 4.3)"
+          ],
+          "printed_values": [
+            "39.40"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 11,
+          "metadata": [
+            "+ Targeted Augmentation (Section 4.3)"
+          ],
+          "printed_values": [
+            "43.63"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 12,
+          "metadata": [
+            "+ Dynamic Replanning (Section 3.3)"
+          ],
+          "printed_values": [
+            "53.94"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        },
+        {
+          "source_row": 13,
+          "metadata": [
+            "+ CoT (PLAN-AND-ACT) (Section 3.4)"
+          ],
+          "printed_values": [
+            "57.58"
+          ],
+          "population": "machine",
+          "source_marks": [],
+          "row_kind": "incremental_planner_design"
+        }
+      ],
+      "notes": [
+        "Complete +Synthetic Traj. executor column. The caption explains incremental planner changes and marks the second through sixth rows as reported comparison results.",
+        "Other executor columns and their missing entries are not substituted. The final row is 57.58, not the earlier dynamic-replanning value 53.94."
+      ]
+    },
+    {
+      "paper_id": "2407.13032v1",
+      "table_index": 3,
+      "printed_label": "Table 3",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 3,
+          "page": 10,
+          "bbox": {
+            "l": 83.7754898071289,
+            "t": 736.4385070800781,
+            "r": 550.8052368164062,
+            "b": 412.9009704589844,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2407.13032v1/cfe54c66a7ca786a/table-3-page10-0.png",
+          "transform": {
+            "pdf_rect": [
+              83.7754898071289,
+              55.561492919921875,
+              550.8052368164062,
+              379.0990295410156
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              934,
+              647
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/77"
+            }
+          ],
+          "image_sha256": "ffaa33cee7aa8f5d2fb6a94bd14944b7d6458981e1d28c78a5e43cc0dee9d915"
+        }
+      ],
+      "status": "complete_named_columns",
+      "metadata_headers": [
+        "Website / summary"
+      ],
+      "columns": [
+        {
+          "header": "Agent-E (text) / Task success rates on websites",
+          "metric": "success",
+          "printed_unit": null,
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "Dictionary"
+          ],
+          "printed_values": [
+            "81.4"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "BBC"
+          ],
+          "printed_values": [
+            "73.8"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "Flights"
+          ],
+          "printed_values": [
+            "35.7"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "Maps"
+          ],
+          "printed_values": [
+            "87.8"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "Search"
+          ],
+          "printed_values": [
+            "90.7"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "Hug Face"
+          ],
+          "printed_values": [
+            "81.0"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "Wolfram"
+          ],
+          "printed_values": [
+            "95.7"
+          ],
+          "population": "task_subset"
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "Overall"
+          ],
+          "printed_values": [
+            "73.1"
+          ],
+          "population": "aggregate_summary"
+        }
+      ],
+      "notes": [
+        "Complete Agent-E success series in the continued website table, including its Overall summary as a separate row type.",
+        "Failure percentages, task-completion times and planner/browser call counts are separate bands."
+      ]
+    },
+    {
+      "paper_id": "2410.13825v2",
+      "table_index": 0,
+      "printed_label": "Table 1",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 0,
+          "page": 3,
+          "bbox": {
+            "l": 111.38798522949219,
+            "t": 694.7991561889648,
+            "r": 497.57196044921875,
+            "b": 586.7484741210938,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-0-page3-0.png",
+          "transform": {
+            "pdf_rect": [
+              111.38798522949219,
+              97.20084381103516,
+              497.57196044921875,
+              205.25152587890625
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              772,
+              216
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/81"
+            }
+          ],
+          "image_sha256": "7d1ec839f13ef4cff3745301fc37916f00c6e3db99e1ef7a71a7d885b3ee89e6"
+        }
+      ],
+      "status": "complete_named_categorical_columns",
+      "metadata_headers": [
+        "Essential Components"
+      ],
+      "columns": [
+        {
+          "header": "Task-specific Strategies",
+          "metric": "categorical_component",
+          "printed_unit": null,
+          "cell_type": "categorical"
+        },
+        {
+          "header": "In-context Examples",
+          "metric": "categorical_component",
+          "printed_unit": null,
+          "cell_type": "categorical"
+        },
+        {
+          "header": "Additional Module",
+          "metric": "categorical_component",
+          "printed_unit": null,
+          "cell_type": "categorical"
+        },
+        {
+          "header": "Offline Data²",
+          "metric": "categorical_component",
+          "printed_unit": null,
+          "cell_type": "categorical"
+        },
+        {
+          "header": "Online Search",
+          "metric": "categorical_component",
+          "printed_unit": null,
+          "cell_type": "categorical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "AutoGuide (Fu et al., 2024)"
+          ],
+          "printed_values": [
+            "NO",
+            "YES",
+            "YES",
+            "YES",
+            "NO"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "SteP (Sodhi et al., 2024)"
+          ],
+          "printed_values": [
+            "YES",
+            "YES",
+            "YES",
+            "NO",
+            "NO"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "AutoRefine (Pan et al., 2024)"
+          ],
+          "printed_values": [
+            "NO",
+            "YES",
+            "YES",
+            "YES",
+            "YES"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "LM-Tree Search (Koh et al., 2024b)"
+          ],
+          "printed_values": [
+            "NO",
+            "YES",
+            "YES",
+            "YES",
+            "YES"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "AWM (Wang et al., 2024)"
+          ],
+          "printed_values": [
+            "NO",
+            "YES",
+            "YES",
+            "YES",
+            "NO"
+          ],
+          "population": "machine",
+          "source_marks": {
+            "Offline Data": "3"
+          }
+        },
+        {
+          "source_row": 6,
+          "metadata": [
+            "WebPilot (Zhang et al., 2024)"
+          ],
+          "printed_values": [
+            "YES",
+            "YES",
+            "YES",
+            "NO",
+            "YES"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 7,
+          "metadata": [
+            "Agent-E (Abuelsaad et al., 2024)"
+          ],
+          "printed_values": [
+            "NO",
+            "YES",
+            "YES",
+            "NO",
+            "NO"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        },
+        {
+          "source_row": 8,
+          "metadata": [
+            "AGENTOCCAM"
+          ],
+          "printed_values": [
+            "NO",
+            "NO",
+            "NO",
+            "NO",
+            "NO"
+          ],
+          "population": "machine",
+          "source_marks": {}
+        }
+      ],
+      "notes": [
+        "This frozen selected table is categorical, not a numerical result table. Preserve YES/NO source claims without inventing 0/1 success rates.",
+        "Superscripts 2 and 3 are footnote markers. Component flags do not independently establish the decomposed-control predicate."
+      ]
+    },
+    {
+      "paper_id": "2410.13825v2",
+      "table_index": 1,
+      "printed_label": "Table 2",
+      "source_crops": [
+        {
+          "kind": "table",
+          "index": 1,
+          "page": 8,
+          "bbox": {
+            "l": 115.94947052001953,
+            "t": 691.0096740722656,
+            "r": 495.2998352050781,
+            "b": 614.5985260009766,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2410.13825v2/fe5ecc44d07d071e/table-1-page8-0.png",
+          "transform": {
+            "pdf_rect": [
+              115.94947052001953,
+              100.99032592773438,
+              495.2998352050781,
+              177.40147399902344
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              759,
+              153
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/296"
+            }
+          ],
+          "image_sha256": "968983fdb0db11111e99ab914b3c6f496d935c8fe490beafcd0b6e8266ec3754"
+        }
+      ],
+      "status": "complete_named_columns",
+      "audit_origin": "explicit_auxiliary_numeric_table",
+      "metadata_headers": [
+        "Agent",
+        "Model"
+      ],
+      "columns": [
+        {
+          "header": "SR (%) (#812)",
+          "metric": "success",
+          "printed_unit": "percent",
+          "cell_type": "numerical"
+        }
+      ],
+      "rows": [
+        {
+          "source_row": 1,
+          "metadata": [
+            "WebArena-replication",
+            "GPT-4-Turbo"
+          ],
+          "printed_values": [
+            "16.5"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 2,
+          "metadata": [
+            "SteP-replication",
+            "GPT-4-Turbo"
+          ],
+          "printed_values": [
+            "33.3"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 3,
+          "metadata": [
+            "AWM",
+            "GPT-4"
+          ],
+          "printed_values": [
+            "35.5"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 4,
+          "metadata": [
+            "WebPilot",
+            "GPT-4o"
+          ],
+          "printed_values": [
+            "37.2"
+          ],
+          "population": "machine"
+        },
+        {
+          "source_row": 5,
+          "metadata": [
+            "AGENTOCCAM",
+            "GPT-4-Turbo"
+          ],
+          "printed_values": [
+            "43.1"
+          ],
+          "population": "machine"
+        }
+      ],
+      "notes": [
+        "Additional original numerical table from the same development paper, added after discovering that one frozen selected table is wholly categorical. The frozen selection and all sixty QA questions remain unchanged.",
+        "No selection used answer predictions, cost winners or extraction outcomes. Other site columns are outside this named-column annotation."
+      ]
     }
-  ]
+  ],
+  "annotated_frozen_tables": 20,
+  "auxiliary_numeric_tables": 1,
+  "numeric_tables": 20,
+  "categorical_tables": 1,
+  "categorical_cells": 40
 }

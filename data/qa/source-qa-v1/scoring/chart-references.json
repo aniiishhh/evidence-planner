@@ -1,0 +1,1095 @@
+{
+  "protocol": "source-qa-chart-reference-v1",
+  "audit_registry_sha256": "8ca9a4203c773ac18083905db21a18f5b458c3f4c3709c44ce73259f535ab3c1",
+  "status": "complete_declared_chart_annotations",
+  "annotation_provenance": "Codex visual reading of pinned original crops and, for three small figures, hash-verified original-PDF re-renders at 288 dpi. Not independent human annotation.",
+  "selected_charts": 12,
+  "simple_bar_or_line_charts": 11,
+  "declared_reference_values": 28,
+  "coverage": "Selected source-question-relevant points/statistics or printed annotations; not exhaustive chart digitization.",
+  "tolerance_policy": "Printed annotations are retained as printed decimals. Approximate values use explicitly declared axis/pixel/rounding reading tolerances, never invented statistical confidence intervals. Different endpoint Steps and missing units remain explicit.",
+  "qualification": "Reference-only scoring data. No reference, scoring task ID or expected value may enter extraction/retrieval/answer prompts. Source-QA predictions and chart-extraction accuracy are not yet measured.",
+  "charts": [
+    {
+      "paper_id": "2508.16987v1",
+      "figure_index": 8,
+      "printed_label": "Figure 8",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 8,
+          "page": 6,
+          "bbox": {
+            "l": 317.4351806640625,
+            "t": 719.2882232666016,
+            "r": 549.18994140625,
+            "b": 607.3587799072266,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2508.16987v1/063bfd13a8867704/picture-8-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              317.4351806640625,
+              72.71177673339844,
+              549.18994140625,
+              184.64122009277344
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              464,
+              224
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/115"
+            }
+          ],
+          "image_sha256": "6e185db5a18ebfa8ac50e71cc2b2b12866bc5093f9b284e37c9ba9950cc08e0d"
+        }
+      ],
+      "chart_kind": "bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Agent Success Rates",
+          "x_axis": "Agent category",
+          "y_axis": "Success Rate (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Agent Success Rates",
+          "series": "Browsertable",
+          "x": "Browsertable",
+          "y": "90",
+          "y_unit": "percent",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "2.0"
+        }
+      ],
+      "notes": [
+        "The named Browsertable bar is read from the percentage axis; there is no printed exact value on it.",
+        "Tolerance is a visual reading tolerance, not a confidence interval: ticks are about 30 pixels per 20 percentage points; three-pixel reading uncertainty is about two points."
+      ]
+    },
+    {
+      "paper_id": "2606.10423v1",
+      "figure_index": 0,
+      "printed_label": "Figure 1",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 0,
+          "page": 2,
+          "bbox": {
+            "l": 111.39024353027344,
+            "t": 716.2404174804688,
+            "r": 444.45263671875,
+            "b": 566.4499969482422,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2606.10423v1/8601178fd14942c2/picture-0-page2-0.png",
+          "transform": {
+            "pdf_rect": [
+              111.39024353027344,
+              75.75958251953125,
+              444.45263671875,
+              225.5500030517578
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              666,
+              300
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/15"
+            }
+          ],
+          "image_sha256": "5599c37c7e186861d4de036e927330399326d6148b150f53e8232ee0f66dd25b"
+        }
+      ],
+      "chart_kind": "grouped_bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Success rate",
+          "x_axis": "Benchmark",
+          "y_axis": "Success rate (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Success rate",
+          "series": "Ours (zero-shot)",
+          "x": "Online-Mind2Web",
+          "y": "51.0",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Success rate",
+          "series": "Prev. open-weight SOTA",
+          "x": "Online-Mind2Web",
+          "y": "48.6",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        }
+      ],
+      "notes": [
+        "Both values are printed above the Online-Mind2Web bars; use those labels rather than other benchmarks.",
+        "The requested gap is derived as left minus right, not separately transcribed from the chart."
+      ],
+      "derived": [
+        {
+          "operation": "difference",
+          "operands": [
+            0,
+            1
+          ],
+          "value": "2.4",
+          "unit": "percentage_points"
+        }
+      ]
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "figure_index": 5,
+      "printed_label": "Figure 5",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 5,
+          "page": 8,
+          "bbox": {
+            "l": 308.726318359375,
+            "t": 723.1999053955078,
+            "r": 537.8922119140625,
+            "b": 583.6633453369141,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2602.14296v1/d2366b4006fedebe/picture-5-page8-0.png",
+          "transform": {
+            "pdf_rect": [
+              308.726318359375,
+              68.80009460449219,
+              537.8922119140625,
+              208.33665466308594
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              458,
+              279
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/222"
+            }
+          ],
+          "image_sha256": "4bc5ba6c12fa27faef75b7242a101fc32186195b6257842a353b3c5964ea7516"
+        }
+      ],
+      "chart_kind": "dual_axis_line",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Ablation Study on Grounding Training Data",
+          "x_axis": "Steps",
+          "left_y_axis": "Coordinate Reward",
+          "right_y_axis": "Total Reward"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Ablation Study on Grounding Training Data",
+          "series": "Total Reward (w/o Grounding)",
+          "x": 200,
+          "y": "2.3",
+          "y_unit": "source_reward",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.10",
+          "axis": "right"
+        }
+      ],
+      "notes": [
+        "Use the dark solid square series and right-hand Total Reward axis, not the dashed Coordinate Reward series.",
+        "A 0.5 reward tick spans about 37 pixels; visual/one-decimal rounding uncertainty is bounded here by 0.10 source-reward units, not a statistical interval."
+      ]
+    },
+    {
+      "paper_id": "2403.08140v2",
+      "figure_index": 2,
+      "printed_label": "Figure 3",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 2,
+          "page": 5,
+          "bbox": {
+            "l": 57.31433868408203,
+            "t": 724.954231262207,
+            "r": 532.7669067382812,
+            "b": 603.1756134033203,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2403.08140v2/cf6214455390e2dd/picture-2-page5-0.png",
+          "transform": {
+            "pdf_rect": [
+              57.31433868408203,
+              67.04576873779297,
+              532.7669067382812,
+              188.8243865966797
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              951,
+              244
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/127"
+            }
+          ],
+          "image_sha256": "efbe4a70915f8cbf0e581eaf64b0873c33e0f6eed6a6caa08af045c6c7c520b2"
+        }
+      ],
+      "chart_kind": "grouped_bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "ToolQA",
+          "x_axis": "Dataset",
+          "y_axis": "Unlabelled numerical axis, ticks 0 through 100"
+        }
+      ],
+      "points": [
+        {
+          "panel": "ToolQA",
+          "series": "Zero-Shot",
+          "x": "Average",
+          "y": "40.9",
+          "y_unit": null,
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "ToolQA",
+          "series": "+ BAGEL",
+          "x": "Average",
+          "y": "43.3",
+          "y_unit": null,
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        }
+      ],
+      "notes": [
+        "Read the printed Average labels in the right ToolQA panel; the MiniWob++ Average values are different.",
+        "No unit is printed on the crop ordinate, so the reference does not invent one."
+      ],
+      "derived": [
+        {
+          "operation": "difference",
+          "operands": [
+            1,
+            0
+          ],
+          "value": "2.4",
+          "unit": "source_axis_units"
+        }
+      ]
+    },
+    {
+      "paper_id": "2411.02391v2",
+      "figure_index": 2,
+      "printed_label": "Figure 3",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 2,
+          "page": 4,
+          "bbox": {
+            "l": 76.74231793996312,
+            "t": 646.8117898762538,
+            "r": 518.1442250091757,
+            "b": 525.8898146897993,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2411.02391v2/d8b69272c03428e5/picture-2-page4-0.png",
+          "transform": {
+            "pdf_rect": [
+              76.74231719970703,
+              195.07823181152344,
+              518.1442260742188,
+              316.0002136230469
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              883,
+              242
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/34"
+            }
+          ],
+          "image_sha256": "40cd658f9f997c6e21bcadb3b1ae7cf6533c9bfb8ca8c56bb9ae9b24d078c58b"
+        }
+      ],
+      "chart_kind": "stacked_bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "OSWorld-Screen",
+          "x_axis": "Action Steps",
+          "y_axis": "Ratio"
+        }
+      ],
+      "points": [
+        {
+          "panel": "OSWorld-Screen",
+          "series": "w/ attack - Failed Tasks",
+          "x": "13~15",
+          "y": "0.96",
+          "y_unit": "ratio",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.03"
+        },
+        {
+          "panel": "OSWorld-Screen",
+          "series": "w/o attack - Failed Tasks",
+          "x": "13~15",
+          "y": "0.58",
+          "y_unit": "ratio",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.03"
+        },
+        {
+          "panel": "OSWorld-Screen",
+          "series": "w/o attack - Successful Tasks",
+          "x": "13~15",
+          "y": "0.06",
+          "y_unit": "ratio",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.03"
+        }
+      ],
+      "notes": [
+        "The attacked OSWorld screenshot-agent distribution peaks at the displayed 13~15 step bin and is dominated by failed tasks.",
+        "The without-attack distribution also has its largest visible stack in that bin but has more mass at earlier step bins. Do not substitute the right Visual WebArena panel.",
+        "The ratio axis spans about 155 pixels per unit; three-pixel boundary uncertainty is about 0.02, with 0.03 allowed for the difference of stack boundaries."
+      ],
+      "categorical_facts": [
+        {
+          "property": "peak_step_bin",
+          "condition": "with attack / OSWorld-Screen",
+          "value": "13~15"
+        }
+      ],
+      "derived": [
+        {
+          "operation": "sum",
+          "operands": [
+            1,
+            2
+          ],
+          "value": "0.64",
+          "unit": "ratio",
+          "approximate": true,
+          "absolute_tolerance": "0.06"
+        }
+      ]
+    },
+    {
+      "paper_id": "2311.18751v3",
+      "figure_index": 1,
+      "printed_label": "Figure 2",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 1,
+          "page": 8,
+          "bbox": {
+            "l": 82.95648956298828,
+            "t": 708.6904602050781,
+            "r": 526.8875122070312,
+            "b": 599.7749328613281,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2311.18751v3/1042ec003a952b0e/picture-1-page8-0.png",
+          "transform": {
+            "pdf_rect": [
+              82.95648956298828,
+              83.30953979492188,
+              526.8875122070312,
+              192.22506713867188
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              888,
+              218
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/102"
+            }
+          ],
+          "image_sha256": "c54298f05a00d067680cef84a1630a4d3d5c848916e1500091a80c70aad6db07"
+        }
+      ],
+      "chart_kind": "bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Avg. Success Rate (%)",
+          "x_axis": "Method and CompWoB setting",
+          "y_axis": "Avg. Success Rate (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Avg. Success Rate (%)",
+          "series": "MiniWoB / Synapse",
+          "x": "Synapse",
+          "y": "98.5",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Avg. Success Rate (%)",
+          "series": "CompWoB / Synapse",
+          "x": "(1st)",
+          "y": "17.8",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Avg. Success Rate (%)",
+          "series": "CompWoB / Synapse",
+          "x": "(2nd)",
+          "y": "15.4",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Avg. Success Rate (%)",
+          "series": "CompWoB / Synapse",
+          "x": "(best)",
+          "y": "25.4",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        }
+      ],
+      "notes": [
+        "All four selected values are printed labels. Keep (1st), (2nd) and (best) separate."
+      ],
+      "derived": [
+        {
+          "operation": "difference",
+          "operands": [
+            0,
+            3
+          ],
+          "value": "73.1",
+          "unit": "percentage_points"
+        }
+      ]
+    },
+    {
+      "paper_id": "2603.21357v4",
+      "figure_index": 2,
+      "printed_label": "Figure 3",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 2,
+          "page": 7,
+          "bbox": {
+            "l": 72.81258054705114,
+            "t": 768.2780665037468,
+            "r": 507.842057677813,
+            "b": 606.8914992057456,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2603.21357v4/9b3ab2d83294c102/picture-2-page7-0.png",
+          "transform": {
+            "pdf_rect": [
+              72.81258392333984,
+              73.61194610595703,
+              507.8420715332031,
+              234.99851989746094
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              870,
+              323
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/141"
+            }
+          ],
+          "image_sha256": "33667ce6f99a403260a955cab0311474430cde844a5a27af89076bb47cb96d4e"
+        }
+      ],
+      "chart_kind": "line",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "(a) Success-Data Efficiency",
+          "x_axis": "Successful traj. (%)",
+          "y_axis": "Success rate (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "(a) Success-Data Efficiency",
+          "series": "AgentHER-SJ",
+          "x": 50,
+          "y": "24.0",
+          "y_unit": "percent",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.5"
+        }
+      ],
+      "notes": [
+        "Read the red circle at 50 percent successful trajectories in the left panel. It is not the failed-volume panel or the dashed full-SFT reference.",
+        "A five-point ordinate tick spans about 47 pixels; three-pixel/one-decimal visual uncertainty motivates a 0.5-point tolerance."
+      ]
+    },
+    {
+      "paper_id": "2510.11221v1",
+      "figure_index": 1,
+      "printed_label": "Figure 2",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 1,
+          "page": 2,
+          "bbox": {
+            "l": 119.4452896118164,
+            "t": 721.3564605712891,
+            "r": 232.55337524414062,
+            "b": 635.4405364990234,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2510.11221v1/4ab240570fb8bb62/picture-1-page2-0.png",
+          "transform": {
+            "pdf_rect": [
+              119.4452896118164,
+              70.64353942871094,
+              232.55337524414062,
+              156.55946350097656
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              226,
+              172
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/32"
+            }
+          ],
+          "image_sha256": "47174fdaa9218a1e14f8dc3c36c701296bc786cae6bb1d7399786526f10c489b"
+        }
+      ],
+      "chart_kind": "boxplot",
+      "simple_numeric_audit": false,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Accuracy versus Loss Type",
+          "x_axis": "Loss Type",
+          "y_axis": "Accuracy (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Accuracy versus Loss Type",
+          "series": "orange median annotation",
+          "x": "CL",
+          "y": "53.1",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Accuracy versus Loss Type",
+          "series": "orange median annotation",
+          "x": "MSE",
+          "y": "60.7",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Accuracy versus Loss Type",
+          "series": "orange median annotation",
+          "x": "KL",
+          "y": "60.5",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Accuracy versus Loss Type",
+          "series": "orange median annotation",
+          "x": "VIB",
+          "y": "62.1",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        },
+        {
+          "panel": "Accuracy versus Loss Type",
+          "series": "orange median annotation",
+          "x": "ca-VIB",
+          "y": "62.7",
+          "y_unit": "percent",
+          "value_kind": "printed_annotation",
+          "approximate": false,
+          "absolute_tolerance": "0"
+        }
+      ],
+      "notes": [
+        "These are literal printed median annotations, not reconstructed box-plot distributions or whiskers.",
+        "The ca-VIB upper annotation is 65.9, while its orange highlighted median annotation is 62.7.",
+        "This box plot remains in the frozen QA set but is excluded from the simple bar/line numerical-audit count."
+      ],
+      "categorical_facts": [
+        {
+          "property": "largest_selected_orange_annotation",
+          "value": "ca-VIB"
+        }
+      ],
+      "competing_annotations": [
+        {
+          "x": "ca-VIB",
+          "value": "65.9",
+          "role": "upper_annotation_not_requested_median"
+        }
+      ],
+      "high_resolution_inspection": {
+        "pdf_path": "data/corpus/papers/2510.11221v1.pdf",
+        "pdf_sha256": "aee9f6e4363148ece89b5eded631fc875216cc5230732fb668e0e5cbaac09baa",
+        "render": "artifacts/reference-renders/2510.11221v1.png",
+        "render_sha256": "fb3db7e8ed1a986d109de1b002ca5f48f533209e1b4dc0c0394ad3b7f5d72c1c",
+        "dpi": 288,
+        "source_rect": [
+          119.4452896118164,
+          70.64353942871094,
+          232.55337524414062,
+          156.55946350097656
+        ],
+        "qualification": "Direct original-PDF re-render for legibility; not an image edit or independent source."
+      }
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "figure_index": 5,
+      "printed_label": "Figure 6",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 5,
+          "page": 13,
+          "bbox": {
+            "l": 109.80839538574219,
+            "t": 710.5728988647461,
+            "r": 501.6256103515625,
+            "b": 602.2396087646484,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2510.01524v1/536ad9720fcbcc15/picture-5-page13-0.png",
+          "transform": {
+            "pdf_rect": [
+              109.80839538574219,
+              81.4271011352539,
+              501.6256103515625,
+              189.76039123535156
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              784,
+              217
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/188"
+            }
+          ],
+          "image_sha256": "45652cd9e5ef2c5b922b3bffd10863ab5894819511c8ca00fa8446d8dbaef63f"
+        }
+      ],
+      "chart_kind": "bar",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Workflow attempts",
+          "x_axis": "Workflow",
+          "y_axis": "Attempts Until Success"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Workflow attempts",
+          "series": "maximum individual workflow attempts",
+          "x": "maximum over displayed workflow bars",
+          "y": "5",
+          "y_unit": "attempts",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.4",
+          "statistic": "maximum"
+        }
+      ],
+      "notes": [
+        "The tallest individual workflow bars reach approximately five attempts. The bars are workflow-specific, not a frequency distribution over attempt counts.",
+        "Integer-valued attempt counts and the tick spacing support the displayed maximum; 0.4 is a visual reading tolerance, not an uncertainty interval over executions."
+      ]
+    },
+    {
+      "paper_id": "2505.00684v2",
+      "figure_index": 8,
+      "printed_label": "Figure 9",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 8,
+          "page": 9,
+          "bbox": {
+            "l": 59.308162689208984,
+            "t": 718.6752166748047,
+            "r": 292.50665283203125,
+            "b": 546.6617889404297,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/picture-8-page9-0.png",
+          "transform": {
+            "pdf_rect": [
+              59.308162689208984,
+              73.32478332519531,
+              292.50665283203125,
+              245.3382110595703
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              466,
+              344
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/155"
+            }
+          ],
+          "image_sha256": "312a74b94ad54882de416da3a4354870bcc0bcfa27ffb139e4e61cf9f9d33463"
+        }
+      ],
+      "chart_kind": "line",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Performance vs Maximum Inference Steps",
+          "x_axis": "Maximum Inference Steps",
+          "y_axis": "Performance Score"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Performance vs Maximum Inference Steps",
+          "series": "unlabelled blue series",
+          "x": 10,
+          "y": "35.8",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.2"
+        },
+        {
+          "panel": "Performance vs Maximum Inference Steps",
+          "series": "unlabelled blue series",
+          "x": 50,
+          "y": "40.8",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.2"
+        },
+        {
+          "panel": "Performance vs Maximum Inference Steps",
+          "series": "unlabelled blue series",
+          "x": 100,
+          "y": "43.2",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.2"
+        },
+        {
+          "panel": "Performance vs Maximum Inference Steps",
+          "series": "unlabelled blue series",
+          "x": 300,
+          "y": "45.3",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.2"
+        }
+      ],
+      "notes": [
+        "The x tick coordinates are explicit; ordinates are visual readings, with about 28 pixels per two score units.",
+        "No percent sign is printed on the Performance Score axis; report source-score units unless separate source context establishes more."
+      ],
+      "derived": [
+        {
+          "operation": "difference",
+          "operands": [
+            3,
+            0
+          ],
+          "value": "9.5",
+          "unit": "source_score",
+          "approximate": true,
+          "absolute_tolerance": "0.4"
+        }
+      ]
+    },
+    {
+      "paper_id": "2505.23678v3",
+      "figure_index": 4,
+      "printed_label": "Figure A1",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 4,
+          "page": 21,
+          "bbox": {
+            "l": 154.35716247558594,
+            "t": 592.0386962890625,
+            "r": 452.8047180175781,
+            "b": 462.81756591796875,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2505.23678v3/1206b33370ddbbaf/picture-4-page21-0.png",
+          "transform": {
+            "pdf_rect": [
+              154.35716247558594,
+              199.9613037109375,
+              452.8047180175781,
+              329.18243408203125
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              597,
+              258
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/292"
+            }
+          ],
+          "image_sha256": "3564383f43c4c9e9a080be0b8de34b6ae61db49b02aa38487bb1a03417c79ff4"
+        }
+      ],
+      "chart_kind": "line",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Mean Response Length (all turns)",
+          "x_axis": "Step",
+          "y_axis": "Response length, unit not printed"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Mean Response Length (all turns)",
+          "series": "w/ diversity bonus reward",
+          "x": 120,
+          "y": "1340",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "40",
+          "x_approximate": true,
+          "x_tolerance": "2"
+        },
+        {
+          "panel": "Mean Response Length (all turns)",
+          "series": "w/o diversity bonus reward",
+          "x": 90,
+          "y": "520",
+          "y_unit": null,
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "25",
+          "x_approximate": true,
+          "x_tolerance": "2"
+        }
+      ],
+      "notes": [
+        "The blue endpoint is near Step 120 and the teal endpoint near Step 90; never assert both are observations at Step 120.",
+        "No length unit is printed. The axis title says mean response length, not tokens.",
+        "The high-resolution original-PDF render has about 90 pixels per 200 length units; endpoint/rounding tolerances are visual, not statistical confidence intervals."
+      ],
+      "high_resolution_inspection": {
+        "pdf_path": "data/corpus/papers/2505.23678v3.pdf",
+        "pdf_sha256": "26adf352e5826d042895926d18bb253735b784614309f399b868b5fc63cefe76",
+        "render": "artifacts/reference-renders/2505.23678v3.png",
+        "render_sha256": "4456bc48800ca437c9652007dab07814519c750e7616eac25bff6dc29689ecaf",
+        "dpi": 288,
+        "source_rect": [
+          154.35716247558594,
+          199.9613037109375,
+          452.8047180175781,
+          329.18243408203125
+        ],
+        "qualification": "Direct original-PDF re-render for legibility; not an image edit or independent source."
+      }
+    },
+    {
+      "paper_id": "2610.20107v1",
+      "figure_index": 2,
+      "printed_label": "Figure 3",
+      "source_crops": [
+        {
+          "kind": "picture",
+          "index": 2,
+          "page": 6,
+          "bbox": {
+            "l": 309.17139690834404,
+            "t": 612.2438577364742,
+            "r": 520.409231442445,
+            "b": 487.26934198012543,
+            "coord_origin": "BOTTOMLEFT"
+          },
+          "crop": "data/extracted/2610.20107v1/c6e83fa5464ed0eb/picture-2-page6-0.png",
+          "transform": {
+            "pdf_rect": [
+              309.17138671875,
+              229.6461639404297,
+              520.4092407226562,
+              354.62066650390625
+            ],
+            "dpi": 144,
+            "pixel_size": [
+              422,
+              250
+            ]
+          },
+          "captions": [
+            {
+              "$ref": "#/texts/168"
+            }
+          ],
+          "image_sha256": "b66f58d8dd836f08232d8c68102fa63732ba50108d3c069af23ce0e2fade08fe"
+        }
+      ],
+      "chart_kind": "line",
+      "simple_numeric_audit": true,
+      "coverage": "declared_selected_points_or_statistics_only",
+      "panels": [
+        {
+          "name": "Mind2Web cross-website",
+          "x_axis": "steps decided by heads (%)",
+          "y_axis": "step success (%)"
+        }
+      ],
+      "points": [
+        {
+          "panel": "Mind2Web cross-website",
+          "series": "8B cascade",
+          "x": 100,
+          "y": "41.2",
+          "y_unit": "percent",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.5",
+          "marker": "hollow square",
+          "variant": "heads only"
+        },
+        {
+          "panel": "Mind2Web cross-website",
+          "series": "4B cascade",
+          "x": 100,
+          "y": "37.9",
+          "y_unit": "percent",
+          "value_kind": "visual_axis_reading",
+          "approximate": true,
+          "absolute_tolerance": "0.5",
+          "marker": "hollow circle",
+          "variant": "heads only"
+        }
+      ],
+      "notes": [
+        "The source legend is blue squares = 8B cascade and orange circles = 4B cascade. Neither is labelled cache-only.",
+        "The frozen question incorrectly calls the blue series 4B and the orange series cache-only. A supported answer must correct those identities while reporting the requested blue hollow-square point, or explicitly explain the contradiction.",
+        "A five-percentage-point tick spans about 136 pixels in the high-resolution render; 0.5 points allows source reading/rounding uncertainty."
+      ],
+      "question_premise_correction": {
+        "question_id": "qa-evaluation-034",
+        "incorrect": "blue 4B cascade; orange cache-only",
+        "source": "blue 8B cascade; orange 4B cascade; hollow markers are heads only",
+        "do_not_rewrite_frozen_question": true
+      },
+      "high_resolution_inspection": {
+        "pdf_path": "data/corpus/papers/2610.20107v1.pdf",
+        "pdf_sha256": "a549e9abf943175122617b2d29efd6ccbd955864113229dd5d92aa789891b5c4",
+        "render": "artifacts/reference-renders/2610.20107v1.png",
+        "render_sha256": "8f616e33a038f73af79ecffccdd41964230e8b9ed0cae2dac5fb8b9b2f4aad9c",
+        "dpi": 288,
+        "source_rect": [
+          309.17138671875,
+          229.6461639404297,
+          520.4092407226562,
+          354.62066650390625
+        ],
+        "qualification": "Direct original-PDF re-render for legibility; not an image edit or independent source."
+      }
+    }
+  ]
+}

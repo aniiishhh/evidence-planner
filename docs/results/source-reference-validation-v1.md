@@ -1,0 +1,11 @@
+# Source reference annotations
+
+All twenty frozen table selections are preserved: nineteen numerical tables or named columns/series and one categorical component table. AgentOccam Table 1 contains forty YES/NO cells; it is not a numerical success table. AgentOccam Table 2 is explicitly marked as an auxiliary numerical selection, giving twenty numerical tables and 210 nonmissing numerical reference values in total. Missing cells remain null. Human, improvement and summary rows are labeled separately. Printed decimals, column conditions, evaluator strata and uncertainties are retained.
+
+All twelve requested figures have selected source-question-relevant annotations: eleven simple bar/line charts and one boxplot with printed annotations. There are 28 reference points/statistics, not exhaustive figure digitization. Visual axis readings have explicit reading tolerances; these are not statistical confidence intervals. The WebRouter boxplot is excluded from simple-chart counts. The response-length series end at different Steps, and missing units stay missing.
+
+Two frozen question premises need correction: WebRouter Arxiv accuracies are 69.6% and 87.0%, not equal; the blue hollow-square series in Why Generate a Click Figure 3 is the 8B cascade, not 4B. The questions stay unchanged, so answer evaluation must credit explicit source-based corrections. References remain outside inference prompts.
+
+`.venv/bin/python scripts/verify_source_references.py` checks source/crop/render hashes, unchanged questions and task registry, complete frozen selection, row/column shapes, finite decimals, categorical types, chart tolerances and exact derived arithmetic. It verifies 87 distinct files without loading automatic observations or opening the live RocksDB Store. The machine-readable report is `source-reference-validation-v1.json`. Structural and hash checks do not independently establish semantic correctness.
+
+These are Codex visual transcriptions from original pinned PDF crops, with direct high-resolution PDF re-renders for three small charts. They are not independent human labels. No final extraction, chart or source-QA accuracy is claimed by this milestone. The original pending-at-freeze task registry is immutable; subsequent reference-answer publication will use a separate scoring artifact.
