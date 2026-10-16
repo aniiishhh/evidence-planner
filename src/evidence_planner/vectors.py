@@ -35,6 +35,14 @@ class VectorStore:
         loaded = perf_counter()
         self.flat = faiss.read_index(str(self.path / "flat.faiss"))
         self.flat_load_ms = (perf_counter() - loaded) * 1000
+        # Bound float32 dot-product roundoff once per immutable generation.
+        # FAISS kernels can reduce identical rows in different orders; a raw
+        # float32 score cannot safely define either a stable tie or a boundary.
+        self.maximum_vector_norm = max(
+            float(np.sqrt(np.einsum("ij,ij->i", chunk, chunk, dtype=np.float64).max()))
+            for start in range(0, len(self.ids), 1024)
+            for chunk in [self.vectors[start : start + 1024]]
+        )
         self.hnsw = None
         self.ivf = None
         self.metadata = VectorMetadata(self.path, self.records, self.manifest["sha256"])
@@ -126,6 +134,18 @@ class VectorStore:
         if query.shape[1] != self.vectors.shape[1]:
             raise ValueError("Embedding dimension mismatch")
         start = perf_counter()
+        canonical_query = query[0].astype("float64")
+        unit_roundoff = float(np.finfo(np.float32).eps)  # Conservative: twice IEEE unit roundoff.
+        dimension_error = query.shape[1] * unit_roundoff
+        if dimension_error >= 1:
+            raise ValueError("Vector dimension is too large for a safe float32 search boundary")
+        roundoff_guard = (
+            dimension_error
+            / (1 - dimension_error)
+            * self.maximum_vector_norm
+            * float(np.linalg.norm(canonical_query))
+        )
+        canonical_scores = {}
         work = Work()
         if filters is not None:
             if (
@@ -209,14 +229,25 @@ class VectorStore:
                             decisions[position] = self.metadata.matches(position, filters, work)
                         if not decisions[position]:
                             continue
-                    hits.append({"id": oid, "score": float(dist)})
+                    hits.append({"id": oid, "position": int(mapping[pos])})
+            missing = [h["position"] for h in hits if h["position"] not in canonical_scores]
+            for offset in range(0, len(missing), 256):
+                batch = missing[offset : offset + 256]
+                # One deterministic float64 reduction for every access path.
+                # Inputs remain the original stored normalized float32 vectors.
+                values = np.einsum(
+                    "ij,j->i", self.vectors[batch], canonical_query, dtype=np.float64, optimize=False
+                )
+                canonical_scores.update(zip(batch, map(float, values)))
+            hits = [{"id": h["id"], "score": canonical_scores[h["position"]]} for h in hits]
             hits.sort(key=lambda h: (-h["score"], h["id"]))
             boundary = float(distances[0][-1])
-            # Strict boundary resolves ties before declaring exact filtered top-k.
+            # Include the worst-case float32 reduction error before excluding
+            # unseen vectors. Stable ties use canonical scores, never raw kernels.
             if (
                 (plan == "P08" and np.any(positions[0] < 0))
                 or budget == maxn
-                or (len(hits) >= k and hits[k - 1]["score"] > boundary)
+                or (len(hits) >= k and hits[k - 1]["score"] > boundary + roundoff_guard)
             ):
                 break
             budget = min(maxn, budget * 2)
@@ -235,6 +266,9 @@ class VectorStore:
             "complete": exact,
             "distance_work_measured": plan in ("P05", "P06"),
             "index_load_ms": index_load_ms,
+            "canonical_score_rows": len(canonical_scores),
+            "scoring": "float64 canonical inner product over stored normalized float32 vectors; stable score/id order",
+            "float32_boundary_roundoff_guard": roundoff_guard,
             "qualification": "Exact over stored float32 cosine vectors"
             if exact
             else "Approximate candidates; recall requires independent exact-reference evaluation",

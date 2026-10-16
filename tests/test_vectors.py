@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pytest
 
@@ -70,6 +72,30 @@ def test_bad_vector_generation(tmp_path):
         VectorStore.build(tmp_path / "bad", [{"id": "a"}], [[0, 0]], model="test", source_generation="t")
     with pytest.raises(ValueError):
         normalize([[float("nan"), 1]])
+
+
+def test_high_dimension_duplicate_ties_use_same_scoring_across_faiss_kernels(tmp_path):
+    rng = np.random.default_rng(20261)
+    matrix = rng.normal(size=(320, 2560))
+    matrix[:270] = matrix[0]
+    records = [{"id": f"row-{i:04}", "paper_id": "p", "label": "text"} for i in range(len(matrix))]
+    path = tmp_path / "canonical"
+    VectorStore.build(path, records, matrix, model="test", source_generation="canonical")
+    store = VectorStore(path)
+    try:
+        store.build_ann()
+        for vector in (matrix[0], matrix[0] + rng.normal(size=2560) * 0.4):
+            answers = [
+                store.search(vector, filters={"label": "text"}, k=5, plan=p, nprobe=store.ivf.nlist)
+                for p in ("P05", "P06", "P08")
+            ]
+            assert all(a["hits"] == answers[0]["hits"] for a in answers)
+            assert [h["id"] for h in answers[0]["hits"]] == [f"row-{i:04}" for i in range(5)]
+            assert answers[0]["canonical_score_rows"] >= 270
+            assert answers[0]["float32_boundary_roundoff_guard"] > 0
+            json.dumps(answers)
+    finally:
+        store.close()
 
 
 def test_metadata_posting_vs_actual_vector_first_filter_order(tmp_path):

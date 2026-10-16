@@ -1,0 +1,382 @@
+{
+  "scope": "Calibration-only failures preserved before fitting or held-out evaluation. Query/index/protocol frozen unchanged; repair changes execution scoring, not data or workload.",
+  "reports": [
+    {
+      "path": "artifacts/evaluation/vector-v1/development-history/pre-canonical-scoring/calibration/corpus.json",
+      "sha256": "a111cb70a1a6227477532a01ed772f0ce59eeeb2bf4a5cb3516c2d8f56a944e6",
+      "status": "complete",
+      "requests": 48,
+      "checked_executions": 2064,
+      "failed_cases": []
+    },
+    {
+      "path": "artifacts/evaluation/vector-v1/development-history/pre-canonical-scoring/calibration/source_shaped_20261.json",
+      "sha256": "0b1702961953502024c400b9bb8ea19150e1e4f78730bb458d8184737c3afed6",
+      "status": "failed",
+      "requests": 48,
+      "checked_executions": 2064,
+      "failed_cases": [
+        {
+          "id": "calibration-4-least_common_label-k5",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "errors": [
+            {
+              "plan": "P08-all",
+              "iteration": 0,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 1,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 2,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 3,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 4,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 5,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calibration-4-all-k5",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "errors": [
+            {
+              "plan": "P08-all",
+              "iteration": 0,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 1,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 2,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 3,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 4,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 5,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "calibration-4-most_common_label-k5",
+          "text": "Find accounts of an agent recovering after an invalid browser interaction.",
+          "errors": [
+            {
+              "plan": "P08-all",
+              "iteration": 0,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 1,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 2,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 3,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 4,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            },
+            {
+              "plan": "P08-all",
+              "iteration": 5,
+              "error": "exact_stable_ids_disagree",
+              "wanted": [
+                "sim-20261-paper-01858-cfg-005",
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007"
+              ],
+              "found": [
+                "sim-20261-paper-00045-cfg-009",
+                "sim-20261-paper-00050-cfg-016",
+                "sim-20261-paper-00059-cfg-001",
+                "sim-20261-paper-00069-cfg-007",
+                "sim-20261-paper-00079-cfg-007"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

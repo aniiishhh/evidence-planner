@@ -1,0 +1,213 @@
+{
+  "protocol_sha256": "8f5dfee04ec1cf2f478b7e6641b9bc8e4a5f9e2ce89da98c9f8fbfb7bea1dbd7",
+  "models_sha256": "893005d0c4765ded627864425916613f769da53dbf8060bd6d5e797fa9665385",
+  "calibration_sha256": {
+    "artifacts/evaluation/vector-v1/calibration/corpus.json": "057e420e55c3af27ad75675160d20402fdaeb9a62bcee6fc2a40046f3157c805",
+    "artifacts/evaluation/vector-v1/calibration/source_shaped_20261.json": "364172f5c12458e0489d18248290dfd426f3f8e617c07eb8b8c9622e8be57e90",
+    "artifacts/evaluation/vector-v1/calibration/source_shaped_20267.json": "8d339d26b48802d72348e4ef89d2bae325e530d025a4b672d8452dfb393bcb2a"
+  },
+  "implementation": {
+    "scripts/evaluate_vectors.py": "0a9058c5218fc139c33396b45369e476de0088f4e0112909bc92bb80eb0193a8",
+    "src/evidence_planner/vector_evaluation.py": "bcf59d7a432c1d6023fd1df88c7f7e6b4d986f82c60e740593a561f32f90cf11",
+    "src/evidence_planner/vectors.py": "f6862dfe93a717132a41f01c5eb51b8fe393c0aa839f1f9fedf34591256d991c",
+    "src/evidence_planner/vector_metadata.py": "91d5b07781576a36b8abcc0b5830fd182813e50465f0f355aa303c39560a4ab5",
+    "src/evidence_planner/engine.py": "1e84eec8b45f91d02189e042b52a81f018a673e81b4270abd1aa8e3366dc64c5"
+  },
+  "tracks": {
+    "corpus": {
+      "index_manifest": {
+        "status": "complete",
+        "sha256": "2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761",
+        "source_generation": "acc5cf848e3c7873",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 18153,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 450.21166699007154
+      },
+      "feature_names": [
+        "setup",
+        "subset_build_rows",
+        "distance_rows",
+        "returned_rows",
+        "metadata_postings",
+        "metadata_fetches"
+      ],
+      "weights_ms": [
+        0.18606342784028604,
+        0.0007725644453984291,
+        7.987529981392379e-05,
+        0.0014702275134592987,
+        0.0005317009133391792,
+        0.0
+      ],
+      "ann_models": {
+        "P07-4": {
+          "weights_ms": [
+            1.7014305190025647,
+            0.0006419478207828319
+          ],
+          "mean_recall_at_5": 0.43333333333333335
+        },
+        "P07-32": {
+          "weights_ms": [
+            1.5125793647986643,
+            0.0008170754902197123
+          ],
+          "mean_recall_at_5": 0.5416666666666666
+        },
+        "P08-4": {
+          "weights_ms": [
+            0.7549016949331687,
+            0.00027256388078169836
+          ],
+          "mean_recall_at_5": 0.43333333333333335
+        },
+        "P08-32": {
+          "weights_ms": [
+            0.8901049746790691,
+            0.000344930733581355
+          ],
+          "mean_recall_at_5": 0.9291666666666667
+        },
+        "P08-all": {
+          "weights_ms": [
+            0.8827174485497997,
+            0.0004198355919093332
+          ],
+          "mean_recall_at_5": 1.0
+        }
+      }
+    },
+    "source_shaped_20261": {
+      "index_manifest": {
+        "status": "complete",
+        "sha256": "b980d745b4bb93655ece11ee3a4d5319ca642a0ce2bdccbdd7a57018be524906",
+        "source_generation": "509d264d8539a30b",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 20574,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 698.7577909603715
+      },
+      "feature_names": [
+        "setup",
+        "subset_build_rows",
+        "distance_rows",
+        "returned_rows",
+        "metadata_postings",
+        "metadata_fetches"
+      ],
+      "weights_ms": [
+        0.10990107823263374,
+        0.0007808030405657068,
+        8.56154758248225e-05,
+        0.0003306762148085599,
+        0.00042827740551828553,
+        0.0021395830019920866
+      ],
+      "ann_models": {
+        "P07-4": {
+          "weights_ms": [
+            1.374292202103792,
+            6.0783448002636315e-05
+          ],
+          "mean_recall_at_5": 0.25416666666666665
+        },
+        "P07-32": {
+          "weights_ms": [
+            1.3722197720638982,
+            6.148566754007439e-05
+          ],
+          "mean_recall_at_5": 0.25416666666666665
+        },
+        "P08-4": {
+          "weights_ms": [
+            0.25757960630728494,
+            0.0006365587077071358
+          ],
+          "mean_recall_at_5": 0.6
+        },
+        "P08-32": {
+          "weights_ms": [
+            0.3028495235743134,
+            0.0009387730296883161
+          ],
+          "mean_recall_at_5": 0.8416666666666667
+        },
+        "P08-all": {
+          "weights_ms": [
+            0.2914071559156573,
+            0.001223110894782697
+          ],
+          "mean_recall_at_5": 1.0
+        }
+      }
+    },
+    "source_shaped_20267": {
+      "index_manifest": {
+        "status": "complete",
+        "sha256": "c85ec9b290f6f35eb1b9df40b9b95d82aec8373ae73706d44a473cb80611fde0",
+        "source_generation": "97c09be50b018555",
+        "model": "qwen3-embedding-4b",
+        "dimension": 2560,
+        "count": 20181,
+        "metric": "cosine_via_normalized_float32_inner_product",
+        "build_ms": 561.3747918978333
+      },
+      "feature_names": [
+        "setup",
+        "subset_build_rows",
+        "distance_rows",
+        "returned_rows",
+        "metadata_postings",
+        "metadata_fetches"
+      ],
+      "weights_ms": [
+        0.1288977161702301,
+        0.0007834363253702522,
+        8.465666135716842e-05,
+        0.0,
+        0.00043267394986097314,
+        0.0028978581243487844
+      ],
+      "ann_models": {
+        "P07-4": {
+          "weights_ms": [
+            1.1833534736385376,
+            7.177854758506372e-05
+          ],
+          "mean_recall_at_5": 0.3958333333333333
+        },
+        "P07-32": {
+          "weights_ms": [
+            1.1822790896836104,
+            7.17129214908844e-05
+          ],
+          "mean_recall_at_5": 0.3958333333333333
+        },
+        "P08-4": {
+          "weights_ms": [
+            0.2540111274700015,
+            0.0006440447214486068
+          ],
+          "mean_recall_at_5": 0.6208333333333333
+        },
+        "P08-32": {
+          "weights_ms": [
+            0.31956707062022593,
+            0.000935412326412506
+          ],
+          "mean_recall_at_5": 0.9708333333333333
+        },
+        "P08-all": {
+          "weights_ms": [
+            0.29171803244842925,
+            0.0012345005904098895
+          ],
+          "mean_recall_at_5": 1.0
+        }
+      }
+    }
+  }
+}
