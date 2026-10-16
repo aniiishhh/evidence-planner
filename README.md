@@ -4,6 +4,8 @@ A CSE 510 research-evidence engine built around measured plan choices over Rocks
 
 The current research-prototype delivery is complete. Start with the [final report](docs/final-report.md), [five-minute demo](docs/demo.md), and [replay/rebuild guide](docs/replay-and-rebuild.md). The planner has measured crossovers; final source QA remains weak (15/40 text-only, 13/40 structured), with failures preserved. See [implementation status](docs/implementation-status.md) for scope and limits.
 
+For an incoming agent, start with the [project handoff](docs/AGENT_HANDOFF.md): user guidance, proposal references, decision rationale, failed approaches, current limits and continuation priorities.
+
 ## Run locally
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
