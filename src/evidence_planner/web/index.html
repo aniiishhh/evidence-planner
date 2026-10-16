@@ -16,11 +16,8 @@
     <a class="skip" href="#natural-question">Skip to query controls</a>
     <header class="app-header">
       <a class="wordmark" href="/" aria-label="Evidence Query Lab home"
-        ><span class="mark" aria-hidden="true">E<span>↗</span></span> Evidence
+        ><span class="mark" aria-hidden="true">E</span> Evidence
         Query Lab</a
-      >
-      <span class="header-note"
-        >CSE 510 <span aria-hidden="true">/</span> Database implementation</span
       >
       <span class="connection" id="connection">Connecting to local engine</span>
     </header>
@@ -28,7 +25,6 @@
       <div class="intro">
         <div>
           <h1>Search the papers</h1>
-          <p>Compare results, find methods, and inspect the sources.</p>
         </div>
         <p class="corpus-note" id="corpus-note">Loading indexed generations…</p>
       </div>
@@ -53,7 +49,8 @@
             </div>
           </fieldset>
         </form>
-        <div class="example-browser">
+        <details class="example-browser" id="example-browser" open>
+          <summary>Example questions</summary>
           <div
             class="example-categories"
             role="group"
@@ -86,7 +83,7 @@
             <summary>More example questions</summary>
             <div id="extra-questions" class="suggested-questions"></div>
           </details>
-        </div>
+        </details>
       </section>
       <div id="clarification" class="clarification" hidden aria-live="polite">
         <h2 id="clarification-question"></h2>
@@ -356,7 +353,7 @@ Which browser agents use hierarchical planning and reusable skills?</textarea>
                     <p class="eyebrow" id="query-context"></p>
                     <h2 id="decision-title"></h2>
                   </div>
-                  <span class="tag" id="exactness"></span>
+                  <span class="sr-only" id="exactness"></span>
                 </div>
                 <p id="decision-reason"></p>
                 <ol
@@ -365,8 +362,11 @@ Which browser agents use hierarchical planning and reusable skills?</textarea>
                   aria-label="Selected operator pipeline"
                 ></ol>
                 <div id="timing" class="timing"></div>
-                <p id="coverage-note" class="help"></p>
-                <p id="embedding-note" class="help" hidden></p>
+                <details class="execution-details">
+                  <summary>Coverage &amp; execution details</summary>
+                  <p id="coverage-note" class="help"></p>
+                  <p id="embedding-note" class="help" hidden></p>
+                </details>
               </section>
               <section class="comparison" aria-labelledby="comparison-title">
                 <div class="section-heading">
@@ -433,7 +433,7 @@ Which browser agents use hierarchical planning and reusable skills?</textarea>
                 class="diagnostics"
                 aria-label="Typed query and execution diagnostics"
               >
-                <h2>Query &amp; EXPLAIN</h2>
+                <h2>Applied query</h2>
                 <div id="interpretation-note" class="help"></div>
                 <button type="button" id="download" class="secondary">
                   Download execution JSON

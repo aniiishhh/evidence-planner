@@ -17,6 +17,9 @@ const ms = (n) =>
   Number.isFinite(n) ? `${fmt(n, n < 1 ? 3 : 2)} ms` : "Uncalibrated";
 const unitLabel = (unit) =>
   ({
+    percent: "%",
+    percentage_points: "percentage points",
+    relative_percent: "% relative change",
     source_scale_unresolved: "printed scale",
     tokens_per_step: "tokens / step",
     tokens_per_action: "tokens / action",
@@ -379,6 +382,8 @@ async function runQuery(prepared = null, interpretation = null) {
       group: state.kind === "semantic" ? null : { ...group() },
     };
     render(result);
+    $("example-browser").open = false;
+    $("advanced-query").open = false;
     status(
       `Query complete. ${Object.keys(result.actual).length} execution ${Object.keys(result.actual).length === 1 ? "path" : "paths"} measured.`,
     );
@@ -442,7 +447,7 @@ function render(r) {
   $("query-context").textContent =
     kind === "semantic"
       ? `${fmt(state.catalog.vector_index.count, 0)} real text chunks · ${$("paper").selectedOptions[0].text}`
-      : `${state.applied.group.scope_type === "comparison" ? "Controlled comparison" : "Source reporting group"} · ${state.applied.group.scope_id} · ${numeric.metric_id}`;
+      : `${state.applied.dataset === "mock" ? "Synthetic study" : "Source reporting group"} · ${state.applied.group.metric_name || numeric.metric_id}`;
   $("decision-title").textContent = `${s.plan} · ${names[s.plan]}`;
   const exact = kind === "hybrid" || s.complete;
   $("exactness").textContent =
@@ -457,13 +462,13 @@ function render(r) {
   $("plan-shortcut").textContent =
     `${s.plan} · ${names[s.plan]} · ${ms(s.elapsed_ms)} →`;
   $("decision-reason").textContent =
-    `${lessons[s.plan]} ${selected?.estimated_ms != null ? `It has the lowest estimated cost among ${e.candidates.length} eligible alternatives.` : "No matching calibration is available, so the planner uses its explicit exact fallback."}`;
+    `${lessons[s.plan]} ${selected?.estimated_ms != null ? `Lowest estimate of ${e.candidates.length} eligible paths.` : "No matching calibration; using the exact fallback."}`;
   const ops =
     selected?.operators || state.catalog.plans[s.plan]?.operators || [];
   $("pipeline").innerHTML = ops
     .map(
       (op) =>
-        `<li><div class="operator">${esc(op === "TopKOrAggregate" ? "Top k / aggregate" : op.replace(/([a-z])([A-Z])/g, "$1 $2"))}<small>${esc(operatorHelp[op] || "Local execution operator")}</small></div></li>`,
+        `<li><div class="operator"><span>${esc(op === "TopKOrAggregate" ? "Top k / aggregate" : op.replace(/([a-z])([A-Z])/g, "$1 $2"))}</span><small>${esc(operatorHelp[op] || "Local execution operator")}</small></div></li>`,
     )
     .join("");
   $("timing").innerHTML =
@@ -536,8 +541,8 @@ function renderCosts(r) {
     const best = eligible[0];
     note =
       best.key === selectedKey
-        ? "The chosen plan was fastest among the measured eligible alternatives in this request."
-        : `${best.c.plan} ${detailName(best.c)} was faster. The chosen plan took ${fmt(r.selected_result.elapsed_ms / Math.max(0.000001, best.a.elapsed_ms))}× its execution time.`;
+        ? "Chosen path was fastest in this run."
+        : `${best.c.plan} ${detailName(best.c)} was faster in this run. Chosen path took ${fmt(r.selected_result.elapsed_ms / Math.max(0.000001, best.a.elapsed_ms))}× as long.`;
   }
   if (state.applied.kind === "semantic" && r.query.mode === "exact")
     note +=
@@ -596,7 +601,7 @@ function renderHistogram(r, q) {
       })
       .join("")}</svg>`;
   $("distribution-lesson").textContent =
-    `An ordered scan can stop early only after finding enough valid matches. Matches near the bottom require a longer walk; selective postings can avoid it.${q.direction === "lower" ? " This query walks from the low-score end." : ""} The planner estimates joint selectivity from marginal counts within blocks, so correlated filters can still cause errors.`;
+    `Matches near the scan's starting end allow an earlier stop.${q.direction === "lower" ? " This query walks from the low-score end." : ""} The planner estimates joint selectivity from marginal counts within blocks, so correlated filters can still cause errors.`;
 }
 function sourceLink(paperId) {
   const p = state.catalog.papers.find((p) => p.paper_id === paperId);
@@ -613,15 +618,14 @@ function renderEvidence(r) {
   $("result-count").textContent =
     `${n} ${semantic ? "chunks" : "claims"} returned`;
   const q = state.applied.kind === "hybrid" ? r.query.numerical : r.query;
-  let note = semantic
-    ? "Ranked by text similarity. Open a result to read the passage."
-    : "Open a result to inspect its source and extraction details.";
+  let note = "";
   if (!semantic && q.operation === "aggregate")
-    note = `${q.aggregate} = ${fmt(r.selected_result.value, 6)}${q.aggregate !== "count" ? ` ${state.applied.group.unit || ""}` : " claims"}. ${n ? "The evidence below is a deterministic witness for this extreme value." : "This aggregate does not hydrate individual observations."}`;
+    note = n ? "Source for the reported extreme value." : "Calculated over qualifying claims; individual records are not loaded for this aggregate.";
   $("evidence-note").textContent = note;
+  $("evidence-note").hidden = !note;
   if (!n) {
     $("evidence").innerHTML =
-      `<p class="help">${q.operation === "aggregate" ? "The aggregate is shown above. Choose top k to inspect individual evidence." : "No qualifying evidence was returned. Try a wider filter or another scope. Unknown semantic labels remain excluded."}</p>`;
+      q.operation === "aggregate" ? "" : '<p class="help">Try a broader condition or another study.</p>';
     return;
   }
   $("evidence").innerHTML = r.evidence
@@ -631,7 +635,7 @@ function renderEvidence(r) {
         const pages = [
           ...new Set((item.provenance || []).map((p) => p.page_no)),
         ].join(", ");
-        return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(paperTitle(item.paper_id))}<small>${esc(item.label || "Text")} · page ${esc(pages || "unknown")}</small></span><span class="score">${fmt(score, 4)} cosine</span></summary><div class="evidence-body"><blockquote>${esc(item.content)}</blockquote><dl><dt>Passage ID</dt><dd>${esc(item.id)}</dd><dt>Representation</dt><dd>${esc(item.representation)}</dd><dt>Source SHA-256</dt><dd>${esc(item.source_sha256)}</dd><dt>Extraction generation</dt><dd>${esc(item.extraction_run)}</dd></dl>${sourceLink(item.paper_id)}</div></details>`;
+        return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(paperTitle(item.paper_id))}<small>${esc(item.label || "Text")} · page ${esc(pages || "unknown")}</small></span><span class="score">${fmt(score, 4)} cosine</span></summary><div class="evidence-body"><blockquote>${esc(item.content)}</blockquote><details class="evidence-metadata"><summary>Record details</summary><dl><dt>Passage ID</dt><dd>${esc(item.id)}</dd><dt>Representation</dt><dd>${esc(item.representation)}</dd><dt>Source SHA-256</dt><dd>${esc(item.source_sha256)}</dd><dt>Extraction generation</dt><dd>${esc(item.extraction_run)}</dd></dl></details>${sourceLink(item.paper_id)}</div></details>`;
       }
       const { observation: o, configuration: c, source: s } = item;
       const name = evidenceName(item);
@@ -644,7 +648,7 @@ function renderEvidence(r) {
       const crop = s.crop
         ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
         : null;
-      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)} · page ${esc(s.page ?? "unknown")}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}${sourceLink(o.paper_id)}</div></details>`;
+      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)} · page ${esc(s.page ?? "unknown")}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}<details class="evidence-metadata"><summary>Record details</summary><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl></details>${sourceLink(o.paper_id)}</div></details>`;
     })
     .join("");
 }
@@ -960,7 +964,7 @@ function renderAnswer(r) {
   if (state.applied.kind === "semantic") {
     title = `${r.evidence.length} relevant passages found`;
     description =
-      "Text matches from the indexed papers. Similarity does not verify a scientific claim.";
+      "Ranked by text similarity; scientific claims are unverified.";
   } else if (q.operation === "aggregate") {
     const label = {
       count: "Claim count",
@@ -974,7 +978,7 @@ function renderAnswer(r) {
   } else if (r.evidence.length) {
     const first = r.evidence[0];
     title = `${evidenceName(first)} · ${fmt(first.observation.value, 6)} ${unitLabel(first.observation.unit)}`;
-    description = `${q.direction === "higher" ? "Highest" : "Lowest"} qualifying stored value. ${state.applied.kind === "hybrid" && r.query.distinct_configurations ? "One result per configuration. " : "Repeated runs may share a configuration. "}${state.applied.dataset === "mock" ? "Synthetic study data." : "Within-source ranking; cross-paper comparability is unverified."}`;
+    description = `${q.direction === "higher" ? "Highest" : "Lowest"} qualifying value. ${state.applied.dataset === "mock" ? "Synthetic study." : "Within-source ranking; cross-paper comparability is unverified."}${state.applied.kind === "hybrid" && r.query.distinct_configurations ? " One result per configuration." : ""}`;
   } else {
     title = "No matching claims found";
     description =

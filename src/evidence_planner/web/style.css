@@ -402,7 +402,7 @@ section#distribution {
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.65rem;
+  gap: 0.65rem;
   margin: 1.3rem 0;
 }
 .pipeline li {
@@ -416,10 +416,11 @@ section#distribution {
   color: var(--muted);
 }
 .operator {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  padding: 0.65rem 0.8rem;
+  padding: 0.45rem 0.2rem;
+  min-width: 110px;
+}
+.operator > span {
+  font-weight: 600;
 }
 .operator small {
   display: block;
@@ -601,7 +602,7 @@ caption {
 }
 .evidence-item {
   border-bottom: 1px solid var(--line);
-  padding: 0.85rem 0;
+  padding: 0.65rem 0;
 }
 .evidence-item summary {
   display: flex;
@@ -611,12 +612,12 @@ caption {
   font-size: 0.85rem;
 }
 .evidence-item summary:before {
-  content: "+";
-  font-size: 1rem;
-  color: var(--brand);
+  content: "›";
+  font-size: 1.1rem;
+  color: var(--muted);
 }
 .evidence-item[open] summary:before {
-  content: "−";
+  content: "⌄";
 }
 .evidence-item .rank {
   color: var(--muted);
@@ -665,8 +666,7 @@ caption {
 }
 .evidence-body blockquote {
   margin: 0.7rem 0;
-  background: var(--panel);
-  padding: 0.9rem;
+  padding: 0;
   max-width: 75ch;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -676,7 +676,29 @@ caption {
   max-height: 500px;
   object-fit: contain;
   object-position: left top;
-  border: 1px solid var(--line);
+  display: block;
+  margin: 1rem 0;
+}
+.evidence-metadata {
+  margin: 0.8rem 0;
+}
+.evidence-body .evidence-metadata > summary {
+  display: list-item;
+  list-style: revert;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.evidence-item .evidence-metadata > summary:before {
+  content: none;
+}
+.execution-details {
+  margin-top: 0.8rem;
+}
+.execution-details > summary {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 .diagnostics {
   padding-top: 0.6rem;
@@ -943,7 +965,7 @@ footer p {
 }
 /* Natural-language entry stays quiet; the execution trace carries the detail. */
 .question-composer {
-  padding: 0.3rem 0 1.7rem;
+  padding: 0.3rem 0 1.25rem;
 }
 #question-label {
   font-size: 1.08rem;
@@ -986,7 +1008,15 @@ footer p {
   margin-top: 0.15rem;
 }
 .example-browser {
-  margin-top: 1.6rem;
+  margin-top: 1.3rem;
+}
+.example-browser > summary {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.example-browser[open] > summary {
+  margin-bottom: 0.4rem;
 }
 .example-categories {
   display: flex;
@@ -1017,7 +1047,7 @@ footer p {
 }
 .question-example {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr) 20px;
+  grid-template-columns: minmax(0, 1fr) 20px;
   align-items: baseline;
   gap: 1rem;
   border: 0;
@@ -1028,8 +1058,7 @@ footer p {
   font-size: 0.87rem;
 }
 .question-example .example-kind {
-  color: var(--muted);
-  font-size: 0.73rem;
+  display: none;
 }
 .example-arrow {
   color: var(--brand);
@@ -1102,7 +1131,7 @@ footer p {
   scroll-margin-top: 1.5rem;
 }
 .answer-overview h2 {
-  font-size: 1.55rem;
+  font-size: 1.45rem;
   line-height: 1.4;
   margin: 0.55rem 0;
   max-width: 58ch;
