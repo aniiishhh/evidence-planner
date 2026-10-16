@@ -1,0 +1,35 @@
+{
+  "observed_at": "2026-10-15T21:06:07.245646-07:00",
+  "documentation": "https://docs.rc.asu.edu/ai/api/chat",
+  "models": [
+    {
+      "id": "qwen3-vl-32b",
+      "model_type": "chat",
+      "supports_vision": true,
+      "supports_response_schema": true,
+      "context_window": 131072,
+      "reasoning": null,
+      "status": null,
+      "replacement": null
+    },
+    {
+      "id": "gemma4-31b-it",
+      "model_type": "chat",
+      "supports_vision": true,
+      "supports_response_schema": true,
+      "context_window": 131072,
+      "reasoning": {
+        "levels": {
+          "high": "high",
+          "low": "low",
+          "medium": "medium",
+          "none": "none"
+        },
+        "mode": "mapped"
+      },
+      "status": null,
+      "replacement": null
+    }
+  ],
+  "qualification": "Account-visible API catalog capabilities, not quality evidence; classification requests explicitly disable gateway add-ons and record available served headers."
+}

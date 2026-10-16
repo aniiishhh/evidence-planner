@@ -1,0 +1,297 @@
+{
+  "qualification": "Development-only processing readiness, not answer correctness or source gold. Absence from the automatic corpus does not mean absence from the PDF. Historical source-audited fixture remains a separate corrected-data stratum.",
+  "automatic_corpus_dataset_sha256": "b22f51d5a48e14ad8108775113b230b8ef8d1be08943490ce0417c983985dde4",
+  "results": [
+    {
+      "id": "qa-development-001",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": [
+        {
+          "paper_id": "2307.13854v4",
+          "table_index": 3,
+          "roles": {
+            "orientation": "methods_in_rows",
+            "population": "agents",
+            "header_rows": 1,
+            "columns": [
+              {
+                "column": 0,
+                "role": "configuration",
+                "metric": "unknown"
+              },
+              {
+                "column": 1,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 2,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 3,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 4,
+                "role": "measurement",
+                "metric": "success"
+              }
+            ],
+            "issues": [
+              "Column 0 contains combined markers for both CoT and UAHint, but the header only lists CoT. Column 1 contains the Model name, but the header lists UAHint. It appears the headers for columns 0, 1, and 2 are shifted relative to the body data."
+            ]
+          },
+          "rejection_reasons": [
+            "unresolved_table_roles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-development-002",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": [
+        {
+          "paper_id": "2310.03720v4",
+          "table_index": 1,
+          "roles": {
+            "orientation": "methods_in_rows",
+            "population": "agents",
+            "header_rows": 1,
+            "columns": [
+              {
+                "column": 0,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 1,
+                "role": "configuration",
+                "metric": "unknown"
+              },
+              {
+                "column": 2,
+                "role": "ignored",
+                "metric": "unknown"
+              },
+              {
+                "column": 3,
+                "role": "measurement",
+                "metric": "success"
+              }
+            ],
+            "issues": []
+          },
+          "rejection_reasons": [
+            "unit_not_explicit_or_unsupported"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-development-003",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": []
+    },
+    {
+      "id": "qa-development-004",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": [
+        {
+          "paper_id": "2407.13032v1",
+          "table_index": 2,
+          "roles": {
+            "orientation": "methods_in_rows",
+            "population": "agents",
+            "header_rows": 2,
+            "columns": [
+              {
+                "column": 0,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 1,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 2,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 3,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 4,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 5,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 6,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 7,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 8,
+                "role": "measurement",
+                "metric": "success"
+              }
+            ],
+            "issues": [
+              "The table contains multiple result sections (success rates, failure modes, TCT, LLM calls) under the same column headers, which effectively changes the metric for the lower half of the table."
+            ]
+          },
+          "rejection_reasons": [
+            "unresolved_table_roles"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-development-005",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": [
+        {
+          "paper_id": "2401.13649v2",
+          "table_index": 2,
+          "roles": {
+            "orientation": "methods_in_rows",
+            "population": "agents",
+            "header_rows": 2,
+            "columns": [
+              {
+                "column": 0,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 1,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 2,
+                "role": "configuration",
+                "metric": "unknown"
+              },
+              {
+                "column": 3,
+                "role": "configuration",
+                "metric": "unknown"
+              },
+              {
+                "column": 4,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 5,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 6,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 7,
+                "role": "measurement",
+                "metric": "success"
+              }
+            ],
+            "issues": []
+          },
+          "rejection_reasons": [
+            "method_axis_not_anchored_in_header"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qa-development-006",
+      "automatic_claims_in_requested_table_regions": 0,
+      "existing_role_reports": [
+        {
+          "paper_id": "2401.13919v4",
+          "table_index": 0,
+          "roles": {
+            "orientation": "methods_in_rows",
+            "population": "agents",
+            "header_rows": 2,
+            "columns": [
+              {
+                "column": 0,
+                "role": "method",
+                "metric": "unknown"
+              },
+              {
+                "column": 1,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 2,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 3,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 4,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 5,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 6,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 7,
+                "role": "measurement",
+                "metric": "success"
+              },
+              {
+                "column": 8,
+                "role": "measurement",
+                "metric": "success"
+              }
+            ],
+            "issues": [
+              "The table contains multiple sub-sections with different column headers (websites in the first part, categories like 'News', 'Flights' in the second part), which creates a conflict in the 'context' definition for the columns. I have treated the columns as measurements of success across these various contexts."
+            ]
+          },
+          "rejection_reasons": [
+            "unresolved_table_roles"
+          ]
+        }
+      ]
+    }
+  ]
+}

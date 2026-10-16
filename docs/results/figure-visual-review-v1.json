@@ -1,0 +1,122 @@
+{
+  "reviews": [
+    {
+      "source_id": "2307.13854v4-picture-4",
+      "source_sha256": "2c5568a3785ee921d30cf311edfa7f47eb24b5e10624c4de204811e66e506835",
+      "kind": "pie",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Six labeled percentage sectors; no numeric axes. Qwen simple_bar classification is incorrect.",
+      "review_scope": "structure/axes/legend only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2508.16987v1-picture-8",
+      "source_sha256": "f1892713b6107a62ca0985a8bd8921cee93f482c6104d09333c15a6af515cd6d",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Single bar chart with Success Rate (%) axis, agent names and category-color legend.",
+      "review_scope": "structure/axes/legend only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2602.14296v1-picture-5",
+      "source_sha256": "a7b6e318c575ebee57dda91740f2a5f6e7b895f298b0f8a2f65504e1beda8b0c",
+      "kind": "simple_line",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Four visible reward series, two vertical axes with different scales. Any numeric question must name the series and axis; not a single-axis chart.",
+      "review_scope": "structure/axes/legend only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2606.10423v1-picture-0",
+      "source_sha256": "c4da3ef8f24baba6dbbe5025cb7c31d5e9dba8f259c37a344f373a6cec6ed7e6",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Grouped two-series benchmark bars, percent axis and printed values. Four benchmark groups.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2403.08140v2-picture-2",
+      "source_sha256": "ab990d4251ff4f5610add799064c9ddc12af9f19a1719364234677dd0f0d5244",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Two panels with distinct task domains; Average bars are labeled. Keep panel identities and printed versus visually estimated values separate.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2411.02391v2-picture-2",
+      "source_sha256": "d00ee07fbaf6eb5e6a3cbfc920583a542303bf94237cf77b2a2f34d6b3acedad",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Three stacked-distribution panels, Ratio vertical axes and action-step bins. Four attack/outcome legend entries.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2311.18751v3-picture-1",
+      "source_sha256": "02025441667797dfae81092bc74ddc299a458c2603bf735d4b5d54b1b8cb04df",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Benchmark bars and multiple CompWoB settings per method; Synapse has 1st/2nd/best settings. Query specifies best.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2603.21357v4-picture-2",
+      "source_sha256": "8fa90763aba4447c7688531bf4525ba20f7464c2453dc47bf7398a81e83b5704",
+      "kind": "simple_line",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Three panels with different horizontal variables and success-rate axes. Query specifies left panel and SJ series.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2510.11221v1-picture-1",
+      "source_sha256": "fef0dfcd80d371ec6f155448081368d45b9ecaa232f83d58404f981f283759e8",
+      "kind": "boxplot",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Categorical Loss Type box plots, not training curves. Requested orange numerical annotations are printed; not a simple bar/line digitization case.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2510.01524v1-picture-5",
+      "source_sha256": "b7a1de66b32e0953a41a44f764cb82d98d2da21e905682ab4ae45319f2d78868",
+      "kind": "simple_bar",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Attempts per workflow, not a histogram of attempt frequencies. Dense rotated workflow labels and clipped top boundary need caution.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2505.00684v2-picture-8",
+      "source_sha256": "1aff998ee1da37f822cac9698c83ba43e16c9899bf81c5a7069d9a10df3f0ba1",
+      "kind": "simple_line",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Single increasing performance-score curve against maximum inference steps. Vertical axis says Performance Score, not an explicit percent unit.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2505.23678v3-picture-4",
+      "source_sha256": "50022f1f4337b3131ae63d7f7dc7938ff8f823f4f16eb43063aec46c1cb953ec",
+      "kind": "simple_line",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Two response-length curves terminate at different Step coordinates. No length unit printed on the vertical axis; do not invent a token unit.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    },
+    {
+      "source_id": "2610.20107v1-picture-2",
+      "source_sha256": "8d1234f13a18566e2f4a3872a942db0bbceae5b58a5f28e991925dcb6bd11120",
+      "kind": "simple_line",
+      "reviewer": "Codex visual inspection of original crop",
+      "human_reviewed": false,
+      "notes": "Two benchmark panels; cascade/cache-only series, special heads-only markers and dashed random-accumulation reference lines. Query specifies left blue square marker.",
+      "review_scope": "structure/axes/legend/question alignment only; full numerical reference annotation pending"
+    }
+  ],
+  "qualification": "Twelve requested QA figure crops plus one development classification-failure crop, agent inspected from original images. Eleven requested crops are bar/line figures and one is a box plot. These are structural reviews, not completed numerical annotations, independent human labels or a representative accuracy estimate. Original model outputs remain uncorrected."
+}

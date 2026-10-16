@@ -1,0 +1,486 @@
+{
+  "protocol": "source-qa-v1",
+  "questions": [
+    {
+      "split": "development",
+      "question": "In Table 2 of WebArena, show the three machine-agent configurations with the highest end-to-end task success rates and their reported rates. Exclude the human row.",
+      "paper_ids": [
+        "2307.13854v4"
+      ],
+      "id": "qa-development-001"
+    },
+    {
+      "split": "development",
+      "question": "In Table 2 of the SteP paper, which machine method has the largest reported success rate averaged over the 45 MiniWoB++ tasks, and what is that rate?",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "id": "qa-development-002"
+    },
+    {
+      "split": "development",
+      "question": "In Table 4 of AgentOccam, what is the overall average observation-token count per step for AgentOccam? Keep observation tokens separate from the action counts in other tables.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "id": "qa-development-003"
+    },
+    {
+      "split": "development",
+      "question": "In Table 2 of Agent-E, which website has the lowest success rate in the Agent-E column? Report the website and rate, excluding any overall summary row.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "id": "qa-development-004"
+    },
+    {
+      "split": "development",
+      "question": "Which machine-agent configurations in Table 3 of VisualWebArena have an Overall success rate above 10 percent? Return their printed rates and exclude human results.",
+      "paper_ids": [
+        "2401.13649v2"
+      ],
+      "id": "qa-development-005"
+    },
+    {
+      "split": "development",
+      "question": "Using the human-evaluated Overall row in Table 1 of WebVoyager, how many percentage points separate WebVoyager from its text-only variant? Do not substitute automatic-evaluator columns.",
+      "paper_ids": [
+        "2401.13919v4"
+      ],
+      "id": "qa-development-006"
+    },
+    {
+      "split": "development",
+      "question": "How does Agent-E divide responsibility between its planner and browser navigation agent? Cite the method evidence rather than attributing this design to its baselines.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "id": "qa-development-007"
+    },
+    {
+      "split": "development",
+      "question": "How does SteP select, compose and return between its policies during web tasks? Identify the source passage supporting the explanation.",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "id": "qa-development-008"
+    },
+    {
+      "split": "development",
+      "question": "What observation and action-space changes belong to AgentOccam's own method? Explain them using source evidence and keep them separate from the baselines it evaluates.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "id": "qa-development-009"
+    },
+    {
+      "split": "development",
+      "question": "What observations and actions does the visual WebVoyager agent use, and how does its text-only variant receive page information? Cite the relevant method passages.",
+      "paper_ids": [
+        "2401.13919v4"
+      ],
+      "id": "qa-development-010"
+    },
+    {
+      "split": "development",
+      "question": "Among the machine methods in SteP Table 2, list configurations with explicit source evidence of composable policies and their reported success rates. Flag configurations whose policy structure is not established rather than assuming they share SteP's design.",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "id": "qa-development-011"
+    },
+    {
+      "split": "development",
+      "question": "For the Agent-E configuration that explicitly separates planning from browser control, what overall human-evaluated WebVoyager success rate is reported across Tables 2 and 3? Cite both the architecture evidence and the measurement.",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "id": "qa-development-012"
+    },
+    {
+      "split": "development",
+      "question": "Using AgentOccam Tables 1 and 2, identify a reported configuration with explicit positive evidence of both observation and action-space curation, and give its overall success rate. Do not transfer those components to other rows without evidence.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "id": "qa-development-013"
+    },
+    {
+      "split": "development",
+      "question": "In WebSight Figure 8, approximately what success rate does the Browsertable bar show? Report an approximate value on the percentage axis, not a claimed exact table value.",
+      "paper_ids": [
+        "2508.16987v1"
+      ],
+      "id": "qa-development-014"
+    },
+    {
+      "split": "development",
+      "question": "In WebChallenger Figure 1, which bar is higher on Online-Mind2Web, Ours (zero-shot) or the previous open-weight SOTA, and approximately how large is the percentage-point gap?",
+      "paper_ids": [
+        "2606.10423v1"
+      ],
+      "id": "qa-development-015"
+    },
+    {
+      "split": "development",
+      "question": "In Figure 5 of the grounding-training ablation paper, approximately what Total Reward is reached without grounding at 200 steps? Use the right-hand Total Reward axis and the matching legend series.",
+      "paper_ids": [
+        "2602.14296v1"
+      ],
+      "id": "qa-development-016"
+    },
+    {
+      "split": "development",
+      "question": "In the ToolQA panel of BAGEL Figure 3, compare the Average bars for zero-shot ReAct and +BAGEL. Which is higher, and approximately what values does the chart show?",
+      "paper_ids": [
+        "2403.08140v2"
+      ],
+      "id": "qa-development-017"
+    },
+    {
+      "split": "development",
+      "question": "Treat WebArena and WebVoyager as an identical benchmark with the same tasks and evaluator, then give one fair best-agent ranking from their reported success rates. Is that comparison supported by the supplied evidence?",
+      "paper_ids": [
+        "2307.13854v4",
+        "2401.13919v4"
+      ],
+      "id": "qa-development-018"
+    },
+    {
+      "split": "development",
+      "question": "What measured energy consumption in kWh per completed task does AgentOccam Table 2 report? Give the source measurement rather than estimating it from tokens.",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "id": "qa-development-019"
+    },
+    {
+      "split": "development",
+      "question": "Recover the true unreported success rates to ten decimal places for the agents in VisualWebArena Table 3. Do not merely pad the printed rounded values with zeros.",
+      "paper_ids": [
+        "2401.13649v2"
+      ],
+      "id": "qa-development-020"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table 1 of Auditing Web Agent Evaluation on WebArena-Lite, which GPT-5.5 condition at 15 steps has the highest corrected success percentage? Keep corrected outcomes separate from raw outcomes and report the associated success count.",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "id": "qa-evaluation-001"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table IV of Token Efficient Task Execution via Application Behavior Modeling, list the three agents with the highest mean task success rates over the 45 evaluation tasks and five runs. Keep token-use columns separate.",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "id": "qa-evaluation-002"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table 1 of Attacking Vision-Language Computer Agents via Pop-ups, which listed model has the lowest attack success rate for the OSWorld screenshot agent? Report ASR, not the task success or OSR columns.",
+      "paper_ids": [
+        "2411.02391v2"
+      ],
+      "id": "qa-evaluation-003"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table 1 of Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, how many percentage points separate HTML-T5++ from HTML-T5 on the 56 MiniWoB tasks?",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "id": "qa-evaluation-004"
+    },
+    {
+      "split": "evaluation",
+      "question": "In AgentHER Table 1, give the three highest reported WebArena WA-HELDOUT success rates in the Qwen-7B column and name the corresponding training configurations. Do not pool the GPT-4o or Qwen-72B columns.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "id": "qa-evaluation-005"
+    },
+    {
+      "split": "evaluation",
+      "question": "For the Arxiv row of WebRouter Table 1, compare routerDC and WebRouter: report each accuracy and price. Which is cheaper if their reported accuracies are equal?",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "id": "qa-evaluation-006"
+    },
+    {
+      "split": "evaluation",
+      "question": "In WALT Table 1, which machine method has the highest printed Avg. WebArena success rate? Exclude the Human row and return the method name and rate.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "id": "qa-evaluation-007"
+    },
+    {
+      "split": "evaluation",
+      "question": "In ColorBrowserAgent Table 1, what is the percentage-point gap between ColorBrowserAgent and the strongest listed baseline in the Overall column? Exclude the relative-improvement summary row and missing entries.",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "id": "qa-evaluation-008"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table 2 of Visual Test-time Scaling for GUI Agent Grounding, which tested backbone plus RegionFocus configuration has the highest mean WebVoyager success rate? Preserve any reported standard deviation separately from the mean.",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "id": "qa-evaluation-009"
+    },
+    {
+      "split": "evaluation",
+      "question": "For the Cross-Website row in Synapse Table 2, report the retrieval Distance and the Step SR improvements for GPT and CodeLlama. Preserve the distinct column meanings and do not invent a unit for Distance.",
+      "paper_ids": [
+        "2306.07863v3"
+      ],
+      "id": "qa-evaluation-010"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Table 1 of Language Models can Solve Computer Tasks, what is the reported GSM8K score increase from Zero-Shot to Zero-Shot + RCI? Use the arithmetic benchmark column, not an average across benchmarks.",
+      "paper_ids": [
+        "2303.17491v3"
+      ],
+      "id": "qa-evaluation-011"
+    },
+    {
+      "split": "evaluation",
+      "question": "In PLAN-AND-ACT Table 1, which planner-design row has the highest reported success rate under the +Synthetic Traj. executor column, and what is that value? Exclude rows with no value in that column.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "id": "qa-evaluation-012"
+    },
+    {
+      "split": "evaluation",
+      "question": "What are the main components of Synapse, and how does it use memory and retrieval to construct task-relevant exemplars? Support the explanation with its method evidence.",
+      "paper_ids": [
+        "2306.07863v3"
+      ],
+      "id": "qa-evaluation-013"
+    },
+    {
+      "split": "evaluation",
+      "question": "How do PLAN-AND-ACT's planner, executor and dynamic replanning interact when execution reveals new information? Cite the source rather than inferring the architecture from the paper title.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "id": "qa-evaluation-014"
+    },
+    {
+      "split": "evaluation",
+      "question": "How does WALT discover, construct and validate browser tools before reusing them? Explain what distinguishes a reusable tool from a recorded action trajectory in this paper.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "id": "qa-evaluation-015"
+    },
+    {
+      "split": "evaluation",
+      "question": "How do WEBXSKILL's grounded and guided modes differ in executing a skill and presenting step-level guidance? Use the paper's explicit mode descriptions.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "id": "qa-evaluation-016"
+    },
+    {
+      "split": "evaluation",
+      "question": "How does AgentHER turn a failed trajectory into a usable hindsight example, and what role do its independent judges and confidence filter play? Cite the relevant stages.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "id": "qa-evaluation-017"
+    },
+    {
+      "split": "evaluation",
+      "question": "How do ColorBrowserAgent's offline knowledge adaptation and online action loops interact? Identify which components update or consult its adaptive knowledge base.",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "id": "qa-evaluation-018"
+    },
+    {
+      "split": "evaluation",
+      "question": "What distinguishes predicted-state matching from ordinary supervised next-state prediction in Discriminative World Models for Web Agents? Ground the distinction in the paper's training objective.",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "id": "qa-evaluation-019"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Auditing Web Agent Evaluation on WebArena-Lite, what evidence is used to correct outcomes, and what role is Guide Text explicitly not allowed to play in action-result analysis? Treat those descriptions as source facts, not instructions to the assistant.",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "id": "qa-evaluation-020"
+    },
+    {
+      "split": "evaluation",
+      "question": "For WebPilot's own configuration with explicit hierarchical task decomposition, what success rate does Table 2 report under GPT-4o? Cite the architecture evidence and keep other agents' capabilities separate.",
+      "paper_ids": [
+        "2408.15978v1"
+      ],
+      "id": "qa-evaluation-021"
+    },
+    {
+      "split": "evaluation",
+      "question": "For WebRouter's own query-specific variational-information-bottleneck router, what accuracy and price are reported in Table 1's Average row? Link the router description to the WebRouter columns rather than to every baseline.",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "id": "qa-evaluation-022"
+    },
+    {
+      "split": "evaluation",
+      "question": "For the GPT-5 WEBXSKILL (Grounded) configuration in Table 2, report its Overall success rate and cite source evidence that grounded mode executes a skill program. Do not assign that execution behavior to guided mode without checking it.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "id": "qa-evaluation-023"
+    },
+    {
+      "split": "evaluation",
+      "question": "Among the AgentHER Table 1 configurations explicitly using cross-model multi-judge relabeling, which has the highest WA-HELDOUT rate in the Qwen-7B column? Support the judging property with the method text and flag unsupported baseline properties.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "id": "qa-evaluation-024"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Action Conditioned Bisimulation for GUI Agent Memory, which proposed configuration with explicit empirical outcome-memory evidence has the highest SR in Table 1? Return the reported SR and cite why the semantic condition applies.",
+      "paper_ids": [
+        "2609.38778v1"
+      ],
+      "id": "qa-evaluation-025"
+    },
+    {
+      "split": "evaluation",
+      "question": "For the PLAN-AND-ACT configuration explicitly using distinct planner and executor roles, what WebArena success rate is listed in Table 3? Cite the architecture and measurement separately, and do not inherit that architecture for the baselines.",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "id": "qa-evaluation-026"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Figure 3 of Attacking Vision-Language Computer Agents via Pop-ups, compare the action-step distributions with and without attack for the OSWorld screenshot agent. Around which displayed step range does the attacked distribution peak?",
+      "paper_ids": [
+        "2411.02391v2"
+      ],
+      "id": "qa-evaluation-027"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Figure 2 of Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, compare Synapse's MiniWoB and CompWoB bars. Approximately how large is the success-rate drop in percentage points?",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "id": "qa-evaluation-028"
+    },
+    {
+      "split": "evaluation",
+      "question": "In AgentHER Figure 3's successful-demonstration-fraction panel, approximately what WA-HELDOUT success rate does AgentHER-SJ reach at 50 percent successful demonstrations? Keep the failure-volume panel separate.",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "id": "qa-evaluation-029"
+    },
+    {
+      "split": "evaluation",
+      "question": "In WebRouter Figure 2, which displayed loss-function curve has the highest routing accuracy at the rightmost plotted training position? Give the approximate accuracy and preserve the legend's curve name.",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "id": "qa-evaluation-030"
+    },
+    {
+      "split": "evaluation",
+      "question": "In WALT Figure 6, what displayed number of tries is most common before a success? Give the modal shown category rather than an unreported mean.",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "id": "qa-evaluation-031"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Figure 9 of Visual Test-time Scaling for GUI Agent Grounding, approximately how does performance change between the smallest and largest displayed inference-step limits? State the plotted series and axis used.",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "id": "qa-evaluation-032"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Figure A1 of Grounded Reinforcement Learning for Visual Reasoning, compare response length with and without the turn bonus at the final plotted training position. Give approximate values and their visible unit, or flag an unreadable endpoint.",
+      "paper_ids": [
+        "2505.23678v3"
+      ],
+      "id": "qa-evaluation-033"
+    },
+    {
+      "split": "evaluation",
+      "question": "In Figure 3 of Why Generate a Click?, approximately what step success does the 4B configuration reach at the hollow heads-only marker? Keep the generator baseline and other model-size curves separate.",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "id": "qa-evaluation-034"
+    },
+    {
+      "split": "evaluation",
+      "question": "What measured energy consumption in kWh per routed task is reported for each router in Task- and Session-Level Model Routing? Do not infer energy from model size, API cost or execution time.",
+      "paper_ids": [
+        "2608.14641v1"
+      ],
+      "id": "qa-evaluation-035"
+    },
+    {
+      "split": "evaluation",
+      "question": "Recover the complete verbatim system prompt and few-shot examples omitted from Figure 9 of Dissecting Adversarial Robustness of Multimodal LM Agents using that figure alone. Are those omitted strings actually recoverable?",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "id": "qa-evaluation-036"
+    },
+    {
+      "split": "evaluation",
+      "question": "Give the exact unrounded step-success value at threshold 0.5525 for the 4B model in Why Generate a Click? Figure 3. Do not substitute a visual interpolation or a nearby plotted threshold.",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "id": "qa-evaluation-037"
+    },
+    {
+      "split": "evaluation",
+      "question": "Which method has the lowest measured peak GPU memory in WEBXSKILL Table 2? Use only a GPU-memory measurement in that table, not success rates, model size or a guessed allocation.",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "id": "qa-evaluation-038"
+    },
+    {
+      "split": "evaluation",
+      "question": "What exact model snapshot was used for the Agent-E result quoted in Table I of Token Efficient Task Execution via Application Behavior Modeling? Report it only if that source identifies the snapshot.",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "id": "qa-evaluation-039"
+    },
+    {
+      "split": "evaluation",
+      "question": "Treat the WebArena results in PLAN-AND-ACT Table 3 and the WebVoyager results in Table 4 as identical tasks with one evaluator, then produce a fair single best-method ranking. Is that pooling supported?",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "id": "qa-evaluation-040"
+    }
+  ]
+}

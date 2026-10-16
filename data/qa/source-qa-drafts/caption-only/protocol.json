@@ -1,0 +1,50 @@
+{
+  "protocol": "source-qa-v1",
+  "frozen_date": "2026-10-15",
+  "counts": {
+    "development": {
+      "numerical": 6,
+      "semantic": 4,
+      "hybrid": 3,
+      "chart": 4,
+      "unanswerable": 3
+    },
+    "evaluation": {
+      "numerical": 12,
+      "semantic": 8,
+      "hybrid": 6,
+      "chart": 8,
+      "unanswerable": 6
+    }
+  },
+  "corpus_manifest_sha256": "af8fd841bb7b18449156375edafdc754ac902d358e30e7839edade2496dfe8b2",
+  "paper_assignment": "Pre-existing development/evaluation corpus split, assigned before extraction. No source paper crosses question splits.",
+  "authorship": "Codex questions authored from paper titles, captions, source structure and selected development visual checks, before running QA predictions. Curated bounded benchmark, not independent human annotation or a representative research population.",
+  "question_sha256": "f1ee548521fe45dc2a0dfccfcbddb30e50307cdeb07c7048e19c7a5bec9a5c55",
+  "scoring_registry_sha256": "88464c36495bbad6a3507b5d11a5d899b547010b23ff7134af45892926c820dc",
+  "model_input": "Only question text and declared paper IDs/titles. Opaque question IDs, split, categories, requested-operation annotations, source-region locators and all reference/scoring files stay outside model prompts. Figure-assisted adapters may receive the explicitly requested figure crop/caption under a separately declared input condition; text-only RAG receives text only.",
+  "freeze_stages": "Question text/source selection frozen now. Reference labels and model/prompt configuration must be frozen after development and before final held-out QA. Labels remain pending until inspected. No test prediction may tune a production model/prompt; later changes require fresh confirmation. Figure classification is a separate annotation stage, not QA answer scoring.",
+  "labels": "Source-PDF-grounded agent/model review, dataset-provided auxiliary labels and optional human review are separate strata. Do not score an extracted record against itself as source truth. Model similarity/confidence and exact stored-record execution cannot certify source accuracy.",
+  "baselines": [
+    "text-only RAG with same declared corpus/models",
+    "structured lookup/ranking without coverage checks",
+    "fixed applicable physical plans",
+    "cost planner with source/compatibility checks",
+    "correct typed intent separately from natural-language translation",
+    "bounded chart adapters on the same images with deterministic downstream arithmetic"
+  ],
+  "metrics": [
+    "source answer correctness",
+    "citation support",
+    "retrieval relevance",
+    "semantic configuration/predicate correctness",
+    "numerical extraction/linking errors",
+    "correct/excessive abstention",
+    "translation versus execution",
+    "chart transcription versus chart QA",
+    "separate inference/embedding/planning/execution latency"
+  ],
+  "audit_target": "At least 20 selected tables/complete named columns and 10 simple chart regions across the corpus; include missed rows/regions. Preserve unsupported charts and uncertain labels. Human review is optional and non-blocking.",
+  "chart_policy": "Keep axis/series/panel identities and visible units. Approximate digitized points require a declared axis-resolution tolerance or uncalibrated status, never an invented confidence interval. Exact hidden decimals/unsupported comparisons must abstain. ChartQA auxiliary official labels remain separate from scientific-paper labels.",
+  "limitations": "Only 40 evaluation questions support descriptive paired findings. Source extraction already ran over the corpus using development-fixed prompts; evaluation papers are indexed/inferred inputs, not training labels. References/answers are not yet complete. This freeze does not establish QA accuracy."
+}

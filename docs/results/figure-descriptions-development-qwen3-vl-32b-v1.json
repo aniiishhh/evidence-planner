@@ -1,0 +1,592 @@
+{
+  "status": "complete",
+  "configuration": {
+    "protocol": "scientific-figure-inventory-v1",
+    "model": "qwen3-vl-32b",
+    "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+    "implementation_sha256": "fb3ea293f9ffb4e32bc66f2d699582690d52013c3344f45c28f648c5703e9c94",
+    "gateway_addons": "off"
+  },
+  "selection": {
+    "split": "development",
+    "limit": 12,
+    "per_paper": 2,
+    "rule": "Seeded paper round robin (51071); chart-caption candidates before diagrams/other; larger crops first within a priority; skip area under 20K pixels. Selection never uses model outcomes.",
+    "ids": [
+      "2307.13854v4-picture-4",
+      "2509.21072v1-picture-3",
+      "2504.10127v2-picture-2",
+      "2506.03533v2-picture-6",
+      "2508.16987v1-picture-8",
+      "2605.24786v1-picture-1",
+      "2410.19100v3-picture-1",
+      "2606.10423v1-picture-0",
+      "2306.00245v2-picture-3",
+      "2608.06171v1-picture-0",
+      "2403.08140v2-picture-2",
+      "2602.14296v1-picture-5"
+    ]
+  },
+  "inventory_sha256": "ab252e1e17f1e3775491539eb107f66c9d2bc1e61bab2f6943b5645b1f8d8a80",
+  "results": [
+    {
+      "status": "complete",
+      "source_id": "2307.13854v4-picture-4",
+      "source_sha256": "2c5568a3785ee921d30cf311edfa7f47eb24b5e10624c4de204811e66e506835",
+      "description": {
+        "kind": "pie",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 1,
+        "axis_labels": [],
+        "category_labels": [
+          "Map",
+          "CMS",
+          "Cross Site",
+          "Gitlab",
+          "Reddit",
+          "E-commerce"
+        ],
+        "series_labels": [],
+        "description": "A pie chart showing the distribution of user intents across different website categories. The chart is divided into six colored sectors, each labeled with a website type and its corresponding percentage share: Map (13.4%), CMS (22.4%), Cross Site (5.9%), Gitlab (22.2%), Reddit (13.1%), and E-commerce (23.0%). The largest segment is E-commerce, followed by CMS and Gitlab. The 'Cross Site' category, which represents intents requiring interaction with multiple websites, is the smallest segment.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "7968978543ffa3b76c08036eca85ac3bc3b788af7cb2ae2c42e239723455984d",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 9139.674333389848,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2509.21072v1-picture-3",
+      "source_sha256": "13a016ef8607f1b81cdc39e8f6c0f5a009879d2d17e31454670034fa7ff02b4e",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Success rates (%) on VisualWebArena",
+          "Average Steps of Different Domains on VisualWebArena"
+        ],
+        "category_labels": [
+          "WebDreamer",
+          "TreeSearch",
+          "ExAct",
+          "ReconAct",
+          "Human",
+          "ReAct",
+          "TreeSearch",
+          "WebDreamer",
+          "ReconAct"
+        ],
+        "series_labels": [
+          "WebDreamer",
+          "TreeSearch",
+          "ExAct",
+          "ReconAct",
+          "Human",
+          "ReAct",
+          "TreeSearch",
+          "WebDreamer",
+          "ReconAct"
+        ],
+        "description": "The image contains two side-by-side bar charts. The left chart shows success rates (%) on the VisualWebArena dataset for five agents: WebDreamer (23.6%), TreeSearch (26.4%), ExAct (33.74%), ReconAct (36.48%), and Human (88.7%). The right chart displays average steps across four domains (classified, reddit, shopping, avg) for four agents: ReAct, TreeSearch, WebDreamer, and ReconAct. Each agent has four bars corresponding to the domains, with numerical values labeled on top of each bar. The legend for the right chart identifies the domain colors: light gray for classified, medium gray for reddit, dark gray for shopping, and dark gray for avg (which appears to be a mislabeling, as it overlaps with shopping).",
+        "caption_crop_mismatch": false,
+        "issues": [
+          "The right chart's legend labels 'avg' and 'shopping' with the same color (dark gray), which may cause confusion.",
+          "The right chart's x-axis labels repeat 'TreeSearch' and 'ReconAct' for different agents, which is likely a misalignment or labeling error."
+        ]
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "a79d440b6ebb188249dd258331ab7fadfc5ad4dbe18cad6d14b2ad37aa21d22f",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 17121.476375032216,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2504.10127v2-picture-2",
+      "source_sha256": "3c347d41d5a5dfab70b13a2dd6cf95bd395c411fcf480c09639269440d19b193",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "# Mid-Training Data",
+          "Success Rate (%)",
+          "Progress Rate (%)"
+        ],
+        "category_labels": [
+          "0",
+          "50k",
+          "100k",
+          "150k",
+          "200k",
+          "250k",
+          "300k"
+        ],
+        "series_labels": [
+          "Success Rate",
+          "Progress Rate"
+        ],
+        "description": "The figure contains two side-by-side line charts. The left chart shows 'Success Rate (%)' on the y-axis and '# Mid-Training Data' on the x-axis, with a single blue line connecting data points labeled with values (9.0, 10.8, 11.7, 15.8, 13.6, 21.2). The right chart displays both 'Success Rate (%)' (left y-axis, blue line) and 'Progress Rate (%)' (right y-axis, brown line) against '# Mid-Training Data' (x-axis). The blue line has data points labeled (6.0, 7.6, 10.0, 10.9, 9.2, 9.8), and the brown line has points labeled (26.3, 26.7, 30.5, 31.6, 33.0, 34.3). Both charts have gridlines and share the same x-axis categories.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "afc62aac71357ba3a33dd39fd7b22cc703d9f8e0922b16992b481de709af37b9",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 12846.419834066182,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2506.03533v2-picture-6",
+      "source_sha256": "5162e12d3487e0a6064cd187d6274db9bc38a85db1368c666104ca9a73fca40e",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Model",
+          "Number of Successes"
+        ],
+        "category_labels": [
+          "GPT-4o-mini",
+          "Go-Browse-7B",
+          "NNetNav-7B"
+        ],
+        "series_labels": [
+          "Easy",
+          "Medium",
+          "Hard"
+        ],
+        "description": "Two side-by-side bar charts comparing the number of successes for three models (GPT-4o-mini, Go-Browse-7B, NNetNav-7B) across three difficulty levels (Easy, Medium, Hard). The left chart is for In-Domain-Adjacent (IDA) tasks, and the right chart is for Out-of-Distribution (OOD) tasks. Each bar is labeled with its exact value. The legend indicates difficulty levels with colors: teal for Easy, yellow for Medium, and red for Hard.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "896d7fb499dd47c9f273e4e9f088e7500e6b08fc761b4ef0344da88635a7b267",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 8548.225750215352,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2508.16987v1-picture-8",
+      "source_sha256": "f1892713b6107a62ca0985a8bd8921cee93f482c6104d09333c15a6af515cd6d",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Success Rate (%)",
+          "Websight, Browserable, Browser Use, Skyvern 2.0, Claude Computer Use, Agent-E, Runner H 0.1, General Operator, Webbyager Agent"
+        ],
+        "category_labels": [
+          "Websight",
+          "Browserable",
+          "Browser Use",
+          "Skyvern 2.0",
+          "Claude Computer Use",
+          "Agent-E",
+          "Runner H 0.1",
+          "General Operator",
+          "Webbyager Agent"
+        ],
+        "series_labels": [
+          "Websight",
+          "Startups",
+          "Frontier Labs",
+          "Young Labs"
+        ],
+        "description": "A horizontal bar chart comparing the success rates of various agents, including Websight, Browserable, Browser Use, Skyvern 2.0, Claude Computer Use, Agent-E, Runner H 0.1, General Operator, and Webbyager Agent. The y-axis represents success rate in percentage, ranging from 0 to 100. Each agent is represented by a colored bar, with colors corresponding to agent categories: Websight (light blue), Startups (orange), Frontier Labs (yellow), and Young Labs (purple). The chart shows that Browserable, Browser Use, and Skyvern 2.0 have the highest success rates, while Websight and Webbyager Agent have lower rates.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "f9591d6b882a1b51505a0f9edabcbb939c6a6ff3d0164d4ea44484a9fba79586",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 12890.527457930148,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2605.24786v1-picture-1",
+      "source_sha256": "74ba52a61408d2d6aa739588bf0e94137b5b279ef93ec6416e4bf430d17eb517",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 3,
+        "axis_labels": [
+          "Peak memory (MB, log)",
+          "Perplexity",
+          "Generated tokens",
+          "Peak KV memory (MB)"
+        ],
+        "category_labels": [
+          "4 \u00d7 10\u00b9",
+          "6 \u00d7 10\u00b9",
+          "10\u00b2",
+          "1000",
+          "2000",
+          "3000",
+          "4000"
+        ],
+        "series_labels": [
+          "Full KV",
+          "Sliding-512",
+          "H2O",
+          "Scissorchands",
+          "SnapKV",
+          "PyramidKV",
+          "Conf-KV",
+          "Conf+INT8"
+        ],
+        "description": "The figure contains two main plots. The left plot is a scatter plot showing the memory-quality Pareto frontier for GPT-2 at 2048 tokens, with perplexity on the y-axis and peak memory (log scale) on the x-axis. Various memory-efficient methods (e.g., Full KV, Sliding-512, H2O, etc.) are represented as colored points, with a dashed line indicating the Pareto frontier. The right side contains two line plots: one for GPT-2 (124M) and one for Qwen-32B, both showing peak KV memory (y-axis) versus generated tokens (x-axis, log scale). Each model's plot includes multiple lines corresponding to different memory optimization techniques (e.g., Full KV, PyramidKV, Conf-KV, etc.).",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "cd4e4b384c43873b8d35548c2925c2950add9be1d5ffb0a46969137b5becf2e3",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 14014.010832644999,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2410.19100v3-picture-1",
+      "source_sha256": "a01974cf3c1ef92cb88cd16d8c016090ed9bfef6a8df7dbecbd81cdc0155ebb0",
+      "description": {
+        "kind": "pie",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 2,
+        "axis_labels": [],
+        "category_labels": [
+          "Easy",
+          "Medium",
+          "Hard"
+        ],
+        "series_labels": [
+          "Easy",
+          "Medium",
+          "Hard"
+        ],
+        "description": "The image contains two side-by-side pie charts. The left chart, titled 'Video Difficulty Task Distribution', shows three segments: 'Easy' (31.9%, 127), 'Medium' (30.4%, 121), and 'Hard' (37.7%, 150). The right chart, titled 'Agent Difficulty Task Distribution', shows 'Easy' (20.1%, 80), 'Medium' (44.7%, 178), and 'Hard' (35.2%, 140). Each segment is color-coded and labeled with percentage and count in parentheses.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "120ffd61321fbd24a4c3285d6f70f11c1f5a042fb38c9a2b528c3f9f5a31e9f5",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 8855.170542374253,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2606.10423v1-picture-0",
+      "source_sha256": "c4da3ef8f24baba6dbbe5025cb7c31d5e9dba8f259c37a344f373a6cec6ed7e6",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Success rate",
+          "WebArena",
+          "VisualWebArena",
+          "Online-Mind2Web",
+          "WorkArena"
+        ],
+        "category_labels": [
+          "WebArena",
+          "VisualWebArena",
+          "Online-Mind2Web",
+          "WorkArena"
+        ],
+        "series_labels": [
+          "Ours (zero-shot)",
+          "Prev. open-weight SOTA"
+        ],
+        "description": "A grouped bar chart comparing the success rates of two web navigation agents across four benchmarks. The pink bars represent 'Ours (zero-shot)' and the dark bars represent 'Prev. open-weight SOTA'. The chart shows that 'Ours' outperforms the previous state-of-the-art in all four benchmarks, with success rates of 56.3%, 48.7%, 51.0%, and 70.9% respectively, compared to 48.4%, 46.6%, 48.6%, and 51.5% for the previous SOTA.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "c93de28e1ef4bf69d5165bd5cab3e6762a1162f3d8897f3f0af0bb9f3755df59",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 9921.86062503606,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2306.00245v2-picture-3",
+      "source_sha256": "7933ed9ca9b80dba465e9e88c85a25bbea050c33b79cab32ecfe89d1b12804e0",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": false,
+        "panels": 1,
+        "axis_labels": [
+          "x-axis: Task names (e.g., 'chrome_clear_history', 'click_widget', etc.)",
+          "y-axis: Score (0 to 100)"
+        ],
+        "category_labels": [
+          "chrome_clear_history",
+          "chrome_close_tab",
+          "chrome_delete_bookmarks",
+          "chrome_delete_cookies",
+          "chrome_delete_history",
+          "chrome_delete_passwords",
+          "chrome_delete_searches",
+          "chrome_delete_site_data",
+          "chrome_delete_site_data_soft",
+          "chrome_delete_site_data_hard",
+          "chrome_delete_site_data_large",
+          "chrome_delete_site_data_medium",
+          "chrome_delete_site_data_small",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large",
+          "chrome_delete_site_data_very_medium",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large",
+          "chrome_delete_site_data_very_medium",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large",
+          "chrome_delete_site_data_very_medium",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large",
+          "chrome_delete_site_data_very_medium",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large",
+          "chrome_delete_site_data_very_medium",
+          "chrome_delete_site_data_very_small",
+          "chrome_delete_site_data_very_large"
+        ],
+        "series_labels": [],
+        "description": "A horizontal bar chart showing performance scores (0-100) for various MiniWob++ tasks. The bars are arranged from left to right by the relative difference in performance between PIX2ACT and human crowdworkers. A dashed line separates tasks where crowdworkers are better (left) from those where PIX2ACT is better (right). The bars are teal, and the chart lacks explicit series labels (e.g., no legend), but the caption indicates blue for PIX2ACT and green for crowdworkers \u2014 these colors are not visible in the crop. The x-axis lists task names, and the y-axis shows scores.",
+        "caption_crop_mismatch": false,
+        "issues": [
+          "The x-axis category labels are extremely dense and partially overlapping, making many unreadable.",
+          "The caption mentions blue and green bars for PIX2ACT and crowdworkers, but the crop shows only teal bars \u2014 suggesting a color mismatch or missing legend.",
+          "The chart appears to be a single series of bars, but the caption implies a comparison \u2014 possibly the bars represent the difference or one of the two scores, not both."
+        ]
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "d53ccad2ff0ed9cee54fb16cac72b8f7998336fef7ce3a9e1c15a0cf121d15a0",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 22427.373624872416,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2608.06171v1-picture-0",
+      "source_sha256": "6bf61d526d4c9282624019c08db113d29ba981e5d32ce0dd265166c548c0c0b7",
+      "description": {
+        "kind": "diagram",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 3,
+        "axis_labels": [],
+        "category_labels": [],
+        "series_labels": [],
+        "description": "The image is a diagram illustrating the components and workflow of an agent interacting with a web page. It is divided into three main sections: (1) Agent \u2194 Web Page, showing the interaction between an agent and a web page, with a single agent step involving a task and page observation processed by an LLM to produce thought, grounding, and action outputs, along with core action space options (Click, Type, Select, Scroll, Back, Finish). (2) Grounding representations, which details three types of grounding: DOM (Accessibility-tree text grounding by element IDs), SoM (Set-of-Marks grounding by numbered marks), and Vision (visual grounding by coordinates), each with example screenshots. (3) Routing and outcomes, which outlines routing policies including Oracle upper bound, Learned triage, Confidence cascade, and Fixed single mode, along with outcomes such as success-rate ceiling and lower cost at same success rate. The diagram uses boxes, arrows, and text to represent the flow and relationships between these components.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "e8e43e9b78ce4574fc22eece659c63b2f4d91af52e22c0256389a8f69bdc4bae",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 11230.202083010226,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2403.08140v2-picture-2",
+      "source_sha256": "ab990d4251ff4f5610add799064c9ddc12af9f19a1719364234677dd0f0d5244",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "book-flight",
+          "choose-date",
+          "social-media",
+          "email-inbox",
+          "click-checkboxes-soft",
+          "click-tab-2-hard",
+          "social-media-some",
+          "tic-tac-toe",
+          "use-autocomplete",
+          "search-engine",
+          "Average"
+        ],
+        "category_labels": [
+          "book-flight",
+          "choose-date",
+          "social-media",
+          "email-inbox",
+          "click-checkboxes-soft",
+          "click-tab-2-hard",
+          "social-media-some",
+          "tic-tac-toe",
+          "use-autocomplete",
+          "search-engine",
+          "Average"
+        ],
+        "series_labels": [
+          "Zero-Shot",
+          "+ BAGEL"
+        ],
+        "description": "The image displays two side-by-side bar charts comparing performance metrics across domains for two datasets: MiniWob++ (left) and ToolQA (right). Each chart shows two sets of bars for each domain: light green for 'Zero-Shot' (no synthetic demonstrations) and dark blue for '+ BAGEL' (using demonstrations obtained via BAGEL). The left chart (MiniWob++) reports mean reward, while the right chart (ToolQA) reports F1 score. The x-axis lists domain names, and the y-axis represents the score (0 to 100). In both datasets, the '+ BAGEL' bars are generally higher than the 'Zero-Shot' bars, indicating improved performance. The 'Average' bar at the end of each chart shows an overall improvement with BAGEL. The legend is located in the top-right corner of the ToolQA chart.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "a44cc7f0f566c68eeb41e5d425ec910ed3bcb2b7a1d4660a261c50fd2edac7ca",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 14340.578291099519,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2602.14296v1-picture-5",
+      "source_sha256": "a7b6e318c575ebee57dda91740f2a5f6e7b895f298b0f8a2f65504e1beda8b0c",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Steps",
+          "Coordinate Reward",
+          "Total Reward"
+        ],
+        "category_labels": [
+          "25",
+          "50",
+          "75",
+          "100",
+          "125",
+          "150",
+          "175",
+          "200"
+        ],
+        "series_labels": [
+          "Coordinate Reward (w/ Grounding)",
+          "Coordinate Reward (w/o Grounding)",
+          "Total Reward (w/ Grounding)",
+          "Total Reward (w/o Grounding)"
+        ],
+        "description": "A line chart showing the progression of Coordinate Reward and Total Reward over Steps, comparing models with and without grounding training data. Two y-axes are used: the left axis for Coordinate Reward (0.0 to 1.0) and the right axis for Total Reward (0.0 to 2.5). Four lines are plotted: two for Coordinate Reward (with and without grounding, using solid and dashed lines respectively) and two for Total Reward (with and without grounding, using solid and dashed lines respectively). The legend indicates the series: 'Coordinate Reward (w/ Grounding)', 'Coordinate Reward (w/o Grounding)', 'Total Reward (w/ Grounding)', and 'Total Reward (w/o Grounding)'.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "qwen3-vl-32b",
+      "served_model": "qwen3-vl-32b-instruct",
+      "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+      "response_sha256": "616d4baa06fb16c1162509b1d306fd50888820d8a52568b64955c51dace2fdb7",
+      "gateway_headers": {
+        "x-obleth-model-variant": "qwen3-vl-32b",
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 12673.625083640218,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    }
+  ],
+  "classification_counts": {
+    "pie": 2,
+    "simple_bar": 6,
+    "simple_line": 2,
+    "mixed": 1,
+    "diagram": 1
+  }
+}

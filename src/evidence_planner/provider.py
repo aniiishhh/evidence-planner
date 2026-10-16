@@ -27,18 +27,23 @@ class Voyager:
     def close(self):
         self.client.close()
 
-    def request(self, endpoint, payload, *, replay=True):
+    def request(self, endpoint, payload, *, replay=True, gateway_addons=None):
         # Payload never contains credentials. Cache address includes endpoint/base/model/prompt settings.
-        digest = hashlib.sha256(
-            json.dumps([str(self.client.base_url), endpoint, payload], sort_keys=True).encode()
-        ).hexdigest()
+        if gateway_addons not in (None, "off"):
+            raise ValueError("gateway_addons must be unset or off")
+        identity = [str(self.client.base_url), endpoint, payload]
+        headers = {}
+        if gateway_addons == "off":
+            headers["x-obleth-boons"] = "off"
+            identity.append(headers)
+        digest = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         target = self.cache / f"{digest}.json"
         if replay and target.exists():
             result = json.loads(target.read_text())
             return dict(result, replayed=True)
         start = time.perf_counter()
         for attempt in range(3):
-            response = self.client.post(endpoint, json=payload)
+            response = self.client.post(endpoint, json=payload, headers=headers)
             if response.status_code not in (429, 500, 502, 503, 504):
                 break
             if attempt < 2:
@@ -52,6 +57,21 @@ class Voyager:
             "response": response.json(),
             "elapsed_ms": (time.perf_counter() - start) * 1000,
             "replayed": False,
+            "gateway_headers": {
+                name: response.headers[name]
+                for name in (
+                    "x-obleth-boons",
+                    "x-obleth-model-variant",
+                    "x-obleth-reasoning-effort",
+                    "x-obleth-reasoning-effort-requested",
+                    "x-obleth-model-status",
+                    "x-obleth-model-replacement",
+                    "deprecation",
+                    "sunset",
+                )
+                if name in response.headers
+            },
+            "gateway_addons_requested": gateway_addons,
         }
         temp = target.with_suffix(f".{os.getpid()}.{uuid.uuid4().hex}.tmp")
         temp.write_text(json.dumps(result, indent=2) + "\n")
@@ -70,7 +90,7 @@ class Voyager:
             raise ValueError("Invalid embedding batch shape or values")
         return vectors, result
 
-    def chat(self, messages, model="qwen36-35b-a3b", *, schema=None, max_tokens=800):
+    def chat(self, messages, model="qwen36-35b-a3b", *, schema=None, max_tokens=800, gateway_addons=None):
         payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
         if model.startswith(("qwen36-", "gemma4-")):
             payload["reasoning_effort"] = "none"
@@ -79,4 +99,4 @@ class Voyager:
                 "type": "json_schema",
                 "json_schema": {"name": "answer", "strict": True, "schema": schema},
             }
-        return self.request("chat/completions", payload)
+        return self.request("chat/completions", payload, gateway_addons=gateway_addons)

@@ -1,0 +1,448 @@
+{
+  "status": "complete",
+  "configuration": {
+    "protocol": "scientific-figure-inventory-v1",
+    "model": "gemma4-31b-it",
+    "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+    "implementation_sha256": "1fee7260d79b73a86769622c274f0beae5071ecf2297af057c75cb44339ed928",
+    "gateway_addons": "off"
+  },
+  "selection": {
+    "split": "development",
+    "limit": 12,
+    "per_paper": 2,
+    "rule": "Seeded paper round robin (51071); chart-caption candidates before diagrams/other; larger crops first within a priority; skip area under 20K pixels. Selection never uses model outcomes.",
+    "ids": [
+      "2307.13854v4-picture-4",
+      "2509.21072v1-picture-3",
+      "2504.10127v2-picture-2",
+      "2506.03533v2-picture-6",
+      "2508.16987v1-picture-8",
+      "2605.24786v1-picture-1",
+      "2410.19100v3-picture-1",
+      "2606.10423v1-picture-0",
+      "2306.00245v2-picture-3",
+      "2608.06171v1-picture-0",
+      "2403.08140v2-picture-2",
+      "2602.14296v1-picture-5"
+    ]
+  },
+  "inventory_sha256": "ab252e1e17f1e3775491539eb107f66c9d2bc1e61bab2f6943b5645b1f8d8a80",
+  "results": [
+    {
+      "status": "complete",
+      "source_id": "2307.13854v4-picture-4",
+      "source_sha256": "2c5568a3785ee921d30cf311edfa7f47eb24b5e10624c4de204811e66e506835",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 1,
+        "axis_labels": [],
+        "series_labels": [
+          "CMS",
+          "Map",
+          "E-commerce",
+          "Reddit",
+          "Gitlab",
+          "Cross Site"
+        ],
+        "description": "A pie chart showing the intent distribution across five different categories: CMS (22.4%), Map (13.4%), E-commerce (23.0%), Reddit (13.1%), and Gitlab (22.2%). A small slice labeled 'Cross Site' is also present at 5.9%.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "e34f1ec386394ba0353ee21bcb58ffde582d102285e208c12bebea79789b2c69",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 7041.508041787893,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2509.21072v1-picture-3",
+      "source_sha256": "13a016ef8607f1b81cdc39e8f6c0f5a009879d2d17e31454670034fa7ff02b4e",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Success rates (%)",
+          "Average Steps"
+        ],
+        "series_labels": [
+          "WebDreamer",
+          "TreeSearch",
+          "ExAct",
+          "ReconAct",
+          "Human",
+          "classifieds",
+          "reddit",
+          "shopping",
+          "avg"
+        ],
+        "description": "The image contains two side-by-side bar charts. The left chart, titled 'Success rates (%) on VisualWebArena', compares the success rates of five agents: WebDreamer (23.6%), TreeSearch (26.4%), ExAct (33.74%), ReconAct (36.48%), and Human (88.7%). The right chart, titled 'Average Steps of Different Domains on VisualWebArena', shows the average steps for four agents (ReAct, TreeSearch, WebDreamer, and ReconAct) across four categories: classifieds, reddit, shopping, and avg, as indicated by the legend.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "7eb4d4441c565ef61b8e50d1bc525b4b556f5d7e74c9d2d874b61c7fa111acc4",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 8947.685666847974,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2504.10127v2-picture-2",
+      "source_sha256": "3c347d41d5a5dfab70b13a2dd6cf95bd395c411fcf480c09639269440d19b193",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Success Rate (%)",
+          "# Mid-Training Data",
+          "Success Rate (%)",
+          "Progress Rate (%)",
+          "# Mid-Training Data"
+        ],
+        "series_labels": [
+          "Success Rate",
+          "Progress Rate"
+        ],
+        "description": "The image contains two line charts showing the performance of models trained on GUIMid across different data scales. The left panel shows the 'Performance on AndroidWorld of Varying Data Scales' with a single blue line representing Success Rate (%) against '# Mid-Training Data'. The right panel shows the 'Performance on WebArena of Varying Data Scales' with two lines: a blue line for 'Success Rate' (left y-axis) and a brown line for 'Progress Rate' (right y-axis), both plotted against '# Mid-Training Data'.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "4018a8478586829882a2c8add1c4a21429af5e29512be425d8347483bf845e52",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 10023.509125225246,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2506.03533v2-picture-6",
+      "source_sha256": "5162e12d3487e0a6064cd187d6274db9bc38a85db1368c666104ca9a73fca40e",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Model",
+          "Number of Successes"
+        ],
+        "series_labels": [
+          "Easy",
+          "Medium",
+          "Hard"
+        ],
+        "description": "The image contains two side-by-side bar charts showing the number of successes for three models (GPT-4o-mini, Go-Browse-7B, NNetNav-7B) across three difficulty levels (Easy, Medium, Hard). The left panel is titled 'Successes by Difficulty - In-Domain-Adjacent (IDA)' and the right panel is titled 'Successes by Difficulty - Out-of-Distribution (OOD)'.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "0aaff4587513920015adc69f54c2a2b75323040b15742a834689fade6ef1eba8",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 6528.265541419387,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2508.16987v1-picture-8",
+      "source_sha256": "f1892713b6107a62ca0985a8bd8921cee93f482c6104d09333c15a6af515cd6d",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Success Rate (%)",
+          "WebSight, Browserable, Browser Use, Skyvern 2.0, Claude Computer Use, Agent-E, Runner H 0.1, OpenAI Operator, WebVoyager Agent"
+        ],
+        "series_labels": [
+          "WebSight",
+          "Startups",
+          "Frontier Labs",
+          "Young Labs"
+        ],
+        "description": "A bar chart titled 'Agent Success Rates' comparing the success rates of various agents. The x-axis lists different agents, and the y-axis represents the success rate in percentage. The bars are color-coded by 'Agent Categories': WebSight (light blue), Startups (orange), Frontier Labs (yellow), and Young Labs (purple).",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "a8d75e3f0adc7ac9e741d15854b027215490addfcc279789158c6ab0f3bb4555",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 9762.896500062197,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2605.24786v1-picture-1",
+      "source_sha256": "74ba52a61408d2d6aa739588bf0e94137b5b279ef93ec6416e4bf430d17eb517",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [
+          "Peak memory (MB, log)",
+          "Perplexity",
+          "Generated tokens",
+          "Peak KV memory (MB)",
+          "Generated tokens",
+          "Peak KV memory (MB)"
+        ],
+        "series_labels": [
+          "Full KV",
+          "Sliding-512",
+          "H2O",
+          "Scissorhands",
+          "SnapKV",
+          "PyramidKV",
+          "Conf-KV",
+          "Conf+INT8",
+          "Pareto frontier"
+        ],
+        "description": "The image contains two main panels. The left panel is a scatter plot showing the 'Memory-quality Pareto (GPT-2, 2048 tokens)' with Perplexity on the y-axis and Peak memory (MB, log) on the x-axis. Various methods (Full KV, Sliding-512, H2O, Scissorhands, SnapKV, PyramidKV, Conf-KV, Conf+INT8) are plotted as colored markers, with a dashed line representing the Pareto frontier. The right panel consists of two line charts showing 'Peak KV memory (MB)' versus 'Generated tokens' for 'GPT-2 (124M)' and 'Qwen-32B'. Both line charts use the same color-coded legend as the left panel to track different KV cache management methods.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "06857238162797ea634e23792bbfa8ee2272ed3536f95d60c697230a76979c63",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 10351.681583095342,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2410.19100v3-picture-1",
+      "source_sha256": "a01974cf3c1ef92cb88cd16d8c016090ed9bfef6a8df7dbecbd81cdc0155ebb0",
+      "description": {
+        "kind": "mixed",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 2,
+        "axis_labels": [],
+        "series_labels": [],
+        "description": "The image contains two pie charts showing task distributions. The left chart, titled 'Video Difficulty Task Distribution', is divided into three segments: 'Hard' (37.7%, 150), 'Medium' (30.4%, 121), and 'Easy' (31.9%, 127). The right chart, titled 'Agent Difficulty Task Distribution', is divided into three segments: 'Hard' (35.2%, 140), 'Medium' (44.7%, 178), and 'Easy' (20.1%, 80).",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "75fd0e06f87bf7b3ca058428a5b6a9dc12f4c0d6b27b110394d4bb82d3439ac1",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 6748.067375272512,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2606.10423v1-picture-0",
+      "source_sha256": "c4da3ef8f24baba6dbbe5025cb7c31d5e9dba8f259c37a344f373a6cec6ed7e6",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Success rate",
+          "WebArena, VisualWebArena, Online-Mind2Web, WorkArena"
+        ],
+        "series_labels": [
+          "Ours (zero-shot)",
+          "Prev. open-weight SOTA"
+        ],
+        "description": "A grouped bar chart comparing the success rates of 'Ours (zero-shot)' (magenta) and 'Prev. open-weight SOTA' (dark navy) across four benchmarks: WebArena, VisualWebArena, Online-Mind2Web, and WorkArena. For each benchmark, 'Ours (zero-shot)' shows a higher success rate than the previous SOTA.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "182fcbbce921c2ef513affa39f356239aa7ad319755aa7d2eadad41922707f4c",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 6409.393459092826,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2306.00245v2-picture-3",
+      "source_sha256": "7933ed9ca9b80dba465e9e88c85a25bbea050c33b79cab32ecfe89d1b12804e0",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "0",
+          "100"
+        ],
+        "series_labels": [
+          "PIX2ACT",
+          "human crowdworkers"
+        ],
+        "description": "A bar chart comparing the performance scores of PIX2ACT (blue bars) and human crowdworkers (green bars) across various MiniWob++ tasks. The tasks are listed on the x-axis and are ordered by the relative difference in performance between the two groups. The chart is divided into two sections by dotted lines: 'Crowdworkers are better' on the left and 'PIX2ACT is better' on the right.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "9e1bfbd1a19dbbe698be1267a07764dda32904a2fb94e28815095f289d4184cc",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 6028.030250221491,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2608.06171v1-picture-0",
+      "source_sha256": "6bf61d526d4c9282624019c08db113d29ba981e5d32ce0dd265166c548c0c0b7",
+      "description": {
+        "kind": "diagram",
+        "readable_numeric_axes": false,
+        "readable_series": false,
+        "panels": 3,
+        "axis_labels": [],
+        "series_labels": [],
+        "description": "A three-panel diagram illustrating a system for agent-web page interaction, grounding representations, and routing outcomes. Panel 1 ('Agent <-> Web Page') shows a loop where an agent interacts with a web page via an LLM that produces a thought, grounding, and action based on context. Panel 2 ('Grounding representations') details three methods: DOM (accessibility-tree text grounding by element IDs), SoM (Set-of-Marks grounding by numbered marks), and Vision (visual grounding by coordinates). Panel 3 ('Routing and outcomes') displays a hierarchy of routing policies including an 'Oracle upper bound', 'Learned triage', 'Confidence cascade', and 'Fixed single mode', leading to outcomes such as a 'Success-rate ceiling' and 'Lower cost at same success rate'.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "abbb3c8e4e3f207c7be3a1cd80009cdabcfd1c56af2c010669270a1372c51c9f",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 10097.978833131492,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2403.08140v2-picture-2",
+      "source_sha256": "ab990d4251ff4f5610add799064c9ddc12af9f19a1719364234677dd0f0d5244",
+      "description": {
+        "kind": "simple_bar",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 2,
+        "axis_labels": [],
+        "series_labels": [
+          "Zero-Shot",
+          "+ BAGEL"
+        ],
+        "description": "The image contains two side-by-side bar charts comparing 'Zero-Shot' (light green) and '+ BAGEL' (dark blue) performance across different domains for two datasets: MiniWob++ and ToolQA. The left chart (MiniWob++) shows mean reward across domains including 'book-flight', 'choose-date', 'social-media', 'email-inbox', 'click-checkboxes-soft', 'click-tab-2-hard', 'social-media-some', 'tic-tac-toe', 'use-autocomplete', 'search-engine', and an 'Average'. The right chart (ToolQA) shows F1 scores across domains including 'Agenda', 'AirBnB', 'Coffee', 'DBLP', 'Flights', 'GSM8K', 'Scirex', 'Yelp', and an 'Average'.",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "1dd05d225309efa8ae0923c035b14e65f20fa3609b2d6c80b4795485e7a5ea17",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 9819.320708047599,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    },
+    {
+      "status": "complete",
+      "source_id": "2602.14296v1-picture-5",
+      "source_sha256": "a7b6e318c575ebee57dda91740f2a5f6e7b895f298b0f8a2f65504e1beda8b0c",
+      "description": {
+        "kind": "simple_line",
+        "readable_numeric_axes": true,
+        "readable_series": true,
+        "panels": 1,
+        "axis_labels": [
+          "Steps",
+          "Coordinate Reward",
+          "Total Reward"
+        ],
+        "series_labels": [
+          "Coordinate Reward (w/ Grounding)",
+          "Coordinate Reward (w/o Grounding)",
+          "Total Reward (w/ Grounding)",
+          "Total Reward (w/o Grounding)"
+        ],
+        "description": "A line chart showing the ablation study of grounding training data on Qwen2.5VL-3B. The x-axis represents 'Steps' from 0 to 200. The left y-axis is 'Coordinate Reward' (0.0 to 1.0) and the right y-axis is 'Total Reward' (0.0 to 2.5). Four series are plotted: 'Coordinate Reward (w/ Grounding)' (dashed light blue line with circles), 'Coordinate Reward (w/o Grounding)' (dashed dark blue line with squares), 'Total Reward (w/ Grounding)' (solid light blue line with circles), and 'Total Reward (w/o Grounding)' (solid dark blue line with squares).",
+        "caption_crop_mismatch": false,
+        "issues": []
+      },
+      "model": "gemma4-31b-it",
+      "served_model": "gemma4-31b-it",
+      "prompt_sha256": "1a45fc0131fb51bffb19654fa17e2b985237791e6d78926fdc50f9ae3d8e5181",
+      "response_sha256": "f052759bd236c50582904f0fa1ee4f74ba0c783ac9a9314056c0ae845f319b5e",
+      "gateway_headers": {
+        "x-obleth-reasoning-effort": "none"
+      },
+      "gateway_addons_requested": "off",
+      "elapsed_ms": 8518.362707924098,
+      "replayed": false,
+      "qualification": "Model description/classification only; not independent human labels, numerical extraction or verified chart detection recall."
+    }
+  ],
+  "classification_counts": {
+    "mixed": 5,
+    "simple_bar": 5,
+    "diagram": 1,
+    "simple_line": 1
+  }
+}

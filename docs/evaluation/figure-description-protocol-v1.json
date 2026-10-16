@@ -1,0 +1,24 @@
+{
+  "protocol": "figure-description-v1",
+  "frozen_date": "2026-10-15",
+  "selected_model": "qwen3-vl-32b",
+  "prompt_sha256": "92e55001b36db5e6eba4f988a946e0ed8854f745be816400ccefd7e0b8aba6cd",
+  "schema_sha256": "4001462ebed89ede0635d44227d67dcff384125dca7667f96200f53a77e17fbd",
+  "implementation_sha256": {
+    "src/evidence_planner/figures.py": "fb3ea293f9ffb4e32bc66f2d699582690d52013c3344f45c28f648c5703e9c94",
+    "src/evidence_planner/provider.py": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3"
+  },
+  "development_report": "docs/results/figure-descriptions-development-qwen3-vl-32b-5a1074e8d6a0c393-v1.json",
+  "development_report_sha256": "8839bfaf6183439508b9d18b95d94e4255563fc3051cfc51f552f1154f08bde9",
+  "development_repair": "Initial Qwen/Gemma descriptions used ambiguous type definitions and conflated labels; original 12-image outputs/source snapshots preserved. Explicit geometric class definitions and separate category/legend fields were tested on the same development cohort with Qwen before evaluation-image description. This is not a broad model ranking.",
+  "evaluation_input": "Exact frozen figure-inputs-evaluation.json list from source-QA selection; no QA question/answer text is supplied to the figure classifier. Retain unsupported/mixed/failed descriptions.",
+  "gateway_policy": "Native named vision model, structured schema, temperature zero, add-ons explicitly off; available served headers recorded without credentials. Legacy inference cache identities preserved for requests without the override.",
+  "qualifications": [
+    "Classification/description is not numeric chart transcription or answer evaluation.",
+    "Codex structural reviews are model/agent annotations, not independent human ground truth.",
+    "Source QA model prompts and numeric reference labels have separate later freeze gates.",
+    "Only simple bar/line digitization is initially supported; printed annotation reads on other plots are explicitly separate."
+  ],
+  "evaluation_input_file": "data/qa/source-qa-v1/figure-inputs-evaluation.json",
+  "evaluation_input_sha256": "66a594995c40786bf05f546e5a6c910ce3adfff13a8f8f38942e5a012745d4ed"
+}
