@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-Updated October 15, 2026. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. Implementation now spans M1–M8 prototypes. [Implementation status](implementation-status.md) and [development measurements](results/development-checkpoint.json) identify executed work; prototypes do not automatically satisfy every milestone exit check.
+Updated October 16, 2026. Current delivery: [final report](final-report.md) and [status](implementation-status.md). Historical milestone exit targets below remain design context; unsupported methods and negative source-quality results are explicit in the delivered scope. This is the detailed build plan for one implementer, with no assumed deadline. Targets remain approximately 100 real papers and 50,000 realistic mock measurements. Implementation now spans M1–M8 prototypes. [Implementation status](implementation-status.md) and [development measurements](results/development-checkpoint.json) identify executed work; prototypes do not automatically satisfy every milestone exit check.
 
 ## Overall approach
 
@@ -18,14 +18,14 @@ The [planner demonstration protocol](planner-demonstration.md) makes a sophistic
 | --- | --- | --- | --- |
 | M0. Planning fixture | Five papers, schema draft, queries and independent references | None | Complete, with documented annotation limitations |
 | M1. Reproducible foundation | Installable stack, verified endpoints, frozen query/data contracts | M0 | Runtime/API checks and explicit normalization/conflict contracts pass |
-| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | 100 papers parsed; 1,720 automatic claims published, including six-region PDF-word recovery; method/text links and source accuracy pending |
-| M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Six-question ChartQA and two scientific-chart comparisons run; broader audit pending |
+| M2. Automatic table/text extraction | Docling outputs linked to source-page crops and typed records | M1 | 100 papers parsed; 1,720 automatic claims published, including six-region PDF-word recovery; method/text links and final source-QA evaluation published, including weak coverage |
+| M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Six-question ChartQA, four development and eight final scientific figures evaluated; bounded diagram descriptions and source references published |
 | M4. Durable storage and numerical execution | RocksDB indexes, exact numerical plans and early planner/crossover prototype | M1 contracts; M0/generated records initially, M2 records as available | Working, tested, measured crossovers and adaptive fallback |
 | M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Exact/ANN/vector, hybrid and RAG prototypes running |
-| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs parsed; nested controlled/source-shaped 50K datasets; final numerical/hybrid and authored-text vector workloads frozen; source QA pending |
-| M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Implemented; numerical reuse/roll-up/maintenance evaluation complete; final applicability matrix still needed |
+| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs parsed; nested controlled/source-shaped 50K datasets; final numerical/hybrid and authored-text vector workloads frozen; final source-QA complete, with weak outcomes |
+| M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Implemented; numerical reuse/roll-up/maintenance evaluation complete; final applicability matrix published |
 | M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Numerical/hybrid, vector and numerical reuse studies complete; route audits and cost misses retained; later tuning requires fresh confirmation |
-| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Natural-language dashboard and numerical/hybrid/vector reports verified; source QA, remaining evaluations and final delivery pending |
+| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Dashboard, physical studies, source QA/chart studies, isolated rebuild, final report/demo and local delivery manifest complete; limitations retained |
 
 The dependency graph allows M4 planner/access-path work on fixture/generated records while Docling and chart handling are developed. It does not require simultaneous workers or reduced scope. Establish a preliminary planner demonstration in M4/M5 before full-corpus ingestion; record actual throughput to guide execution order.
 

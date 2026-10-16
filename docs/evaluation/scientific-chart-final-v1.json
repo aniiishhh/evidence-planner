@@ -1,0 +1,18 @@
+{
+  "protocol": "scientific-chart-final-v1",
+  "methods": [
+    "qwen3-vl-32b",
+    "gemma4-31b-it",
+    "deplot"
+  ],
+  "adapter_sha256": "3378d2119a4bbbc8731f34756e4be99b0a846ffaef9ccd8fedd3484bd4eee821",
+  "provider_sha256": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3",
+  "runner_sha256": "d4dce4c4d5ff20998a6d5071d49fbaddeed894416a1b1ae44584f2dcfa3a7eff",
+  "questions_sha256": "3a5cc21fd6f5fe4a063d69aec66b37ce3d283c0518821803c6a11c3d5d34e46d",
+  "regions_sha256": "8ca9a4203c773ac18083905db21a18f5b458c3f4c3709c44ce73259f535ab3c1",
+  "deplot_revision": "6e76d62430da16986be3426bae32301fb9115397",
+  "settings": "Unchanged development-v2: image-only full-table512-token transcription, shared qwen36-35b-a3b question-plus-table300-token reasoner. No post-test prompt adjustment.",
+  "inputs": "Same explicitly requested original crop for all adapters. Figure source locators are permitted input condition only; reference values, categories, scoring labels and expected series never enter prompts.",
+  "grading": "Codex source-reference review after predictions. Exact printed annotations exact; approximate readings use predeclared source tolerances. Axis/series identity required. Failed, truncated and unknown cases retained.",
+  "qualification": "Eight curated evaluation figures, one is a boxplot. No general model-ranking, independent human gold or online chart-planner claim."
+}

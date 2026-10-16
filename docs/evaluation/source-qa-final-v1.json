@@ -1,0 +1,30 @@
+{
+  "protocol": "source-qa-final-v1",
+  "questions_sha256": "3a5cc21fd6f5fe4a063d69aec66b37ce3d283c0518821803c6a11c3d5d34e46d",
+  "implementation": {
+    "source_table_catalog.py": "e8493116b87e9440eb936676651be02cc13cf3e10be33ca6235a19aa7be620c7",
+    "source_table_contracts.py": "599ab755b64ee609d6711e0176ae2677c8e38346b8a4a20e3210aa8eaefd3a03",
+    "source_table_planner.py": "51a755bf29f4773ca0002344b944b55b34dd6fde1e6c576cf4f4e0efc25e4689",
+    "models.py": "07018fa8863ced373899f647bf434caa312a83ebb5c4148016c2ee288c321c4d",
+    "storage.py": "2817d07c80208e650d3e74036fde1787ad4a74c6df3606c75633c25695ee77f1",
+    "executor.py": "313b6663f88a61958496f5253c8f7b9913e94fe782a51c859be42a8375248f03",
+    "planner.py": "6d100eedc0ad05080a3c43314cbd3953c83fd8514eb70a450da2e0e44401759f",
+    "analytical_access.py": "5d91097c0a2b18226a7a8010d567f1169701da404284467ed8bec307399f9e81"
+  },
+  "runtime_sha256": "5861ff95aa92e8a2aa722f27bd4e32a8b759099b839a9f25deee8c6c95a62829",
+  "runner_sha256": "1a8a516483e30cce866b60221924b0324f10fd2081ea66012c05cc9823c4b2ac",
+  "language_sha256": "ef49d5211f5ab6a717732c60b5c19f46906a17a0937e7391f4d645f6f38fa711",
+  "provider_sha256": "e8fd94fd618224af7821e62b6ef358098fbe0e8bd2ccd9c6a885a7a215b0afc3",
+  "vector_manifest_sha256": "af70e25f77e2f563fa6dadb4f50afc61db799d215f79462989c85744bee4bd94",
+  "automatic_dataset_sha256": "a5c11a29910bb3a33859bebfd95f5393d6e3f48ff6fb52a6d882d192da43992d",
+  "composition_model_sha256": "3d59669959905d7e4940f38924da603312913dbc3de82a555c08ff233f2a42cb",
+  "retrieval": "Exact P05, k8, restricted to declared papers; Qwen3 embedding4B. Same retrieved text for all text answers.",
+  "text_reasoner": "Existing qwen36-35b-a3b rag_answer, temperature0, max1400, reasoning none.",
+  "structured": "Explicit printed Table requests use source-only metadata translation, qwen35-397b-a17b. Unsupported table contracts clarify. Other questions use identical text RAG, including charts: figure-assisted results reported separately.",
+  "physical_baselines": "For every successfully translated source query: fixed column_scans, simple rule row_probes if explicit rows else column_scans, and calibrated cost choice. All applicable strategies checked for identical cells/order/arithmetic. Physical-only times, no end-to-end speedup claim.",
+  "ablations": "Paired text-only versus structured source input; fixed/simple/cost physical choices. Existing frozen studies separately cover numerical, hybrid order/join, ANN breadth, reuse states and analytical operators. No claim of arbitrary semantic predicate support.",
+  "input_policy": "Question text/paper IDs/titles only; source metadata and actual retrieved chunks. No references, task categories, scoring locators, expected values or opaque question IDs in any prompt.",
+  "grading": "After predictions freeze, Codex review against separate pinned source references; requested-target correctness and additional support/citation failures separate. Not independent human gold. Excessive clarification is a failure on answerable cases.",
+  "timing": "Three bounded concurrent prediction workers; sequential physical alternatives per query. Provider original timing/replay separate. Microtimings under concurrent load are diagnostics only.",
+  "development_predictions_sha256": "188bfc063ce0aec136770747fb14f1ed133a89bccec024f2ba23f6000e8387a6"
+}

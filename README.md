@@ -2,14 +2,14 @@
 
 A CSE 510 research-evidence engine built around measured plan choices over RocksDB and FAISS. One cost-based planner and a visual teaching dashboard cover numerical ranking/aggregation, exact/approximate vector search, hybrid semantic semijoins, and versioned summaries/caches. All 100 collected papers have been parsed and 18,153 actual text chunks embedded; automatic structured measurement linking remains a separate, smaller subset.
 
-This is an active implementation. The [roadmap](docs/implementation-roadmap.md) retains the full scope; [implementation status](docs/implementation-status.md) distinguishes working components from remaining evaluation work.
+The current research-prototype delivery is complete. Start with the [final report](docs/final-report.md), [five-minute demo](docs/demo.md), and [replay/rebuild guide](docs/replay-and-rebuild.md). The planner has measured crossovers; final source QA remains weak (15/40 text-only, 13/40 structured), with failures preserved. See [implementation status](docs/implementation-status.md) for scope and limits.
 
 ## Run locally
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
 ```sh
-uv sync --all-extras
+uv sync --locked --all-extras
 uv run pytest -q
 uv run python scripts/validate_pilot.py
 ```
@@ -81,11 +81,11 @@ uv run evidence serve --warm-ann
 
 Visit [http://127.0.0.1:8765/](http://127.0.0.1:8765/). **Ask a question in natural language.** Three examples are visible; category buttons and a “More example questions” list help explore additional queries. Examples collapse after a successful run. The answer and source evidence appear first; Planner and Query details tabs expose execution costs, work counters, distributions and diagnostics. Source crops precede optional record metadata. Technical dropdowns live in an optional advanced section.
 
-Simple language is parsed locally; richer wording uses a validated Voyager proposal. Numerical requests with an unclear population ask one short study question. Unsupported capability ranking is explained instead of silently dropping the condition or substituting a passage search. The current bounded interface is not a claim of arbitrary natural-language accuracy. JSON diagnostics show exactly what was executed.
+Simple language is parsed locally; richer wording uses a validated Voyager proposal. Numerical requests with an unclear population ask one short study question. Unsupported capability ranking is explained instead of silently dropping the condition or substituting a passage search. Paper-level numerical questions also resolve source tables automatically: “What is the best success rate reported in the WebArena paper?” and “Which website is Agent-E least successful on?” need no table number. A stronger Voyager translator supplies a validated source-local query, then C01/C02/C03 composition chooses actual RocksDB access. The current bounded interface is not a claim of arbitrary natural-language accuracy. JSON diagnostics show exactly what was executed.
 
 You can explicitly ask for the automatic extraction, for example “From the automatic extraction of SteP, which 3 agents using hierarchical planning have the highest success rate?” A unique matching source group is resolved directly; ambiguous groups get a short source choice. The [published method links](docs/results/configuration-method-links-v1.md) use checked source sentences for named configurations, preserving unknowns and avoiding reporter-to-baseline inheritance. Method evidence stays collapsed beside record details. This is auditable model interpretation, not established semantic truth.
 
-`GET /api/catalog` describes generations and contracts. `POST /api/interpret` accepts `question` and an optional `scope_choice`, returning a validated typed request or clarification. `POST /api/run` executes a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager. Interpretation and embedding can perform inference, with credentials kept server-side and costs separated from planner/executor timings. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
+`GET /api/catalog` describes generations and contracts. `POST /api/interpret` accepts `question` and an optional `scope_choice`, returning a validated typed request or clarification. `POST /api/table-run` executes source-local projection, ranking or differences; `POST /api/run` executes a numerical, semantic or hybrid typed query; semantic requests supply a prepared vector and matching model. `POST /api/embed` embeds the question with Voyager. Interpretation and embedding can perform inference, with credentials kept server-side and costs separated from planner/executor timings. Frozen hybrid predicates replay cached decisions and never imply fresh model-call timings. `--warm-ann` loads ANN files at startup; omit it to observe cold-load estimates.
 
 Completed numerical results can populate a generation/policy-bound query cache after execution. Saving time is shown separately and included in request time. Repeats can select P12 or keep a cheaper index; changed query policies/generations cannot inherit stale entries. API `cache_result: false` disables new population, while existing entries remain cost-based candidates. Whole-query semantic/hybrid caching is unsupported. CLI automatic planning uses the same verified models; explicit numerical cost overrides are labeled.
 
@@ -94,7 +94,7 @@ Completed numerical results can populate a generation/policy-bound query cache a
 - Numerical plans are exact over stored claims under explicit source/comparison policies. A source reporting table never establishes experimental equivalence.
 - Exact FAISS results use canonical inner products over stored normalized float32 vectors, with conservative roundoff-aware stopping and stable IDs. HNSW and partially probed IVF require an approximate contract. Unquantized exhaustive IVF can satisfy an exact contract under checked conditions. Empirical mean-recall targets are calibration averages, never per-query guarantees.
 - Controlled mocks have 50,000 observations, 2,500 configurations, shared methods/models, provenance, unknown metadata and deliberate filter/score correlation. Source-shaped mocks bootstrap development source distributions and have about 20K configurations per 50K observations; behavioral rates remain explicit simulation assumptions. Genuine embeddings are reused only for identical description text.
-- Purposeful workloads demonstrate measured crossovers. They are not a random sample of all research workloads. Frozen numerical/hybrid, vector and numerical reuse studies are complete, including missed estimates, approximate-recall failures, construction costs and always-warm fixed-cache wins. Source-QA and end-to-end evaluation remain pending.
+- Purposeful workloads demonstrate measured crossovers. They are not a random sample of all research workloads. Frozen numerical/hybrid, vector and numerical reuse studies are complete, including missed estimates, approximate-recall failures, construction costs and always-warm fixed-cache wins. Final source-QA and chart evaluations are complete, with weak outcomes and no end-to-end QA speedup established.
 - Warm local execution, live model latency, cached replay, extraction accuracy and semantic relevance are separate measurements. Read the qualifications in every report.
 - Human review is optional and never blocks execution, collection, calibration or demonstrations.
 
@@ -118,4 +118,4 @@ uv run python scripts/scientific_chart_experiment.py
 uv run python scripts/source_qa_development.py
 ```
 
-[Source references](docs/results/source-answer-references-v1.md) cover all sixty frozen questions. The [scientific-chart development results](docs/results/scientific-chart-development-v2.md) retain weak outcomes and stage-specific errors. These development runners cannot launch final evaluation predictions; the overall delivery checklist remains active.
+[Source references](docs/results/source-answer-references-v1.md) cover all sixty frozen questions. The [scientific-chart development results](docs/results/scientific-chart-development-v2.md) retain weak outcomes and stage-specific errors. These development runners cannot launch final evaluation predictions. The separate frozen final runners and saved-result replay are documented in [the delivery guide](docs/replay-and-rebuild.md).

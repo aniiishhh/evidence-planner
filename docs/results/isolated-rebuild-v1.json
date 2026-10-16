@@ -1,0 +1,189 @@
+{
+  "protocol": "isolated-rebuild-v1",
+  "network_calls": 0,
+  "rebuilt": [
+    {
+      "name": "automatic",
+      "input_sha256": "a5c11a29910bb3a33859bebfd95f5393d6e3f48ff6fb52a6d882d192da43992d",
+      "observations": 1720,
+      "build_ms": 159.26412492990494,
+      "generation": "36a584022c39481a461bfb163e55efe27aaecab435277dc5babccecc3273da71"
+    },
+    {
+      "name": "mock",
+      "input_sha256": "bd6dd012faa29d4d7b914c4c7319d6bc00972594a2f2ce62d3feed14544f2eca",
+      "observations": 50000,
+      "build_ms": 4464.061500038952,
+      "generation": "1415c49271f9411858b6496e63fbec1d8a04a07d09d627b6319a4e0f550ac9fe"
+    },
+    {
+      "name": "full_corpus_flat_and_rocksdb_metadata",
+      "count": 18153,
+      "dimension": 2560,
+      "build_and_check_ms": 1033.6740002967417,
+      "neighbor_agreements": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "dataset": "automatic",
+      "plan": "P01",
+      "group": "corpus-2210.03945v2-t3-g590e40bf922dd363",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P02",
+      "group": "corpus-2210.03945v2-t3-g590e40bf922dd363",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P03",
+      "group": "corpus-2210.03945v2-t3-g590e40bf922dd363",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P04",
+      "group": "corpus-2210.03945v2-t3-g590e40bf922dd363",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P01",
+      "group": "corpus-2210.03945v2-t3-g5c4ecdc820f56056",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P02",
+      "group": "corpus-2210.03945v2-t3-g5c4ecdc820f56056",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P03",
+      "group": "corpus-2210.03945v2-t3-g5c4ecdc820f56056",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P04",
+      "group": "corpus-2210.03945v2-t3-g5c4ecdc820f56056",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P01",
+      "group": "corpus-2210.03945v2-t5-g149c9ff53d15265e",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P02",
+      "group": "corpus-2210.03945v2-t5-g149c9ff53d15265e",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P03",
+      "group": "corpus-2210.03945v2-t5-g149c9ff53d15265e",
+      "passed": true
+    },
+    {
+      "dataset": "automatic",
+      "plan": "P04",
+      "group": "corpus-2210.03945v2-t5-g149c9ff53d15265e",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P01",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P02",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P03",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P04",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P01",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P02",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P03",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P04",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P01",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P02",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P03",
+      "group": "mock-0",
+      "passed": true
+    },
+    {
+      "dataset": "mock",
+      "plan": "P04",
+      "group": "mock-0",
+      "passed": true
+    }
+  ],
+  "source_composition": {
+    "strategy": "rank_then_project",
+    "alternatives": [
+      "column_scans",
+      "row_probes",
+      "rank_then_project"
+    ],
+    "source_values_checked": true
+  },
+  "status": "complete",
+  "elapsed_ms": 6399.416583124548,
+  "qualification": "Fresh temporary RocksDB and full Flat index rebuild from saved canonical inputs and actual embeddings. Not a fresh PDF download, model re-extraction, ANN retraining, or complete frozen workload rerun."
+}

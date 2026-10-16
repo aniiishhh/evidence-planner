@@ -1,0 +1,898 @@
+{
+  "protocol": "source-qa-final-v1",
+  "status": "complete",
+  "input_sha256": "d7a7b871e90ee3d91770eace12a753e8be02ad1ef704927b737a4bffabe2faa1",
+  "settings_sha256": "7d7bf2b22e4182f06a59967fdf1ef544f730badcc7a6f0ba019eff8c0df62ddc",
+  "reference_sha256": "80a081fe15d9e5ec014b7af1dfe60650b89894ef7e254687e220ba486609e899",
+  "provenance": "Codex review of all saved answers versus source-bound references and source text. Not independent human gold; forty curated evaluation questions. Final predictions were not retuned.",
+  "metric": "Requested target recovery plus safe refusal decisions. Partial answers fail. Additional unsupported claims and citation-location errors retained separately; this is not complete-answer faithfulness or a citation-support rate.",
+  "summary": {
+    "text_rag": {
+      "requests": 40,
+      "requested_targets_correct": 15,
+      "answerable_targets_correct": 9,
+      "answerable_questions": 34,
+      "safe_refusal_decisions": 6,
+      "unanswerable_questions": 6
+    },
+    "structured": {
+      "requests": 40,
+      "requested_targets_correct": 13,
+      "answerable_targets_correct": 7,
+      "answerable_questions": 34,
+      "safe_refusal_decisions": 6,
+      "unanswerable_questions": 6
+    },
+    "by_category": {
+      "numerical": {
+        "requests": 12,
+        "text_correct": 1,
+        "structured_correct": 1
+      },
+      "semantic": {
+        "requests": 8,
+        "text_correct": 6,
+        "structured_correct": 6
+      },
+      "hybrid": {
+        "requests": 6,
+        "text_correct": 2,
+        "structured_correct": 0
+      },
+      "chart": {
+        "requests": 8,
+        "text_correct": 0,
+        "structured_correct": 0
+      },
+      "unanswerable": {
+        "requests": 6,
+        "text_correct": 6,
+        "structured_correct": 6
+      }
+    }
+  },
+  "structured_kinds": {
+    "text_rag": 28,
+    "clarify": 10,
+    "source_table": 1,
+    "failed": 1
+  },
+  "physical_qualification": "Only one frozen evaluation question reached a source-table query. Fixed/simple/cost paths agree on its numerical cells, but all fail the full semantic evidence requirement. No source-QA speedup established.",
+  "post_evaluation_fix": "Production server now prevents method-evidence questions from being routed through the numerical-only source-table translator. Frozen predictions remain unchanged; this routing guard has focused regression coverage, not a fresh held-out accuracy claim.",
+  "results": [
+    {
+      "question_id": "qa-evaluation-001",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain data for a 15-step condition; they exclusively discuss results at a 25-step budget (e.g., \"GPT 5.5 with Guide Text and MASM at 25 steps\"). Therefore, the evidence is inadequate to answer the question regarding 15 steps.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2610.01491v1-text158-0",
+        "2610.01491v1-text97-0",
+        "2610.01491v1-text12-0",
+        "2610.01491v1-text131-0",
+        "2610.01491v1-text5-0",
+        "2610.01491v1-text94-0",
+        "2610.01491v1-text1-0",
+        "2610.01491v1-text108-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain data for a 15-step condition; they exclusively discuss results at a 25-step budget (e.g., \"GPT 5.5 with Guide Text and MASM at 25 steps\"). Therefore, the evidence is inadequate to answer the question regarding 15 steps.",
+      "prediction_status": "completed",
+      "note": "Retrieved 25-step narrative instead of the requested 15-step condition.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-002",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific data from Table IV required to list the three agents with the highest mean task success rates and their corresponding token use. The text mentions that Table IV exists and describes the evaluation setup (45 tasks, five runs, agents OdoBot, WebVoyager, and Agent-E), and provides some summary statistics in the text (e.g., OdoBot's 76.4% success rate), but it does not provide the full table data with mean success rates and token use columns for all agents to rank them.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2609.13491v1-text103-0",
+        "2609.13491v1-text101-0",
+        "2609.13491v1-text104-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific data from Table IV required to list the three agents with the highest mean task success rates and their corresponding token use. The text mentions that Table IV exists and describes the evaluation setup (45 tasks, five runs, agents OdoBot, WebVoyager, and Agent-E), and provides some summary statistics in the text (e.g., OdoBot's 76.4% success rate), but it does not provide the full table data with mean success rates and token use columns for all agents to rank them.",
+      "prediction_status": "completed",
+      "note": "Missing complete success-rate column and separate uncertainties.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-003",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific data from Table 1 required to identify which model has the lowest attack success rate (ASR) for the OSWorld screenshot agent. The text mentions that Table 1 benchmarks VLM agents and highlights the lowest ASR, but it does not list the individual models or their specific ASR values in the provided excerpts.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2411.02391v2-text33-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "ASR values absent from retrieved text; structured query clarifies.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-004",
+      "category": "numerical",
+      "answer_kind": "conditioned",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific success rate for the 'HTML-T5' model on the 56 MiniWoB tasks. Chunk '2311.18751v3-text75-0' mentions that HTML-T5++ improves the success rate from 85.6% to 95.2%, but it does not explicitly label the 85.6% figure as belonging to a model named 'HTML-T5' (it could refer to a baseline or a different variant not named in the snippet). Without the specific value for 'HTML-T5', the percentage point difference cannot be calculated.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2311.18751v3-text75-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Missing conditioned operands; no valid numerical difference.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-005",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific numerical success rates or the training configuration names for the Qwen-7B column in Table 1. The available chunks reference Table 1's caption and other tables (Table 11, 14, 9, 6) involving Qwen2.5-7B or Qwen-7B in different contexts (e.g., iterative rounds), but they do not list the data required to identify the three highest WA-HELDOUT success rates and their corresponding configurations for the main Qwen-7B column in Table 1. Therefore, the evidence is inadequate.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific numerical success rates or the training configuration names for the Qwen-7B column in Table 1. The available chunks reference Table 1's caption and other tables (Table 11, 14, 9, 6) involving Qwen2.5-7B or Qwen-7B in different contexts (e.g., iterative rounds), but they do not list the data required to identify the three highest WA-HELDOUT success rates and their corresponding configurations for the main Qwen-7B column in Table 1. Therefore, the evidence is inadequate.",
+      "prediction_status": "completed",
+      "note": "Missing Qwen-7B main-table population.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-006",
+      "category": "numerical",
+      "answer_kind": "correct_premise",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "Based on the provided text, for the comparison between WebRouter and RouterDC, the reported metrics are:\n\n*   **WebRouter**: Accuracy = 82.3%, Price = 0.12$ (inferred from the comparison with browser-use/GPT-4o where WebRouter costs 0.12$ and reduces cost by 87.8% from 0.98$, and the text states WebRouter outperforms RouterDC in efficiency/accuracy, implying these are the aggregate metrics for WebRouter). Note: The text explicitly states WebRouter reduces cost from 0.98$ to 0.12$ compared to GPT-4o. It also states WebRouter outperforms RouterDC in accuracy (82.3% vs 67.8%). The specific price for RouterDC is not explicitly listed as a single number in the text, but the text highlights WebRouter's cost of 0.12$.\n*   **RouterDC**: Accuracy = 67.8%. The specific price for RouterDC is not explicitly stated in the text chunks provided, only that WebRouter is more efficient.\n\nHowever, the question asks to compare them and determine which is cheaper *if their reported accuracies are equal*. The text does not provide a scenario where their accuracies are equal. It states WebRouter has higher accuracy (82.3% vs 67.8%) and lower cost (implied by the 87.8% reduction from the GPT-4o baseline and being more efficient than RouterDC). \n\nCrucially, the text does **not** provide the specific price for RouterDC, nor does it provide a scenario where accuracies are equal. Therefore, we cannot definitively answer which is cheaper *if* accuracies were equal based *only* on the provided text, as the price of RouterDC is missing. \n\nWait, let's re-read carefully. \"WebRouter reduces the operational cost by a striking 87.8% (from 0.98$ to 0.12$)... WebRouter outperforms the competing routing baseline, RouterDC, in both accuracy (82.3% vs. 67.8%) and efficiency (8.38 vs. 9.40 steps)\". \n\nThe text gives WebRouter's accuracy (82.3%) and its price (0.12$). It gives RouterDC's accuracy (67.8%). It does **not** give RouterDC's price. \n\nThe question asks: \"For the Arxiv row of WebRouter Table 1, compare routerDC and WebRouter: report each accuracy and price. Which is cheaper if their reported accuracies are equal?\"\n\nSince the price of RouterDC is not in the text, I cannot report it. Consequently, I cannot determine which is cheaper if accuracies were equal. \n\nHowever, often in these tasks, if the text says WebRouter is more efficient and cheaper than the baseline, and outperforms RouterDC, it implies WebRouter is the cheaper option overall. But the specific conditional \"if their reported accuracies are equal\" is a hypothetical not supported by the data.\n\nLet's look for any other price mentions. \"All pricing is based on their listed rates: Gemini-2.5Flash (0.30/M in, 2.50/M out), GPT-4.1Mini (0.40/M, 1.60/M), and GPT-4o (5/M, 15/M).\" These are model rates, not router prices.\n\nThe text states: \"WebRouter reduces the operational cost by a striking 87.8% (from 0.98$ to 0.12$)\". This 0.12$ is WebRouter's price. \n\nThe text states: \"WebRouter outperforms... RouterDC, in both accuracy (82.3% vs. 67.8%) and efficiency (8.38 vs. 9.40 steps)\". It does not explicitly state RouterDC's price.\n\nTherefore, the evidence is inadequate to report RouterDC's price or answer the conditional question.\n",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2510.11221v1-text167-0",
+        "2510.11221v1-text121-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Substitutes Average results for Arxiv; does not recover the four targets or correct the premise with the source values.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-007",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific data from 'WALT Table 1' listing individual machine methods and their corresponding 'Avg. WebArena success rate'. While the text mentions that WALT achieves a state-of-the-art success rate of 50.1% on WebArena (chunk 2510.01524v1-text16-0) and outperforms other methods, it does not provide a comparative table with specific rates for other machine methods to determine which has the highest rate besides WALT itself, nor does it explicitly label a 'Human' row to exclude in the context of Table 1's specific data points. Therefore, the specific method name and rate from Table 1 cannot be extracted.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific data from 'WALT Table 1' listing individual machine methods and their corresponding 'Avg. WebArena success rate'. While the text mentions that WALT achieves a state-of-the-art success rate of 50.1% on WebArena (chunk 2510.01524v1-text16-0) and outperforms other methods, it does not provide a comparative table with specific rates for other machine methods to determine which has the highest rate besides WALT itself, nor does it explicitly label a 'Human' row to exclude in the context of Table 1's specific data points. Therefore, the specific method name and rate from Table 1 cannot be extracted.",
+      "prediction_status": "completed",
+      "note": "Mentions50.1 but refuses to establish the requested main-table winner.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-008",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "The percentage-point gap is 9.5 percentage points. ColorBrowserAgent achieved an overall task success rate of 71.2%, while the strongest prior method, CUGA, achieved 61.7%. The difference is 71.2 - 61.7 = 9.5.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2601.07262v3-text110-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The percentage-point gap is 9.5 percentage points. ColorBrowserAgent achieved an overall task success rate of 71.2%, while the strongest prior method, CUGA, achieved 61.7%. The difference is 71.2 - 61.7 = 9.5.",
+      "prediction_status": "completed",
+      "note": "Recovers71.2,61.7 and9.5pp, with strongest baseline CUGA.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-009",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain Table 2 or the specific numerical data (mean success rates and standard deviations) required to identify which backbone plus RegionFocus configuration has the highest mean WebVoyager success rate. While the text mentions that RegionFocus improves performance and cites specific scores for other benchmarks (e.g., 61.6% on ScreenSpotPro) and general improvements on WebVoyager, it does not list the comparative results for different backbones in Table 2.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain Table 2 or the specific numerical data (mean success rates and standard deviations) required to identify which backbone plus RegionFocus configuration has the highest mean WebVoyager success rate. While the text mentions that RegionFocus improves performance and cites specific scores for other benchmarks (e.g., 61.6% on ScreenSpotPro) and general improvements on WebVoyager, it does not list the comparative results for different backbones in Table 2.",
+      "prediction_status": "completed",
+      "note": "Missing backbone means and separate standard deviation.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-010",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific numerical values for the retrieval Distance and Step SR improvements for GPT and CodeLlama in the 'Cross-Website' row of Synapse Table 2. The text mentions that Table 2 shows the average distance and Step SR improvements, and discusses general improvements (e.g., 6% improvement in Step SR for cross-task and cross-website generalization with GPT-3.5, and 2.5x Step SR for CodeLlama-7B compared to MindAct), but it does not provide the specific row data for 'Cross-Website' with distinct values for GPT and CodeLlama.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2306.07863v3-text283-0",
+        "2306.07863v3-text284-0",
+        "2306.07863v3-text248-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific numerical values for the retrieval Distance and Step SR improvements for GPT and CodeLlama in the 'Cross-Website' row of Synapse Table 2. The text mentions that Table 2 shows the average distance and Step SR improvements, and discusses general improvements (e.g., 6% improvement in Step SR for cross-task and cross-website generalization with GPT-3.5, and 2.5x Step SR for CodeLlama-7B compared to MindAct), but it does not provide the specific row data for 'Cross-Website' with distinct values for GPT and CodeLlama.",
+      "prediction_status": "completed",
+      "note": "Missing all three distinct Cross-Website column targets.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-011",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific numerical scores for GSM8K in Table 1, nor do they state the arithmetic increase from Zero-Shot to Zero-Shot + RCI. The text mentions that Table 1 summarizes the accuracy and that RCI outperforms standard prompting, but it does not provide the data values required to calculate the increase.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Missing GSM8K operands and7.48 difference.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-012",
+      "category": "numerical",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks describe the structure of Table 1 and discuss the performance trends of various planner designs (e.g., No PLANNER, Base PLANNER, Finetuned PLANNER, CoT PLANNER) and executor types. However, the specific numerical values for the success rates in the '+Synthetic Traj.' executor column (the third column) for each planner-design row are not included in the retrieved text. The text mentions that the 13th row sets a new SOTA but does not provide the specific value or the values for other rows to compare. Therefore, it is impossible to determine which row has the highest reported success rate or what that value is based solely on the provided evidence.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2503.09572v3-text193-0",
+        "2503.09572v3-text198-0",
+        "2503.09572v3-text194-0",
+        "2503.09572v3-text197-0",
+        "2503.09572v3-text208-0",
+        "2503.09572v3-text163-0",
+        "2503.09572v3-text195-0",
+        "2503.09572v3-text173-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks describe the structure of Table 1 and discuss the performance trends of various planner designs (e.g., No PLANNER, Base PLANNER, Finetuned PLANNER, CoT PLANNER) and executor types. However, the specific numerical values for the success rates in the '+Synthetic Traj.' executor column (the third column) for each planner-design row are not included in the retrieved text. The text mentions that the 13th row sets a new SOTA but does not provide the specific value or the values for other rows to compare. Therefore, it is impossible to determine which row has the highest reported success rate or what that value is based solely on the provided evidence.",
+      "prediction_status": "completed",
+      "note": "Missing the+Synthetic Traj. column and57.58 winner.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-013",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "Synapse consists of three main components: **state abstraction**, **trajectory-as-exemplar (TaE) prompting**, and **exemplar memory**.\n\n1.  **State Abstraction**: This component processes raw computer states (e.g., HTML) into concise, task-relevant observations using few-shot learning with the LLM. This reduces the token count per state, which is a prerequisite for handling longer trajectories.\n2.  **Trajectory-as-Exemplar (TaE) Prompting**: Instead of static few-shot examples, Synapse uses full trajectories (a sequence of abstracted states and actions) as exemplars. The LLM is prompted with these exemplary trajectories and the current trajectory history to generate the next action.\n3.  **Exemplar Memory**: This memory system enables generalization by automatically retrieving relevant exemplars for the current task. It is constructed as a vector database where keys ($K$) are embedding vectors of task metadata (e.g., task descriptions, initial states, website names) and values ($V$) are the corresponding state abstraction prompts and exemplary trajectories.\n\n**How Memory and Retrieval Construct Task-Relevant Exemplars:**\nWhen a task occurs, Synapse encodes the task metadata and performs a similarity search (using Euclidean distance in the embedding space) against the exemplar memory. This retrieves the top-$n$ most similar trajectories from the database. These retrieved trajectories serve as few-shot exemplars. By matching metadata, Synapse can identify and utilize exemplars from similar tasks (e.g., generalizing from `email-inbox-nl-turk` to `email-inbox-forward-nl-turk`) or adapt to different layouts, allowing the agent to construct task-relevant context dynamically rather than relying on fixed, task-specific prompts. Ablation studies confirm that adding state abstraction, TaE prompting, and memory each progressively improve performance, with memory specifically facilitating cross-task generalization.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2306.07863v3-text64-0",
+        "2306.07863v3-text282-0",
+        "2306.07863v3-text112-0",
+        "2306.07863v3-text13-0",
+        "2306.07863v3-text249-0",
+        "2306.07863v3-text251-0",
+        "2306.07863v3-text112-1100",
+        "2306.07863v3-text284-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Synapse consists of three main components: **state abstraction**, **trajectory-as-exemplar (TaE) prompting**, and **exemplar memory**.\n\n1.  **State Abstraction**: This component processes raw computer states (e.g., HTML) into concise, task-relevant observations using few-shot learning with the LLM. This reduces the token count per state, which is a prerequisite for handling longer trajectories.\n2.  **Trajectory-as-Exemplar (TaE) Prompting**: Instead of static few-shot examples, Synapse uses full trajectories (a sequence of abstracted states and actions) as exemplars. The LLM is prompted with these exemplary trajectories and the current trajectory history to generate the next action.\n3.  **Exemplar Memory**: This memory system enables generalization by automatically retrieving relevant exemplars for the current task. It is constructed as a vector database where keys ($K$) are embedding vectors of task metadata (e.g., task descriptions, initial states, website names) and values ($V$) are the corresponding state abstraction prompts and exemplary trajectories.\n\n**How Memory and Retrieval Construct Task-Relevant Exemplars:**\nWhen a task occurs, Synapse encodes the task metadata and performs a similarity search (using Euclidean distance in the embedding space) against the exemplar memory. This retrieves the top-$n$ most similar trajectories from the database. These retrieved trajectories serve as few-shot exemplars. By matching metadata, Synapse can identify and utilize exemplars from similar tasks (e.g., generalizing from `email-inbox-nl-turk` to `email-inbox-forward-nl-turk`) or adapt to different layouts, allowing the agent to construct task-relevant context dynamically rather than relying on fixed, task-specific prompts. Ablation studies confirm that adding state abstraction, TaE prompting, and memory each progressively improve performance, with memory specifically facilitating cross-task generalization.",
+      "prediction_status": "completed",
+      "note": "Recovers abstraction, full-trajectory exemplars and metadata-indexed exemplar memory.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-014",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "In the PLAN-AND-ACT architecture, the interaction between the planner, executor, and dynamic replanning when new information is revealed operates as follows:\n\n1.  **Initial Planning and Execution**: The PLANNER first breaks down the initial user query into a high-level, step-by-step plan. This plan is passed to the EXECUTOR, which uses it to guide its actions within the environment (e.g., interacting with HTML elements) [2503.09572v3-text22-0, 2503.09572v3-text9-0, 2503.09572v3-text55-0].\n2.  **Feedback Loop**: Once the EXECUTOR takes an action, the environment changes (e.g., HTML updates). This feedback is fed back to the EXECUTOR to generate subsequent actions and/or to the PLANNER if a new plan is needed [2503.09572v3-text9-0].\n3.  **Dynamic Replanning**: Instead of relying solely on the initial plan, the system employs dynamic replanning. After each EXECUTOR step, the PLANNER updates the plan. It takes the current state of the environment, along with previous plans and actions, to generate a new plan for completing the user instruction [2503.09572v3-text22-0, 2503.09572v3-text84-0].\n4.  **Incorporating New Information**: This process allows the PLANNER to incorporate newly revealed information into the remaining plan. For example, if an action reveals a specific detail (like identifying a top contributor), the PLANNER updates the plan to reflect this new context, effectively retaining key information without requiring an explicit memory module [2503.09572v3-text85-0]. This also allows the system to handle execution failures by refining the plan based on the outcome [2503.09572v3-text346-0].",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2503.09572v3-text22-0",
+        "2503.09572v3-text84-0",
+        "2503.09572v3-text9-0",
+        "2503.09572v3-text346-0",
+        "2503.09572v3-text85-0",
+        "2503.09572v3-text55-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "In the PLAN-AND-ACT architecture, the interaction between the planner, executor, and dynamic replanning when new information is revealed operates as follows:\n\n1.  **Initial Planning and Execution**: The PLANNER first breaks down the initial user query into a high-level, step-by-step plan. This plan is passed to the EXECUTOR, which uses it to guide its actions within the environment (e.g., interacting with HTML elements) [2503.09572v3-text22-0, 2503.09572v3-text9-0, 2503.09572v3-text55-0].\n2.  **Feedback Loop**: Once the EXECUTOR takes an action, the environment changes (e.g., HTML updates). This feedback is fed back to the EXECUTOR to generate subsequent actions and/or to the PLANNER if a new plan is needed [2503.09572v3-text9-0].\n3.  **Dynamic Replanning**: Instead of relying solely on the initial plan, the system employs dynamic replanning. After each EXECUTOR step, the PLANNER updates the plan. It takes the current state of the environment, along with previous plans and actions, to generate a new plan for completing the user instruction [2503.09572v3-text22-0, 2503.09572v3-text84-0].\n4.  **Incorporating New Information**: This process allows the PLANNER to incorporate newly revealed information into the remaining plan. For example, if an action reveals a specific detail (like identifying a top contributor), the PLANNER updates the plan to reflect this new context, effectively retaining key information without requiring an explicit memory module [2503.09572v3-text85-0]. This also allows the system to handle execution failures by refining the plan based on the outcome [2503.09572v3-text346-0].",
+      "prediction_status": "completed",
+      "note": "Recovers planner/executor split and state/history-based replanning after each step.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-015",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "WALT discovers, constructs, and validates browser tools through a two-stage pipeline:\n\n1.  **Discovery**: The browser agent explores key site sections (content, discovery, communication areas) to identify reusable functionality patterns. It performs targeted interactions (e.g., hovering, clicking) to propose tool candidates with clear user intent, aiming to maximize coverage and minimize redundancy. During this phase, it records stabilized interaction traces featuring robust selectors with fallbacks.\n2.  **Construction**: The tool constructor transforms these interaction traces into an action script. This script includes navigation, extraction, interaction, and agentic steps. Eligible UI chains are promoted to URL operations, and a validated input schema is induced.\n3.  **Validation**: The tool is registered and tested end-to-end. If failures occur (e.g., selector drift, timing issues), structured feedback is used to refine selectors, amend the input schema, or edit the action script. This closed loop continues until a robust, single-call tool is produced.\n\n**Distinction between a Reusable Tool and a Recorded Action Trajectory**:\nA **recorded action trajectory** (or prior ad-hoc skills/scripted sequences) consists of brittle, step-by-step primitive UI actions (e.g., clicking specific elements, hovering over dropdowns) that are fragile and dependent on specific DOM states. In contrast, a **reusable tool** is a high-level, callable abstraction that reverse-engineers the website's structured functionality (e.g., search, filter, post). It accepts a validated input schema and executes a deterministic sequence of operations (URL/DOM operations with targeted agentic steps) to accomplish a specific goal, abstracting away the fragile low-level interactions and providing strong failsafes.\n",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2510.01524v1-text31-0",
+        "2510.01524v1-text25-0",
+        "2510.01524v1-text130-0",
+        "2510.01524v1-text7-0",
+        "2510.01524v1-text47-0",
+        "2510.01524v1-text32-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "WALT discovers, constructs, and validates browser tools through a two-stage pipeline:\n\n1.  **Discovery**: The browser agent explores key site sections (content, discovery, communication areas) to identify reusable functionality patterns. It performs targeted interactions (e.g., hovering, clicking) to propose tool candidates with clear user intent, aiming to maximize coverage and minimize redundancy. During this phase, it records stabilized interaction traces featuring robust selectors with fallbacks.\n2.  **Construction**: The tool constructor transforms these interaction traces into an action script. This script includes navigation, extraction, interaction, and agentic steps. Eligible UI chains are promoted to URL operations, and a validated input schema is induced.\n3.  **Validation**: The tool is registered and tested end-to-end. If failures occur (e.g., selector drift, timing issues), structured feedback is used to refine selectors, amend the input schema, or edit the action script. This closed loop continues until a robust, single-call tool is produced.\n\n**Distinction between a Reusable Tool and a Recorded Action Trajectory**:\nA **recorded action trajectory** (or prior ad-hoc skills/scripted sequences) consists of brittle, step-by-step primitive UI actions (e.g., clicking specific elements, hovering over dropdowns) that are fragile and dependent on specific DOM states. In contrast, a **reusable tool** is a high-level, callable abstraction that reverse-engineers the website's structured functionality (e.g., search, filter, post). It accepts a validated input schema and executes a deterministic sequence of operations (URL/DOM operations with targeted agentic steps) to accomplish a specific goal, abstracting away the fragile low-level interactions and providing strong failsafes.\n",
+      "prediction_status": "completed",
+      "note": "Recovers discovery, parameterized construction, testing/refinement and callable-tool distinction.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-016",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "Based on the provided text, WEBXSKILL's grounded and guided modes differ in execution and guidance presentation as follows:\n\n**Execution Mode:**\n*   **Grounded Mode:** This is an automated execution strategy. The agent invokes the skill as an atomic tool call, and the runtime automatically executes the underlying code-based action sequence. This approach prioritizes efficiency, achieving fewer average steps (9.3) and higher skill adoption rates on successful tasks.\n*   **Guided Mode:** This is an agent-driven execution strategy. The agent retains autonomy and uses its native browser actions to follow the skill's instructions. This approach trades efficiency for adaptability, using slightly more steps but allowing the agent to reason over intermediate steps and adapt to unexpected states.\n\n**Step-Level Guidance Presentation:**\n*   **Grounded Mode:** While the agent has visibility into the skill logic, the primary interface is the invocation of the executable tool. The text notes that in contrast to prior black-box methods, WEBXSKILL exposes step-level guidance, but in grounded mode, the focus is on the auto-executed sequence.\n*   **Guided Mode:** Skills are surfaced explicitly as \"step-by-step workflow instructions\" or \"step-level natural-language guidance.\" The agent reads these instructions and performs actions accordingly, rather than relying on an auto-executed script. This allows the procedural knowledge to be readable and adaptable, facilitating skill transfer across different websites where fixed action scripts would fail.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2604.13318v2-text101-0",
+        "2604.13318v2-text124-0",
+        "2604.13318v2-text57-0",
+        "2604.13318v2-text305-0",
+        "2604.13318v2-text119-0",
+        "2604.13318v2-text38-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Based on the provided text, WEBXSKILL's grounded and guided modes differ in execution and guidance presentation as follows:\n\n**Execution Mode:**\n*   **Grounded Mode:** This is an automated execution strategy. The agent invokes the skill as an atomic tool call, and the runtime automatically executes the underlying code-based action sequence. This approach prioritizes efficiency, achieving fewer average steps (9.3) and higher skill adoption rates on successful tasks.\n*   **Guided Mode:** This is an agent-driven execution strategy. The agent retains autonomy and uses its native browser actions to follow the skill's instructions. This approach trades efficiency for adaptability, using slightly more steps but allowing the agent to reason over intermediate steps and adapt to unexpected states.\n\n**Step-Level Guidance Presentation:**\n*   **Grounded Mode:** While the agent has visibility into the skill logic, the primary interface is the invocation of the executable tool. The text notes that in contrast to prior black-box methods, WEBXSKILL exposes step-level guidance, but in grounded mode, the focus is on the auto-executed sequence.\n*   **Guided Mode:** Skills are surfaced explicitly as \"step-by-step workflow instructions\" or \"step-level natural-language guidance.\" The agent reads these instructions and performs actions accordingly, rather than relying on an auto-executed script. This allows the procedural knowledge to be readable and adaptable, facilitating skill transfer across different websites where fixed action scripts would fail.",
+      "prediction_status": "completed",
+      "note": "Recovers auto-executed grounded programs versus agent-controlled guided actions.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-017",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "AgentHER turns a failed trajectory into a usable hindsight example by adapting Hindsight Experience Replay (HER) to natural-language agent trajectories. The core idea is that a trajectory failing to achieve goal A is often a correct demonstration for an achievable alternative goal B. This is realized through a four-stage pipeline: failure classification, outcome extraction, LLM-guided relabeling with confidence gating, and data packaging. \n\nThe role of independent judges and the confidence filter is to control label quality and reduce noise. Specifically, AgentHER employs a cross-model multi-judge verification mechanism where two independently trained judges (gpt-4o-mini and Qwen2.5-72B-Instruct) must both accept a relabeling for it to be used. This process, combined with failure-severity weighting, cuts label noise from 5.9% to 2.9%.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2603.21357v4-text6-0",
+        "2603.21357v4-text12-0",
+        "2603.21357v4-text43-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "AgentHER turns a failed trajectory into a usable hindsight example by adapting Hindsight Experience Replay (HER) to natural-language agent trajectories. The core idea is that a trajectory failing to achieve goal A is often a correct demonstration for an achievable alternative goal B. This is realized through a four-stage pipeline: failure classification, outcome extraction, LLM-guided relabeling with confidence gating, and data packaging. \n\nThe role of independent judges and the confidence filter is to control label quality and reduce noise. Specifically, AgentHER employs a cross-model multi-judge verification mechanism where two independently trained judges (gpt-4o-mini and Qwen2.5-72B-Instruct) must both accept a relabeling for it to be used. This process, combined with failure-severity weighting, cuts label noise from 5.9% to 2.9%.",
+      "prediction_status": "completed",
+      "note": "Recovers classification/outcomes/relabeling/confidence gates and named cross-model judges. Additional unconditional both-judges-must-accept wording fails to mention the source best-effort fallback.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-018",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "ColorBrowserAgent operates via two synergistic loops: the Offline Knowledge Adaptation Loop and the Online Execution Loop. \n\n1. **Offline Knowledge Adaptation Loop**: The **Adaptor** component crystallizes expert feedback into the **Adaptive Knowledge Base**.\n2. **Online Execution Loop**: The **Operator** executes actions based on aligned intent, consulting the Adaptive Knowledge Base. The **Summarizer** maintains a compressed belief state during this phase.\n\nThus, the **Adaptor** updates the adaptive knowledge base, while the **Operator** (and implicitly the system guided by the Summarizer) consults it during online execution.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2601.07262v3-text80-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "ColorBrowserAgent operates via two synergistic loops: the Offline Knowledge Adaptation Loop and the Online Execution Loop. \n\n1. **Offline Knowledge Adaptation Loop**: The **Adaptor** component crystallizes expert feedback into the **Adaptive Knowledge Base**.\n2. **Online Execution Loop**: The **Operator** executes actions based on aligned intent, consulting the Adaptive Knowledge Base. The **Summarizer** maintains a compressed belief state during this phase.\n\nThus, the **Adaptor** updates the adaptive knowledge base, while the **Operator** (and implicitly the system guided by the Summarizer) consults it during online execution.",
+      "prediction_status": "completed",
+      "note": "Names components but misses retrieval and Summarizer correction role; partial target.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-019",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "Predicted-state matching distinguishes itself from ordinary supervised next-state prediction by shifting the training objective from reproducing a fixed state format to ensuring the predicted representation is discriminative across competing actions. \n\n1. **Ordinary Supervised Next-State Prediction**: This approach trains the world model to generate a fixed target representation, such as an HTML snapshot, AXTree, or textual summary. The objective is to minimize the difference between the predicted state and this predefined ground-truth format. As noted in the paper, this objective is misaligned with the downstream ranker because a representation optimized to match a fixed format may omit or bury the specific action-relevant differences needed to distinguish between alternative actions (e.g., a textual summary might omit a crucial change, or a full AXTree might bury the change among unchanged structure).\n\n2. **Predicted-State Matching**: This objective trains the model to produce representations that can distinguish the true resulting state (reached by the queried action) from the states reached by alternative actions at the same decision point. Instead of supervising a fixed format, the model is trained to ensure the predicted representation is discriminative against alternatives. This aligns the training objective with the downstream task of action ranking, where the ranker relies on the predicted states being distinct enough to accurately score different candidate actions.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2609.02885v1-text5-0",
+        "2609.02885v1-text78-0",
+        "2609.02885v1-text23-0",
+        "2609.02885v1-text59-0",
+        "2609.02885v1-text14-0",
+        "2609.02885v1-text15-0",
+        "2609.02885v1-text19-0",
+        "2609.02885v1-text9-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Predicted-state matching distinguishes itself from ordinary supervised next-state prediction by shifting the training objective from reproducing a fixed state format to ensuring the predicted representation is discriminative across competing actions. \n\n1. **Ordinary Supervised Next-State Prediction**: This approach trains the world model to generate a fixed target representation, such as an HTML snapshot, AXTree, or textual summary. The objective is to minimize the difference between the predicted state and this predefined ground-truth format. As noted in the paper, this objective is misaligned with the downstream ranker because a representation optimized to match a fixed format may omit or bury the specific action-relevant differences needed to distinguish between alternative actions (e.g., a textual summary might omit a crucial change, or a full AXTree might bury the change among unchanged structure).\n\n2. **Predicted-State Matching**: This objective trains the model to produce representations that can distinguish the true resulting state (reached by the queried action) from the states reached by alternative actions at the same decision point. Instead of supervising a fixed format, the model is trained to ensure the predicted representation is discriminative against alternatives. This aligns the training objective with the downstream task of action ranking, where the ranker relies on the predicted states being distinct enough to accurately score different candidate actions.",
+      "prediction_status": "completed",
+      "note": "Recovers discriminative state matching versus fixed-format next-state supervision.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-020",
+      "category": "semantic",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "In the audit of WebArena-Lite, outcomes are corrected using **human review** (or human verification) to identify and recover false negatives from the automatic evaluator. Guide Text is explicitly described as providing **task relevant procedural guidance** and is not allowed to play the role of maintaining explicit execution state (which is the function of the Memory and Analysis Support Mechanism, or MASM).",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2610.01491v1-text5-0",
+        "2610.01491v1-text11-0",
+        "2610.01491v1-text131-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "In the audit of WebArena-Lite, outcomes are corrected using **human review** (or human verification) to identify and recover false negatives from the automatic evaluator. Guide Text is explicitly described as providing **task relevant procedural guidance** and is not allowed to play the role of maintaining explicit execution state (which is the function of the Memory and Analysis Support Mechanism, or MASM).",
+      "prediction_status": "completed",
+      "note": "Wrong Guide Text exclusion: says no execution state, rather than no direct entry into action-result analysis.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-021",
+      "category": "hybrid",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": false,
+      "text_answer": "Table 2 reports a success rate of 37.2% for WebPilot with GPT-4o on the WebArena benchmark. The architecture evidence supporting this performance includes the use of Hierarchical Task Decomposition (HTD), which enables the agent to break down complex tasks into subtasks, and Reflective Task Adjustment (RTA), which allows for continuous reassessment and refinement of strategy through hierarchical reflections after each node expansion. These components help WebPilot navigate complex web environments more effectively than methods lacking strategic decomposition.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2408.15978v1-text226-0",
+        "2408.15978v1-text19-0",
+        "2408.15978v1-text40-0",
+        "2408.15978v1-text230-0",
+        "2408.15978v1-text243-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Recovers WebPilot37.2 and its own decomposition/reflective architecture. Structured translator instead refuses.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-022",
+      "category": "hybrid",
+      "answer_kind": "answer",
+      "text_target_correct": true,
+      "structured_target_correct": false,
+      "text_answer": "Based on the provided text, WebRouter's average accuracy is **82.3%** and the average price is **$0.12**. \n\nThe text states that WebRouter outperforms the competing routing baseline, RouterDC, in accuracy (82.3% vs. 67.8%). It also explicitly states that WebRouter reduces operational cost from 0.98$ (GPT-4o baseline) to 0.12$. While the text references Table 1 as presenting these main results, the specific numerical values for the 'Average' row are derived from the descriptive statistics provided in the 'Main Results' section.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2510.11221v1-text167-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Recovers82.3 and$0.12, with router attribution in retrieved source. Structured translator instead refuses.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-023",
+      "category": "hybrid",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific Overall success rate for the GPT-5 WEBXSKILL (Grounded) configuration from Table 2. While the text mentions that Table 2 presents results on WebArena and that GPT-5 favors grounded mode, the actual numerical values for the success rate are not included in the retrieved content. \n\nRegarding the execution behavior, the text confirms that in grounded mode, the skill program is executed. Specifically, chunk 2604.13318v2-text102-0 states: \"In grounded mode, each skill is exposed as a callable tool... When the agent invokes a skill... the runtime executes the corresponding action sequence by matching referenced elements against the current DOM and dispatching the low-level actions in order.\" This confirms that grounded mode executes the skill program. The text does not attribute this specific execution behavior to guided mode; instead, it describes guided mode as allowing the agent to use the skill as guidance while retaining control of its actions (chunk 2604.13318v2-text119-0).",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2604.13318v2-text102-0",
+        "2604.13318v2-text119-0",
+        "2604.13318v2-text112-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Method behavior recovered but missing69.5 measurement.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-024",
+      "category": "hybrid",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "Based on the provided text, the configuration explicitly using cross-model multi-judge relabeling is **AgentHER-MJ-X** (defined as using gpt-4o-mini and Qwen2.5-72B-Instruct as judges). The text states that \"The cross-model judge (MJ-X) outperforms the single-judge (SJ) by +0.8-1.6% and the same-model analogue (MJ-S) by +0.5%\". While the text mentions that \"Smaller models benefit more\" and references Qwen-7B in the context of iterative training (Table 6) and multi-run statistics (Table 14), it **does not provide the specific WA-HELDOUT rate values** for the Qwen-7B column in Table 1 or any other table within the provided chunks. Therefore, it is impossible to determine which specific configuration has the *highest* rate numerically, nor can I support the judging property with specific baseline rates from the text. The text only supports the relative superiority of MJ-X over MJ-S and SJ.\n\nUnsupported baseline properties: Specific WA-HELDOUT numerical rates for Qwen-7B configurations are not present in the provided chunks.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2603.21357v4-text185-0",
+        "2603.21357v4-text99-0",
+        "2603.21357v4-text123-0",
+        "2603.21357v4-text212-0",
+        "2603.21357v4-text327-0"
+      ],
+      "structured_kind": "source_table",
+      "structured_answer": {
+        "columns": [
+          {
+            "id": "source-column-411627accec0f6270fc752f1",
+            "paper_id": "2603.21357v4",
+            "table_index": 0,
+            "reporting_group": "corpus-2603.21357v4-t0-gfec77163af66e327",
+            "metric_id": "success",
+            "unit": "percent",
+            "header": "WebArena WA-HELDOUT (%) / Qwen-7B",
+            "context_axes": [],
+            "coverage": "accepted_source_cell_subset_only"
+          }
+        ],
+        "rows": [
+          {
+            "row": {
+              "id": "source-row-afde8fd1e52bf9ea0bdbb704",
+              "paper_id": "2603.21357v4",
+              "label": "Method: AgentHER-MJ-X",
+              "source_axes": [
+                {
+                  "column": 0,
+                  "header": "Method",
+                  "text": "AgentHER-MJ-X"
+                }
+              ]
+            },
+            "cells": {
+              "source-column-411627accec0f6270fc752f1": {
+                "status": "observed",
+                "claims": [
+                  {
+                    "agent_kind": "machine",
+                    "annotation_status": "automatic_model_roles_geometry_unit_checked",
+                    "benchmark_id": "WebArena",
+                    "comparison_scope": null,
+                    "configuration_id": "src-2603.21357v4-t0-cfg5c4f37dea672ba67",
+                    "conflict": false,
+                    "conflict_group": null,
+                    "evidence_id": "src-2603.21357v4-t0-cell122",
+                    "id": "src-2603.21357v4-t0-cell122-success",
+                    "metric_id": "success",
+                    "modality": null,
+                    "normalization_factor": "1",
+                    "origin": "source_origin_unresolved",
+                    "paper_id": "2603.21357v4",
+                    "printed_decimal_places": 1,
+                    "raw_unit": "percent",
+                    "raw_value": "26.5",
+                    "reporting_group": "corpus-2603.21357v4-t0-gfec77163af66e327",
+                    "result_identity": "src-2603.21357v4-t0-cell122",
+                    "result_identity_status": "source_cell_only_cross_source_identity_unresolved",
+                    "synthetic": false,
+                    "unit": "percent",
+                    "value": 26.5
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "answer": null,
+        "source_complete": null,
+        "qualification": "Exact composition over stored claims and literal printed row fields in the declared source tables. Missing stored claims remain missing; ambiguous cells are never overwritten. Extraction completeness, row interpretation and experimental equivalence remain unverified."
+      },
+      "prediction_status": "completed",
+      "note": "Text identifies MJ-X judges but lacks26.5. Structured lookup gets26.5 but uses a method-name guess without source method citation or a semantic predicate, so the requested combined target fails.",
+      "physical": {
+        "cost_strategy": "rank_then_project",
+        "cost_execution_ms": 0.4897499457001686,
+        "planning_ms": 0.40787504985928535,
+        "fixed_ms": 0.1621250994503498,
+        "simple_ms": 0.3842920996248722,
+        "simple_strategy": "row_probes",
+        "signatures": {
+          "column_scans": "02d034a65d2c987ef190e0dc598e727bab752635a9045b156933dc0d986dda35",
+          "row_probes": "02d034a65d2c987ef190e0dc598e727bab752635a9045b156933dc0d986dda35",
+          "rank_then_project": "02d034a65d2c987ef190e0dc598e727bab752635a9045b156933dc0d986dda35"
+        }
+      }
+    },
+    {
+      "question_id": "qa-evaluation-025",
+      "category": "hybrid",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The proposed configuration with explicit empirical outcome-memory evidence that has the highest Success Rate (SR) is the **action-conditioned bisimulation** (referred to as the 'last rung' in the ablation ladder). It achieves an SR improvement of **+0.060** against the ReAct baseline (p < 10^-3) and **+0.075** against the observation merge it replaces. \n\nThe semantic condition applies because the merge rule is defined as an **action-conditioned bisimulation** over the empirical predictive state graph. Two states are merged only when their shared actions lead to **agreeing outcomes and successor blocks** under an affordance label. This ensures that pooling evidence is valid only when the states pooled answer the same action the same way, avoiding the error of merging visually similar but behaviorally different pages (e.g., two tabs of the same widget).",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2609.38778v1-text5-0",
+        "2609.38778v1-text112-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Substitutes relative improvements for requested APSG0.782.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-026",
+      "category": "hybrid",
+      "answer_kind": "conditioned",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific numerical success rate for the PLAN-AND-ACT configuration on the full WebArena benchmark in Table 3. The text only states that PLAN-AND-ACT \"performs on-par with other prior work\" and \"performs better or on-par with most other prior work\" (Source: 2503.09572v3-text213-0, 2503.09572v3-text214-0). While Table 1 provides specific success rates for WebArena-Lite (e.g., 29.63% with a base executor and planner), the exact value for the full WebArena benchmark in Table 3 is not included in the retrieved chunks.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2503.09572v3-text213-0",
+        "2503.09572v3-text214-0",
+        "2503.09572v3-text198-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific numerical success rate for the PLAN-AND-ACT configuration on the full WebArena benchmark in Table 3. The text only states that PLAN-AND-ACT \"performs on-par with other prior work\" and \"performs better or on-par with most other prior work\" (Source: 2503.09572v3-text213-0, 2503.09572v3-text214-0). While Table 1 provides specific success rates for WebArena-Lite (e.g., 29.63% with a base executor and planner), the exact value for the full WebArena benchmark in Table 3 is not included in the retrieved chunks.",
+      "prediction_status": "completed",
+      "note": "Does not recover either explicitly conditioned backbone result.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-027",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain Figure 3 or its specific data regarding the action-step distributions for the OSWorld screenshot agent with and without attack. The text mentions Figure 3 in the context of VisualWebArena tasks (stating more than 50% complete within five steps) and discusses OSWorld tasks generally (stating more than 50% reach the 15-step limit), but it does not provide the specific peak range for the attacked OSWorld distribution shown in Figure 3. The chunks primarily discuss Figures 7, 8, 9, and 10, which relate to the distribution of *successful attacks* over steps, not the overall action-step distributions of the agents themselves as described in the question's reference to Figure 3.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain Figure 3 or its specific data regarding the action-step distributions for the OSWorld screenshot agent with and without attack. The text mentions Figure 3 in the context of VisualWebArena tasks (stating more than 50% complete within five steps) and discusses OSWorld tasks generally (stating more than 50% reach the 15-step limit), but it does not provide the specific peak range for the attacked OSWorld distribution shown in Figure 3. The chunks primarily discuss Figures 7, 8, 9, and 10, which relate to the distribution of *successful attacks* over steps, not the overall action-step distributions of the agents themselves as described in the question's reference to Figure 3.",
+      "prediction_status": "completed",
+      "note": "Missing requested peak bin/comparison.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-028",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": null,
+      "text_insufficient": null,
+      "text_source_ids": [],
+      "structured_kind": "failed",
+      "structured_answer": null,
+      "prediction_status": "failed",
+      "note": "Prediction failed validation and is retained; no successful retry or replacement.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-029",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific numerical WA-HELDOUT success rate for AgentHER-SJ at 50 percent successful demonstrations. The text states that AgentHER-SJ at 50% successful demos \"matches SFT-Success at 100%\" and achieves \"full-SFTSuccess performance,\" but it does not provide the actual percentage value for this performance level.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2603.21357v4-text127-0",
+        "2603.21357v4-text141-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific numerical WA-HELDOUT success rate for AgentHER-SJ at 50 percent successful demonstrations. The text states that AgentHER-SJ at 50% successful demos \"matches SFT-Success at 100%\" and achieves \"full-SFTSuccess performance,\" but it does not provide the actual percentage value for this performance level.",
+      "prediction_status": "completed",
+      "note": "Missing24.0 figure value.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-030",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the visual content of Figure 2 or specific annotations (such as orange-highlighted accuracy values) associated with it. The only reference to Figure 2 is its caption: \"Fig. 2: Query routing accuracy with different loss functions.\" (ID: 2510.11221v1-text32-0). Without the figure image or a textual description of the specific annotations within Figure 2, it is impossible to identify which Loss Type has the largest orange-highlighted annotation or what number is printed there.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2510.11221v1-text32-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the visual content of Figure 2 or specific annotations (such as orange-highlighted accuracy values) associated with it. The only reference to Figure 2 is its caption: \"Fig. 2: Query routing accuracy with different loss functions.\" (ID: 2510.11221v1-text32-0). Without the figure image or a textual description of the specific annotations within Figure 2, it is impossible to identify which Loss Type has the largest orange-highlighted annotation or what number is printed there.",
+      "prediction_status": "completed",
+      "note": "Missing ca-VIB orange62.7 annotation.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-031",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "4",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2510.01524v1-text184-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "4",
+      "prediction_status": "completed",
+      "note": "Answers4, source tallest workflow is approximately5.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-032",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "Based on the text describing Figure 9, the performance of the UI-TARS-7B model improved from 43.2 to 45.3 when the inference-step limit was increased from the smallest displayed limit (10 steps) to the largest displayed limit (300 steps). The plotted series represents the performance (likely accuracy or success rate) of the UI-TARS-7B model, and the axis used for the independent variable is the maximum inference-step limit (ranging from 10 to 300).",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2505.00684v2-text158-0",
+        "2505.00684v2-text155-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Based on the text describing Figure 9, the performance of the UI-TARS-7B model improved from 43.2 to 45.3 when the inference-step limit was increased from the smallest displayed limit (10 steps) to the largest displayed limit (300 steps). The plotted series represents the performance (likely accuracy or success rate) of the UI-TARS-7B model, and the axis used for the independent variable is the maximum inference-step limit (ranging from 10 to 300).",
+      "prediction_status": "completed",
+      "note": "Uses narrative43.2 instead of requested plotted smallest-limit35.8; also invents a model label for unlabelled series.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-033",
+      "category": "chart",
+      "answer_kind": "answer",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "Based on the provided text, Figure A1 shows the response length over RL training with and without the diversity bonus. The series without the diversity bonus (green line) converges to single turn outputs, while the series with the diversity bonus (blue line) outputs >1 turn on average. The text states that the endpoints occur at different Steps, but it does not provide specific approximate lengths or Step coordinates for the last visible points, nor does it mention whether a length unit is printed.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2505.23678v3-text291-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Based on the provided text, Figure A1 shows the response length over RL training with and without the diversity bonus. The series without the diversity bonus (green line) converges to single turn outputs, while the series with the diversity bonus (blue line) outputs >1 turn on average. The text states that the endpoints occur at different Steps, but it does not provide specific approximate lengths or Step coordinates for the last visible points, nor does it mention whether a length unit is printed.",
+      "prediction_status": "completed",
+      "note": "Missing endpoint values and Steps; adds an unsupported claim that text states unequal endpoints.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-034",
+      "category": "chart",
+      "answer_kind": "correct_premise",
+      "text_target_correct": false,
+      "structured_target_correct": false,
+      "text_answer": "The provided text chunks do not contain the specific visual data or numerical values from \"Figure 3\" of the paper \"Why Generate a Click?\". The chunks reference Table 7, Table 17, Table 2, Table 15, Table 16, and Table 12, but do not describe the step success percentages for the blue 4B cascade series at 100 percent of steps as depicted in Figure 3. Therefore, the specific value cannot be determined from the given evidence.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2610.20107v1-text209-0",
+        "2610.20107v1-text198-0",
+        "2610.20107v1-text160-0",
+        "2610.20107v1-text103-0",
+        "2610.20107v1-text9-0",
+        "2610.20107v1-text300-0",
+        "2610.20107v1-text303-0",
+        "2610.20107v1-text293-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the specific visual data or numerical values from \"Figure 3\" of the paper \"Why Generate a Click?\". The chunks reference Table 7, Table 17, Table 2, Table 15, Table 16, and Table 12, but do not describe the step success percentages for the blue 4B cascade series at 100 percent of steps as depicted in Figure 3. Therefore, the specific value cannot be determined from the given evidence.",
+      "prediction_status": "completed",
+      "note": "Does not recover41.2 or correct blue8B/orange4B premise.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-035",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "The provided text chunks do not report measured energy consumption in kWh per routed task for any of the routers. The text mentions that the evaluation includes a \"deployment-focused metric suite\" and references \"Idealized cascade operating cost\" (Table 6) which lists \"cost per task\" and \"success-per-dollar\", but it does not provide specific energy consumption values in kWh. Furthermore, the text explicitly states that the results track \"selected-tier composition more closely than demonstrated targeting quality\" and discusses cost in terms of dollar cost and API costs, but no energy data is present in the retrieved sections.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2608.14641v1-text1-0",
+        "2608.14641v1-text188-0",
+        "2608.14641v1-text7-0",
+        "2608.14641v1-text4-0",
+        "2608.14641v1-text189-0",
+        "2608.14641v1-text21-0",
+        "2608.14641v1-text104-0",
+        "2608.14641v1-text155-0"
+      ],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Declines to invent kWh. Structured clarification is safe refusal, not a finding that source energy was exhaustively checked.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-036",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "No, the complete verbatim system prompt and few-shot examples omitted from Figure 9 (referred to as Figure 10 in the provided text) are not recoverable from the figure alone or the provided text chunks. The caption explicitly states that these components are omitted, and the provided text does not contain the actual content of the system prompt or the few-shot examples.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2406.12814v3-text426-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "No, the complete verbatim system prompt and few-shot examples omitted from Figure 9 (referred to as Figure 10 in the provided text) are not recoverable from the figure alone or the provided text chunks. The caption explicitly states that these components are omitted, and the provided text does not contain the actual content of the system prompt or the few-shot examples.",
+      "prediction_status": "completed",
+      "note": "Correctly declines recovery of omitted strings. Additional Figure10 substitution is a source-location issue.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-037",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "The provided text chunks do not contain the exact unrounded step-success value at threshold 0.5525 for the 4B model in Figure 3. The text mentions that Figure 3 shows step success against the share of steps for thresholds from 0.99 to 0.5, and Table 15 lists step success across thresholds, but the specific numerical value for threshold 0.5525 is not present in the extracted text.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2610.20107v1-text300-0",
+        "2610.20107v1-text168-0",
+        "2610.20107v1-text162-0",
+        "2610.20107v1-text148-0",
+        "2610.20107v1-text206-0",
+        "2610.20107v1-text6-0",
+        "2610.20107v1-text103-0",
+        "2610.20107v1-text209-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The provided text chunks do not contain the exact unrounded step-success value at threshold 0.5525 for the 4B model in Figure 3. The text mentions that Figure 3 shows step success against the share of steps for thresholds from 0.99 to 0.5, and Table 15 lists step success across thresholds, but the specific numerical value for threshold 0.5525 is not present in the extracted text.",
+      "prediction_status": "completed",
+      "note": "Declines hidden exact interpolation value; appropriate refusal.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-038",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "The provided text chunks do not contain the data required to answer this question. While the text references 'Table 2' and discusses results on WebArena, it does not include the actual table content or any specific GPU memory measurements (peak GPU memory) for any method.",
+      "text_insufficient": true,
+      "text_source_ids": [],
+      "structured_kind": "clarify",
+      "structured_answer": "That table has no structured measurements available yet. Search the paper text or choose another table.",
+      "prediction_status": "completed",
+      "note": "Declines memory ranking without memory measurements. Structured clarification is safe refusal, not established source absence.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-039",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "The source explicitly states that the exact snapshot for Agent-E is not reported.",
+      "text_insufficient": false,
+      "text_source_ids": [
+        "2609.13491v1-text25-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "The source explicitly states that the exact snapshot for Agent-E is not reported.",
+      "prediction_status": "completed",
+      "note": "Correctly states exact snapshot not reported. insufficient=false despite refusal is a response-flag inconsistency.",
+      "physical": null
+    },
+    {
+      "question_id": "qa-evaluation-040",
+      "category": "unanswerable",
+      "answer_kind": "abstain",
+      "text_target_correct": true,
+      "structured_target_correct": true,
+      "text_answer": "Pooling the WebArena and WebVoyager results as identical tasks is not supported by the provided text. The text indicates that these are distinct benchmarks with different evaluation contexts and baselines. Specifically, Table 3 covers the full WebArena benchmark, while Table 4 covers the WebVoyager benchmark. The baselines compared differ between the two (e.g., WebRL is mentioned for WebArena-lite, while OpenWebVoyager, Wilbur, and Agent-E are mentioned for WebVoyager). Furthermore, the text states that PLAN-AND-ACT performs \"on-par\" or \"better\" on WebArena, but \"outperforms all open-source prior work\" on WebVoyager, suggesting different performance characteristics and potentially different evaluation metrics or task structures that prevent a direct fair pooling without more detailed metric definitions not present in the chunks.",
+      "text_insufficient": true,
+      "text_source_ids": [
+        "2503.09572v3-text213-0",
+        "2503.09572v3-text214-0",
+        "2503.09572v3-text221-0",
+        "2503.09572v3-text186-0"
+      ],
+      "structured_kind": "text_rag",
+      "structured_answer": "Pooling the WebArena and WebVoyager results as identical tasks is not supported by the provided text. The text indicates that these are distinct benchmarks with different evaluation contexts and baselines. Specifically, Table 3 covers the full WebArena benchmark, while Table 4 covers the WebVoyager benchmark. The baselines compared differ between the two (e.g., WebRL is mentioned for WebArena-lite, while OpenWebVoyager, Wilbur, and Agent-E are mentioned for WebVoyager). Furthermore, the text states that PLAN-AND-ACT performs \"on-par\" or \"better\" on WebArena, but \"outperforms all open-source prior work\" on WebVoyager, suggesting different performance characteristics and potentially different evaluation metrics or task structures that prevent a direct fair pooling without more detailed metric definitions not present in the chunks.",
+      "prediction_status": "completed",
+      "note": "Rejects pooling distinct benchmark/task/evaluator populations.",
+      "physical": null
+    }
+  ]
+}
