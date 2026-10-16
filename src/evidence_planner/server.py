@@ -25,12 +25,13 @@ from .storage import Store, prefix, segment
 
 
 def runtime_planner(root, vector_manifest=None):
-    """Activate completed numeric/hybrid evaluation without changing vector evidence."""
+    """Activate separately completed, generation-bound planner evaluations."""
     from .planner import FEATURES
 
     root = Path(root)
     planner = UnifiedPlanner.from_artifacts(root / "artifacts", vector_manifest=vector_manifest)
     planner.calibration_provenance = {"numerical_hybrid": "development", "semantic": "development"}
+    _activate_vector_evaluation(planner, root, vector_manifest)
     final = root / "artifacts/evaluation/v1"
     summary_path = final / "summary.json"
     if not summary_path.exists():
@@ -52,9 +53,69 @@ def runtime_planner(root, vector_manifest=None):
     planner.calibration_provenance.update(
         numerical_hybrid="frozen-template-and-seed-evaluation-v1",
         model_sha256=summary["model_sha256"],
-        qualification="Numerical/hybrid calibration only. Semantic index quality retains its separate development evidence.",
+        qualification=(
+            "Numerical/hybrid costs use the frozen v1 evaluation. Semantic calibration: "
+            + planner.calibration_provenance["semantic"]
+            + ". Vector recall is distinct from source relevance and answer accuracy."
+        ),
     )
     return planner
+
+
+def _activate_vector_evaluation(planner, root, manifest):
+    final = root / "artifacts/evaluation/vector-v1"
+    summary_path = final / "summary.json"
+    if not manifest or not summary_path.exists():
+        return
+    summary = json.loads(summary_path.read_text())
+    if summary.get("status") != "complete":
+        return
+    payload = (final / "models.json").read_bytes()
+    if hashlib.sha256(payload).hexdigest() != summary["models_sha256"]:
+        raise ValueError("Completed vector evaluation does not match its runtime model")
+    models = json.loads(payload)
+    match = next(
+        (t for t, r in models["tracks"].items() if r["index_manifest"]["sha256"] == manifest["sha256"]),
+        None,
+    )
+    if match is None:
+        return  # Same dimension is insufficient for same-index ANN quality claims.
+    for source, expected in models["implementation"].items():
+        if source.startswith("src/evidence_planner/"):
+            if (
+                hashlib.sha256(Path(__file__).with_name(Path(source).name).read_bytes()).hexdigest()
+                != expected
+            ):
+                raise ValueError("Vector implementation changed after frozen evaluation")
+    evaluation_path = final / "evaluation" / f"{match}.json"
+    if hashlib.sha256(evaluation_path.read_bytes()).hexdigest() != summary["tracks"][match]["report_sha256"]:
+        raise ValueError("Completed vector evaluation report changed")
+    evaluation = json.loads(evaluation_path.read_text())
+    if (
+        evaluation.get("status") != "complete"
+        or evaluation["binding"]["implementation"] != models["implementation"]
+    ):
+        raise ValueError("Vector evaluation is incomplete or used another implementation")
+    workloads_path = final / "workloads.json"
+    if hashlib.sha256(workloads_path.read_bytes()).hexdigest() != evaluation["binding"]["workloads_sha256"]:
+        raise ValueError("Vector workload binding changed")
+    if evaluation["binding"]["models_sha256"] != summary["models_sha256"]:
+        raise ValueError("Vector evaluation used another model")
+    generation = json.loads(workloads_path.read_text())["tracks"][match]
+    for name, expected in generation["index_files_sha256"].items():
+        if hashlib.sha256((root / generation["index"] / name).read_bytes()).hexdigest() != expected:
+            raise ValueError("Vector or ANN generation changed after evaluation")
+    report = dict(models["tracks"][match], results=[r for r in evaluation["results"] if r["k"] == 5])
+    calibrated = UnifiedPlanner(vector_report=report)
+    planner.vector_report = calibrated.vector_report
+    planner.ann_models = calibrated.ann_models
+    planner.ann_training_source = calibrated.ann_training_source
+    planner.calibration_provenance.update(
+        semantic="frozen-authored-text-vector-evaluation-v1",
+        vector_models_sha256=summary["models_sha256"],
+        vector_index_sha256=manifest["sha256"],
+        vector_qualification="Held-out authored query text, warm local cost/nearest-vector recall. Calibration mean recall is not a per-query guarantee or a source-quality judgment.",
+    )
 
 
 class RunRequest(Contract):

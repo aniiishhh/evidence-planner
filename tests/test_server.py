@@ -189,3 +189,63 @@ def test_runtime_costs_require_completed_matching_evaluation(tmp_path):
     (final / "models.json").write_bytes(payload + b" ")
     with pytest.raises(ValueError, match="does not match"):
         runtime_planner(tmp_path)
+
+
+def test_runtime_vector_costs_require_completed_unchanged_ann_generation(tmp_path):
+    import hashlib
+    import json
+
+    import pytest
+
+    from evidence_planner.engine import VECTOR_FEATURES
+    from evidence_planner.server import runtime_planner
+
+    def digest(path):
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    final = tmp_path / "artifacts/evaluation/vector-v1"
+    (final / "evaluation").mkdir(parents=True)
+    index = tmp_path / "index"
+    index.mkdir()
+    (index / "hnsw.faiss").write_bytes(b"frozen-graph")
+    manifest = {"sha256": "example-core", "dimension": 8, "count": 10}
+    report = {
+        "index_manifest": manifest,
+        "feature_names": list(VECTOR_FEATURES),
+        "weights_ms": [0.125] * 6,
+        "ann_calibration": [],
+        "results": [],
+    }
+    models = {"implementation": {}, "tracks": {"corpus": report}}
+    (final / "models.json").write_text(json.dumps(models))
+    generation = {"index": "index", "index_files_sha256": {"hnsw.faiss": digest(index / "hnsw.faiss")}}
+    (final / "workloads.json").write_text(json.dumps({"tracks": {"corpus": generation}}))
+    evaluation = {
+        "status": "complete",
+        "results": [],
+        "binding": {
+            "implementation": {},
+            "models_sha256": digest(final / "models.json"),
+            "workloads_sha256": digest(final / "workloads.json"),
+        },
+    }
+    (final / "evaluation/corpus.json").write_text(json.dumps(evaluation))
+    summary = {
+        "status": "running",
+        "models_sha256": digest(final / "models.json"),
+        "tracks": {"corpus": {"report_sha256": digest(final / "evaluation/corpus.json")}},
+    }
+    (final / "summary.json").write_text(json.dumps(summary))
+    assert runtime_planner(tmp_path, manifest).calibration_provenance["semantic"] == "development"
+    summary["status"] = "complete"
+    (final / "summary.json").write_text(json.dumps(summary))
+    planner = runtime_planner(tmp_path, manifest)
+    assert planner.vector_report["weights_ms"] == [0.125] * 6
+    assert planner.calibration_provenance["semantic"] == "frozen-authored-text-vector-evaluation-v1"
+    assert (
+        runtime_planner(tmp_path, dict(manifest, sha256="another-core")).calibration_provenance["semantic"]
+        == "development"
+    )
+    (index / "hnsw.faiss").write_bytes(b"rebuilt-graph-same-core")
+    with pytest.raises(ValueError, match="ANN generation changed"):
+        runtime_planner(tmp_path, manifest)

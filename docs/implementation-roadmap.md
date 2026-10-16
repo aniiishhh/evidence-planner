@@ -22,10 +22,10 @@ The [planner demonstration protocol](planner-demonstration.md) makes a sophistic
 | M3. Figures and extraction quality | Bounded chart extraction, diagram descriptions, quality/error report | M2 | Six-question ChartQA and two scientific-chart comparisons run; broader audit pending |
 | M4. Durable storage and numerical execution | RocksDB indexes, exact numerical plans and early planner/crossover prototype | M1 contracts; M0/generated records initially, M2 records as available | Working, tested, measured crossovers and adaptive fallback |
 | M5. Semantic and hybrid execution | FAISS exact plans, method joins, semantic conditions and explanations | M4 and model checks in M1 | Exact/ANN/vector, hybrid and RAG prototypes running |
-| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs parsed; controlled and source-shaped 50K seeds, nested scales and genuine mock embeddings built; final workloads pending |
+| M6. Real and mock corpora | About 100 papers, 50K connected mock observations, frozen workloads | M2–M5 | 100 PDFs parsed; nested controlled/source-shaped 50K datasets; final numerical/hybrid and authored-text vector workloads frozen; source QA pending |
 | M7. Broader physical methods | HNSW, IVFFlat, covering/index variants, materialization and caches | M5–M6 | Development experiments implemented; integration/maintenance study pending |
-| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Unified planner running; numerical/hybrid frozen-seed/template evaluation complete; final vector/reuse studies pending |
-| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Natural-language dashboard and numerical/hybrid scaling report verified; source QA, remaining evaluations and final delivery pending |
+| M8. Cost-based planning | Calibrated estimates, valid-plan selection and measured overhead | Instrumentation from M4 onward; M6–M7 | Numerical/hybrid and authored-text vector evaluations complete; route audits and cost misses retained; final reuse/confirmation work pending |
+| M9. Evaluation and demonstration | Held-out results, reproducible report, evidence explorer | M8 | Natural-language dashboard and numerical/hybrid/vector reports verified; source QA, remaining evaluations and final delivery pending |
 
 The dependency graph allows M4 planner/access-path work on fixture/generated records while Docling and chart handling are developed. It does not require simultaneous workers or reduced scope. Establish a preliminary planner demonstration in M4/M5 before full-corpus ingestion; record actual throughput to guide execution order.
 
@@ -220,7 +220,7 @@ The [plan critique](plan-review.md) provides the reference-use matrix, priority 
 
 ## Immediate next milestone
 
-Start **M1**, then **M2**: establish the environment and a small set of verified model calls, then run Docling on the five existing PDFs and compare the automatic output against the unchanged reference fixture. The first new result should show exactly what Docling extracted correctly, what it missed, which source crops support the records, and which cases need repair.
+M1/M2 and the main numerical/hybrid/vector implementation are executed. Next freeze and complete the final reuse/maintenance study, freeze the 60 source-QA questions, broaden the scientific chart/diagram inventory and contextual method links, and implement the remaining threshold/range and pairwise-difference query contracts. Preserve the completed v1 evaluation evidence; estimation improvements need fresh confirmation. Finish source-QA/end-to-end baselines, clean rebuild orchestration and the final report. Optional user review does not block these stages. See [implementation status](implementation-status.md), [vector results](results/vector-evaluation-v1.md) and the [route audit](results/routing-audit-v1.md).
 
 ## Documentation checked for this plan
 

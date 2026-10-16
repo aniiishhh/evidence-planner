@@ -211,15 +211,15 @@ Detailed work packages, deliverables, dependencies and acceptance checks are in 
 | Milestone | Deliverable | Status |
 | --- | --- | --- |
 | M0 | Five-paper source fixture, schema draft and independent query references | Complete, with annotation limitations |
-| M1 | Reproducible environment, model endpoint checks and data/query contracts | Planned |
-| M2 | Automated Docling table/text extraction with PyMuPDF source crops | Planned |
-| M3 | Bounded chart extraction, diagram descriptions and extraction-quality report | Planned |
-| M4 | RocksDB storage/indexes, exact numerical execution and instrumentation | Planned |
-| M5 | Exact FAISS retrieval, semantic/hybrid joins and five-paper demonstration | Planned |
-| M6 | About 100 real papers, 50K connected mock observations and frozen workloads | Planned |
-| M7 | HNSW, IVFFlat, covering/join variants, materialized aggregates and caches | Planned |
-| M8 | Calibrated cost model, valid-plan selection, overhead/regret evaluation | Planned |
-| M9 | Held-out evaluation, evidence explorer, reproducible report and demo | Planned |
+| M1 | Reproducible environment, model endpoint checks and data/query contracts | Implemented and checked |
+| M2 | Automated Docling table/text extraction with PyMuPDF source crops | 100 papers processed; source-quality coverage incomplete |
+| M3 | Bounded chart extraction, diagram descriptions and extraction-quality report | Bounded development runs complete; broader source evaluation pending |
+| M4 | RocksDB storage/indexes, exact numerical execution and instrumentation | Implemented; numerical/hybrid frozen evaluation complete |
+| M5 | Exact FAISS retrieval, semantic/hybrid joins and five-paper demonstration | Implemented; contextual source links need expansion |
+| M6 | About 100 real papers, 50K connected mock observations and frozen workloads | Corpora and engine workloads complete; source-QA set pending |
+| M7 | HNSW, IVFFlat, covering/join variants, materialized aggregates and caches | Implemented; final reuse/maintenance study pending |
+| M8 | Calibrated cost model, valid-plan selection, overhead/regret evaluation | Numerical/hybrid/vector studies complete; misses and route audits retained |
+| M9 | Held-out evaluation, evidence explorer, reproducible report and demo | Dashboard and engine reports verified; source QA/end-to-end/final delivery pending |
 
 Build ingestion and synthetic generation as resumable, cached stages. Begin instrumentation with the first executor. Tables can support storage/query development while difficult chart cases are investigated. Defer distributed execution, model training, arbitrary semantic joins, arbitrary diagram reconstruction and broad chart support. HNSW and IVFFlat remain bounded planned comparisons under the expanded scope.
 
@@ -229,4 +229,4 @@ Start with `qwen3-embedding-4b`; compare the 8B embedding model only on developm
 
 Voyager exposes a typed Verdicts API that may help semantic predicate evaluation. Its probability/confidence outputs require evaluation on human labels and cannot establish completeness. There was no dedicated reranker listed in the inspected API snapshot; model-based reranking is optional and belongs only in a query whose ranking semantics specify it.
 
-First-step selection/schema/query work is complete; see [results](pilot/first-step-results.md). The detailed roadmap is now written; implementation remains planned. Next build action: M1 environment/contracts and small endpoint checks, then M2 automated Docling extraction on the five pinned PDFs. See [research-notes.md](research-notes.md) for sources and [expanded cost specification](pilot/query-methods-and-costs.md) for measurements. No speedup or cost coefficients are established.
+Implementation now has measured numerical/hybrid and authored-text vector cost models, verified exact execution and a natural-language visual dashboard. See [implementation status](implementation-status.md) for current evidence and limitations; the original [first-step results](pilot/first-step-results.md) remain a separate planning fixture. Next: final reuse/maintenance evaluation, frozen source-QA questions, broader chart/diagram and method-link quality, remaining query operators and end-to-end/rebuild/report work. Estimation improvements must preserve v1 results and use fresh confirmation. The [research notes](research-notes.md) and [cost specification](pilot/query-methods-and-costs.md) retain the design rationale.
