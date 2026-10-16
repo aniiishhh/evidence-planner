@@ -624,10 +624,10 @@ function renderHistogram(r, q) {
   $("distribution-lesson").textContent =
     `Matches near the scan's starting end allow an earlier stop.${q.direction === "lower" ? " This query walks from the low-score end." : ""} The planner estimates joint selectivity from marginal counts within blocks, so correlated filters can still cause errors.`;
 }
-function sourceLink(paperId) {
+function sourceLink(paperId, label = "Open source paper") {
   const p = state.catalog.papers.find((p) => p.paper_id === paperId);
   return p?.abstract_url?.startsWith("https://")
-    ? `<a href="${esc(p.abstract_url)}" target="_blank" rel="noopener noreferrer">Open source paper ↗</a>`
+    ? `<a href="${esc(p.abstract_url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`
     : "";
 }
 function paperTitle(id) {
@@ -670,10 +670,17 @@ function renderEvidence(r) {
       const crop = s.crop
         ? `/api/crop?dataset=${encodeURIComponent(state.applied.dataset)}&id=${encodeURIComponent(o.id)}`
         : null;
-      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)}${s.page == null ? "" : ` · page ${esc(s.page)}`}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}<details class="evidence-metadata"><summary>Record details</summary><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl></details>${sourceLink(o.paper_id)}</div></details>`;
+      return `<details class="evidence-item"><summary><span class="rank">${i + 1}</span><span class="evidence-heading">${esc(name)}<small>${esc(sourceStatus)}${s.page == null ? "" : ` · page ${esc(s.page)}`}${o.conflict ? " · conflicting report" : ""}</small></span><span class="score">${fmt(o.value, 6)} ${esc(unitLabel(o.unit))}</span></summary><div class="evidence-body"><p>${esc(c.description || c.method_text || c.name || "No configuration description is stored.")}</p>${crop ? `<img class="source-crop" loading="lazy" src="${crop}" alt="Source table crop for ${esc(name)}">` : ""}<details class="evidence-metadata"><summary>Record details</summary><dl><dt>Observation ID</dt><dd>${esc(o.id)}</dd><dt>Extraction status</dt><dd>${esc(o.annotation_status)}</dd><dt>Printed source value</dt><dd>${esc(o.raw_value)} ${esc(o.raw_unit)} × ${esc(o.normalization_factor)} → ${fmt(o.value, 6)} ${esc(o.unit)}</dd><dt>Source / location</dt><dd>${esc(s.source_kind || s.kind || "Stored evidence")} · page ${esc(s.page ?? "not available")}${s.regime ? ` · ${esc(s.regime)}` : ""}</dd><dt>Result identity</dt><dd>${esc(o.result_identity || "Unresolved")} · ${esc(o.result_identity_status)}</dd><dt>Conflict group</dt><dd>${esc(o.conflict_group || "None recorded")}</dd><dt>Modality / agent type</dt><dd>${esc(o.modality || "Unknown")} / ${esc(o.agent_kind)}</dd></dl></details>${sourceLink(o.paper_id)}${renderMethodLink(item.method_link)}</div></details>`;
     })
     .join("");
 }
+function renderMethodLink(link) {
+  if (!link) return "";
+  const label = link.decision === "true" ? "Supports decomposed control" : link.decision === "false" ? "Contradicts decomposed control" : "Method remains unresolved";
+  const papers = [...new Set((link.source_links || []).map(source => source.paper_id))];
+  return `<details class="evidence-metadata"><summary>Method evidence · ${esc(label)}</summary><p>${esc(link.reason)}</p>${link.quote ? `<blockquote>${esc(link.quote)}</blockquote>` : ""}${link.attribution_quote && !(link.quote || "").includes(link.attribution_quote) ? `<p class="help">Method attribution</p><blockquote>${esc(link.attribution_quote)}</blockquote>` : ""}${papers.map(paper => sourceLink(paper, "Method source: " + paperTitle(paper).split(":")[0])).join(" ")}<p class="help">${esc(link.qualification)}</p></details>`;
+}
+
 async function init() {
   try {
     state.catalog = await api("/api/catalog");
@@ -875,6 +882,11 @@ const examples = [
     label: "Real-source policy",
     question:
       "In the SteP paper, which 3 agents using hierarchical planning have the highest success rate?",
+  },
+  {
+    kind: "hybrid",
+    label: "Linked method sources",
+    question: "From the automatic extraction of SteP, which 3 agents using hierarchical planning have the highest success rate?",
   },
 ];
 function renderExamples() {

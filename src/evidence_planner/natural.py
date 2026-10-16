@@ -158,6 +158,12 @@ def scope_choices(available, metric=None, *, hybrid=False, policies=None):
 def anchors(question, available, papers=()):
     lower = question.lower().replace("success-rate", "success rate")
     result = {}
+    if re.search(r"\bautomatic(?:ally extracted| extraction| corpus)\b", lower):
+        result["dataset"] = "automatic"
+    if re.search(r"\b(?:audited fixture|fixture data)\b", lower):
+        if result.get("dataset"):
+            raise ValueError("Choose the automatic corpus or audited fixture for one numerical query.")
+        result["dataset"] = "fixture"
     count = re.search(
         r"\b(?:top\s+|best\s+|worst\s+|find\s+|show\s+(?:me\s+)?(?:the\s+)?|which\s+)(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\b",
         lower,
@@ -254,7 +260,7 @@ def anchors(question, available, papers=()):
         result["paper_id"] = pid
         if re.search(re.escape(name) + r"(?:'s)?\s+(?:paper|main results|reporting group)", lower):
             key = f"fixture:reporting:{sid}"
-            if key in available:
+            if key in available and result.get("dataset") != "automatic":
                 result["scope_key"] = key
     elif len(paper_matches) > 1:
         result["multiple_scopes"] = True
@@ -276,6 +282,27 @@ def anchors(question, available, papers=()):
         result["paper_id"] = next(iter(matched_ids))
     elif len(matched_ids) > 1:
         result["multiple_scopes"] = True
+    if (
+        not result.get("scope_key")
+        and result.get("dataset")
+        and result.get("paper_id")
+        and result.get("metric_id")
+    ):
+        matching = [
+            key
+            for key, scope in available.items()
+            if scope["dataset"] == result["dataset"]
+            and scope.get("paper_id") == result["paper_id"]
+            and any(metric_matches(metric, result["metric_id"]) for metric in scope["metrics"])
+        ]
+        if len(matching) == 1:
+            result["scope_key"] = matching[0]
+    if (
+        result.get("scope_key")
+        and result.get("dataset")
+        and available[result["scope_key"]]["dataset"] != result["dataset"]
+    ):
+        raise ValueError("The named study conflicts with the requested data generation.")
     return result
 
 
@@ -315,7 +342,7 @@ def literal_intent(question, a, available):
         rest = rest.replace(scope["scope_id"], " ")
     for word in (*REGIMES, *PAPERS):
         rest = rest.replace(word, " ")
-    allowed = "please me rank compare by based values value observations observation configurations configuration show the top highest lowest largest smallest best worst most successful which what is are a an in on of for from with using have has and rate rates success accuracy score scores cost latency actions tokens agent agents methods method claims claim results result machine human vision text only average mean count how many sum minimum maximum mock synthetic study paper main reporting group comparison scope hierarchical planning use uses that do include input"
+    allowed = "please me rank compare by based values value observations observation configurations configuration show the top highest lowest largest smallest best worst most successful which what is are a an in on of for from with using have has and rate rates success accuracy score scores cost latency actions tokens agent agents methods method claims claim results result machine human vision text only average mean count how many sum minimum maximum mock synthetic study paper main reporting group comparison scope hierarchical planning use uses that do include input automatic automatically extracted extraction corpus audited fixture data"
     rest = re.sub(r"\b(?:" + "|".join(allowed.split() + list(WORDS)) + r")\b|\d+|[\s.,?!:;()\-]", "", rest)
     if rest:
         return None
@@ -356,6 +383,8 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None, _analyt
     if scope_choice is not None:
         if scope_choice not in available:
             raise ValueError("This study choice is no longer available. Ask the question again.")
+        if a.get("dataset") and available[scope_choice]["dataset"] != a["dataset"]:
+            raise ValueError("The chosen study conflicts with the requested data generation.")
         if a.get("scope_key") and a["scope_key"] != scope_choice:
             raise ValueError("The chosen study conflicts with the study named in the question.")
         if (
@@ -369,6 +398,7 @@ def interpret(question, catalog, *, provider_factory, scope_choice=None, _analyt
         key: scope
         for key, scope in available.items()
         if (not a.get("scope_key") or key == a["scope_key"])
+        and (not a.get("dataset") or scope["dataset"] == a["dataset"])
         and (a.get("scope_key") or not a.get("paper_id") or scope.get("paper_id") == a["paper_id"])
     }
     if a.get("scope_key") and a.get("metric_id") and (a.get("direction") or a.get("operation")):

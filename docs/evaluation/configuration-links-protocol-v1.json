@@ -1,0 +1,46 @@
+{
+  "protocol": "configuration-method-links-v1",
+  "frozen_date": "2026-10-16",
+  "binding": {
+    "protocol": "configuration-method-links-v1",
+    "dataset_file_sha256": "a5c11a29910bb3a33859bebfd95f5393d6e3f48ff6fb52a6d882d192da43992d",
+    "observation_generation": "engine-v2",
+    "vector_generation": "2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761",
+    "policy_sha256": "752c46f1c36bdd43819eda0468db9e0987df6de3dd4ce45bc7829b10bf2e8b74",
+    "prompt_sha256": "a98d74558ccbe6c860d0ba2d5b53944ab037948652316f7330c0321cb25ee74b",
+    "retrieval_text_sha256": "e1124c86606f033fab0c73bd1ed2a34133a7c7a8d3f4591d8b31911e1f6a09bb",
+    "implementation": {
+      "method_links.py": "c40768fec035d68c311957d5fa8d69423facdd7b2d564cfa87899c874dc627ad",
+      "link_configuration_text.py": "c878841c205d8dd8f0cbb57a6124126a9295829ed0223c15850f895f5e133519"
+    }
+  },
+  "development": {
+    "requests": 24,
+    "decisions": {
+      "unknown": 21,
+      "true": 3
+    },
+    "source_scope": "Only development paper text was available to development retrieval. Sixteen named-title candidates and eight other configurations were selected structurally before the final development inference. No QA files were read.",
+    "preserved_attempts": [
+      "artifacts/configuration-links-initial-development-failure.json",
+      "artifacts/configuration-links-boolean-schema-failure.json",
+      "artifacts/method-schema-probe-development.json"
+    ],
+    "report_sha256": "d8c2ad53b7c4d3f92d13ea4593ad7eec90ddcb20018f98d6f4e91d97328bba72",
+    "audit": "Three accepted positives inspected against the original supplied source passages: two AdaPlanner identities and SteP. A text-only Agent-E variant was downgraded because the family quote did not establish the literal variant. Generic backbones, replications and unknowns are retained. One final development inference/validation failure remains unknown. This is source-grounded agent review, not independent human accuracy."
+  },
+  "policy": "A configuration uses decomposed policy control iff the method evidence explicitly describes separately invoked subpolicies, or a planner delegating subtasks to a distinct executor/controller. A single agent reasoning before an action, ordinary chain of thought, training a model, tool use or a model backbone alone is insufficient. false requires explicit evidence contradicting this property; silence is unknown. A method-family description can support an unchanged backbone variant, but an ablation, replication, composite method or altered control loop needs evidence for that specific variant.",
+  "model": "gemma4-31b-it",
+  "generation_settings": {
+    "temperature": 0,
+    "reasoning_effort": "none",
+    "max_tokens": 800,
+    "structured_variant_support": "enum strings; no partial JSON repair"
+  },
+  "retrieval": "One genuinely embedded fixed architecture probe, exact FAISS P05 subset search for four passages plus at most two literal own-method introduction passages. Unique named title prefixes identify candidate origin papers; otherwise exact literal-name mentions retrieve candidates. Backbones/human/generic labels do not inherit the reporter architecture.",
+  "attribution": "Every accepted positive/negative requires source-sentence IDs resolved to consecutive literal words in one immutable passage. Either the property quote names the subject, or a separate checked own-method introduction anchors it to its unique title-origin paper. Altered control/replication/composite/observation variants need their full printed variant in the property quote. false requires explicit contradiction; absence of a description is unknown.",
+  "publication": "Apply the frozen pipeline to all 568 configurations over the indexed corpus, without reading question/scoring/reference files. Save every failed/unknown response. Source inference on evaluation papers is an input stage, not a source-QA prediction. Do not change prompts/thresholds based on final QA scores.",
+  "identity": "The policy generation hashes decisions, source passages, actual model/request identity, configuration hashes and implementation/data bindings. Timing and replay flags do not change semantic generation. Runtime verifies bindings and rechecks literal quotes before attaching predicates.",
+  "evaluation": "Independent SQL/physical-plan agreement measures execution against the frozen decisions. Quote matching and rule checks do not certify semantic truth. Source-QA and optional human review are separate; lack of review does not block publication.",
+  "limits": "Conservative title/name resolution misses unnamed systems, external methods not described in the corpus and changed variants. Unknown is not false. Name/title matching, model attribution and paragraph retrieval can be wrong even with a literal quote; retain the scope and provenance in final evaluation."
+}

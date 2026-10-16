@@ -181,13 +181,23 @@ class EmbeddingRequest(Contract):
 
 class ExperimentAPI:
     def __init__(
-        self, stores, model, root, *, planner=None, vectors=None, predicates=None, provider_factory=None
+        self,
+        stores,
+        model,
+        root,
+        *,
+        planner=None,
+        vectors=None,
+        predicates=None,
+        provider_factory=None,
+        method_links=None,
     ):
         self.stores, self.model, self.root = stores, model, Path(root).resolve()
         self.planner = planner or UnifiedPlanner(numerical=model)
         self.analytical = AnalyticalPlanner.from_artifacts(self.root, stores)
         self.vectors, self.predicates = vectors, predicates or {}
         self.provider_factory = provider_factory
+        self.method_links = method_links or {}
         self._catalog = None
 
     def interpret(self, request):
@@ -449,6 +459,20 @@ class ExperimentAPI:
                 evidence.append(
                     {"observation": row, "configuration": config, "method": method, "source": source}
                 )
+                if request.dataset == "automatic" and row["configuration_id"] in self.method_links:
+                    linked = self.method_links[row["configuration_id"]]
+                    answer = linked["answer"]
+                    evidence[-1]["method_link"] = {
+                        "decision": answer["decision"],
+                        "reason": answer["reason"],
+                        "quote": answer.get("quote") if answer["decision"] != "unknown" else None,
+                        "attribution_quote": answer.get("attribution_quote")
+                        if answer["decision"] != "unknown"
+                        else None,
+                        "source_links": answer["source_links"],
+                        "validation_warnings": answer.get("validation_warnings", []),
+                        "qualification": "Automatic source interpretation with checked literal quotes; semantic truth is unverified.",
+                    }
             numeric = q.numerical if isinstance(q, HybridQuery) else q
             stats = store.stats[store.group(numeric)]
             histogram = [
@@ -619,6 +643,15 @@ def serve(port=8765, *, warm_ann=False):
         if live_policy.exists():
             gen = json.loads(live_policy.read_text())["generation"]
             policies["fixture"] = PredicateTable(root / f"data/cache/predicates/pilot-{gen}.json")
+        method_links = {}
+        if "automatic" in stores and vectors:
+            from .method_policy_runtime import verified_method_policy
+
+            automatic_policy, method_links = verified_method_policy(
+                root, stores["automatic"], vectors.manifest
+            )
+            if automatic_policy:
+                policies["automatic"] = automatic_policy
         for name, policy in policies.items():
             if name in stores:
                 policy.attach(stores[name])
@@ -630,6 +663,7 @@ def serve(port=8765, *, warm_ann=False):
             planner=planner,
             vectors=vectors,
             predicates=policies,
+            method_links=method_links,
         )
         server = HTTPServer(("127.0.0.1", port), make_handler(api))
         print(f"Evidence planner: http://127.0.0.1:{port}", flush=True)

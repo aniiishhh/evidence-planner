@@ -347,3 +347,40 @@ def test_model_scope_context_is_bounded_to_named_paper_or_explicit_choice():
         provider_factory=Fake,
     )
     assert calls[-1]["scopes"] == {} and calls[-1]["scope_selection_required"]
+
+
+def test_explicit_automatic_data_uses_source_choices_without_exposing_ids_in_question():
+    c = catalog()
+    c["datasets"]["automatic"] = {
+        "groups": [
+            {
+                "scope_id": "automatic-region",
+                "scope_type": "reporting",
+                "metric_id": "success",
+                "title": "WebArena source table",
+                "unit": "percent",
+                "direction": "higher",
+                "paper_id": "2307.13854v4",
+            }
+        ]
+    }
+    question = "Show the 3 highest success rates from the automatic extraction of the WebArena paper."
+    first = interpret(question, c, provider_factory=no_model)
+    assert first["kind"] == "numerical"
+    assert first["request"]["dataset"] == "automatic"
+    c["datasets"]["automatic"]["groups"].append(
+        dict(c["datasets"]["automatic"]["groups"][0], scope_id="second-region")
+    )
+    ambiguous = interpret(question, c, provider_factory=no_model)
+    assert ambiguous["kind"] == "clarify"
+    assert {choice["id"] for choice in ambiguous["choices"]} == {
+        "automatic:reporting:automatic-region",
+        "automatic:reporting:second-region",
+    }
+    chosen = interpret(
+        question, c, provider_factory=no_model, scope_choice="automatic:reporting:automatic-region"
+    )
+    assert chosen["request"]["dataset"] == "automatic"
+    assert chosen["request"]["query"]["reporting_group"] == "automatic-region"
+    with pytest.raises(ValueError, match="data generation"):
+        interpret(question, c, provider_factory=no_model, scope_choice="fixture:reporting:wa-main")
