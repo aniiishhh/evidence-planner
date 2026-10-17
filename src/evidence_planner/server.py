@@ -694,7 +694,7 @@ def make_handler(api):
                     self.send(404, {"error": "Evidence crop unavailable"})
             elif parsed.path in ("/", "/app.js", "/style.css"):
                 name = {"/": "index.html", "/app.js": "app.js", "/style.css": "style.css"}[parsed.path]
-                path = Path(__file__).parent / "web" / name
+                path = getattr(api, "asset_directory", Path(__file__).parent / "web") / name
                 if path.exists():
                     mime = {
                         "index.html": "text/html; charset=utf-8",
@@ -739,7 +739,13 @@ def make_handler(api):
     return Handler
 
 
-def serve(port=8765, *, warm_ann=False):
+def serve(port=8765, *, warm_ann=False, legacy=False):
+    if not legacy:
+        from .revamp.runtime import serve_pilot
+
+        if warm_ann:
+            raise ValueError("--warm-ann applies to --legacy; the pilot uses exact vector access")
+        return serve_pilot(port)
     root = Path.cwd()
     stores = {}
     candidates = {"fixture": root / "data/indexes/pilot-v2", "mock": root / "data/indexes/mock-v2-911"}

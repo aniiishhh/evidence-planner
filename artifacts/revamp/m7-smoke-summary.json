@@ -1,0 +1,533 @@
+{
+  "purpose": "Development API integration, not QA accuracy or calibrated optimizer evaluation",
+  "generation_id": "658114e3fad4e966926ed473c46e7eb1364d5e82239874bafa53d0870f500d53",
+  "code_sha256": {
+    "src/evidence_planner/revamp/query.py": "6c8a469f09d7531ab5448034f642133d40fcaa8e484415c3d1c402cbbec1b85b",
+    "src/evidence_planner/revamp/runtime.py": "e413a79d2ebe9c722a4d9bd95018b61331e2bcb1be5dfb08e02f0be2c0543be1",
+    "src/evidence_planner/server.py": "a9c71fc053f963249e61ee558d849b0f206feac3881fa225e5e3c7c7f43e92c1",
+    "src/evidence_planner/cli.py": "e4fd954ad0e48793beb9406945aa5c0b29220727508405a503f9f944572e46fa",
+    "src/evidence_planner/revamp/web/index.html": "95237f7edaf895e9a0027fd963cec8c446f6e2aecf48f4af0e116f0f9dbd6845",
+    "src/evidence_planner/revamp/web/style.css": "050ad6c360744c9d97c3082111e0b7ea6ffc6e853eb72d6a83bac8f0cf7b701c",
+    "src/evidence_planner/revamp/web/app.js": "95c4a1584582f87d8c7b0a2f3f9d46df868293f4527d4027c5787fe248523318"
+  },
+  "cases": [
+    {
+      "question": "What is the lowest cost per trajectory reported in AutoWebWorld?",
+      "http_status": 200,
+      "status": "ok",
+      "selected": "N_ORDER",
+      "headline": "0.04 USD \u00b7 AutoWebWorld (Ours)",
+      "query": {
+        "question": "What is the lowest cost per trajectory reported in AutoWebWorld?",
+        "kind": "numerical",
+        "paper_ids": [
+          "2602.14296v1"
+        ],
+        "labels": [],
+        "group_id": "01a9ff93ef82af744f70818b55307fefd6aca343992157f62dafc584e3bb6d4c",
+        "operation": "min",
+        "direction": "lower",
+        "row_contains": "",
+        "lower": "",
+        "upper": "",
+        "lower_inclusive": true,
+        "upper_inclusive": true,
+        "limit": 1,
+        "requirements": [
+          "Reporting paper: AutoWebWorld",
+          "Source metric: cost per trajectory"
+        ],
+        "projection": [
+          "value",
+          "unit",
+          "row",
+          "column",
+          "source"
+        ],
+        "group_by": [],
+        "unit": "USD",
+        "semantic_predicate": null,
+        "approximation": "disallowed",
+        "exactness": "exact_stored_values_or_exact_vector_top_k",
+        "completeness": "top_k_of_one_indexed_source_column"
+      },
+      "options_count": 0,
+      "translation": {
+        "method": "validated_language_template",
+        "model": null
+      },
+      "embedding": null,
+      "timing": {
+        "resolution_ms": 0.7239999249577522,
+        "embedding_ms": 0,
+        "planning_ms": 0.03404216840863228,
+        "operator_ms": 0.20650029182434082,
+        "materialization_ms": 0.4004999063909054,
+        "total_ms": 41.238166857510805
+      },
+      "selected_work": {
+        "ordered_seeks": 1,
+        "ordered_entries": 1,
+        "cover_json_bytes": 210,
+        "entity_fetches": 3,
+        "entity_json_bytes": 37232
+      },
+      "vector_work": {},
+      "selected_observed_ms": 0.6070001982152462,
+      "alternatives": [
+        {
+          "plan": "N_SCAN",
+          "work": {
+            "posting_seeks": 1,
+            "posting_entries": 612,
+            "posting_value_bytes": 25226,
+            "entity_fetches": 614,
+            "entity_json_bytes": 2297807
+          },
+          "vector_work": {},
+          "observed_ms": 37.418251391500235
+        },
+        {
+          "plan": "N_POST",
+          "work": {
+            "posting_seeks": 1,
+            "posting_entries": 20,
+            "posting_value_bytes": 820,
+            "entity_fetches": 22,
+            "entity_json_bytes": 133200
+          },
+          "vector_work": {},
+          "observed_ms": 1.5326673164963722
+        }
+      ],
+      "plan_result_agreement": "checked"
+    },
+    {
+      "question": "How does WALT discover and construct reusable tools?",
+      "http_status": 200,
+      "status": "ok",
+      "selected": "P05",
+      "headline": "5 source excerpts",
+      "query": {
+        "question": "How does WALT discover and construct reusable tools?",
+        "kind": "semantic",
+        "paper_ids": [
+          "2510.01524v1"
+        ],
+        "labels": [],
+        "group_id": null,
+        "operation": "evidence",
+        "direction": "higher",
+        "row_contains": "",
+        "lower": "",
+        "upper": "",
+        "lower_inclusive": true,
+        "upper_inclusive": true,
+        "limit": 5,
+        "requirements": [
+          "Original evidence matching the full question"
+        ],
+        "projection": [
+          "source_text",
+          "source"
+        ],
+        "group_by": [],
+        "unit": null,
+        "semantic_predicate": "How does WALT discover and construct reusable tools?",
+        "approximation": "disallowed",
+        "exactness": "exact_stored_values_or_exact_vector_top_k",
+        "completeness": "exact_vector_top_k"
+      },
+      "options_count": 0,
+      "translation": {
+        "method": "validated_language_template",
+        "model": null
+      },
+      "embedding": {
+        "provider_replayed": true,
+        "elapsed_ms": 192.499834112823
+      },
+      "timing": {
+        "resolution_ms": 0.457041896879673,
+        "embedding_ms": 16.01366698741913,
+        "planning_ms": 0.012666918337345123,
+        "operator_ms": 1.1132080107927322,
+        "materialization_ms": 0.00012526288628578186,
+        "total_ms": 18.561583943665028
+      },
+      "selected_work": {
+        "vector_result_metadata_fetches": 5,
+        "entity_fetches": 13,
+        "entity_json_bytes": 60926
+      },
+      "vector_work": {
+        "scanned": 10,
+        "postings": 117,
+        "fetches": 0,
+        "bytes_read": 936,
+        "sorted_rows": 0,
+        "seeks": 1,
+        "hydrated": 0,
+        "vector_comparisons": 117,
+        "vector_build_rows": 117,
+        "semantic_decisions": 0,
+        "join_rows": 0,
+        "switches": 0
+      },
+      "selected_observed_ms": 1.113333273679018,
+      "alternatives": [
+        {
+          "plan": "P06",
+          "work": {
+            "vector_result_metadata_fetches": 5,
+            "entity_fetches": 13,
+            "entity_json_bytes": 60926
+          },
+          "vector_work": {
+            "scanned": 10,
+            "postings": 0,
+            "fetches": 10,
+            "bytes_read": 449,
+            "sorted_rows": 0,
+            "seeks": 0,
+            "hydrated": 0,
+            "vector_comparisons": 556,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "observed_ms": 0.9056655690073967
+        }
+      ],
+      "plan_result_agreement": "checked"
+    },
+    {
+      "question": "Find AutoWebWorld passages about generation costs and show the linked measurements.",
+      "http_status": 200,
+      "status": "ok",
+      "selected": "P05_POST",
+      "headline": "5 source excerpts \u00b7 192 linked measurements",
+      "query": {
+        "question": "Find AutoWebWorld passages about generation costs and show the linked measurements.",
+        "kind": "hybrid",
+        "paper_ids": [
+          "2602.14296v1"
+        ],
+        "labels": [
+          "passage"
+        ],
+        "group_id": null,
+        "operation": "evidence",
+        "direction": "higher",
+        "row_contains": "",
+        "lower": "",
+        "upper": "",
+        "lower_inclusive": true,
+        "upper_inclusive": true,
+        "limit": 5,
+        "requirements": [
+          "Explicit source links to retrieved passages"
+        ],
+        "projection": [
+          "source_text",
+          "source",
+          "linked_measurements"
+        ],
+        "group_by": [],
+        "unit": null,
+        "semantic_predicate": "Find AutoWebWorld passages about generation costs and show the linked measurements.",
+        "approximation": "disallowed",
+        "exactness": "exact_stored_values_or_exact_vector_top_k",
+        "completeness": "measurements_source_linked_to_retrieved_evidence"
+      },
+      "options_count": 0,
+      "translation": {
+        "method": "validated_language_template",
+        "model": null
+      },
+      "embedding": {
+        "provider_replayed": true,
+        "elapsed_ms": 208.5438328795135
+      },
+      "timing": {
+        "resolution_ms": 0.04945788532495499,
+        "embedding_ms": 4.435124807059765,
+        "planning_ms": 0.01695798709988594,
+        "operator_ms": 7.8894998878240585,
+        "materialization_ms": 2.4124160408973694,
+        "total_ms": 96.62062488496304
+      },
+      "selected_work": {
+        "vector_result_metadata_fetches": 5,
+        "entity_fetches": 207,
+        "entity_json_bytes": 907597,
+        "relation_seeks": 5,
+        "relation_entries": 5,
+        "relation_json_bytes": 1073,
+        "request_entity_cache_hits": 379,
+        "posting_seeks": 3,
+        "posting_entries": 192,
+        "posting_value_bytes": 7980,
+        "joined_regions": 3,
+        "joined_measurements": 192
+      },
+      "vector_work": {
+        "scanned": 10,
+        "postings": 227,
+        "fetches": 227,
+        "bytes_read": 12176,
+        "sorted_rows": 0,
+        "seeks": 1,
+        "hydrated": 0,
+        "vector_comparisons": 153,
+        "vector_build_rows": 153,
+        "semantic_decisions": 0,
+        "join_rows": 0,
+        "switches": 0
+      },
+      "selected_observed_ms": 10.301915928721428,
+      "alternatives": [
+        {
+          "plan": "P05_SCAN",
+          "work": {
+            "vector_result_metadata_fetches": 5,
+            "entity_fetches": 627,
+            "entity_json_bytes": 2488154,
+            "relation_seeks": 5,
+            "relation_entries": 5,
+            "relation_json_bytes": 1073,
+            "request_entity_cache_hits": 379,
+            "posting_seeks": 1,
+            "posting_entries": 612,
+            "posting_value_bytes": 25226,
+            "joined_regions": 3,
+            "joined_measurements": 192
+          },
+          "vector_work": {
+            "scanned": 10,
+            "postings": 227,
+            "fetches": 227,
+            "bytes_read": 12176,
+            "sorted_rows": 0,
+            "seeks": 1,
+            "hydrated": 0,
+            "vector_comparisons": 153,
+            "vector_build_rows": 153,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "observed_ms": 25.67275008186698
+        },
+        {
+          "plan": "P06_POST",
+          "work": {
+            "vector_result_metadata_fetches": 5,
+            "entity_fetches": 207,
+            "entity_json_bytes": 907597,
+            "relation_seeks": 5,
+            "relation_entries": 5,
+            "relation_json_bytes": 1073,
+            "request_entity_cache_hits": 379,
+            "posting_seeks": 3,
+            "posting_entries": 192,
+            "posting_value_bytes": 7980,
+            "joined_regions": 3,
+            "joined_measurements": 192
+          },
+          "vector_work": {
+            "scanned": 150,
+            "postings": 0,
+            "fetches": 80,
+            "bytes_read": 3735,
+            "sorted_rows": 0,
+            "seeks": 0,
+            "hydrated": 0,
+            "vector_comparisons": 2224,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "observed_ms": 12.773542199283838
+        },
+        {
+          "plan": "P06_SCAN",
+          "work": {
+            "vector_result_metadata_fetches": 5,
+            "entity_fetches": 627,
+            "entity_json_bytes": 2488154,
+            "relation_seeks": 5,
+            "relation_entries": 5,
+            "relation_json_bytes": 1073,
+            "request_entity_cache_hits": 379,
+            "posting_seeks": 1,
+            "posting_entries": 612,
+            "posting_value_bytes": 25226,
+            "joined_regions": 3,
+            "joined_measurements": 192
+          },
+          "vector_work": {
+            "scanned": 150,
+            "postings": 0,
+            "fetches": 80,
+            "bytes_read": 3735,
+            "sorted_rows": 0,
+            "seeks": 0,
+            "hydrated": 0,
+            "vector_comparisons": 2224,
+            "vector_build_rows": 0,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "observed_ms": 40.7084166072309
+        }
+      ],
+      "plan_result_agreement": "checked"
+    },
+    {
+      "question": "What approaches do these papers use to verify task success?",
+      "http_status": 200,
+      "status": "ok",
+      "selected": "P06",
+      "headline": "5 source excerpts",
+      "query": {
+        "question": "What approaches do these papers use to verify task success?",
+        "kind": "semantic",
+        "paper_ids": [],
+        "labels": [],
+        "group_id": null,
+        "operation": "evidence",
+        "direction": "higher",
+        "row_contains": "",
+        "lower": "",
+        "upper": "",
+        "lower_inclusive": true,
+        "upper_inclusive": true,
+        "limit": 5,
+        "requirements": [
+          "Original evidence matching the full question"
+        ],
+        "projection": [
+          "source_text",
+          "source"
+        ],
+        "group_by": [],
+        "unit": null,
+        "semantic_predicate": "What approaches do these papers use to verify task success?",
+        "approximation": "disallowed",
+        "exactness": "exact_stored_values_or_exact_vector_top_k",
+        "completeness": "exact_vector_top_k"
+      },
+      "options_count": 0,
+      "translation": {
+        "method": "validated_language_template",
+        "model": null
+      },
+      "embedding": {
+        "provider_replayed": true,
+        "elapsed_ms": 187.4615829437971
+      },
+      "timing": {
+        "resolution_ms": 0.07920898497104645,
+        "embedding_ms": 5.127249751240015,
+        "planning_ms": 0.012166798114776611,
+        "operator_ms": 0.5509583279490471,
+        "materialization_ms": 0.00012526288628578186,
+        "total_ms": 7.874709088355303
+      },
+      "selected_work": {
+        "vector_result_metadata_fetches": 5,
+        "entity_fetches": 10,
+        "entity_json_bytes": 21204,
+        "request_entity_cache_hits": 2
+      },
+      "vector_work": {
+        "scanned": 10,
+        "postings": 0,
+        "fetches": 0,
+        "bytes_read": 0,
+        "sorted_rows": 0,
+        "seeks": 0,
+        "hydrated": 0,
+        "vector_comparisons": 556,
+        "vector_build_rows": 0,
+        "semantic_decisions": 0,
+        "join_rows": 0,
+        "switches": 0
+      },
+      "selected_observed_ms": 0.5510835908353329,
+      "alternatives": [
+        {
+          "plan": "P05",
+          "work": {
+            "vector_result_metadata_fetches": 5,
+            "entity_fetches": 10,
+            "entity_json_bytes": 21204,
+            "request_entity_cache_hits": 2
+          },
+          "vector_work": {
+            "scanned": 10,
+            "postings": 0,
+            "fetches": 0,
+            "bytes_read": 0,
+            "sorted_rows": 0,
+            "seeks": 0,
+            "hydrated": 0,
+            "vector_comparisons": 556,
+            "vector_build_rows": 556,
+            "semantic_decisions": 0,
+            "join_rows": 0,
+            "switches": 0
+          },
+          "observed_ms": 2.0735003054142
+        }
+      ],
+      "plan_result_agreement": "checked"
+    },
+    {
+      "question": "What is the best score reported in WALT?",
+      "http_status": 200,
+      "status": "clarification",
+      "selected": null,
+      "headline": null,
+      "query": null,
+      "options_count": 12,
+      "translation": {
+        "method": "validated_language_template",
+        "model": null
+      },
+      "embedding": null,
+      "timing": {
+        "resolution_ms": 0.08983304724097252
+      },
+      "selected_work": null,
+      "vector_work": null,
+      "selected_observed_ms": null,
+      "alternatives": null,
+      "plan_result_agreement": "not_applicable"
+    }
+  ],
+  "retained_initial_failure": {
+    "question": "What is the lowest cost per trajectory reported in AutoWebWorld?",
+    "wrong_operation": "lookup",
+    "wrong_row_filter": "AutoWebWorld",
+    "resolution_ms": 80931.39570904896,
+    "repair": "General metadata-grounded min/max templates separate reporting paper from row filters; complex Qwen fallback prompt also clarified. Regression test added. Original raw response remains in local provider cache."
+  },
+  "retained_format_failure": {
+    "question": "What is the best score reported in WALT?",
+    "prior_status": 400,
+    "issue": "Qwen output with long column hashes was truncated at the output bound. No query executed.",
+    "repair": "Constrained short column aliases; invalid model output now returns a readable clarification without repair loops."
+  },
+  "retained_ambiguous_scope_failure": {
+    "question": "What is the best score reported in WALT?",
+    "prior_selected": "N_ORDER",
+    "prior_headline": "34.9 percent \u00b7 gpt-4.1 none text self",
+    "issue": "Qwen chose one score column for a vague best-score request.",
+    "repair": "Generic score requests enumerate plausible source columns; an independent ambiguity gate also overrides model narrowing. No answer labels or route quotas used."
+  }
+}

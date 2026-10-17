@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidence Query Lab</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="/" class="wordmark">Evidence Query Lab</a
+      ><span id="scope">Loading collection…</span>
+    </header>
+    <main>
+      <section class="ask" aria-labelledby="heading">
+        <p class="eyebrow">Research papers · Three-paper pilot</p>
+        <h1 id="heading">Ask the evidence.</h1>
+        <form id="query-form">
+          <label for="question">Your question</label>
+          <div class="input-row">
+            <textarea
+              id="question"
+              rows="2"
+              maxlength="3000"
+              required
+              placeholder="Ask about a result, a method, or how the evidence connects…"
+            ></textarea
+            ><button id="submit" type="submit">
+              Run query <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <p class="hint">Enter to run · Shift + Enter for a new line</p>
+        </form>
+        <div id="examples" aria-label="Example questions"></div>
+        <details id="more-examples">
+          <summary>More examples</summary>
+          <div id="all-examples"></div>
+        </details>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="clarification" hidden></section>
+      <section id="output" hidden>
+        <div class="answer-heading">
+          <div>
+            <p class="eyebrow" id="answer-kind"></p>
+            <h2 id="headline"></h2>
+          </div>
+          <button class="quiet" id="route-shortcut" type="button"></button>
+        </div>
+        <div role="tablist" aria-label="Query output" class="tabs">
+          <button
+            id="tab-results"
+            role="tab"
+            aria-controls="results"
+            aria-selected="true"
+          >
+            Evidence
+          </button>
+          <button
+            id="tab-planner"
+            role="tab"
+            aria-controls="planner"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Planner
+          </button>
+          <button
+            id="tab-details"
+            role="tab"
+            aria-controls="query-details"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            Details
+          </button>
+        </div>
+        <section
+          id="results"
+          role="tabpanel"
+          aria-labelledby="tab-results"
+        ></section>
+        <section
+          id="planner"
+          role="tabpanel"
+          aria-labelledby="tab-planner"
+          hidden
+        ></section>
+        <section
+          id="query-details"
+          role="tabpanel"
+          aria-labelledby="tab-details"
+          hidden
+        ></section>
+      </section>
+    </main>
+    <footer>
+      Real paper evidence · RocksDB + FAISS
+      <span>Initial cost estimates · Source comparability unverified</span>
+    </footer>
+  </body>
+</html>

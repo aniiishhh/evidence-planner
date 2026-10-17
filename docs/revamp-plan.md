@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M6 complete as pilot infrastructure, including M4a hardening. Stopped before M7.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The new three-paper generation is published to RocksDB/FAISS. Raster-chart numbers, curve digitization and some visual associations remain unresolved. Query-engine/app integration remains pending; the live app still uses its previous generation.
+Date: 2026-10-17. Status: **M1–M7 complete as three-paper pilot infrastructure, including M4a hardening. Stopped before M8.** The new generation is active in the development API/app; the selected 15-paper cohort is not fully ingested yet. Raster-chart numbers, curve digitization and some visual associations remain unresolved. See [the cohort report](revamp-pilot-cohort.md), [contracts](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -235,7 +235,7 @@ Commands: `--prepare` validates representations without DB/model work; `--embed 
 
 **Done when:** representative lookups, numerical access and semantic retrieval reach the correct new records; historical generations remain reproducible.
 
-### M7 — Connect natural language to the actual planner
+### M7 — Connect natural language to the actual planner — complete
 
 - Update entity/scope resolution and adapters to the new row/series/evidence schema; reuse existing operators where contracts still hold.
 - Represent filters, projection, operation, grouping, ordering, semantic predicates, units, approximation and completeness in the internal typed query.
@@ -244,6 +244,14 @@ Commands: `--prepare` validates representations without DB/model work; `--embed 
 - Switch the development API to the new three-paper descriptor explicitly. Keep legacy replay separate; retire replaced default dispatch branches after the source and execution checks pass.
 
 **Done when:** real API requests exercise RocksDB-only, FAISS-based and combined evidence execution with truthful traces. Having several candidate plans does not imply every candidate is eligible for every question.
+
+M7 checkpoint: `revamp/query.py` resolves ordinary-language templates, with one bounded cached Qwen call for richer wording; `revamp/runtime.py` validates a typed request, estimates eligible alternatives and executes the selected route. Reporting paper, source column, literal row predicate, bounds/order, representation kinds, projection, units and completeness stay explicit. Numerical values remain within one eligible source column; unsupported conditions/operations clarify or refuse. Semantic output is original evidence, not a synthesized answer. Combined output joins measurements through explicit document references to retrieved evidence, not a semantic shortlist claimed to prove a global optimum.
+
+Physical alternatives: measurement scan, region-posting/filter/rank, ordered covering index; exact FAISS subset-first/global-first; each vector route combined with a posting or scan source join. Positive analytical costs use current counts/record sizes and a disclosed hybrid-fanout prior. **These are initial work units, not calibrated latency predictions.** Selected routes can lose on observed time; M11 fits/test costs. Only selected execution normally runs; the optional comparison actually executes eligible alternatives and verifies record agreement. Application read/byte counters, request-local source reuse, startup catalog work and language/embedding/execution times are exposed separately.
+
+Activation is explicit in `artifacts/revamp/active.json`, pinned to the unchanged M6 generation/hash. `evidence serve` now serves the new three-paper app at `http://127.0.0.1:8765/`; `evidence serve --legacy` is the explicit prior-generation replay. Missing/mismatched revamp resources fail closed. No silent legacy fallback, old cost-weight inheritance, answerer bypass or old-module deletion. The new UI has one question box, three initial examples, expandable examples, Evidence/Planner/Details tabs, source crops and real route comparisons.
+
+Verification: 16 new focused runtime cases plus the existing revamp and server/CLI regressions pass (105 tests across the selected files). Live HTTP checks cover a table minimum, WALT retrieval, combined source-graph retrieval, cross-paper retrieval and a vague WALT-score clarification; executable alternatives agree. See [the compact integration trace](../artifacts/revamp/m7-smoke-summary.json). This is **not** an answered/scored 26-question QA run, source-relevance accuracy or planner calibration. A first Qwen translation mistakenly narrowed a reporting-paper question to its own row; the failure is retained, the general language template/prompt was corrected and a regression added. A truncated long-ID proposal and a later over-narrowed score scope were also caught; constrained short column aliases, readable invalid-output clarification and an independent generic-score ambiguity gate address those cases. Richer Qwen resolution remains slow on a cold request and its general accuracy is unestablished. Browser checks cover the normal input/result/planner/source flow, keyboard tabs and mobile layout. **Stop before M8.**
 
 ### M8 — Add the necessary database operations
 

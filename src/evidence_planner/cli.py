@@ -24,6 +24,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     server = commands.add_parser("serve", help="Serve the local live planner API/explorer")
     server.add_argument("--port", type=int, default=8765)
+    server.add_argument("--legacy", action="store_true", help="Explicitly serve the previous generation and UI")
     server.add_argument("--warm-ann", action="store_true", help="Preload ANN indexes and report startup time")
     build = commands.add_parser(
         "build-pilot", help="Build an immutable RocksDB generation from source-audited fixture"
@@ -78,7 +79,7 @@ def main():
     if args.command == "serve":
         from .server import serve
 
-        serve(args.port, warm_ann=args.warm_ann)
+        serve(args.port, warm_ann=args.warm_ann, legacy=args.legacy)
         return
     if args.command == "build-pilot":
         rows, entities = pilot()
