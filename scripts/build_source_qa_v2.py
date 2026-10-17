@@ -14,7 +14,9 @@ from evidence_planner.source_references import file_sha
 def main():
     root = Path.cwd()
     v2_dir = root / "data/qa/source-qa-v2"
-    v2_dir.mkdir(parents=True, exist_ok=True)
+    if v2_dir.exists():
+        raise FileExistsError("The v2 benchmark is immutable; create a new version")
+    v2_dir.mkdir(parents=True)
     scoring_dir = v2_dir / "scoring"
     scoring_dir.mkdir(parents=True, exist_ok=True)
 

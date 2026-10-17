@@ -1,0 +1,235 @@
+{
+  "protocol": "quick-vlm-audited-comparison-v1",
+  "qualification": "Four-region development comparison; same images/tasks per initial model. Post-output source-confirmed reference correction applied equally. Plain-JSON follow-ups cover only initial invalid/null outputs and are a format diagnostic, not a new uniformly evaluated independent benchmark. All requested regions count. Failed requests receive zero field credit, including nullable fields.",
+  "original_manifest_sha256": "a9165217033eb08ca834942fc23aeac08a4b0a606fd33cde84d6b02ee0457c31",
+  "reference_corrections_sha256": "b255725e6401181b753556ecf88b62946b1d1215e09a86f5158f57ef6a5415a2",
+  "first_pass_summary": [
+    {
+      "model": "qwen3-vl-32b",
+      "complete_regions": 3,
+      "regions": 4,
+      "numbers_correct": 39,
+      "numbers_total": 44,
+      "fields_correct": 101,
+      "fields_total": 124,
+      "failures": 1,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 11,
+          "numbers_total": 11,
+          "complete": true
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 4,
+          "numbers_total": 4,
+          "complete": true
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 0,
+          "numbers_total": 5,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "model": "qwen36-27b",
+      "complete_regions": 2,
+      "regions": 4,
+      "numbers_correct": 35,
+      "numbers_total": 44,
+      "fields_correct": 115,
+      "fields_total": 124,
+      "failures": 0,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 11,
+          "numbers_total": 11,
+          "complete": true
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 0,
+          "numbers_total": 4,
+          "complete": false
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 0,
+          "numbers_total": 5,
+          "complete": false
+        }
+      ]
+    },
+    {
+      "model": "gemma4-31b-it",
+      "complete_regions": 2,
+      "regions": 4,
+      "numbers_correct": 28,
+      "numbers_total": 44,
+      "fields_correct": 63,
+      "fields_total": 124,
+      "failures": 2,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 0,
+          "numbers_total": 11,
+          "complete": false
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 4,
+          "numbers_total": 4,
+          "complete": true
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 0,
+          "numbers_total": 5,
+          "complete": false
+        }
+      ]
+    }
+  ],
+  "after_targeted_format_followup_summary": [
+    {
+      "model": "qwen3-vl-32b",
+      "complete_regions": 3,
+      "regions": 4,
+      "numbers_correct": 43,
+      "numbers_total": 44,
+      "fields_correct": 123,
+      "fields_total": 124,
+      "failures": 0,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 11,
+          "numbers_total": 11,
+          "complete": true
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 4,
+          "numbers_total": 4,
+          "complete": true
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 4,
+          "numbers_total": 5,
+          "complete": false
+        }
+      ],
+      "mean_seconds_per_region_including_initial_and_followup_calls": 28.09654962515924,
+      "followup_calls": 1,
+      "table_numeric_strings_preserving_printed_precision": 35
+    },
+    {
+      "model": "qwen36-27b",
+      "complete_regions": 4,
+      "regions": 4,
+      "numbers_correct": 44,
+      "numbers_total": 44,
+      "fields_correct": 124,
+      "fields_total": 124,
+      "failures": 0,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 11,
+          "numbers_total": 11,
+          "complete": true
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 4,
+          "numbers_total": 4,
+          "complete": true
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 5,
+          "numbers_total": 5,
+          "complete": true
+        }
+      ],
+      "mean_seconds_per_region_including_initial_and_followup_calls": 22.231820916524157,
+      "followup_calls": 2,
+      "table_numeric_strings_preserving_printed_precision": 35
+    },
+    {
+      "model": "gemma4-31b-it",
+      "complete_regions": 3,
+      "regions": 4,
+      "numbers_correct": 40,
+      "numbers_total": 44,
+      "fields_correct": 116,
+      "fields_total": 124,
+      "failures": 0,
+      "cases": [
+        {
+          "case_id": "2307.13854v4-table3",
+          "numbers_correct": 24,
+          "numbers_total": 24,
+          "complete": true
+        },
+        {
+          "case_id": "2401.13919v4-table0",
+          "numbers_correct": 11,
+          "numbers_total": 11,
+          "complete": true
+        },
+        {
+          "case_id": "2403.08140v2-figure2",
+          "numbers_correct": 4,
+          "numbers_total": 4,
+          "complete": true
+        },
+        {
+          "case_id": "2602.14296v1-figure5",
+          "numbers_correct": 1,
+          "numbers_total": 5,
+          "complete": false
+        }
+      ],
+      "mean_seconds_per_region_including_initial_and_followup_calls": 32.23487321857829,
+      "followup_calls": 2,
+      "table_numeric_strings_preserving_printed_precision": 35
+    }
+  ]
+}

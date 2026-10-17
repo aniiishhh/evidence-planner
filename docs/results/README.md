@@ -1,9 +1,13 @@
+Current mixed-answering work: read [repairs and measured limitations](mixed-evidence-repair-v3.md). The earlier 85%/95% mixed-answering scores used a permissive grader and are historical. New source-query checks are development regressions, not a new held-out accuracy claim.
+
 # Results
 
 ## Current measured studies
 
 | Study | Report |
 | --- | --- |
+| Chart metadata pilot | [Two charts, three models, structured interpretation and prose audit](chart-metadata-v1.md); Gemma leads this small development test; no production activation |
+| VLM ingestion pilot | [Four source regions, first-pass results and format diagnostics](vlm-quick-v1.md); small development comparison, not a general model ranking |
 | Numerical/hybrid planner | [Evaluation](planner-evaluation-v1.md) · [route audit](routing-audit-v1.md) |
 | Vector exact/approximate planning | [Evaluation](vector-evaluation-v1.md) |
 | Numerical cache/summary reuse | [Evaluation](reuse-evaluation-v1.md) |

@@ -1,0 +1,892 @@
+{
+  "protocol": "mixed-exact-cost-validation-v3",
+  "collections": [
+    {
+      "index_generation": "2ec50d7a9cf15d06492d29e940c20e83e9351f833c0bbdd92f03c929f5e86761",
+      "count": 18153,
+      "dimension": 2560,
+      "calibration_positions": [
+        18070,
+        9356,
+        13748,
+        13348
+      ],
+      "validation_positions": [
+        3513,
+        2464
+      ],
+      "chosen": {
+        "P06": 2,
+        "P05": 4,
+        "P08": 2
+      },
+      "exact_agreement": true,
+      "validation": [
+        {
+          "query_position": 3513,
+          "filters": {},
+          "selected": "P06",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                18153,
+                18153,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 19.939156249165546
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                18153,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 1.6362717713346766
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 7.57931747260126,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 15.110792126506567,
+            "P06": 1.5506655909121037,
+            "P08": 6.399125326424837
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 3513,
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                56,
+                56,
+                16,
+                56,
+                0
+              ],
+              "estimated_ms": 0.31465390355454925
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                163377,
+                8176,
+                0,
+                4096
+              ],
+              "estimated_ms": 24.99259851554053
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.49315773050315415,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.3147497773170471,
+            "P06": 37.28191601112485,
+            "P08": 0.6573749706149101
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 3513,
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                171,
+                171,
+                16,
+                171,
+                0
+              ],
+              "estimated_ms": 0.5150247438529303
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                127071,
+                2032,
+                0,
+                1024
+              ],
+              "estimated_ms": 13.152112478305234
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.5381877559405903,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.412709079682827,
+            "P06": 17.571041826158762,
+            "P08": 0.6751674227416515
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 3513,
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "selected": "P08",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                474,
+                474,
+                16,
+                474,
+                0
+              ],
+              "estimated_ms": 1.042958349160839
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                108918,
+                1008,
+                0,
+                512
+              ],
+              "estimated_ms": 10.232571635279504
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.6568320838322699,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.8556246757507324,
+            "P06": 7.801082916557789,
+            "P08": 1.0127080604434013
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 2464,
+          "filters": {},
+          "selected": "P06",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                18153,
+                18153,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 19.939156249165546
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                18153,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 1.6362717713346766
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 7.57931747260126,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 15.58041712269187,
+            "P06": 1.5375828370451927,
+            "P08": 6.348583847284317
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 2464,
+          "filters": {
+            "paper_id": "2609.38778v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                56,
+                56,
+                16,
+                56,
+                0
+              ],
+              "estimated_ms": 0.31465390355454925
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                163377,
+                8176,
+                0,
+                4096
+              ],
+              "estimated_ms": 24.99259851554053
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.49315773050315415,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.32012537121772766,
+            "P06": 24.326041340827942,
+            "P08": 0.6346669979393482
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 2464,
+          "filters": {
+            "paper_id": "2609.34321v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                171,
+                171,
+                16,
+                171,
+                0
+              ],
+              "estimated_ms": 0.5150247438529303
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                127071,
+                2032,
+                0,
+                1024
+              ],
+              "estimated_ms": 13.152112478305234
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.5381877559405903,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.3925417549908161,
+            "P06": 13.485458213835955,
+            "P08": 0.6840829737484455
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 2464,
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "selected": "P08",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                474,
+                474,
+                16,
+                474,
+                0
+              ],
+              "estimated_ms": 1.042958349160839
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                108918,
+                1008,
+                0,
+                512
+              ],
+              "estimated_ms": 10.232571635279504
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 64
+              },
+              "estimated_ms": 0.6568320838322699,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.8113752119243145,
+            "P06": 10.330792050808668,
+            "P08": 0.9638331830501556
+          },
+          "same_neighbors": true
+        }
+      ]
+    },
+    {
+      "index_generation": "98b8ca69a8347993ddbfb431dc9fc4c29de21e567894dc928497a0e4cd6fc1da",
+      "count": 1751,
+      "dimension": 2560,
+      "calibration_positions": [
+        1402,
+        1651,
+        1129,
+        584
+      ],
+      "validation_positions": [
+        1564,
+        859
+      ],
+      "chosen": {
+        "P06": 2,
+        "P05": 4,
+        "P08": 2
+      },
+      "exact_agreement": true,
+      "validation": [
+        {
+          "query_position": 1564,
+          "filters": {},
+          "selected": "P06",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                1751,
+                1751,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 1.4507710002362726
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                1751,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 0.3053306278154445
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.5976986063056648,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 1.591624692082405,
+            "P06": 0.3072083927690983,
+            "P08": 0.6262920796871185
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 1564,
+          "filters": {
+            "paper_id": "2603.29020v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                4,
+                4,
+                4,
+                4,
+                0
+              ],
+              "estimated_ms": 0.07697278679278356
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                14008,
+                3783,
+                0,
+                1751
+              ],
+              "estimated_ms": 6.344990736975177
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.10018696947988888,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.053833238780498505,
+            "P06": 6.585458759218454,
+            "P08": 0.1316671259701252
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 1564,
+          "filters": {
+            "paper_id": "2407.01476v4"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                16,
+                16,
+                16,
+                16,
+                0
+              ],
+              "estimated_ms": 0.09356114181807965
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                12257,
+                2032,
+                0,
+                1024
+              ],
+              "estimated_ms": 4.238382472648575
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.10360433618962518,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.09950017556548119,
+            "P06": 1.8612910062074661,
+            "P08": 0.13483408838510513
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 1564,
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "selected": "P08",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                55,
+                55,
+                16,
+                55,
+                0
+              ],
+              "estimated_ms": 0.13942811648649683
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                8755,
+                496,
+                0,
+                256
+              ],
+              "estimated_ms": 1.8601094754736933
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.11471077799626815,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.14124996960163116,
+            "P06": 2.6596668176352978,
+            "P08": 0.18166610971093178
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 859,
+          "filters": {},
+          "selected": "P06",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                1751,
+                1751,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 1.4507710002362726
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                1751,
+                16,
+                0,
+                0
+              ],
+              "estimated_ms": 0.3053306278154445
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.5976986063056648,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 1.6280421987175941,
+            "P06": 0.302082858979702,
+            "P08": 0.6094160489737988
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 859,
+          "filters": {
+            "paper_id": "2603.29020v1"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                4,
+                4,
+                4,
+                4,
+                0
+              ],
+              "estimated_ms": 0.07697278679278356
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                14008,
+                3783,
+                0,
+                1751
+              ],
+              "estimated_ms": 6.344990736975177
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.10018696947988888,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.0677499920129776,
+            "P06": 6.059667095541954,
+            "P08": 0.09325006976723671
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 859,
+          "filters": {
+            "paper_id": "2407.01476v4"
+          },
+          "selected": "P05",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                16,
+                16,
+                16,
+                16,
+                0
+              ],
+              "estimated_ms": 0.09356114181807965
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                12257,
+                2032,
+                0,
+                1024
+              ],
+              "estimated_ms": 4.238382472648575
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.10360433618962518,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.09362492710351944,
+            "P06": 6.1829169280827045,
+            "P08": 0.11187465861439705
+          },
+          "same_neighbors": true
+        },
+        {
+          "query_position": 859,
+          "filters": {
+            "paper_id": "2507.11662v3"
+          },
+          "selected": "P08",
+          "candidates": [
+            {
+              "plan": "P05",
+              "exact": true,
+              "estimated_work": [
+                1,
+                55,
+                55,
+                16,
+                55,
+                0
+              ],
+              "estimated_ms": 0.13942811648649683
+            },
+            {
+              "plan": "P06",
+              "exact": true,
+              "estimated_work": [
+                1,
+                0,
+                8755,
+                496,
+                0,
+                256
+              ],
+              "estimated_ms": 1.8601094754736933
+            },
+            {
+              "plan": "P08",
+              "exact": true,
+              "parameters": {
+                "ef_search": 32,
+                "nprobe": 43
+              },
+              "estimated_ms": 0.11471077799626815,
+              "estimated_cold_load_ms": 0.0,
+              "calibrated_mean_recall_at_5": 1.0,
+              "quality_scope": "exhaustive IVF proof"
+            }
+          ],
+          "actual_ms": {
+            "P05": 0.1348746009171009,
+            "P06": 4.197416827082634,
+            "P08": 0.13404199853539467
+          },
+          "same_neighbors": true
+        }
+      ]
+    }
+  ],
+  "qualification": "Disjoint source-vector probes; exact physical-neighbor agreement, not source-answer accuracy. Costs measured locally; this bounded diagnostic does not establish an end-to-end QA speedup."
+}

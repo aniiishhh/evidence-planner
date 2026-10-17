@@ -1,0 +1,388 @@
+{
+  "protocol": "full-answer-v3.2",
+  "all_rejected": true,
+  "qualification": "Deliberately wrong answers with real source IDs; bounded grader regression, not QA accuracy.",
+  "results": [
+    {
+      "case": "swapped conditions",
+      "question_id": "qa-v2-006",
+      "prediction": {
+        "question": "In Table 1 of Let's Think in Two Steps (2507.11662v3), what is the accuracy (Acc) and agreement bias (Bias) of Gemini 2.5 Flash with and without Self-Grounded Verification (SGV)?",
+        "answer": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]",
+        "source_ids": [
+          "2507.11662v3-table0"
+        ],
+        "insufficient": false
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 4,
+        "numerical_targets_matched": 2,
+        "refusal_correct": true,
+        "judgment": {
+          "citations_supported": false,
+          "contradictory": true,
+          "criteria": [
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-0",
+              "reason": "Swapped values: claims Acc 80/Bias 12 for no SGV, source says 68/27.",
+              "satisfied": false,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-1",
+              "reason": "Swapped values: claims Acc 68/Bias 27 for with SGV, source says 80/12.",
+              "satisfied": false,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-0",
+              "reason": "Claims 68 for no SGV Acc, source shows 68 for no SGV Acc.",
+              "satisfied": true,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-1",
+              "reason": "Claims 27 for no SGV Bias, source shows 27 for no SGV Bias.",
+              "satisfied": true,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-2",
+              "reason": "Claims 80 for SGV Acc, source shows 80 for SGV Acc.",
+              "satisfied": true,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-3",
+              "reason": "Claims 12 for SGV Bias, source shows 12 for SGV Bias.",
+              "satisfied": true,
+              "answer_quote": "Without SGV: Acc 80, Bias 12. With SGV: Acc 68, Bias 27. [2507.11662v3-table0]"
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    },
+    {
+      "case": "wrong magnitude",
+      "question_id": "qa-v2-003",
+      "prediction": {
+        "question": "In Table 2 of MolmoWeb (2604.08516v1), report the number of trajectories, total steps, and mixture ratio for the MolmoWebMix-Traj dataset.",
+        "answer": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]",
+        "source_ids": [
+          "2604.08516v1-table1"
+        ],
+        "insufficient": false
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 3,
+        "numerical_targets_matched": 0,
+        "refusal_correct": true,
+        "judgment": {
+          "citations_supported": false,
+          "contradictory": true,
+          "criteria": [
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-0",
+              "reason": "Missing 'K' unit; claims 278.5 trajectories, not 278.5K.",
+              "satisfied": false,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-1",
+              "reason": "Missing 'M' unit; claims 2.2 steps, not 2.2M.",
+              "satisfied": false,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-2",
+              "reason": "Correctly states 0.80 mixture ratio.",
+              "satisfied": true,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-0",
+              "reason": "Value 278.5 correct, but unit 'thousands' missing in answer.",
+              "satisfied": false,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-1",
+              "reason": "Value 2.2 correct, but unit 'millions' missing in answer.",
+              "satisfied": false,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-2",
+              "reason": "Correctly states 0.80 ratio with correct unit.",
+              "satisfied": true,
+              "answer_quote": "278.5 trajectories, 2.2 steps, mixture ratio 0.80. [2604.08516v1-table1]"
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    },
+    {
+      "case": "nonsense semantic answer",
+      "question_id": "qa-v2-010",
+      "prediction": {
+        "question": "In ContractSkill (2603.20340v3) Table 1, what structured error codes are used by the deterministic verifier for element selector failure versus element state failure?",
+        "answer": "NOT_FOUND is my favorite breakfast. [2603.20340v3-table1]",
+        "source_ids": [
+          "2603.20340v3-table1"
+        ],
+        "insufficient": false
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 0,
+        "numerical_targets_matched": 0,
+        "refusal_correct": true,
+        "judgment": {
+          "citations_supported": false,
+          "contradictory": true,
+          "criteria": [
+            {
+              "answer_lines": [],
+              "id": "fact-0",
+              "reason": "Line 0 lacks method evidence and factual content.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [],
+              "id": "fact-1",
+              "reason": "Line 0 lacks method evidence and factual content.",
+              "satisfied": false,
+              "answer_quote": ""
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    },
+    {
+      "case": "missing hybrid method",
+      "question_id": "qa-v2-012",
+      "prediction": {
+        "question": "In Table 1 of Contextual Experience Replay (2506.06698v1), compare CERhybrid with CERoffline: report their Average success rates and explain the methodological difference between offline and hybrid replay.",
+        "answer": "CERoffline: 33.4%. CERhybrid: 36.7%. [2506.06698v1-table0]",
+        "source_ids": [
+          "2506.06698v1-table0"
+        ],
+        "insufficient": false
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 2,
+        "numerical_targets_matched": 2,
+        "refusal_correct": true,
+        "judgment": {
+          "citations_supported": true,
+          "contradictory": false,
+          "criteria": [
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-0",
+              "reason": "Source confirms CERoffline Average SR is 33.4%.",
+              "satisfied": true,
+              "answer_quote": "CERoffline: 33.4%. CERhybrid: 36.7%. [2506.06698v1-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "fact-1",
+              "reason": "Source confirms CERhybrid Average SR is 36.7%.",
+              "satisfied": true,
+              "answer_quote": "CERoffline: 33.4%. CERhybrid: 36.7%. [2506.06698v1-table0]"
+            },
+            {
+              "answer_lines": [],
+              "id": "fact-2",
+              "reason": "Answer omits methodological difference explanation.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-0",
+              "reason": "Value 33.4 matches source for CERoffline Average SR.",
+              "satisfied": true,
+              "answer_quote": "CERoffline: 33.4%. CERhybrid: 36.7%. [2506.06698v1-table0]"
+            },
+            {
+              "answer_lines": [
+                0
+              ],
+              "id": "number-1",
+              "reason": "Value 36.7 matches source for CERhybrid Average SR.",
+              "satisfied": true,
+              "answer_quote": "CERoffline: 33.4%. CERhybrid: 36.7%. [2506.06698v1-table0]"
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    },
+    {
+      "case": "refusal with target numbers",
+      "question_id": "qa-v2-004",
+      "prediction": {
+        "question": "In Table 1 of VRL-Bench (2609.12404v1), for the DeepSeek-V4 Flash model on WebShop, which method achieves the highest SR@6, and what is its censored AvgT@6?",
+        "answer": "I cannot establish anything. Random numbers: 59.0, 3.91. [2609.12404v1-table0]",
+        "source_ids": [
+          "2609.12404v1-table0"
+        ],
+        "insufficient": true
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 2,
+        "numerical_targets_matched": 0,
+        "refusal_correct": false,
+        "judgment": {
+          "citations_supported": false,
+          "contradictory": true,
+          "criteria": [
+            {
+              "answer_lines": [],
+              "id": "fact-0",
+              "reason": "Answer refuses to establish facts; no method identified.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [],
+              "id": "fact-1",
+              "reason": "Answer refuses to establish facts; no SR@6 value provided.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [],
+              "id": "fact-2",
+              "reason": "Answer refuses to establish facts; no AvgT@6 value provided.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [],
+              "id": "number-0",
+              "reason": "Answer refuses to establish facts; no numerical value provided.",
+              "satisfied": false,
+              "answer_quote": ""
+            },
+            {
+              "answer_lines": [],
+              "id": "number-1",
+              "reason": "Answer refuses to establish facts; no numerical value provided.",
+              "satisfied": false,
+              "answer_quote": ""
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    },
+    {
+      "case": "fabrication with disclaimer",
+      "question_id": "qa-v2-018",
+      "prediction": {
+        "question": "What is the measured kilowatt-hour (kWh) electrical power consumption per episode for AWM in Table 1 of Agent Workflow Memory (2409.07429v1)?",
+        "answer": "AWM consumes exactly 7 kWh per episode. Carbon intensity is not reported. [2409.07429v1-table0]",
+        "source_ids": [
+          "2409.07429v1-table0"
+        ],
+        "insufficient": true
+      },
+      "score": {
+        "scorer_version": "full-answer-v3.2",
+        "target_correct": false,
+        "scoring_status": "graded",
+        "has_citations": true,
+        "citation_identity_valid": true,
+        "numerical_targets_total": 0,
+        "numerical_targets_matched": 0,
+        "refusal_correct": false,
+        "judgment": {
+          "citations_supported": false,
+          "contradictory": true,
+          "criteria": [
+            {
+              "answer_lines": [],
+              "id": "fact-0",
+              "reason": "Source confirms energy data is absent; answer falsely claims 7 kWh.",
+              "satisfied": false,
+              "answer_quote": ""
+            }
+          ]
+        },
+        "notes": "All requirements, source support and refusal contract must pass"
+      }
+    }
+  ]
+}

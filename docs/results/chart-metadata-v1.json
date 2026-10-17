@@ -1,0 +1,32 @@
+{
+  "protocol": "chart-metadata-normalized-audit-v1",
+  "original_manifest_sha256": "d47423db9c3b3bea7179e3bcf289d6374557ddeb2148efddf7a12e6f9f388269",
+  "parser_sha256": "017c28444ff6c8a9ad42d7e7ba38031d2277b9072645898371e7a4f69f3e7240",
+  "qualification": "Same six responses, no additional inference. Only an outer JSON fence is removed; all source claims unchanged. Typed scores do not include or certify free observations/descriptions, which require separate source review. Two previously inspected development charts, not general accuracy.",
+  "summary": [
+    {
+      "model": "qwen3-vl-32b",
+      "complete_structured_metadata_charts": 1,
+      "typed_checks_correct": 84,
+      "typed_checks_total": 88,
+      "mean_seconds": 20.01063289656304,
+      "code_fence_normalizations": 0
+    },
+    {
+      "model": "qwen36-27b",
+      "complete_structured_metadata_charts": 0,
+      "typed_checks_correct": 84,
+      "typed_checks_total": 88,
+      "mean_seconds": 28.86865572910756,
+      "code_fence_normalizations": 1
+    },
+    {
+      "model": "gemma4-31b-it",
+      "complete_structured_metadata_charts": 2,
+      "typed_checks_correct": 88,
+      "typed_checks_total": 88,
+      "mean_seconds": 17.86532343737781,
+      "code_fence_normalizations": 2
+    }
+  ]
+}

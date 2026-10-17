@@ -38,8 +38,8 @@ def test_serialize_grid():
     serialized = serialize_grid(grid)
     lines = serialized.splitlines()
     assert len(lines) == 2
-    assert lines[0] == "Method | Accuracy"
-    assert lines[1] == "Agent-A | 85.2"
+    assert lines[0] == "Method | Accuracy | Accuracy"
+    assert lines[1] == "Agent-A | 85.2 | 85.2"
 
 
 def test_unit_records_creation():

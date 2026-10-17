@@ -445,7 +445,7 @@ class ExperimentAPI:
                 "status": "ready",
                 "units_count": len(self.answerer.unit_store.records),
                 "endpoint": "POST /api/answer",
-                "qualification": "Grounded multi-collection answering across paper text, tables, and figures with verified citations.",
+                "qualification": "Cost-planned exact retrieval with literal source quotes and model-reviewed support.",
             }
         return self._catalog
 

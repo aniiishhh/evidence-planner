@@ -1,4 +1,12 @@
+> Current branch update (2026-10-16): read [mixed-answering repairs](results/mixed-evidence-repair-v3.md) and the [branch review](results/mixed-evidence-branch-review.md) before the historical handoff below. The original 95% mixed-answering claim is superseded. P05/P06/exhaustive P08 now compete by measured cost in the mixed path; generic-query development checks and strict scoring are separate from frozen earlier studies.
+
+> Forward priority (2026-10-17): [evidence ingestion and query integration revision](evidence-ingestion-revision.md). The user clarified that source parsing, relevant row/series retrieval, coverage and database optimization are primary; synthesis is downstream. Keep and extend existing engines/operators. A ten-region development ingestion pilot is prepared but not run. The revision covers native VLM selection, decimal/source contracts, GROUP BY/DISTINCT, optional read-only SQL and aligned mocks.
+
 # CSE 510 Evidence Planner: agent handoff
+
+Chart follow-up (2026-10-17): [chart metadata interpretation](results/chart-metadata-v1.md). Same two charts across three models, six calls: Gemma 88/88 typed checks (2/2 charts), Qwen3-VL and Qwen3.6 each 84/88. These are correlated fields on two development charts, not general accuracy. Separate prose review found unsupported Qwen claims even where typed fields passed. Outer JSON fences were normalized without new inference; original artifacts remain frozen. Two source-linked metadata candidates were saved, with unchecked prose isolated; no production publication/model activation. Current verification: 158 tests passed and Ruff passed.
+
+Latest small experiment (2026-10-17): [VLM ingestion pilot](results/vlm-quick-v1.md). Four stored development regions, three models; initial native-schema results differ from targeted plain-JSON recovery results. Qwen3.6-27B recovered all 44 numerical targets after format follow-ups; this is development evidence only. Source-confirmed WebVoyager reference errors and the pilot's own post-output chart-reference correction are explicit. No corpus or runtime-model activation changed.
 
 **Snapshot:** October 16, 2026, America/Phoenix.  
 **Owner and implementer:** Anish.  

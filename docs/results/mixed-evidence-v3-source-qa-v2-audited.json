@@ -1,0 +1,58 @@
+{
+  "protocol": "full-answer-v3.1",
+  "binding": {
+    "reference_errata_sha256": null,
+    "freeze": {
+      "protocol": "source-qa-freeze-v2",
+      "questions_count": 20,
+      "questions_sha256": "5491dfc5953275df151783089af275beb034f3d4a8c9da896efdf7ee7f667706",
+      "tasks_sha256": "04e42078e02cba0891314b350afb09d0791f56e2af9c84a62dee6d570b4fccda",
+      "references_sha256": "022f8427b15c2c9ea0ad06747b4117131f5ba38bc7321199e856b2e26deeefb8",
+      "sources_sha256": "6abd76cab28e1e4e5762011cd9e7e15e1b8ceebbeaf502344d1111f6343cc7c1",
+      "status": "frozen_before_predictions"
+    },
+    "code_sha256": "69a5a25367fd7e1190cdfc3a3664a73e3e42c653990ec2f212bc76bc8420b14a",
+    "scorer": "full-answer-v3.1",
+    "indexes": {
+      "semantic-corpus": "af70e25f77e2f563fa6dadb4f50afc61db799d215f79462989c85744bee4bd94",
+      "evidence-units-corpus": "b1afcb7ae6fdac54e6478d203b7c15bc5550b3a5d13a301bd3e390a3e8ceb897"
+    },
+    "calibrations": {
+      "semantic-corpus": "f7267abf24b21702a10c22f467188ba10f36fd2b6c40789582c945a05af15e55",
+      "evidence-units-corpus": "5f504d637ff720b264719ee45a2559873a2b629f1b93de14d6f7a211b629dfcf"
+    },
+    "rescore_input": "91cd7c8ed7b6531ea93112ba6580b0684345a9e343afea14b31d05a3f2f0ccc3",
+    "synthesis_model": "qwen36-35b-a3b",
+    "judge_model": "qwen36-35b-a3b"
+  },
+  "qualification": "Complete-answer model-assisted review, not independent human gold. Failed requests count in the denominator.",
+  "failed_requests": 0,
+  "dataset": "source-qa-v2",
+  "split": "all",
+  "total_evaluated": 20,
+  "target_correct": 13,
+  "accuracy": 0.65,
+  "by_category": {
+    "numerical": {
+      "total": 6,
+      "correct": 6
+    },
+    "semantic": {
+      "total": 5,
+      "correct": 4
+    },
+    "hybrid": {
+      "total": 4,
+      "correct": 1
+    },
+    "chart": {
+      "total": 2,
+      "correct": 0
+    },
+    "unanswerable": {
+      "total": 3,
+      "correct": 2
+    }
+  },
+  "predictions_file": "/Users/anishk/Documents/ASU Class Files/CSE510/Group Project/artifacts/source-qa-v2-mixed-v3/predictions_audited.json"
+}

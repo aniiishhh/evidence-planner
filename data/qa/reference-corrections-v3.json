@@ -1,0 +1,129 @@
+{
+  "protocol": "source-reference-errata-v3",
+  "dataset": "source-qa-v1",
+  "original_references_sha256": "80a081fe15d9e5ec014b7af1dfe60650b89894ef7e254687e220ba486609e899",
+  "corrections": {
+    "qa-evaluation-026": {
+      "reference_status": "source_annotated",
+      "answer_kind": "conditioned",
+      "expected_answer": "PLAN-AND-ACT reports 48.15% with QWQ-32B and 45.7% with Llama-70B in Table 3. Cite separate method evidence for its planner and executor; do not attribute that architecture to baselines.",
+      "required_facts": [
+        "48.15% QWQ-32B and/or explicitly conditioned 45.7% Llama-70B",
+        "Separate architecture and measurement citations",
+        "Do not assign architecture to baselines"
+      ],
+      "numerical_targets": [
+        {
+          "value": "48.15",
+          "unit": "percent",
+          "condition": "PLAN-AND-ACT QWQ-32B",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "45.7",
+          "unit": "percent",
+          "condition": "PLAN-AND-ACT Llama70B",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_text": [
+        {
+          "paper_id": "2503.09572v3",
+          "document": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+          "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+          "text_ref": "#/texts/53",
+          "pages": [
+            2
+          ],
+          "quote": "To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents. Unlike traditional approaches like ReAct based methods [35, 13, 55] that rely on a single model to directly map user queries to a sequence of actions, PLAN-AND-ACT adopts a framework similar to LLMCompiler [19] which consists of two modules: a PLANNER and an EXECUTOR (Figure 1). The PLANNER model generates a sequence of plans that outline the high-level steps required to achieve the goal, while the Executor translates these steps into environmentspecific actions. Furthermore, our framework provides an effective and scalable solution for generating training data to train the PLANNER without requiring manual annotation or a sandbox environment. The difference with LLMCompiler is that we introduce a scalable method that allows finetuning the PLANNER and EXECUTOR components. In particular, our contributions are as follows:"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "table",
+          "index": 2,
+          "label": "Table 3",
+          "regions": [
+            {
+              "kind": "table",
+              "index": 2,
+              "page": 9,
+              "bbox": {
+                "l": 312.9378662109375,
+                "t": 458.2806396484375,
+                "r": 534.9591674804688,
+                "b": 349.8419494628906,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/table-2-page9-0.png",
+              "transform": {
+                "pdf_rect": [
+                  312.9378662109375,
+                  333.7193603515625,
+                  534.9591674804688,
+                  442.1580505371094
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  444,
+                  217
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/213"
+                }
+              ],
+              "image_sha256": "dcd486a5e97e099a8456d92130bc7d2eae205b5daa8c86453d8c348c789b9ead"
+            }
+          ]
+        },
+        {
+          "paper_id": "2503.09572v3",
+          "kind": "picture",
+          "index": 1,
+          "label": "Figure 2",
+          "regions": [
+            {
+              "kind": "picture",
+              "index": 1,
+              "page": 2,
+              "bbox": {
+                "l": 78.40333557128906,
+                "t": 722.8741836547852,
+                "r": 517.4999389648438,
+                "b": 552.7291564941406,
+                "coord_origin": "BOTTOMLEFT"
+              },
+              "crop": "data/extracted/2503.09572v3/ad08b2478a007327/picture-1-page2-0.png",
+              "transform": {
+                "pdf_rect": [
+                  78.40333557128906,
+                  69.12581634521484,
+                  517.4999389648438,
+                  239.27084350585938
+                ],
+                "dpi": 144,
+                "pixel_size": [
+                  878,
+                  340
+                ]
+              },
+              "captions": [
+                {
+                  "$ref": "#/texts/22"
+                }
+              ],
+              "image_sha256": "c5d75c6cae91a55c610efc44edb56dbd138784051e1b565e20df8b6dbb6e7426"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The question is underspecified across two PLAN-AND-ACT backbones. Credit both reported rows or a clearly named row; do not require their mean or a fictitious unique configuration.",
+        "v3 erratum: original reference misidentified the 48.15% backbone; source crop shows QWQ-32B. Historical reference file and predictions remain unchanged."
+      ]
+    }
+  }
+}

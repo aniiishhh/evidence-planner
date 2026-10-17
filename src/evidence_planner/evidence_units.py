@@ -48,21 +48,17 @@ def caption_text(raw, item):
 
 
 def serialize_grid(grid):
-    """Row-wise pipe serialization; adjacent repeated span text is collapsed.
+    """Preserve every column, including equal measurements and spanning cells.
 
-    Docling repeats a spanning cell's text in every covered column. Collapsing
-    exact adjacent repeats keeps header meaning while reducing prompt size; it
-    never merges different strings or reorders cells.
+    Repeated text is not evidence of a merged cell. Keep the rectangular grid;
+    the repeated span labels are useful context for the columns below them.
     """
     lines = []
     for row in grid:
-        cells, previous = [], object()
+        cells = []
         for cell in row:
             text = " ".join((cell.get("text") or "").split())
-            if text and text == previous:
-                continue
             cells.append(text)
-            previous = text
         if any(cells):
             lines.append(" | ".join(cells))
     return "\n".join(lines)
@@ -109,7 +105,12 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
         regions_path = folder / "regions.json"
         regions = json.loads(regions_path.read_text()) if regions_path.exists() else []
         paper = papers[extraction["paper_id"]]
-        used = {ref["$ref"] for key in ("tables", "pictures") for item in raw[key] for ref in item.get("captions", [])}
+        used = {
+            ref["$ref"]
+            for key in ("tables", "pictures")
+            for item in raw[key]
+            for ref in item.get("captions", [])
+        }
         orphans = _orphan_captions(raw, used)
         for detection, key in (("table", "tables"), ("figure", "pictures")):
             for index, item in enumerate(raw[key]):
@@ -119,7 +120,8 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                 caption_source = "docling_link" if caption else None
                 if not caption:
                     pool = orphans.get((detection, page), [])
-                    if pool:
+                    # An ambiguous page must not silently pair captions FIFO.
+                    if len(pool) == 1:
                         orphan = pool.pop(0)
                         caption, caption_source = orphan["text"], "same_page_unlinked_caption"
                 kind, label = printed_label(caption)
@@ -130,7 +132,8 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                     (
                         r
                         for r in regions
-                        if r["kind"] == ("table" if detection == "table" else "picture") and r["index"] == index
+                        if r["kind"] == ("table" if detection == "table" else "picture")
+                        and r["index"] == index
                     ),
                     None,
                 )
@@ -139,7 +142,9 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                     grid_text = serialize_grid(item["data"].get("grid", []))
                     if read_pdf and crop and page:
                         try:
-                            pdf_text = pdf_region_text(root / paper["pdf_path"], page, crop["transform"]["pdf_rect"])
+                            pdf_text = pdf_region_text(
+                                root / paper["pdf_path"], page, crop["transform"]["pdf_rect"]
+                            )
                         except (RuntimeError, ValueError, KeyError):
                             pdf_text = ""
                 truncated = len(grid_text) > MAX_GRID_CHARS or len(pdf_text) > MAX_PDF_TEXT_CHARS
@@ -149,7 +154,9 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                         f"{label or unit_kind.title() + ' (unlabelled)'} — {paper['title']}",
                         f"Caption: {caption}" if caption else "Caption: not recovered",
                         "Docling grid (row | cells):\n" + grid_text[:MAX_GRID_CHARS] if grid_text else "",
-                        "Original PDF words in the table region:\n" + pdf_text[:MAX_PDF_TEXT_CHARS] if pdf_text else "",
+                        "Original PDF words in the table region:\n" + pdf_text[:MAX_PDF_TEXT_CHARS]
+                        if pdf_text
+                        else "",
                     )
                     if part
                 )
@@ -179,6 +186,9 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                     "caption_source": caption_source,
                     "page": page,
                     "crop": crop["crop"] if crop else None,
+                    "crop_sha256": hashlib.sha256((root / crop["crop"]).read_bytes()).hexdigest()
+                    if crop and (root / crop["crop"]).exists()
+                    else None,
                     "content": retrieval,
                     "body": body,
                     "truncated": truncated,
@@ -188,9 +198,7 @@ def unit_records(extractions, papers, *, root=".", read_pdf=True):
                     "source_sha256": extraction["config"]["sha256"],
                     "extraction_run": extraction["runid"],
                 }
-                record["sha256"] = hashlib.sha256(
-                    json.dumps(record, sort_keys=True).encode()
-                ).hexdigest()
+                record["sha256"] = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
                 records.append(record)
     return records
 

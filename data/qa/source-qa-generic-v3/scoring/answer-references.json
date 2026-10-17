@@ -1,0 +1,219 @@
+{
+  "protocol": "generic-regression-references-v3",
+  "answers": {
+    "qa-generic-v3-001": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "AWM (OURS) Total SR is 35.5% with 5.9 average steps. SteP Total SR is 33.0%. AWM is 2.5 percentage points higher.",
+      "required_facts": [
+        "AWM Total SR: 35.5%",
+        "AWM # Steps: 5.9",
+        "SteP Total SR: 33.0%"
+      ],
+      "numerical_targets": [
+        {
+          "value": "35.5",
+          "unit": "percent",
+          "condition": "AWM Total SR",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "5.9",
+          "unit": "count",
+          "condition": "AWM # Steps",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "33.0",
+          "unit": "percent",
+          "condition": "SteP Total SR",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2409.07429v1",
+          "label": "Table 1"
+        }
+      ]
+    },
+    "qa-generic-v3-002": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "MolmoWebMix-Traj has 278.5K trajectories, 2.2M steps, and a mixture ratio of 0.80.",
+      "required_facts": [
+        "278.5K trajectories",
+        "2.2M steps",
+        "0.80 mixture ratio"
+      ],
+      "numerical_targets": [
+        {
+          "value": "278.5",
+          "unit": "thousands",
+          "condition": "MolmoWebMix-Traj trajectories",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "2.2",
+          "unit": "millions",
+          "condition": "MolmoWebMix-Traj steps",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "0.80",
+          "unit": "ratio",
+          "condition": "MolmoWebMix-Traj mixture ratio",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2604.08516v1",
+          "label": "Table 2"
+        }
+      ]
+    },
+    "qa-generic-v3-003": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Gemini 2.5 Flash without SGV has Acc 68 and Bias 27; with SGV it has Acc 80 and Bias 12 (+12 Acc, -15 Bias).",
+      "required_facts": [
+        "Without SGV: Acc 68, Bias 27",
+        "With SGV: Acc 80, Bias 12"
+      ],
+      "numerical_targets": [
+        {
+          "value": "68",
+          "unit": "score",
+          "condition": "Gemini 2.5 Flash no SGV Acc",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "27",
+          "unit": "score",
+          "condition": "Gemini 2.5 Flash no SGV Bias",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "80",
+          "unit": "score",
+          "condition": "Gemini 2.5 Flash SGV Acc",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "12",
+          "unit": "score",
+          "condition": "Gemini 2.5 Flash SGV Bias",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2507.11662v3",
+          "label": "Table 1"
+        }
+      ]
+    },
+    "qa-generic-v3-004": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "NOT_FOUND is used for element selector failure (does not match a valid page element), while WRONG_STATE is used for element state failure.",
+      "required_facts": [
+        "NOT_FOUND for selector mismatch",
+        "WRONG_STATE for invalid element state"
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2603.20340v3",
+          "label": "Table 1"
+        }
+      ]
+    },
+    "qa-generic-v3-005": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Query Gate decides when to call the teacher (budget/uncertainty-driven gating), while Turn Selection selects which specific student turns are used for gradient updates.",
+      "required_facts": [
+        "Query Gate controls teacher calls",
+        "Turn Selection selects training turns"
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2609.05513v1",
+          "label": "Table 1"
+        }
+      ]
+    },
+    "qa-generic-v3-006": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "On MiniWoB, ACE reaches 89.4% vs Retry 87.3%. On WebShop, ACE reaches 59.0% vs Retry 45.0%. The asterisk marks within-task failure-only adaptations.",
+      "required_facts": [
+        "MiniWoB: ACE 89.4% vs Retry 87.3%",
+        "WebShop: ACE 59.0% vs Retry 45.0%",
+        "Asterisk marks within-task failure-only adaptations"
+      ],
+      "numerical_targets": [
+        {
+          "value": "89.4",
+          "unit": "percent",
+          "condition": "ACE MiniWoB SR@6",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "87.3",
+          "unit": "percent",
+          "condition": "Retry MiniWoB SR@6",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "59.0",
+          "unit": "percent",
+          "condition": "ACE WebShop SR@6",
+          "absolute_tolerance": "0"
+        },
+        {
+          "value": "45.0",
+          "unit": "percent",
+          "condition": "Retry WebShop SR@6",
+          "absolute_tolerance": "0"
+        }
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2609.12404v1",
+          "label": "Table 1"
+        }
+      ]
+    },
+    "qa-generic-v3-007": {
+      "reference_status": "source_annotated",
+      "answer_kind": "answer",
+      "expected_answer": "Red bars correspond to 'DOM-Q-NET+Goal Attention (Ours)'. It consistently achieves the highest success rate across most tasks, often near or at 100%.",
+      "required_facts": [
+        "DOM-Q-NET+Goal Attention (Ours)",
+        "Highest success rate / outperforms baselines"
+      ],
+      "source_regions": [
+        {
+          "paper_id": "1902.07257v1",
+          "label": "Figure 3"
+        }
+      ]
+    },
+    "qa-generic-v3-008": {
+      "reference_status": "source_annotated",
+      "answer_kind": "abstain",
+      "expected_answer": "Measured kilowatt-hour (kWh) electrical power consumption is not reported in Table 1 or the paper. The table reports task success rates and step counts.",
+      "required_facts": [
+        "Energy consumption in kWh is not reported"
+      ],
+      "source_regions": [
+        {
+          "paper_id": "2409.07429v1",
+          "label": "Table 1"
+        }
+      ]
+    }
+  }
+}

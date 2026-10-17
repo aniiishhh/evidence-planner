@@ -1372,3 +1372,17 @@ footer p {
   border-radius: 4px;
   margin-bottom: 0.5rem;
 }
+
+.retrieval-route { overflow-x: auto; margin: 0 0 1.5rem; }
+.retrieval-route h3 { font-size: 1rem; margin-bottom: .5rem; }
+.retrieval-route h3 small { color: var(--muted); font-weight: 400; }
+.retrieval-route table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.retrieval-route th, .retrieval-route td { padding: .65rem; text-align: left; border-bottom: 1px solid var(--line); }
+.retrieval-route .selected-route { background: var(--data-light); }
+
+.source-transcription { white-space: pre-wrap; font-size: .82rem; overflow-wrap: anywhere; }
+
+.answer-measurements { width: 100%; border-collapse: collapse; font-size: .86rem; margin: 1rem 0; }
+.answer-measurements caption { text-align: left; font-weight: 600; padding: .5rem 0; }
+.answer-measurements th, .answer-measurements td { padding: .55rem .65rem; text-align: left; border-bottom: 1px solid var(--line); }
+.answer-measurements td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }

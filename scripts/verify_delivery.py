@@ -61,6 +61,13 @@ def files(root):
         add(path)
     for path in Path('data/qa/source-qa-v2').rglob('*.json'):
         add(path)
+    for path in Path('data/qa/source-qa-generic-v3').rglob('*.json'):
+        add(path)
+    add('data/qa/reference-corrections-v3.json')
+    for path in Path('artifacts/mixed-planner').glob('*.json'):
+        add(path)
+    for name in ('final-bounded', 'targeted-final'):
+        add(f'artifacts/source-qa-generic-v3-mixed-v3/predictions_{name}.json')
     for path in Path('docs/results').glob('*.json'):
         add(path)
     descriptor=json.loads(Path('artifacts/semantic-corpus.json').read_text())

@@ -51,3 +51,12 @@ Final question sets have already been inspected. They are useful regression case
 `build_pilot_fixture.py`, `build_automatic_pilot.py`, `extract_pilot.py`, `embed_pilot.py`, `link_pilot_tables.py`, `label_pilot_predicates.py`, `evaluate_extraction.py`, `benchmark_planner.py`, `benchmark_hybrid.py`, `benchmark_vectors.py`, `benchmark_reuse.py`, and `smoke_voyager.py` preserve development/rebuild capabilities. Their original results are not current source-quality evidence. The obsolete `report_progress.py` was removed because it regenerated a hard-coded early status from outdated pilot inputs.
 
 Do not delete ignored data or older generation directories based on filename age alone. Models, frozen workloads, failure records and source provenance can still depend on them.
+
+
+### Mixed evidence repairs
+
+- `build_evidence_units.py`: build a new immutable table/figure generation with every column preserved. Historical index directories remain intact.
+- `calibrate_mixed_retrieval.py`: fit P05/P06/exhaustive-P08 costs separately on the active text/unit indexes and validate disjoint source-vector probes. No model calls; existing calibration files are immutable.
+- `evaluate_mixed_answering.py --dataset source-qa-generic-v3 --split all --output-prefix NAME`: run the declared generic **development regression** with strict full-answer model-assisted grading. Input/code/index/calibration/model hashes bind resume. New versions never overwrite historical predictions.
+- Add repeatable `--question-id ID` options for a targeted repair check. Selected IDs are bound in the output; a subset result must not be presented as a full-run score.
+- Add `--rescore artifacts/source-qa-v2-mixed/predictions_all.json --dataset source-qa-v2` to grade saved v2 outputs without regenerating answers. Use a distinct output prefix. Reference corrections are applied as a hash-bound overlay, leaving frozen originals unchanged.

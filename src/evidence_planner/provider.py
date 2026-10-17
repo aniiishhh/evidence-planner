@@ -92,7 +92,7 @@ class Voyager:
 
     def chat(self, messages, model="qwen36-35b-a3b", *, schema=None, max_tokens=800, gateway_addons=None):
         payload = {"model": model, "messages": messages, "temperature": 0, "max_tokens": max_tokens}
-        if model.startswith(("qwen36-", "gemma4-")):
+        if model.startswith(("qwen35-", "qwen36-", "qwen38-", "gemma4-")):
             payload["reasoning_effort"] = "none"
         if schema:
             payload["response_format"] = {

@@ -970,18 +970,24 @@ async function runNatural(scopeChoice = null) {
   $("clarification").hidden = true;
   busy(true);
   status("Understanding the question and checking the available evidence…");
+  let interpreted = false;
   try {
     const intent = await api("/api/interpret", {
       question,
       scope_choice: scopeChoice,
     });
+    interpreted = true;
+    if ((intent.kind === "semantic" || intent.kind === "clarify") && state.catalog.mixed_evidence_answering && !scopeChoice) {
+      await runMixedAnswer(question);
+      return;
+    }
     if (intent.kind === "clarify") {
       $("clarification-question").textContent = intent.clarification;
       const choices = intent.choices || [];
       const choiceMarkup = (c) =>
         `<button type="button" class="secondary" data-scope-choice="${esc(c.id)}">${esc(c.label)}</button>`;
       const mixedButton = state.catalog.mixed_evidence_answering
-        ? `<div style="margin-top:0.75rem;"><button type="button" class="primary" id="btn-mixed-answer">Synthesize grounded answer across papers & tables <span aria-hidden="true">→</span></button></div>`
+        ? `<div style="margin-top:0.75rem;"><button type="button" class="primary" id="btn-mixed-answer">Search source evidence <span aria-hidden="true">→</span></button></div>`
         : "";
       $("scope-choices").innerHTML =
         choices.slice(0, 3).map(choiceMarkup).join("") +
@@ -1008,19 +1014,14 @@ async function runNatural(scopeChoice = null) {
     }
     synchronizeControls(intent);
     state.interpretation = intent;
-    if (intent.kind === "semantic" && state.catalog.mixed_evidence_answering) {
-      status("Searching text, tables, and figures and synthesizing cited answer…");
-      try {
-        state.appliedAnswer = await api("/api/answer", { question });
-      } catch (err) {
-        state.appliedAnswer = null;
-      }
-    } else {
-      state.appliedAnswer = null;
-    }
+    state.appliedAnswer = null;
     busy(false);
     await runQuery(intent.request, intent);
   } catch (error) {
+    if (!interpreted && state.catalog.mixed_evidence_answering) {
+      await runMixedAnswer(question);
+      return;
+    }
     $("error").textContent =
       error.message ||
       "This question could not be interpreted. Try rephrasing it.";
@@ -1058,7 +1059,7 @@ function renderAnswer(r) {
   if (state.appliedAnswer) {
     const a = state.appliedAnswer;
     $("grounded-answer-card").innerHTML = `
-      <h3>${a.insufficient ? '<span class="tag-refusal">Inadequate Evidence</span>' : ''}Grounded Findings</h3>
+      <h3>${a.insufficient ? '<span class="tag-refusal">Evidence limited</span>' : ''}Findings</h3>
       <p>${esc(a.answer)}</p>
       <div class="citations">
         <strong>Cited Sources:</strong> ${a.source_ids.length ? a.source_ids.map(id => `<code>[${esc(id)}]</code>`).join(", ") : "None cited"}
@@ -1264,8 +1265,10 @@ async function runMixedAnswer(question) {
       question,
       answer: ans,
     };
+    state.result = ans;
+    state.appliedAnswer = null;
     renderMixedAnswer(ans);
-    status("Answer synthesized with verified citations.");
+    status(ans.validation?.accepted ? "Answer checked against retrieved sources." : "The retrieved evidence did not support a complete answer.");
   } catch (error) {
     $("error").textContent = error.message || "Failed to synthesize answer.";
     $("error").hidden = false;
@@ -1275,26 +1278,47 @@ async function runMixedAnswer(question) {
   }
 }
 
+function answerMarkup(text) {
+  const safe = esc(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  return safe.split(/\n\n+/).map(p => `<p>${p.replace(/\n/g, "<br>")}</p>`).join("");
+}
+
+function measurementMarkup(facts) {
+  const seen = new Set();
+  const rows = facts.filter(f => { const key = JSON.stringify([f.metric,f.condition,f.value,f.unit,f.source_id]); if (seen.has(key)) return false; seen.add(key); return true; });
+  if (!rows.length) return "";
+  return `<div class="table-scroll"><table class="answer-measurements"><caption>Reported measurements</caption><thead><tr><th>Metric</th><th>Condition</th><th>Value</th><th>Source</th></tr></thead><tbody>${rows.map(f => `<tr><th scope="row">${esc(f.metric || "Measurement")}</th><td>${esc(f.condition)}</td><td>${esc(f.value)} ${esc(f.unit === "percent" ? "%" : f.unit)}</td><td><a href="#evidence-${esc(f.source_id)}">View</a></td></tr>`).join("")}</tbody></table></div>`;
+}
+
 function renderMixedAnswer(ans) {
   $("applied-question").textContent = `You asked: “${ans.question}”`;
-  $("answer-title").textContent = ans.insufficient ? "Evidence Inadequate / Refusal" : "Grounded Research Answer";
-  $("answer-description").textContent = "Synthesized across retrieved text, tables, and figures with verified citations.";
-  $("result-contract").textContent = ans.insufficient ? "Safe Refusal" : "Grounded Synthesis";
+  $("answer-title").textContent = ans.insufficient ? "Not enough source support" : "Answer";
+  $("answer-description").textContent = "Source quotes checked in code; support reviewed by a separate model call.";
+  $("welcome").hidden = true;
+  $("page-actions").hidden = true;
+  $("distribution").hidden = true;
+  $("embedding-note").hidden = true;
+  $("result-contract").classList.remove("exact");
+  $("raw").textContent = JSON.stringify(ans, null, 2);
+  $("interpretation-note").textContent = ans.qualification;
+  renderMixedTrace(ans);
+  $("result-contract").textContent = ans.insufficient ? "Evidence limited" : "Sources checked";
   $("plan-shortcut").textContent = `Multi-Collection (${ans.retrieval?.units_retrieved || 0} units, ${ans.retrieval?.texts_retrieved || 0} chunks)`;
 
   const card = $("grounded-answer-card");
   card.innerHTML = `
-    <h3>${ans.insufficient ? '<span class="tag-refusal">Inadequate Evidence</span>' : ''}Grounded Findings</h3>
-    <p>${esc(ans.answer)}</p>
+    ${answerMarkup(ans.answer.replace(/\n\nReported measurements:\n[\s\S]*?(?=\n\n|$)/, ""))}
+    ${measurementMarkup(ans.numerical_findings || [])}
     <div class="citations">
-      <strong>Cited Sources:</strong> ${ans.source_ids.length ? ans.source_ids.map(id => `<code>[${esc(id)}]</code>`).join(", ") : "None cited"}
-      · <small>${fmt(ans.elapsed_ms || 0, 1)} ms using ${esc(ans.model || "qwen")}</small>
+      <strong>Cited Sources:</strong> ${ans.source_ids.length ? ans.source_ids.map(id => `<a href="#evidence-${esc(id)}">[${esc(id)}]</a>`).join(", ") : "None cited"}
+      · <small>${fmt((ans.elapsed_ms || 0) / 1000, 1)} s using ${esc(ans.model || "qwen")}</small>
     </div>
   `;
   card.hidden = false;
   $("arithmetic").hidden = true;
 
-  const items = ans.evidence || [];
+  const cited = new Set(ans.source_ids || []);
+  const items = [...(ans.evidence || [])].sort((a,b) => Number(cited.has(b.id)) - Number(cited.has(a.id)) || Number(b.kind !== "text") - Number(a.kind !== "text"));
   $("result-count").textContent = `${items.length} items`;
   $("evidence-note").textContent = "Retrieved paper text chunks, table grids, and figures.";
   $("evidence").innerHTML = items.map((item, i) => {
@@ -1303,15 +1327,15 @@ function renderMixedAnswer(ans) {
     const cropImg = isUnit && item.crop ? `<img class="source-crop" loading="lazy" src="/api/crop?dataset=unit&id=${encodeURIComponent(item.id)}" alt="Crop for ${esc(title)}">` : "";
     const bodyContent = isUnit ? (item.body || item.visual_reading || "") : (item.content || "");
     return `
-      <details class="evidence-item" ${i === 0 ? "open" : ""}>
+      <details class="evidence-item" id="evidence-${esc(item.id)}" ${i === 0 ? "open" : ""}>
         <summary>
           <span class="rank">${i + 1}</span>
           <span class="evidence-heading">${esc(title)}<small>${esc(item.paper_id)}${item.page != null ? ` · page ${item.page}` : ""}</small></span>
           <span class="tag">${esc(item.kind)}</span>
         </summary>
         <div class="evidence-body">
-          <p style="white-space: pre-wrap; font-family: monospace; font-size: 0.85rem;">${esc(bodyContent)}</p>
           ${cropImg}
+          ${isUnit ? `<details><summary>Extracted text</summary><pre class="source-transcription">${esc(bodyContent)}</pre></details>` : `<p>${esc(bodyContent)}</p>`}
           ${sourceLink(item.paper_id)}
         </div>
       </details>
@@ -1320,4 +1344,22 @@ function renderMixedAnswer(ans) {
 
   $("results").hidden = false;
   resultView("answer");
+}
+
+
+function renderMixedTrace(ans) {
+  const traces = ans.retrieval?.trace || [];
+  const selected = [...new Set(traces.map(t => t.selected))];
+  $("query-context").textContent = "This answer's retrieval execution";
+  $("exactness").textContent = "Exact vector retrieval; answer support reviewed separately";
+  $("decision-title").textContent = selected.length ? selected.join(" + ") : "No retrieval trace";
+  $("decision-reason").textContent = "Each collection chooses the lowest estimated cost among eligible exact paths. Approximate paths are excluded.";
+  $("pipeline").innerHTML = ["Resolve paper scope", "Choose exact access paths", "Read text, tables and figures", "Check source support"].map(x => `<li>${esc(x)}</li>`).join("");
+  $("timing").textContent = `${fmt(ans.retrieval?.retrieval_ms || 0, 1)} ms retrieval · ${fmt(ans.elapsed_ms || 0, 1)} ms total including model calls`;
+  $("coverage-note").textContent = "Exact means neighbors over the stored vectors. It does not guarantee relevant retrieval, correct extraction or a correct model interpretation.";
+  $("comparison-title").textContent = "Retrieval routes";
+  $("comparison-note").textContent = "Estimates cover local search. Observed time is shown only for the path executed; alternatives are not run on every question.";
+  $("cost-chart").innerHTML = traces.map(t => `<section class="retrieval-route"><h3>${esc(t.collection === "text" ? "Paper text" : "Tables and figures")} <small>${esc(t.filters.paper_id || "All papers")}</small></h3><table><thead><tr><th>Route</th><th>Estimate</th><th>Observed</th></tr></thead><tbody>${t.candidates.map(c => `<tr class="${c.plan === t.selected ? "selected-route" : ""}"><th scope="row">${esc(c.plan)} · ${esc(names[c.plan] || c.plan)}${c.plan === t.selected ? ' <span class="tag">Chosen</span>' : ''}</th><td>${c.estimated_ms == null ? "Uncalibrated" : ms(c.estimated_ms)}</td><td>${c.plan === t.selected ? ms(t.execution.elapsed_ms) : "Not run"}</td></tr>`).join("")}</tbody></table></section>`).join("");
+  $("winner-note").textContent = ans.validation?.accepted ? "Literal source quotes passed; the support review accepted this answer." : "Support checks did not accept a complete answer. Review the source evidence or narrow the question.";
+  $("work-table").innerHTML = `<pre>${esc(JSON.stringify(traces.map(t => ({collection:t.collection, filters:t.filters, plan:t.selected, work:t.execution.work})), null, 2))}</pre>`;
 }

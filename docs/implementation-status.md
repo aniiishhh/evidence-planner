@@ -1,6 +1,8 @@
 # Implementation checkpoint
 
-Updated October 16, 2026. The current research-prototype delivery is complete. Read the [final report](final-report.md), [demo](demo.md) and [replay guide](replay-and-rebuild.md). Database planning is well exercised; source answer quality remains weak and unsupported combinations are explicit.
+Forward plan, October 17: [evidence ingestion and query integration revision](evidence-ingestion-revision.md). Better row/series interpretation and relevant-evidence evaluation are the next priorities. Existing operators remain in service; the revised ingestion contracts, SQL subset and grouped/distinct extensions below are planned, not yet implemented. A source-bound ten-region development pilot and current Voyager capability snapshot are prepared.
+
+Updated October 16, 2026. The original research-prototype milestone is preserved; mixed-answering repairs are documented below. Read the [final report](final-report.md), [demo](demo.md) and [replay guide](replay-and-rebuild.md). Database planning is well exercised; source answer quality remains weak and unsupported combinations are explicit.
 
 ## Working components
 
@@ -70,32 +72,10 @@ A [fresh isolated rebuild](results/isolated-rebuild-v1.json) recreated automatic
 
 The [final report](final-report.md), measured figures, [demo](demo.md), [replay guide](replay-and-rebuild.md), applicability matrix and delivery manifest complete the current milestone. Historical reports retain their original stage-specific caveats. Cost-estimation improvements, broader extraction coverage, arbitrary predicates, general chart QA and independent human review are future work, not implied completed capabilities.
 
-## Mixed-evidence answering across text, tables, and figures
+## Mixed-evidence answering: current revision
 
-The mixed-evidence answering milestone solves the core bottleneck of source QA (where text-only RAG scored 15/40 and structured dispatch scored 13/40 due to unindexed tables and refusal on non-standard schemas):
-1. **First-Class Evidence Units**:
-   - `src/evidence_planner/evidence_units.py`: Indexes all 1,751 non-text units (916 tables with serialized Docling grids and bounding-box PDF words, 835 pictures with captions and crops) across all 100 corpus papers.
-   - Genuine `qwen3-embedding-4b` 2,560-dimensional vector index published at `data/indexes/evidence-units-text-2a637478265f2136` with Flat, HNSW, and IVF FAISS kernels and RocksDB metadata postings.
-   - Exact label index maps `(paper_id, printed_label)` for $O(1)$ table/figure lookups.
-2. **Grounded Multi-Collection Pipeline**:
-   - `src/evidence_planner/answering.py` (`MixedEvidenceAnswerer`): Integrates exact label lookups, P05 vector search over table/figure units, and P05 search over passage chunks.
-   - Targeted visual reading: `read_figure_crop` invokes `qwen3-vl-32b` on relevant figure crops to read plotted series, axes, and legends.
-   - Synthesis with `qwen36-35b-a3b`: Enforces condition separation (preventing baseline-attribution errors), exact arithmetic differences, safe refusal on unanswerable/unmeasured values, and mandatory bracketed source citations `[paper_id-unit_id]`.
-3. **API & UI Integration**:
-   - `server.py`: Maps `POST /api/answer` and serves table/figure crops via `/api/crop?dataset=unit&id=...`.
-   - Web interface: Displays `#grounded-answer-card` with findings and clickable source citations, and provides an instant one-click synthesis fallback when structured interpretation produces a clarification prompt.
-4. **Empirical Evaluation**:
-   - **Diagnostic v1 Evaluation (60 questions)**:
-     - Baseline text-only RAG: 15 / 40 (37.5%)
-     - Baseline structured dispatch: 13 / 40 (32.5%)
-     - MixedEvidenceAnswerer Evaluation Split: **34 / 40 (85.0%)** (Numerical: 12/12, Semantic: 8/8, Hybrid: 6/6, Unanswerable: 6/6, Chart: 2/8)
-     - MixedEvidenceAnswerer Development Split: **18 / 20 (90.0%)**
-     - Combined Diagnostic Accuracy: **52 / 60 (86.7%)**
-   - **Fresh Frozen v2 Confirmation Benchmark (20 questions)**:
-     - Constructed across 8 held-out papers untouched by v1 development (AWM, MolmoWeb, VRL-Bench, When and What to Teach, SGV, CER, DOM-Q-NET, ContractSkill).
-     - Locked and SHA256-hashed before inference in `data/qa/source-qa-v2/manifest.json`.
-     - Final accuracy: **19 / 20 (95.0%)** (Numerical: 6/6, Semantic: 5/5, Hybrid: 3/4, Chart: 2/2, Unanswerable: 3/3).
-   - **Quality & Delivery Verification**:
-     - 137 unit tests passing.
-     - Ruff clean.
-     - Delivery manifest verified across 906 files with zero network calls.
+The original mixed-answering implementation and its 85%/95% automatic scores were reviewed and found insufficiently validated. Those artifacts remain historical. The [branch review](results/mixed-evidence-branch-review.md) documents the issues; the [repair report](results/mixed-evidence-repair-v3.md) describes the replacement and current measurements.
+
+The current mixed path uses the existing UnifiedPlanner with three exact alternatives (P05, P06 and exhaustive P08), calibrated separately on each index. It preserves equal table cells, checks source-selected literal quotes, computes requested differences in code, and obtains a separate model support review. The interface shows this answer's execution trace and distinguishes estimates from observed search times. Approximate search remains available in the separate advanced vector experiment; it is excluded from automatic mixed answering.
+
+The complete eight-case generic development run passed 6/8; a subsequent targeted check repaired the unsupported-electricity refusal but SGV still refused after a sign conflict. These are separate measurements, not a newly measured combined score. The new generic-query set is a development regression, not a fresh held-out accuracy claim. The live UI check also exposed an accepted domains-versus-tasks conflation. Model-assisted grading and verification remain fallible; answer reliability is not finished. Historical source studies, inputs and predictions have not been overwritten.

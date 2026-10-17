@@ -2,7 +2,7 @@
 
 CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard. The workspace contains 100 parsed papers, 18,153 genuine text embeddings, 1,720 structured observations from 51 papers, and connected 50K mock datasets.
 
-**Status:** the database prototype, planner, and end-to-end mixed-evidence answering across paper text, tables, and figures are delivered and verified. Diagnostic v1 target recovery reached 34/40 (85.0%), and a fresh frozen v2 benchmark across held-out papers reached 19/20 (95.0%). See [implementation status](docs/implementation-status.md) for full benchmarks.
+**Status:** mixed answering now uses three calibrated exact retrieval routes, source-quote selection, support review and deterministic arithmetic. The earlier 95% headline used a permissive grader and is superseded. See the [repair and validation report](docs/results/mixed-evidence-repair-v3.md) for measured results and limits.
 
 ## Start here
 

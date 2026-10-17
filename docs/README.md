@@ -6,6 +6,7 @@ Start with the current documents below. Older planning notes are grouped under `
 
 | Document | Purpose |
 | --- | --- |
+| [Evidence ingestion revision](evidence-ingestion-revision.md) | Current forward plan: VLM-assisted row/series ingestion, engine integration, database operators, optional SQL and aligned mocks |
 | [Agent handoff](AGENT_HANDOFF.md) | Proposal references, user guidance, decisions, failed approaches, status, code map and continuation priorities |
 | [Implementation status](implementation-status.md) | Current working components and limitations |
 | [Final report](final-report.md) | Database contribution, measured results and weak source-answer quality |
