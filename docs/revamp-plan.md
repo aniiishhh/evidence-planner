@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M4 and M4a hardening complete. Stopped before M5.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter and table ingestion are built; chart/figure interpretation and engine integration remain pending.
+Date: 2026-10-17. Status: **M1–M5, including M4a hardening, implemented as staged evidence. Stopped before M6.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). Chart/figure staging now covers the three-paper slice; raster-chart numbers, curve digitization and some visual associations remain unresolved. Database publication and engine integration remain pending.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -197,7 +197,15 @@ User-requested hardening after M4. Forward ingestion now uses `revamp/reliable_t
 
 Rebuild metadata/results without inference: `.venv/bin/python scripts/ingest_reliable_tables.py --rebuild-saved`. Verify: `.venv/bin/python scripts/ingest_reliable_tables.py --check`. The explicit `--run-sample` performs the bounded development run; `run_pipeline(case, send)` is the reusable ingestion entry for M9. Historical M4 source/model artifacts remain unchanged. Proceed next to M5 only when requested.
 
-### M5 — Interpret charts and other figures
+### M5 — Interpret charts and other figures · staged implementation complete
+
+Completed on the **45 detected picture regions** of the three-paper slice. `revamp/figure_extraction.py` uses Gemma for panels, axes/scales, legend/series links, diagram components and screenshot candidates; Qwen selects bounded chart-value samples. Original captions/context, native PDF words, source crops and model responses stay linked. Two logos are excluded; embedded research prompts are retained strictly as data. The [saved descriptor](../data/revamp/figure-ingestion-v1/manifest.json) records all regions and unresolved fields. This is staging, not production activation or certified visual semantics.
+
+The **14 native-PDF printed chart values** match the development source targets; six GAIA values also match series/category attribution. Log-x structure, dual-axis metric/series associations and selected diagram components pass their sample checks. The [source sample](../data/revamp/figure-ingestion-v1/source-sample-results.json) retains **37/41 passing correlated field checks**, with all four sampled unprinted line endpoints unresolved. These are exposed agent/source development references, not independent human gold or the 26 pilot QA questions.
+
+Important failures are preserved: Qwen copied tick-text positions instead of curve points; an image/axis check rejects unsupported positions. Low-resolution raster OCR returned wrong numbers, so raster chart OCR now uses original-PDF **432-dpi** renders, and **all OCR-only numerical proposals remain quarantined separately**, even at high OCR confidence. High resolution improves some text but does not establish numeric/attribution accuracy. Scatter color decoding and dense raster bar digitization remain unsupported. One mixed table/horizontal dual-metric plot has unresolved series-axis links. Invalid individual ticks/series are isolated without discarding supported captions/components; small panel overflow is clipped to the source image with the original rectangle retained. No model-written narrative, unreviewed OCR or unverified diagram edges enter the search description.
+
+Normally one request per stage, at most one automatic correction, with exact-input response caching. Development failures and superseded requests remain in ignored artifacts and are counted separately from selected final requests. **79 focused tests and Ruff pass**. Rebuild from saved responses with `.venv/bin/python scripts/ingest_revamp_figures.py` (no new inference); verify hashes/reconstruction with `--check`. Only explicit `--run` allows new inference. The optional Tesseract CLI supplies TSV words/confidence/geometry; unavailable/failed OCR is explicit. No new RocksDB/FAISS generation, embeddings, engine, mocks or UI was activated. Stop before M6 as requested.
 
 - Use Gemma for chart panels, axes/scales, legends, series/conditions, supported trends and comparison exceptions.
 - Use Qwen3.6 selectively for numerical points/labels when needed; store visual estimates with declared tolerances and distinguish them from printed numbers.

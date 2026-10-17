@@ -1,0 +1,99 @@
+{
+  "annotation": "Agent visual source annotations frozen before M5 requests. Development checks, not independent human gold. Some regions were exposed in earlier studies. References never enter inference.",
+  "printed_values": {
+    "2401.13919v4-picture-5": [
+      "23.1",
+      "19.2",
+      "38.5",
+      "12.5",
+      "12.5",
+      "15.6"
+    ],
+    "2602.14296v1-picture-4": [
+      "3.92",
+      "17.59",
+      "19.09",
+      "27.42",
+      "1.22",
+      "7.32",
+      "7.93",
+      "14.02"
+    ]
+  },
+  "metadata": {
+    "2401.13919v4-picture-5": {
+      "panels": 1,
+      "series": 3,
+      "y_label_contains": "Success Rate"
+    },
+    "2602.14296v1-picture-4": {
+      "panels": 1,
+      "series": 2,
+      "x_scale": "log"
+    },
+    "2602.14296v1-picture-5": {
+      "panels": 1,
+      "series": 4,
+      "left_contains": "Coordinate",
+      "right_contains": "Total",
+      "coordinate_side": "left",
+      "total_side": "right"
+    }
+  },
+  "approximate_final_values": {
+    "2602.14296v1-picture-5": {
+      "Coordinate Reward (w/ Grounding)": 0.65,
+      "Coordinate Reward (w/o Grounding)": 0.55,
+      "Total Reward (w/ Grounding)": 2.5,
+      "Total Reward (w/o Grounding)": 2.32
+    }
+  },
+  "diagram_labels": {
+    "2401.13919v4-picture-1": [
+      "Thought",
+      "Observation",
+      "Action"
+    ],
+    "2510.01524v1-picture-1": [
+      "Strategic Exploration",
+      "Multi-level Exploitation"
+    ]
+  },
+  "printed_cell_targets": {
+    "2401.13919v4-picture-5": [
+      {
+        "series": "GPT-4V",
+        "category": "Level 1",
+        "value": "23.1"
+      },
+      {
+        "series": "Text only",
+        "category": "Level 1",
+        "value": "19.2"
+      },
+      {
+        "series": "WebVoyager",
+        "exclude": "Text only",
+        "category": "Level 1",
+        "value": "38.5"
+      },
+      {
+        "series": "GPT-4V",
+        "category": "Level 2",
+        "value": "12.5"
+      },
+      {
+        "series": "Text only",
+        "category": "Level 2",
+        "value": "12.5"
+      },
+      {
+        "series": "WebVoyager",
+        "exclude": "Text only",
+        "category": "Level 2",
+        "value": "15.6"
+      }
+    ]
+  },
+  "cell_target_exposure": "Attribution details written after first requests were dispatched, before inspecting any M5 response; values and metadata targets above were frozen before dispatch. All are development checks."
+}
