@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M4 complete. Stopped before M5.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter and table ingestion are built; chart/figure interpretation and engine integration remain pending.
+Date: 2026-10-17. Status: **M1–M4 and M4a hardening complete. Stopped before M5.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter and table ingestion are built; chart/figure interpretation and engine integration remain pending.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -170,7 +170,7 @@ The initial plain-JSON phase was unreliable: literal labels instead of IDs, omit
 
 **49/49 source-sample targets** match their expected printed main values, row/column attribution and requested uncertainty. Targets span all 14 detections and were frozen before model calls; this is agent-authored development evidence, not independent human gold, full-table semantic accuracy, detection recall, or the 26-question QA run. Spot checks also confirmed WebVoyager's human/automatic evaluator strata and WALT's tool/parser/verifier fields. No model call uses questions or scoring references.
 
-Remaining: **62 printed values have unestablished units**, one proposed context fails exact quote binding, and 16 empty cell proposals from four extra WALT rows remain unresolved. **129 repeated source-word claims** are flagged as duplicates and excluded from accepted results. Do not equate the 146 model-proposed rows with real rows or use unknown units/conditions as verified execution metadata. Source-grounded acceptance is a staging check; final semantic/index publication gates belong to M6. Model metric/condition descriptions remain candidates unless checked; original proposals, failures and corrections remain available.
+At the original M4 checkpoint: **62 printed values have unestablished units**, one proposed context fails exact quote binding, and 16 empty cell proposals from four extra WALT rows remain unresolved. **129 repeated source-word claims** are flagged as duplicates and excluded from accepted results. Do not equate the 146 model-proposed rows with real rows or use unknown units/conditions as verified execution metadata. Source-grounded acceptance is a staging check; final semantic/index publication gates belong to M6. Model metric/condition descriptions remain candidates unless checked; original proposals, failures and corrections remain available.
 
 Focused checks: **45 revamp tests pass** (17 table-ingestion cases), Ruff, source-pack validation and saved-response reconstruction pass. No new RocksDB/FAISS generation, chart interpretation, engine activation or mock generation. Questions remain the existing 26 drafts.
 
@@ -183,6 +183,19 @@ Rebuild final candidates from saved responses only: `.venv/bin/python scripts/in
 - Compare sampled values **and attribution** against the source. Literal presence or valid JSON alone does not establish a correct record.
 
 **Done when:** accepted rows and unresolved/rejected cases have reasons, source links and measured value/attribution coverage. Do not fill missing cells by inference.
+
+### M4a — Reliable automatic table ingestion · complete
+
+User-requested hardening after M4. Forward ingestion now uses `revamp/reliable_tables.py`; `table_extraction.py` and the M4 runner remain frozen/reusable source-validation and historical replay components. [Metadata replay](../data/revamp/reliable-tables-v2/metadata-replay.json), [six-table run](../data/revamp/reliable-tables-v2/sample-run.json), [source checks](../data/revamp/reliable-tables-v2/source-sample-results.json).
+
+- Native constrained JSON is the first request. Cells explicitly name column IDs; the identifying label appears once and can be physically anywhere. This removes the duplicate-label/positional-width failure. Original PDF words still supply all numbers; a formatting model never rewrites them.
+- Header/row/group rules resolve named units (steps, seconds, counts, dimensionless Kappa). An unchanged quote with one exact source match can automatically repair its paragraph reference. A percent sign in an unrelated table section cannot establish another field's unit. Replay resolved **9 units and 1 context link**, reducing the original 62 unknown units to **53**, with all **582 printed values** unchanged and zero model calls. Unmarked scores remain unmarked.
+- One VLM call normally; at most **one automatic correction** for invalid/truncated output, bad source/column/configuration links or uncovered quantity words. This logical request cap is separate from the existing bounded HTTP transport retries. Persistent failures become partial/quarantined records with source/attempts retained; no interactive follow-up or silent acceptance. Duplicate word claims are counted once. Unknown units alone do not cause repeated calls.
+- Every table carries a context bundle: paper identity, caption and explanatory/setup passages, stable passage IDs, original text spans, PDF/document hashes and source anchors. These are ready for RocksDB records and FAISS references in M6. Original passages remain authoritative; paper context does not establish baseline properties or comparable experimental conditions.
+- Fresh-format test: **6/6 tables passed source/format/coverage checks on their first call**, six live requests, across five papers. Includes the split WebVoyager table, WALT ablations, costs, hierarchical headers, WebArena configuration flags and Agent-E's multi-metric sections. **26/26 sampled cells** match values, attribution and requested uncertainty; these are cell targets, not the 26 pilot questions. Development references/exposure are disclosed in the scoring file; no independent accuracy/generalization claim. Some model proposals still duplicate rows; the deterministic gate excludes those duplicates.
+- **59 focused revamp tests pass**, including 14 new hardening cases; source/replay checks and Ruff pass. The correction/quarantine path is tested with injected failures; no live correction was needed in the six-table run. No extra formatting-model call, new indexes, engine change, chart interpretation or full-corpus run.
+
+Rebuild metadata/results without inference: `.venv/bin/python scripts/ingest_reliable_tables.py --rebuild-saved`. Verify: `.venv/bin/python scripts/ingest_reliable_tables.py --check`. The explicit `--run-sample` performs the bounded development run; `run_pipeline(case, send)` is the reusable ingestion entry for M9. Historical M4 source/model artifacts remain unchanged. Proceed next to M5 only when requested.
 
 ### M5 — Interpret charts and other figures
 
@@ -325,4 +338,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-M1–M4 are complete. **Stopped before M5 as requested.** Next: interpret charts/other figures with the Gemma candidate and Qwen where needed. New stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.
+M1–M4/M4a are complete. **Stopped before M5 as requested.** Next: interpret charts/other figures with the Gemma candidate and Qwen where needed. New stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.

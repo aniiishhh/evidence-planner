@@ -1,0 +1,43 @@
+{
+  "protocol": "evidence-reliable-tables-v2",
+  "bindings": {
+    "src/evidence_planner/revamp/reliable_tables.py": "8d2e3853e5bf944be559283c035b8d407375f037d90425d1f717a9f2812779ba",
+    "scripts/ingest_reliable_tables.py": "24c5540c368372afc8856e95d8f962439c9e62c636efef4129168f724dcb3d85",
+    "tests/test_reliable_tables.py": "b479d73c93c18403c37fd8844fe62be8dfa9bf5f6fc8842bd59672a858f20210"
+  },
+  "inputs_sha256": "844ee917533bbf8b44f27a8c70c10b39a25d1e7a3fe5053768f43a26dc0f67a8",
+  "policy_sha256": "fe00ce96fadce86bf94e760082fad4054d17346a4b30d20c358c434a25419501",
+  "outputs": [
+    {
+      "path": "artifacts/reliable-tables-v2/results/2401.13919v4-table-0.json",
+      "sha256": "3511e34f56e59dfedecb68357b83e47c4e6dc95ff796aee47c5b0f7589099aba"
+    },
+    {
+      "path": "artifacts/reliable-tables-v2/results/2602.14296v1-table-1.json",
+      "sha256": "dc71ac4c45855a6f7b11fdf31399fbb5fb25e86efada7714e95dfc98147d1ae1"
+    },
+    {
+      "path": "artifacts/reliable-tables-v2/results/2602.14296v1-table-3.json",
+      "sha256": "edf19c97690d8958f99b6a86a9b99d1ae2eeda02a7688b1316ea903380865860"
+    },
+    {
+      "path": "artifacts/reliable-tables-v2/results/2510.01524v1-table-2.json",
+      "sha256": "59da290d47673b9d0e7a7c2dafee67fbdcc3445f70ddb59e83dcc58a8c752fc3"
+    },
+    {
+      "path": "artifacts/reliable-tables-v2/results/2307.13854v4-table-3.json",
+      "sha256": "59a001c3b725543c23f2be70e607d270f4788a09966996c8b6cce715e154eb15"
+    },
+    {
+      "path": "artifacts/reliable-tables-v2/results/2407.13032v1-table-2.json",
+      "sha256": "94bdf3aa151812ed03e631a1291cc981a71e71db6e67259f3f5b1d16fd57b2e4"
+    }
+  ],
+  "tables": 6,
+  "first_pass_source_checked": 6,
+  "final_source_checked": 6,
+  "partial": 0,
+  "quarantined": 0,
+  "logical_requests": 6,
+  "qualification": "Source/shape/coverage checks, not universal semantic accuracy. No manual intervention inside run. First-pass failures and automatic corrections retained. Existing M4 source sample is scored separately after all attempts."
+}
