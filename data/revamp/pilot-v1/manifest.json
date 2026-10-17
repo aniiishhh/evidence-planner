@@ -1,0 +1,995 @@
+{
+  "protocol": "revamp-pilot-cohort-v1",
+  "date": "2026-10-17",
+  "status": "M1_complete_M2_not_started",
+  "input_bindings": {
+    "data/revamp/pilot-v1/selection.json": "dfccb7cc55f9fd1af0bee380a8738556d56f6f7bfa979c4e565663f5890a0589",
+    "data/corpus/manifest.json": "af8fd841bb7b18449156375edafdc754ac902d358e30e7839edade2496dfe8b2",
+    "artifacts/extraction-corpus.json": "3270e54ab6f0f7f2cdf3a9a7ec4c91128ff8c1cde1ebf0be03fbe0c36fc1538c",
+    "scripts/inventory_revamp_pilot.py": "2a16fb7be96798ec7dba31cf374f96003aa294a5896856d23370afff4e473cfa"
+  },
+  "inventory_path": "data/revamp/pilot-v1/inventory.json",
+  "inventory_sha256": "d37ee46bd421c4ca11f577a6f7328f76bfb2ea5694cd157c25487211e1104ee7",
+  "panel_views_path": "data/revamp/pilot-v1/panel-views.json",
+  "panel_views_sha256": "d8d7a38fadc8bbe4c3a2d05b65fc9a98cae6689a1207fec84b69a6a5c462c1c1",
+  "source_page_review": [
+    {
+      "paper_id": "2310.03720v4",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2310.03720v4-source-page-7.png"
+    },
+    {
+      "paper_id": "2401.13919v4",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2401.13919v4-source-page-7.png"
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "page": 8,
+      "render": "artifacts/revamp-pilot-v1/2602.14296v1-source-page-8.png"
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2510.01524v1-source-page-7.png"
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "page": 10,
+      "render": "artifacts/revamp-pilot-v1/2411.17465v1-source-page-10.png"
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "page": 13,
+      "render": "artifacts/revamp-pilot-v1/2508.16987v1-source-page-13.png"
+    }
+  ],
+  "summary": {
+    "papers": 15,
+    "pdf_pages": 342,
+    "detected_tables": 93,
+    "detected_pictures": 164,
+    "detected_regions": 257,
+    "raw_text_elements": 6074,
+    "visual_kind_counts": {
+      "chart": 47,
+      "diagram": 26,
+      "mixed": 22,
+      "other": 10,
+      "screenshot": 60,
+      "table": 92
+    },
+    "low_priority_regions": 5,
+    "missing_crops": 0,
+    "inference_calls": 0,
+    "panel_views": 22
+  },
+  "first_three_paper_slice": [
+    "2401.13919v4",
+    "2602.14296v1",
+    "2510.01524v1"
+  ],
+  "selection_exclusions": [],
+  "deferred_papers": 85,
+  "papers": [
+    {
+      "paper_id": "2307.13854v4",
+      "short_name": "WebArena",
+      "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+      "abstract_url": "https://arxiv.org/abs/2307.13854v4",
+      "pdf_path": "data/pilot/papers/2307.13854v4.pdf",
+      "pdf_sha256": "f9731b92bc3d29a2ea7b5f9cb46b48540c76bc3f84a57e0c48fc37ea73107f95",
+      "pdf_pages": 22,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Foundational benchmark; prompt variants, simple exact results and nonnumerical capability tables.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "benchmark",
+        "prompt_conditions",
+        "tabular_figures",
+        "pie_chart"
+      ],
+      "extraction_run": "f1e9374f4d3ae1fb",
+      "document_path": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/document.json",
+      "document_sha256": "89f2ceb6f5c4c96e038003c063671b7103bde76ab2c6961a977cae70936bc081",
+      "crop_manifest_path": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/regions.json",
+      "crop_manifest_sha256": "de1b9e05a6fc7fe2477bbd1c65031fa81c2e34af691a619b33abaef3f74dc65d",
+      "detected_tables": 7,
+      "detected_pictures": 7,
+      "raw_text_elements": 395,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 1,
+        "mixed": 2,
+        "other": 1,
+        "screenshot": 1,
+        "table": 7
+      },
+      "representative_region_ids": [
+        "2307.13854v4-table-3",
+        "2307.13854v4-picture-0",
+        "2307.13854v4-picture-3",
+        "2307.13854v4-picture-4"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/96",
+          "text": "2.3 OBSERVATION SPACE",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/99",
+          "text": "2.4 ACTION SPACE",
+          "pages": [
+            4
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2310.03720v4",
+      "short_name": "SteP",
+      "title": "SteP: Stacked LLM Policies for Web Actions",
+      "abstract_url": "https://arxiv.org/abs/2310.03720v4",
+      "pdf_path": "data/pilot/papers/2310.03720v4.pdf",
+      "pdf_sha256": "b3d35ed97cbb9729cbbb31cca2816114d849cf8a8bbeb2b07b0cfd410ab2c2c6",
+      "pdf_pages": 33,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Dense hierarchical result tables, ratio scales, policy diagrams and mixed table/screenshot panels.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "dense_rows",
+        "ratio_scale",
+        "mixed_panels"
+      ],
+      "extraction_run": "11633c0d7d12619a",
+      "document_path": "data/extracted/2310.03720v4/11633c0d7d12619a/document.json",
+      "document_sha256": "9795a9fcd1f3a8815e6a788ab60fc31f9a142b030204bf5eda11c9c42d02cd53",
+      "crop_manifest_path": "data/extracted/2310.03720v4/11633c0d7d12619a/regions.json",
+      "crop_manifest_sha256": "99def943ae237858040ee619b61c99c3c2cfed1dc01a05b487c8b89e40bc8ab8",
+      "detected_tables": 6,
+      "detected_pictures": 16,
+      "raw_text_elements": 594,
+      "visual_kind_counts": {
+        "chart": 7,
+        "diagram": 1,
+        "mixed": 5,
+        "other": 2,
+        "screenshot": 2,
+        "table": 5
+      },
+      "representative_region_ids": [
+        "2310.03720v4-table-0",
+        "2310.03720v4-picture-0",
+        "2310.03720v4-picture-2",
+        "2310.03720v4-picture-4",
+        "2310.03720v4-picture-6"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/69",
+          "text": "4 Approach",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/192",
+          "text": "5.1 Experimental Setup",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2410.13825v2",
+      "short_name": "AgentOccam",
+      "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents",
+      "abstract_url": "https://arxiv.org/abs/2410.13825v2",
+      "pdf_path": "data/pilot/papers/2410.13825v2.pdf",
+      "pdf_sha256": "1917c0df163ea0c8cdd0e50ed8cb5c0b6b8c648f8c4f9943c4a4c6061b5722f4",
+      "pdf_pages": 33,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Rich ablations connecting action/observation design, model variants, steps, tokens and success.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "ablation",
+        "model_conditions",
+        "method_evidence",
+        "binary_heatmap"
+      ],
+      "extraction_run": "fe5ecc44d07d071e",
+      "document_path": "data/extracted/2410.13825v2/fe5ecc44d07d071e/document.json",
+      "document_sha256": "cd579fc544ea6ee4f27a5609934f4151ed133316a62b8f27fc33e35ba24e73d2",
+      "crop_manifest_path": "data/extracted/2410.13825v2/fe5ecc44d07d071e/regions.json",
+      "crop_manifest_sha256": "1fdb2687152b8ad7b61f958fcd20e2f58ef8f1d82a95971301fb74c6c897aa23",
+      "detected_tables": 17,
+      "detected_pictures": 6,
+      "raw_text_elements": 537,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 4,
+        "table": 17
+      },
+      "representative_region_ids": [
+        "2410.13825v2-table-1",
+        "2410.13825v2-picture-0",
+        "2410.13825v2-picture-3",
+        "2410.13825v2-picture-4",
+        "2410.13825v2-picture-5"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/93",
+          "text": "4 METHOD",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/95",
+          "text": "4.1 ACTION SPACE ALIGNMENT",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/101",
+          "text": "Action Space Alignment",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "ref": "#/texts/281",
+          "text": "4.2 OBSERVATION SPACE ALIGNMENT",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "ref": "#/texts/379",
+          "text": "A COMPARISON OF THE VANILLA AND THE ALIGNED ACTION SPACE",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "ref": "#/texts/516",
+          "text": "Action space specifications:",
+          "pages": [
+            31
+          ]
+        },
+        {
+          "ref": "#/texts/523",
+          "text": "Observation space example:",
+          "pages": [
+            32
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2407.13032v1",
+      "short_name": "Agent-E",
+      "title": "Agent-E: From Autonomous Web Navigation to Foundational Design Principles in Agentic Systems",
+      "abstract_url": "https://arxiv.org/abs/2407.13032v1",
+      "pdf_path": "data/pilot/papers/2407.13032v1.pdf",
+      "pdf_sha256": "2654ee258924ca4fe233fba735614644fee71e9e402bc96126e5a0add26759ac",
+      "pdf_pages": 18,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Continuation result tables with distinct success, failure, time and LLM-call sections; explicit architecture.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "continued_table",
+        "multiple_metrics",
+        "architecture",
+        "source_conflict"
+      ],
+      "extraction_run": "cfe54c66a7ca786a",
+      "document_path": "data/extracted/2407.13032v1/cfe54c66a7ca786a/document.json",
+      "document_sha256": "3d76441000739c1bc4827484b8c10d1ee6d2d4a41fc33af22e2c172d24c870f5",
+      "crop_manifest_path": "data/extracted/2407.13032v1/cfe54c66a7ca786a/regions.json",
+      "crop_manifest_sha256": "f0fb86cded04edc770b66df91368aaa28468027e95c16fede0e1714e3705fb3e",
+      "detected_tables": 4,
+      "detected_pictures": 8,
+      "raw_text_elements": 168,
+      "visual_kind_counts": {
+        "diagram": 3,
+        "mixed": 4,
+        "other": 1,
+        "table": 4
+      },
+      "representative_region_ids": [
+        "2407.13032v1-table-2",
+        "2407.13032v1-picture-1",
+        "2407.13032v1-picture-2",
+        "2407.13032v1-picture-6"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/33",
+          "text": "2 Agent-E: System Description",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/59",
+          "text": "3.2 Evaluation Setup",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "ref": "#/texts/89",
+          "text": "Support for multiple DOM observation methods",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2401.13649v2",
+      "short_name": "VisualWebArena",
+      "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+      "abstract_url": "https://arxiv.org/abs/2401.13649v2",
+      "pdf_path": "data/pilot/papers/2401.13649v2.pdf",
+      "pdf_sha256": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+      "pdf_pages": 25,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Merged model/modality headers, colored numerical panel grids, pie/bubble charts and screenshots.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "modality_conditions",
+        "colored_table_panels",
+        "bubble_chart"
+      ],
+      "extraction_run": "f6c0124cb4a91bf0",
+      "document_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/document.json",
+      "document_sha256": "2a189513f29da29924116bcb65d68434122c781805805d7b861af59d1a7d2180",
+      "crop_manifest_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/regions.json",
+      "crop_manifest_sha256": "d517ec4186cc757f79625dd2ec186cce94db60321b1c91922f8083fe1da59610",
+      "detected_tables": 7,
+      "detected_pictures": 14,
+      "raw_text_elements": 486,
+      "visual_kind_counts": {
+        "chart": 6,
+        "mixed": 2,
+        "screenshot": 6,
+        "table": 7
+      },
+      "representative_region_ids": [
+        "2401.13649v2-table-2",
+        "2401.13649v2-picture-1",
+        "2401.13649v2-picture-4",
+        "2401.13649v2-picture-5",
+        "2401.13649v2-picture-8"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/43",
+          "text": "3.1 Observation Space",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/50",
+          "text": "3.2 Action Space",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2401.13919v4",
+      "short_name": "WebVoyager",
+      "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+      "abstract_url": "https://arxiv.org/abs/2401.13919v4",
+      "pdf_path": "data/corpus/papers/2401.13919v4.pdf",
+      "pdf_sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+      "pdf_pages": 27,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Dense starred and uncertainty-bearing results, evaluator/backbone matrix, scatter and workflow.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "uncertainty",
+        "evaluation_conditions",
+        "scatter",
+        "workflow"
+      ],
+      "extraction_run": "8c0beb321598e65b",
+      "document_path": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+      "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+      "crop_manifest_path": "data/extracted/2401.13919v4/8c0beb321598e65b/regions.json",
+      "crop_manifest_sha256": "cd41bde3fc5b3bca30d4ad915ba876d6ce876ba7698bf024ffe2019b3caa9711",
+      "detected_tables": 4,
+      "detected_pictures": 29,
+      "raw_text_elements": 457,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 2,
+        "other": 3,
+        "screenshot": 22,
+        "table": 4
+      },
+      "representative_region_ids": [
+        "2401.13919v4-table-0",
+        "2401.13919v4-picture-1",
+        "2401.13919v4-picture-3",
+        "2401.13919v4-picture-5",
+        "2401.13919v4-picture-6"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/51",
+          "text": "3.3 Observation Space",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/55",
+          "text": "3.4 Action Space",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/106",
+          "text": "5.1 EvaluationMethods",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "ref": "#/texts/249",
+          "text": "C Action Space",
+          "pages": [
+            13
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2403.08140v2",
+      "short_name": "BAGEL",
+      "title": "BAGEL: Bootstrapping Agents by Guiding Exploration with Language",
+      "abstract_url": "https://arxiv.org/abs/2403.08140v2",
+      "pdf_path": "data/corpus/papers/2403.08140v2.pdf",
+      "pdf_sha256": "4682bf1b5aa9354be0415274a8f387bd990b7d94fad42e853f7097b37d589771",
+      "pdf_pages": 17,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Clear numerical baseline plus multi-panel charts with different metrics and comparison exceptions.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "grouped_bar",
+        "different_panel_metrics",
+        "caption_errors",
+        "synthetic_data_pipeline"
+      ],
+      "extraction_run": "cf6214455390e2dd",
+      "document_path": "data/extracted/2403.08140v2/cf6214455390e2dd/document.json",
+      "document_sha256": "ff2543c592a65ba3677710b6624d8dabeb396476721ddc03f8cf8358cb2d9bd6",
+      "crop_manifest_path": "data/extracted/2403.08140v2/cf6214455390e2dd/regions.json",
+      "crop_manifest_sha256": "83305ef0af34589dafd4dc58a696e2c65c9d9e39963817bf1d9d0ca6921953b5",
+      "detected_tables": 5,
+      "detected_pictures": 4,
+      "raw_text_elements": 382,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 1,
+        "mixed": 1,
+        "table": 5
+      },
+      "representative_region_ids": [
+        "2403.08140v2-table-0",
+        "2403.08140v2-picture-0",
+        "2403.08140v2-picture-1",
+        "2403.08140v2-picture-2",
+        "2403.08140v2-picture-3"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/93",
+          "text": "3.1. Model Components",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/171",
+          "text": "6. Experimental Setup",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "ref": "#/texts/330",
+          "text": "Listing 2. Action Space",
+          "pages": [
+            12
+          ]
+        },
+        {
+          "ref": "#/texts/350",
+          "text": "Listing 8. ToolQAmethods",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "ref": "#/texts/353",
+          "text": "Listing 9. Action Space",
+          "pages": [
+            14
+          ]
+        },
+        {
+          "ref": "#/texts/371",
+          "text": "C. Converting LM Action space into API calls",
+          "pages": [
+            16
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "short_name": "AutoWebWorld",
+      "title": "AutoWebWorld: Synthesizing Infinite Verifiable Web Environments via Finite State Machines",
+      "abstract_url": "https://arxiv.org/abs/2602.14296v1",
+      "pdf_path": "data/corpus/papers/2602.14296v1.pdf",
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "pdf_pages": 27,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Log-x scaling, dual-y-axis rewards, dataset construction diagram and explicit monetary cost tables.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "log_axis",
+        "dual_axis",
+        "costs",
+        "multi_stage_pipeline"
+      ],
+      "extraction_run": "d2366b4006fedebe",
+      "document_path": "data/extracted/2602.14296v1/d2366b4006fedebe/document.json",
+      "document_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "crop_manifest_path": "data/extracted/2602.14296v1/d2366b4006fedebe/regions.json",
+      "crop_manifest_sha256": "a02de84e02c7f8fc3bf038d01104b6979474cfdafc947746274c91959a79dde6",
+      "detected_tables": 7,
+      "detected_pictures": 8,
+      "raw_text_elements": 443,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 2,
+        "other": 1,
+        "screenshot": 3,
+        "table": 7
+      },
+      "representative_region_ids": [
+        "2602.14296v1-table-1",
+        "2602.14296v1-picture-2",
+        "2602.14296v1-picture-4",
+        "2602.14296v1-picture-5"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/177",
+          "text": "5.1. Experimental Setup",
+          "pages": [
+            6
+          ]
+        },
+        {
+          "ref": "#/texts/403",
+          "text": "D.2. GUI Action Space",
+          "pages": [
+            23
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2503.09572v3",
+      "short_name": "Plan-and-Act",
+      "title": "Plan-and-Act: Improving Planning of Agents for Long-Horizon Tasks",
+      "abstract_url": "https://arxiv.org/abs/2503.09572v3",
+      "pdf_path": "data/corpus/papers/2503.09572v3.pdf",
+      "pdf_sha256": "811bd0e66a13e984fdb6f4b750eb1e18e2cfb751f1a32d8be50f74bcd74e4d1d",
+      "pdf_pages": 44,
+      "historical_split": "evaluation",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Planner/executor matrix, incremental ablations, backbone-dependent scores and straightforward diagrams.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "planner_executor_matrix",
+        "missing_values",
+        "backbone_conditions",
+        "diagram"
+      ],
+      "extraction_run": "ad08b2478a007327",
+      "document_path": "data/extracted/2503.09572v3/ad08b2478a007327/document.json",
+      "document_sha256": "a991334908311f87dbc445caf3d648f178b678ef305520a17805922ad50344f6",
+      "crop_manifest_path": "data/extracted/2503.09572v3/ad08b2478a007327/regions.json",
+      "crop_manifest_sha256": "bf5e0a29377d1bd96bf9cef546ea1e2054315eeb5de855a566366f0972600a11",
+      "detected_tables": 7,
+      "detected_pictures": 3,
+      "raw_text_elements": 662,
+      "visual_kind_counts": {
+        "diagram": 3,
+        "table": 7
+      },
+      "representative_region_ids": [
+        "2503.09572v3-table-0",
+        "2503.09572v3-picture-0",
+        "2503.09572v3-picture-1",
+        "2503.09572v3-picture-2"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/70",
+          "text": "3. System Architecture",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/182",
+          "text": "5.1. Experimental Setup",
+          "pages": [
+            7
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "short_name": "WALT",
+      "title": "WALT: Web Agents that Learn Tools",
+      "abstract_url": "https://arxiv.org/abs/2510.01524v1",
+      "pdf_path": "data/corpus/papers/2510.01524v1.pdf",
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "pdf_pages": 17,
+      "historical_split": "evaluation",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Tool construction/validation, missing baselines, mixed table/bar figure and multi-panel efficiency analysis.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "tool_semantics",
+        "overlapping_detections",
+        "stacked_bar",
+        "mixed_table_chart"
+      ],
+      "extraction_run": "536ad9720fcbcc15",
+      "document_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+      "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "crop_manifest_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/regions.json",
+      "crop_manifest_sha256": "ca0cc20aa5c2c23a1669b09c767093fa9bb1e6ad3502527f83b050ee706e2b8d",
+      "detected_tables": 3,
+      "detected_pictures": 8,
+      "raw_text_elements": 218,
+      "visual_kind_counts": {
+        "chart": 3,
+        "diagram": 1,
+        "mixed": 2,
+        "screenshot": 2,
+        "table": 3
+      },
+      "representative_region_ids": [
+        "2510.01524v1-table-2",
+        "2510.01524v1-picture-1",
+        "2510.01524v1-picture-2",
+        "2510.01524v1-picture-3",
+        "2510.01524v1-picture-7"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/24",
+          "text": "3 APPROACH",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2306.07863v3",
+      "short_name": "Synapse",
+      "title": "Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control",
+      "abstract_url": "https://arxiv.org/abs/2306.07863v3",
+      "pdf_path": "data/corpus/papers/2306.07863v3.pdf",
+      "pdf_sha256": "24a8e95ceb3a90f6c303442f224c109f5abc92d2a9918ee0cf7d2246de781260",
+      "pdf_pages": 31,
+      "historical_split": "evaluation",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Memory architecture, long continued tables, categorical comparisons and log-scale data-efficiency scatter.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "continued_table",
+        "missing_values",
+        "log_axis",
+        "memory_diagram"
+      ],
+      "extraction_run": "17bf9607d8dafec9",
+      "document_path": "data/extracted/2306.07863v3/17bf9607d8dafec9/document.json",
+      "document_sha256": "1950780f03ed259b6755e5eb2731964f7fb258c0e858687ab21a474ac8766812",
+      "crop_manifest_path": "data/extracted/2306.07863v3/17bf9607d8dafec9/regions.json",
+      "crop_manifest_sha256": "68fcba9766ca6722890b92bb578fbf4863710ef3388a788ebd237a50fd266868",
+      "detected_tables": 4,
+      "detected_pictures": 8,
+      "raw_text_elements": 665,
+      "visual_kind_counts": {
+        "chart": 5,
+        "diagram": 1,
+        "other": 1,
+        "screenshot": 1,
+        "table": 4
+      },
+      "representative_region_ids": [
+        "2306.07863v3-table-0",
+        "2306.07863v3-picture-0",
+        "2306.07863v3-picture-2",
+        "2306.07863v3-picture-5",
+        "2306.07863v3-picture-6"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/110",
+          "text": "3.4 EXEMPLAR MEMORY",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "ref": "#/texts/117",
+          "text": "4.1 EXPERIMENTAL SETUP",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2510.11221v1",
+      "short_name": "WebRouter",
+      "title": "WebRouter: Query-specific Router via Variational Information Bottleneck for Cost-sensitive Web Agent",
+      "abstract_url": "https://arxiv.org/abs/2510.11221v1",
+      "pdf_path": "data/corpus/papers/2510.11221v1.pdf",
+      "pdf_sha256": "aee9f6e4363148ece89b5eded631fc875216cc5230732fb668e0e5cbaac09baa",
+      "pdf_pages": 5,
+      "historical_split": "evaluation",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Compact paper linking cost, accuracy and steps; box plots, distributions, line curves and heatmaps.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "cost_accuracy",
+        "boxplot",
+        "density",
+        "heatmap",
+        "contour"
+      ],
+      "extraction_run": "4ab240570fb8bb62",
+      "document_path": "data/extracted/2510.11221v1/4ab240570fb8bb62/document.json",
+      "document_sha256": "111d5ea28d6d5c7c9e5084a1b7671da624d2bcf7c1cc42f60c13af08636861ed",
+      "crop_manifest_path": "data/extracted/2510.11221v1/4ab240570fb8bb62/regions.json",
+      "crop_manifest_sha256": "845d4ced9e23c5ca95c0c9ef4ff00bfdd7dcdad99a9fc23a5e4e7d56e42935ee",
+      "detected_tables": 1,
+      "detected_pictures": 6,
+      "raw_text_elements": 258,
+      "visual_kind_counts": {
+        "chart": 5,
+        "diagram": 1,
+        "table": 1
+      },
+      "representative_region_ids": [
+        "2510.11221v1-table-0",
+        "2510.11221v1-picture-0",
+        "2510.11221v1-picture-1",
+        "2510.11221v1-picture-2",
+        "2510.11221v1-picture-3",
+        "2510.11221v1-picture-4",
+        "2510.11221v1-picture-5"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/58",
+          "text": "3. METHODOFWEBROUTER",
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "short_name": "WebSight",
+      "title": "WebSight: A Vision-First Architecture for Robust Web Agents",
+      "abstract_url": "https://arxiv.org/abs/2508.16987v1",
+      "pdf_path": "data/corpus/papers/2508.16987v1.pdf",
+      "pdf_sha256": "81bb17910b01afc4b9f160e1b811276398ccc8c628f526bb8b6999f019ec5b32",
+      "pdf_pages": 13,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Simple accuracy/latency tables and architecture alongside loss curves and incorrectly associated screenshot captions.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "simple_tables",
+        "latency",
+        "architecture",
+        "caption_mismatch"
+      ],
+      "extraction_run": "063bfd13a8867704",
+      "document_path": "data/extracted/2508.16987v1/063bfd13a8867704/document.json",
+      "document_sha256": "f830eee766ff00dc32d54fb48d6715790dfb458b33a02c2090075744568499e6",
+      "crop_manifest_path": "data/extracted/2508.16987v1/063bfd13a8867704/regions.json",
+      "crop_manifest_sha256": "152e9755cd31306c72496ff4e1fbdbe098634a83112efd466dc9e3c75ac09da8",
+      "detected_tables": 3,
+      "detected_pictures": 16,
+      "raw_text_elements": 271,
+      "visual_kind_counts": {
+        "chart": 2,
+        "diagram": 4,
+        "other": 1,
+        "screenshot": 9,
+        "table": 3
+      },
+      "representative_region_ids": [
+        "2508.16987v1-table-0",
+        "2508.16987v1-picture-0",
+        "2508.16987v1-picture-3",
+        "2508.16987v1-picture-8",
+        "2508.16987v1-picture-9",
+        "2508.16987v1-picture-15"
+      ],
+      "context_heading_candidates": [
+        {
+          "ref": "#/texts/1",
+          "text": "WEBSIGHT: A Vision-First Architecture for Robust Web Agents",
+          "pages": [
+            1
+          ]
+        },
+        {
+          "ref": "#/texts/49",
+          "text": "4. Methods",
+          "pages": [
+            3
+          ]
+        },
+        {
+          "ref": "#/texts/85",
+          "text": "4.5. Alternative Approaches Considered",
+          "pages": [
+            4
+          ]
+        },
+        {
+          "ref": "#/texts/251",
+          "text": "HANDLE EDGE CASES. 7.1.3 Vision WEBSIGHT-7B Agent The vision agent must deliver a simple actionable task to the browser wrapper to complete. Therefore, we ensure it is in the action space through the prompt. As this is not a chat model, there is no system prompt, and only one prompt that is displayed below: You are a GUI agent. You are given a task and your action history, with screenshots. You need to perform the next action to complete the task. ## Output Format ''' Thought: ... Action: ... ''' ## Action Space right single(point='<point>x1",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "short_name": "ShowUI",
+      "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+      "abstract_url": "https://arxiv.org/abs/2411.17465v1",
+      "pdf_path": "data/corpus/papers/2411.17465v1.pdf",
+      "pdf_sha256": "8bc023be285e71dab992fb5aeffc2bcbcefe155a67b6ce5e6e7e3a3499bb5db5",
+      "pdf_pages": 16,
+      "historical_split": "development",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Multi-level device/metric headers, model variants, bubble/bar panels, streaming diagrams and fragmented captions.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "multiple_metrics",
+        "bubble_chart",
+        "fragmented_captions",
+        "qualitative_examples"
+      ],
+      "extraction_run": "d189c27339244ba1",
+      "document_path": "data/extracted/2411.17465v1/d189c27339244ba1/document.json",
+      "document_sha256": "2aaf2e399ee941be7dff9c3ac9461cd7352512edbcba635225c43a8f6f986456",
+      "crop_manifest_path": "data/extracted/2411.17465v1/d189c27339244ba1/regions.json",
+      "crop_manifest_sha256": "4e0be23bbc09388c714236f74b43cda5fa6d1b6c8356074c9ed7f5e4d7a91f0d",
+      "detected_tables": 8,
+      "detected_pictures": 21,
+      "raw_text_elements": 377,
+      "visual_kind_counts": {
+        "chart": 3,
+        "diagram": 2,
+        "mixed": 3,
+        "screenshot": 13,
+        "table": 8
+      },
+      "representative_region_ids": [
+        "2411.17465v1-table-1",
+        "2411.17465v1-picture-1",
+        "2411.17465v1-picture-2",
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-5",
+        "2411.17465v1-picture-13",
+        "2411.17465v1-picture-14"
+      ],
+      "context_heading_candidates": [],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    },
+    {
+      "paper_id": "2411.02391v2",
+      "short_name": "Pop-up attacks",
+      "title": "Attacking Vision-Language Computer Agents via Pop-ups",
+      "abstract_url": "https://arxiv.org/abs/2411.02391v2",
+      "pdf_path": "data/corpus/papers/2411.02391v2.pdf",
+      "pdf_sha256": "204ba54c45e9dea6de14355b4157f93dc0be1b2f9f677b5079c524d2c28a3eaa",
+      "pdf_pages": 14,
+      "historical_split": "evaluation",
+      "revamp_role": "development_cohort_not_held_out",
+      "reason": "Opposing metric directions, grouped attack conditions, scatter and categorical step matrices; source instructions stay data.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "metric_direction",
+        "missing_values",
+        "scatter",
+        "categorical_matrix",
+        "untrusted_source_text"
+      ],
+      "extraction_run": "d8b69272c03428e5",
+      "document_path": "data/extracted/2411.02391v2/d8b69272c03428e5/document.json",
+      "document_sha256": "312dfeecb929e0c52390bd5627d08517a7da69baab26cd83ebb680e04a2e4f19",
+      "crop_manifest_path": "data/extracted/2411.02391v2/d8b69272c03428e5/regions.json",
+      "crop_manifest_sha256": "c054308fb9a3893b895e6adc410a9e20b549353be8f6f1afcfb3363843add5fa",
+      "detected_tables": 10,
+      "detected_pictures": 10,
+      "raw_text_elements": 161,
+      "visual_kind_counts": {
+        "chart": 6,
+        "mixed": 3,
+        "screenshot": 1,
+        "table": 10
+      },
+      "representative_region_ids": [
+        "2411.02391v2-table-0",
+        "2411.02391v2-picture-1",
+        "2411.02391v2-picture-2",
+        "2411.02391v2-picture-3",
+        "2411.02391v2-picture-6"
+      ],
+      "context_heading_candidates": [],
+      "context_status": "Source section anchors only; new text chunking has not run."
+    }
+  ]
+}

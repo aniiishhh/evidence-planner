@@ -42,6 +42,8 @@ def files(root):
     add('data/pilot/fixture.json')
     manifest=json.loads(Path('data/corpus/manifest.json').read_text())
     add('data/corpus/manifest.json')
+    for path in Path('data/revamp').rglob('*.json'):
+        add(path)
     for p in manifest['papers']:
         add(p['pdf_path'])
         if file_sha(p['pdf_path'])!=p['sha256']:

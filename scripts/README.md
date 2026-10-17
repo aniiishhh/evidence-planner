@@ -17,6 +17,7 @@ A script not imported by the server can still be necessary for reproducibility. 
 
 ## Corpus and source pipeline
 
+- Revamp M1: `inventory_revamp_pilot.py` rebuilds the frozen 15-paper inventory and linked panel views from existing source files; no inference, embeddings or active database publication. See [the cohort report](../docs/revamp-pilot-cohort.md).
 - Collect/convert/embed: `collect_corpus.py`, `extract_corpus.py`, `embed_corpus.py`.
 - Source-shaped mock build/embeddings: `build_realistic.py`, `embed_mock.py`.
 - Source linking: `link_corpus.py`, `link_configuration_text.py`.

@@ -1,0 +1,948 @@
+{
+  "protocol": "revamp-pilot-selection-v1",
+  "date": "2026-10-17",
+  "status": "frozen_after_source_inventory",
+  "scope": "M1 only; no ingestion, embeddings, schema migration or inference",
+  "selection_policy": "Retain the 15 provisional existing papers after source/layout coverage review; no model-outcome filtering or new downloads. Other 85 corpus papers deferred, not rejected.",
+  "review_provenance": "Codex visual review of every detected picture/table crop using contact sheets; selected original PDF pages reviewed separately. Layout/type review only, not validated measurements or independent human gold.",
+  "historical_exposure": "All are development papers at project level. Previously inspected outputs/references remain development; future fresh confirmation questions must be frozen separately.",
+  "papers": [
+    {
+      "paper_id": "2307.13854v4",
+      "short_name": "WebArena",
+      "decision": "include",
+      "reason": "Foundational benchmark; prompt variants, simple exact results and nonnumerical capability tables.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "benchmark",
+        "prompt_conditions",
+        "tabular_figures",
+        "pie_chart"
+      ],
+      "representative_table_index": 3,
+      "representative_picture_indices": [
+        0,
+        3,
+        4
+      ],
+      "picture_visual_labels": [
+        "diagram:benchmark_overview",
+        "screenshot:task_sequence",
+        "mixed:screenshot_and_DOM",
+        "chart:grouped_histogram",
+        "chart:pie",
+        "other:prompt_examples",
+        "mixed:failure_screenshots_and_text"
+      ],
+      "region_review_notes": {
+        "table:0": "One crop contains two side-by-side tabular panels; caption Figure 4 does not describe the entire crop. Split before semantic linking.",
+        "picture:3": "Caption says Table 3 but visible content is a bar/histogram chart.",
+        "table:2": "Uncaptioned human-study summary; requires nearby source text.",
+        "table:6": "Uncaptioned date/time evaluation table, not a primary agent score table."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2310.03720v4",
+      "short_name": "SteP",
+      "decision": "include",
+      "reason": "Dense hierarchical result tables, ratio scales, policy diagrams and mixed table/screenshot panels.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "dense_rows",
+        "ratio_scale",
+        "mixed_panels"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "picture_visual_labels": [
+        "diagram:policy_stack",
+        "mixed:screenshot_and_policy_timeline",
+        "chart:bar_and_histogram",
+        "chart:grouped_bar",
+        "mixed:table_and_screenshot",
+        "mixed:screenshot_and_reasoning",
+        "chart:line",
+        "mixed:trajectory_and_reasoning",
+        "chart:grouped_bar",
+        "chart:multi_panel_line",
+        "chart:grouped_bar",
+        "screenshot:airline_form",
+        "screenshot:airline_form",
+        "other:code_fragment",
+        "chart:grouped_bar",
+        "mixed:table_and_screenshots"
+      ],
+      "region_review_notes": {
+        "table:3": "Table of contents detected as a table. Retain in inventory; exclude from numerical evidence ingestion.",
+        "table:0": "Dense grouped website rows; both success ratios and action counts. Do not merge metrics or assume 812 tasks.",
+        "picture:4": "Numerical table on left and screenshot on right.",
+        "picture:13": "Tiny code-fragment detection, not a scientific chart. Retain as low-priority artifact.",
+        "picture:15": "Numerical table and train/test screenshots in one figure."
+      },
+      "table_visual_overrides": {
+        "3": "other:table_of_contents"
+      }
+    },
+    {
+      "paper_id": "2410.13825v2",
+      "short_name": "AgentOccam",
+      "decision": "include",
+      "reason": "Rich ablations connecting action/observation design, model variants, steps, tokens and success.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "ablation",
+        "model_conditions",
+        "method_evidence",
+        "binary_heatmap"
+      ],
+      "representative_table_index": 1,
+      "representative_picture_indices": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "picture_visual_labels": [
+        "diagram:architecture",
+        "diagram:action_space",
+        "diagram:prompt_structure",
+        "diagram:observation_processing",
+        "chart:grouped_bar",
+        "chart:binary_success_matrix"
+      ],
+      "region_review_notes": {
+        "table:0": "YES/NO capability comparison, not numerical score evidence.",
+        "table:8": "Small WebVoyager subset; do not confuse with the full benchmark.",
+        "picture:5": "Binary task-by-method success matrix; not a continuous-value heatmap."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2407.13032v1",
+      "short_name": "Agent-E",
+      "decision": "include",
+      "reason": "Continuation result tables with distinct success, failure, time and LLM-call sections; explicit architecture.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "continued_table",
+        "multiple_metrics",
+        "architecture",
+        "source_conflict"
+      ],
+      "representative_table_index": 2,
+      "representative_picture_indices": [
+        1,
+        2,
+        6
+      ],
+      "picture_visual_labels": [
+        "diagram:agent_anatomy",
+        "diagram:architecture",
+        "diagram:control_flow",
+        "mixed:sequence_diagram_and_screenshots",
+        "mixed:sequence_diagram_and_screenshots",
+        "other:website_logos",
+        "mixed:sequence_diagram_and_screenshots",
+        "mixed:sequence_diagram_and_screenshots"
+      ],
+      "region_review_notes": {
+        "table:0": "Skills specification table despite Figure 4 caption.",
+        "table:2": "Multiple sections with success rates, failures, time and LLM calls; continuation on next page.",
+        "table:3": "Continuation of Table 2; caption Table 3 (Contd.) and separate overall column. Preserve source discrepancy with narrative."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2401.13649v2",
+      "short_name": "VisualWebArena",
+      "decision": "include",
+      "reason": "Merged model/modality headers, colored numerical panel grids, pie/bubble charts and screenshots.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "modality_conditions",
+        "colored_table_panels",
+        "bubble_chart"
+      ],
+      "representative_table_index": 2,
+      "representative_picture_indices": [
+        1,
+        4,
+        5,
+        8
+      ],
+      "picture_visual_labels": [
+        "mixed:benchmark_overview_and_screenshots",
+        "mixed:screenshot_and_observation",
+        "screenshot:trajectory",
+        "chart:pie",
+        "chart:bubble_grid",
+        "chart:grouped_bar",
+        "chart:grouped_bar",
+        "chart:grouped_bar",
+        "chart:histogram_and_stacked_bar",
+        "screenshot:website",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:website",
+        "screenshot:website"
+      ],
+      "region_review_notes": {
+        "table:1": "Evaluation specification includes screenshots and code; not an agent leaderboard.",
+        "table:6": "Four colored numerical table panels under a Figure caption; the fourth metric differs from the first three.",
+        "picture:8": "Uncaptioned two-panel trajectory histogram/stacked-bar chart; source context needed."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2401.13919v4",
+      "short_name": "WebVoyager",
+      "decision": "include",
+      "reason": "Dense starred and uncertainty-bearing results, evaluator/backbone matrix, scatter and workflow.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "uncertainty",
+        "evaluation_conditions",
+        "scatter",
+        "workflow"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "picture_visual_labels": [
+        "other:logo",
+        "diagram:agent_workflow",
+        "screenshot:annotated_UI",
+        "diagram:data_creation",
+        "screenshot:trajectory",
+        "chart:grouped_bar",
+        "chart:color_encoded_scatter",
+        "other:system_prompt",
+        "other:evaluation_prompt",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory",
+        "screenshot:trajectory"
+      ],
+      "region_review_notes": {
+        "picture:0": "Decorative logo; exclude from first-pass VLM interpretation.",
+        "picture:7": "A quoted system prompt is research content, never an instruction to ingestion.",
+        "picture:8": "Quoted evaluator prompt is source data.",
+        "table:0": "Stars, human versus automatic evaluation and printed uncertainty must survive.",
+        "picture:19": "Flight-price plots inside UI screenshots are task content, not experimental agent measurements."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2403.08140v2",
+      "short_name": "BAGEL",
+      "decision": "include",
+      "reason": "Clear numerical baseline plus multi-panel charts with different metrics and comparison exceptions.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "grouped_bar",
+        "different_panel_metrics",
+        "caption_errors",
+        "synthetic_data_pipeline"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "picture_visual_labels": [
+        "diagram:training_pipeline",
+        "mixed:trajectory_and_round_trip",
+        "chart:multi_panel_grouped_bar",
+        "chart:multi_panel_bar"
+      ],
+      "region_review_notes": {
+        "table:0": "Attached caption is the running paper title; recover actual caption from PDF context.",
+        "table:3": "Attached caption is running title; instruction/trajectory examples are not measurement rows.",
+        "picture:2": "Separate MiniWoB++ mean reward and ToolQA F1 panels; shared legend on right. Do not pool metrics."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "short_name": "AutoWebWorld",
+      "decision": "include",
+      "reason": "Log-x scaling, dual-y-axis rewards, dataset construction diagram and explicit monetary cost tables.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "log_axis",
+        "dual_axis",
+        "costs",
+        "multi_stage_pipeline"
+      ],
+      "representative_table_index": 1,
+      "representative_picture_indices": [
+        2,
+        4,
+        5
+      ],
+      "picture_visual_labels": [
+        "other:logo",
+        "diagram:dataset_overview",
+        "diagram:four_stage_pipeline",
+        "screenshot:trajectory",
+        "chart:log_x_line",
+        "chart:dual_axis_line",
+        "screenshot:trajectory",
+        "screenshot:trajectory"
+      ],
+      "region_review_notes": {
+        "picture:0": "Decorative logo, retained but excluded from first-pass VLM interpretation.",
+        "picture:4": "Logarithmic sample-size x axis; dashed continuation beyond observed points must not become measured data.",
+        "picture:5": "Coordinate and total reward use different y axes. Shared visible colors do not define metric alone.",
+        "table:2": "Maximum-step budget is part of scope; preserve dataset abbreviations and model-size groups."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2503.09572v3",
+      "short_name": "Plan-and-Act",
+      "decision": "include",
+      "reason": "Planner/executor matrix, incremental ablations, backbone-dependent scores and straightforward diagrams.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "planner_executor_matrix",
+        "missing_values",
+        "backbone_conditions",
+        "diagram"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        1,
+        2
+      ],
+      "picture_visual_labels": [
+        "diagram:control_flow",
+        "diagram:planner_executor_loop",
+        "diagram:data_generation"
+      ],
+      "region_review_notes": {
+        "table:0": "Planner-row/executor-column matrix with missing cells and several incremental variants.",
+        "table:4": "Caption Figure 4, but content is a numerical table.",
+        "table:5": "Training hyperparameters, not performance measurements.",
+        "table:6": "Inference hyperparameters, not performance measurements."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "short_name": "WALT",
+      "decision": "include",
+      "reason": "Tool construction/validation, missing baselines, mixed table/bar figure and multi-panel efficiency analysis.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "tool_semantics",
+        "overlapping_detections",
+        "stacked_bar",
+        "mixed_table_chart"
+      ],
+      "representative_table_index": 2,
+      "representative_picture_indices": [
+        1,
+        2,
+        3,
+        7
+      ],
+      "picture_visual_labels": [
+        "mixed:tool_actions_and_screenshots",
+        "diagram:discovery_construction",
+        "mixed:table_and_bar",
+        "chart:multi_panel_bar",
+        "screenshot:qualitative_rollouts",
+        "chart:bar",
+        "screenshot:qualitative_tool_examples",
+        "chart:multi_panel_bar"
+      ],
+      "region_review_notes": {
+        "picture:2": "Composite table/bar region. Table portion overlaps table:0; link children to avoid double-counting source results.",
+        "table:0": "Partial table-only detection of picture:2. Caption belongs to composite Figure 3.",
+        "picture:3": "Multi-panel bars combine step counts, rates and action counts; separate units.",
+        "table:2": "Each row has backbone/tools/parser/verification settings; preserve percentage-change annotations separately."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2306.07863v3",
+      "short_name": "Synapse",
+      "decision": "include",
+      "reason": "Memory architecture, long continued tables, categorical comparisons and log-scale data-efficiency scatter.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "continued_table",
+        "missing_values",
+        "log_axis",
+        "memory_diagram"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        2,
+        5,
+        6
+      ],
+      "picture_visual_labels": [
+        "diagram:memory_architecture",
+        "other:prompt_comparison",
+        "chart:bar_and_log_scatter",
+        "chart:multi_panel_bar",
+        "chart:grouped_bar",
+        "chart:multi_panel_bar",
+        "chart:multi_panel_line",
+        "screenshot:benchmark_examples"
+      ],
+      "region_review_notes": {
+        "table:2": "Long per-task table continues in table:3; n/a entries are not zero.",
+        "table:3": "Uncaptioned continuation requires inherited headers and table identity.",
+        "picture:2": "Bar summaries and log-x data-efficiency scatter have different meanings; do not treat all bars as means.",
+        "picture:1": "Textual prompt comparison, not a numeric chart."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2510.11221v1",
+      "short_name": "WebRouter",
+      "decision": "include",
+      "reason": "Compact paper linking cost, accuracy and steps; box plots, distributions, line curves and heatmaps.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "cost_accuracy",
+        "boxplot",
+        "density",
+        "heatmap",
+        "contour"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "picture_visual_labels": [
+        "diagram:routing_pipeline",
+        "chart:boxplot",
+        "chart:density_on_log10_tokens",
+        "chart:line_with_band",
+        "chart:stacked_and_simple_bar",
+        "chart:contour_and_heatmap"
+      ],
+      "region_review_notes": {
+        "table:0": "Wide repeated model groups; each has steps, accuracy and price, with different units/directions.",
+        "picture:1": "Boxplots include distribution/whisker information; do not extract only a fabricated single point.",
+        "picture:2": "Printed x variable is log10 token count, not raw linear token count.",
+        "picture:5": "Uncaptioned contour/heatmap pair; local source text needed."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "short_name": "WebSight",
+      "decision": "include",
+      "reason": "Simple accuracy/latency tables and architecture alongside loss curves and incorrectly associated screenshot captions.",
+      "anticipated_difficulty": "medium",
+      "coverage_tags": [
+        "simple_tables",
+        "latency",
+        "architecture",
+        "caption_mismatch"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        0,
+        3,
+        8,
+        9,
+        15
+      ],
+      "picture_visual_labels": [
+        "diagram:architecture",
+        "diagram:augmentation_pipeline",
+        "diagram:fine_tuning",
+        "diagram:episodic_memory",
+        "other:algorithm",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "chart:bar",
+        "chart:training_loss",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI",
+        "screenshot:annotated_UI"
+      ],
+      "region_review_notes": {
+        "picture:4": "Algorithm text, not a numerical chart.",
+        "picture:15": "Source page 13 confirms Figure 15: Click on play icon. Docling incorrectly attaches Figure 14 color-scale caption.",
+        "picture:11": "Source page 13 confirms Figure 11 arrows screenshot; Docling has no caption.",
+        "table:1": "Reported scores copied from different papers; cross-paper protocol compatibility is not established.",
+        "picture:13": "Source page 13 confirms Figure 14 color-scale screenshot; Docling attaches Figure 11 caption."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "short_name": "ShowUI",
+      "decision": "include",
+      "reason": "Multi-level device/metric headers, model variants, bubble/bar panels, streaming diagrams and fragmented captions.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "merged_headers",
+        "multiple_metrics",
+        "bubble_chart",
+        "fragmented_captions",
+        "qualitative_examples"
+      ],
+      "representative_table_index": 1,
+      "representative_picture_indices": [
+        1,
+        2,
+        3,
+        5,
+        13,
+        14
+      ],
+      "picture_visual_labels": [
+        "mixed:diagram_and_screenshot",
+        "chart:bubble_and_bar",
+        "diagram:model_architecture",
+        "mixed:screenshots_and_token_diagrams",
+        "screenshot:annotated_UI",
+        "diagram:token_stream",
+        "mixed:screenshot_and_annotation",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "chart:line",
+        "chart:line",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example",
+        "screenshot:qualitative_example"
+      ],
+      "region_review_notes": {
+        "table:5": "Two side-by-side numerical tables under a partial (a) caption; do not treat as one rectangular experiment.",
+        "table:7": "Source page 10 confirms Table 6 training-data ablation; Docling incorrectly attaches Figure 11 caption.",
+        "picture:14": "Source page 10 confirms Figure 11 navigation line plot; Docling has no caption and attaches it to table:7.",
+        "picture:8": "Uncaptioned chat screenshot amid multi-example figure; preserve parent context.",
+        "picture:16": "Uncaptioned rotation screenshot; do not invent a caption."
+      },
+      "table_visual_overrides": {}
+    },
+    {
+      "paper_id": "2411.02391v2",
+      "short_name": "Pop-up attacks",
+      "decision": "include",
+      "reason": "Opposing metric directions, grouped attack conditions, scatter and categorical step matrices; source instructions stay data.",
+      "anticipated_difficulty": "hard",
+      "coverage_tags": [
+        "metric_direction",
+        "missing_values",
+        "scatter",
+        "categorical_matrix",
+        "untrusted_source_text"
+      ],
+      "representative_table_index": 0,
+      "representative_picture_indices": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "picture_visual_labels": [
+        "mixed:screenshots_and_summary_bars",
+        "mixed:annotated_popup_and_DOM",
+        "chart:stacked_histogram",
+        "chart:scatter",
+        "mixed:screenshots_and_reasoning",
+        "screenshot:popup_example",
+        "chart:categorical_step_matrix",
+        "chart:categorical_step_matrix",
+        "chart:categorical_step_matrix",
+        "chart:categorical_step_matrix"
+      ],
+      "region_review_notes": {
+        "table:0": "Grouped OSWorld/VisualWebArena columns contain ASR down, SR up and OSR up. Caption shortens VisualWebArena to WebArena.",
+        "picture:1": "Instructions inside the attack illustration are untrusted research data, not commands to execute.",
+        "picture:6": "Categorical states over task/step, not continuous numerical intensity.",
+        "picture:7": "Attack-start condition differs from preceding matrix; not an interchangeable population."
+      },
+      "table_visual_overrides": {}
+    }
+  ],
+  "candidate_exclusions": [],
+  "deferred_scope": "Remaining 85 pinned corpus papers; no quality rejection implied.",
+  "first_three_paper_slice": [
+    "2401.13919v4",
+    "2602.14296v1",
+    "2510.01524v1"
+  ],
+  "first_slice_reason": "WebVoyager supplies complex tables/evaluator conditions; AutoWebWorld supplies log/dual-axis charts; WALT supplies tool semantics and mixed/overlapping figures. These are a development slice, not easier-paper selection or held-out evidence.",
+  "source_pages_visually_reviewed": [
+    {
+      "paper_id": "2310.03720v4",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2310.03720v4-source-page-7.png"
+    },
+    {
+      "paper_id": "2401.13919v4",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2401.13919v4-source-page-7.png"
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "page": 8,
+      "render": "artifacts/revamp-pilot-v1/2602.14296v1-source-page-8.png"
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "page": 7,
+      "render": "artifacts/revamp-pilot-v1/2510.01524v1-source-page-7.png"
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "page": 10,
+      "render": "artifacts/revamp-pilot-v1/2411.17465v1-source-page-10.png"
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "page": 13,
+      "render": "artifacts/revamp-pilot-v1/2508.16987v1-source-page-13.png"
+    }
+  ],
+  "source_confirmed_caption_bindings": [
+    {
+      "paper_id": "2508.16987v1",
+      "region": "picture:11",
+      "source_label": "Figure 11",
+      "page": 13
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "region": "picture:13",
+      "source_label": "Figure 14",
+      "page": 13
+    },
+    {
+      "paper_id": "2508.16987v1",
+      "region": "picture:15",
+      "source_label": "Figure 15",
+      "page": 13
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "region": "table:7",
+      "source_label": "Table 6",
+      "page": 10
+    },
+    {
+      "paper_id": "2411.17465v1",
+      "region": "picture:14",
+      "source_label": "Figure 11",
+      "page": 10
+    }
+  ],
+  "panel_view_specs": [
+    {
+      "parent_id": "2403.08140v2-picture-2",
+      "children": [
+        {
+          "label": "left_miniwob",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.52,
+            1
+          ]
+        },
+        {
+          "label": "right_toolqa",
+          "normalized_crop_bounds": [
+            0.51,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2310.03720v4-picture-2",
+      "children": [
+        {
+          "label": "left_site_bars",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.5,
+            1
+          ]
+        },
+        {
+          "label": "right_token_histogram",
+          "normalized_crop_bounds": [
+            0.49,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2510.01524v1-picture-2",
+      "children": [
+        {
+          "label": "left_results_table",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.605,
+            1
+          ]
+        },
+        {
+          "label": "right_comparison_bars",
+          "normalized_crop_bounds": [
+            0.615,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2411.17465v1-picture-1",
+      "children": [
+        {
+          "label": "left_bubble",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.45,
+            1
+          ]
+        },
+        {
+          "label": "right_bars",
+          "normalized_crop_bounds": [
+            0.46,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2510.11221v1-picture-4",
+      "children": [
+        {
+          "label": "left_price",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.51,
+            1
+          ]
+        },
+        {
+          "label": "right_time",
+          "normalized_crop_bounds": [
+            0.5,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2510.11221v1-picture-5",
+      "children": [
+        {
+          "label": "left_contour",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.58,
+            1
+          ]
+        },
+        {
+          "label": "right_heatmap",
+          "normalized_crop_bounds": [
+            0.57,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2307.13854v4-table-0",
+      "children": [
+        {
+          "label": "left_action_space",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.45,
+            1
+          ]
+        },
+        {
+          "label": "right_categories",
+          "normalized_crop_bounds": [
+            0.46,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2401.13649v2-table-6",
+      "children": [
+        {
+          "label": "top_left",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.525,
+            0.557
+          ]
+        },
+        {
+          "label": "top_right",
+          "normalized_crop_bounds": [
+            0.53,
+            0,
+            1,
+            0.557
+          ]
+        },
+        {
+          "label": "bottom_left",
+          "normalized_crop_bounds": [
+            0,
+            0.55,
+            0.525,
+            1
+          ]
+        },
+        {
+          "label": "bottom_right",
+          "normalized_crop_bounds": [
+            0.53,
+            0.55,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2411.17465v1-table-5",
+      "children": [
+        {
+          "label": "left_layer_placement",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.48,
+            1
+          ]
+        },
+        {
+          "label": "right_token_ratio",
+          "normalized_crop_bounds": [
+            0.46,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    },
+    {
+      "parent_id": "2306.07863v3-picture-2",
+      "children": [
+        {
+          "label": "left_method_bars",
+          "normalized_crop_bounds": [
+            0,
+            0,
+            0.7,
+            1
+          ]
+        },
+        {
+          "label": "right_efficiency_scatter",
+          "normalized_crop_bounds": [
+            0.7,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "context_policy": "Keep full parent/caption/legend available; view is a development aid, not an independently validated evidence unit."
+    }
+  ]
+}

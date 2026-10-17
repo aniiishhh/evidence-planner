@@ -7,6 +7,7 @@ Start with the current documents below. Older planning notes are grouped under `
 | Document | Purpose |
 | --- | --- |
 | [Revamp plan](revamp-plan.md) | Current forward plan: 12–15-paper pilot, staged VLM ingestion, tables/charts/figures/text, new mocks, 120 questions and cost-based planner demonstrations; no new query language |
+| [Pilot cohort: M1 complete](revamp-pilot-cohort.md) | Frozen 15-paper selection, region inventory, representative source anchors and known layout/caption problems; M2 has not started |
 | [Earlier ingestion revision](evidence-ingestion-revision.md) | Precursor rationale and prepared ten-region inputs; the revamp plan supersedes its sequence and optional SQL proposal |
 | [Agent handoff](AGENT_HANDOFF.md) | Proposal references, user guidance, decisions, failed approaches, status, code map and continuation priorities |
 | [Implementation status](implementation-status.md) | Current working components and limitations |

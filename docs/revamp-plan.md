@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **plan recorded; implementation has not started**.
+Date: 2026-10-17. Status: **M1 complete: 15-paper cohort and source inventory frozen. M2 and ingestion implementation have not started.** See [the cohort report](revamp-pilot-cohort.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -59,7 +59,7 @@ Ingestion is question-independent. Evaluation answers and scoring references nev
 
 The existing collection contains 100 pinned PDFs selected by relevance/accessibility around WebArena, WebVoyager, VisualWebArena and MiniWoB. It was not balanced by chart/table complexity. Use a source inventory to select the pilot; replace a candidate only for a recorded coverage/accessibility reason, before evaluating the new pipeline.
 
-**Provisional pool, not a completed selection:** WebArena, SteP, AgentOccam, Agent-E, VisualWebArena, WebVoyager, BAGEL, AutoWebWorld, Plan-and-Act, WALT, Synapse, WebRouter, WebSight, ShowUI, and *Attacking Vision-Language Computer Agents via Pop-ups*. Audit what they actually contain before freezing 12–15. Prefer the existing 100-paper collection; add papers only to fill a demonstrated gap.
+**M1 selection complete:** WebArena, SteP, AgentOccam, Agent-E, VisualWebArena, WebVoyager, BAGEL, AutoWebWorld, Plan-and-Act, WALT, Synapse, WebRouter, WebSight, ShowUI, and *Attacking Vision-Language Computer Agents via Pop-ups*. All 15 original candidates were retained after source/layout review; no new download was needed. See the [cohort report](revamp-pilot-cohort.md) for frozen versions, evidence coverage and limitations.
 
 Required coverage across the cohort:
 
@@ -107,7 +107,9 @@ Complete each milestone with a short change/result note. Review failures that af
 - Retain old generations, references, results and raw outputs; keep secrets out of Git.
 - Baseline verification already recorded: 158 tests pass, Ruff passes, delivery verification passes. Do not present these as tests of the future pipeline.
 
-### M1 — Freeze the paper cohort and evidence inventory
+### M1 — Freeze the paper cohort and evidence inventory · complete
+
+Completed 2026-10-17: all 15 provisional papers retained after a layout/type review of 257 detected regions (93 table and 164 picture detections), with six original source-page checks, 22 linked panel views and explicit caption/detection issues. [Report and frozen inputs](revamp-pilot-cohort.md). No VLM calls, new vectors, schema migration or runtime data publication occurred. These counts do not establish detection recall or extraction accuracy.
 
 - Inspect the provisional pool's extracted regions and source pages; fill only genuine coverage gaps.
 - Record 12–15 paper/version/PDF hashes, inclusion reasons, region types and known extraction difficulties.
@@ -289,6 +291,6 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-Start **M1 only**: inventory the provisional papers, freeze the 12–15-paper cohort and identify representative regions. Then complete M2/M2a and the three-paper vertical slice (M3–M8) before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
+M1 is complete. **Stop here as requested by the user.** When continuation is requested, complete M2/M2a and the three-paper vertical slice (M3–M8) before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
 
-Implementation has not begun on this branch. The prepared ten-region inputs and previous VLM comparisons are reusable development assets, not completed milestones of this revamp.
+Ingestion/engine implementation has not begun on this branch. A source-inventory utility and frozen M1 metadata have been added. The prepared ten-region inputs and previous VLM comparisons remain reusable development assets, not completed ingestion milestones of this revamp.

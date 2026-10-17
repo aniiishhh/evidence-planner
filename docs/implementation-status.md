@@ -1,6 +1,8 @@
 # Implementation checkpoint
 
-Forward plan, October 17: [project revamp](revamp-plan.md) on `revamp/evidence-ingestion-pilot`, branched from checkpoint `774f188`. The plan covers a 12–15-paper pilot, tables/charts/other figures/text, staged Gemma/Qwen ingestion, aligned mocks, 120 source questions and measured planner choices. **No SQL or new query language is planned.** Existing operators remain in service; revised contracts and grouped/distinct extensions are planned, not implemented. The earlier ten-region development inputs remain available as assets; the new cohort has not yet been selected.
+Revamp M1 is complete: [15-paper cohort report](revamp-pilot-cohort.md). The source inventory is frozen; new ingestion, schema, vectors, mocks and runtime integration have not started. Stopped after M1 at the user's request.
+
+Forward plan, October 17: [project revamp](revamp-plan.md) on `revamp/evidence-ingestion-pilot`, branched from checkpoint `774f188`. The plan covers the selected 15-paper pilot, tables/charts/other figures/text, staged Gemma/Qwen ingestion, aligned mocks, 120 source questions and measured planner choices. **No SQL or new query language is planned.** Existing operators remain in service; revised contracts and grouped/distinct extensions are planned, not implemented. The earlier ten-region development inputs remain available as assets; the new cohort is frozen under `data/revamp/pilot-v1/`.
 
 Updated October 16, 2026. The original research-prototype milestone is preserved; mixed-answering repairs are documented below. Read the [final report](final-report.md), [demo](demo.md) and [replay guide](replay-and-rebuild.md). Database planning is well exercised; source answer quality remains weak and unsupported combinations are explicit.
 
