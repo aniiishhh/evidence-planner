@@ -27,6 +27,7 @@ Keep the working engines, instrumentation, provenance, immutable generations and
 | RocksDB stores structured evidence and indexes; FAISS stores evidence-linked embeddings | Images/PDFs remain files referenced by records. A vector is a search representation, not authoritative numerical data |
 | Preserve useful actual passages as well as rows and series | Captions alone cannot establish methodology, configuration or semantic properties |
 | Accuracy of evidence and database execution comes before synthesis quality | A stronger answer model cannot recover missing or incorrectly attributed source evidence |
+| Some unreadable charts are an acceptable documented limitation | Aim for over 90% correct, usable extraction across the evaluated pilot evidence. Report extraction coverage and correctness separately with explicit denominators; the current sample field checks do not establish this target |
 | Align new mocks with the new schema | Both stores must describe the same fictional evidence; old description-only workloads remain historical |
 | Retire obsolete paths as replacements become usable | Audit dependencies first, build fresh generations, then remove duplicate/default legacy flows; avoid carrying two confusing active applications |
 | Route by eligibility and estimated cost | Curate informative workloads, but never add route quotas, random routing or question-ID-to-plan rules |
