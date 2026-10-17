@@ -1,6 +1,6 @@
 # M2a: dependency audit and migration ledger
 
-Recorded 2026-10-17 on `revamp/evidence-ingestion-pilot`. **Audit complete; no legacy code or data deleted and no runtime switch performed.** The [M2 contracts](revamp-evidence-contracts.md) are isolated design artifacts. Continue according to the [revamp milestones](revamp-plan.md). M3 source/context, M4 table ingestion and M4a hardening are complete; stopped before M5.
+Recorded 2026-10-17 on `revamp/evidence-ingestion-pilot`. **Audit complete; no legacy code or data deleted and no runtime switch performed.** Continue according to the [revamp milestones](revamp-plan.md). M3–M6 now provide isolated source/context, table/figure staging and a published three-paper RocksDB/FAISS generation. **Stopped before M7**. The old audit snapshot remains historical; new publication does not activate the app or retire its callers.
 
 ## What was actually checked
 
@@ -41,7 +41,7 @@ All entries below are **future migration work**, with the retirement milestone s
 | `server.py`, `cli.py`, `web/app.js` | Console entry point and UI explicitly select several endpoints/descriptors | Add one generation-aware dispatcher entry and keep the NL UI. Delete default pilot-descriptor fallbacks and duplicate UI dispatch selection after new integration works | M7/M12; no current API/control deletion |
 | Evaluation/build/demo scripts and tests | Many scripts are external entry points despite no Python callers | New end-to-end evaluator must use the same API/dispatcher as the UI; old mixed scorer becomes historical. Keep meaningful regressions; remove duplicate active runners/controls once replacements pass | M9/M12; update docs/examples together |
 
-At M2 these replacement filenames were reserved responsibility boundaries. M3 implements `revamp/source_adapter.py` and `scripts/build_revamp_sources.py`; M4 adds `revamp/table_extraction.py` and `scripts/ingest_revamp_tables.py` for staged table candidates; M4a adds `revamp/reliable_tables.py` and `scripts/ingest_reliable_tables.py` as the forward table ingestion path. M4 code remains frozen for source validation and replay; the remaining replacement modules are future work. Current legacy callers still require their existing modules.
+At M2 these replacement filenames were reserved responsibility boundaries. M3 implements `revamp/source_adapter.py`; M4/M4a implement `table_extraction.py`/`reliable_tables.py`; M5 implements `figure_extraction.py` (the earlier reserved name was `figure_interpretation.py`). M6 adds `representations.py`, `store.py`, `embeddings.py` and `publication.py`, reusing existing Voyager/FAISS mechanisms without changing their frozen implementation. Exact source-column numerical keys currently live in `revamp/store.py`; broader `numeric_access.py` operators remain future work. The new descriptor is `data/revamp/searchable-pilot-v1/manifest.json`, separate from the future app-active descriptor. Current legacy callers still require their existing modules; no new deletion is justified yet.
 
 ## Data, model and artifact decisions
 

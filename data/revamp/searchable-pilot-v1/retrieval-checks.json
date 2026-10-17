@@ -1,0 +1,418 @@
+{
+  "generation_id": "658114e3fad4e966926ed473c46e7eb1364d5e82239874bafa53d0870f500d53",
+  "query_contract": {
+    "requested_model": "qwen3-embedding-4b",
+    "served_model": "qwen3-embedding-4b",
+    "model_variant": null,
+    "endpoint_sha256": "47e28dfa73888b5de8acabaa609ff0254272fc0aac4290f0a57a6ec4092765ff",
+    "dimension": 2560,
+    "anchor_text_sha256": "461afc8710dc1205571ee0d12000d9d206b0061c3ee2acc62b6f1e4b6f13a1b8",
+    "qualification": "Endpoint/served identity plus repeated numerical anchor checks; the service does not expose a guaranteed weights revision."
+  },
+  "qualification": "Six development source-region retrieval probes plus source-local index lookups; not end-to-end answering or the 26-question QA run. No tuning/removal based on outcomes.",
+  "query_probe_definition_sha256": "df9b6bffefe661fe69c8569ed63ffeec0b64c20f44060635d81b768d25b292d6",
+  "passed_top5": 5,
+  "total": 6,
+  "probes": [
+    {
+      "query": "How does WebVoyager mark interactive webpage elements in screenshots?",
+      "paper": "2401.13919v4",
+      "region": "2401.13919v4-picture-2",
+      "expected_region_top5": true,
+      "first_expected_region_rank_within_20_candidates": 1,
+      "top5_distinct_parents": [
+        {
+          "id": "search:figure:2401.13919v4-picture-2:0",
+          "parent_id": "figure:2401.13919v4-picture-2",
+          "paper_id": "2401.13919v4",
+          "kind": "figure",
+          "score": 0.7731583829583006,
+          "region_ids": [
+            "region:2401.13919v4-picture-2"
+          ]
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/47:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/47:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.7379829420096604,
+          "region_ids": [
+            "region:2401.13919v4-picture-2"
+          ]
+        },
+        {
+          "id": "search:passage:2510.01524v1:paragraph:#/texts/213:chunk-1:0",
+          "parent_id": "passage:2510.01524v1:paragraph:#/texts/213:chunk-1",
+          "paper_id": "2510.01524v1",
+          "kind": "passage",
+          "score": 0.7372607132228582,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/418:chunk-0:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/418:chunk-0",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.734909863759214,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/52:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/52:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.7304871149792824,
+          "region_ids": []
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/011616db698b6291f8580fc3540ce47d800df132a91ec3a32df0e7df6dc959d7.npy",
+      "query_vector_sha256": "b91ee47bd998bf9fcb60ecd3826fd74c87e00104012666f7ba7ab273a71d9b23",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/011616db698b6291f8580fc3540ce47d800df132a91ec3a32df0e7df6dc959d7.json",
+      "query_metadata_sha256": "0a22eadbb3523f753f7b17e4c32cfb04a110dad951321ae5b2f828d0755b0901"
+    },
+    {
+      "query": "How do thought, action and observation connect in WebVoyager's workflow?",
+      "paper": "2401.13919v4",
+      "region": "2401.13919v4-picture-1",
+      "expected_region_top5": true,
+      "first_expected_region_rank_within_20_candidates": 3,
+      "top5_distinct_parents": [
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/250:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/250:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6559255282619153,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/50:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/50:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6343652904445434,
+          "region_ids": [
+            "region:2401.13919v4-picture-7"
+          ]
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/37:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/37:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6322253978225061,
+          "region_ids": [
+            "region:2401.13919v4-picture-1"
+          ]
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/256:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/256:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6303609482683862,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/251:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/251:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6269467030762517,
+          "region_ids": []
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/e34a3783b92bd15f4bb961437f4f2f82c88d62cbe69efd582edfb903d146a661.npy",
+      "query_vector_sha256": "f6906bb0b810aad7c494d32eb11425f9c9508258998fc1568773db3a46a34512",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/e34a3783b92bd15f4bb961437f4f2f82c88d62cbe69efd582edfb903d146a661.json",
+      "query_metadata_sha256": "c160ac93a0841457d99dc4c8fcc51328ee5058ac77ee72698d2458ac5da5867a"
+    },
+    {
+      "query": "What are the four stages of AutoWebWorld's environment and trajectory generation pipeline?",
+      "paper": "2602.14296v1",
+      "region": "2602.14296v1-picture-2",
+      "expected_region_top5": false,
+      "first_expected_region_rank_within_20_candidates": 6,
+      "top5_distinct_parents": [
+        {
+          "id": "search:row:2602.14296v1-table-0:b0:r4:0",
+          "parent_id": "row:2602.14296v1-table-0:b0:r4",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.6860543598634545,
+          "region_ids": [
+            "region:2602.14296v1-table-0"
+          ]
+        },
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/64:chunk-0:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/64:chunk-0",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.6714053313448833,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/172:chunk-0:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/172:chunk-0",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.6674612146382963,
+          "region_ids": [
+            "region:2602.14296v1-table-1"
+          ]
+        },
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/168:chunk-1:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/168:chunk-1",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.6643747044885201,
+          "region_ids": []
+        },
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/157:chunk-0:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/157:chunk-0",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.6570176579745766,
+          "region_ids": []
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/2160213adace606ff40fbfbbb457a7b9fa2c2f0981d0884fb76cf5fb0174127f.npy",
+      "query_vector_sha256": "1af544040cb56b8d51f598d4542f89b5a79c70574d979d7b9eb93ef0554853bd",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/2160213adace606ff40fbfbbb457a7b9fa2c2f0981d0884fb76cf5fb0174127f.json",
+      "query_metadata_sha256": "eba8c36fc608576a854330c2252d8fc2fe601fbde25380ad1fa918dae8260df2"
+    },
+    {
+      "query": "How does WALT discover reusable tools through strategic exploration and construction?",
+      "paper": "2510.01524v1",
+      "region": "2510.01524v1-picture-1",
+      "expected_region_top5": true,
+      "first_expected_region_rank_within_20_candidates": 3,
+      "top5_distinct_parents": [
+        {
+          "id": "search:figure:2510.01524v1-picture-2:0",
+          "parent_id": "figure:2510.01524v1-picture-2",
+          "paper_id": "2510.01524v1",
+          "kind": "figure",
+          "score": 0.7571752424552713,
+          "region_ids": [
+            "region:2510.01524v1-picture-2"
+          ]
+        },
+        {
+          "id": "search:figure:2510.01524v1-picture-0:0",
+          "parent_id": "figure:2510.01524v1-picture-0",
+          "paper_id": "2510.01524v1",
+          "kind": "figure",
+          "score": 0.7294735075694252,
+          "region_ids": [
+            "region:2510.01524v1-picture-0"
+          ]
+        },
+        {
+          "id": "search:figure:2510.01524v1-picture-1:0",
+          "parent_id": "figure:2510.01524v1-picture-1",
+          "paper_id": "2510.01524v1",
+          "kind": "figure",
+          "score": 0.7252785307933467,
+          "region_ids": [
+            "region:2510.01524v1-picture-1"
+          ]
+        },
+        {
+          "id": "search:passage:2510.01524v1:paragraph:#/texts/7:chunk-0:0",
+          "parent_id": "passage:2510.01524v1:paragraph:#/texts/7:chunk-0",
+          "paper_id": "2510.01524v1",
+          "kind": "passage",
+          "score": 0.7196022286992737,
+          "region_ids": [
+            "region:2510.01524v1-picture-0"
+          ]
+        },
+        {
+          "id": "search:passage:2510.01524v1:paragraph:#/texts/13:chunk-0:0",
+          "parent_id": "passage:2510.01524v1:paragraph:#/texts/13:chunk-0",
+          "paper_id": "2510.01524v1",
+          "kind": "passage",
+          "score": 0.710697327744332,
+          "region_ids": []
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/1e81bc031c1e9dc64ae50ebba2250e9b5ee25c13973e942eb5ea942abb46ccf0.npy",
+      "query_vector_sha256": "ac11aff659000cad5d150d2d84c34a898c85a6911d95092b5e6070472ce27dce",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/1e81bc031c1e9dc64ae50ebba2250e9b5ee25c13973e942eb5ea942abb46ccf0.json",
+      "query_metadata_sha256": "ec0c373fdf0557cecc9f30a67652f17c6334b065c4eb45973de3c9c22761595e"
+    },
+    {
+      "query": "What success rates does WebVoyager report for GAIA Level 1 and Level 2?",
+      "paper": "2401.13919v4",
+      "region": "2401.13919v4-picture-5",
+      "expected_region_top5": true,
+      "first_expected_region_rank_within_20_candidates": 1,
+      "top5_distinct_parents": [
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/118:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/118:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.6177234477762515,
+          "region_ids": [
+            "region:2401.13919v4-picture-5"
+          ]
+        },
+        {
+          "id": "search:passage:2401.13919v4:paragraph:#/texts/92:chunk-0:0",
+          "parent_id": "passage:2401.13919v4:paragraph:#/texts/92:chunk-0",
+          "paper_id": "2401.13919v4",
+          "kind": "passage",
+          "score": 0.606238109897806,
+          "region_ids": []
+        },
+        {
+          "id": "search:row:2602.14296v1-table-5:b0:r2:0",
+          "parent_id": "row:2602.14296v1-table-5:b0:r2",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.5879742465748121,
+          "region_ids": [
+            "region:2602.14296v1-table-5"
+          ]
+        },
+        {
+          "id": "search:row:2602.14296v1-table-5:b0:r3:0",
+          "parent_id": "row:2602.14296v1-table-5:b0:r3",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.566839461027969,
+          "region_ids": [
+            "region:2602.14296v1-table-5"
+          ]
+        },
+        {
+          "id": "search:figure:2401.13919v4-picture-5:0",
+          "parent_id": "figure:2401.13919v4-picture-5",
+          "paper_id": "2401.13919v4",
+          "kind": "figure",
+          "score": 0.5633360471469175,
+          "region_ids": [
+            "region:2401.13919v4-picture-5"
+          ]
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/ac7e7bf7b6fb1f019902406c97dcf30a2ddbad7a36cc4e28992287d5c3e69b8b.npy",
+      "query_vector_sha256": "40fea62c88e2603d2f611cd59c21e600dc26e66d429481d24bb7b707449c2c77",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/ac7e7bf7b6fb1f019902406c97dcf30a2ddbad7a36cc4e28992287d5c3e69b8b.json",
+      "query_metadata_sha256": "54f145eccb95f7ab106677dfa0b387366d04333601e86da85ee2db0c5f0571cd"
+    },
+    {
+      "query": "What does AutoWebWorld report about the cost of FSM generation, website generation and task generation?",
+      "paper": "2602.14296v1",
+      "region": "2602.14296v1-table-1",
+      "expected_region_top5": true,
+      "first_expected_region_rank_within_20_candidates": 2,
+      "top5_distinct_parents": [
+        {
+          "id": "search:passage:2602.14296v1:paragraph:#/texts/398:chunk-0:0",
+          "parent_id": "passage:2602.14296v1:paragraph:#/texts/398:chunk-0",
+          "paper_id": "2602.14296v1",
+          "kind": "passage",
+          "score": 0.7378954353047814,
+          "region_ids": [
+            "region:2602.14296v1-table-6"
+          ]
+        },
+        {
+          "id": "search:row:2602.14296v1-table-1:b0:r0:0",
+          "parent_id": "row:2602.14296v1-table-1:b0:r0",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.7261867781794936,
+          "region_ids": [
+            "region:2602.14296v1-table-1"
+          ]
+        },
+        {
+          "id": "search:row:2602.14296v1-table-6:b0:r27:0",
+          "parent_id": "row:2602.14296v1-table-6:b0:r27",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.7254102091144308,
+          "region_ids": [
+            "region:2602.14296v1-table-6"
+          ]
+        },
+        {
+          "id": "search:row:2602.14296v1-table-6:b0:r10:0",
+          "parent_id": "row:2602.14296v1-table-6:b0:r10",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.7235096263425382,
+          "region_ids": [
+            "region:2602.14296v1-table-6"
+          ]
+        },
+        {
+          "id": "search:row:2602.14296v1-table-6:b0:r7:0",
+          "parent_id": "row:2602.14296v1-table-6:b0:r7",
+          "paper_id": "2602.14296v1",
+          "kind": "table_row",
+          "score": 0.7191984144661299,
+          "region_ids": [
+            "region:2602.14296v1-table-6"
+          ]
+        }
+      ],
+      "query_vector_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/b0d3d710592b3ba0c6c7539df10507e4c6297cf06bc0c24f439612c5aefe6b48.npy",
+      "query_vector_sha256": "8e5450840a921b3f41b67a4d51dc87bd35f6e66665150b4b377161f91e0e21e7",
+      "query_metadata_path": "artifacts/revamp-pilot-queries/658114e3fad4e966926ed473/b0d3d710592b3ba0c6c7539df10507e4c6297cf06bc0c24f439612c5aefe6b48.json",
+      "query_metadata_sha256": "76745dd3fe61ee0ae6ab2003f2528b8fe388d8a19a2559c2ae7ef6dd2d68bb92"
+    }
+  ],
+  "numeric_lookups": [
+    {
+      "group_id": "0069d4fd14e646d0cffd5b907b0d5fd88d9686c1035a51bc39fa86ccf8328810",
+      "maximum": {
+        "comparison_verified": false,
+        "configuration_id": "configuration:2401.13919v4-table-0:b0:r2",
+        "id": "measurement:2401.13919v4-table-0:b0:r2:c8",
+        "row_id": "row:2401.13919v4-table-0:b0:r2",
+        "unit": "percent",
+        "value": "73.8"
+      },
+      "source_word_ids": [
+        "2401.13919v4:p7:w36"
+      ]
+    },
+    {
+      "group_id": "016bee2a1a2a65134b9eb06e5f15409785b5c60b476c85a0c42fc872f2a8f290",
+      "maximum": {
+        "comparison_verified": false,
+        "configuration_id": "configuration:2510.01524v1-table-1:b0:r5",
+        "id": "measurement:2510.01524v1-table-1:b0:r5:c1",
+        "row_id": "row:2510.01524v1-table-1:b0:r5",
+        "unit": "percent",
+        "value": "57.0"
+      },
+      "source_word_ids": [
+        "2510.01524v1:p7:w188"
+      ]
+    },
+    {
+      "group_id": "01a9ff93ef82af744f70818b55307fefd6aca343992157f62dafc584e3bb6d4c",
+      "maximum": {
+        "comparison_verified": false,
+        "configuration_id": "configuration:2602.14296v1-table-0:b0:r2",
+        "id": "measurement:2602.14296v1-table-0:b0:r2:c6",
+        "row_id": "row:2602.14296v1-table-0:b0:r2",
+        "unit": "USD",
+        "value": "1.00"
+      },
+      "source_word_ids": [
+        "2602.14296v1:p6:w65"
+      ]
+    }
+  ]
+}
