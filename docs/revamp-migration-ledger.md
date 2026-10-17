@@ -1,6 +1,6 @@
 # M2a: dependency audit and migration ledger
 
-Recorded 2026-10-17 on `revamp/evidence-ingestion-pilot`. **Audit complete; no legacy code or data deleted and no runtime switch performed.** The [M2 contracts](revamp-evidence-contracts.md) are isolated design artifacts. Continue according to the [revamp milestones](revamp-plan.md), starting M3 only when requested.
+Recorded 2026-10-17 on `revamp/evidence-ingestion-pilot`. **Audit complete; no legacy code or data deleted and no runtime switch performed.** The [M2 contracts](revamp-evidence-contracts.md) are isolated design artifacts. Continue according to the [revamp milestones](revamp-plan.md), M3 source/context assembly is now complete; continue with M4 only when requested.
 
 ## What was actually checked
 
@@ -41,7 +41,7 @@ All entries below are **future migration work**, with the retirement milestone s
 | `server.py`, `cli.py`, `web/app.js` | Console entry point and UI explicitly select several endpoints/descriptors | Add one generation-aware dispatcher entry and keep the NL UI. Delete default pilot-descriptor fallbacks and duplicate UI dispatch selection after new integration works | M7/M12; no current API/control deletion |
 | Evaluation/build/demo scripts and tests | Many scripts are external entry points despite no Python callers | New end-to-end evaluator must use the same API/dispatcher as the UI; old mixed scorer becomes historical. Keep meaningful regressions; remove duplicate active runners/controls once replacements pass | M9/M12; update docs/examples together |
 
-The replacement filenames are reserved responsibility boundaries, **not modules already implemented**. The only new source package at M2 is `revamp/contracts.py` and its initializer.
+At M2 these replacement filenames were reserved responsibility boundaries. M3 now implements `revamp/source_adapter.py` and `scripts/build_revamp_sources.py` in isolation; the remaining replacement modules are future work. Current legacy callers still require their existing modules.
 
 ## Data, model and artifact decisions
 
@@ -98,4 +98,4 @@ Baseline source can be restored from `finish/mixed-evidence-answering` checkpoin
 
 The snapshot supplies actual callers and protected-file bindings; the ledger identifies the replacement and safe milestone for each component. **No whole module is presently classified as safe to delete**, because apparent duplicates still have runtime, test or historical callers. The concrete removal targets are obsolete default fallback/dispatch blocks, old chunk/unit representations, answerer-bypass evaluation and stale generation activation—not useful database algorithms wholesale.
 
-Future deletion must include dependency/reference checks and equivalent current regression coverage. Do not remove a failing test just to make the new implementation pass. No new database, embedding, cost fit, model call, legacy deletion or UI change occurred here. **M2a complete; stop before M3.**
+Future deletion must include dependency/reference checks and equivalent current regression coverage. Do not remove a failing test just to make the new implementation pass. No new database, embedding, cost fit, model call, legacy deletion or UI change occurred here. **M2a audit remains historical; M3 is now complete and stopped before M4.** No legacy module is newly safe to remove just because an isolated adapter exists.

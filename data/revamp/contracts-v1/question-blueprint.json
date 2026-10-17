@@ -1,66 +1,42 @@
 {
-  "protocol": "revamp-question-blueprint-v1",
+  "protocol": "revamp-question-blueprint-v2",
   "status": "26_development_drafts_no_confirmation_predictions",
-  "target_questions": 120,
-  "development_target": 80,
-  "confirmation_target": 40,
   "development_drafts": 26,
   "families": [
     {
       "family": "lookup",
-      "target": 16,
-      "development": 11,
-      "confirmation": 5
+      "development_drafts": 3
     },
     {
       "family": "filter_topk",
-      "target": 16,
-      "development": 11,
-      "confirmation": 5
+      "development_drafts": 3
     },
     {
       "family": "group_aggregate_distinct",
-      "target": 20,
-      "development": 13,
-      "confirmation": 7
+      "development_drafts": 4
     },
     {
       "family": "arithmetic",
-      "target": 16,
-      "development": 11,
-      "confirmation": 5
+      "development_drafts": 3
     },
     {
       "family": "charts",
-      "target": 12,
-      "development": 8,
-      "confirmation": 4
+      "development_drafts": 3
     },
     {
       "family": "semantic_figures",
-      "target": 12,
-      "development": 8,
-      "confirmation": 4
+      "development_drafts": 4
     },
     {
       "family": "hybrid",
-      "target": 16,
-      "development": 10,
-      "confirmation": 6
+      "development_drafts": 3
     },
     {
       "family": "missing_conflict",
-      "target": 12,
-      "development": 8,
-      "confirmation": 4
+      "development_drafts": 3
     }
   ],
-  "evaluation_policy": "Only public question text enters NL interpretation. IDs are logging only. Scoring sources, categories, operation blueprints and references are never provided to inference/planning. These 26 drafts are development, not held-out gold. Freeze the 40 fresh confirmation wordings and source/answer references before confirmation-specific tuning or prediction in M9; overlapping/paraphrased evidence stays in one split where feasible. Prior paper exposure remains disclosed.",
-  "difficulty_targets": {
-    "easy": 40,
-    "medium": 50,
-    "hard": 30
-  },
+  "evaluation_policy": "Only public question text enters NL interpretation. IDs are logging only. Scoring sources, categories, operation blueprints and references are never provided to inference/planning. These 26 drafts are development, not held-out gold. Freeze any later confirmation wordings and source/answer references before confirmation-specific tuning or prediction; overlapping/paraphrased evidence stays in one split where feasible. Prior paper exposure remains disclosed.",
   "acceptance_targets": {
     "printed_target_recovery": ".95",
     "target_attribution": ".90",
@@ -68,5 +44,14 @@
     "planner_fraction_within_20_percent_fastest_total": ".80"
   },
   "chart_tolerance_policy": "Predeclare tolerance per chart target before predictions, in original axis units; distinguish printed labels from visual estimates. Do not set tolerance using model error.",
-  "current_status": "Question wording/source/operation drafts only; no graded answers, planner distribution or model accuracy measured."
+  "current_status": "Question wording/source/operation drafts only; no graded answers, planner distribution or model accuracy measured.",
+  "fixed_question_target": null,
+  "pilot_starting_questions": 26,
+  "difficulty_drafts": {
+    "easy": 7,
+    "hard": 6,
+    "medium": 13
+  },
+  "question_policy": "User decision: keep the existing 26 drafts for the 15-paper pilot. Add a few only for specific evidence/operation coverage gaps; no fixed quota or 80/40 split. Discuss evaluation of the full 100-paper collection later.",
+  "revision_of": "2fa2d7f: original assistant-chosen 120/80/40 quota superseded by user direction at M3; no question wording changed."
 }

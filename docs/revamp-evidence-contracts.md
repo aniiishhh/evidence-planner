@@ -1,6 +1,6 @@
 # M2: evidence records and question blueprint
 
-Recorded 2026-10-17. **M2 complete; M3 has not started.** This defines and validates the proposed design. It does not parse papers again, build indexes, activate a new query engine or publish model-generated evidence.
+Recorded 2026-10-17. **M2 complete; M3 source/context adapter now complete separately.** This defines and validates the proposed design. It does not parse papers again, build indexes, activate a new query engine or publish model-generated evidence.
 
 Read the [revamp plan](revamp-plan.md), [selected cohort](revamp-pilot-cohort.md) and [migration ledger](revamp-migration-ledger.md) together. Scope remains 15 pilot papers, with WebVoyager, AutoWebWorld and WALT as the first implementation slice. No new query language or SQL frontend.
 
@@ -75,7 +75,7 @@ Do not seed pilot indexes from these design fixtures or scoring blueprints. M3â€
 
 ## Question blueprint and input separation
 
-The target remains **120 questions: 80 development + 40 confirmation**, spanning lookup, filtering/ranking, grouping/aggregation/distinct, arithmetic, charts, method/figure interpretation, hybrid evidence and missing/conflicting/incompatible requests. Difficulty targets are 40 easy, 50 medium and 30 hard; counts are coverage targets, not permission to manufacture unanswerable source facts.
+The pilot starts with the **26 existing development drafts**: 7 easy, 13 medium, 6 hard, across all eight families and all 15 papers. Add only for concrete coverage gaps. The user superseded the assistant-chosen 120-question quota and 80/40 split; no fixed total is required. Discuss the full 100-paper evaluation later. The blueprint/manifest revision records this change; original M2 remains at Git checkpoint `2fa2d7f`.
 
 There are **26 natural-language development drafts now**, covering every family and all 15 papers. They include SUM, grouped mean plus counts, counting missing entries, DISTINCT sizes, percentage-point differences, chart exceptions, diagram relationships and broad semantic search. Paired multi-metric questions have separate numerical subqueries so success rates and steps cannot be merged. Source-region mappings, required checks and operation blueprints live only under `scoring/`; public inputs contain question text, a logging ID and the development label. IDs must not select a route.
 
@@ -88,14 +88,14 @@ Examples include:
 
 The typed `QuerySpec` is an **operation blueprint**, not a public language, completed resolver or executor. It makes population, metric/unit, filters, grouping, arithmetic operands, semantic requirements, approximation and completeness explicit. It rejects an exhaustive numerical answer over a semantic shortlist and several silently ignored operation fields. M7 will resolve real entity IDs, compile predicates/subqueries and enforce physical eligibility; those are not implemented here.
 
-Numerical/semantic answer references for these drafts are **pending M9**; source/operation blueprints are not gold answers. Source-first questions remain even if ingestion misses their evidence. The **40 confirmation wordings/references are not yet created or frozen**. Reserve their slots now; author and hash them before confirmation-specific tuning/prediction in M9, keeping paraphrases/shared evidence in one split where possible. All pilot papers have prior project exposure; later confirmation is not an independent unseen-paper benchmark.
+Numerical/semantic answer references for these drafts are **pending M9**; source/operation blueprints are not gold answers. Source-first questions remain even if ingestion misses their evidence. No separate confirmation set is currently authored or reserved. If fresh confirmation questions are later useful, hash their wording and source/answer references before tuning/prediction, keeping paraphrases/shared evidence in one split where possible. All pilot papers have prior project exposure; later confirmation is not an independent unseen-paper benchmark.
 
 Initial scoped targets are frozen in the blueprint: 95% annotated printed-target recovery, 90% target attribution, 85% requested-evidence recovery and 80% of evaluable planner choices within 20% of the fastest eligible total local path. Actual annotated targets, per-chart tolerances and timer-floor treatment must be fixed before prediction. These are goals, not measured outcomes. Preserve failures and disclose subsequent tuning.
 
 ## Verification and stop
 
-Run `.venv/bin/python scripts/validate_revamp_design.py` and the contract tests. Validation checks schema snapshots, source hashes/literal references, three JSON round trips, cohort references, public/scoring separation and 120/80/40 allocations. Negative tests cover missing/float values, wrong normalization, dangling ownership, merged-cell promotion, wrong chart axes, unknown comparison controls, unsupported completeness, absent assertion subjects and invalid query populations/operands.
+Run `.venv/bin/python scripts/validate_revamp_design.py` and the contract tests. Validation checks schema snapshots, source hashes/literal references, three JSON round trips, cohort references, public/scoring separation and actual draft family/difficulty counts against the revised coverage policy. Negative tests cover missing/float values, wrong normalization, dangling ownership, merged-cell promotion, wrong chart axes, unknown comparison controls, unsupported completeness, absent assertion subjects and invalid query populations/operands.
 
 Checkpoint verification: **179 tests passed**, including 21 new contract cases; Ruff passed. Design/schema/source validation and unchanged baseline runtime activation also pass. These are code/source-binding checks, not new extraction, relevance or answer-accuracy measurements.
 
-No blocking user decision remains. **Stop after M2/M2a.** M3 begins only after the user asks to continue.
+M2 verification above is historical. M3 results and the current stop point are recorded in the [revamp plan](revamp-plan.md#m3--build-the-sourcecontext-adapter-on-three-papers--complete).

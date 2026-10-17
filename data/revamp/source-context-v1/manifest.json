@@ -1,0 +1,93 @@
+{
+  "protocol": "evidence-source-context-v1",
+  "status": "M3_complete_M4_not_started",
+  "generation_id": "9dbce1cacfef73f33efa37aa51d287cb415501a24f892f7ee9d07a188d7eaf1e",
+  "bindings": {
+    "data/revamp/pilot-v1/manifest.json": "05530cfde001a1228216229ad5dd473b4ecbd37fbda7c79058ec7adccf0d230f",
+    "src/evidence_planner/revamp/source_adapter.py": "4abb1a94f3114778a90c21b47f2a8ae38ea73748e9e5d7e53f5b0d15b74c95c3",
+    "scripts/build_revamp_sources.py": "90a2dff8411d61baedfe84cfb6e7d2d7a61addf7b575106e40ab2a552eeec747"
+  },
+  "packs": [
+    {
+      "paper_id": "2401.13919v4",
+      "name": "WebVoyager",
+      "path": "data/revamp/generations/source-context-9dbce1cacfef73f3/2401.13919v4.json",
+      "sha256": "0685428ac22a4dd8b1616eccfd935c7bad285b3956fd71b5187feae1e3a02643",
+      "summary": {
+        "regions": 33,
+        "tables": 4,
+        "pictures": 29,
+        "raw_text_items": 457,
+        "passages": 159,
+        "pdf_words": 11182,
+        "panel_views": 0,
+        "exclusions": {
+          "footnote": 10,
+          "furniture": 1,
+          "heading": 27,
+          "references": 52,
+          "region_internal": 213
+        },
+        "regions_without_captions": 7,
+        "overlap_pairs": 0,
+        "unresolved_mentions": 10,
+        "inference_calls": 0
+      }
+    },
+    {
+      "paper_id": "2602.14296v1",
+      "name": "AutoWebWorld",
+      "path": "data/revamp/generations/source-context-9dbce1cacfef73f3/2602.14296v1.json",
+      "sha256": "4b6617ee208804205d6a909a637bfb89b0e08b4fc40b7a75e727785e29251b21",
+      "summary": {
+        "regions": 15,
+        "tables": 7,
+        "pictures": 8,
+        "raw_text_items": 443,
+        "passages": 153,
+        "pdf_words": 12670,
+        "panel_views": 0,
+        "exclusions": {
+          "empty": 12,
+          "footnote": 1,
+          "furniture": 53,
+          "heading": 48,
+          "references": 40,
+          "region_internal": 159
+        },
+        "regions_without_captions": 1,
+        "overlap_pairs": 0,
+        "unresolved_mentions": 0,
+        "inference_calls": 0
+      }
+    },
+    {
+      "paper_id": "2510.01524v1",
+      "name": "WALT",
+      "path": "data/revamp/generations/source-context-9dbce1cacfef73f3/2510.01524v1.json",
+      "sha256": "64ab8a4458ebd1b1032ff65a99f362bb64e0b581569ad5bafaca9be491c7618b",
+      "summary": {
+        "regions": 11,
+        "tables": 3,
+        "pictures": 8,
+        "raw_text_items": 218,
+        "passages": 83,
+        "pdf_words": 8362,
+        "panel_views": 2,
+        "exclusions": {
+          "empty": 3,
+          "furniture": 35,
+          "heading": 21,
+          "references": 41,
+          "region_internal": 44
+        },
+        "regions_without_captions": 1,
+        "overlap_pairs": 1,
+        "unresolved_mentions": 7,
+        "inference_calls": 0
+      }
+    }
+  ],
+  "qualification": "Source/context candidates only. No VLM interpretation, numerical acceptance, embeddings, database publication or new QA accuracy measurement. Nearby/label context links are candidates; absence of a detected region is not proof of absence in the PDF.",
+  "question_policy": "Keep the 26 pilot development drafts; add only for concrete coverage gaps. No fixed expansion count. Broader 100-paper evaluation deferred."
+}

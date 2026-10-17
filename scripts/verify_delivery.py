@@ -43,7 +43,10 @@ def files(root):
     manifest=json.loads(Path('data/corpus/manifest.json').read_text())
     add('data/corpus/manifest.json')
     for path in Path('data/revamp').rglob('*.json'):
-        add(path)
+        # Candidate generations are immutable derived artifacts, verified by
+        # their own tracked descriptors rather than sweeping every old build.
+        if 'generations' not in path.relative_to('data/revamp').parts:
+            add(path)
     for p in manifest['papers']:
         add(p['pdf_path'])
         if file_sha(p['pdf_path'])!=p['sha256']:

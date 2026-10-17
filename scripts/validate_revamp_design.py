@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+from collections import Counter
 from pathlib import Path
 
 from evidence_planner.revamp.contracts import EvidenceBundle, QuerySpec
@@ -65,12 +66,13 @@ def main():
     blueprint = read(BASE / "question-blueprint.json")
     public = read(BASE / "questions-development.json")
     private = read(BASE / "scoring/development-blueprints.json")
-    assert len(public) == len(private) == blueprint["development_drafts"] == 26
+    assert len(public) == len(private) == blueprint["development_drafts"]
+    assert blueprint["fixed_question_target"] is None
     assert len({q["id"] for q in public}) == len(public)
     assert {q["id"] for q in public} == {q["id"] for q in private}
     assert all(set(q) == {"id", "question", "split"} and q["split"] == "development" for q in public)
-    for field, total in (("target", 120), ("development", 80), ("confirmation", 40)):
-        assert sum(f[field] for f in blueprint["families"]) == total
+    assert {f["family"]: f["development_drafts"] for f in blueprint["families"]} == dict(Counter(q["family"] for q in private))
+    assert blueprint["difficulty_drafts"] == dict(Counter(q["difficulty"] for q in private))
     cohort = read("data/revamp/pilot-v1/manifest.json")
     paper_ids = {p["paper_id"] for p in cohort["papers"]}
     regions = {r["id"]: r for r in read(cohort["inventory_path"])["regions"]}
@@ -88,11 +90,12 @@ def main():
         "data/revamp/pilot-v1/manifest.json",
     )]
     report = {
-        "protocol": "revamp-design-checkpoint-v1", "status": "M2_M2a_complete_M3_not_started",
+        "protocol": "revamp-design-checkpoint-v2", "status": "M2_design_current_question_policy_revised_at_M3",
+        "revision_of": "2fa2d7f:data/revamp/contracts-v1/manifest.json; original M2 checkpoint retained in Git",
         "qualification": "Data contracts and schema examples only; no new extraction, inference, vectors, query execution or database generation. Source literal checks do not establish general semantic correctness.",
         "cases": cases, "development_question_drafts": len(public),
         "confirmation_questions_frozen": 0,
-        "confirmation_policy": "40 reserved slots; freeze actual source-supported questions/references before confirmation-specific tuning/prediction in M9.",
+        "confirmation_policy": "No fixed quota. Current 26 drafts are development; add only for concrete coverage gaps. Freeze any later confirmation questions/references before tuning/prediction; discuss 100-paper expansion later.",
         "files": {str(p): sha(p) for p in paths},
     }
     if args.write_manifest:

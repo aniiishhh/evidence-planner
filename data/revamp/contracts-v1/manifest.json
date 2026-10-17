@@ -1,6 +1,7 @@
 {
-  "protocol": "revamp-design-checkpoint-v1",
-  "status": "M2_M2a_complete_M3_not_started",
+  "protocol": "revamp-design-checkpoint-v2",
+  "status": "M2_design_current_question_policy_revised_at_M3",
+  "revision_of": "2fa2d7f:data/revamp/contracts-v1/manifest.json; original M2 checkpoint retained in Git",
   "qualification": "Data contracts and schema examples only; no new extraction, inference, vectors, query execution or database generation. Source literal checks do not establish general semantic correctness.",
   "cases": [
     {
@@ -33,7 +34,7 @@
   ],
   "development_question_drafts": 26,
   "confirmation_questions_frozen": 0,
-  "confirmation_policy": "40 reserved slots; freeze actual source-supported questions/references before confirmation-specific tuning/prediction in M9.",
+  "confirmation_policy": "No fixed quota. Current 26 drafts are development; add only for concrete coverage gaps. Freeze any later confirmation questions/references before tuning/prediction; discuss 100-paper expansion later.",
   "files": {
     "data/revamp/contracts-v1/dependency-audit.json": "1bdec159a9e4b0355a043b9f2d12eb867d7c320cfe6de1c88f2458d37146e09b",
     "data/revamp/contracts-v1/evidence.schema.json": "0bc7ec66a7276c81813ae7c2cee18d3bebd4bd583e30c3f23bf2a85b40ac9aec",
@@ -41,11 +42,11 @@
     "data/revamp/contracts-v1/fixtures/2510.01524v1.json": "f8d1ebaf67415ec33401adfa9a9d9077f1cb1d231c46ec65d1a41a62d973a76e",
     "data/revamp/contracts-v1/fixtures/2602.14296v1.json": "3ca89c3c1108543e81b48b8b5e7a1c8bc2c2f8e2888f931592b44fabab4e1b8d",
     "data/revamp/contracts-v1/query.schema.json": "6ace9f60719319f48d8467d187dc612981204701c24dc100e2b420dcc7426458",
-    "data/revamp/contracts-v1/question-blueprint.json": "4aa351eeb3418cfcf5a9aa629b70b5a5513251aa05994151bb5d0b372315cb58",
+    "data/revamp/contracts-v1/question-blueprint.json": "2302632f74935aa7f2afc6a28ce486f7ca29ff1e8efa73f37392f98acfd515ad",
     "data/revamp/contracts-v1/questions-development.json": "3bb24eb0a8adb10daf197a1c07d34e589558b74d0376060f55f223928d4c5dfc",
     "data/revamp/contracts-v1/scoring/development-blueprints.json": "0f2004dcc84df9d87ab27ab437c74416862fd639e73fa5e4bc8beba310db5f64",
     "src/evidence_planner/revamp/contracts.py": "3a5623087acfab3b26569c9ce54f2c77cf6e478e4c58645e02a8a5bbeb950714",
-    "scripts/validate_revamp_design.py": "f746bda3aa2c4e7d80f2b0e09960b1f8463adcd3aa46566591b14bbee674453b",
+    "scripts/validate_revamp_design.py": "7bf8f846896cdbd6373c356f0eed3721b8a3d43808b353fbf4e2964ac6bfd069",
     "scripts/audit_revamp_dependencies.py": "9f040e0cbda4c05466d9c08ee6326346d566d90baf346b8fb286a766a1b625e2",
     "tests/test_revamp_contracts.py": "cdd400ccacab1ef562cd204c5085969b8cdd51ce059e1c353f61570ed428d84f",
     "data/revamp/pilot-v1/manifest.json": "05530cfde001a1228216229ad5dd473b4ecbd37fbda7c79058ec7adccf0d230f"

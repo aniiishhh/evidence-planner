@@ -6,9 +6,9 @@ Start with the current documents below. Older planning notes are grouped under `
 
 | Document | Purpose |
 | --- | --- |
-| [Revamp plan](revamp-plan.md) | Current forward plan: 12–15-paper pilot, staged VLM ingestion, tables/charts/figures/text, new mocks, 120 questions and cost-based planner demonstrations; no new query language |
+| [Revamp plan](revamp-plan.md) | Current forward plan: 12–15-paper pilot, staged VLM ingestion, tables/charts/figures/text, new mocks, 26 starting pilot questions and cost-based planner demonstrations; no new query language |
 | [Pilot cohort: M1 complete](revamp-pilot-cohort.md) | Frozen 15-paper selection, region inventory, representative source anchors and known layout/caption problems |
-| [M2 evidence contracts](revamp-evidence-contracts.md) | Executable design schema, three source-bound examples, numerical/coverage semantics and 26 development question drafts; ingestion has not started |
+| [M2 evidence contracts](revamp-evidence-contracts.md) | Executable design schema, three source-bound examples, numerical/coverage semantics and 26 development question drafts; M3 source/context packs now exist separately |
 | [M2a migration ledger](revamp-migration-ledger.md) | Audited dependencies and protected model bindings; keep/replace/archive decisions, new generation layout and rollback/cutover sequence |
 | [Earlier ingestion revision](evidence-ingestion-revision.md) | Precursor rationale and prepared ten-region inputs; the revamp plan supersedes its sequence and optional SQL proposal |
 | [Agent handoff](AGENT_HANDOFF.md) | Proposal references, user guidance, decisions, failed approaches, status, code map and continuation priorities |

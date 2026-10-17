@@ -1,1 +1,1 @@
-"""Isolated revamp design contracts; not connected to runtime ingestion or queries."""
+"""Isolated revamp contracts/source ingestion; not connected to active stores or queries."""

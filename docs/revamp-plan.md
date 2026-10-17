@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1, M2 and M2a complete. Stopped before M3.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). New ingestion and engine integration have not started.
+Date: 2026-10-17. Status: **M1–M3 complete. Stopped before M4.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter is built; VLM interpretation and engine integration have not started.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -119,7 +119,7 @@ Completed 2026-10-17: all 15 provisional papers retained after a layout/type rev
 
 ### M2 — Define records and the question blueprint · complete
 
-Completed 2026-10-17: isolated executable `evidence-v3-design1` contracts and JSON schemas, three source-bound round-trip examples, 26 development question drafts and scoring-only source/operation mappings. The 120-question allocation remains 80 development/40 confirmation; the actual 40 confirmation wordings and answer references are not frozen yet and must be frozen before confirmation-specific tuning/prediction in M9. [Contract decisions and limitations](revamp-evidence-contracts.md). No new evidence ingestion or runtime data publication occurred.
+Completed 2026-10-17: isolated executable `evidence-v3-design1` contracts and JSON schemas, three source-bound round-trip examples, 26 development question drafts and scoring-only source/operation mappings. The original assistant-chosen 120/80/40 allocation was superseded by the user: keep the 26 drafts for the 15-paper pilot and add only for concrete coverage gaps. Full 100-paper evaluation is deferred. [Contract decisions and limitations](revamp-evidence-contracts.md). No new evidence ingestion or runtime data publication occurred.
 
 - Specify versioned region, table/row/cell, chart/panel/axis/series/point, passage, configuration, measurement and coverage contracts.
 - Define nulls, units, exact/approximate values, duplicate identity, comparison compatibility and source anchors before writing indexes.
@@ -137,7 +137,22 @@ Completed 2026-10-17: static import/caller audit of 157 Python files, manual API
 
 **Done when:** implementation has a concrete migration ledger and no component is deleted merely because its name or old result looks obsolete. This is a small inventory step, not a full rewrite or another broad evaluation.
 
-### M3 — Build the source/context adapter on three papers
+### M3 — Build the source/context adapter on three papers · complete
+
+Completed 2026-10-17: `revamp/source_adapter.py` builds isolated, immutable `evidence-source-context-v1` candidates from pinned sources. [Saved descriptor](../data/revamp/source-context-v1/manifest.json); generated packs stay under ignored `data/revamp/generations/`. No model calls, new indexes, accepted measurements or runtime switch.
+
+| Paper | Detected regions (tables/pictures) | Passage chunks | Original PDF words |
+| --- | ---: | ---: | ---: |
+| WebVoyager | 33 (4/29) | 159 | 11,182 |
+| AutoWebWorld | 15 (7/8) | 153 | 12,670 |
+| WALT | 11 (3/8) | 83 | 8,362 |
+| **Total** | **59 (14/45)** | **395** | **32,214** |
+
+All 1,118 raw text elements, raw table grids, captions, hashes and PDF coordinates are retained. Traversal respects groups and region ownership; chunks preserve paragraph character spans, section ancestry and word links. Budget is a deterministic UTF-8/lexical estimate (384 units, at most 48 overlap), **not an exact model-token count**. References/page furniture/region-internal labels stay out of default prose retrieval; appendix prose resumes after References. Two WALT panel views retain parent context without claiming panel attribution.
+
+Context links distinguish explicit captions/footnotes, label-reference candidates and bounded spatial candidates. WALT's overlapping table/composite-figure detections are linked; the missing composite caption is available as an explicitly ambiguous overlap candidate. Nine detections lack their own caption links (including logos/screenshots); 17 mention associations remain unresolved or parent-only/ambiguous. These are retained source limitations, not extraction accuracy results. No unsupported caption/panel identity is silently filled in. Sample checks covered the evaluator/backbone table, AutoWebWorld's log/dual-axis figure context and WALT's unresolved merged-cell text.
+
+Build: `.venv/bin/python scripts/build_revamp_sources.py`. Check saved packs: `.venv/bin/python scripts/build_revamp_sources.py --check`. Focused verification: 28 contract/adapter tests pass, including 7 adapter cases; Ruff passes. Source-pack checks verify hashes, literal raw grids/text, chunk coverage and source links. Original M2 remains in Git; the current M2 manifest is explicitly revised for the user's 26-question policy. The historical dependency audit was not rerun. No legacy module is ready for deletion solely because this isolated adapter exists.
 
 - Reuse Docling output and PDF coordinates; preserve original grids, words, captions, crops and hashes.
 - Link captions, nearby explanatory text, footnotes and referring passages without mixing unrelated panels or tables.
@@ -195,8 +210,8 @@ Completed 2026-10-17: static import/caller audit of 157 Python files, manual API
 ### M9 — Expand ingestion to the full pilot and finish QA
 
 - Process the remaining selected papers using the working staged pipeline; retry only unresolved regions and record calls, time and coverage.
-- Build **120 source-grounded questions** across the pilot using the distribution below, with evidence/conditions/expected operations and structured scoring references.
-- Use 80 development and 40 fresh confirmation questions. Mark paraphrases and shared evidence; keep them in the same split where possible. Previously inspected questions remain regressions.
+- Finish source-supported answers and scoring references for the existing **26 pilot questions**. Add a few questions only for demonstrated evidence/operation gaps; no fixed expansion quota.
+- These 26 questions are development material. If adding fresh confirmation cases, freeze wording/references before tuning/prediction and disclose prior exposure. Keep related paraphrases/evidence in the same split where possible. Discuss 100-paper evaluation separately.
 - Check relevant-evidence retrieval, operation execution and final answers separately; use source checks and deterministic arithmetic, with convenient optional human review of disagreements.
 
 **Done when:** all questions have source-supported answers or explicit ambiguity/unanswerability, and all failures are reported. Freeze references before evaluating; do not remove questions because a route/model fails.
@@ -231,19 +246,19 @@ Completed 2026-10-17: static import/caller audit of 157 Python files, manual API
 
 ## Question collection
 
-Use these as **primary-operation targets**, with separate difficulty and evidence-type tags. Several questions may share an operation but use different papers, conditions and evidence combinations.
+The **26 existing development drafts** cover all 15 papers and all eight families below (7 easy, 13 medium, 6 hard). Keep them as the pilot starting set; add only for concrete gaps discovered during ingestion/execution. The former 120 target was an assistant choice, not a user requirement. No fixed total or split is planned for the later 100-paper collection.
 
-| Primary family | Target | Example shape |
+| Primary family | Current drafts | Example shape |
 | --- | ---: | --- |
-| Source lookup and attribution | 16 | What is this method's reported score under the stated evaluation? |
-| Filtering, ranking and thresholds | 16 | Which configurations exceed a threshold within this experiment? |
-| Aggregation, grouping and distinct | 20 | What is the mean score by backbone under comparable conditions, and how many results contribute? |
-| Arithmetic and paired comparisons | 16 | How much did adding this component change the score? |
-| Chart interpretation | 12 | Which categories worsen despite a better overall average? |
-| Semantic passages/diagrams/qualitative evidence | 12 | How are planning and execution connected in this architecture? |
-| Hybrid evidence and numerical operations | 16 | Among configurations supported as using reusable skills, which has the best comparable score? |
-| Missing, ambiguous, conflicting or incompatible evidence | 12 | Can these two reported numbers actually be compared? |
-| **Total** | **120** | Mix direct, multistep and challenging questions |
+| Source lookup and attribution | 3 | What is this method's reported score under the stated evaluation? |
+| Filtering, ranking and thresholds | 3 | Which configurations exceed a threshold within this experiment? |
+| Aggregation, grouping and distinct | 4 | What is the mean score by backbone under comparable conditions, and how many results contribute? |
+| Arithmetic and paired comparisons | 3 | How much did adding this component change the score? |
+| Chart interpretation | 3 | Which categories worsen despite a better overall average? |
+| Semantic passages/diagrams/qualitative evidence | 4 | How are planning and execution connected in this architecture? |
+| Hybrid evidence and numerical operations | 3 | Among configurations supported as using reusable skills, which has the best comparable score? |
+| Missing, ambiguous, conflicting or incompatible evidence | 3 | Can these two reported numbers actually be compared? |
+| **Total** | **26** | Mix direct, multistep and challenging questions |
 
 Questions should sound natural, without requiring table numbers, extraction IDs or exact figure references. Explicit source references remain optional. Difficulty should come from useful reasoning, evidence linking and operations—not obscure wording. An answer may correctly explain that a requested comparison is unsupported.
 
@@ -263,7 +278,7 @@ Reuse existing P01–P12 implementations behind these five understandable famili
 
 For comparisons, alternatives must answer the same question over the same eligible population. A semantic top-k shortlist cannot replace an exhaustive maximum. ANN needs an explicit approximation contract; use exact access for the initial correctness baseline. A figure-description question should not be forced through a numerical route for variety.
 
-The 120 real questions measure source usefulness; a separate reproducible scale workload varies selectivity, scope, group size and semantic/numerical correlation on mocks. Label curated crossovers openly. A very small real corpus may favor a scan, and a strong fixed route may legitimately dominate one query family. Report that result along with the diverse cases.
+The real-paper questions measure source usefulness; a separate reproducible scale workload varies selectivity, scope, group size and semantic/numerical correlation on mocks. Label curated crossovers openly. A very small real corpus may favor a scan, and a strong fixed route may legitimately dominate one query family. Report that result along with the diverse cases.
 
 ## Evidence contracts that must survive the revamp
 
@@ -295,6 +310,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-M1/M2/M2a are complete. **Stop here as requested by the user.** When continuation is requested, start M3: the three-paper source/context adapter. Continue the vertical slice through M8 before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
-
-Ingestion/engine implementation has not begun on this branch. M1 inventory, M2 design contracts/examples/blueprints and M2a dependency/migration artifacts have been added. The prepared ten-region inputs and previous VLM comparisons remain reusable development assets, not completed ingestion milestones of this revamp.
+M1–M3 are complete. **Stopped before M4 as requested.** The next authorized continuation should recover table structure/measurements with the Qwen candidate on the three-paper slice. Charts/other figures follow in M5; new stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.
