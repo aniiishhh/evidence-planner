@@ -1,6 +1,6 @@
 # M2: evidence records and question blueprint
 
-Recorded 2026-10-17. **M2 complete; M3 source/context adapter now complete separately.** This defines and validates the proposed design. It does not parse papers again, build indexes, activate a new query engine or publish model-generated evidence.
+Recorded 2026-10-17. **M2 complete; M3 source/context and M4 table ingestion now implemented separately.** This defines and validates the proposed design. It does not parse papers again, build indexes, activate a new query engine or publish model-generated evidence.
 
 Read the [revamp plan](revamp-plan.md), [selected cohort](revamp-pilot-cohort.md) and [migration ledger](revamp-migration-ledger.md) together. Scope remains 15 pilot papers, with WebVoyager, AutoWebWorld and WALT as the first implementation slice. No new query language or SQL frontend.
 
@@ -98,4 +98,4 @@ Run `.venv/bin/python scripts/validate_revamp_design.py` and the contract tests.
 
 Checkpoint verification: **179 tests passed**, including 21 new contract cases; Ruff passed. Design/schema/source validation and unchanged baseline runtime activation also pass. These are code/source-binding checks, not new extraction, relevance or answer-accuracy measurements.
 
-M2 verification above is historical. M3 results and the current stop point are recorded in the [revamp plan](revamp-plan.md#m3--build-the-sourcecontext-adapter-on-three-papers--complete).
+M2 verification above is historical. M3/M4 results and the current stop point are recorded in the [revamp plan](revamp-plan.md). M4 reuses the decimal `Value` contract and stages source-linked cells, configurations and interpretation contexts in its own versioned candidate envelope; these are neither design fixtures nor published runtime records.

@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M3 complete. Stopped before M4.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter is built; VLM interpretation and engine integration have not started.
+Date: 2026-10-17. Status: **M1–M4 complete. Stopped before M5.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The three-paper source/context adapter and table ingestion are built; chart/figure interpretation and engine integration remain pending.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -160,7 +160,22 @@ Build: `.venv/bin/python scripts/build_revamp_sources.py`. Check saved packs: `.
 
 **Done when:** three structurally different papers yield traceable region/context/passages, with an explicit region inventory and no answer-conditioned extraction.
 
-### M4 — Recover table structure and measurements
+### M4 — Recover table structure and measurements · complete
+
+Completed 2026-10-17. [Saved descriptor](../data/revamp/table-extraction-v1/manifest.json), staged table candidates under ignored `data/revamp/generations/`, source crops/requests/attempts under `artifacts/revamp-tables-v1/`. All **14 table detections** in WebVoyager/AutoWebWorld/WALT now yield source-grounded quantities: **582 printed values + 16 explicit missing entries**, across **112 rows with accepted quantities**. Uncertainty and printed change annotations are additional fields, not counted as extra values.
+
+Qwen3.6-27B (`qwen36-27b-fp8` served) identifies rows, headers, configurations and source-word IDs from 288-dpi crops plus bounded captions/context. Reconstruction reads actual PDF words, preserves decimal strings/merged labels and verifies row/leaf-column geometry. Missing dashes stay missing; `49K` remains an abbreviated thousand-count; WALT's `36.4−4.3%` keeps the main score and printed change separately. Model direction claims without source arrows stay unknown.
+
+The initial plain-JSON phase was unreliable: literal labels instead of IDs, omitted duplicate label columns, and unsupported context/unit claims. Its 26 requests and failures remain preserved; the qwen3-vl-32b fallback did not solve that interface problem. Nine bounded native-schema corrections and one width-constrained diagnostic brought the total to **36 saved requests**. The width diagnostic still failed source geometry; it is retained. WebVoyager's original valid ID-bearing cells were recovered through a separate, logged source-label adapter: uniquely match literal headers to aligned PDF words and row labels to their already supplied source label cells. No numerical cell changed. Broken JSON, missing columns and invented numbers are never repaired this way. Prefer constrained IDs plus source grounding for future ingestion rather than repeating the plain-JSON comparison.
+
+**49/49 source-sample targets** match their expected printed main values, row/column attribution and requested uncertainty. Targets span all 14 detections and were frozen before model calls; this is agent-authored development evidence, not independent human gold, full-table semantic accuracy, detection recall, or the 26-question QA run. Spot checks also confirmed WebVoyager's human/automatic evaluator strata and WALT's tool/parser/verifier fields. No model call uses questions or scoring references.
+
+Remaining: **62 printed values have unestablished units**, one proposed context fails exact quote binding, and 16 empty cell proposals from four extra WALT rows remain unresolved. **129 repeated source-word claims** are flagged as duplicates and excluded from accepted results. Do not equate the 146 model-proposed rows with real rows or use unknown units/conditions as verified execution metadata. Source-grounded acceptance is a staging check; final semantic/index publication gates belong to M6. Model metric/condition descriptions remain candidates unless checked; original proposals, failures and corrections remain available.
+
+Focused checks: **45 revamp tests pass** (17 table-ingestion cases), Ruff, source-pack validation and saved-response reconstruction pass. No new RocksDB/FAISS generation, chart interpretation, engine activation or mock generation. Questions remain the existing 26 drafts.
+
+Rebuild final candidates from saved responses only: `.venv/bin/python scripts/ingest_revamp_tables.py --finalize-saved`. Verify: `.venv/bin/python scripts/ingest_revamp_tables.py --check`. Running without flags verifies the existing checkpoint; it does not repeat inference. The initial plain-JSON runner is historical and explicitly selected with `--run-initial`.
+
 
 - Use the Qwen3.6 candidate for difficult header/row/condition interpretation and numerical extraction; reuse trustworthy Docling/geometric data rather than needlessly transcribing it again.
 - Preserve printed tokens, decimal strings, header paths, missing cells, units, uncertainty, method variants and evaluator/protocol conditions.
@@ -310,4 +325,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-M1–M3 are complete. **Stopped before M4 as requested.** The next authorized continuation should recover table structure/measurements with the Qwen candidate on the three-paper slice. Charts/other figures follow in M5; new stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.
+M1–M4 are complete. **Stopped before M5 as requested.** Next: interpret charts/other figures with the Gemma candidate and Qwen where needed. New stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.

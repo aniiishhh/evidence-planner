@@ -1,0 +1,300 @@
+{
+  "protocol": "evidence-table-ingestion-v1",
+  "status": "M4_complete_M5_not_started",
+  "generation_id": "e4bdc3345fb5386e2d0d54dedf47d8e0d488be154211bd2990013a0c670eebee",
+  "source_descriptor": "data/revamp/source-context-v1/manifest.json",
+  "source_descriptor_sha256": "af30670455e1b139052d58704cdbc2579a33b8078bbd418f40188f46f865ca49",
+  "bindings": {
+    "src/evidence_planner/revamp/table_extraction.py": "7ef22cb0c199d2e06f1fcca9c7dccfcce3f126c0c9d67acf3619724dd2a46570",
+    "scripts/ingest_revamp_tables.py": "1f3cf4a4aee8dc05dd5e8fe029f9adb264b86dda9e818fd03f5e69de91e73b58",
+    "tests/test_revamp_table_extraction.py": "3876ecf40b67eb264520c346b5393c24228474a498a7345884ed228018a7c2c1"
+  },
+  "protocol_path": "artifacts/revamp-tables-v1/protocol.json",
+  "protocol_sha256": "74ff1052a0cf915a0439b43e8bd51730cfb177988d0f9a74f9abfc8365c869b5",
+  "inputs_path": "artifacts/revamp-tables-v1/inputs.json",
+  "inputs_sha256": "c624c10a14de7749f96db157188b3ed2b9edbc248ccdadb108284030714dd53f",
+  "sample_results_path": "artifacts/revamp-tables-v1/source-sample-results.json",
+  "sample_results_sha256": "7dc48a5d48c7e1fa5dec01fa7be6a9fa138ae203f20ba906276c8354f24461af",
+  "sample_summary": {
+    "targets": 49,
+    "values_recovered_anywhere_in_table": 49,
+    "correct_row_and_column": 49,
+    "complete_targets": 49
+  },
+  "tables": [
+    {
+      "region_id": "2401.13919v4-table-0",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2401.13919v4-table-0.json",
+      "sha256": "8c4a2d2c89027ed44a75306677016f6f8b3cf136b431cc6df1b9b7932c7e982f",
+      "summary": {
+        "visual_rows": 14,
+        "cells": 126,
+        "source_grounded_rows": 14,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 112,
+        "printed_quantities": 112,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2401.13919v4-table-1",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2401.13919v4-table-1.json",
+      "sha256": "c92ad6681689f167b1e5333f3b3221bb583b4b96b1d49d4573682c549ce1d79b",
+      "summary": {
+        "visual_rows": 4,
+        "cells": 16,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 12,
+        "printed_quantities": 12,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 4,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2401.13919v4-table-2",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2401.13919v4-table-2.json",
+      "sha256": "f02f4c02e2e5b4d95696c51bcd5ac6af9045e408c257f915afe8b51bbd707584",
+      "summary": {
+        "visual_rows": 3,
+        "cells": 12,
+        "source_grounded_rows": 3,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 9,
+        "printed_quantities": 9,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 9,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 3,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2401.13919v4-table-3",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2401.13919v4-table-3.json",
+      "sha256": "813225e371b4153413936d688646c8ef5f92f3ef47d6570e4ba4c2c591e7b4ce",
+      "summary": {
+        "visual_rows": 4,
+        "cells": 8,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 4,
+        "printed_quantities": 4,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2510.01524v1-table-0",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2510.01524v1-table-0.json",
+      "sha256": "6cc8f258c6f139221bed944d3ffbed96e687fc5095af9527cc3a3f1e68913d54",
+      "summary": {
+        "visual_rows": 13,
+        "cells": 65,
+        "source_grounded_rows": 9,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 36,
+        "printed_quantities": 33,
+        "missing_quantities": 3,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 16,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {
+          "empty_or_unreadable_source_cell": 16,
+          "not_a_single_supported_printed_quantity": 16
+        }
+      }
+    },
+    {
+      "region_id": "2510.01524v1-table-1",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2510.01524v1-table-1.json",
+      "sha256": "7e56956f76432a6ce5ec5512ebf48d48a3dd19de68f6c0c8048db819d3ea6b44",
+      "summary": {
+        "visual_rows": 14,
+        "cells": 112,
+        "source_grounded_rows": 7,
+        "duplicate_cell_proposals": 49,
+        "accepted_quantities": 49,
+        "printed_quantities": 36,
+        "missing_quantities": 13,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2510.01524v1-table-2",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2510.01524v1-table-2.json",
+      "sha256": "1f87d9c7450e5046f0d81c5169f452aa30614bf8a220b11ead56bdc80ffc515d",
+      "summary": {
+        "visual_rows": 20,
+        "cells": 120,
+        "source_grounded_rows": 10,
+        "duplicate_cell_proposals": 20,
+        "accepted_quantities": 20,
+        "printed_quantities": 20,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-0",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-0.json",
+      "sha256": "ad1aae72268d40853a082e3c3daa9db894ea0ce501d3b510300bf1ee08eb704e",
+      "summary": {
+        "visual_rows": 10,
+        "cells": 70,
+        "source_grounded_rows": 5,
+        "duplicate_cell_proposals": 20,
+        "accepted_quantities": 20,
+        "printed_quantities": 20,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 5,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-1",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-1.json",
+      "sha256": "ab9dc0d371987597a886e2a2fed00e54868fca5edc1bac6c703d9d9f94bf637c",
+      "summary": {
+        "visual_rows": 4,
+        "cells": 12,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 4,
+        "printed_quantities": 4,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-2",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-2.json",
+      "sha256": "0835eace2810bf4cecaace8ec184656b69b217a693a4824e761bd65f7edb1b39",
+      "summary": {
+        "visual_rows": 12,
+        "cells": 132,
+        "source_grounded_rows": 12,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 120,
+        "printed_quantities": 120,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 2,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-3",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-3.json",
+      "sha256": "1ff98d09bf8d6752c88ddd607fd615f599a6b1cf74f12e249bdc3a8571747395",
+      "summary": {
+        "visual_rows": 8,
+        "cells": 64,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 28,
+        "accepted_quantities": 28,
+        "printed_quantities": 28,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 28,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-4",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-4.json",
+      "sha256": "1cf5ad7c81255ede5afb479ac7351cb81e81d1fdfc983bee9884b4a01c0de580",
+      "summary": {
+        "visual_rows": 8,
+        "cells": 32,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 12,
+        "accepted_quantities": 12,
+        "printed_quantities": 12,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 12,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-5",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-5.json",
+      "sha256": "699c7d96a5b19f59f6652415a7e60d09a0a55d768b702912057547ce0f2c6e34",
+      "summary": {
+        "visual_rows": 4,
+        "cells": 12,
+        "source_grounded_rows": 4,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 4,
+        "printed_quantities": 4,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 4,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    },
+    {
+      "region_id": "2602.14296v1-table-6",
+      "path": "data/revamp/generations/tables-e4bdc3345fb5386e/2602.14296v1-table-6.json",
+      "sha256": "c6b3436235cfb6f01835a2a135c22a2bee9e691bcfbe92020d14592a26059121",
+      "summary": {
+        "visual_rows": 28,
+        "cells": 224,
+        "source_grounded_rows": 28,
+        "duplicate_cell_proposals": 0,
+        "accepted_quantities": 168,
+        "printed_quantities": 168,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 0,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    }
+  ],
+  "totals": {
+    "tables": 14,
+    "tables_with_accepted_quantities": 14,
+    "visual_rows": 146,
+    "source_grounded_rows": 112,
+    "accepted_quantities": 598,
+    "printed_quantities": 582,
+    "missing_quantities": 16,
+    "unknown_unit_quantities": 62,
+    "duplicate_cell_proposals": 129,
+    "unresolved_cells": 16,
+    "attempts": 36
+  },
+  "qualification": "Three-paper development ingestion. Word/geometry validation is not universal semantic correctness. Sample is source/agent authored, not independent gold. No chart/figure interpretation, new database, vectors or query-engine activation.",
+  "development_artifacts": {
+    "artifacts/revamp-tables-v1/correction-protocol.json": "f2565078ba2401abcb094e0d16f46b3157b1198bff8fc85ba02b5e69f8c52ec7",
+    "artifacts/revamp-tables-v1/initial-pass-report.json": "78f8cc0a4c6857c33f3f199b2ed20c967932ce70aca097c475a42ebb9d45b9bb"
+  },
+  "correction_policy": "Initial plain JSON plus fallback retained. One native-schema correction for invalid tables. One final width-constrained correction only where row width still invalid, using Docling column count. Literal labels may be grounded through a separately logged unique-source matching adapter after strict rejection; numerical cells never change. Source-check acceptance count selects saved candidates; scoring targets never select requests or outputs. This is development, not an independent model evaluation."
+}
