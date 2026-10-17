@@ -8,6 +8,7 @@ CSE 510 database implementation project: a cost-based planner over **RocksDB and
 
 | Need | Read |
 | --- | --- |
+| Follow the planned revamp | [12–15-paper pilot and build milestones](docs/revamp-plan.md) |
 | Continue as another agent | [Project handoff](docs/AGENT_HANDOFF.md) |
 | Understand current capabilities | [Implementation status](docs/implementation-status.md) |
 | Read results and limitations | [Final report](docs/final-report.md) |

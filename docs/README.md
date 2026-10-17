@@ -6,7 +6,8 @@ Start with the current documents below. Older planning notes are grouped under `
 
 | Document | Purpose |
 | --- | --- |
-| [Evidence ingestion revision](evidence-ingestion-revision.md) | Current forward plan: VLM-assisted row/series ingestion, engine integration, database operators, optional SQL and aligned mocks |
+| [Revamp plan](revamp-plan.md) | Current forward plan: 12–15-paper pilot, staged VLM ingestion, tables/charts/figures/text, new mocks, 120 questions and cost-based planner demonstrations; no new query language |
+| [Earlier ingestion revision](evidence-ingestion-revision.md) | Precursor rationale and prepared ten-region inputs; the revamp plan supersedes its sequence and optional SQL proposal |
 | [Agent handoff](AGENT_HANDOFF.md) | Proposal references, user guidance, decisions, failed approaches, status, code map and continuation priorities |
 | [Implementation status](implementation-status.md) | Current working components and limitations |
 | [Final report](final-report.md) | Database contribution, measured results and weak source-answer quality |

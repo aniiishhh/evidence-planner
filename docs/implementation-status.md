@@ -1,6 +1,6 @@
 # Implementation checkpoint
 
-Forward plan, October 17: [evidence ingestion and query integration revision](evidence-ingestion-revision.md). Better row/series interpretation and relevant-evidence evaluation are the next priorities. Existing operators remain in service; the revised ingestion contracts, SQL subset and grouped/distinct extensions below are planned, not yet implemented. A source-bound ten-region development pilot and current Voyager capability snapshot are prepared.
+Forward plan, October 17: [project revamp](revamp-plan.md) on `revamp/evidence-ingestion-pilot`, branched from checkpoint `774f188`. The plan covers a 12–15-paper pilot, tables/charts/other figures/text, staged Gemma/Qwen ingestion, aligned mocks, 120 source questions and measured planner choices. **No SQL or new query language is planned.** Existing operators remain in service; revised contracts and grouped/distinct extensions are planned, not implemented. The earlier ten-region development inputs remain available as assets; the new cohort has not yet been selected.
 
 Updated October 16, 2026. The original research-prototype milestone is preserved; mixed-answering repairs are documented below. Read the [final report](final-report.md), [demo](demo.md) and [replay guide](replay-and-rebuild.md). Database planning is well exercised; source answer quality remains weak and unsupported combinations are explicit.
 

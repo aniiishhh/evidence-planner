@@ -1,0 +1,294 @@
+# Evidence Planner revamp: papers to queryable evidence
+
+Date: 2026-10-17. Status: **plan recorded; implementation has not started**.
+
+Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
+
+This is the current forward plan. It supersedes the optional SQL/query-language proposal and the earlier ten-region pilot as the main implementation sequence in [the ingestion revision](evidence-ingestion-revision.md). Preserve those prepared inputs and historical results. The original [project proposal](../Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf) supplies the completeness-aware database goal; the user's subsequent decisions govern this revamp.
+
+## Outcome and boundaries
+
+Build a reliable pilot over **12–15 existing research papers**, starting with useful source evidence rather than answer prose. Interpret tables, charts and other figures during ingestion; preserve the actual values, conditions and source anchors; retrieve the appropriate evidence; execute numerical and relational operations through our planner; then optionally synthesize a readable answer.
+
+The demonstration must show real RocksDB and FAISS use, useful questions of different difficulty, several justified physical choices, and measured estimated-versus-observed costs. Small real-paper queries demonstrate meaning and correctness. Aligned fictional datasets demonstrate scale and cost crossovers. Neither substitutes for the other.
+
+Keep the working engines, instrumentation, provenance, immutable generations and dashboard. Update adapters, dispatch and operators where needed. **No new query language or SQL interface.** Natural language compiles to a validated internal typed query; that internal representation is an implementation contract, not a language the user must learn.
+
+## Decisions carried forward
+
+| Decision | Reason and implementation consequence |
+| --- | --- |
+| Start with 12–15 papers, rather than reprocess all 100 immediately | Diagnose actual ingestion failures and stabilize contracts before expensive expansion |
+| Keep the browser/computer-agent domain and selectively fill evidence gaps | Shared terminology supports useful questions; shared benchmark names alone do not establish comparable experiments |
+| Docling supplies structure; VLMs supply bounded interpretation | Preserve layout, cells, text, captions and crops; do not ask a model to invent a paper-wide database from memory |
+| Qwen3.6-27B is the numerical/table candidate; Gemma4-31B is the chart-metadata candidate | The [numeric pilot](results/vlm-quick-v1.md) and [chart-metadata pilot](results/chart-metadata-v1.md) show different task strengths on small samples; these are candidate roles, not a general ranking |
+| Use a second model selectively | Retry failed, ambiguous or inconsistent regions; avoid doubling every ingestion call. Agreement is not proof |
+| Cover diagrams and qualitative figures too | Store source-linked descriptions first; structured components/relationships only where supported and checked. No diagram capability has yet been established |
+| RocksDB stores structured evidence and indexes; FAISS stores evidence-linked embeddings | Images/PDFs remain files referenced by records. A vector is a search representation, not authoritative numerical data |
+| Preserve useful actual passages as well as rows and series | Captions alone cannot establish methodology, configuration or semantic properties |
+| Accuracy of evidence and database execution comes before synthesis quality | A stronger answer model cannot recover missing or incorrectly attributed source evidence |
+| Align new mocks with the new schema | Both stores must describe the same fictional evidence; old description-only workloads remain historical |
+| Retire obsolete paths as replacements become usable | Audit dependencies first, build fresh generations, then remove duplicate/default legacy flows; avoid carrying two confusing active applications |
+| Route by eligibility and estimated cost | Curate informative workloads, but never add route quotas, random routing or question-ID-to-plan rules |
+| Manual review is optional and lightweight | Proceed with explicit agent/source checks and automated execution references; never label these independent human gold |
+| Keep the interface clean and educational | One NL box, three examples, optional example categories; detailed source and execution views after the answer |
+
+## Target pipeline
+
+```text
+Pinned PDF
+  → Docling layout/text/tables/pictures + PDF coordinates/crops
+  → region classification and caption/local-context linking
+  → bounded table/chart/figure interpretation
+  → structural, source and attribution checks; unresolved items retained
+  → versioned rows/series/passages/measurements and coverage records
+  → RocksDB entities + postings + numerical indexes + statistics
+    and FAISS passage/row/series/figure-description vectors
+
+Natural-language question
+  → scope/entity resolution and validated typed operation
+  → eligible physical alternatives + cost/cardinality estimates
+  → selected execution, fetches/joins/aggregation/arithmetic
+  → source-linked evidence, completeness and uncertainty
+  → optional answer synthesis + actual execution trace
+```
+
+Ingestion is question-independent. Evaluation answers and scoring references never enter extraction prompts, embeddings, semantic labels or query planning. Query interpretation may use bounded source metadata, but must not quietly drop conditions to obtain an executable query.
+
+## Paper selection
+
+The existing collection contains 100 pinned PDFs selected by relevance/accessibility around WebArena, WebVoyager, VisualWebArena and MiniWoB. It was not balanced by chart/table complexity. Use a source inventory to select the pilot; replace a candidate only for a recorded coverage/accessibility reason, before evaluating the new pipeline.
+
+**Provisional pool, not a completed selection:** WebArena, SteP, AgentOccam, Agent-E, VisualWebArena, WebVoyager, BAGEL, AutoWebWorld, Plan-and-Act, WALT, Synapse, WebRouter, WebSight, ShowUI, and *Attacking Vision-Language Computer Agents via Pop-ups*. Audit what they actually contain before freezing 12–15. Prefer the existing 100-paper collection; add papers only to fill a demonstrated gap.
+
+Required coverage across the cohort:
+
+- Straightforward and complex tables: merged headers, footnotes, uncertainty, missing cells and multiple experimental conditions.
+- Grouped bars and line charts, including multiple panels and at least one dual-axis/log-scale challenge if available.
+- Architecture/pipeline diagrams and screenshots/qualitative examples, separated from numerical charts.
+- Useful method passages and evidence split across text, tables and figures.
+- Same-study comparisons and some genuinely compatible cross-paper cases; also incompatible cases that require qualification.
+- Easy, typical and difficult layouts. Include known failure cases rather than selecting only successful extractions.
+
+All pilot papers are development material at the project level because the collection has already been inspected. Reserve fresh regions/questions for confirmation and record their exposure; do not claim an untouched external paper benchmark. Inventory all regions, including skipped/unsupported ones, so successful examples cannot hide missing coverage.
+
+## Migration and cleanup map
+
+The branch is already created. This is a preliminary ownership/disposition map, **not a claim that the listed modules are unused**. During M2a, check actual imports, CLI/server entry points, scripts, tests, UI dependencies and generation descriptors before removing anything. Track each decision and its replacement in a small migration ledger alongside this plan.
+
+| Existing part | Intended treatment |
+| --- | --- |
+| Original PDFs, Docling outputs, PDF words/grids, crops, source hashes | Keep as provenance and reusable inputs. Re-extract only where layout/cropping is inadequate |
+| `provider.py`, `metadata_response.py`, response caches | Keep useful API/parsing/cache mechanisms; version extraction prompts/schemas. Reuse a cached response only when every relevant input/setting matches |
+| `grounded_tables.py`, `grid_roles.py`, geometric/source anchoring helpers | Reuse valid mechanisms; simplify overlapping heuristics after measuring the VLM-assisted replacement |
+| `models.py`, `storage.py`, `readonly_store.py`, `vector_metadata.py` | Extend/version contracts and indexes. Compatibility adapters are temporary and explicitly tested |
+| `planner.py`, `executor.py`, `hybrid.py`, analytical/vector operators | Preserve useful physical implementations; adapt eligibility/statistics. Remove redundant or incorrect variants only after checking callers and correctness |
+| Whole-table/picture units in `evidence_units.py`, old text chunk/index assembly | Replace the primary representation with contextual rows, series, figure descriptions and traceable passages; retain parent-region records where useful |
+| `answering.py`, `evidence_retrieval.py`, `source_table_runtime.py`, `server.py` dispatch | Consolidate overlapping retrieval/answer paths behind the typed evidence dispatcher. Keep source support/citation safeguards. Retire old question-time-only extraction and answerer-bypass evaluation when replacements pass |
+| Old FAISS files and RocksDB indexes (`data/indexes/` and artifact descriptors) | Build fresh real-pilot and mock generations. Archive the baseline; switch active descriptors atomically and verify the dashboard/API actually use the new generation |
+| Old cost weights, semantic decisions, summaries and result caches | Treat as historical or generation-incompatible. Recompute/recalibrate for changed records/indexes; never inherit old performance/semantic activation silently |
+| `datasets.py`, `realistic.py` and generator scripts | Retain seeded generation/integrity machinery; replace old record/description templates with the revised schema |
+| Old questions, labels, raw responses and measured reports | Preserve as historical evidence/regressions, separate from new source-first questions and confirmation data |
+| UI examples, old mode switches, scripts/docs and tests | Update active examples/entry points; remove dead controls, duplicate runners and obsolete assertions once equivalent supported behavior is covered. Keep meaningful historical replay tooling clearly labeled |
+
+**New vectors:** publish a new FAISS generation even if the embedding model stays the same. New/changed row, series, figure and passage texts need embeddings. Exact unchanged embedding inputs may reuse model/settings-bound cache entries, then receive the correct new record/source mappings. Never reuse old vector-to-record IDs, modified-chunk embeddings or stale ANN/cost files just because dimensions match. No need to discard correct original source files or recompute identical embeddings for appearances.
+
+**Retirement order:** inventory → replacement contract → small working generation → equivalence/source checks → switch application defaults → remove dead active code/configuration → archive large superseded derived data. The three-paper switch is a development switch, clearly labeled; it must not claim the remaining 97 papers are part of the new generation. On pilot completion, expose the pilot and mocks as the normal demonstration datasets, with legacy reproduction separate.
+
+No silent fallback from an unavailable new index to an old corpus. Source/model/schema/generation identity should be visible in diagnostics. Before deleting a large artifact, verify a preserved copy or a pinned reproducible rebuild path, check references and record its disposition. A branch preserves committed source, not ignored local datasets. Keep the baseline's only irreplaceable source/experiment artifacts; remove disposable duplicates and stale builds once reference checks pass. Old reports remain valid descriptions of their original runs, not results of the revamp.
+
+## Small milestones
+
+Complete each milestone with a short change/result note. Review failures that affect the next step; do not repeat broad sweeps or re-run unchanged studies. No mandatory user-approval pause between routine milestones.
+
+### M0 — Preserve the baseline · complete
+
+- Commit the existing branch and create this branch from that exact commit.
+- Retain old generations, references, results and raw outputs; keep secrets out of Git.
+- Baseline verification already recorded: 158 tests pass, Ruff passes, delivery verification passes. Do not present these as tests of the future pipeline.
+
+### M1 — Freeze the paper cohort and evidence inventory
+
+- Inspect the provisional pool's extracted regions and source pages; fill only genuine coverage gaps.
+- Record 12–15 paper/version/PDF hashes, inclusion reasons, region types and known extraction difficulties.
+- Classify each picture as chart, diagram, screenshot, mixed or unresolved; split multi-panel regions where useful and preserve parent links.
+
+**Done when:** a reproducible cohort manifest and inventory explain what is included, excluded and unresolved. No new full-corpus inference is needed for selection.
+
+### M2 — Define records and the question blueprint
+
+- Specify versioned region, table/row/cell, chart/panel/axis/series/point, passage, configuration, measurement and coverage contracts.
+- Define nulls, units, exact/approximate values, duplicate identity, comparison compatibility and source anchors before writing indexes.
+- Draft natural-language question families against source evidence, then separate inference inputs from scoring-only records. Freeze fresh confirmation questions before tuning on them.
+
+**Done when:** representative real records round-trip through the schema and queries have unambiguous intended populations/operations. Schema fixtures do not imply extraction success.
+
+### M2a — Audit dependencies and freeze the migration list
+
+- Confirm the preliminary cleanup map against actual runtime imports, API/CLI handlers, scripts, tests and source/index/model descriptors.
+- Record keep/adapt/replace/archive/remove decisions with replacement names, callers and the milestone at which retirement becomes safe.
+- Define new generation paths, schema versions, active-descriptor switches and a rollback/rebuild route. Identify embedding-cache reuse precisely and account for local ignored data.
+
+**Done when:** implementation has a concrete migration ledger and no component is deleted merely because its name or old result looks obsolete. This is a small inventory step, not a full rewrite or another broad evaluation.
+
+### M3 — Build the source/context adapter on three papers
+
+- Reuse Docling output and PDF coordinates; preserve original grids, words, captions, crops and hashes.
+- Link captions, nearby explanatory text, footnotes and referring passages without mixing unrelated panels or tables.
+- Chunk by section/paragraph and token budget; retain section headings, page/paragraph anchors, parent links and bounded overlap. Exclude references/headers from default retrieval while preserving raw text.
+
+**Done when:** three structurally different papers yield traceable region/context/passages, with an explicit region inventory and no answer-conditioned extraction.
+
+### M4 — Recover table structure and measurements
+
+- Use the Qwen3.6 candidate for difficult header/row/condition interpretation and numerical extraction; reuse trustworthy Docling/geometric data rather than needlessly transcribing it again.
+- Preserve printed tokens, decimal strings, header paths, missing cells, units, uncertainty, method variants and evaluator/protocol conditions.
+- Reject truncated/invalid outputs; normalize harmless outer JSON fences only. Retry unresolved regions with bounded crops/context or the alternate candidate, retaining attempts.
+- Compare sampled values **and attribution** against the source. Literal presence or valid JSON alone does not establish a correct record.
+
+**Done when:** accepted rows and unresolved/rejected cases have reasons, source links and measured value/attribution coverage. Do not fill missing cells by inference.
+
+### M5 — Interpret charts and other figures
+
+- Use Gemma for chart panels, axes/scales, legends, series/conditions, supported trends and comparison exceptions.
+- Use Qwen3.6 selectively for numerical points/labels when needed; store visual estimates with declared tolerances and distinguish them from printed numbers.
+- For diagrams/screenshots, test Gemma on a few examples first; retain caption + grounded description, adding components/connections only where validated. Unsupported figure types remain explicit.
+- Derive searchable descriptions from accepted structured fields. Keep unchecked narrative notes separate; do not publish universal superiority, significance or causal claims from appearance alone.
+
+**Done when:** each region has a useful accepted representation or an explicit unresolved status. Axes/legends remain linked to the right series; absent error bars do not mean zero variance. Dense curves have declared sampling coverage.
+
+### M6 — Publish a searchable three-paper generation
+
+- Write authoritative entities, relations, postings, ordered/covering numerical records and statistics to a new RocksDB generation.
+- Embed actual passages, contextual table rows, chart series and supported figure descriptions, linked back to full records. Split large units deterministically and avoid duplicate evidence crowding the results.
+- Keep `qwen3-embedding-4b` initially, with the same model/dimension for queries and indexed texts; test representation/relevance before proposing another embedding-model sweep.
+- Verify foreign keys, source links, index membership, generation identity and resumable/atomic publication. Never combine vectors and metadata from different generations.
+- Reuse exactly matching embedding-cache entries; recompute changed representations and construct fresh FAISS/RocksDB indexes and record mappings.
+
+**Done when:** representative lookups, numerical access and semantic retrieval reach the correct new records; historical generations remain reproducible.
+
+### M7 — Connect natural language to the actual planner
+
+- Update entity/scope resolution and adapters to the new row/series/evidence schema; reuse existing operators where contracts still hold.
+- Represent filters, projection, operation, grouping, ordering, semantic predicates, units, approximation and completeness in the internal typed query.
+- Route numerical, semantic and hybrid questions through the dispatcher. The evaluator must not bypass it by directly calling the answer synthesizer.
+- Return useful partial evidence with explicit missing requirements, or one simple clarification when necessary; never silently relax a requested condition.
+- Switch the development API to the new three-paper descriptor explicitly. Keep legacy replay separate; retire replaced default dispatch branches after the source and execution checks pass.
+
+**Done when:** real API requests exercise RocksDB-only, FAISS-based and combined evidence execution with truthful traces. Having several candidate plans does not imply every candidate is eligible for every question.
+
+### M8 — Add the necessary database operations
+
+- Retain filters, thresholds, top-k, count/sum/mean/min/max and same-context differences; validate them on new evidence contracts.
+- Add projection/late materialization, GROUP BY, DISTINCT/COUNT DISTINCT and bounded evidence/configuration joins incrementally.
+- Support deterministic absolute difference, percentage-point change, relative change and ratios with unit/denominator checks; guard division by zero.
+- Define missing-value counts, group compatibility, duplicate identity and weighted versus unweighted means. Never average different metrics/conditions into a scientific result by default.
+
+**Done when:** operators agree with independent Python Decimal/SQLite test references. SQLite is a verification oracle, not the application execution engine. Diagram/semantic claims remain supported evidence, not invented numerical columns.
+
+### M9 — Expand ingestion to the full pilot and finish QA
+
+- Process the remaining selected papers using the working staged pipeline; retry only unresolved regions and record calls, time and coverage.
+- Build **120 source-grounded questions** across the pilot using the distribution below, with evidence/conditions/expected operations and structured scoring references.
+- Use 80 development and 40 fresh confirmation questions. Mark paraphrases and shared evidence; keep them in the same split where possible. Previously inspected questions remain regressions.
+- Check relevant-evidence retrieval, operation execution and final answers separately; use source checks and deterministic arithmetic, with convenient optional human review of disagreements.
+
+**Done when:** all questions have source-supported answers or explicit ambiguity/unanswerability, and all failures are reported. Freeze references before evaluating; do not remove questions because a route/model fails.
+
+### M10 — Generate schema-aligned mock evidence
+
+- Begin with 1K fictional measurements and their related papers, configurations, regions, cells, chart series/points and passages; check relationships and known query answers.
+- Scale to nested **1K/10K/25K/50K measurements** with complete related entities. Publish separate entity/vector/series counts; 50K does not mean 50K papers or total records.
+- Produce matching FAISS texts and RocksDB facts, varying method/configuration content and predicates meaningfully. Deduplicate embedding computation, but avoid a few repetitive templates masquerading as rich relevance evaluation.
+- Include controlled selectivity/correlation/fan-out, nulls, conflicts, incompatible conditions, approximate points and sparse/dense groups. Separate calibration/evaluation seeds; distinguish controlled scenarios from source-informed simulation.
+
+**Done when:** integrity and independent query references pass, both stores describe the same fictional evidence, and no mock result can be confused with a real paper claim. No need to render 50K charts or run VLMs on generated records; use a small rendered set only for ingestion tests.
+
+### M11 — Refit costs and demonstrate justified route changes
+
+- Refresh counts, predicate/group cardinalities, numeric distributions, vector subset sizes and join fan-out for the new generation; measure estimation error as well as execution cost.
+- Calibrate operator costs on calibration workloads only, including scans, postings, seeks, bytes/fetches, vector comparisons/setup, joins, grouping/distinct, planning and materialization. Use positive setup terms where warranted; handle zero-result cases explicitly.
+- Freeze query/seed/workload definitions before fitting. Compare every eligible alternative on equivalent output/exactness contracts, randomizing benchmark order and reporting warm/cold state and cache/build costs separately.
+- Evaluate the cost planner against scan, strongest applicable fixed strategies and a simple rule; report route counts by query family/scale, p50/p95, prediction error, total-time regret and losses. Report absolute time alongside ratios near the timer floor.
+
+**Done when:** at least three strategy families are demonstrated with actual executions and correct results, including cases where eligible alternatives change winner with selectivity/scale. Aim to exercise all five families below where supported. This is a demonstration target, not permission to force routing. If a route never wins, investigate its costs/applicability and simplify or document it rather than falsify diversity.
+
+### M12 — Deliver the pilot dashboard and expansion decision
+
+- Keep one NL input, exactly three initial examples, and a browsable list of additional questions. Keep real and mock datasets clearly labeled.
+- Show evidence/results first; optional tabs show source crops/passages, the chosen plan, eligible/rejected alternatives, estimated/actual work, group/coverage counts and uncertainty.
+- Provide a compact demo spanning tables, chart comparisons, a diagram/method query, arithmetic/aggregation and a hybrid query. Show observed alternate costs only when those alternatives were actually executed.
+- Publish the pilot scorecards and known failures. Expand toward the original 100 papers only after the contracts, source links and representative queries work; otherwise fix the concrete bottleneck first.
+- Finish the migration ledger: remove dead active modules/controls/scripts and stale configuration, update docs/CLI examples/tests, and archive superseded derived generations without losing source or frozen experiment evidence. Verify no live entry point loads legacy data by accident.
+
+**Done when:** a clean-start walkthrough executes the real API → resolver → planner → stores → evidence/result flow, and another agent can reproduce the pilot from pinned inputs/caches. No full-corpus success claim follows automatically from this pilot.
+
+## Question collection
+
+Use these as **primary-operation targets**, with separate difficulty and evidence-type tags. Several questions may share an operation but use different papers, conditions and evidence combinations.
+
+| Primary family | Target | Example shape |
+| --- | ---: | --- |
+| Source lookup and attribution | 16 | What is this method's reported score under the stated evaluation? |
+| Filtering, ranking and thresholds | 16 | Which configurations exceed a threshold within this experiment? |
+| Aggregation, grouping and distinct | 20 | What is the mean score by backbone under comparable conditions, and how many results contribute? |
+| Arithmetic and paired comparisons | 16 | How much did adding this component change the score? |
+| Chart interpretation | 12 | Which categories worsen despite a better overall average? |
+| Semantic passages/diagrams/qualitative evidence | 12 | How are planning and execution connected in this architecture? |
+| Hybrid evidence and numerical operations | 16 | Among configurations supported as using reusable skills, which has the best comparable score? |
+| Missing, ambiguous, conflicting or incompatible evidence | 12 | Can these two reported numbers actually be compared? |
+| **Total** | **120** | Mix direct, multistep and challenging questions |
+
+Questions should sound natural, without requiring table numbers, extraction IDs or exact figure references. Explicit source references remain optional. Difficulty should come from useful reasoning, evidence linking and operations—not obscure wording. An answer may correctly explain that a requested comparison is unsupported.
+
+Do not derive every question from already accepted records: source-first questions must expose missing extraction. Keep questions with absent evidence. Track coverage of papers, table/chart/figure/text types, operation combinations and failure cases, not only total question count.
+
+## Planner families and why each can matter
+
+Reuse existing P01–P12 implementations behind these five understandable families. Old identifiers remain traceable; every operator has explicit applicability. Additional cache/summary variants are optional only when valid state exists.
+
+| Family | Plausible advantage | Demonstration shape |
+| --- | --- | --- |
+| Scan/stream aggregation | Broad population, little filtering, small data or most rows required | Count/mean over a declared compatible population |
+| Metadata-first restricted access | Selective paper/method/condition predicates | A specific study/condition, then fetch or restricted vector search |
+| Ordered/covering numerical access | Top-k, extrema and bounded ranges; avoid reading full evidence | Highest scores or threshold queries within scope |
+| Global/partitioned vector access | Broad semantic discovery with few restrictive metadata filters | Find relevant method passages or figure descriptions |
+| Numerical/semantic joins | Combine supported method properties with measurements | Filter by source-supported capabilities, then rank/aggregate; compare hash versus index nested loops |
+
+For comparisons, alternatives must answer the same question over the same eligible population. A semantic top-k shortlist cannot replace an exhaustive maximum. ANN needs an explicit approximation contract; use exact access for the initial correctness baseline. A figure-description question should not be forced through a numerical route for variety.
+
+The 120 real questions measure source usefulness; a separate reproducible scale workload varies selectivity, scope, group size and semantic/numerical correlation on mocks. Label curated crossovers openly. A very small real corpus may favor a scan, and a strong fixed route may legitimately dominate one query family. Report that result along with the diverse cases.
+
+## Evidence contracts that must survive the revamp
+
+- **Values:** original string plus parsed decimal, raw and normalized units/conversion, uncertainty, exact versus visual-estimate status. Existing float indexes cannot silently claim arbitrary-precision ordering; define/test decimal-safe keys or explicitly restrict their supported precision/range.
+- **Ownership:** source paper, reporting group, actual method/configuration, dataset/split, evaluator/protocol and conditions. Do not assign the reporting paper's architecture to baseline rows.
+- **Source:** PDF/page/region/cell or series identity, bounding boxes/word IDs where available, crop hash, model/prompt/schema/context versions and attempts. Initial region-only anchors are labeled as such.
+- **Coverage:** accepted/rejected/unresolved status, annotated targets recovered, eligible/examined counts and skipped regions. Completeness over stored records is distinct from completeness of original-PDF extraction.
+- **Semantics:** evidence-grounded true/false/unknown. Similarity or a method name is not proof of a scientific property; unknown is neither false nor zero.
+- **Reproducibility:** immutable generations, stable IDs, pinned models/settings, bounded retries, response completion/schema validation, separate scoring inputs and manifest hashes. API failures remain failures; cached replays are distinguished from live latency.
+
+## Success measures and practical checks
+
+Before M4–M5 confirmation, freeze which source targets, tolerances and acceptance rules will be scored. Before M11 evaluation, freeze cost workloads and activation criteria. Never pick a threshold after seeing confirmation results and call it prespecified.
+
+| Layer | Measure and required interpretation |
+| --- | --- |
+| Ingestion | Value recovery, header/condition/axis/series attribution, unsupported claims and explicit missing coverage; count regions as well as fields |
+| Retrieval | Relevant-evidence precision/recall against source annotations; exact FAISS-neighbor agreement remains only an operator check |
+| Operations | Exact record/aggregate/arithmetic agreement against independent references for the supported contracts |
+| Estimator/planner | Cardinality and latency errors, route distribution by family/scale, regret and total-time comparison including planning/hydration; preserve losing cases |
+| Answers | Supported requested facts and citations, separately from retrieval and numerical correctness; preserve partial/unanswerable cases |
+| Resources | Ingestion calls/tokens/time, embedding/index build time, storage and runtime memory; separate one-time costs from query costs |
+
+Initial pilot targets to freeze at M2: at least 95% recovery of annotated printed numerical targets, at least 90% correct target attribution/axis/condition checks, and at least 85% requested-evidence recovery on answerable source questions. Report chart estimates separately using predeclared tolerances. Every accepted executable record must satisfy structural/source-link checks; all supported exact operators must agree with the independent execution oracle. These are scoped development/confirmation goals, not promised full-corpus accuracy. Report denominators and complete-region/question success alongside field percentages.
+
+For planning, target at least 80% of evaluable confirmation choices within 20% of the fastest eligible total local execution, counting planning and hydration; disclose an absolute timer-floor rule before measuring. Report median/p90 latency and cardinality error even if route regret is good. Compare end-to-end API/model time separately from local database time. Missing a target triggers a bounded failure diagnosis and a documented decision, not deleting hard cases or repeating confirmation until a desired score appears. Further tuning makes that confirmation set development data.
+
+Source review remains lightweight: inspect mismatches and a small stratified sample, provide simple crop/answer cards if Anish wants to review, and proceed without waiting. Agent annotations and model support checks are fallible; record who checked what. No unmeasured claim of human validation or general accuracy.
+
+## Immediate next work
+
+Start **M1 only**: inventory the provisional papers, freeze the 12–15-paper cohort and identify representative regions. Then complete M2/M2a and the three-paper vertical slice (M3–M8) before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
+
+Implementation has not begun on this branch. The prepared ten-region inputs and previous VLM comparisons are reusable development assets, not completed milestones of this revamp.

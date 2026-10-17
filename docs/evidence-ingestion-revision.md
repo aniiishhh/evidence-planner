@@ -1,6 +1,6 @@
 # Evidence ingestion and query integration revision
 
-Updated 2026-10-17. This is the current forward plan following the user's clarification: the central contribution is extracting, storing and efficiently querying useful research evidence. It supersedes a synthesis-first continuation strategy, not the preserved experiments or results.
+Precursor recorded 2026-10-17. **The [revamp plan](revamp-plan.md) is now the current forward plan.** It expands to a 12–15-paper pilot and explicitly drops the optional SQL/query-language proposal below. Preserve this document as rationale and a record of the prepared ten-region inputs, not an instruction to implement SQL or repeat the old model comparison. The central contribution remains extracting, storing and efficiently querying useful research evidence.
 
 ## Decisions and current state
 
