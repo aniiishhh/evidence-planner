@@ -1,0 +1,296 @@
+{
+  "schema_version": "evidence-v3-design1",
+  "status": "design_fixture_not_ingested",
+  "papers": [
+    {
+      "id": "2401.13919v4",
+      "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+      "pdf_path": "data/corpus/papers/2401.13919v4.pdf",
+      "pdf_sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+      "pages": 27,
+      "origin": "real"
+    }
+  ],
+  "provenance": [
+    {
+      "id": "2401.13919v4:design",
+      "method": "agent_design_example",
+      "model": null,
+      "prompt_sha256": null,
+      "settings_sha256": null,
+      "source_input_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+      "note": "Hand-constructed M2 schema example from pinned source; not new automatic extraction or production acceptance."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "2401.13919v4-table-2:anchor",
+      "paper_id": "2401.13919v4",
+      "page": 7,
+      "pdf_sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+      "bbox_pdf_top_left": [
+        312.2896728515625,
+        341.52471923828125,
+        518.08251953125,
+        410.6109924316406
+      ],
+      "document_path": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+      "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+      "docling_ref": "#/tables/2",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": "data/extracted/2401.13919v4/8c0beb321598e65b/table-2-page7-0.png",
+      "crop_sha256": "7060469ee3f751062694bc48763bb1e66f14a7a8a8f595240da4f0c99dcfa576",
+      "granularity": "region"
+    },
+    {
+      "id": "2401.13919v4-table-2:table:cell:anchor",
+      "paper_id": "2401.13919v4",
+      "page": 7,
+      "pdf_sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+      "bbox_pdf_top_left": [
+        312.2896728515625,
+        341.52471923828125,
+        518.08251953125,
+        410.6109924316406
+      ],
+      "document_path": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+      "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+      "docling_ref": "#/tables/2",
+      "source_cell_index": 6,
+      "word_ids": [],
+      "crop_path": "data/extracted/2401.13919v4/8c0beb321598e65b/table-2-page7-0.png",
+      "crop_sha256": "7060469ee3f751062694bc48763bb1e66f14a7a8a8f595240da4f0c99dcfa576",
+      "granularity": "region"
+    },
+    {
+      "id": "2401.13919v4:passage-anchor",
+      "paper_id": "2401.13919v4",
+      "page": 3,
+      "pdf_sha256": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+      "bbox_pdf_top_left": [
+        305.782,
+        736.8231759,
+        524.4147637120002,
+        773.2865280318584
+      ],
+      "document_path": "data/extracted/2401.13919v4/8c0beb321598e65b/document.json",
+      "document_sha256": "39e3b321501cad384563704e5f69b1f6263762a2c74b65cf47bd3fb03ead657a",
+      "docling_ref": "#/texts/52",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": null,
+      "crop_sha256": null,
+      "granularity": "passage"
+    }
+  ],
+  "regions": [
+    {
+      "id": "2401.13919v4-table-2",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "kind": "table",
+      "original_caption": "Table 3: Overall Task Success Rate of WebVoyager using automatic evaluation. We employ GPT-4V, Claude3-Opus, and GPT-4o as backbones for WebVoyager and run all tasks, followed by automatic evaluation using these three models.",
+      "corrected_label": null,
+      "parent_id": null,
+      "raw_detection_id": "2401.13919v4-table-2"
+    }
+  ],
+  "tables": [
+    {
+      "id": "2401.13919v4-table-2:table",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "region_id": "2401.13919v4-table-2",
+      "continuation_of": null,
+      "grid_status": "partial",
+      "source_rows": 5,
+      "source_columns": 4
+    }
+  ],
+  "columns": [
+    {
+      "id": "2401.13919v4-table-2:table:column",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "table_id": "2401.13919v4-table-2:table",
+      "index": 1,
+      "header_path": [
+        "Evaluator",
+        "GPT-4V"
+      ],
+      "metric_id": "2401.13919v4:table-metric",
+      "role": "measurement"
+    }
+  ],
+  "rows": [
+    {
+      "id": "2401.13919v4-table-2:table:row",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "table_id": "2401.13919v4-table-2:table",
+      "index": 2,
+      "label_path": [
+        "WebVoyager"
+      ],
+      "configuration_id": "2401.13919v4:table-configuration",
+      "context_id": "2401.13919v4:table-context"
+    }
+  ],
+  "cells": [
+    {
+      "id": "2401.13919v4-table-2:table:cell",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:table:cell:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "row_id": "2401.13919v4-table-2:table:row",
+      "column_id": "2401.13919v4-table-2:table:column",
+      "raw_text": "57.1",
+      "row_span": 1,
+      "column_span": 1,
+      "footnote_refs": [],
+      "interpretation": "single_value"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "2401.13919v4:table-configuration",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "method_name": "WebVoyager",
+      "backbone": "GPT-4V",
+      "settings": {
+        "evaluator": "GPT-4V",
+        "backbone": "GPT-4V",
+        "protocol": "automatic full trajectory evaluation",
+        "task_set": null,
+        "split": null
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "2401.13919v4:table-context",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "reporting_region_ids": [
+        "2401.13919v4-table-2"
+      ],
+      "benchmark": "WebVoyager",
+      "conditions": {
+        "evaluator": "GPT-4V",
+        "backbone": "GPT-4V",
+        "protocol": "automatic full trajectory evaluation",
+        "task_set": null,
+        "split": null
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "2401.13919v4:table-metric",
+      "name": "success_rate",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "comparison_scopes": [],
+  "panels": [],
+  "axes": [],
+  "series": [],
+  "points": [],
+  "measurements": [
+    {
+      "id": "2401.13919v4-table-2:table:cell:measurement",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4-table-2:table:cell:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "owner_kind": "cell",
+      "owner_id": "2401.13919v4-table-2:table:cell",
+      "metric_id": "2401.13919v4:table-metric",
+      "configuration_id": "2401.13919v4:table-configuration",
+      "context_id": "2401.13919v4:table-context",
+      "value": {
+        "kind": "printed",
+        "raw_token": "57.1",
+        "raw_decimal": "57.1",
+        "unit": "percent",
+        "normalized_decimal": "57.1",
+        "normalized_unit": "percent",
+        "factor": "1",
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "result_identity": "2401.13919v4-table-2:table:cell:source-claim",
+      "identity_status": "source_claim_only",
+      "same_result_as": null,
+      "conflict_group": null
+    }
+  ],
+  "passages": [
+    {
+      "id": "2401.13919v4:passage",
+      "paper_id": "2401.13919v4",
+      "anchor_ids": [
+        "2401.13919v4:passage-anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2401.13919v4:design",
+      "section_path": [
+        "3.3 Observation Space"
+      ],
+      "text": "Similar to how humans browse the web, our agent also takes the visual information from the web (screenshots) as the primary source of input. Using screenshots allows us to avoid the burden of processing HTML DOM tree or accessibility tree to portray the overall structure of webpages, which can lead to overly verbose texts and impact the decision-making process of the agent. Inspired by Set-of-Mark Prompting (Yang et al., 2023a), we overlay bounding boxes of the interactive elements on the websites to better guide the agent's action prediction. Unlike Yang et al. (2023a), we do not need any object detection module (Zou et al., 2023). Instead, we utilize GPT-4V-ACT 5 , a Javascript tool to extracts the interactive elements based on web element types and then overlays bounding boxes with numerical labels on the respective regions of the elements. GPT-4V-Act is efficient since it is rule-based without incorporating any object detection model.",
+      "raw_text_refs": [
+        "#/texts/52"
+      ],
+      "role": "method",
+      "linked_region_ids": []
+    }
+  ],
+  "figure_nodes": [],
+  "figure_edges": [],
+  "assertions": [],
+  "coverage": [
+    {
+      "region_id": "2401.13919v4-table-2",
+      "status": "sampled",
+      "represented_targets": 0,
+      "annotated_targets": null,
+      "source_completeness": "unknown",
+      "audit_artifact_sha256": null,
+      "note": "Design sample only. Whole-source extraction and completeness have not been evaluated."
+    }
+  ]
+}

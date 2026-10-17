@@ -1,0 +1,311 @@
+{
+  "schema_version": "evidence-v3-design1",
+  "status": "design_fixture_not_ingested",
+  "papers": [
+    {
+      "id": "2510.01524v1",
+      "title": "WALT: Web Agents that Learn Tools",
+      "pdf_path": "data/corpus/papers/2510.01524v1.pdf",
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "pages": 17,
+      "origin": "real"
+    }
+  ],
+  "provenance": [
+    {
+      "id": "2510.01524v1:design",
+      "method": "agent_design_example",
+      "model": null,
+      "prompt_sha256": null,
+      "settings_sha256": null,
+      "source_input_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "note": "Hand-constructed M2 schema example from pinned source; not new automatic extraction or production acceptance."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "2510.01524v1-table-2:anchor",
+      "paper_id": "2510.01524v1",
+      "page": 8,
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "bbox_pdf_top_left": [
+        107.96942138671875,
+        112.9466323852539,
+        502.3039245605469,
+        241.8809356689453
+      ],
+      "document_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+      "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "docling_ref": "#/tables/2",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/table-2-page8-0.png",
+      "crop_sha256": "3f1c255f9c423cada12c3d76947b9a2c79e2f2009d60e5b15e6813f603e2a639",
+      "granularity": "region"
+    },
+    {
+      "id": "2510.01524v1-table-2:table:cell:anchor",
+      "paper_id": "2510.01524v1",
+      "page": 8,
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "bbox_pdf_top_left": [
+        107.96942138671875,
+        112.9466323852539,
+        502.3039245605469,
+        241.8809356689453
+      ],
+      "document_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+      "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "docling_ref": "#/tables/2",
+      "source_cell_index": 11,
+      "word_ids": [],
+      "crop_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/table-2-page8-0.png",
+      "crop_sha256": "3f1c255f9c423cada12c3d76947b9a2c79e2f2009d60e5b15e6813f603e2a639",
+      "granularity": "region"
+    },
+    {
+      "id": "2510.01524v1-picture-1:anchor",
+      "paper_id": "2510.01524v1",
+      "page": 4,
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "bbox_pdf_top_left": [
+        108.82868194580078,
+        82.54624938964844,
+        502.9097900390625,
+        179.3069305419922
+      ],
+      "document_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+      "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "docling_ref": "#/pictures/1",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/picture-1-page4-0.png",
+      "crop_sha256": "f7569d99743933f7d7c6b3748d9dc7c36fd2afc4840e22e9c8b8b81fcb8e1cd5",
+      "granularity": "region"
+    },
+    {
+      "id": "2510.01524v1:passage-anchor",
+      "paper_id": "2510.01524v1",
+      "page": 4,
+      "pdf_sha256": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+      "bbox_pdf_top_left": [
+        107.99999999999989,
+        453.34680599999973,
+        504.00364717999986,
+        518.4482256070794
+      ],
+      "document_path": "data/extracted/2510.01524v1/536ad9720fcbcc15/document.json",
+      "document_sha256": "7a05338773590388b9859b09df9af3c041c7777c3a803774c0f1ff95a5a5e5b2",
+      "docling_ref": "#/texts/35",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": null,
+      "crop_sha256": null,
+      "granularity": "passage"
+    }
+  ],
+  "regions": [
+    {
+      "id": "2510.01524v1-table-2",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "kind": "table",
+      "original_caption": "Table 2: Ablations on VisualWebArena-Classifieds showing the impact of different components on success rate (SR) and average number of steps. Results shown for different LLM backbones.",
+      "corrected_label": null,
+      "parent_id": null,
+      "raw_detection_id": "2510.01524v1-table-2"
+    },
+    {
+      "id": "2510.01524v1-picture-1",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-picture-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "kind": "diagram",
+      "original_caption": "Figure 2: Overview of WALT. Left-Discovery: the browser agent explores key site sections to propose tool candidates and record stabilized interaction traces (robust selectors with fallbacks). Right-Construction & validation: the tool constructor turns traces into an action script (navigation, extraction, interaction, agentic steps), promotes eligible UI chains to URL operations, induces a validated input schema, then registers and tests the tool end to end. Feedback refines selectors, schema, and script until a robust single-call tool is produced.",
+      "corrected_label": null,
+      "parent_id": null,
+      "raw_detection_id": "2510.01524v1-picture-1"
+    }
+  ],
+  "tables": [
+    {
+      "id": "2510.01524v1-table-2:table",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "region_id": "2510.01524v1-table-2",
+      "continuation_of": null,
+      "grid_status": "partial",
+      "source_rows": 10,
+      "source_columns": 6
+    }
+  ],
+  "columns": [
+    {
+      "id": "2510.01524v1-table-2:table:column",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "table_id": "2510.01524v1-table-2:table",
+      "index": 5,
+      "header_path": [
+        "SR (%) ↑"
+      ],
+      "metric_id": "2510.01524v1:table-metric",
+      "role": "measurement"
+    }
+  ],
+  "rows": [
+    {
+      "id": "2510.01524v1-table-2:table:row",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:anchor"
+      ],
+      "review_state": "unresolved",
+      "provenance_id": "2510.01524v1:design",
+      "table_id": "2510.01524v1-table-2:table",
+      "index": 1,
+      "label_path": [
+        "unresolved merged rows"
+      ],
+      "configuration_id": null,
+      "context_id": "2510.01524v1:table-context"
+    }
+  ],
+  "cells": [
+    {
+      "id": "2510.01524v1-table-2:table:cell",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:table:cell:anchor"
+      ],
+      "review_state": "unresolved",
+      "provenance_id": "2510.01524v1:design",
+      "row_id": "2510.01524v1-table-2:table:row",
+      "column_id": "2510.01524v1-table-2:table:column",
+      "raw_text": "34.9 36.4-4.3%",
+      "row_span": 1,
+      "column_span": 1,
+      "footnote_refs": [],
+      "interpretation": "multiple_values"
+    }
+  ],
+  "configurations": [],
+  "contexts": [
+    {
+      "id": "2510.01524v1:table-context",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-table-2:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "reporting_region_ids": [
+        "2510.01524v1-table-2"
+      ],
+      "benchmark": "VisualWebArena-Classifieds",
+      "conditions": {
+        "backbone": null,
+        "tools": null,
+        "protocol": null,
+        "split": "VisualWebArena-Classifieds"
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "2510.01524v1:table-metric",
+      "name": "success_rate",
+      "unit": "percent",
+      "direction": "higher"
+    }
+  ],
+  "comparison_scopes": [],
+  "panels": [],
+  "axes": [],
+  "series": [],
+  "points": [],
+  "measurements": [],
+  "passages": [
+    {
+      "id": "2510.01524v1:passage",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1:passage-anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "section_path": [
+        "3.2 ALGORITHM DESIGN"
+      ],
+      "text": "Objective. We formulate tool construction as a multi-objective optimization problem. First, the tool discovery phase generates a set of K tool candidates ˜ U = { (si,Ei,Gi) | i = 1, . . . ,K } where si is the start URL, Ei are the relevant interactive elements, and Gi is the specific goal to be accomplished. For each candidate, the browser agent Bbrowser first demonstrates the functionality to produce a grounded execution trace X, which a separate tool construction agent Btool then analyzes to synthesize an executable tool and associated test inputs. Formally,",
+      "raw_text_refs": [
+        "#/texts/35"
+      ],
+      "role": "method",
+      "linked_region_ids": []
+    }
+  ],
+  "figure_nodes": [
+    {
+      "id": "2510.01524v1-picture-1:discovery",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-picture-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "region_id": "2510.01524v1-picture-1",
+      "label": "Discovery",
+      "role": null
+    },
+    {
+      "id": "2510.01524v1-picture-1:construction",
+      "paper_id": "2510.01524v1",
+      "anchor_ids": [
+        "2510.01524v1-picture-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2510.01524v1:design",
+      "region_id": "2510.01524v1-picture-1",
+      "label": "Construction & validation",
+      "role": null
+    }
+  ],
+  "figure_edges": [],
+  "assertions": [],
+  "coverage": [
+    {
+      "region_id": "2510.01524v1-table-2",
+      "status": "sampled",
+      "represented_targets": 0,
+      "annotated_targets": null,
+      "source_completeness": "unknown",
+      "audit_artifact_sha256": null,
+      "note": "Design sample only. Whole-source extraction and completeness have not been evaluated."
+    },
+    {
+      "region_id": "2510.01524v1-picture-1",
+      "status": "sampled",
+      "represented_targets": 0,
+      "annotated_targets": null,
+      "source_completeness": "unknown",
+      "audit_artifact_sha256": null,
+      "note": "Design sample only. Whole-source extraction and completeness have not been evaluated."
+    }
+  ]
+}

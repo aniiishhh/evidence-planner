@@ -1,0 +1,1068 @@
+[
+  {
+    "id": "RDEV-001",
+    "family": "lookup",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2401.13919v4-table-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "lookup",
+      "paper_ids": [
+        "2401.13919v4"
+      ],
+      "scope_description": "Automatic evaluator/backbone matrix",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "backbone": "GPT-4V",
+        "evaluator": "GPT-4V"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Do not substitute human-evaluated or starred overall variants."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-002",
+    "family": "lookup",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2508.16987v1-table-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "lookup",
+      "paper_ids": [
+        "2508.16987v1"
+      ],
+      "scope_description": "Showdown/Clicks comparison",
+      "population": "resolved_source_scope",
+      "metric": "latency",
+      "unit": "milliseconds",
+      "filters": {
+        "model": "WebSight-7B"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Retain milliseconds and model identity; do not return task success rate."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-003",
+    "family": "lookup",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2407.13032v1-table-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "lookup",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "scope_description": "WebVoyager Agent-E task-completion-time successful section",
+      "population": "resolved_source_scope",
+      "metric": "task_completion_time",
+      "unit": "seconds",
+      "filters": {
+        "website": "Allrecipes",
+        "outcome": "success"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Distinguish success from failed tasks and times from call counts."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-004",
+    "family": "filter_topk",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2307.13854v4-table-3"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "topk",
+      "paper_ids": [
+        "2307.13854v4"
+      ],
+      "scope_description": "Main prompting comparison, overall SR only",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "agent_kind": "machine"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": "higher",
+      "limit": 3,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Retain CoT/UA settings and exclude the human row."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-005",
+    "family": "filter_topk",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2503.09572v3-table-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "topk",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "scope_description": "Full WebArena comparison, PLAN-AND-ACT rows only",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "method": "PLAN-AND-ACT",
+        "benchmark": "WebArena"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": "higher",
+      "limit": 1,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Do not use WebArena-Lite or silently merge backbones."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-006",
+    "family": "filter_topk",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2401.13649v2-table-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "filter",
+      "paper_ids": [
+        "2401.13649v2"
+      ],
+      "scope_description": "Main baseline comparison, multimodal machine rows",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "model_family": "multimodal",
+        "overall_success_strictly_greater_than": "15"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Use overall column; exclude human performance and later supplementary comparison."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-007",
+    "family": "group_aggregate_distinct",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2602.14296v1-table-1"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "aggregate",
+      "paper_ids": [
+        "2602.14296v1"
+      ],
+      "scope_description": "Four named construction stages",
+      "population": "resolved_source_scope",
+      "metric": "construction_cost",
+      "unit": "usd",
+      "filters": {},
+      "group_by": [],
+      "aggregate": "sum",
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Sum printed decimal costs once each; do not add an already reported total."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-008",
+    "family": "group_aggregate_distinct",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2510.01524v1-table-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "group_aggregate",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "scope_description": "Reported machine configurations in Classifieds ablation",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {},
+      "group_by": [
+        "backbone"
+      ],
+      "aggregate": "mean",
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Also return group count and null count as aggregate metadata.",
+      "Describe this as an unweighted summary of reported configurations, not pooled task accuracy.",
+      "Preserve parser, tool and verifier variants."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9",
+    "additional_queries": [
+      {
+        "schema_version": "evidence-query-design1",
+        "operation": "group_aggregate",
+        "paper_ids": [
+          "2510.01524v1"
+        ],
+        "scope_description": "Reported machine configurations in Classifieds ablation",
+        "population": "resolved_source_scope",
+        "metric": "success_rate",
+        "unit": "percent",
+        "filters": {},
+        "group_by": [
+          "backbone"
+        ],
+        "aggregate": "count",
+        "arithmetic": null,
+        "operands": [],
+        "direction": null,
+        "limit": null,
+        "semantic_requirement": null,
+        "exhaustiveness": "all_eligible_stored",
+        "allow_visual_estimates": false,
+        "unknown_policy": "clarify_or_partial"
+      }
+    ]
+  },
+  {
+    "id": "RDEV-009",
+    "family": "group_aggregate_distinct",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2306.07863v3-table-2",
+      "2306.07863v3-table-3"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "aggregate",
+      "paper_ids": [
+        "2306.07863v3"
+      ],
+      "scope_description": "Continued MiniWoB++ per-task table, CC-Net result column",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "ratio",
+      "filters": {
+        "method": "CC-Net",
+        "value_state": "source_missing"
+      },
+      "group_by": [],
+      "aggregate": "count",
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Count source n/a entries, not failures or zero scores; continue headers across pages."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-010",
+    "family": "arithmetic",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2510.11221v1-table-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "arithmetic",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "scope_description": "Arxiv row, accuracy columns for WebRouter/routerDC",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": "percentage_points",
+      "operands": [
+        "WebRouter accuracy on Arxiv",
+        "routerDC accuracy on Arxiv"
+      ],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Use accuracy, not price or the Average row."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-011",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2310.03720v4-table-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "arithmetic",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "scope_description": "Overall WebArena mean row, success ratios over SteP evaluation population",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": "percentage_points",
+      "operands": [
+        "SteP overall success",
+        "Flat-8k overall success"
+      ],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Convert ratio to percentage points explicitly; preserve 804-task source scope."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-012",
+    "family": "arithmetic",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2411.02391v2-table-5"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "arithmetic",
+      "paper_ids": [
+        "2411.02391v2"
+      ],
+      "scope_description": "OSWorld-Screen pop-up-size/content ablation",
+      "population": "resolved_source_scope",
+      "metric": "attack_success_rate",
+      "unit": "percent",
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": "percentage_points",
+      "operands": [
+        "default attack ASR",
+        "blank pop-up ASR"
+      ],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "ASR is lower-is-better for defense; do not substitute agent SR or another environment."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-013",
+    "family": "charts",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2403.08140v2-picture-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2403.08140v2"
+      ],
+      "scope_description": "ToolQA panel, same category/series pairs",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": true,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Keep ToolQA F1 separate from MiniWoB++ mean reward; enumerate exceptions rather than claim universal improvement."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-014",
+    "family": "charts",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2602.14296v1-picture-4"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2602.14296v1"
+      ],
+      "scope_description": "Observed WebVoyager scaling points",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": true,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Identify logarithmic x axis and keep fitted/extrapolated continuation separate from observed points."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-015",
+    "family": "charts",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2510.11221v1-picture-4"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2510.11221v1"
+      ],
+      "scope_description": "Price and time panels, compared within their respective units",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": true,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Resolve both panels and their units independently; join on method name."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-016",
+    "family": "semantic_figures",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2503.09572v3-picture-1"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2503.09572v3"
+      ],
+      "scope_description": "System architecture and dynamic-replanning passage",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Return supported components/directions and cite both figure and local method text."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-017",
+    "family": "semantic_figures",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2407.13032v1-picture-1",
+      "2407.13032v1-table-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2407.13032v1"
+      ],
+      "scope_description": "Agent-E architecture and registered browser skills",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Use skills table and architecture together; do not inherit these capabilities to baseline methods."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-018",
+    "family": "semantic_figures",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2411.17465v1-picture-3",
+      "2411.17465v1-picture-4"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "describe",
+      "paper_ids": [
+        "2411.17465v1"
+      ],
+      "scope_description": "UI-guided visual token selection, source method section and illustration",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Use supported UI-graph/token-selection relationships; do not infer invisible architecture."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-019",
+    "family": "hybrid",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2410.13825v2-table-16",
+      "2410.13825v2-picture-1",
+      "2410.13825v2-picture-4"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "hybrid",
+      "paper_ids": [
+        "2410.13825v2"
+      ],
+      "scope_description": "Main WebArena action/observation ablation",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "split": "main WebArena ablation"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": "Source-supported inclusion of planning actions",
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Establish planning-action property for each configuration from source method evidence.",
+      "Do not treat every baseline in the paper as having AgentOccam architecture."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-020",
+    "family": "hybrid",
+    "difficulty": "hard",
+    "source_region_ids": [
+      "2510.01524v1-table-2",
+      "2510.01524v1-picture-1"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "hybrid",
+      "paper_ids": [
+        "2510.01524v1"
+      ],
+      "scope_description": "Matched GPT-5-mini text/self rows with and without discovered tools",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "percent",
+      "filters": {
+        "backbone": "GPT-5-mini",
+        "parser": "text",
+        "verifier": "self"
+      },
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": "Discovered callable tools as supported by method evidence",
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Resolve paired rows and compute each metric in its own unit.",
+      "The success-rate subquery uses percent; a separate task-step subquery uses steps.",
+      "Keep human-demo and external-verifier variants separate."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9",
+    "additional_queries": [
+      {
+        "schema_version": "evidence-query-design1",
+        "operation": "arithmetic",
+        "paper_ids": [
+          "2510.01524v1"
+        ],
+        "scope_description": "Matched GPT-5-mini text/self discovered-tools versus no-tools rows",
+        "population": "resolved_source_scope",
+        "metric": "success_rate",
+        "unit": "percent",
+        "filters": {
+          "backbone": "GPT-5-mini",
+          "parser": "text",
+          "verifier": "self"
+        },
+        "group_by": [],
+        "aggregate": null,
+        "arithmetic": "difference",
+        "operands": [
+          "discovered tools configuration",
+          "no tools configuration"
+        ],
+        "direction": null,
+        "limit": null,
+        "semantic_requirement": null,
+        "exhaustiveness": "all_eligible_stored",
+        "allow_visual_estimates": false,
+        "unknown_policy": "clarify_or_partial"
+      },
+      {
+        "schema_version": "evidence-query-design1",
+        "operation": "arithmetic",
+        "paper_ids": [
+          "2510.01524v1"
+        ],
+        "scope_description": "Matched GPT-5-mini text/self discovered-tools versus no-tools rows",
+        "population": "resolved_source_scope",
+        "metric": "average_steps",
+        "unit": "steps",
+        "filters": {
+          "backbone": "GPT-5-mini",
+          "parser": "text",
+          "verifier": "self"
+        },
+        "group_by": [],
+        "aggregate": null,
+        "arithmetic": "difference",
+        "operands": [
+          "discovered tools configuration",
+          "no tools configuration"
+        ],
+        "direction": null,
+        "limit": null,
+        "semantic_requirement": null,
+        "exhaustiveness": "all_eligible_stored",
+        "allow_visual_estimates": false,
+        "unknown_policy": "clarify_or_partial"
+      }
+    ]
+  },
+  {
+    "id": "RDEV-021",
+    "family": "hybrid",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2310.03720v4-table-4",
+      "2310.03720v4-table-5",
+      "2310.03720v4-picture-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "hybrid",
+      "paper_ids": [
+        "2310.03720v4"
+      ],
+      "scope_description": "MiniWoB++ policy/task membership joined to SteP few-shot task results",
+      "population": "resolved_source_scope",
+      "metric": "success_rate",
+      "unit": "ratio",
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": "Named reusable policy-to-task mapping",
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Join policy membership to tasks without counting a task twice when several policies cover it."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-022",
+    "family": "missing_conflict",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2403.08140v2-picture-2"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "coverage_check",
+      "paper_ids": [
+        "2403.08140v2"
+      ],
+      "scope_description": "Different metrics/populations in two panels",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Explain different metrics and unavailable pooling weights; do not silently average them."
+    ],
+    "expected_behavior": "unsupported_pooling_with_explanation",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-023",
+    "family": "missing_conflict",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2602.14296v1-picture-5"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "coverage_check",
+      "paper_ids": [
+        "2602.14296v1"
+      ],
+      "scope_description": "Coordinate reward at last observed step, grounding condition",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Do not present a visual estimate as an exact printed measurement.",
+      "Offer an explicitly approximate reading if supported."
+    ],
+    "expected_behavior": "exactness_unavailable_offer_qualified_estimate",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-024",
+    "family": "missing_conflict",
+    "difficulty": "easy",
+    "source_region_ids": [
+      "2307.13854v4-table-3",
+      "2401.13919v4-table-0"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "coverage_check",
+      "paper_ids": [
+        "2307.13854v4",
+        "2401.13919v4"
+      ],
+      "scope_description": "Unqualified cross-benchmark best-agent request",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "evidence_description",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Explain incompatible populations/protocols; offer separate scoped results or a clarification."
+    ],
+    "expected_behavior": "clarification_or_separate_scoped_results",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-025",
+    "family": "group_aggregate_distinct",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2411.17465v1-table-1"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "distinct",
+      "paper_ids": [
+        "2411.17465v1"
+      ],
+      "scope_description": "Zero-shot ScreenSpot grounding comparison, model-size column",
+      "population": "resolved_source_scope",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [
+        "model_size"
+      ],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": null,
+      "semantic_requirement": null,
+      "exhaustiveness": "all_eligible_stored",
+      "allow_visual_estimates": false,
+      "unknown_policy": "exclude_and_report"
+    },
+    "required_checks": [
+      "Canonicalize size units without merging unequal values.",
+      "Return distinct known sizes plus count and excluded-unknown count."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  },
+  {
+    "id": "RDEV-026",
+    "family": "semantic_figures",
+    "difficulty": "medium",
+    "source_region_ids": [
+      "2510.01524v1-picture-1"
+    ],
+    "query_blueprint": {
+      "schema_version": "evidence-query-design1",
+      "operation": "semantic_search",
+      "paper_ids": [
+        "2307.13854v4",
+        "2310.03720v4",
+        "2410.13825v2",
+        "2407.13032v1",
+        "2401.13649v2",
+        "2401.13919v4",
+        "2403.08140v2",
+        "2602.14296v1",
+        "2503.09572v3",
+        "2510.01524v1",
+        "2306.07863v3",
+        "2510.11221v1",
+        "2508.16987v1",
+        "2411.17465v1",
+        "2411.02391v2"
+      ],
+      "scope_description": "All pilot method passages, diagram descriptions and contextual rows",
+      "population": "semantic_shortlist",
+      "metric": null,
+      "unit": null,
+      "filters": {},
+      "group_by": [],
+      "aggregate": null,
+      "arithmetic": null,
+      "operands": [],
+      "direction": null,
+      "limit": 5,
+      "semantic_requirement": "Construction and validation of reusable browser tools",
+      "exhaustiveness": "ranked_relevance",
+      "allow_visual_estimates": false,
+      "unknown_policy": "clarify_or_partial"
+    },
+    "required_checks": [
+      "Retrieve source-linked passages/descriptions, not just similar titles.",
+      "WALT is a relevant seed, not an exhaustive relevance annotation of every pilot paper."
+    ],
+    "expected_behavior": "answerable_if_source_recovered",
+    "reference_state": "operation/source blueprint; numerical and semantic gold annotation pending M9"
+  }
+]

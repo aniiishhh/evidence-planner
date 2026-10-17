@@ -1,0 +1,208 @@
+{
+  "additionalProperties": false,
+  "description": "A resolved operation blueprint, not an executable/public query language.",
+  "properties": {
+    "schema_version": {
+      "const": "evidence-query-design1",
+      "default": "evidence-query-design1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "operation": {
+      "enum": [
+        "lookup",
+        "filter",
+        "topk",
+        "aggregate",
+        "group_aggregate",
+        "distinct",
+        "arithmetic",
+        "semantic_search",
+        "describe",
+        "hybrid",
+        "coverage_check"
+      ],
+      "title": "Operation",
+      "type": "string"
+    },
+    "paper_ids": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Paper Ids",
+      "type": "array"
+    },
+    "scope_description": {
+      "minLength": 1,
+      "title": "Scope Description",
+      "type": "string"
+    },
+    "population": {
+      "enum": [
+        "resolved_source_scope",
+        "verified_comparison_scope",
+        "semantic_shortlist"
+      ],
+      "title": "Population",
+      "type": "string"
+    },
+    "metric": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Metric"
+    },
+    "unit": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Unit"
+    },
+    "filters": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Filters",
+      "type": "object"
+    },
+    "group_by": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Group By",
+      "type": "array"
+    },
+    "aggregate": {
+      "anyOf": [
+        {
+          "enum": [
+            "count",
+            "count_distinct",
+            "sum",
+            "mean",
+            "min",
+            "max"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Aggregate"
+    },
+    "arithmetic": {
+      "anyOf": [
+        {
+          "enum": [
+            "difference",
+            "percentage_points",
+            "relative_percent",
+            "ratio"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Arithmetic"
+    },
+    "operands": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Operands",
+      "type": "array"
+    },
+    "direction": {
+      "anyOf": [
+        {
+          "enum": [
+            "higher",
+            "lower"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Direction"
+    },
+    "limit": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Limit"
+    },
+    "semantic_requirement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Semantic Requirement"
+    },
+    "exhaustiveness": {
+      "enum": [
+        "all_eligible_stored",
+        "ranked_relevance",
+        "evidence_description"
+      ],
+      "title": "Exhaustiveness",
+      "type": "string"
+    },
+    "allow_visual_estimates": {
+      "default": false,
+      "title": "Allow Visual Estimates",
+      "type": "boolean"
+    },
+    "unknown_policy": {
+      "default": "clarify_or_partial",
+      "enum": [
+        "exclude_and_report",
+        "clarify_or_partial"
+      ],
+      "title": "Unknown Policy",
+      "type": "string"
+    }
+  },
+  "required": [
+    "operation",
+    "paper_ids",
+    "scope_description",
+    "population",
+    "exhaustiveness"
+  ],
+  "title": "QuerySpec",
+  "type": "object"
+}

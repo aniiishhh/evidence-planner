@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1 complete: 15-paper cohort and source inventory frozen. M2 and ingestion implementation have not started.** See [the cohort report](revamp-pilot-cohort.md).
+Date: 2026-10-17. Status: **M1, M2 and M2a complete. Stopped before M3.** See [the cohort report](revamp-pilot-cohort.md), [evidence contracts/question blueprint](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). New ingestion and engine integration have not started.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -117,7 +117,9 @@ Completed 2026-10-17: all 15 provisional papers retained after a layout/type rev
 
 **Done when:** a reproducible cohort manifest and inventory explain what is included, excluded and unresolved. No new full-corpus inference is needed for selection.
 
-### M2 — Define records and the question blueprint
+### M2 — Define records and the question blueprint · complete
+
+Completed 2026-10-17: isolated executable `evidence-v3-design1` contracts and JSON schemas, three source-bound round-trip examples, 26 development question drafts and scoring-only source/operation mappings. The 120-question allocation remains 80 development/40 confirmation; the actual 40 confirmation wordings and answer references are not frozen yet and must be frozen before confirmation-specific tuning/prediction in M9. [Contract decisions and limitations](revamp-evidence-contracts.md). No new evidence ingestion or runtime data publication occurred.
 
 - Specify versioned region, table/row/cell, chart/panel/axis/series/point, passage, configuration, measurement and coverage contracts.
 - Define nulls, units, exact/approximate values, duplicate identity, comparison compatibility and source anchors before writing indexes.
@@ -125,7 +127,9 @@ Completed 2026-10-17: all 15 provisional papers retained after a layout/type rev
 
 **Done when:** representative real records round-trip through the schema and queries have unambiguous intended populations/operations. Schema fixtures do not imply extraction success.
 
-### M2a — Audit dependencies and freeze the migration list
+### M2a — Audit dependencies and freeze the migration list · complete
+
+Completed 2026-10-17: static import/caller audit of 157 Python files, manual API/UI/CLI and descriptor review, five cost-model bindings covering 15 protected files, and a [migration ledger](revamp-migration-ledger.md) with replacement modules, safe retirement milestones, generation layout, embedding reuse and rollback rules. No current module was proved safe for immediate deletion; no runtime or data was removed.
 
 - Confirm the preliminary cleanup map against actual runtime imports, API/CLI handlers, scripts, tests and source/index/model descriptors.
 - Record keep/adapt/replace/archive/remove decisions with replacement names, callers and the milestone at which retirement becomes safe.
@@ -291,6 +295,6 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-M1 is complete. **Stop here as requested by the user.** When continuation is requested, complete M2/M2a and the three-paper vertical slice (M3–M8) before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
+M1/M2/M2a are complete. **Stop here as requested by the user.** When continuation is requested, start M3: the three-paper source/context adapter. Continue the vertical slice through M8 before expanding inference. Cleanup follows the migration ledger as replacements become available. This reduces rework while keeping the full pilot, new mocks, operations and planner demonstration in scope.
 
-Ingestion/engine implementation has not begun on this branch. A source-inventory utility and frozen M1 metadata have been added. The prepared ten-region inputs and previous VLM comparisons remain reusable development assets, not completed ingestion milestones of this revamp.
+Ingestion/engine implementation has not begun on this branch. M1 inventory, M2 design contracts/examples/blueprints and M2a dependency/migration artifacts have been added. The prepared ten-region inputs and previous VLM comparisons remain reusable development assets, not completed ingestion milestones of this revamp.

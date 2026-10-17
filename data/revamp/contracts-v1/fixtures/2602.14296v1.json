@@ -1,0 +1,577 @@
+{
+  "schema_version": "evidence-v3-design1",
+  "status": "design_fixture_not_ingested",
+  "papers": [
+    {
+      "id": "2602.14296v1",
+      "title": "AutoWebWorld: Synthesizing Infinite Verifiable Web Environments via Finite State Machines",
+      "pdf_path": "data/corpus/papers/2602.14296v1.pdf",
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "pages": 27,
+      "origin": "real"
+    }
+  ],
+  "provenance": [
+    {
+      "id": "2602.14296v1:design",
+      "method": "agent_design_example",
+      "model": null,
+      "prompt_sha256": null,
+      "settings_sha256": null,
+      "source_input_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "note": "Hand-constructed M2 schema example from pinned source; not new automatic extraction or production acceptance."
+    }
+  ],
+  "anchors": [
+    {
+      "id": "2602.14296v1-table-1:anchor",
+      "paper_id": "2602.14296v1",
+      "page": 6,
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "bbox_pdf_top_left": [
+        54.709129333496094,
+        210.41087341308594,
+        287.4436340332031,
+        285.9561767578125
+      ],
+      "document_path": "data/extracted/2602.14296v1/d2366b4006fedebe/document.json",
+      "document_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "docling_ref": "#/tables/1",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": "data/extracted/2602.14296v1/d2366b4006fedebe/table-1-page6-0.png",
+      "crop_sha256": "9c04f11266bbf9ef6fe49cc84d920e1f12054a8b3c840788416c0d3050fe9c9f",
+      "granularity": "region"
+    },
+    {
+      "id": "2602.14296v1-table-1:table:cell:anchor",
+      "paper_id": "2602.14296v1",
+      "page": 6,
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "bbox_pdf_top_left": [
+        54.709129333496094,
+        210.41087341308594,
+        287.4436340332031,
+        285.9561767578125
+      ],
+      "document_path": "data/extracted/2602.14296v1/d2366b4006fedebe/document.json",
+      "document_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "docling_ref": "#/tables/1",
+      "source_cell_index": 5,
+      "word_ids": [],
+      "crop_path": "data/extracted/2602.14296v1/d2366b4006fedebe/table-1-page6-0.png",
+      "crop_sha256": "9c04f11266bbf9ef6fe49cc84d920e1f12054a8b3c840788416c0d3050fe9c9f",
+      "granularity": "region"
+    },
+    {
+      "id": "2602.14296v1-picture-5:anchor",
+      "paper_id": "2602.14296v1",
+      "page": 8,
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "bbox_pdf_top_left": [
+        308.726318359375,
+        68.80009460449219,
+        537.8922119140625,
+        208.33665466308594
+      ],
+      "document_path": "data/extracted/2602.14296v1/d2366b4006fedebe/document.json",
+      "document_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "docling_ref": "#/pictures/5",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": "data/extracted/2602.14296v1/d2366b4006fedebe/picture-5-page8-0.png",
+      "crop_sha256": "4bc5ba6c12fa27faef75b7242a101fc32186195b6257842a353b3c5964ea7516",
+      "granularity": "region"
+    },
+    {
+      "id": "2602.14296v1:passage-anchor",
+      "paper_id": "2602.14296v1",
+      "page": 4,
+      "pdf_sha256": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+      "bbox_pdf_top_left": [
+        54.275,
+        487.4043474,
+        291.09334787999995,
+        639.4182256070796
+      ],
+      "document_path": "data/extracted/2602.14296v1/d2366b4006fedebe/document.json",
+      "document_sha256": "72de4eff75b390f1bb71f561e81201d26a4d2cb80e04ba3d98137fa5b273f33a",
+      "docling_ref": "#/texts/154",
+      "source_cell_index": null,
+      "word_ids": [],
+      "crop_path": null,
+      "crop_sha256": null,
+      "granularity": "passage"
+    }
+  ],
+  "regions": [
+    {
+      "id": "2602.14296v1-table-1",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "kind": "table",
+      "original_caption": "Table 2. Total cost for different stages.",
+      "corrected_label": null,
+      "parent_id": null,
+      "raw_detection_id": "2602.14296v1-table-1"
+    },
+    {
+      "id": "2602.14296v1-picture-5",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "kind": "chart",
+      "original_caption": "Figure 5. Ablation Study of Grounding Training Data on Qwen2.5VL-3B.",
+      "corrected_label": null,
+      "parent_id": null,
+      "raw_detection_id": "2602.14296v1-picture-5"
+    }
+  ],
+  "tables": [
+    {
+      "id": "2602.14296v1-table-1:table",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "region_id": "2602.14296v1-table-1",
+      "continuation_of": null,
+      "grid_status": "partial",
+      "source_rows": 5,
+      "source_columns": 3
+    }
+  ],
+  "columns": [
+    {
+      "id": "2602.14296v1-table-1:table:column",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "table_id": "2602.14296v1-table-1:table",
+      "index": 2,
+      "header_path": [
+        "Cost"
+      ],
+      "metric_id": "2602.14296v1:table-metric",
+      "role": "measurement"
+    }
+  ],
+  "rows": [
+    {
+      "id": "2602.14296v1-table-1:table:row",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "table_id": "2602.14296v1-table-1:table",
+      "index": 1,
+      "label_path": [
+        "FSM Generation"
+      ],
+      "configuration_id": "2602.14296v1:table-configuration",
+      "context_id": "2602.14296v1:table-context"
+    }
+  ],
+  "cells": [
+    {
+      "id": "2602.14296v1-table-1:table:cell",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:table:cell:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "row_id": "2602.14296v1-table-1:table:row",
+      "column_id": "2602.14296v1-table-1:table:column",
+      "raw_text": "$ 57.10",
+      "row_span": 1,
+      "column_span": 1,
+      "footnote_refs": [],
+      "interpretation": "single_value"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "2602.14296v1:table-configuration",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "method_name": "FSM Generation",
+      "backbone": "GPT-5.1",
+      "settings": {
+        "stage": "FSM Generation",
+        "backbone": "GPT-5.1",
+        "task_set": null,
+        "protocol": null
+      }
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:coordinate_reward:true:config",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "method_name": "Qwen2.5VL-3B",
+      "backbone": "Qwen2.5VL-3B",
+      "settings": {
+        "grounding": "with"
+      }
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:coordinate_reward:false:config",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "method_name": "Qwen2.5VL-3B",
+      "backbone": "Qwen2.5VL-3B",
+      "settings": {
+        "grounding": "without"
+      }
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:total_reward:true:config",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "method_name": "Qwen2.5VL-3B",
+      "backbone": "Qwen2.5VL-3B",
+      "settings": {
+        "grounding": "with"
+      }
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:total_reward:false:config",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "method_name": "Qwen2.5VL-3B",
+      "backbone": "Qwen2.5VL-3B",
+      "settings": {
+        "grounding": "without"
+      }
+    }
+  ],
+  "contexts": [
+    {
+      "id": "2602.14296v1:table-context",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "reporting_region_ids": [
+        "2602.14296v1-table-1"
+      ],
+      "benchmark": null,
+      "conditions": {
+        "stage": "FSM Generation",
+        "backbone": "GPT-5.1",
+        "task_set": null,
+        "protocol": null
+      }
+    },
+    {
+      "id": "2602.14296v1-picture-5:context",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "reporting_region_ids": [
+        "2602.14296v1-picture-5"
+      ],
+      "benchmark": null,
+      "conditions": {
+        "backbone": "Qwen2.5VL-3B",
+        "training_protocol": null
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "id": "2602.14296v1:table-metric",
+      "name": "construction_cost",
+      "unit": "usd",
+      "direction": "lower"
+    },
+    {
+      "id": "2602.14296v1-picture-5:coordinate_reward",
+      "name": "coordinate_reward",
+      "unit": null,
+      "direction": "higher"
+    },
+    {
+      "id": "2602.14296v1-picture-5:total_reward",
+      "name": "total_reward",
+      "unit": null,
+      "direction": "higher"
+    }
+  ],
+  "comparison_scopes": [],
+  "panels": [
+    {
+      "id": "2602.14296v1-picture-5:panel",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "region_id": "2602.14296v1-picture-5",
+      "label": "Grounding-data ablation",
+      "chart_type": "dual_axis_line"
+    }
+  ],
+  "axes": [
+    {
+      "id": "2602.14296v1-picture-5:panel:x",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "side": "x",
+      "label": "Steps",
+      "scale": "linear",
+      "metric_id": null,
+      "unit": "steps"
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:left",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "side": "left",
+      "label": "Coordinate Reward",
+      "scale": "linear",
+      "metric_id": "2602.14296v1-picture-5:coordinate_reward",
+      "unit": null
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:right",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "side": "right",
+      "label": "Total Reward",
+      "scale": "linear",
+      "metric_id": "2602.14296v1-picture-5:total_reward",
+      "unit": null
+    }
+  ],
+  "series": [
+    {
+      "id": "2602.14296v1-picture-5:panel:coordinate_reward:true",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "x_axis_id": "2602.14296v1-picture-5:panel:x",
+      "y_axis_id": "2602.14296v1-picture-5:panel:left",
+      "metric_id": "2602.14296v1-picture-5:coordinate_reward",
+      "label": "coordinate_reward w/ Grounding",
+      "configuration_id": "2602.14296v1-picture-5:panel:coordinate_reward:true:config",
+      "context_id": "2602.14296v1-picture-5:context",
+      "style": {
+        "color": "teal",
+        "marker": "circle",
+        "line": "dashed"
+      },
+      "trend": "unknown",
+      "trend_status": "unreviewed",
+      "sampling": "not_digitized"
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:coordinate_reward:false",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "x_axis_id": "2602.14296v1-picture-5:panel:x",
+      "y_axis_id": "2602.14296v1-picture-5:panel:left",
+      "metric_id": "2602.14296v1-picture-5:coordinate_reward",
+      "label": "coordinate_reward w/o Grounding",
+      "configuration_id": "2602.14296v1-picture-5:panel:coordinate_reward:false:config",
+      "context_id": "2602.14296v1-picture-5:context",
+      "style": {
+        "color": "black",
+        "marker": "square",
+        "line": "dashed"
+      },
+      "trend": "unknown",
+      "trend_status": "unreviewed",
+      "sampling": "not_digitized"
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:total_reward:true",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "x_axis_id": "2602.14296v1-picture-5:panel:x",
+      "y_axis_id": "2602.14296v1-picture-5:panel:right",
+      "metric_id": "2602.14296v1-picture-5:total_reward",
+      "label": "total_reward w/ Grounding",
+      "configuration_id": "2602.14296v1-picture-5:panel:total_reward:true:config",
+      "context_id": "2602.14296v1-picture-5:context",
+      "style": {
+        "color": "teal",
+        "marker": "circle",
+        "line": "solid"
+      },
+      "trend": "unknown",
+      "trend_status": "unreviewed",
+      "sampling": "not_digitized"
+    },
+    {
+      "id": "2602.14296v1-picture-5:panel:total_reward:false",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-picture-5:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "panel_id": "2602.14296v1-picture-5:panel",
+      "x_axis_id": "2602.14296v1-picture-5:panel:x",
+      "y_axis_id": "2602.14296v1-picture-5:panel:right",
+      "metric_id": "2602.14296v1-picture-5:total_reward",
+      "label": "total_reward w/o Grounding",
+      "configuration_id": "2602.14296v1-picture-5:panel:total_reward:false:config",
+      "context_id": "2602.14296v1-picture-5:context",
+      "style": {
+        "color": "black",
+        "marker": "square",
+        "line": "solid"
+      },
+      "trend": "unknown",
+      "trend_status": "unreviewed",
+      "sampling": "not_digitized"
+    }
+  ],
+  "points": [],
+  "measurements": [
+    {
+      "id": "2602.14296v1-table-1:table:cell:measurement",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1-table-1:table:cell:anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "owner_kind": "cell",
+      "owner_id": "2602.14296v1-table-1:table:cell",
+      "metric_id": "2602.14296v1:table-metric",
+      "configuration_id": "2602.14296v1:table-configuration",
+      "context_id": "2602.14296v1:table-context",
+      "value": {
+        "kind": "printed",
+        "raw_token": "$ 57.10",
+        "raw_decimal": "57.10",
+        "unit": "usd",
+        "normalized_decimal": "57.10",
+        "normalized_unit": "usd",
+        "factor": "1",
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "result_identity": "2602.14296v1-table-1:table:cell:source-claim",
+      "identity_status": "source_claim_only",
+      "same_result_as": null,
+      "conflict_group": null
+    }
+  ],
+  "passages": [
+    {
+      "id": "2602.14296v1:passage",
+      "paper_id": "2602.14296v1",
+      "anchor_ids": [
+        "2602.14296v1:passage-anchor"
+      ],
+      "review_state": "candidate",
+      "provenance_id": "2602.14296v1:design",
+      "section_path": [
+        "4. AutoWebWorld"
+      ],
+      "text": "As shown in Figure 2, the first step of AutoWebWorld is to generate an FSM. Based on the abstraction of state s = (p, σ) and deterministic transition T in Section 3, we instantiate each website as an FSM specification for subsequent web generation and state-graph search. Given a web theme and reference website name, the goal of FSM generation is to produce a page set P, define a signature space Σp for each page, and specify executable transitions and goal states as a set of rules. Each transition is characterized by explicit precondition and effect rules, which ground executable interactions as a computable mapping (s, a) → s′ and make goal attainment decidable from the internal state.",
+      "raw_text_refs": [
+        "#/texts/154"
+      ],
+      "role": "method",
+      "linked_region_ids": []
+    }
+  ],
+  "figure_nodes": [],
+  "figure_edges": [],
+  "assertions": [],
+  "coverage": [
+    {
+      "region_id": "2602.14296v1-table-1",
+      "status": "sampled",
+      "represented_targets": 0,
+      "annotated_targets": null,
+      "source_completeness": "unknown",
+      "audit_artifact_sha256": null,
+      "note": "Design sample only. Whole-source extraction and completeness have not been evaluated."
+    },
+    {
+      "region_id": "2602.14296v1-picture-5",
+      "status": "sampled",
+      "represented_targets": 0,
+      "annotated_targets": null,
+      "source_completeness": "unknown",
+      "audit_artifact_sha256": null,
+      "note": "Design sample only. Whole-source extraction and completeness have not been evaluated."
+    }
+  ]
+}

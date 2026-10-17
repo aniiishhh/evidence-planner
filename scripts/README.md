@@ -8,6 +8,8 @@ A script not imported by the server can still be necessary for reproducibility. 
 
 | Entry point | Purpose |
 | --- | --- |
+| `validate_revamp_design.py` | Check isolated M2 schemas, source-bound examples, 26 development drafts and input/scoring separation; no ingestion or runtime publication. Explicit `--write-schemas`/`--write-manifest` freeze intentional design snapshots. |
+| `audit_revamp_dependencies.py` | Rebuild M2a static import/caller, descriptor/UI and frozen-cost binding inventory; no runtime module imports, inference or deletion. |
 | `verify_delivery.py` | Check saved-input hashes and runtime model compatibility; no inference. `--write-manifest` deliberately refreshes the local delivery inventory after changes. |
 | `verify_source_references.py`, `verify_source_answers.py` | Check source-bound annotation files and arithmetic, not new accuracy predictions |
 | `verify_rebuild.py` | Fresh isolated physical rebuild from saved canonical data/embeddings; no inference |

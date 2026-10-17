@@ -1,5 +1,7 @@
 # Revamp pilot cohort: M1 complete
 
+Current follow-up: M2/M2a have since completed; see [contracts/blueprints](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md). The source-inventory facts below remain the frozen M1 record.
+
 Frozen 2026-10-17 on `revamp/evidence-ingestion-pilot`. This completes paper selection and source inventory only. **M2 and the new ingestion pipeline have not started.**
 
 All 15 provisional candidates were retained after source/layout inspection. They already cover the requested evidence types; no new papers were downloaded and no model outcomes were used to discard a candidate. The other 85 papers are deferred, not rejected.
