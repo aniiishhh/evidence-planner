@@ -34,7 +34,7 @@ EXAMPLES = [
     ),
     (
         "Figures",
-        "How does AutoWebWorld's WebVoyager performance change as the training sample size increases?",
+        "On which ToolQA categories does BAGEL perform worse than zero-shot despite a higher overall average?",
     ),
     (
         "Linked evidence",
@@ -44,6 +44,7 @@ EXAMPLES = [
         "Grouping",
         "In WALT's Classifieds ablation, group configurations by backbone and give the unweighted mean success rate and contributing counts.",
     ),
+    ("Comparisons", "In SteP's full MiniWoB++ comparison, on which tasks does SteP few-shot have a higher success rate than Flat few-shot?"),
 ]
 
 
@@ -77,6 +78,10 @@ class EvidenceResources:
                     k: p["data"][k] for k in ("short_name", "title", "abstract_url")
                 }
             self.native = NativeCatalog(self.store, self.papers)
+            self.chart_fact_counts = Counter()
+            for kind in ("chart_relation", "chart_relation_coverage"):
+                for oid in rd.posting("kind", kind):
+                    self.chart_fact_counts[rd.get(oid)["data"]["region_id"]] += 1
             self.native_index = NativeIndex(self.root, self.native, self.descriptor["generation_id"])
             self.template_vectors = {r["id"] for r in self.vectors.records if template_text(r["content"])}
             self.vector_counts = Counter(r["paper_id"] for r in self.vectors.records)
@@ -124,6 +129,7 @@ class EvidenceResources:
             },
             "native_columns": len(self.native.columns),
             "native_index": self.native_index.identity,
+            "native_chart_facts": sum(self.chart_fact_counts.values()),
             "examples": [{"category": c, "question": q} for c, q in (
                 [("Ranking", "Which configuration has the highest success rate in fictional study 0?"),
                  ("Aggregation", "What is the mean success rate by backbone in fictional study 0?"),

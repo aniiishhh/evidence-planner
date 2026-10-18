@@ -74,8 +74,17 @@ function source(s) {
   line.append(a);
   if (s.synthetic) line.append(el("span", "Fictional data"));
   if (s.page) line.append(el("span", `Page ${s.page}`));
-  if (s.caption) line.append(el("span", s.caption));
+  if (s.caption) a.title = s.caption;
   return line;
+}
+function compactTable(headers, rows) {
+  const wrap = el("div", undefined, "table-wrap"), table = el("table");
+  const head = el("thead"), tr = el("tr");
+  headers.forEach((label) => { const th = el("th", label); th.scope = "col"; tr.append(th); });
+  head.append(tr); table.append(head);
+  const body = el("tbody");
+  rows.forEach((values) => { const row = el("tr"); values.forEach((value) => row.append(el("td", value))); body.append(row); });
+  table.append(body); wrap.append(table); return wrap;
 }
 function numberTable(numbers) {
   const wrap = el("div", undefined, "table-wrap"),
@@ -112,7 +121,8 @@ function showResults(data) {
   target.replaceChildren();
   const r = data.result;
   const analysis = r.analytical;
-  if (analysis) {
+  const comparisons = (analysis?.groups || []).filter((g) => g.comparison_rows);
+  if (analysis && !comparisons.length) {
     const wrap = el("div", undefined, "table-wrap"),
       table = el("table"),
       head = el("thead"),
@@ -159,7 +169,18 @@ function showResults(data) {
       ),
     );
   }
-  if (r.measurements.length) {
+  comparisons.forEach((g) => {
+    target.append(el("h3", "Matching source rows"),
+      el("p", `${g.value} matches · ${g.contributing_count} comparable rows · ${g.unknown_count} unknown`, "note"));
+    if (g.comparison_rows.length) {
+      const first = g.comparison_rows[0];
+      target.append(compactTable(["Row", first.left_column, "Comparison", first.right_column],
+        g.comparison_rows.map((row) => [row.row, row.left, row.symbol, row.right])));
+    }
+    if (g.source) target.append(source(g.source));
+    target.append(details("Comparison population and provenance", g.population));
+  });
+  if (r.measurements.length && !comparisons.length) {
     if (data.query.kind === "numerical")
       target.append(
         el(
@@ -178,7 +199,19 @@ function showResults(data) {
       target.append(d);
     }
   }
-  for (const e of r.evidence.filter((e) => e.id)) {
+  const chartFacts = r.evidence.filter((e) => e.chart_relation);
+  if (chartFacts.length) {
+    target.append(el("h3", "Displayed chart relationships"), compactTable(
+      ["Panel", "Category", "Series", "Displayed height", "Compared with"],
+      chartFacts.map(({chart_relation: c}) => [c.panel.text, c.category.text, c.left_series.text,
+        ({higher: "Higher", lower: "Lower", indistinguishable: "Too close to distinguish"})[c.relation], c.right_series.text])));
+    const coverage = r.evidence.filter((e) => e.chart_coverage);
+    if (coverage.length) target.append(details("Chart coverage and limits", coverage.map(e => e.text).join("\n\n")));
+  }
+  const passages = r.evidence.filter((e) => e.id && !e.chart_relation && !e.chart_coverage);
+  const additional = el("details");
+  additional.append(el("summary", `Supporting passages (${passages.length})`));
+  for (const [index, e] of passages.entries()) {
     const item = el("article", undefined, "evidence");
     item.append(source(e.source), el("blockquote", e.text));
     item.append(
@@ -190,9 +223,12 @@ function showResults(data) {
         "note",
       ),
     );
-    target.append(item);
+    (chartFacts.length || index >= 3 ? additional : target).append(item);
   }
+  if (additional.children.length > 1) target.append(additional);
   const sources = [
+    ...(analysis?.groups || []).filter((g) => g.source).map((g) => g.source),
+    ...(analysis?.groups || []).flatMap((g) => g.population?.sources || []),
     ...r.measurements.map((n) => n.source),
     ...r.evidence.filter((e) => e.source).map((e) => e.source),
   ];
@@ -208,6 +244,7 @@ function showResults(data) {
         s.caption || `Original source region from ${s.paper}, page ${s.page}`;
       image.loading = "lazy";
       d.append(image);
+      if (s.caption) d.append(el("p", s.caption, "note"));
       target.append(d);
     }
   if (data.query.kind === "hybrid")
@@ -218,7 +255,7 @@ function showResults(data) {
         "note",
       ),
     );
-  target.append(el("p", data.qualification, "note"));
+  target.append(details("Evidence limitations", data.qualification));
 }
 
 function showAnswer(data) {

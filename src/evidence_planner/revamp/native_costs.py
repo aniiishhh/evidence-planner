@@ -1,11 +1,12 @@
 """Measured cost model for the native operators; no QA labels or route targets."""
 
-import inspect
 import json
+import platform
 from collections import Counter
 from pathlib import Path
 from statistics import median
 
+import faiss
 import numpy as np
 from scipy.optimize import nnls
 
@@ -22,10 +23,10 @@ def identity(api):
         {
             "generation": api.descriptor["generation_id"],
             "index": api.native_index.identity,
-            "operators": {
-                name: inspect.getsource(getattr(type(api), name))
-                for name in ("plans", "execute", "eligible_vectors", "source", "measurement", "_bounded")
-            },
+            "runtime_class": type(api).__module__ + "." + type(api).__qualname__,
+            "environment": {"machine": platform.machine(), "python": platform.python_version(),
+                            "numpy": np.__version__, "faiss": faiss.__version__,
+                            "faiss_threads": faiss.omp_get_max_threads()},
             "code": {
                 p.name: sha(p)
                 for p in Path(__file__).parent.glob("*.py")
@@ -39,6 +40,9 @@ def identity(api):
                     "access.py",
                     "semantic_ops.py",
                     "unit_semantics.py",
+                    "native_compare.py",
+                    "grounded_runtime.py",
+                    "resources.py",
                 }
             },
         }
@@ -79,6 +83,7 @@ def work(api, q, plan):
             (subset if plan.startswith("P05") else n) * api.vectors.vectors.shape[1] / 1e6
         )
         out["witnesses"] = min(subset, q.limit)
+        out["witnesses"] += sum(api.chart_fact_counts.get(rid, 0) for rid in q.region_ids)
         if q.kind == "hybrid":
             priors = [
                 v
@@ -197,12 +202,15 @@ def workload(api):
 
 def calibrate(api, repetitions=3):
     api.cost_model = None
+    start_identity = identity(api)
     cases = workload(api)
     frozen = [
         {"split": split, "type": type(q).__name__, "query": q.model_dump(), "vector": pos}
         for split, q, pos in cases
     ]
     p = path(api)
+    if p.stem != start_identity:
+        raise RuntimeError("Operator implementation changed before measurement started")
     p.parent.mkdir(parents=True, exist_ok=True)
     p.with_name(p.stem + "-workload.json").write_text(json.dumps(frozen, indent=2) + "\n")
     measured = []
@@ -267,7 +275,7 @@ def calibrate(api, repetitions=3):
             }
         )
     report = {
-        "identity": identity(api),
+        "identity": start_identity,
         "generation_id": api.descriptor["generation_id"],
         "features": FEATURES,
         "weights": w.tolist(),
@@ -285,6 +293,8 @@ def calibrate(api, repetitions=3):
         "qualification": "Warm operator/source timings; separate from QA accuracy and model latency. No route quotas.",
     }
     p.with_name(p.stem + "-measurements.json").write_text(json.dumps(measured, indent=2) + "\n")
+    if identity(api) != start_identity:
+        raise RuntimeError("Runtime/environment changed during measurement; raw samples retained, model not activated")
     p.write_text(json.dumps(report, indent=2) + "\n")
     api.cost_model = report
     return report

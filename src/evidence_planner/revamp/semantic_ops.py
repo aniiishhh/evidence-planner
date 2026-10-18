@@ -15,20 +15,26 @@ def execute(api, q, plan, vector):
     )
     evidence = []
     regions = set()
+    chart_regions = set(q.region_ids)
     join_links = []
     for hit in found["hits"]:
         rep = api.vectors.record(hit["id"])
         rd.work["vector_result_metadata_fetches"] += 1
         parent = rd.get(rep["parent_id"])
+        chart_record = parent["kind"] in {"chart_relation", "chart_relation_coverage"}
         evidence.append(
             {
-                "id": rep["id"],
-                "kind": rep["label"],
-                "text": rep["content"],
+                "id": parent["id"] if chart_record else rep["id"],
+                "kind": parent["kind"] if chart_record else rep["label"],
+                "text": parent["data"]["text"] if chart_record else rep["content"],
+                "chart_relation": parent["data"].get("relation") if chart_record else None,
+                "chart_coverage": parent["data"].get("coverage") if chart_record else None,
                 "score": hit["score"],
                 "source": api.source(parent, rd, rep.get("record_refs", [])),
             }
         )
+        if rep["label"] == "figure":
+            chart_regions.update(r for r in rep.get("record_refs", []) if r.startswith("region:"))
         if q.kind == "hybrid":
             regions.update(r for r in rep.get("record_refs", []) if r.startswith("region:"))
             for link in rd.links(parent["id"]):
@@ -37,6 +43,20 @@ def execute(api, q, plan, vector):
                 ):
                     regions.add(link["other_id"])
                     join_links.append(link)
+    present = {e["id"] for e in evidence}
+    for rid in sorted(chart_regions):
+        if not api.chart_fact_counts.get(rid):
+            continue
+        for oid in rd.posting("parent", "figure:" + rid.removeprefix("region:")):
+            record = rd.get(oid)
+            if record["kind"] not in {"chart_relation", "chart_relation_coverage"} or oid in present:
+                continue
+            evidence.append({"id": oid, "kind": record["kind"], "text": record["data"]["text"],
+                             "chart_relation": record["data"].get("relation"),
+                             "chart_coverage": record["data"].get("coverage"),
+                             "score": None, "source": api.source(record, rd)})
+            present.add(oid)
+            rd.work["native_chart_facts"] += 1
     measurements = []
     if q.kind == "hybrid":
         ids = (

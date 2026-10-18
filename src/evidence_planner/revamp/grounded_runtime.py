@@ -56,6 +56,7 @@ class EvidenceAPI(EvidenceResources):
             ordered = (
                 all(self.native.columns[self.native.aliases[s.column]]["ordered"] for s in q.selections)
                 and q.count_mode == "numeric"
+                and q.operation != "compare"
             )
             plans = [
                 {

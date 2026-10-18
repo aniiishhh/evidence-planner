@@ -1,3 +1,5 @@
+Current revamp checkpoint: see [implementation status](../docs/implementation-status.md). `evidence serve` loads the active 15-paper descriptor. `ingest_bar_relations.py` and `publish_bar_relations.py --embed --activate` are the frozen native-bar stage/publication commands; they preserve previous generations. `build_revamp_mocks.py` publishes separate fictional scales; `check_revamp_mocks.py` uses independent SQLite truth. Use fresh output paths for changed QA implementations. Do not run historical benchmarks or refit costs merely to repeat existing measurements.
+
 # Script entry points
 
 Run from the repository root with `.venv/bin/python scripts/<name>.py` or `uv run python scripts/<name>.py`. The dashboard itself is `uv run evidence serve --warm-ann`.

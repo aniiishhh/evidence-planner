@@ -1,0 +1,103 @@
+{
+  "generation_id": "3c84d143d62bd06ee51b381822c4941a36ffb215069bd728bd5b21fdb023d7c1",
+  "descriptor": "data/revamp/bar-relations-v1/searchable.json",
+  "records": 34293,
+  "vectors": 3256,
+  "bar_relations": {
+    "candidate_figures": 6,
+    "supported_figures": 4,
+    "relations": 58,
+    "scalars_extracted": false
+  },
+  "full_development_run_before_typed_agreement": {
+    "artifact": "artifacts/revamp/qa-v1/predictions-native-relations.json",
+    "requests": 26,
+    "status_counts": {
+      "ok": 17,
+      "clarification": 9
+    },
+    "answer_status_counts": {
+      "executed_facts": 10,
+      "none": 9,
+      "grounded_candidate": 5,
+      "rejected_unsupported_output": 1,
+      "rejected_semantic_mismatch": 1
+    },
+    "routes": {
+      "N_ORDER": 7,
+      "N_POST": 2,
+      "P05": 6,
+      "N_POST + N_POST": 1,
+      "P06_POST": 1
+    }
+  },
+  "typed_protocol_targeted_checks": [
+    {
+      "id": "RDEV-001",
+      "status": "ok",
+      "answer_status": "executed_facts",
+      "message": null,
+      "validation_error": null
+    },
+    {
+      "id": "RDEV-009",
+      "status": "ok",
+      "answer_status": "executed_facts",
+      "message": null,
+      "validation_error": null
+    },
+    {
+      "id": "RDEV-011",
+      "status": "clarification",
+      "answer_status": null,
+      "message": "Arithmetic needs nonempty source values with one established, nonconflicting unit",
+      "validation_error": null
+    },
+    {
+      "id": "RDEV-012",
+      "status": "clarification",
+      "answer_status": null,
+      "message": "Arithmetic needs nonempty source values with one established, nonconflicting unit",
+      "validation_error": null
+    },
+    {
+      "id": "RDEV-018",
+      "status": "ok",
+      "answer_status": "rejected_unsupported_output",
+      "message": null,
+      "validation_error": "Answer changed or invented a numerical token"
+    }
+  ],
+  "cost_checkpoint": {
+    "identity": "dfaab25a68fe740f31fc3d24c66b900f6f44115768fa5baac7e629bbc70b6668",
+    "calibration_queries": 39,
+    "validation_queries": 13,
+    "routes": {
+      "N_ORDER": 6,
+      "N_POST": 2,
+      "P06": 1,
+      "P06_POST": 2,
+      "P05": 2
+    },
+    "within_20_percent": 8,
+    "median_regret_ratio": 1.0700733645112808,
+    "median_prediction_ratio_error": 2.2421248651384866,
+    "median_prediction_absolute_error_ms": 1.2676081707728974
+  },
+  "limits": [
+    "Full development run predates the typed agreement/span protocol; targeted checks cannot be pooled into a new full-run score.",
+    "Automatic support checks, execution counts and source-region hits are not independent QA accuracy.",
+    "SteP and pop-up arithmetic checks remain blocked by unresolved/conflicting source units.",
+    "ShowUI prose is withheld for an unsupported numerical token; quote-source binding itself is now handled by code.",
+    "One native grouped-bar specialization supports four of six eligible figures; other figures and chart scalars remain qualified.",
+    "Visual browser review was blocked by the browser URL policy; API and JavaScript checks passed.",
+    "Remaining M11 independent-seed/scale work and source unit/condition/cross-table gaps are not complete."
+  ],
+  "latest_live_chart_span_check": {
+    "artifact": "artifacts/revamp/qa-v1/chart-span-final.json",
+    "status": "ok",
+    "answer_status": "grounded_candidate",
+    "selected": "P05",
+    "qualification": "One positive current-protocol API check, separate from the complete development run."
+  }
+}

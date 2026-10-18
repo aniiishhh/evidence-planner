@@ -1,3 +1,5 @@
+import sqlite3
+from copy import deepcopy
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -190,6 +192,95 @@ def test_explicit_backbone_field_needs_no_known_model_brand(api):
     assert group["keys"] == ["Cedar"]
 
 
+def comparison_columns(api, tmp_path):
+    additions = []
+    for record in list(api.store.entries.values()):
+        if record["kind"] not in {"cell", "measurement"}:
+            continue
+        new = deepcopy(record)
+        index = int(new["id"].rsplit(":", 1)[1])
+        new["id"] = new["id"].replace(":z:", ":other:")
+        fact = new["data"]["source_fact"] if new["kind"] == "measurement" else new["data"]
+        fact["column"] = 2
+        fact["header"]["text"] = "Alternative latency (ms)"
+        fact["value"]["raw_decimal"] = ["3.5", "10", None][index]
+        fact["value"]["raw_token"] = ["3.5", "10", "n/a"][index]
+        additions.append(new)
+    api.store.entries.update({r["id"]: r for r in additions})
+    api.store.stats["kinds"].update(measurement=6, cell=6)
+    api.native = NativeCatalog(api.store, api.native.papers)
+    api.native_index.close()
+    api.native_index = NativeIndex(tmp_path / "comparison", api.native, "comparison")
+    by_header = {g["header"]: api.native.column_alias[gid] for gid, g in api.native.columns.items()}
+    return [Selection(column=by_header[h], rows=[]) for h in ("Latency (ms)", "Alternative latency (ms)")]
+
+
+@pytest.mark.parametrize("predicate,sql", [("lt", "<"), ("le", "<="), ("gt", ">"), ("ge", ">="), ("eq", "="), ("ne", "<>")])
+def test_source_row_comparison_matches_sqlite(api, tmp_path, predicate, sql):
+    q = step(operation="compare", comparison=predicate, count_mode="all", selections=comparison_columns(api, tmp_path))
+    validate_program(Program(steps=[q], unresolved=[]), api.native, ["region:z"], "compare latencies")
+    db = sqlite3.connect(":memory:")
+    db.execute("create table truth (row_label text, a numeric, b numeric)")
+    db.executemany("insert into truth values (?,?,?)", [("machine 0", "2.5", "3.5"), ("machine 1", "10", "10"), ("machine 2", None, None)])
+    expected = [r[0] for r in db.execute(f"select row_label from truth where a {sql} b order by row_label")]
+    results = [native_ops.execute(api, q, p) for p in ("N_SCAN", "N_POST")]
+    assert results[0]["signature"] == results[1]["signature"]
+    group = results[0]["analytical"]["groups"][0]
+    assert [r["row"] for r in group["comparison_rows"]] == expected
+    assert int(group["value"]) == len(expected)
+    assert group["unknown_count"] == 1
+    assert group["population"]["examined_row_count"] == 3
+    assert results[0]["work"]["decimal_comparisons"] == 2
+    db.close()
+
+
+def test_comparison_refuses_incompatible_units_and_preserves_zero_provenance(api, tmp_path):
+    q = step(operation="compare", comparison="lt", count_mode="all", selections=comparison_columns(api, tmp_path))
+    for r in api.native.facts.values():
+        if r["data"]["source_fact"]["column"] == 2:
+            r["data"]["source_fact"]["header"]["text"] = "Cost (USD)"
+    result = native_ops.execute(api, q, "N_POST")
+    group = result["analytical"]["groups"][0]
+    assert group["value"] == "0"
+    assert group["unknown_count"] == 3
+    assert group["contributing_count"] == 0
+    assert group["source"]["region_id"] == "region:z"
+    from evidence_planner.revamp.synthesis import render_numerical
+    answer = render_numerical(result)
+    assert "3 rows could not be compared" in answer["sentences"][0]["text"]
+
+
+def test_comparison_requires_explicit_contract_and_no_ordered_missing_scan(api, tmp_path):
+    from evidence_planner.revamp.grounded_runtime import EvidenceAPI
+    selections = comparison_columns(api, tmp_path)
+    q = step(operation="compare", comparison="lt", count_mode="all", selections=selections)
+    assert Step.model_validate(q.model_dump() | {"operation": "compare_rows"}).operation == "compare"
+    api.cost_model = None
+    assert not next(p for p in EvidenceAPI.plans(api, q) if p["id"] == "N_ORDER")["eligible"]
+    for invalid in (q.model_copy(update={"comparison": None}), q.model_copy(update={"count_mode": "numeric"}),
+                    q.model_copy(update={"selections": [selections[0], selections[0]]})):
+        with pytest.raises(ValueError):
+            validate_program(Program(steps=[invalid], unresolved=[]), api.native, ["region:z"], "compare latencies")
+
+
+def test_cost_run_refuses_activation_when_binding_changes(api, tmp_path, monkeypatch):
+    from evidence_planner.revamp import native_costs
+    from evidence_planner.revamp.grounded_runtime import EvidenceAPI
+    api.root = tmp_path
+    api.descriptor = {"generation_id": "fixture"}
+    api.plans = lambda q: EvidenceAPI.plans(api, q)
+    api.execute = lambda q, p, v: native_ops.execute(api, q, p)
+    bindings = iter(["start", "start", "changed"])
+    monkeypatch.setattr(native_costs, "identity", lambda _: next(bindings))
+    monkeypatch.setattr(native_costs, "workload", lambda _: [("calibration", step(), None), ("validation", step(operation="max"), None)])
+    with pytest.raises(RuntimeError, match="changed during measurement"):
+        native_costs.calibrate(api, repetitions=1)
+    directory = tmp_path / "artifacts/revamp/native-cost-models"
+    assert (directory / "start-measurements.json").exists()
+    assert not (directory / "start.json").exists()
+    assert api.cost_model is None
+
+
 def test_paired_exact_operands_and_units(api):
     q = step(
         operation="difference",
@@ -242,7 +333,7 @@ def test_bounded_compiler_repair_and_independent_audit(api):
     correct = Program(
         steps=[step(selections=[Selection(column="c0", rows=["r1"])])], unresolved=[]
     ).model_dump()
-    replies = [scope, invalid, correct, {"approved": True, "issues": []}]
+    replies = [scope, invalid, correct, correct]
     payloads = []
 
     class Provider:
@@ -262,8 +353,39 @@ def test_bounded_compiler_repair_and_independent_audit(api):
     assert program.steps[0].selections[0].rows == ["r1"]
     assert len(info["audits"]) == 2
     assert not info["audits"][0]["approved"]
-    assert len(payloads) == 4  # Scope, compile, one repair, audit; no retry loop.
+    assert len(payloads) == 4  # Scope, compile, one repair, independent compile.
+    assert "previous" not in payloads[-1] and "program" not in payloads[-1]
     assert "2.50" not in json.dumps(payloads)
+
+
+def test_typed_intent_signature_preserves_population_and_operand_order(api):
+    from evidence_planner.revamp.grounded_query import intent_signature
+    def signature(q):
+        return intent_signature(Program(steps=[q], unresolved=[]), api.native)
+    assert signature(step(operation="max")) == signature(step(operation="top_k", limit=1))
+    assert signature(step(lower="15.0")) == signature(step(lower="15"))
+    forward = step(operation="difference", selections=[Selection(column="c0", rows=["r1"]), Selection(column="c0", rows=["r0"])])
+    reverse = forward.model_copy(update={"selections": list(reversed(forward.selections))})
+    assert signature(forward) != signature(reverse)
+    assert signature(step(selections=[Selection(column="c0", rows=["r0"])])) != signature(step(selections=[Selection(column="c0", rows=["r1"])]))
+
+
+def test_unresolved_typed_disagreement_stops_after_one_repair(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import compile_question
+    scope = dict(kind="numerical", paper_ids=["paper"], regions=["region:z"], labels=[], purpose="explanation")
+    first = Program(steps=[step(selections=[Selection(column="c0", rows=["r0"])])], unresolved=[]).model_dump()
+    second = Program(steps=[step(selections=[Selection(column="c0", rows=["r1"])])], unresolved=[]).model_dump()
+    replies = [scope, first, second, first]
+    class Provider:
+        def __init__(self, **kwargs): pass
+        def chat(self, messages, **kwargs):
+            return {"response": {"choices": [{"message": {"content": json.dumps(replies.pop(0))}}]}}
+        def close(self): pass
+    _, program, info = compile_question("What latency is listed for machine 1?", api.native, provider_factory=Provider)
+    assert program is None and info["status"] == "clarification"
+    assert not replies
 
 
 def test_schema_with_no_context_is_satisfiable_and_cannot_invent_context():

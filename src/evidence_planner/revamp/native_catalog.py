@@ -30,6 +30,16 @@ class NativeCatalog:
         self.by_record = {}
         self.row_columns = defaultdict(set)
         self.regions = {r["id"]: r for r in store.records("region")}
+        self.chart_metadata = {}
+        for record in store.records("chart_relation"):
+            data = record["data"]
+            relation = data["relation"]
+            entry = self.chart_metadata.setdefault(data["region_id"], {"panels": {}, "series": set()})
+            entry["panels"].setdefault(relation["panel"]["text"], set()).add(relation["category"]["text"])
+            entry["series"].update(relation[k]["text"] for k in ("left_series", "right_series"))
+        self.chart_metadata = {rid: {"panels": {p: sorted(c) for p, c in data["panels"].items()},
+            "series": sorted(data["series"]), "qualitative_relations": True, "exact_scalar_values": False}
+            for rid, data in self.chart_metadata.items()}
         self.extraction = {
             r["data"]["region_id"]: {
                 "status": r["data"].get("status", "unknown"),

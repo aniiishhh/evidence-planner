@@ -151,7 +151,11 @@ def execute(api, step, plan):
     unique = {r["id"]: (r, rid) for r, rid in pairs}
     pairs = [unique[k] for k in sorted(unique)]
     analysis = None
-    if step.operation in PAIRED:
+    if step.operation == "compare":
+        from evidence_planner.revamp.native_compare import compare
+
+        analysis, pairs = compare(api, step, selections, rd)
+    elif step.operation in PAIRED:
         if any(len(s) != 1 for s in selections):
             raise ValueError("Each arithmetic operand must resolve to exactly one stored value")
         ordered_pairs = [s[0] for s in selections]

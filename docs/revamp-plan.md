@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-18. Status: **M1–M8b implemented; all 15 papers published as full-pilot-v5. M9 answer quality remains open.** The active engine is independent of legacy PilotAPI. One bounded native-grid pass improved three sections; zero counts retain examined-population provenance. M10 now has 1K/10K/25K/50K fictional measurements and independent operation checks. Continue remaining M11 scale/cost validation and M12 delivery; avoid repeated unchanged QA/calibration sweeps. See [current status](implementation-status.md).
+Date: 2026-10-18. Status: **15 real papers and main M10 mock scales are published; M9 QA and remaining M11/M12 gates are open.** Active `bar-relations-v1` adds row comparisons and 58 native bar relationships. Numerical intent now requires independent typed-program agreement; prose quotes are resolved from source/span IDs. See [current status](implementation-status.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -396,4 +396,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-The main M10 scales are published and checked. Continue M11 with independent-seed/scale validation and honest estimator limits, then M12 UI/delivery and migration cleanup. The 50K generation already passed 20 independent SQLite cases; do not rerun unchanged checks. M9 unresolved source/query gaps remain explicit and do not require repeated broad reruns.
+Repair source-unit/condition attribution through a new immutable ingestion version, then remaining cross-table capabilities and independent-seed/scale validation. Finish visual review/delivery after those concrete gaps. The complete 26-question run and five-case typed-protocol follow-up remain separate; do not rerun unchanged suites or pool them into a fictional score. Browser URL policy blocked visual observation; API and JS checks passed.
