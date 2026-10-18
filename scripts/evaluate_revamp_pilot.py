@@ -55,8 +55,13 @@ def evaluate(url, output):
             request = {"question": question["question"], "synthesize": True}
             try:
                 response = client.post(url + "/api/run", json=request)
-                response.raise_for_status()
                 result = response.json()
+                if response.is_error:
+                    result = {
+                        "status": "request_error",
+                        "http_status": response.status_code,
+                        "error": result.get("error", "API request failed"),
+                    }
             except (httpx.HTTPError, ValueError) as error:
                 result = {"status": "request_error", "error_type": type(error).__name__}
             predictions.append(

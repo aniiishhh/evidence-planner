@@ -6,7 +6,7 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from evidence_planner.provider import Voyager
+from evidence_planner.revamp.fast_provider import MODEL, FastProvider
 from evidence_planner.revamp.source_adapter import digest
 
 
@@ -102,7 +102,7 @@ def validate(answer, sources):
     return answer
 
 
-def synthesize(question, result, generation_id, *, provider_factory=Voyager):
+def synthesize(question, result, generation_id, *, provider_factory=FastProvider):
     all_sources = packet(result)
     # Bound context by complete records; analytical membership IDs remain in the trace.
     selected, budget = {}, 0
@@ -151,7 +151,7 @@ def synthesize(question, result, generation_id, *, provider_factory=Voyager):
                 },
                 {"role": "user", "content": json.dumps(payload)},
             ],
-            model="qwen36-35b-a3b",
+            model=MODEL,
             schema=Answer.model_json_schema(),
             max_tokens=1800,
             gateway_addons="off",
@@ -176,8 +176,9 @@ def synthesize(question, result, generation_id, *, provider_factory=Voyager):
             "status": "grounded_candidate",
             **answer.model_dump(),
             "sources": selected,
-            "model": "qwen36-35b-a3b",
+            "model": MODEL,
             "served_model": raw["response"].get("model"),
+            "served_provider": raw["response"].get("provider"),
             "request_sha256": digest(payload),
             "provider_replayed": raw["replayed"],
             "qualification": "Citation IDs, literal support quotes and numerical tokens are checked; semantic entailment is evaluated separately, not guaranteed by these checks.",

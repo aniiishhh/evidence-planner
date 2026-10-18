@@ -42,7 +42,7 @@
           <summary>How papers become queryable evidence</summary>
           <ol class="ingestion-flow">
             <li><strong>Read the PDF</strong><span>Docling keeps text, layout, tables and image crops.</span></li>
-            <li><strong>Interpret regions</strong><span>Qwen reads tables; Gemma describes charts and diagrams.</span></li>
+            <li><strong>Interpret regions</strong><span>Vision models map table cells, chart labels and figure structure.</span></li>
             <li><strong>Check the source</strong><span>Bind values to printed words. Keep uncertain output flagged.</span></li>
             <li><strong>Build both stores</strong><span>RocksDB keeps facts and indexes. FAISS finds relevant evidence.</span></li>
             <li><strong>Plan and answer</strong><span>Execute a costed route, then write from its sources and calculations.</span></li>

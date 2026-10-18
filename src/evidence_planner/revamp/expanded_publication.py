@@ -3,21 +3,29 @@
 import hashlib
 import json
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 from evidence_planner.revamp.embeddings import compatible_anchor, embed_texts
 from evidence_planner.revamp.expansion import BASE, CODE, atomic_json
+from evidence_planner.revamp.ordered_store import EvidenceStore
 from evidence_planner.revamp.publication import verify_generation, verify_vectors
 from evidence_planner.revamp.representations import PROTOCOL, build_records
 from evidence_planner.revamp.source_adapter import digest, read, sha
-from evidence_planner.revamp.store import EvidenceStore
 from evidence_planner.vectors import VectorStore
 
 
-def publish(*, allow_embeddings=False, activate=False):
-    source = read(BASE / "manifest.json")
+def coverage_rank(result):
+    """Same source-only criterion for every table; never use question/answer outcomes."""
+    count = len(result.get("accepted", []))
+    return (bool(count), not bool(result.get("quality", {}).get("errors", [])), count)
+
+
+def publish(*, allow_embeddings=False, activate=False, source_base=BASE):
+    source_base = Path(source_base)
+    source = read(source_base / "manifest.json")
     if source["status"] != "staged":
         raise ValueError("All pilot regions must finish staging before publication")
     for p, expected in source["bindings"].items():
@@ -29,15 +37,42 @@ def publish(*, allow_embeddings=False, activate=False):
             raise ValueError("Source pack changed")
         packs.append(read(e["path"]))
     by_paper = {p["paper"]["paper_id"]: p for p in packs}
-    tables, figures, rejected = [], [], []
+    historical_manifest = "data/revamp/full-pilot-v1/manifest.json"
+    same_historical_packs = source["packs"] == read(historical_manifest)["packs"]
+    tables, figures, rejected, selections, extra_bindings = [], [], [], [], {}
     for e in source["outputs"]:
         if sha(e["path"]) != e["sha256"]:
             raise ValueError("Extraction output changed")
         r = read(e["path"])["result"]
+        table = "-table-" in e["region_id"]
+        previous = Path("artifacts/revamp/full-pilot-v1/results") / (e["region_id"] + ".json")
+        if table and source.get("transport") and same_historical_packs and previous.exists():
+            old = read(previous)["result"]
+            if (
+                (
+                    not r.get("source_input_sha256")
+                    or old.get("source_input_sha256") == r.get("source_input_sha256")
+                )
+                and old.get("paper_id") == r.get("paper_id")
+                and bool(old.get("accepted"))
+                and coverage_rank(old) > coverage_rank(r)
+            ):
+                selections.append(
+                    {
+                        "region_id": e["region_id"],
+                        "selected": str(previous),
+                        "new_attempt": e["path"],
+                        "reason": "retain_better_source_checked_coverage",
+                        "selected_accepted": len(old.get("accepted", [])),
+                        "new_accepted": len(r.get("accepted", [])),
+                    }
+                )
+                extra_bindings[str(previous)] = sha(previous)
+                extra_bindings[historical_manifest] = sha(historical_manifest)
+                r = old
         if "context_bundle" not in r:
             rejected.append({"region_id": e["region_id"], "reason": "quarantined_without_context"})
             continue
-        table = "-table-" in e["region_id"]
         try:
             # Per-region foreign-key validation isolates unsupported output without changing its values.
             build_records([by_paper[r["paper_id"]]], [r] if table else [], [] if table else [r])
@@ -75,17 +110,20 @@ def publish(*, allow_embeddings=False, activate=False):
     matrix = np.asarray([old_map[r["content"]] for r in reps], dtype="float32")
     binding_paths = [
         *CODE,
+        *source["bindings"],
         __file__.split("Group Project/")[-1],
         "scripts/publish_expanded_pilot.py",
-        str(BASE / "manifest.json"),
+        str(source_base / "manifest.json"),
         "src/evidence_planner/revamp/representations.py",
         "src/evidence_planner/revamp/store.py",
+        "src/evidence_planner/revamp/ordered_store.py",
         "src/evidence_planner/revamp/embeddings.py",
         "src/evidence_planner/vectors.py",
         "src/evidence_planner/vector_metadata.py",
         "src/evidence_planner/provider.py",
     ]
     bindings = {p: sha(p) for p in binding_paths}
+    bindings.update(extra_bindings)
     bindings.update({e["path"]: e["sha256"] for e in [*source["packs"], *source["outputs"]]})
     identity = digest(
         {
@@ -142,11 +180,16 @@ def publish(*, allow_embeddings=False, activate=False):
                 "vector_count": len(reps),
                 "verification": verification,
                 "rejected_graphs": rejected,
+                "source_only_selection": selections,
+                "ingestion_transport": source.get("transport"),
                 "coverage": {
                     "papers": len(packs),
                     "regions": len(source["outputs"]),
                     "table_extractions": len(tables),
                     "figure_extractions": len(figures),
+                    "selected_status_counts": dict(
+                        Counter(r.get("status", "reused_published_table") for r in [*tables, *figures])
+                    ),
                     "warning": "Attempted detections and source-word checks are not an independently measured extraction accuracy rate.",
                 },
             }
@@ -165,7 +208,7 @@ def publish(*, allow_embeddings=False, activate=False):
         "ready_sha256": sha(target / "ready.json"),
     }
     verify_generation(descriptor)
-    descriptor_path = "data/revamp/full-pilot-v1/searchable.json"
+    descriptor_path = str(source_base / "searchable.json")
     atomic_json(descriptor_path, descriptor)
     if activate:
         atomic_json(

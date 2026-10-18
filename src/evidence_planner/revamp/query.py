@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from evidence_planner.provider import Voyager
+from evidence_planner.revamp.fast_provider import MODEL, FastProvider
 
 
 class Intent(BaseModel):
@@ -221,8 +221,8 @@ def simple_intent(question, papers, groups):
     return None
 
 
-def translate(question, papers, groups, *, provider_factory=Voyager):
-    """Validated templates, otherwise one bounded Qwen call with no QA answers."""
+def translate(question, papers, groups, *, provider_factory=FastProvider):
+    """Validated templates, otherwise one bounded model call with no QA answers."""
     simple = simple_intent(question, papers, groups)
     if simple is not None:
         return simple, {"method": "validated_language_template", "model": None}
@@ -335,11 +335,12 @@ def translate(question, papers, groups, *, provider_factory=Voyager):
                 ],
             )
             return intent, {
-                "model": "qwen36-35b-a3b",
+                "model": MODEL,
                 "provider_replayed": response["replayed"],
+                "served_provider": response["response"].get("provider"),
                 "validation": "model_output_rejected",
             }
-        return intent, {"model": "qwen36-35b-a3b", "provider_replayed": response["replayed"]}
+        return intent, {"model": MODEL, "provider_replayed": response["replayed"]}
     finally:
         api.close()
 
