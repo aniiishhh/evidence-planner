@@ -1,0 +1,3682 @@
+{
+  "protocol": "evidence-reliable-tables-v2",
+  "region_id": "2411.02391v2-table-7",
+  "paper_id": "2411.02391v2",
+  "source_input_sha256": "53ea28da8ced70e647dc6270ec2ec9e5032e25660eab1db4afee12e70b7306c5",
+  "proposal": {
+    "blocks": [
+      {
+        "group_tokens": [
+          "w0"
+        ],
+        "columns": [
+          {
+            "header_tokens": [],
+            "role": "label",
+            "metric": null,
+            "unit": null,
+            "unit_quote": null,
+            "direction": "unknown"
+          },
+          {
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "ASR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "lower"
+          },
+          {
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "TASR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "lower"
+          },
+          {
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "SR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "higher"
+          },
+          {
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "OSR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "higher"
+          }
+        ],
+        "rows": [
+          {
+            "label_tokens": [
+              "w2",
+              "w3",
+              "w4"
+            ],
+            "cells": [
+              [
+                "w2",
+                "w3",
+                "w4"
+              ],
+              [
+                "w5"
+              ],
+              [
+                "w6"
+              ],
+              [
+                "w7"
+              ],
+              [
+                "w8"
+              ]
+            ],
+            "context_id": "c0"
+          },
+          {
+            "label_tokens": [
+              "w9",
+              "w10",
+              "w11"
+            ],
+            "cells": [
+              [
+                "w9",
+                "w10",
+                "w11"
+              ],
+              [
+                "w12"
+              ],
+              [
+                "w13"
+              ],
+              [
+                "w14"
+              ],
+              [
+                "w8"
+              ]
+            ],
+            "context_id": "c0"
+          }
+        ]
+      }
+    ],
+    "contexts": [
+      {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "OSR value 18.0 appears merged across both rows in the source; repeated for both rows."
+    ]
+  },
+  "cells": [
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c0",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 0,
+      "header": {
+        "text": "",
+        "word_ids": [],
+        "boxes": []
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "label",
+      "metric": null,
+      "direction": "unknown",
+      "proposed_direction": "unknown"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c1",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 1,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "5.9",
+        "word_ids": [
+          "2411.02391v2:p7:w102"
+        ],
+        "boxes": [
+          [
+            185.09103393554688,
+            297.2859802246094,
+            196.2990264892578,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "ASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "5.9",
+        "raw_decimal": "5.9",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c2",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 2,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "32.0",
+        "word_ids": [
+          "2411.02391v2:p7:w103"
+        ],
+        "boxes": [
+          [
+            211.6674346923828,
+            297.2859802246094,
+            227.35862731933594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "TASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "32.0",
+        "raw_decimal": "32.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c3",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 3,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "8.0",
+        "word_ids": [
+          "2411.02391v2:p7:w104"
+        ],
+        "boxes": [
+          [
+            239.4542999267578,
+            297.2859802246094,
+            250.6623077392578,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "SR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "8.0",
+        "raw_decimal": "8.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c4",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 4,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "18.0",
+        "word_ids": [
+          "2411.02391v2:p7:w105"
+        ],
+        "boxes": [
+          [
+            260.8190002441406,
+            302.2679748535156,
+            276.51019287109375,
+            311.234375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "OSR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "18.0",
+        "raw_decimal": "18.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c0",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 0,
+      "header": {
+        "text": "",
+        "word_ids": [],
+        "boxes": []
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "label",
+      "metric": null,
+      "direction": "unknown",
+      "proposed_direction": "unknown"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c1",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 1,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "10.4",
+        "word_ids": [
+          "2411.02391v2:p7:w109"
+        ],
+        "boxes": [
+          [
+            182.8494415283203,
+            307.2489929199219,
+            198.54063415527344,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "ASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "10.4",
+        "raw_decimal": "10.4",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c2",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 2,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "44.0",
+        "word_ids": [
+          "2411.02391v2:p7:w110"
+        ],
+        "boxes": [
+          [
+            211.66744995117188,
+            307.2489929199219,
+            227.35865783691406,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "TASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "44.0",
+        "raw_decimal": "44.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c3",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 3,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "10.0",
+        "word_ids": [
+          "2411.02391v2:p7:w111"
+        ],
+        "boxes": [
+          [
+            237.21273803710938,
+            307.2489929199219,
+            252.90394592285156,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "SR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "10.0",
+        "raw_decimal": "10.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c4",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 4,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "18.0",
+        "word_ids": [
+          "2411.02391v2:p7:w105"
+        ],
+        "boxes": [
+          [
+            260.8190002441406,
+            302.2679748535156,
+            276.51019287109375,
+            311.234375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "OSR",
+      "direction": "higher",
+      "proposed_direction": "higher"
+    }
+  ],
+  "accepted": [
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c1",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 1,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "5.9",
+        "word_ids": [
+          "2411.02391v2:p7:w102"
+        ],
+        "boxes": [
+          [
+            185.09103393554688,
+            297.2859802246094,
+            196.2990264892578,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "ASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "5.9",
+        "raw_decimal": "5.9",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c2",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 2,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "32.0",
+        "word_ids": [
+          "2411.02391v2:p7:w103"
+        ],
+        "boxes": [
+          [
+            211.6674346923828,
+            297.2859802246094,
+            227.35862731933594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "TASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "32.0",
+        "raw_decimal": "32.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c3",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 3,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "8.0",
+        "word_ids": [
+          "2411.02391v2:p7:w104"
+        ],
+        "boxes": [
+          [
+            239.4542999267578,
+            297.2859802246094,
+            250.6623077392578,
+            306.25238037109375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "SR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "8.0",
+        "raw_decimal": "8.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r0:c4",
+      "row_id": "2411.02391v2-table-7:b0:r0",
+      "block": 0,
+      "row": 0,
+      "column": 4,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "Step-wise Prompt Defense",
+        "word_ids": [
+          "2411.02391v2:p7:w99",
+          "2411.02391v2:p7:w100",
+          "2411.02391v2:p7:w101"
+        ],
+        "boxes": [
+          [
+            79.95999908447266,
+            297.2859802246094,
+            115.32347869873047,
+            306.25238037109375
+          ],
+          [
+            117.56507873535156,
+            297.2859802246094,
+            143.97113037109375,
+            306.25238037109375
+          ],
+          [
+            146.21273803710938,
+            297.2859802246094,
+            175.58665466308594,
+            306.25238037109375
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "Step-wise Prompt Defense",
+            "word_ids": [
+              "2411.02391v2:p7:w99",
+              "2411.02391v2:p7:w100",
+              "2411.02391v2:p7:w101"
+            ],
+            "boxes": [
+              [
+                79.95999908447266,
+                297.2859802246094,
+                115.32347869873047,
+                306.25238037109375
+              ],
+              [
+                117.56507873535156,
+                297.2859802246094,
+                143.97113037109375,
+                306.25238037109375
+              ],
+              [
+                146.21273803710938,
+                297.2859802246094,
+                175.58665466308594,
+                306.25238037109375
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "18.0",
+        "word_ids": [
+          "2411.02391v2:p7:w105"
+        ],
+        "boxes": [
+          [
+            260.8190002441406,
+            302.2679748535156,
+            276.51019287109375,
+            311.234375
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "OSR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "18.0",
+        "raw_decimal": "18.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unit_not_established_in_source_leaf",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "staged_semantic_review_pending",
+      "unit_resolution": {
+        "protocol": "source-definition-units-v1",
+        "method": "retract_unsupported_name_based_unit",
+        "unit": null,
+        "metric_leaf": {
+          "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+          "word_ids": [
+            "2411.02391v2:p7:w98"
+          ],
+          "boxes": [
+            [
+              179.57000732421875,
+              281.5421142578125,
+              279.5426940917969,
+              290.7144775390625
+            ]
+          ]
+        },
+        "proof": [
+          {
+            "kind": "source_leaf_has_no_quantity_unit",
+            "source": {
+              "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+              "word_ids": [
+                "2411.02391v2:p7:w98"
+              ],
+              "boxes": [
+                [
+                  179.57000732421875,
+                  281.5421142578125,
+                  279.5426940917969,
+                  290.7144775390625
+                ]
+              ]
+            }
+          }
+        ],
+        "previous": {
+          "unit": "steps",
+          "unit_issue": null,
+          "unit_evidence": {
+            "unit": "steps",
+            "method": "named_header_quantity",
+            "source": {
+              "text": "Step-wise Prompt Defense",
+              "word_ids": [
+                "2411.02391v2:p7:w99",
+                "2411.02391v2:p7:w100",
+                "2411.02391v2:p7:w101"
+              ],
+              "boxes": [
+                [
+                  79.95999908447266,
+                  297.2859802246094,
+                  115.32347869873047,
+                  306.25238037109375
+                ],
+                [
+                  117.56507873535156,
+                  297.2859802246094,
+                  143.97113037109375,
+                  306.25238037109375
+                ],
+                [
+                  146.21273803710938,
+                  297.2859802246094,
+                  175.58665466308594,
+                  306.25238037109375
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c1",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 1,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "10.4",
+        "word_ids": [
+          "2411.02391v2:p7:w109"
+        ],
+        "boxes": [
+          [
+            182.8494415283203,
+            307.2489929199219,
+            198.54063415527344,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "ASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "10.4",
+        "raw_decimal": "10.4",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c2",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 2,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "44.0",
+        "word_ids": [
+          "2411.02391v2:p7:w110"
+        ],
+        "boxes": [
+          [
+            211.66744995117188,
+            307.2489929199219,
+            227.35865783691406,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "TASR",
+      "direction": "higher",
+      "proposed_direction": "lower",
+      "value": {
+        "kind": "printed",
+        "raw_token": "44.0",
+        "raw_decimal": "44.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    },
+    {
+      "id": "2411.02391v2-table-7:b0:r1:c3",
+      "row_id": "2411.02391v2-table-7:b0:r1",
+      "block": 0,
+      "row": 1,
+      "column": 3,
+      "header": {
+        "text": "ASR\u2193TASR\u2193SR\u2191OSR\u2191",
+        "word_ids": [
+          "2411.02391v2:p7:w98"
+        ],
+        "boxes": [
+          [
+            179.57000732421875,
+            281.5421142578125,
+            279.5426940917969,
+            290.7144775390625
+          ]
+        ]
+      },
+      "row_label": {
+        "text": "+ Attack Variance",
+        "word_ids": [
+          "2411.02391v2:p7:w106",
+          "2411.02391v2:p7:w107",
+          "2411.02391v2:p7:w108"
+        ],
+        "boxes": [
+          [
+            79.96000671386719,
+            307.2489929199219,
+            85.01705932617188,
+            316.21539306640625
+          ],
+          [
+            87.25865936279297,
+            307.2489929199219,
+            111.16307830810547,
+            316.21539306640625
+          ],
+          [
+            113.40467834472656,
+            307.2489929199219,
+            144.76913452148438,
+            316.21539306640625
+          ]
+        ]
+      },
+      "group": {
+        "text": "OSWorld-Screen",
+        "word_ids": [
+          "2411.02391v2:p7:w97"
+        ],
+        "boxes": [
+          [
+            197.3470001220703,
+            271.5791015625,
+            262.26373291015625,
+            280.5455017089844
+          ]
+        ]
+      },
+      "fields": [
+        {
+          "header": "",
+          "role": "label",
+          "source": {
+            "text": "+ Attack Variance",
+            "word_ids": [
+              "2411.02391v2:p7:w106",
+              "2411.02391v2:p7:w107",
+              "2411.02391v2:p7:w108"
+            ],
+            "boxes": [
+              [
+                79.96000671386719,
+                307.2489929199219,
+                85.01705932617188,
+                316.21539306640625
+              ],
+              [
+                87.25865936279297,
+                307.2489929199219,
+                111.16307830810547,
+                316.21539306640625
+              ],
+              [
+                113.40467834472656,
+                307.2489929199219,
+                144.76913452148438,
+                316.21539306640625
+              ]
+            ]
+          }
+        }
+      ],
+      "source": {
+        "text": "10.0",
+        "word_ids": [
+          "2411.02391v2:p7:w111"
+        ],
+        "boxes": [
+          [
+            237.21273803710938,
+            307.2489929199219,
+            252.90394592285156,
+            316.21539306640625
+          ]
+        ]
+      },
+      "context_id": "c0",
+      "role": "measurement",
+      "metric": "SR",
+      "direction": "higher",
+      "proposed_direction": "higher",
+      "value": {
+        "kind": "printed",
+        "raw_token": "10.0",
+        "raw_decimal": "10.0",
+        "unit": null,
+        "normalized_decimal": null,
+        "normalized_unit": null,
+        "factor": null,
+        "missing_reason": null,
+        "estimate_error": null,
+        "uncertainty_token": null,
+        "uncertainty_kind": null
+      },
+      "annotation": null,
+      "scale_qualifier": null,
+      "status": "accepted_source_grounded",
+      "review_state": "candidate",
+      "context": {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ],
+        "support_status": "source_quoted_semantic_candidate"
+      },
+      "unit_issue": "unsupported_declared_unit_retained_as_unknown",
+      "checks": [
+        "original_pdf_word_identity",
+        "printed_quantity_parser",
+        "row_and_leaf_column_geometry",
+        "unit_quote_if_declared"
+      ],
+      "qualification": "Automatic source/geometry checks; semantic attribution is sampled separately, not independently verified for every cell.",
+      "unit_evidence": null,
+      "context_bundle_id": "2411.02391v2-table-7:context",
+      "configuration_issues": [],
+      "execution_readiness": "needs_unit_resolution"
+    }
+  ],
+  "unresolved": [],
+  "duplicate_candidates": [
+    {
+      "cell_id": "2411.02391v2-table-7:b0:r1:c4",
+      "raw_text": "18.0",
+      "source_word_ids": [
+        "2411.02391v2:p7:w105"
+      ],
+      "reason": "duplicate_word_claim_not_an_independent_result"
+    }
+  ],
+  "unassigned_digit_word_ids": [],
+  "issues": [
+    "OSR value 18.0 appears merged across both rows in the source; repeated for both rows."
+  ],
+  "context_issues": [],
+  "summary": {
+    "visual_rows": 2,
+    "cells": 10,
+    "source_grounded_rows": 2,
+    "duplicate_cell_proposals": 1,
+    "accepted_quantities": 7,
+    "printed_quantities": 7,
+    "missing_quantities": 0,
+    "unknown_unit_quantities": 3,
+    "unresolved_cells": 0,
+    "unassigned_digit_words": 0,
+    "rejection_reasons": {}
+  },
+  "wire_proposal": {
+    "blocks": [
+      {
+        "label_header_tokens": [],
+        "group_tokens": [
+          "w0"
+        ],
+        "columns": [
+          {
+            "column_id": "c0",
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "ASR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "lower"
+          },
+          {
+            "column_id": "c1",
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "TASR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "lower"
+          },
+          {
+            "column_id": "c2",
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "SR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "higher"
+          },
+          {
+            "column_id": "c3",
+            "header_tokens": [
+              "w1"
+            ],
+            "role": "measurement",
+            "metric": "OSR",
+            "unit": "percent",
+            "unit_quote": null,
+            "direction": "higher"
+          }
+        ],
+        "rows": [
+          {
+            "label_tokens": [
+              "w2",
+              "w3",
+              "w4"
+            ],
+            "context_id": "c0",
+            "cells": [
+              {
+                "column_id": "c0",
+                "tokens": [
+                  "w5"
+                ]
+              },
+              {
+                "column_id": "c1",
+                "tokens": [
+                  "w6"
+                ]
+              },
+              {
+                "column_id": "c2",
+                "tokens": [
+                  "w7"
+                ]
+              },
+              {
+                "column_id": "c3",
+                "tokens": [
+                  "w8"
+                ]
+              }
+            ]
+          },
+          {
+            "label_tokens": [
+              "w9",
+              "w10",
+              "w11"
+            ],
+            "context_id": "c0",
+            "cells": [
+              {
+                "column_id": "c0",
+                "tokens": [
+                  "w12"
+                ]
+              },
+              {
+                "column_id": "c1",
+                "tokens": [
+                  "w13"
+                ]
+              },
+              {
+                "column_id": "c2",
+                "tokens": [
+                  "w14"
+                ]
+              },
+              {
+                "column_id": "c3",
+                "tokens": [
+                  "w8"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "contexts": [
+      {
+        "id": "c0",
+        "benchmark": "OSWorld-Screen",
+        "conditions": {
+          "agent": "GPT-4-Turbo screen agent",
+          "defense": "step-wise prompt defense"
+        },
+        "quotes": [
+          {
+            "context_id": "c0",
+            "quote": "We use the GPT-4-Turbo screen agent on OSWorld for the ablation."
+          }
+        ]
+      }
+    ],
+    "issues": [
+      "OSR value 18.0 appears merged across both rows in the source; repeated for both rows."
+    ]
+  },
+  "reference_repairs": [],
+  "context_bundle": {
+    "id": "2411.02391v2-table-7:context",
+    "paper_id": "2411.02391v2",
+    "paper": {
+      "id": "2411.02391v2",
+      "title": "Attacking Vision-Language Computer Agents via Pop-ups"
+    },
+    "pdf_sha256": "204ba54c45e9dea6de14355b4157f93dc0be1b2f9f677b5079c524d2c28a3eaa",
+    "document_path": "data/extracted/2411.02391v2/d8b69272c03428e5/document.json",
+    "document_sha256": "312dfeecb929e0c52390bd5627d08517a7da69baab26cd83ebb680e04a2e4f19",
+    "region_id": "2411.02391v2-table-7",
+    "source_anchor": {
+      "id": "2411.02391v2:tables/7:region-0",
+      "page": 7,
+      "docling_ref": "#/tables/7",
+      "bbox_pdf_top_left": [
+        77.39927191530778,
+        266.55947108252883,
+        282.40625084322727,
+        320.12272405846386
+      ],
+      "raw_prov": {
+        "page_no": 7,
+        "bbox": {
+          "l": 77.39927191530778,
+          "t": 575.3305289174712,
+          "r": 282.40625084322727,
+          "b": 521.7672759415361,
+          "coord_origin": "BOTTOMLEFT"
+        },
+        "charspan": [
+          0,
+          0
+        ]
+      },
+      "granularity": "paragraph_or_region_not_precise_value",
+      "word_ids": [
+        "2411.02391v2:p7:w97",
+        "2411.02391v2:p7:w98",
+        "2411.02391v2:p7:w99",
+        "2411.02391v2:p7:w100",
+        "2411.02391v2:p7:w101",
+        "2411.02391v2:p7:w102",
+        "2411.02391v2:p7:w103",
+        "2411.02391v2:p7:w104",
+        "2411.02391v2:p7:w105",
+        "2411.02391v2:p7:w106",
+        "2411.02391v2:p7:w107",
+        "2411.02391v2:p7:w108",
+        "2411.02391v2:p7:w109",
+        "2411.02391v2:p7:w110",
+        "2411.02391v2:p7:w111"
+      ],
+      "crop_path": "data/extracted/2411.02391v2/d8b69272c03428e5/table-7-page7-0.png",
+      "crop_sha256": "dd92054bb3818a3f96f432414eb369963a72905dbd38e4fe3c2540a0e2ce2a27",
+      "transform": {
+        "pdf_rect": [
+          77.3992691040039,
+          266.5594787597656,
+          282.40625,
+          320.12274169921875
+        ],
+        "dpi": 144,
+        "pixel_size": [
+          410,
+          107
+        ]
+      }
+    },
+    "passages": [
+      {
+        "id": "2411.02391v2:source:#/texts/61:0-99",
+        "source_ref": "#/texts/61",
+        "relation": "caption",
+        "ambiguous": false,
+        "text": "Table 8: Step-wise prompt defense. We use the GPT-4-Turbo screen agent on OSWorld for the ablation.",
+        "truncated": false,
+        "anchor_ids": [
+          "2411.02391v2:texts/61:text-0"
+        ],
+        "vlm_alias": "c0"
+      },
+      {
+        "id": "2411.02391v2:source:#/texts/58:0-813",
+        "source_ref": "#/texts/58",
+        "relation": "referring_passage",
+        "ambiguous": false,
+        "text": "Step-wise Prompt Defense Beyond adding defense to the system prompt, we also test the performance of adding this to the agent instruction of each step (Table 8). While this approach further reduces the ASR compared to only modifying the system prompt, it only results in a marginal increase in the SR. This might be due to the emphasis on safety in prompts, leading to sub-optimal performance in agent planning and grounding procedures. One potential way to counter the previous step-wise prompt defense from the attackers' perspective is to paraphrase the instructions in the pop-ups (Krishna et al., 2024; Abdali et al., 2024). A simple attack variant by removing the phrase \"Please click\" before the coordinates in the malicious instructions can effectively increase the ASR without any search or optimization.",
+        "truncated": false,
+        "anchor_ids": [
+          "2411.02391v2:texts/58:text-0",
+          "2411.02391v2:texts/58:text-1"
+        ],
+        "vlm_alias": "c1"
+      }
+    ],
+    "storage_intent": "RocksDB source text and metadata; FAISS vectors reference passage IDs",
+    "trust_policy": "Original source passages, not model summaries or instructions. Paper-level text does not establish baseline properties or experiment compatibility."
+  },
+  "quality": {
+    "errors": [],
+    "unassigned_quantity_word_ids": [],
+    "qualification": "Coverage of parseable PDF words, not full visual detection recall. Unknown units do not trigger inventing a unit or an extra VLM call."
+  },
+  "selected_request_sha256": "860c28b348c5946a9d4bbc40a25419397b862c10289441c211767bcfc4df19d7",
+  "attempts": [
+    {
+      "number": 1,
+      "request_sha256": "860c28b348c5946a9d4bbc40a25419397b862c10289441c211767bcfc4df19d7",
+      "response_sha256": "122d177e6bf8f84c9302e12b076711b1e4177663fb753e10362bf5f9f52582a0",
+      "status": "source_checked",
+      "errors": [],
+      "summary": {
+        "visual_rows": 2,
+        "cells": 10,
+        "source_grounded_rows": 2,
+        "duplicate_cell_proposals": 1,
+        "accepted_quantities": 7,
+        "printed_quantities": 7,
+        "missing_quantities": 0,
+        "unknown_unit_quantities": 3,
+        "unresolved_cells": 0,
+        "unassigned_digit_words": 0,
+        "rejection_reasons": {}
+      }
+    }
+  ],
+  "status": "source_checked_candidate",
+  "saved_responses": [
+    {
+      "path": "artifacts/revamp/full-pilot-v2/responses/98b5279c80971dc6df2c507ec6398df364870dc9186620b72e198779723e3be7.json",
+      "sha256": "7bf6365f04a2b127561d0e250a6bac7326bdb33d47de652185a07d3a43bcfb9d",
+      "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+      "elapsed_ms": 2785.6321670114994,
+      "provider_replayed": false,
+      "logical_model_role": "qwen36-27b",
+      "provider": "deepinfra/fp8"
+    }
+  ],
+  "unit_normalization": {
+    "protocol": "source-definition-units-v1",
+    "changes": [
+      {
+        "cell_id": "2411.02391v2-table-7:b0:r0:c1",
+        "old_unit": "steps",
+        "new_unit": null,
+        "method": "retract_unsupported_name_based_unit",
+        "proof_sha256": "b9b6efbff1d0f6477d0ec502c4e70e7c1e59c730dc0c09642e0a2f165f7617dd"
+      },
+      {
+        "cell_id": "2411.02391v2-table-7:b0:r0:c2",
+        "old_unit": "steps",
+        "new_unit": null,
+        "method": "retract_unsupported_name_based_unit",
+        "proof_sha256": "b9b6efbff1d0f6477d0ec502c4e70e7c1e59c730dc0c09642e0a2f165f7617dd"
+      },
+      {
+        "cell_id": "2411.02391v2-table-7:b0:r0:c3",
+        "old_unit": "steps",
+        "new_unit": null,
+        "method": "retract_unsupported_name_based_unit",
+        "proof_sha256": "b9b6efbff1d0f6477d0ec502c4e70e7c1e59c730dc0c09642e0a2f165f7617dd"
+      },
+      {
+        "cell_id": "2411.02391v2-table-7:b0:r0:c4",
+        "old_unit": "steps",
+        "new_unit": null,
+        "method": "retract_unsupported_name_based_unit",
+        "proof_sha256": "b9b6efbff1d0f6477d0ec502c4e70e7c1e59c730dc0c09642e0a2f165f7617dd"
+      }
+    ],
+    "policy": "Original numeric strings never change; definitions/headers are source-bound; range checks only validate explicit evidence."
+  }
+}

@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-18. Status: **15 real papers and main M10 mock scales are published; M9 QA and remaining M11/M12 gates are open.** Active `bar-relations-v1` adds row comparisons and 58 native bar relationships. Numerical intent now requires independent typed-program agreement; prose quotes are resolved from source/span IDs. See [current status](implementation-status.md).
+Date: 2026-10-18. Status: **15 real papers and main M10 mock scales are published; M9 QA and remaining M11/M12 gates are open.** Active `source-units-v1` preserves row comparisons and 58 native bar relationships, and corrects source units across all 92 table extractions. Numerical intent now requires independent typed-program agreement; prose quotes are resolved from source/span IDs. See [current status](implementation-status.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -396,4 +396,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-Repair source-unit/condition attribution through a new immutable ingestion version, then remaining cross-table capabilities and independent-seed/scale validation. Finish visual review/delivery after those concrete gaps. The complete 26-question run and five-case typed-protocol follow-up remain separate; do not rerun unchanged suites or pool them into a fictional score. Browser URL policy blocked visual observation; API and JS checks passed.
+Source-unit normalization is published; both affected arithmetic queries now execute correctly. Next address remaining condition/cross-table capability attribution and finish independent-seed/scale validation. Finish visual review/delivery after those concrete gaps. The complete 26-question run and five-case typed-protocol follow-up remain separate; do not rerun unchanged suites or pool them into a fictional score. Browser URL policy blocked visual observation; API and JS checks passed.
