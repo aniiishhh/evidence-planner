@@ -11,6 +11,10 @@ Updated October 18, 2026. **The revamped pilot runs; general reliable paper answ
 - The default HTTP server **and CLI `ask`** use `revamp/grounded_runtime.py`. Legacy dispatch/answerers require explicit replay. Retained storage/vector/provider readers are shared infrastructure; generation-bound ingestion helpers remain frozen.
 - Schema-aligned fictional measurements are published at 1K/10K/25K/50K. The largest has 231,300 records, 52,350 memberships and 10,200 genuine vectors. Seed 9111 is also checked at 1K. Fourteen independent SQLite capability cases passed; these are execution checks, not source/answer accuracy.
 
+**Current acceptance target:** the user accepts roughly 90% or better correct, useful pilot answers, with documented edge failures. Do not chase 100% by repeatedly retrying one question. This target has not yet been established by a fresh consolidated answer review.
+
+**Latest bounded work:** source-list population resolution uses explicit delimiters and exact same-paper row keys, with source spans and unmatched-key coverage. It resolves five SteP task names; `click-checkbox` is not silently equated with `click-checkboxes`. UI/CLI show unmatched-name warnings. This is schema/population compilation, not a newly calibrated physical join. The NL question 021 still clarifies because independent translations disagree over an extra blank policy row; retries on this edge case are stopped. Unbound descriptive attributes can no longer masquerade as executable capability filters. AgentOccam 019 remains working. Unsupported pooling/universal-best questions clarify, and the unprinted-coordinate question explains the limitation. These targeted runs remain separate in [the QA checkpoint](results/pilot-qa-checkpoint-v1.json).
+
 ## Estimator
 
 One bounded pooled calibration pass used 27 probes and 19 separate validation probes across real/1K/50K data, two randomized executions per eligible route, with identical output signatures. **17/19** choices were within 20% of the measured fastest eligible execution: real 6/7, 1K 4/5, 50K 7/7. Median prediction factor errors: 1.265×, 6.433× and 1.733×. Route totals: N_ORDER 9, P06 3, P05 2, P05_POST 4, P06_POST 1.
@@ -31,9 +35,11 @@ Still limited: broader capability ownership, text-list-to-task joins (021), some
 
 ## Delivery and next work
 
+A fresh offline rebuild passed: all 35,139 canonical records and metadata postings, 242 source numeric groups, 873 native column postings/Decimal covering orders, 3,256 FAISS vectors and three exact neighbor probes. It used the current order-preserving publisher builder; the initial scratch checker used the historical builder and correctly failed its tie-order check. Production data/code were not patched. See [rebuild evidence](results/revamp-rebuild-v1.json). This is physical reconstruction from saved records/embeddings, not fresh PDF extraction or answer accuracy.
+
 The user confirmed Evidence and Planner views readable. Automated browser observation remained policy-blocked; API/JavaScript checks do not constitute automated visual verification. The demo/run/report now describe the active pilot and label older studies historical. Git does not contain the large local data/caches.
 
-Next work must target the concrete remaining evidence/join gaps, then perform one appropriately scoped confirmation. Do not rerun broad scaling/embedding/model sweeps or repeatedly refit against validation. M9 quality and M12 complete fresh-rebuild/expansion readiness remain open; the bounded M11 study is delivered with its limitations. No 100-paper rollout or project-complete claim.
+Next work must target the concrete remaining evidence/join gaps, then perform one appropriately scoped confirmation. Do not rerun broad scaling/embedding/model sweeps or repeatedly refit against validation. M9 quality and M12 final QA/expansion readiness remain open; the physical rebuild gate is passed; the bounded M11 study is delivered with its limitations. No 100-paper rollout or project-complete claim.
 
 ## Historical checkpoints
 

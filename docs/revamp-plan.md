@@ -6,6 +6,8 @@ Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint
 
 This is the current forward plan. It supersedes the optional SQL/query-language proposal and the earlier ten-region pilot as the main implementation sequence in [the ingestion revision](evidence-ingestion-revision.md). Preserve those prepared inputs and historical results. The original [project proposal](../Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf) supplies the completeness-aware database goal; the user's subsequent decisions govern this revamp.
 
+**Acceptance update:** aim for roughly 90% or better correct, useful pilot answers; explicitly document remaining edge failures. This is the user’s clarified target, not a measured result. Avoid repeated retries on one edge case.
+
 ## Outcome and boundaries
 
 Build a reliable pilot over **12–15 existing research papers**, starting with useful source evidence rather than answer prose. Interpret tables, charts and other figures during ingestion; preserve the actual values, conditions and source anchors; retrieve the appropriate evidence; execute numerical and relational operations through our planner; then synthesize a readable, cited answer from that evidence. Answer synthesis now runs downstream of execution when requested by the API; the UI enables it by default.
@@ -322,6 +324,8 @@ Continuation authorized 2026-10-18. Keep steps small:
 **Done when:** at least three strategy families are demonstrated with actual executions and correct results, including cases where eligible alternatives change winner with selectivity/scale. Aim to exercise all five families below where supported. This is a demonstration target, not permission to force routing. If a route never wins, investigate its costs/applicability and simplify or document it rather than falsify diversity.
 
 ### M12 — Deliver the pilot dashboard and expansion decision
+
+**Physical rebuild gate passed:** current canonical RocksDB, native posting/Decimal indexes and FAISS were rebuilt in a fresh temporary directory from saved inputs. All records/mappings and three exact neighbor probes passed; source inference was not rerun. [Result](results/revamp-rebuild-v1.json). Final answer-quality acceptance and the expansion decision remain open.
 
 - Finish the UI improvements begun in M8b using the actual pilot answers and scale/planner results; substantive usability cleanup need not wait until this milestone.
 - Keep one NL input, exactly three initial examples, and a browsable list of additional questions. Keep real and mock datasets clearly labeled.

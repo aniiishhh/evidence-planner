@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from evidence_planner.revamp.fast_provider import FastProvider
-from evidence_planner.revamp.scope_selection import reporting_papers
+from evidence_planner.revamp.scope_selection import bound_attributes, reporting_papers
 from evidence_planner.revamp.scope_selection import schema as scope_schema_for
 
 
@@ -42,6 +42,12 @@ class RowPredicate(Strict):
     column: str
     field: str
     values: list[str] = Field(min_length=1)
+
+
+class SourceMembership(Strict):
+    target_column: str
+    source_column: str
+    source_rows: list[str] = Field(min_length=1)
 
 
 class Step(Strict):
@@ -83,6 +89,7 @@ class Step(Strict):
     comparison: Literal["lt", "le", "gt", "ge", "eq", "ne"] | None = None
     attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
     row_predicates: list[RowPredicate] = Field(default_factory=list, max_length=12)
+    source_memberships: list[SourceMembership] = Field(default_factory=list, max_length=4)
 
 
 class Program(Strict):
@@ -128,6 +135,8 @@ For a union/continuation population put multiple selections in ONE step, but onl
 COMPILE_PROMPT += """
 source_context contains literal, same-paper paragraphs retrieved independently of evaluation questions. Use them to resolve definitions and ablation/capability conditions that are not stated in the table caption. For conditions relying on these paragraphs, set source_supports to the relevant exact span IDs. Do not invent spans or infer that every baseline/ablation shares the reporting method's architecture. A stage that INTRODUCES a feature does not establish that preceding stages have it. If the condition cannot be established, return unresolved. The excerpt is provenance, not permission to join incompatible populations or invent arithmetic. Pure literal header/row/field lookups can use source_supports=[]."""
 COMPILE_PROMPT += """
+list_memberships offers exact source-list identity relations: a delimited text column in one source table names rows in a numerical table from the same paper. For a requested population defined by such a list, use source_memberships=[{target_column,source_column,source_rows}], choosing the appropriate literal list rows by the original question. rows=[] on the target selection lets code apply the identity relation. Source rows must be explicit offered IDs. Do not manually reproduce matched task names as target rows or refuse because a fuzzy join would be needed: code uses exact identifiers only and reports unmatched keys separately. Do not guess singular/plural equivalence. This is source population resolution, not evidence of scientific comparability. Use [] when no source-list population is requested."""
+COMPILE_PROMPT += """
 attributes provides stored source-local capabilities with present/absent/unknown configuration memberships and literal declaration provenance. For a requested capability condition, set attribute_filters=[{attribute_id: offered ID, state: present/absent}] on the relevant step. Select the numerical column; rows=[] is normally correct because the database executes the membership semijoin. Do NOT manually reproduce the matched row list or count unknown as false. A lookup returns only supported members and records unknown coverage. Use separate unfiltered steps only for an explicitly requested reference population. attribute_filters=[] when no capability is requested. Multiple filters within a step form a conjunction (AND); unknown is never false. required_attribute_ids must each be applied in the requested population. Do not expand one requested feature into several redundant paraphrases. Stored agreed ownership is sufficient for this source-local execution; do not reject it merely because the table itself omits the architecture definition."""
 SCOPE_PROMPT += """
 source_attributes lists stored, source-supported capability properties. If a numerical population is defined by one of these properties, select its attribute_ids (up to four). Match the requested property and reporting paper, not incidental keywords. Use [] for pure literal lookups, arithmetic, and semantic explanations. The property can have a long literal source phrase; select the matching meaning. Choose ONE owned property per independent requested condition, not every related paraphrase. bound_configurations counts explicit source ownership. Prefer a matching, explicitly owned property over an unbound paraphrase of the same feature; never substitute a different property merely because it has more bindings. Attributes filter configurations in a source table; they do not authorize cross-paper scientific comparisons."""
@@ -144,6 +153,11 @@ def program_schema(wire, catalog):
     row_schema = predicate_schema(catalog, wire["columns"])
     if row_schema:
         schema["$defs"]["RowPredicate"] = row_schema
+    from evidence_planner.revamp.list_memberships import schema as membership_schema
+
+    relations = wire.get("list_memberships", [])
+    if relations:
+        schema["$defs"]["SourceMembership"] = membership_schema(relations)
     attribute_ids = wire.get("required_attribute_ids", [a["id"] for a in wire.get("attributes", [])])
     if attribute_ids:
         schema["$defs"]["AttributeFilter"]["properties"]["attribute_id"]["enum"] = attribute_ids
@@ -212,7 +226,9 @@ def program_schema(wire, catalog):
             )
         if selections:
             branch = deepcopy(base)
-            branch["required"] = [*branch["required"], "attribute_filters", "row_predicates"]
+            branch["required"] = [*branch["required"], "attribute_filters", "row_predicates", "source_memberships"]
+            if not relations:
+                branch["properties"]["source_memberships"]["maxItems"] = 0
             if not attribute_ids:
                 branch["properties"]["attribute_filters"]["maxItems"] = 0
             branch["properties"]["operation"]["enum"] = operations
@@ -266,6 +282,10 @@ def intent_signature(program, catalog):
             "distinct_field": step.distinct_field if operation in {"distinct", "count_distinct"} else None,
             "comparison": predicate})
         signatures[-1]["attribute_filters"] = sorted((p.model_dump() for p in step.attribute_filters), key=lambda p: (p["attribute_id"], p["state"]))
+        signatures[-1]["source_memberships"] = sorted(({
+            "target_column": catalog.aliases[m.target_column], "source_column": catalog.aliases[m.source_column],
+            "source_rows": sorted(catalog.row_aliases[r] for r in m.source_rows),
+        } for m in step.source_memberships), key=lambda m: json.dumps(m, sort_keys=True))
         if operation == "lookup" and limit >= population_size:
             # Complete lookups can be split into separate steps without changing
             # evidence. Keep predicates/missingness; never flatten a truncated
@@ -301,7 +321,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                 regions[rid]["chart_metadata"] = catalog.chart_metadata[rid]
         scope_schema = Scope.model_json_schema()
         scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids"]
-        attributes = getattr(catalog, "attributes", {})
+        attributes = bound_attributes(catalog)
         hinted = reporting_papers(question, catalog.papers)
         if hinted:
             offered_regions = {rid: r for rid, r in regions.items() if r['paper'] in hinted}
@@ -326,6 +346,10 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         if not scope.regions:
             raise ValueError("No source table represents the requested numerical population")
         wire = catalog.wire(scope.regions)
+        from evidence_planner.revamp.list_memberships import apply as apply_memberships
+        from evidence_planner.revamp.list_memberships import offerings
+
+        wire["list_memberships"] = offerings(catalog, wire["columns"])
         wire["required_attribute_ids"] = scope.attribute_ids
         offered_attributes = {a["id"]: a for a in wire.get("attributes", [])}
         if set(scope.attribute_ids) - offered_attributes.keys():
@@ -374,6 +398,8 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
 
             for step in value.steps:
                 apply(step, catalog)
+                _, spans = apply_memberships(step, catalog, wire["list_memberships"])
+                supports.update({s["id"]: s for s in spans})
             validate_program(value, catalog, scope.regions, question)
             if set(value.source_supports) - supports.keys():
                 raise ValueError("Condition support is outside the offered same-paper source spans")
@@ -436,7 +462,13 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         if not matched:
             return refuse(checks[-1]["issues"][0])
         selected_supports = sorted(set(program.source_supports) | set(independent.source_supports))
+        membership_coverage = []
+        for step in program.steps:
+            coverage, spans = apply_memberships(step, catalog, wire["list_memberships"])
+            membership_coverage.extend(coverage)
+            selected_supports = sorted(set(selected_supports) | {s["id"] for s in spans})
         return scope, program, {"method": "independent_typed_programs", "audits": checks,
+                                "source_list_coverage": membership_coverage,
                                 "condition_support": [supports[s] for s in selected_supports],
                                 "context_retrieval": {**context_info,
                                     "offered_spans": len(context), "offered_characters": sum(len(s["quote"]) for s in context),

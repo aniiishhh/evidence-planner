@@ -7,7 +7,9 @@
     "intent_followup": "Four API executions, but 006 wrongly included the human baseline. Preserve as a wrong answer despite status ok and matching required number strings.",
     "source_predicates_followup": "020 and 005 executed. 006 safely rejected a predicate column distinct from the selected metric column; same native table-block row identity mapping was then implemented.",
     "source_predicate_domain": "006 returned only the two intended machine configurations at 15.05 and 16.37 percent. All eligible physical alternatives agreed. Targeted development evidence, not independent semantic accuracy.",
-    "remaining": "014 chart trend unavailable; 015 cost/time semantic mismatch withheld; 017 observations details incomplete; 021 text-task identity join unsupported; 019 only final planning-stage ownership established, other stages unknown. 022/023/024 unsupported pooling/universal comparison/unprinted coordinate need useful limitation responses. 001 raw value 57.1 returned with unresolved unit. No >90% extraction claim."
+    "remaining": "014 chart trend unavailable; 015 cost/time semantic mismatch withheld; 017 observations details incomplete; 021 text-task identity join unsupported; 019 only final planning-stage ownership established, other stages unknown. 022/023/024 unsupported pooling/universal comparison/unprinted coordinate need useful limitation responses. 001 raw value 57.1 returned with unresolved unit. No >90% extraction claim.",
+    "source_list_followup": "Exact identifier resolver matches five task keys, retaining click-checkbox as unmatched against click-checkboxes. First live query was blocked by inappropriate unbound capability filters. Scope now offers only attributes with known row ownership. A targeted retry retained 021 as a clarification: independent programs disagree on including a blank parent-policy source row. Do not count 021 as an answered question. 019 control still executes; unsupported 022/024 clarify and 023 explains unavailable exact coordinate.",
+    "acceptance": "User clarified that roughly 90% or better pilot answer quality is sufficient; remaining edge cases may be documented. Test-pass counts and API success counts are not answer accuracy. No new complete-pilot percentage is claimed."
   },
   "runs": [
     {
@@ -395,6 +397,64 @@
           "status": "ok",
           "answer_status": "executed_facts",
           "selected": "N_ORDER",
+          "message": null
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/source-list-followup-v1.json",
+      "sha256": "25338c2b1186425b86592823e4102fec045fc7071fbe4b95f024271d488fe0df",
+      "questions": 4,
+      "status_counts": {
+        "clarification": 3,
+        "ok": 1
+      },
+      "cases": [
+        {
+          "id": "RDEV-021",
+          "status": "clarification",
+          "answer_status": null,
+          "message": "No stored values satisfy the requested source conditions"
+        },
+        {
+          "id": "RDEV-022",
+          "status": "clarification",
+          "answer_status": null,
+          "message": "Pooling BAGEL's MiniWoB++ and ToolQA averages into a single combined accuracy is not supported: the two rows are distinct benchmark populations with no source-defined pooled metric, and averaging their per-benchmark accuracies would be an invented arithmetic operation not present in the source."
+        },
+        {
+          "id": "RDEV-023",
+          "status": "ok",
+          "answer_status": "grounded_candidate",
+          "message": null
+        },
+        {
+          "id": "RDEV-024",
+          "status": "clarification",
+          "answer_status": null,
+          "message": "No single agent appears in both the WebArena overall table (AgentOccam Table 2) and the WebVoyager overall table (WebVoyager Table 1); the two populations do not share agent identities, so a 'universally best across both' agent cannot be determined from these source tables."
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/bound-source-list-v1.json",
+      "sha256": "86828ea0ea5e1db5319e9894cdd269a5a92dc193a526bf67273eae602e12a173",
+      "questions": 2,
+      "status_counts": {
+        "clarification": 1,
+        "ok": 1
+      },
+      "cases": [
+        {
+          "id": "RDEV-021",
+          "status": "clarification",
+          "answer_status": null,
+          "message": "Independent typed interpretations disagree on source population or operation"
+        },
+        {
+          "id": "RDEV-019",
+          "status": "ok",
+          "answer_status": "executed_facts",
           "message": null
         }
       ]

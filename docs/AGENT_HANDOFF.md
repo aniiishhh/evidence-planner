@@ -6,6 +6,8 @@ One bounded cost pass is finished: 17/19 near-fastest choices, with substantial 
 
 **Preserve immutable publications.** Do not edit generation-bound ingestion helpers in place: `attributes.py`, `attribute_graph.py`, `overlay_publication.py`, `composite_units.py`, `table_refresh.py`, `unit_normalization.py`, `unit_publication.py`, corresponding ingest/publish/refresh scripts and their staged outputs; earlier table/figure/publication bindings also remain authoritative. Publication/startup verification lists the actual bound files. Runtime compiler changes are separate. Do not manually patch production source annotations or QA-specific numbers/paths. Unknown capability ownership is not false. Numeric strings were preserved through unit repairs.
 
+**Latest steering:** approximately 90% or better useful pilot answers is sufficient; document edge cases rather than chasing perfection. Source-list identity resolution is implemented/tested, but 021 remains an NL clarification due to disagreement on an extra blank policy row. Stop retries on that case. Unbound descriptive attributes are excluded from executable filter choices. No new overall accuracy score.
+
 **Continue efficiently:** no subagents authorized. No repeated full QA/model/embedding/timing sweeps. Remaining evidence/join gaps and fresh-rebuild readiness are explicit in current status. Browser policy denied automated localhost observation; do not circumvent via another tool/browser. User independently confirmed Evidence and Planner views readable. API/source/JS checks remain permitted. Credentials stay in `.env`.
 
 ---

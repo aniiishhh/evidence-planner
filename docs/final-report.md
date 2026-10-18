@@ -34,6 +34,8 @@ Working examples include stage-cost aggregation, grouped ablation means, source-
 
 The 50K fictional dataset contains 231,300 linked records, 52,350 memberships and 10,200 genuine vectors. Seeded generated fields determine capability truth; independent SQLite checks cover relevant operators. This establishes execution on generated evidence, not real extraction quality. There is no measured >90% pilot-wide extraction result.
 
+A fresh offline rebuild checked all 35,139 canonical records, 873 native columns and 3,256 vectors, with Decimal ordering and three exact neighbor probes. See [current rebuild evidence](results/revamp-rebuild-v1.json). This verifies physical reconstruction from saved inputs, not fresh extraction or answer quality.
+
 The user confirmed Evidence and Planner views readable. API/JavaScript checks passed in earlier checkpoints; automated browser observation was blocked, so no automated visual pass is claimed. See [demo](demo.md), [run/restore instructions](replay-and-rebuild.md), and [current status](implementation-status.md).
 
 ---

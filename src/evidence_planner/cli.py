@@ -120,6 +120,9 @@ def main():
             print('\n'.join(s['text'] for s in sentences) if sentences else 'Answer withheld; inspect the source evidence in the dashboard or use --json.')
             for limitation in answer.get('limitations', []):
                 print(limitation)
+            for coverage in result.get('resolution', {}).get('source_list_coverage', []):
+                if coverage['unmatched_keys']:
+                    print('No exact result-table match for source names: ' + ', '.join(coverage['unmatched_keys']) + '.')
             print('Plan: ' + result['selected'])
         return
     if args.command == 'ask' and args.descriptor:

@@ -6,6 +6,8 @@ Run from the repository root with `.venv/bin/python scripts/<name>.py` or `uv ru
 
 A script not imported by the server can still be necessary for reproducibility. Frozen experiment entry points stay at their existing paths. Do not run every script to “refresh” the project; most ingestion/inference/evaluation work is already complete.
 
+`verify_revamp_rebuild.py` is the active pilot’s offline physical rebuild checker (saved output is protected against accidental overwrite); it uses the current order-preserving builder, not the historical one.
+
 `final_cost_pass.py` is the completed bounded native calibration pass; `evaluate_revamp_pilot.py` is the current 26-question development runner. Their saved outputs are in `artifacts/revamp/`; ordinary reading does not require rerunning them. Most commands below refer to historical experiments.
 
 ## Ordinary verification and saved-result summaries

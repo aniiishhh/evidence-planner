@@ -283,6 +283,10 @@ function showAnswer(data) {
   });
   if (answer.limitations.length)
     area.append(el("p", answer.limitations.join(" "), "note"));
+  for (const coverage of data.resolution?.source_list_coverage || []) {
+    if (coverage.unmatched_keys.length)
+      area.append(el("p", `No exact result-table match for source names: ${coverage.unmatched_keys.join(", ")}.`, "note"));
+  }
 }
 function showPlanner(data, target = $("planner")) {
   target.replaceChildren();

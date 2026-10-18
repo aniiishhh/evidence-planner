@@ -4,6 +4,16 @@ import re
 from copy import deepcopy
 
 
+def bound_attributes(catalog):
+    """Offer executable ownership predicates, not unbound descriptive phrases.
+
+    Unbound prose stays available as source context; it cannot filter a row
+    population. False is a known state and must remain distinguishable from None.
+    """
+    return {aid: a for aid, a in getattr(catalog, "attributes", {}).items()
+            if any(state is not None for state in catalog.attribute_states.get(aid, {}).values())}
+
+
 def normalized(text):
     return re.sub(r"[^a-z0-9]+", " ", text.casefold()).strip()
 
