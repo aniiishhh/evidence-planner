@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-18. Status: **M1–M8b implemented; all 15 papers published as full-pilot-v5. M9 answer quality remains open.** The active engine is independent of legacy PilotAPI. One bounded native-grid pass improved three sections; zero counts retain examined-population provenance. Proceed to M10 schema-aligned mocks, M11 scale/cost validation and M12 delivery; avoid repeated unchanged QA/calibration sweeps. See [current status](implementation-status.md).
+Date: 2026-10-18. Status: **M1–M8b implemented; all 15 papers published as full-pilot-v5. M9 answer quality remains open.** The active engine is independent of legacy PilotAPI. One bounded native-grid pass improved three sections; zero counts retain examined-population provenance. M10 now has 1K/10K/25K/50K fictional measurements and independent operation checks. Continue remaining M11 scale/cost validation and M12 delivery; avoid repeated unchanged QA/calibration sweeps. See [current status](implementation-status.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -396,4 +396,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-Continue M10 with the new source schema and separate fictional generations. M11 follows once operators/data stabilize; M12 completes UI and migration cleanup. M9 unresolved source/query gaps remain explicit and do not require repeated broad reruns.
+The main M10 scales are published and checked. Continue M11 with independent-seed/scale validation and honest estimator limits, then M12 UI/delivery and migration cleanup. The 50K generation already passed 20 independent SQLite cases; do not rerun unchanged checks. M9 unresolved source/query gaps remain explicit and do not require repeated broad reruns.

@@ -180,6 +180,16 @@ def test_identity_label_does_not_imply_metric_unit():
     assert effective_unit(fact) == (None, "unresolved_unit")
 
 
+def test_explicit_backbone_field_needs_no_known_model_brand(api):
+    for i, config in enumerate(api.native.configs.values()):
+        config["data"]["fields"].append({"header": "Backbone", "value": "Cedar" if i < 2 else "Willow"})
+    program = Program(steps=[step(operation="mean", group_by=["backbone"])], unresolved=[])
+    validate_program(program, api.native, ["region:z"], "mean latency by backbone")
+    assert program.steps[0].group_by == ["field:Backbone"]
+    group = native_ops.execute(api, program.steps[0], "N_POST")["analytical"]["groups"][0]
+    assert group["keys"] == ["Cedar"]
+
+
 def test_paired_exact_operands_and_units(api):
     q = step(
         operation="difference",

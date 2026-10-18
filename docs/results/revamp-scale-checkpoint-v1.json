@@ -1,0 +1,114 @@
+{
+  "mock_scales": [
+    {
+      "measurements": 1000,
+      "records": 3224,
+      "vectors": 204,
+      "papers": 1,
+      "rows": 199,
+      "generation_id": "05fdadc6d6d66711aeb70bfdf0a3e2fe760f371e1decee18218ad93c0828c764"
+    },
+    {
+      "measurements": 10000,
+      "records": 32240,
+      "vectors": 2040,
+      "papers": 10,
+      "rows": 1990,
+      "generation_id": "df3d03bb75d4f9aef52c96c746ee11a4f17afa5da530c1d8a91c377cdb4e8545"
+    },
+    {
+      "measurements": 25000,
+      "records": 80600,
+      "vectors": 5100,
+      "papers": 25,
+      "rows": 4975,
+      "generation_id": "7f212d27c357ca95951c3f8b8b9fa20748b874f1624038d8f20628603caa006a"
+    },
+    {
+      "measurements": 50000,
+      "records": 161200,
+      "vectors": 10200,
+      "papers": 50,
+      "rows": 9950,
+      "generation_id": "1df98df09bae821ce03f867be781234dd26dbf1a43ab3323331757c6cede9c96"
+    }
+  ],
+  "operator_cost_checks": [
+    {
+      "generation_id": "00930754770d509378828e65cd6f317829ad22d1235e74f610c723ae7b358f7c",
+      "calibration_queries": 39,
+      "validation_queries": 13,
+      "routes": {
+        "N_ORDER": 6,
+        "N_POST": 2,
+        "P05": 3,
+        "P05_POST": 2
+      },
+      "within_20_percent": 8,
+      "median_regret_ratio": 1.0095577198130792,
+      "median_prediction_ratio_error": 2.61021496548956,
+      "descriptor": "data/revamp/full-pilot-v5/searchable.json",
+      "sql_cases": null,
+      "runtime_model_active": true
+    },
+    {
+      "generation_id": "05fdadc6d6d66711aeb70bfdf0a3e2fe760f371e1decee18218ad93c0828c764",
+      "calibration_queries": 34,
+      "validation_queries": 10,
+      "routes": {
+        "N_ORDER": 8,
+        "P06": 1,
+        "P06_SCAN": 1
+      },
+      "within_20_percent": 9,
+      "median_regret_ratio": 1.0,
+      "median_prediction_ratio_error": 1.431854967337054,
+      "descriptor": "data/revamp/mock-aligned-5101/1000.json",
+      "sql_cases": 5,
+      "runtime_model_active": false
+    },
+    {
+      "generation_id": "df3d03bb75d4f9aef52c96c746ee11a4f17afa5da530c1d8a91c377cdb4e8545",
+      "calibration_queries": 39,
+      "validation_queries": 13,
+      "routes": {
+        "N_ORDER": 8,
+        "P06": 1,
+        "P05_POST": 2,
+        "P05": 2
+      },
+      "within_20_percent": 13,
+      "median_regret_ratio": 1.0,
+      "median_prediction_ratio_error": 1.2972631650168651,
+      "descriptor": "data/revamp/mock-aligned-5101/10000.json",
+      "sql_cases": 20,
+      "runtime_model_active": false
+    },
+    {
+      "generation_id": "7f212d27c357ca95951c3f8b8b9fa20748b874f1624038d8f20628603caa006a",
+      "calibration_queries": 39,
+      "validation_queries": 13,
+      "routes": {
+        "N_ORDER": 8,
+        "P06": 1,
+        "P05_POST": 2,
+        "P05": 2
+      },
+      "within_20_percent": 13,
+      "median_regret_ratio": 1.0,
+      "median_prediction_ratio_error": 1.5331005678677228,
+      "descriptor": "data/revamp/mock-aligned-5101/25000.json",
+      "sql_cases": 20,
+      "runtime_model_active": true
+    }
+  ],
+  "mock_50k_sql_cases": 20,
+  "qualification": "Development operator checks; no new complete real-paper QA score. No forced route quotas. Warm operator and source times exclude LLM/network latency.",
+  "limits": [
+    "50K database correctness is checked; no 50K latency fit was run.",
+    "1K/10K timing runs remain inactive because loader source edits during measurement invalidated their fingerprints; do not repeat solely to improve the score.",
+    "The real-paper model identity was repaired from its matching pre-measurement filename binding; original metadata is retained without changing timings, weights or route outcomes.",
+    "One generated seed and development query splits do not establish independent real-source QA accuracy or multi-seed cost generalization.",
+    "Real paper QA, comparative predicates, cross-table joins and chart interpretation still have open gaps."
+  ]
+}

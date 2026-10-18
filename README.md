@@ -4,7 +4,7 @@ CSE 510 database implementation project: a cost-based planner over **RocksDB and
 
 **Active implementation:** the 15-paper ingestion revamp, with 34,231 canonical records and 3,194 vectors. Source-grounded logical programs select native rows, columns and configurations; exact database operators execute numerical requests, and a cited LLM writer handles prose evidence. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
 
-The older 100-paper corpus and 50K mock datasets remain available for legacy replay; they have not been migrated into this pilot's schema. Older accuracy headlines do not describe the active engine.
+New schema-aligned mocks are published at 1K/10K/25K/50K measurements; 50K has 161,200 linked records and 10,200 real embeddings. The older 100-paper corpus and old mock datasets remain separate for legacy replay. Older accuracy headlines do not describe the active engine.
 
 ## Start here
 
@@ -28,9 +28,9 @@ uv sync --locked --all-extras
 uv run evidence serve
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required. To explore fictional evidence separately, run `uv run evidence serve --port 8766 --descriptor data/revamp/mock-aligned-5101/25000.json`.
 
-The current workspace has its data; changed runtime operators use disclosed work estimates pending M11 calibration. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
+The current workspace has its data and a measured real-pilot cost model; its estimator limitations and mock-model activation status are documented in the current status. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
 
 ## Project layout
 
@@ -44,6 +44,6 @@ The current workspace has its data; changed runtime operators use disclosed work
 | `docs/` | Current handoff, reports, operating instructions and indexed design history |
 | `Proposal/` | Original proposal PDF |
 
-The application implements twelve physical plan families plus bounded analytical and source-composition extensions. Choices use eligibility and measured costs; routes are not artificially rotated. Exact execution over stored claims does not establish correct/complete PDF extraction or scientific comparability. Read the [method boundaries](docs/method-applicability.md) before extending a query.
+The active engine offers source scans, column postings, decimal ordered access, exact subset/global FAISS access and posting/scan joins. Historical P01–P12 experiments remain available for legacy replay. Choices use eligibility and measured costs when compatible; routes are not artificially rotated. Exact execution over stored claims does not establish correct/complete PDF extraction or scientific comparability. Read the [method boundaries](docs/method-applicability.md) before extending a query.
 
 For code changes, run appropriate tests and `uv run ruff check src tests scripts`. Existing studies are frozen: preserve their inputs, measurements and model/hash bindings. Use the [script guide](scripts/README.md) instead of launching every historical benchmark again.

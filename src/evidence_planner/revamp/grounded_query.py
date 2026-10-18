@@ -333,6 +333,20 @@ def validate_program(program, catalog, regions, question):
             *step.group_by,
             *([step.distinct_field] if step.operation in {"distinct", "count_distinct"} else []),
         ]
+        # Prefer an explicitly stored source field over the optional row-label
+        # model-name recognizer. Unfamiliar model names need no brand registry.
+        headers = {
+            f["header"] for sel in step.selections
+            for rid in catalog.columns[catalog.aliases[sel.column]]["rows"]
+            for f in catalog.row_data(rid)["fields"]
+        }
+        backbone = sorted(h for h in headers if h.casefold() == "backbone")
+        if len(backbone) == 1:
+            projection = "field:" + backbone[0]
+            step.group_by = [projection if f == "backbone" else f for f in step.group_by]
+            if step.distinct_field == "backbone":
+                step.distinct_field = projection
+            fields = [projection if f == "backbone" else f for f in fields]
         for field in fields:
             if field not in {
                 "value",

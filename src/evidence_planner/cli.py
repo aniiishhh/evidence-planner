@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 from time import perf_counter
 
-from .datasets import pilot
-from .executor import execute
-from .models import Query
-from .planner import CostModel
-from .server import runtime_planner
-from .storage import Store
+
+def runtime_planner(*args, **kwargs):
+    """Legacy commands load their implementation only when explicitly invoked."""
+    from .server import runtime_planner as legacy_planner
+
+    return legacy_planner(*args, **kwargs)
 
 
 def read_json(value):
@@ -26,6 +26,7 @@ def main():
     server.add_argument("--port", type=int, default=8765)
     server.add_argument("--legacy", action="store_true", help="Explicitly serve the previous generation and UI")
     server.add_argument("--warm-ann", action="store_true", help="Preload ANN indexes and report startup time")
+    server.add_argument("--descriptor", help="Explicit revamp generation descriptor, including labeled mocks")
     build = commands.add_parser(
         "build-pilot", help="Build an immutable RocksDB generation from source-audited fixture"
     )
@@ -77,10 +78,27 @@ def main():
     translate.add_argument("--db", default="data/indexes/pilot-v2")
     args = parser.parse_args()
     if args.command == "serve":
-        from .server import serve
+        if args.legacy:
+            if args.descriptor:
+                raise ValueError("--descriptor selects a revamp generation; use it without --legacy")
+            from .server import serve
 
-        serve(args.port, warm_ann=args.warm_ann, legacy=args.legacy)
+            serve(args.port, warm_ann=args.warm_ann, legacy=True)
+        else:
+            from .revamp.grounded_runtime import serve_evidence
+
+            if args.warm_ann:
+                raise ValueError("--warm-ann applies to --legacy; the pilot uses exact vector access")
+            if args.descriptor:
+                serve_evidence(args.port, descriptor_path=args.descriptor)
+            else:
+                serve_evidence(args.port)
         return
+    from .datasets import pilot
+    from .executor import execute
+    from .models import Query
+    from .planner import CostModel
+    from .storage import Store
     if args.command == "build-pilot":
         rows, entities = pilot()
         Store.build(args.db, rows, entities)

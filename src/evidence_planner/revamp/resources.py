@@ -50,11 +50,11 @@ EXAMPLES = [
 class EvidenceResources:
     asset_directory = Path(__file__).parent / "web"
 
-    def __init__(self, root, *, embedder=embed_query, synthesizer=reviewed_synthesis, verify=True):
+    def __init__(self, root, *, embedder=embed_query, synthesizer=reviewed_synthesis, verify=True, descriptor_path=None):
         self.root = Path(root).resolve()
-        active = json.loads((self.root / "artifacts/revamp/active.json").read_text())
-        self.descriptor = json.loads((self.root / active["descriptor"]).read_text())
-        if any(self.descriptor[k] != active[k] for k in ("generation_id", "manifest_sha256")):
+        active = json.loads((self.root / "artifacts/revamp/active.json").read_text()) if descriptor_path is None else None
+        self.descriptor = json.loads((self.root / (descriptor_path or active["descriptor"])).read_text())
+        if active and any(self.descriptor[k] != active[k] for k in ("generation_id", "manifest_sha256")):
             raise ValueError("Active evidence descriptor changed")
         if verify:
             verify_generation(self.descriptor)
@@ -113,6 +113,7 @@ class EvidenceResources:
     def catalog(self):
         return {
             "runtime": "grounded_relational_v2",
+            "synthetic": bool(self.manifest.get("synthetic")),
             "generation_id": self.descriptor["generation_id"],
             "papers": self.papers,
             "counts": {
@@ -123,7 +124,11 @@ class EvidenceResources:
             },
             "native_columns": len(self.native.columns),
             "native_index": self.native_index.identity,
-            "examples": [{"category": c, "question": q} for c, q in EXAMPLES],
+            "examples": [{"category": c, "question": q} for c, q in (
+                [("Ranking", "Which configuration has the highest success rate in fictional study 0?"),
+                 ("Aggregation", "What is the mean success rate by backbone in fictional study 0?"),
+                 ("Methods", "How is memory used in the fictional shopping studies?")]
+                if self.manifest.get("synthetic") else EXAMPLES)],
             "cost_model": self.cost_model_info(),
             "startup": self.startup,
             "qualification": QUALIFICATION,
@@ -140,6 +145,7 @@ class EvidenceResources:
         anchor = rd.get(anchors[0])["data"] if anchors else {}
         paper = self.papers[record["paper_id"]]
         result = {
+            "synthetic": bool(record["data"].get("synthetic")),
             "paper": paper["short_name"],
             "paper_id": record["paper_id"],
             "url": paper["abstract_url"],

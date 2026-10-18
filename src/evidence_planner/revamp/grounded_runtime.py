@@ -287,14 +287,14 @@ def merge(results):
     }
 
 
-def serve_evidence(port):
+def serve_evidence(port, *, descriptor_path=None):
     import json
     from http.server import ThreadingHTTPServer
     from pathlib import Path
 
-    from evidence_planner.server import make_handler
+    from evidence_planner.revamp.http import make_handler
 
-    api = EvidenceAPI(Path.cwd())
+    api = EvidenceAPI(Path.cwd(), descriptor_path=descriptor_path)
     try:
         with ThreadingHTTPServer(("127.0.0.1", port), make_handler(api)) as server:
             print(

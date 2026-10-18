@@ -38,6 +38,7 @@ def identity(api):
                     "logical.py",
                     "access.py",
                     "semantic_ops.py",
+                    "unit_semantics.py",
                 }
             },
         }
@@ -172,7 +173,9 @@ def workload(api):
             distinct_field="value",
             conditions=[],
         )
-        cases.append(("validation" if i % 3 == 0 else "calibration", step, None))
+        # Split independently of the three-operation cycle. The old i%3 split
+        # accidentally put every MAX in validation and no MAX in calibration.
+        cases.append(("validation" if i % 5 == 0 else "calibration", step, None))
     for i, pid in enumerate([None, *list(api.papers)[:3]]):
         for kind in ("semantic", "hybrid"):
             for limit in (2, 8):
@@ -186,7 +189,8 @@ def workload(api):
                     retrieval_purpose="explanation",
                 )
                 cases.append(
-                    ("validation" if limit == 8 else "calibration", q, (i * 7 + limit) % len(api.vectors.ids))
+                    ("validation" if (i + int(kind == "hybrid") + int(limit == 8)) % 3 == 0 else "calibration",
+                     q, (i * 7 + limit) % len(api.vectors.ids))
                 )
     return cases
 
@@ -232,14 +236,24 @@ def calibrate(api, repetitions=3):
     training = [p for r in measured if r["split"] == "calibration" for p in r["plans"]]
     x, y = np.asarray([p["features"] for p in training]), np.asarray([p["median_ms"] for p in training])
     scales = np.maximum(x.max(axis=0), 1)
-    w, _ = nnls(np.vstack([x / scales, np.eye(len(FEATURES)) * 1e-7]), np.r_[y, np.zeros(len(FEATURES))])
-    w /= scales
+    # Preserve a positive measured setup floor for each route rather than allowing
+    # a zero coefficient to imply free execution. Fit the remaining costs on
+    # calibration cases only; validation cannot change these floors or weights.
+    floor = np.zeros(len(FEATURES))
+    for route in ROUTES:
+        samples = [p["median_ms"] for p in training if p["id"] == route]
+        if samples:
+            floor[FEATURES.index(route)] = 0.1 * min(samples)
+    target = np.maximum(0, y - x @ floor)
+    residual, _ = nnls(np.vstack([x / scales, np.eye(len(FEATURES)) * 1e-7]), np.r_[target, np.zeros(len(FEATURES))])
+    w = residual / scales + floor
     validation = []
     routes = Counter()
     for row in (r for r in measured if r["split"] == "validation"):
         chosen = min(row["plans"], key=lambda p: np.asarray(p["features"]) @ w)
         fastest = min(row["plans"], key=lambda p: p["median_ms"])
         routes[chosen["id"]] += 1
+        prediction = float(np.asarray(chosen["features"]) @ w)
         validation.append(
             {
                 "chosen": chosen["id"],
@@ -247,6 +261,9 @@ def calibrate(api, repetitions=3):
                 "chosen_ms": chosen["median_ms"],
                 "fastest_ms": fastest["median_ms"],
                 "regret_ratio": chosen["median_ms"] / fastest["median_ms"],
+                "predicted_ms": prediction,
+                "prediction_absolute_error_ms": abs(prediction - chosen["median_ms"]),
+                "prediction_ratio_error": max(prediction / chosen["median_ms"], chosen["median_ms"] / prediction),
             }
         )
     report = {
@@ -254,6 +271,7 @@ def calibrate(api, repetitions=3):
         "generation_id": api.descriptor["generation_id"],
         "features": FEATURES,
         "weights": w.tolist(),
+        "setup_floors_ms": {r: float(floor[FEATURES.index(r)]) for r in ROUTES},
         "status": "measured_native_v1",
         "repetitions": repetitions,
         "calibration_queries": len(training) and sum(r["split"] == "calibration" for r in measured),
@@ -262,6 +280,8 @@ def calibrate(api, repetitions=3):
         "validation": validation,
         "within_20_percent": sum(v["regret_ratio"] <= 1.2 for v in validation),
         "median_regret_ratio": median(v["regret_ratio"] for v in validation),
+        "median_prediction_ratio_error": median(v["prediction_ratio_error"] for v in validation),
+        "median_prediction_absolute_error_ms": median(v["prediction_absolute_error_ms"] for v in validation),
         "qualification": "Warm operator/source timings; separate from QA accuracy and model latency. No route quotas.",
     }
     p.with_name(p.stem + "-measurements.json").write_text(json.dumps(measured, indent=2) + "\n")

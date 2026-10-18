@@ -65,11 +65,14 @@ function details(title, value) {
 }
 function source(s) {
   const line = el("div", undefined, "source");
-  const a = el("a", s.paper);
-  a.href = s.url;
-  a.target = "_blank";
-  a.rel = "noopener noreferrer";
+  const a = el(s.url ? "a" : "span", s.paper);
+  if (s.url) {
+    a.href = s.url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
   line.append(a);
+  if (s.synthetic) line.append(el("span", "Fictional data"));
   if (s.page) line.append(el("span", `Page ${s.page}`));
   if (s.caption) line.append(el("span", s.caption));
   return line;
@@ -161,7 +164,7 @@ function showResults(data) {
       target.append(
         el(
           "p",
-          "Result within one indexed source column. Missing values and measurements with unresolved units are excluded.",
+          "Results retain their source rows and configurations. Unresolved units stay visible; arithmetic requires established units.",
           "note",
         ),
       );
@@ -494,7 +497,8 @@ api("/api/catalog")
   .then((c) => {
     startup = c.startup;
     $("collection-size").textContent =
-      `Research papers · ${Object.keys(c.papers).length}-paper pilot`;
+      c.synthetic ? `Mock laboratory · ${Object.keys(c.papers).length} fictional studies`
+        : `Research papers · ${Object.keys(c.papers).length}-paper pilot`;
     $("store-counts").textContent = `${c.counts.records.toLocaleString()} source and evidence records · ${c.counts.vectors.toLocaleString()} search vectors. Chart numbers remain outside numerical execution.`;
     $("cost-footer").textContent =
       `${c.cost_model.unit === "milliseconds" ? "Measured initial cost model" : "Initial cost estimates"} · Source comparability unverified`;
