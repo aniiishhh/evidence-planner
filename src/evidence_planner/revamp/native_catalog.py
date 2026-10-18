@@ -4,6 +4,7 @@ import re
 from collections import defaultdict
 
 from evidence_planner.revamp.source_adapter import digest
+from evidence_planner.revamp.source_context import SourceContext
 from evidence_planner.revamp.unit_semantics import effective_unit as effective_unit
 from evidence_planner.revamp.unit_semantics import literal_unit as literal_unit
 
@@ -21,6 +22,7 @@ def template_text(text):
 class NativeCatalog:
     def __init__(self, store, papers):
         self.papers = papers
+        self.source_context = SourceContext(store.records("source_text"))
         self.rows = {r["id"]: r for r in store.records("row")}
         self.configs = {r["id"]: r for r in store.records("configuration")}
         self.cells = {r["id"]: r for r in store.records("cell")}

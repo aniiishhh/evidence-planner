@@ -43,6 +43,7 @@ def identity(api):
                     "native_compare.py",
                     "grounded_runtime.py",
                     "resources.py",
+                    "source_context.py",
                 }
             },
         }

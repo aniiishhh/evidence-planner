@@ -507,3 +507,32 @@ def test_active_engine_is_independent_and_rejects_legacy_query_controls():
     ):
         with pytest.raises(ValidationError):
             RunRequest.model_validate(payload)
+
+
+@pytest.mark.parametrize("supports,accepted", [([], False), (["unknown-span"], False), (["literal-span"], True)])
+def test_prose_dependent_population_requires_offered_source_support(api, supports, accepted):
+    import json
+
+    from evidence_planner.revamp.grounded_query import compile_question
+
+    literal = {"id": "literal-span", "source_id": "source_text:paper:definition", "paper_id": "paper",
+               "char_span": [0, 20], "quote": "A capability definition."}
+    api.native.context_resolver = lambda query, papers: ([literal], {"method": "test_source_context"})
+    scope = dict(kind="numerical", paper_ids=["paper"], regions=["region:z"], labels=[], purpose="explanation",
+                 needs_source_context=True, context_query="required capability definition")
+    translated = Program(steps=[step()], unresolved=[], source_supports=supports).model_dump()
+    replies = [scope, translated, translated]
+
+    class Provider:
+        def __init__(self, **kwargs): pass
+        def chat(self, messages, **kwargs):
+            return {"response": {"choices": [{"message": {"content": json.dumps(replies.pop(0))}}]}}
+        def close(self): pass
+
+    _, program, info = compile_question("Which configurations have this capability?", api.native, provider_factory=Provider)
+    assert (program is not None) is accepted
+    assert not replies  # Scope plus two translations, or one translation and its bounded repair.
+    if accepted:
+        assert info["condition_support"] == [literal]
+    else:
+        assert info["status"] == "clarification"

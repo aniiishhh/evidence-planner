@@ -253,6 +253,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
 def render_numerical(result):
     """Closed-form wording of executed facts; no model arithmetic or quote rewriting."""
     sources = packet(result)
+    condition_ids = {e["id"] for e in result["evidence"] if e.get("kind") == "condition_context"}
     sentences = []
     computations = [(k, v) for k, v in sources.items() if k.startswith("C")]
     if computations:
@@ -304,7 +305,7 @@ def render_numerical(result):
                 row = measurement["row"] + (f" [{configuration}]" if configuration else "")
                 text = f"{row} — {measurement['column']}: {measurement['value']} {measurement.get('unit') or '(unit unresolved)'}."
                 sentences.append({"text": text, "citations": [key], "quotes": [source["text"]]})
-            elif key.startswith("S"):
+            elif key.startswith("S") and source["record_ids"][0] not in condition_ids:
                 sentences.append({"text": source["text"], "citations": [key], "quotes": [source["text"]]})
     return {
         "status": "executed_facts" if sentences else "insufficient_evidence",

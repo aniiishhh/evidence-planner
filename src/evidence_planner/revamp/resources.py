@@ -9,6 +9,7 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import urlencode
 
+import httpx
 import numpy as np
 
 from evidence_planner.revamp.access import Reads
@@ -78,12 +79,16 @@ class EvidenceResources:
                     k: p["data"][k] for k in ("short_name", "title", "abstract_url")
                 }
             self.native = NativeCatalog(self.store, self.papers)
+            self.native.context_resolver = self.compiler_context
             self.chart_fact_counts = Counter()
             for kind in ("chart_relation", "chart_relation_coverage"):
                 for oid in rd.posting("kind", kind):
                     self.chart_fact_counts[rd.get(oid)["data"]["region_id"]] += 1
             self.native_index = NativeIndex(self.root, self.native, self.descriptor["generation_id"])
             self.template_vectors = {r["id"] for r in self.vectors.records if template_text(r["content"])}
+            code_passages = {r["id"] for r in self.store.records("passage")
+                             if "source_text:" + r["data"]["parent_paragraph_id"] in self.native.source_context.code_sources}
+            self.template_vectors.update(r["id"] for r in self.vectors.records if r["parent_id"] in code_passages)
             self.vector_counts = Counter(r["paper_id"] for r in self.vectors.records)
             self.vector_label_counts = Counter((r["paper_id"], r["label"]) for r in self.vectors.records)
             self.region_sizes = {rid: len(rd.posting("region_id", rid)) for rid in self.native.regions}
@@ -108,6 +113,33 @@ class EvidenceResources:
         except BaseException:
             self.close()
             raise
+
+    def compiler_context(self, question, paper_ids):
+        """Plan exact passage retrieval for schema interpretation; charge it to resolution."""
+        from evidence_planner.revamp.logical import RetrievalQuery
+
+        started = perf_counter()
+        lexical = self.native.source_context.search(question, paper_ids)
+        try:
+            vector, embedding = self.embedder(question, self.manifest["embedding_contract"], self.anchor)
+            query = RetrievalQuery(question=question, kind="semantic", paper_ids=tuple(paper_ids),
+                                   labels=("passage",), limit=12)
+            plans = self.plans(query)
+            plan = min((p for p in plans if p["eligible"]), key=lambda p: (p["estimated_cost_units"], p["id"]))
+            result = self.execute(query, plan["id"], vector)
+            rd = Reads(self.store)
+            passages = []
+            for evidence in result["evidence"]:
+                rep = self.vectors.record(evidence["id"])
+                passages.append(rd.get(rep["parent_id"])["data"])
+            context = self.native.source_context.merge_passages(lexical, passages)
+            return context, {"method": "exact_vector_and_lexical_source_context", "selected": plan["id"],
+                "plans": plans, "work": result["work"], "vector_work": result["vector_work"],
+                "source_reads": dict(rd.work), "embedding": embedding,
+                "elapsed_ms": (perf_counter()-started)*1000}
+        except (ValueError, RuntimeError, httpx.HTTPError) as error:
+            return lexical, {"method": "lexical_source_context_fallback", "error_type": type(error).__name__,
+                "elapsed_ms": (perf_counter()-started)*1000}
 
     def close(self):
         for name in ("native_index", "vectors", "store"):

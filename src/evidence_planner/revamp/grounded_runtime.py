@@ -6,9 +6,11 @@ from time import perf_counter
 import httpx
 
 from evidence_planner.revamp import native_costs, native_ops, semantic_ops
+from evidence_planner.revamp.access import Reads
 from evidence_planner.revamp.grounded_query import Step, compile_question
 from evidence_planner.revamp.logical import RetrievalQuery, RunRequest
 from evidence_planner.revamp.resources import QUALIFICATION, EvidenceResources
+from evidence_planner.revamp.source_context import checked_span
 from evidence_planner.revamp.synthesis import render_numerical
 
 
@@ -209,6 +211,16 @@ class EvidenceAPI(EvidenceResources):
                     }
                 )
             result = merge(results)
+            start = perf_counter()
+            context_reads = Reads(self.store)
+            for span in info.get("condition_support", []):
+                record = context_reads.get(span["source_id"])
+                result["evidence"].append({"id": span["id"], "kind": "condition_context",
+                    "text": checked_span(record, span), "source": self.source(record, context_reads),
+                    "source_record_id": record["id"], "char_span": span["char_span"],
+                    "qualification": "Literal context selected during interpretation; not an independently verified row-capability assertion."})
+            condition_context_ms = (perf_counter() - start) * 1000
+            info["condition_context_work"] = dict(context_reads.work)
             answer = None
             start = perf_counter()
             if request.get("synthesize", False):
@@ -255,6 +267,7 @@ class EvidenceAPI(EvidenceResources):
                     "resolution_ms": resolution_ms,
                     "embedding_ms": embedding_ms,
                     "planning_ms": planning_ms,
+                    "condition_context_ms": condition_context_ms,
                     "operator_ms": result["operator_ms"],
                     "materialization_ms": result["materialization_ms"],
                     "synthesis_ms": synthesis_ms,

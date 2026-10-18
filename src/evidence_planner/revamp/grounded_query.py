@@ -21,6 +21,8 @@ class Scope(Strict):
     regions: list[str] = Field(max_length=8)
     labels: list[Literal["passage", "table_row", "figure", "chart_series"]]
     purpose: Literal["explanation", "prompt"]
+    needs_source_context: bool = False
+    context_query: str = Field(default="", max_length=400)
 
 
 class Selection(Strict):
@@ -70,6 +72,7 @@ class Step(Strict):
 class Program(Strict):
     steps: list[Step] = Field(max_length=8)
     unresolved: list[str]
+    source_supports: list[str] = Field(default_factory=list, max_length=8)
 
 
 def call(api, schema, instruction, payload, tokens=2600, schema_override=None):
@@ -90,8 +93,11 @@ def call(api, schema, instruction, payload, tokens=2600, schema_override=None):
 SCOPE_PROMPT = """Nominate candidate source tables for a research evidence database. You are a scope selector, not an answerability judge. This catalog contains headers and captions only: the absence of a cell VALUE or row in this short catalog is NEVER evidence that the paper does not report it. Do not answer or infer additional user conditions. Tables can be transposed. Select relevant tables including continuations; the next stage will inspect rows and configuration fields.
 Comparisons between two numerical TABLE columns on matching source rows are numerical, even when the question asks only which categories improve or worsen. Comparisons of plotted curves without stored numerical source cells remain semantic.
 Regions with chart_metadata expose stored category/series relationships, not exact scalar values. If a question asks which categories improve/worsen and those categories are present in a chart panel, select that FIGURE and kind=semantic, even if the question never says chart. A table with one aggregate benchmark row cannot answer its per-category breakdown. Inspect panel/category/series metadata before choosing source type. Do not mistake benchmark-level table summaries for category-level evidence.
-kind=numerical for lookups, comparisons, exact numbers, ranks, counts and arithmetic. kind=semantic for qualitative curves, chart trends, chart comparisons such as whether the cheapest method is also fastest, architectures and explanations. Words such as lowest or increases do not require numerical execution when the request asks only for a qualitative relationship shown in a figure. kind=hybrid only when the user requests both passages and their explicitly linked measurements. paper_ids means reporting sources, not benchmark names. Empty paper_ids searches the corpus. Return source region IDs from the catalog (at most eight), For chart/figure questions nominate relevant figure regions from captions; for general methods/architectures regions may be empty. labels=[] unless a representation kind is explicitly requested. purpose=explanation normally, prompt only for questions about literal prompts/instructions. Do not refuse at this stage: nominate plausible tables even if their metadata is insufficient to decide the answer. An unsupported or absent numerical operation will be rejected by the compiler after inspecting the actual schema."""
+kind=numerical for lookups, comparisons, exact numbers, ranks, counts and arithmetic. kind=semantic for qualitative curves, chart trends, chart comparisons such as whether the cheapest method is also fastest, architectures and explanations. Words such as lowest or increases do not require numerical execution when the request asks only for a qualitative relationship shown in a figure. kind=hybrid only when the user requests both passages and their explicitly linked measurements. paper_ids means reporting sources, not benchmark names. Empty paper_ids searches the corpus. Return source region IDs from the catalog (at most eight), For chart/figure questions nominate relevant figure regions from captions; for general methods/architectures regions may be empty. Choose labels by the evidence the INTENT needs, even if the user never names a representation: method/architecture/how-it-works explanations should use labels=["passage","figure"]; chart relationships use ["figure","chart_series"]; literal row evidence can use ["table_row"]. Use labels=[] only for genuinely broad mixed evidence discovery. Repeated result-table rows must not crowd out a requested mechanism explanation. purpose=explanation normally, prompt only for questions about literal prompts/instructions. Do not refuse at this stage: nominate plausible tables even if their metadata is insufficient to decide the answer. An unsupported or absent numerical operation will be rejected by the compiler after inspecting the actual schema."""
 
+
+SCOPE_PROMPT += """
+Set needs_source_context=true for a numerical request whose population depends on interpreting an architectural capability, ablation inheritance, or a property described in prose rather than a literal table field. This is an intent requirement, not a claim the evidence exists. Set false for straightforward literal row/header/configuration filters and ordinary arithmetic. context_query is a short search for the required PROPERTY/DEFINITION, excluding benchmark, paper-name and score/ranking boilerplate that can drown out that property. Use an empty context_query when needs_source_context=false. Do not treat a paper's architecture as the architecture of every baseline or ablation row."""
 
 COMPILE_PROMPT = """Compile a source-grounded logical program; never answer or choose a physical access route. Only aliases in this catalog may be used.
 To FILTER source ROWS where one numerical column is less/greater/equal to another, use operation=compare_rows, selections=[left_column,right_column], comparison=lt/le/gt/ge/eq/ne. This operation does NOT compute a difference or percentage-point improvement; those requests need difference or percentage_point_change instead. Both columns must belong to the same source table block; source row IDs are the join key. Empty row lists compare all rows, including explicit missing markers as unknown; no category-name matching or model arithmetic. comparison describes left relative to right. Use count_mode=all, group_by=[], distinct_field=value, lower=upper="". limit bounds displayed matches, not the comparison population. Do not include printed summary/mean rows unless requested. This operation filters a row population; a descriptive aggregate is a separate step. Other operations must have comparison=null.
@@ -100,6 +106,9 @@ Each selection is one native column and exact row aliases. rows=[] selects ALL s
 For paired operations selections=[target,baseline], each with ONE row. Methods may be columns. percentage_point_change requires a percent or established ratio metric and computes target-baseline; step/time/cost changes use difference or relative_change, relative_change computes (target-baseline)/baseline*100; direction is irrelevant for paired operations. Use separate steps for multiple requested metrics/comparisons. lookup returns source values. top_k/min/max rank exact stored values. min/max limit=1. count/sum/mean consume ALL selected rows, independent of limit. distinct returns BOTH the distinct values and their count; one step covers both requests. For parameter-size questions use model_size so unknown/footnote values stay null, not raw value projection. distinct/count_distinct can project row,row_group,configuration,model_size,backbone,field:<exact configuration header>, or value. group_by uses the same fields. Use backbone for model names found in row labels; never invent field:browser LLM when that header is absent from the configuration fields. A mean includes contributing count automatically. Every output measurement automatically includes its full native row label and all configuration fields from that SAME row; configurations with duplicate model labels remain distinct. No extra projection is necessary to return those fields. model_size additionally reads printed Size (B/M) cells, including columns stored as measurements; numeric values inherit the printed B/M unit and footnote markers remain null. Missing is not zero. For ordinary lookup/rank/arithmetic use count_mode=numeric, group_by=[], distinct_field=value; these fields must not acquire unused predicates. count_mode=missing counts unreported markers; numeric counts printed numbers; all counts both. Text columns may use lookup/distinct/count, never numerical arithmetic. Literal lower/upper bounds must be numbers FROM THE QUESTION; empty string means no bound.
 For a union/continuation population put multiple selections in ONE step, but only semantically identical columns from the same reporting paper; do not combine different benchmarks or metrics. label explains the requested calculation; conditions explains how each user condition maps to the selected headers/rows/fields. Unknown or absent requested population: unresolved, never a guessed row. Translate the requested intent when its source aliases exist. Execution code handles partial/quarantined table eligibility, source coverage and units; literal lookups and arithmetic on two uniquely stored accepted values remain supported. Do not add a different experiment subset merely because it is mentioned in local context. No fuzzy runtime row matching, made-up fields, estimated chart coordinates, undocumented unit conversions, or hidden arithmetic. Return unresolved=[] if the program is supported."""
 
+COMPILE_PROMPT += """
+source_context contains literal, same-paper paragraphs retrieved independently of evaluation questions. Use them to resolve definitions and ablation/capability conditions that are not stated in the table caption. For conditions relying on these paragraphs, set source_supports to the relevant exact span IDs. Do not invent spans or infer that every baseline/ablation shares the reporting method's architecture. A stage that INTRODUCES a feature does not establish that preceding stages have it. If the condition cannot be established, return unresolved. The excerpt is provenance, not permission to join incompatible populations or invent arithmetic. Pure literal header/row/field lookups can use source_supports=[]."""
+
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
 
@@ -107,6 +116,9 @@ Independently translate the ORIGINAL request into a typed program, without seein
 def program_schema(wire, catalog):
     """Constrain each column/row pair at generation time, before local validation."""
     schema = Program.model_json_schema()
+    supports = [s["id"] for s in wire.get("source_context", [])]
+    schema["properties"]["source_supports"] = {"type": "array", "maxItems": min(8, len(supports)),
+        "items": {"type": "string", **({"enum": supports} if supports else {})}}
     schema["$defs"]["Selection"] = {
         "anyOf": [
             {
@@ -219,6 +231,7 @@ def intent_signature(program, catalog):
 def compile_question(question, catalog, *, provider_factory=FastProvider):
     api = provider_factory(timeout=90)
     try:
+        context_index = getattr(catalog, "source_context", None)
         regions = {}
         for g in catalog.columns.values():
             r = regions.setdefault(
@@ -237,12 +250,15 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                 regions[rid]["continuation_of"] = "region:" + record["data"]["continuation_of"]
             if rid in catalog.chart_metadata:
                 regions[rid]["chart_metadata"] = catalog.chart_metadata[rid]
+        scope_schema = Scope.model_json_schema()
+        scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query"]
         scope = call(
             api,
             Scope,
             SCOPE_PROMPT,
             {"question": question, "papers": catalog.papers, "source_regions": regions},
             1800,
+            schema_override=scope_schema,
         )
         if set(scope.paper_ids) - catalog.papers.keys() or set(scope.regions) - regions.keys():
             raise ValueError("Compiler selected an unknown source")
@@ -251,7 +267,21 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         if not scope.regions:
             raise ValueError("No source table represents the requested numerical population")
         wire = catalog.wire(scope.regions)
+        scope_papers = sorted({regions[r]["paper"] for r in scope.regions})
+        context, context_info = [], {"method": "not_required_for_literal_source_operation"}
+        if scope.needs_source_context:
+            if not scope.context_query.strip():
+                raise ValueError("A prose-dependent condition needs a focused context search")
+            if hasattr(catalog, "context_resolver"):
+                context, context_info = catalog.context_resolver(scope.context_query, scope_papers)
+            else:
+                context = context_index.search(scope.context_query, scope_papers) if context_index else []
+                context_info = {"method": "bounded_lexical_source_context"}
+            context_info["query"] = scope.context_query
+        wire["source_context"] = context
+        supports = {s["id"]: s for s in context}
         payload = {"question": question, "catalog": wire,
+            "needs_source_context": scope.needs_source_context,
             "engine_contract": {
                 "membership": "Exact source row/column aliases, never fuzzy matching",
                 "unions": "Selections deduplicate record IDs; verified continuation regions retain one header identity",
@@ -266,11 +296,19 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
             if value.unresolved or not value.steps:
                 raise ValueError("; ".join(value.unresolved) or "No supported source operation")
             validate_program(value, catalog, scope.regions, question)
+            if set(value.source_supports) - supports.keys():
+                raise ValueError("Condition support is outside the offered same-paper source spans")
+            if scope.needs_source_context and not value.source_supports:
+                raise ValueError("The requested capability/ablation condition needs a literal source-support span")
+            if len(value.source_supports) != len(set(value.source_supports)):
+                raise ValueError("Duplicate condition-support span")
             return value
 
         def refuse(message):
             return scope, None, {"status": "clarification", "message": message,
-                                 "method": "independent_typed_programs", "audits": checks}
+                                 "method": "independent_typed_programs", "audits": checks,
+                                 "context_retrieval": context_info,
+                                 "offered_context_sources": [s["source_id"] for s in context]}
 
         program = call(api, Program, COMPILE_PROMPT, payload, schema_override=schema)
         try:
@@ -315,7 +353,12 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                        "independent_signature": expected})
         if not matched:
             return refuse(checks[-1]["issues"][0])
+        selected_supports = sorted(set(program.source_supports) | set(independent.source_supports))
         return scope, program, {"method": "independent_typed_programs", "audits": checks,
+                                "condition_support": [supports[s] for s in selected_supports],
+                                "context_retrieval": {**context_info,
+                                    "offered_spans": len(context), "offered_characters": sum(len(s["quote"]) for s in context),
+                                    "qualification": "Literal context supports interpretation; retrieval and program agreement do not prove semantic entailment."},
                                 "repair_used": repaired, "qualification": "Agreement reduces intent errors; it is not a semantic accuracy guarantee."}
     finally:
         api.close()

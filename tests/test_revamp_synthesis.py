@@ -102,3 +102,18 @@ def test_support_span_cannot_be_attached_to_another_source():
     draft = DraftAnswer.model_validate({"sentences": [{"text": "A fact.", "supports": [{"source": "S1", "span": "S2q0"}]}], "limitations": []})
     with pytest.raises(ValueError, match="does not belong"):
         resolve_supports(draft, {"S1": {"S1q0": "First fact."}, "S2": {"S2q0": "Second fact."}})
+
+
+def test_condition_context_stays_in_citations_without_flooding_numeric_answer():
+    from evidence_planner.revamp.synthesis import render_numerical
+
+    result = {
+        "evidence": [{"kind": "join_provenance"},
+                     {"id": "context-span", "kind": "condition_context", "text": "A source definition.", "source": {}}],
+        "measurements": [{"id": "m1", "row": "Variant", "column": "Score", "value": "12", "unit": "percent", "source": {}}],
+        "analytical": None,
+    }
+    answer = render_numerical(result)
+    assert len(answer["sentences"]) == 1
+    assert "Variant" in answer["sentences"][0]["text"]
+    assert answer["sources"]["S1"]["text"] == "A source definition."

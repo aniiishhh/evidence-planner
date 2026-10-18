@@ -1,0 +1,52 @@
+{
+  "generation_id": "9a6a70e9d9789a549d8a5aa5deaf511a7f10eaa89bdddfb13629c2566e26220c",
+  "runtime_revision": "source-context-v1",
+  "changes": [
+    "Evidence representation is selected from question intent; mechanism explanations use passages/figures rather than all table rows.",
+    "Stored Docling code labels exclude code/prompt blocks from ordinary explanation retrieval; explicit prompt requests retain access.",
+    "Prose-dependent numerical conditions trigger a focused, same-paper context query through the physical vector planner, fused with lexical source context.",
+    "Selected context IDs and literal source spans are checked; flagged prose conditions cannot compile without offered source support.",
+    "Literal arithmetic/lookups skip context retrieval. All original data and published ingestion modules remain unchanged."
+  ],
+  "checks": {
+    "focused_tests_passed": 50,
+    "showui_mechanism": {
+      "status": "ok",
+      "route": "P05",
+      "answer_status": "grounded_candidate",
+      "labels": [
+        "passage",
+        "figure"
+      ],
+      "artifact": "artifacts/revamp/qa-v1/intent-evidence-check.json"
+    },
+    "step_arithmetic_control": {
+      "status": "ok",
+      "value": "10",
+      "unit": "percentage_points",
+      "context_method": "not_required_for_literal_source_operation",
+      "artifact": "artifacts/revamp/qa-v1/focused-context-check.json"
+    },
+    "planning_ablation": {
+      "status": "clarification",
+      "message": "Independent source interpretation failed: The source does not establish which specific incremental ablation stage (r537-r542) first introduces the planning actions (branch/prune); the context states planning actions are a component but does not map them to a named row, so the exact set of configurations 'including planning actions' cannot be determined from the catalog.",
+      "artifact": "artifacts/revamp/qa-v1/explanatory-context-check.json",
+      "diagnosis": "Definition exists in source_text:2410.13825v2:paragraph:#/texts/323 but remains outside the selected bounded context. General descriptions cannot establish all-row membership."
+    }
+  },
+  "earlier_attempts": [
+    "artifacts/revamp/qa-v1/source-context-initial-format-errors.json",
+    "artifacts/revamp/qa-v1/source-context-lexical-check.json",
+    "artifacts/revamp/qa-v1/source-context-check.json",
+    "artifacts/revamp/qa-v1/focused-context-check.json",
+    "artifacts/revamp/qa-v1/explanatory-showui-check.json"
+  ],
+  "qualifications": [
+    "Targeted, reused development cases only. No new overall accuracy score or independent human confirmation.",
+    "The initial provider error was an unsupported JSON-schema uniqueItems keyword. Uniqueness is now checked locally; source enums remain constrained.",
+    "A lexical-only attempt incorrectly returned all ablation configurations; it is preserved as a failed attempt. The final condition request is withheld.",
+    "Source-support spans prove quotation identity, not semantic row ownership. Scope classification and model agreement remain fallible.",
+    "Existing measured cost fits are incompatible with revised eligibility/runtime bindings. Current estimates use labeled work units; no further timing sweep was run."
+  ],
+  "next": "Ingest source-supported capabilities and ablation additions/removals with explicit configuration ownership, then execute condition filters/joins over that graph. Do not keep tuning this question or repeat broad calibration."
+}
