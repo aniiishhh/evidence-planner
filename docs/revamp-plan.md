@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M7 complete as three-paper pilot infrastructure, including M4a hardening. Stopped before M8.** The new generation is active in the development API/app; the selected 15-paper cohort is not fully ingested yet. Raster-chart numbers, curve digitization and some visual associations remain unresolved. See [the cohort report](revamp-pilot-cohort.md), [contracts](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md).
+Date: 2026-10-17. Status: **M1–M8b implemented on the three-paper generation; M9 full-pilot ingestion is running.** The new generation is active in the development API/app; the selected 15-paper cohort is not fully ingested yet. Raster-chart numbers, curve digitization and some visual associations remain unresolved. See [the cohort report](revamp-pilot-cohort.md), [contracts](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -8,7 +8,7 @@ This is the current forward plan. It supersedes the optional SQL/query-language 
 
 ## Outcome and boundaries
 
-Build a reliable pilot over **12–15 existing research papers**, starting with useful source evidence rather than answer prose. Interpret tables, charts and other figures during ingestion; preserve the actual values, conditions and source anchors; retrieve the appropriate evidence; execute numerical and relational operations through our planner; then optionally synthesize a readable answer.
+Build a reliable pilot over **12–15 existing research papers**, starting with useful source evidence rather than answer prose. Interpret tables, charts and other figures during ingestion; preserve the actual values, conditions and source anchors; retrieve the appropriate evidence; execute numerical and relational operations through our planner; then synthesize a readable, cited answer from that evidence. Answer synthesis now runs downstream of execution when requested by the API; the UI enables it by default.
 
 The demonstration must show real RocksDB and FAISS use, useful questions of different difficulty, several justified physical choices, and measured estimated-versus-observed costs. Small real-paper queries demonstrate meaning and correctness. Aligned fictional datasets demonstrate scale and cost crossovers. Neither substitutes for the other.
 
@@ -51,7 +51,7 @@ Natural-language question
   → eligible physical alternatives + cost/cardinality estimates
   → selected execution, fetches/joins/aggregation/arithmetic
   → source-linked evidence, completeness and uncertainty
-  → optional answer synthesis + actual execution trace
+  → evidence-grounded answer synthesis + actual execution trace (M8b)
 ```
 
 Ingestion is question-independent. Evaluation answers and scoring references never enter extraction prompts, embeddings, semantic labels or query planning. Query interpretation may use bounded source metadata, but must not quietly drop conditions to obtain an executable query.
@@ -262,6 +262,26 @@ Verification: 16 new focused runtime cases plus the existing revamp and server/C
 
 **Done when:** operators agree with independent Python Decimal/SQLite test references. SQLite is a verification oracle, not the application execution engine. Diagram/semantic claims remain supported evidence, not invented numerical columns.
 
+### M8a — Improve the initial estimator on the working operators
+
+- After M8, replace hand-set weights with measured operator/setup costs over the current three-paper generation. Include actual source fetching/materialization, vector subset construction and join fan-out; keep language/embedding/synthesis latency separate.
+- Use one focused calibration pass and a separate validation set covering scopes, selectivities, result limits and supported operations. Compare equivalent eligible routes, retain misses and report prediction error and selection regret without forcing route diversity.
+- Identify small-data timing noise and unsupported scale extrapolation. Full scale calibration remains M11, after the larger pilot and schema-aligned mocks exist; repeat measurements only for changed operators/data or unresolved failures.
+
+**Done when:** the app uses the measured initial model and shows estimates versus observations with its remaining errors. A better fit alone does not establish better route selection.
+
+### M8b — Add grounded answer synthesis and improve the UI
+
+- Add one Voyager language-model synthesis stage downstream of the common dispatcher. Supply retrieved evidence, database-computed values, source IDs and coverage limitations; validate citations and numerical claims against that packet. Unsupported or insufficient evidence must remain explicit. Choose the model with a small focused check, not a broad sweep.
+- Keep exact arithmetic in database operators. Synthesis cannot change the selected evidence population, bypass the planner, invent chart values or fill missing evidence from model memory. Record synthesis model, request provenance and latency separately.
+- Improve the interface now: concise answer first, readable inline citations, easily opened source crops/passages, clear loading/error/clarification states, and less repeated text. Preserve one NL input, three initial examples, browsable additional examples and keyboard/mobile accessibility.
+- Include a compact extraction-pipeline view and charts comparing eligible plan estimates with actual execution when measured. M12 extends these using scale results.
+- Keep the detailed planner view optional and understandable: selected operators, eligible/rejected alternatives, estimated versus observed costs and work. M12 handles the final dashboard/demo polish after pilot and scale results exist.
+
+**Done when:** numerical, semantic and combined queries produce readable source-grounded answers through the real API/UI; focused checks catch unsupported citations/numbers, and the interface remains easy to navigate. Do this before M9's final-answer evaluation. No existing model or QA accuracy claim carries over automatically.
+
+M8 checkpoint: exact relational/arithmetic operators and an evidence-only Qwen writer are implemented. Initial warm operator calibration on the three-paper generation used79 calibration probes and45 validation probes:41/45 within20% of the fastest route, median regret1.0. Selected routes: N_ORDER22, N_POST5, N_SCAN2, P056, P062, P05_POST6, P06_POST2. This is operator validation, not source-QA accuracy or scale validation.128 focused ingestion/store/runtime/operator tests passed; final expanded-generation checks follow publication.
+
 ### M9 — Expand ingestion to the full pilot and finish QA
 
 - Process the remaining selected papers using the working staged pipeline; retry only unresolved regions and record calls, time and coverage.
@@ -282,6 +302,7 @@ Verification: 16 new focused runtime cases plus the existing revamp and server/C
 
 ### M11 — Refit costs and demonstrate justified route changes
 
+- Extend the M8a initial model to the expanded pilot and new mock scales; this is the full scale validation, not a repeat of an unchanged three-paper experiment.
 - Refresh counts, predicate/group cardinalities, numeric distributions, vector subset sizes and join fan-out for the new generation; measure estimation error as well as execution cost.
 - Calibrate operator costs on calibration workloads only, including scans, postings, seeks, bytes/fetches, vector comparisons/setup, joins, grouping/distinct, planning and materialization. Use positive setup terms where warranted; handle zero-result cases explicitly.
 - Freeze query/seed/workload definitions before fitting. Compare every eligible alternative on equivalent output/exactness contracts, randomizing benchmark order and reporting warm/cold state and cache/build costs separately.
@@ -291,6 +312,7 @@ Verification: 16 new focused runtime cases plus the existing revamp and server/C
 
 ### M12 — Deliver the pilot dashboard and expansion decision
 
+- Finish the UI improvements begun in M8b using the actual pilot answers and scale/planner results; substantive usability cleanup need not wait until this milestone.
 - Keep one NL input, exactly three initial examples, and a browsable list of additional questions. Keep real and mock datasets clearly labeled.
 - Show evidence/results first; optional tabs show source crops/passages, the chosen plan, eligible/rejected alternatives, estimated/actual work, group/coverage counts and uncertainty.
 - Provide a compact demo spanning tables, chart comparisons, a diagram/method query, arithmetic/aggregation and a hybrid query. Show observed alternate costs only when those alternatives were actually executed.

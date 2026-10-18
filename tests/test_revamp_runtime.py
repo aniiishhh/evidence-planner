@@ -23,6 +23,7 @@ def api():
     if not descriptor.exists() or not (ROOT / json.loads(descriptor.read_text())["path"]).exists():
         pytest.skip("Published local three-paper resources required")
     runtime = PilotAPI(ROOT, verify=False)
+    runtime.cost_model = None  # These assertions describe the initial uncalibrated eligibility model.
     yield runtime
     runtime.close()
 
@@ -147,7 +148,7 @@ def test_model_column_aliases_and_invalid_output_are_bounded(api, malformed):
         assert proposal.kind == "unsupported" and proposal.unresolved
         assert provenance["validation"] == "model_output_rejected"
     else:
-        assert proposal.group_ids == [next(iter(api.groups))]
+        assert proposal.group_ids == [next(g["id"] for g in api.groups.values() if g["paper_id"] == PAPER)]
 
 
 @pytest.mark.parametrize(
@@ -259,7 +260,7 @@ def test_unsupported_aggregation_does_not_call_model(api, monkeypatch):
     monkeypatch.setattr(
         api, "translator", lambda *args: pytest.fail("Unsupported operation should stop early")
     )
-    assert api.run({"question": "What is the mean of the scores?"})["status"] == "unsupported"
+    assert api.run({"question": "What is the weighted mean of the scores?"})["status"] == "unsupported"
 
 
 def test_same_origin_http_dispatch_and_source_crop(api, monkeypatch):
@@ -287,3 +288,15 @@ def test_same_origin_http_dispatch_and_source_crop(api, monkeypatch):
         server.shutdown()
         server.server_close()
         thread.join()
+
+
+@pytest.mark.parametrize(
+    "wording", ["mean cost per trajectory", "mean of cost per trajectory", "sum of cost per trajectory"]
+)
+def test_ordinary_aggregate_wording(api, wording):
+    proposal = simple_intent(
+        f"What is the {wording} reported in AutoWebWorld?", api.papers, list(api.groups.values())
+    )
+    assert proposal.kind == "numerical"
+    assert proposal.operation == ("sum" if wording.startswith("sum") else "mean")
+    assert proposal.row_contains == ""

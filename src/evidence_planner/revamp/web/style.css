@@ -19,6 +19,34 @@
 body {
   margin: 0;
 }
+.answer-copy {
+  max-width: 82ch;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.answer-copy:empty { display: none; }
+.ingestion-view { margin-top: 20px; }
+.ingestion-flow {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 22px;
+  counter-reset: ingestion;
+}
+.ingestion-flow li { border-top: 2px solid var(--line); padding-top: 12px; counter-increment: ingestion; }
+.ingestion-flow strong { display: block; font-size: 13px; margin-bottom: 8px; }
+.ingestion-flow strong::before { content: counter(ingestion) ". "; color: var(--green); }
+.ingestion-flow span { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.plan-chart { margin: 24px 0; max-width: 850px; }
+.plan-chart figcaption { font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+.chart-row { display: grid; grid-template-columns: minmax(130px, 2fr) minmax(140px, 3fr); align-items: center; gap: 16px; margin-bottom: 18px; font-size: 12px; }
+.chart-bars { min-width: 0; padding-right: 100px; }
+.chart-lane { position: relative; height: 13px; margin: 7px 0; }
+.chart-lane > span { display: block; height: 100%; min-width: 2px; }
+.chart-lane small { position: absolute; left: calc(100% + 9px); top: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chart-lane .estimate { border: 1px dashed var(--green); background: #e5eee7; }
+.chart-lane .observed { background: var(--green); }
 header,
 main,
 footer {

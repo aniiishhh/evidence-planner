@@ -15,7 +15,7 @@
     </header>
     <main>
       <section class="ask" aria-labelledby="heading">
-        <p class="eyebrow">Research papers · Three-paper pilot</p>
+        <p class="eyebrow" id="collection-size">Research papers · Pilot</p>
         <h1 id="heading">Ask the evidence.</h1>
         <form id="query-form">
           <label for="question">Your question</label>
@@ -38,6 +38,17 @@
           <summary>More examples</summary>
           <div id="all-examples"></div>
         </details>
+        <details class="ingestion-view">
+          <summary>How papers become queryable evidence</summary>
+          <ol class="ingestion-flow">
+            <li><strong>Read the PDF</strong><span>Docling keeps text, layout, tables and image crops.</span></li>
+            <li><strong>Interpret regions</strong><span>Qwen reads tables; Gemma describes charts and diagrams.</span></li>
+            <li><strong>Check the source</strong><span>Bind values to printed words. Keep uncertain output flagged.</span></li>
+            <li><strong>Build both stores</strong><span>RocksDB keeps facts and indexes. FAISS finds relevant evidence.</span></li>
+            <li><strong>Plan and answer</strong><span>Execute a costed route, then write from its sources and calculations.</span></li>
+          </ol>
+          <p id="store-counts" class="note"></p>
+        </details>
       </section>
       <p id="status" role="status" aria-live="polite"></p>
       <section id="clarification" hidden></section>
@@ -49,6 +60,7 @@
           </div>
           <button class="quiet" id="route-shortcut" type="button"></button>
         </div>
+        <div id="answer-copy" class="answer-copy"></div>
         <div role="tablist" aria-label="Query output" class="tabs">
           <button
             id="tab-results"
@@ -98,7 +110,7 @@
     </main>
     <footer>
       Real paper evidence · RocksDB + FAISS
-      <span>Initial cost estimates · Source comparability unverified</span>
+      <span id="cost-footer">Source comparability unverified</span>
     </footer>
   </body>
 </html>

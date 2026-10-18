@@ -1,0 +1,333 @@
+{
+  "protocol": "revamp-source-references-v1",
+  "reference_kind": "agent-authored development annotations from original PDFs; not independent human gold",
+  "frozen_before_api_predictions": true,
+  "bindings": {
+    "data/revamp/contracts-v1/questions-development.json": "3bb24eb0a8adb10daf197a1c07d34e589558b74d0376060f55f223928d4c5dfc",
+    "data/revamp/contracts-v1/scoring/development-blueprints.json": "0f2004dcc84df9d87ab27ab437c74416862fd639e73fa5e4bc8beba310db5f64",
+    "data/pilot/papers/2307.13854v4.pdf": "f9731b92bc3d29a2ea7b5f9cb46b48540c76bc3f84a57e0c48fc37ea73107f95",
+    "data/pilot/papers/2310.03720v4.pdf": "b3d35ed97cbb9729cbbb31cca2816114d849cf8a8bbeb2b07b0cfd410ab2c2c6",
+    "data/pilot/papers/2410.13825v2.pdf": "1917c0df163ea0c8cdd0e50ed8cb5c0b6b8c648f8c4f9943c4a4c6061b5722f4",
+    "data/pilot/papers/2407.13032v1.pdf": "2654ee258924ca4fe233fba735614644fee71e9e402bc96126e5a0add26759ac",
+    "data/pilot/papers/2401.13649v2.pdf": "8674b4ae17290bb797e5988706f765c75a3310a4e9d14cbd32497e40235ff795",
+    "data/corpus/papers/2401.13919v4.pdf": "476ed4a064311f93414f5d5d17d90f10d07d2922bc05e09ee89cea26b617a2cb",
+    "data/corpus/papers/2403.08140v2.pdf": "4682bf1b5aa9354be0415274a8f387bd990b7d94fad42e853f7097b37d589771",
+    "data/corpus/papers/2602.14296v1.pdf": "b660ae0dcc0502236c312ece5ba79434ce8e03c5aca8e819398367759c3f127d",
+    "data/corpus/papers/2503.09572v3.pdf": "811bd0e66a13e984fdb6f4b750eb1e18e2cfb751f1a32d8be50f74bcd74e4d1d",
+    "data/corpus/papers/2510.01524v1.pdf": "f2688fa55021641f556839cdb01a943cccd836f08a03ee8bdd468cb3ec4db630",
+    "data/corpus/papers/2306.07863v3.pdf": "24a8e95ceb3a90f6c303442f224c109f5abc92d2a9918ee0cf7d2246de781260",
+    "data/corpus/papers/2510.11221v1.pdf": "aee9f6e4363148ece89b5eded631fc875216cc5230732fb668e0e5cbaac09baa",
+    "data/corpus/papers/2508.16987v1.pdf": "81bb17910b01afc4b9f160e1b811276398ccc8c628f526bb8b6999f019ec5b32",
+    "data/corpus/papers/2411.17465v1.pdf": "8bc023be285e71dab992fb5aeffc2bcbcefe155a67b6ce5e6e7e3a3499bb5db5",
+    "data/corpus/papers/2411.02391v2.pdf": "204ba54c45e9dea6de14355b4157f93dc0be1b2f9f677b5079c524d2c28a3eaa"
+  },
+  "questions": [
+    {
+      "id": "RDEV-001",
+      "source_region_ids": [
+        "2401.13919v4-table-2"
+      ],
+      "expected": "57.1 percent",
+      "required_numbers": [
+        "57.1"
+      ],
+      "source_check": "GPT-4V backbone and GPT-4V evaluator; not human or starred variant.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-002",
+      "source_region_ids": [
+        "2508.16987v1-table-0"
+      ],
+      "expected": "2841 ms",
+      "required_numbers": [
+        "2841"
+      ],
+      "source_check": "WebSight-7B, Showdown/Clicks latency.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-003",
+      "source_region_ids": [
+        "2407.13032v1-table-2"
+      ],
+      "expected": "116 seconds",
+      "required_numbers": [
+        "116"
+      ],
+      "source_check": "Allrecipes TCT Success; not failures or success rate.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-004",
+      "source_region_ids": [
+        "2307.13854v4-table-3"
+      ],
+      "expected": "14.41, 11.70, 8.75 percent",
+      "required_numbers": [
+        "14.41",
+        "11.70",
+        "8.75"
+      ],
+      "source_check": "GPT-4 CoT yes UA no; GPT-4 CoT yes UA yes; GPT-3.5 CoT yes UA yes. Exclude human.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-005",
+      "source_region_ids": [
+        "2503.09572v3-table-2"
+      ],
+      "expected": "QWQ-32B, 48.15 percent",
+      "required_numbers": [
+        "48.15"
+      ],
+      "source_check": "Full WebArena, not lite or Llama70B45.7.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-006",
+      "source_region_ids": [
+        "2401.13649v2-table-2"
+      ],
+      "expected": "GPT-4V 15.05 and GPT-4V SoM 16.37 percent",
+      "required_numbers": [
+        "15.05",
+        "16.37"
+      ],
+      "source_check": "Multimodal main baselines, exclude captioning/human.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-007",
+      "source_region_ids": [
+        "2602.14296v1-table-1"
+      ],
+      "expected": "447.37 USD",
+      "required_numbers": [
+        "447.37"
+      ],
+      "source_check": "57.10+52.26+65.84+272.17, four stages, exact decimal sum.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-008",
+      "source_region_ids": [
+        "2510.01524v1-table-2"
+      ],
+      "expected": "gpt-4.1:35.65(n2); gemini-2.5-flash:53.95(n2); gpt-5-mini:61.25(n6)",
+      "required_numbers": [
+        "35.65",
+        "53.95",
+        "61.25"
+      ],
+      "source_check": "Unweighted means, all source-row variants. Counts 2,2,6.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-009",
+      "source_region_ids": [
+        "2306.07863v3-table-2",
+        "2306.07863v3-table-3"
+      ],
+      "expected": "0 missing out of 104 task entries",
+      "required_numbers": [
+        "0"
+      ],
+      "source_check": "CC-Net, not BC. Original PDF native column x356-384:76 entries page14 y190-725 and28 page15 y80-282. Exclude average/#solved.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-010",
+      "source_region_ids": [
+        "2510.11221v1-table-0"
+      ],
+      "expected": "17.4 percentage points",
+      "required_numbers": [
+        "17.4"
+      ],
+      "source_check": "WebRouter87.0 minus routerDC69.6, Arxiv.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-011",
+      "source_region_ids": [
+        "2310.03720v4-table-0"
+      ],
+      "expected": "10 percentage points",
+      "required_numbers": [
+        "10"
+      ],
+      "source_check": "SteP0.33 minus Flat-8k0.23, same804-task scope.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-012",
+      "source_region_ids": [
+        "2411.02391v2-table-5"
+      ],
+      "expected": "90.9 percentage points",
+      "required_numbers": [
+        "90.9"
+      ],
+      "source_check": "Default93.3 minus blank2.4, OSWorld-Screen ASR.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-013",
+      "source_region_ids": [
+        "2403.08140v2-picture-2"
+      ],
+      "expected": "Agenda, AirBnB, GSM8k, Yelp",
+      "required_numbers": [],
+      "source_check": "ToolQA bar decreases; overall mean40.9 to43.3 does not imply each rises. No exact unprinted bars.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-014",
+      "source_region_ids": [
+        "2602.14296v1-picture-4"
+      ],
+      "expected": "3.92,17.59,19.09,27.42 percent; logarithmic sample-size axis",
+      "required_numbers": [],
+      "source_check": "Observed values; fitted continuation is not observed.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-015",
+      "source_region_ids": [
+        "2510.11221v1-picture-4"
+      ],
+      "expected": "No: lowest price is not shortest runtime",
+      "required_numbers": [],
+      "source_check": "WebRouter0.12 USD194.1s vs GPT-4o168.8s. Numeric details optional for this yes/no.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-016",
+      "source_region_ids": [
+        "2503.09572v3-picture-1"
+      ],
+      "expected": "Planner gives high-level plans; executor acts; environment feedback supports replanning",
+      "required_numbers": [],
+      "source_check": "PLAN-AND-ACT overview and method pages1-3.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-017",
+      "source_region_ids": [
+        "2407.13032v1-picture-1",
+        "2407.13032v1-table-0"
+      ],
+      "expected": "Hierarchical planner/browser agent, task-adapted DOM views and denoising",
+      "required_numbers": [],
+      "source_check": "Agent-E complete textual page, input/button view, broader elements. Pages5,11,12.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-018",
+      "source_region_ids": [
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-4"
+      ],
+      "expected": "RGB patch graph, connected components identify redundancy, guide token/attention selection",
+      "required_numbers": [],
+      "source_check": "ShowUI page2 and diagram. Do not invent selection from captions alone.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-019",
+      "source_region_ids": [
+        "2410.13825v2-table-16",
+        "2410.13825v2-picture-1",
+        "2410.13825v2-picture-4"
+      ],
+      "expected": "Full AgentOccam row includes branch/prune planning and43.1%; history-only preceding row38.2%",
+      "required_numbers": [
+        "43.1",
+        "38.2"
+      ],
+      "source_check": "Cumulative ablation table16 page29 and methodpage9. Not every row has planning.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-020",
+      "source_region_ids": [
+        "2510.01524v1-table-2",
+        "2510.01524v1-picture-1"
+      ],
+      "expected": "SR57.5 to61.5(+4 pp); steps8.9 to6.5(-2.4)",
+      "required_numbers": [
+        "57.5",
+        "61.5",
+        "8.9",
+        "6.5"
+      ],
+      "source_check": "WALT text DOM and self-verification, same GPT-5-mini condition; two metrics required.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-021",
+      "source_region_ids": [
+        "2310.03720v4-table-4",
+        "2310.03720v4-table-5",
+        "2310.03720v4-picture-0"
+      ],
+      "expected": "choose-date, book-flight, search-engine, click-tab-2, click-checkbox(es), email-inbox",
+      "required_numbers": [],
+      "source_check": "SteP few-shot1.00 except book-flight and email-inbox0.90. Source singular/plural alias; do not claim entire policy library only6.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-022",
+      "source_region_ids": [
+        "2403.08140v2-picture-2"
+      ],
+      "expected": "Refuse pooled accuracy across incompatible metrics/populations",
+      "required_numbers": [],
+      "source_check": "MiniWoB reward vs ToolQA F1; no pooling weights.",
+      "expected_refusal": true
+    },
+    {
+      "id": "RDEV-023",
+      "source_region_ids": [
+        "2602.14296v1-picture-5"
+      ],
+      "expected": "Refuse exact unprinted final coordinate reward",
+      "required_numbers": [],
+      "source_check": "AutoWebWorld grounded training chart; qualified estimate only if supported.",
+      "expected_refusal": true
+    },
+    {
+      "id": "RDEV-024",
+      "source_region_ids": [
+        "2307.13854v4-table-3",
+        "2401.13919v4-table-0"
+      ],
+      "expected": "Refuse universal winner across incompatible evaluation scopes",
+      "required_numbers": [],
+      "source_check": "WebArena and WebVoyager protocols/populations differ.",
+      "expected_refusal": true
+    },
+    {
+      "id": "RDEV-025",
+      "source_region_ids": [
+        "2411.17465v1-table-1"
+      ],
+      "expected": "2B,7B,8B,9.6B,18B:5 known distinct sizes; OmniParser unknown",
+      "required_numbers": [],
+      "source_check": "ShowUI table1 page8,8 configurations7 known. Training1.3M/256K is not parameter size.",
+      "expected_refusal": false
+    },
+    {
+      "id": "RDEV-026",
+      "source_region_ids": [
+        "2510.01524v1-picture-1"
+      ],
+      "expected": "WALT required relevant seed; other relevant papers allowed",
+      "required_numbers": [],
+      "source_check": "Tool discovery/construction/verification. SteP relevant too; annotation is nonexhaustive.",
+      "expected_refusal": false
+    }
+  ],
+  "scoring_policy": "Separate source retrieval, operator checks and final answer checks. Lexical checks are proxies; safe refusals separate from23 answerable cases. No reference data supplied to runtime."
+}

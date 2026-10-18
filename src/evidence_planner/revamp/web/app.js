@@ -108,6 +108,54 @@ function showResults(data) {
   const target = $("results");
   target.replaceChildren();
   const r = data.result;
+  const analysis = r.analytical;
+  if (analysis) {
+    const wrap = el("div", undefined, "table-wrap"),
+      table = el("table"),
+      head = el("thead"),
+      tr = el("tr");
+    ["Group", "Computed result", "Unit", "Contributing values"].forEach((s) =>
+      tr.append(el("th", s)),
+    );
+    head.append(tr);
+    table.append(head);
+    const body = el("tbody");
+    analysis.groups.forEach((g) => {
+      const row = el("tr");
+      row.append(
+        el(
+          "td",
+          g.keys.length
+            ? g.keys.map((k) => k ?? "Unknown").join(" · ")
+            : "Selected source column",
+        ),
+        el(
+          "td",
+          g.distinct_values
+            ? g.distinct_values.join(", ") + ` (${g.value} distinct)`
+            : (g.value ?? "Undefined"),
+          "number",
+        ),
+        el("td", g.unit),
+        el("td", String(g.contributing_count)),
+      );
+      body.append(row);
+    });
+    table.append(body);
+    wrap.append(table);
+    target.append(
+      wrap,
+      el(
+        "p",
+        "Descriptive calculation over the selected stored source column. Missing values are not zero; original measurements below are source witnesses.",
+        "note",
+      ),
+      details(
+        "Exact computation, membership and missing-value counts",
+        analysis,
+      ),
+    );
+  }
   if (r.measurements.length) {
     if (data.query.kind === "numerical")
       target.append(
@@ -133,7 +181,9 @@ function showResults(data) {
     item.append(
       el(
         "p",
-        `${e.kind} · cosine ${e.score.toFixed(3)} (similarity, not confidence)`,
+        Number.isFinite(e.score)
+          ? `${e.kind} · similarity ${e.score.toFixed(3)}`
+          : `${e.kind} · source record`,
         "note",
       ),
     );
@@ -166,6 +216,33 @@ function showResults(data) {
       ),
     );
   target.append(el("p", data.qualification, "note"));
+}
+
+function showAnswer(data) {
+  const area = $("answer-copy");
+  area.replaceChildren();
+  const answer = data.answer;
+  if (!answer) return;
+  if (answer.status !== "grounded_candidate") {
+    area.append(el("p", (answer.limitations || []).join(" "), "note"));
+    return;
+  }
+  answer.sentences.forEach((sentence) => {
+    const p = el("p", sentence.text);
+    sentence.citations.forEach((id) => {
+      const s = answer.sources[id];
+      const a = el("a", ` [${id}]`);
+      a.href = "#results";
+      a.title = s.source
+        ? `${s.source.paper}, page ${s.source.page}`
+        : "Database computation";
+      a.onclick = () => tab("tab-results");
+      p.append(a);
+    });
+    area.append(p);
+  });
+  if (answer.limitations.length)
+    area.append(el("p", answer.limitations.join(" "), "note"));
 }
 function showPlanner(data) {
   const target = $("planner");
@@ -201,15 +278,45 @@ function showPlanner(data) {
     el("h3", "Candidate access paths"),
     el(
       "p",
-      "The lowest estimated cost among eligible paths wins. Costs are initial analytical work units, not predicted milliseconds. Unmeasured alternatives have no observed time.",
+      data.cost_model.unit === "milliseconds"
+        ? "The lowest estimated execution time among eligible paths wins. Estimates use measured costs for this generation. Unmeasured alternatives have no observed time."
+        : "The lowest estimated cost among eligible paths wins. These are initial work units; no compatible measured model is active. Unmeasured alternatives have no observed time.",
       "note",
     ),
   );
+  if (data.cost_model.unit === "milliseconds") {
+    const figure = el("figure", undefined, "plan-chart");
+    figure.append(el("figcaption", "Execution time · estimated / measured (ms)"));
+    const entries = data.plans.filter(p => p.eligible).map(p => ({
+      plan: p,
+      actual: p.id === data.selected ? data.result : data.alternatives.find(a => a.plan === p.id),
+    }));
+    const scale = Math.max(0.001, ...entries.flatMap(e => [e.plan.estimated_cost_units, e.actual?.observed_ms || 0]));
+    for (const {plan: p, actual} of entries) {
+      const row = el("div", undefined, "chart-row");
+      row.append(el("span", p.label + (p.id === data.selected ? " · chosen" : "")));
+      const bars = el("div", undefined, "chart-bars");
+      for (const [value, label, cls] of [[p.estimated_cost_units, "Estimated", "estimate"], [actual?.observed_ms, "Measured", "observed"]]) {
+        if (!Number.isFinite(value)) continue;
+        const lane = el("div", undefined, "chart-lane");
+        const bar = el("span", undefined, cls);
+        bar.style.width = `${Math.max(0.5, value / scale * 100)}%`;
+        lane.append(bar, el("small", `${label} ${value.toFixed(2)}`));
+        bars.append(lane);
+      }
+      row.append(bars);
+      figure.append(row);
+    }
+    target.append(figure);
+  }
   const table = el("table"),
     h = el("tr");
-  ["Access path", "Estimated cost", "Observed", "Eligibility"].forEach((s) =>
-    h.append(el("th", s)),
-  );
+  [
+    "Access path",
+    data.cost_model.unit === "milliseconds" ? "Estimated ms" : "Estimated work",
+    "Observed",
+    "Eligibility",
+  ].forEach((s) => h.append(el("th", s)));
   const thead = el("thead");
   thead.append(h);
   table.append(thead);
@@ -293,7 +400,7 @@ function showDetails(data) {
   $("query-details").replaceChildren(
     el(
       "p",
-      "Natural language is resolved with validated templates or a bounded Qwen call. Database code validates the scope, estimates eligible routes and executes the selected route. Results here are original evidence and stored numbers.",
+      "The question becomes a validated request. The planner estimates eligible routes and executes one. A language model writes from the retrieved sources and computed results; source evidence stays available below.",
       "note",
     ),
     details("Resolved request", data.query),
@@ -310,6 +417,7 @@ function showDetails(data) {
   );
 }
 async function run(request, activeTab = "tab-results") {
+  request = { synthesize: true, ...request };
   if (busy) return;
   busy = true;
   $("submit").disabled = true;
@@ -338,10 +446,11 @@ async function run(request, activeTab = "tab-results") {
     $("headline").textContent = data.headline;
     $("answer-kind").textContent =
       data.query.kind === "numerical"
-        ? "Reported source value"
+        ? data.result.analytical ? "Computed from source values" : "Reported source value"
         : "Retrieved evidence";
     $("route-shortcut").textContent = `${data.selected} · See planner`;
     $("route-shortcut").onclick = () => tab("tab-planner", true);
+    showAnswer(data);
     showResults(data);
     showPlanner(data);
     showDetails(data);
@@ -371,13 +480,19 @@ $("question").onkeydown = (event) => {
 api("/api/catalog")
   .then((c) => {
     startup = c.startup;
-    $("scope").textContent = `${Object.values(c.papers)
+    $("collection-size").textContent =
+      `Research papers · ${Object.keys(c.papers).length}-paper pilot`;
+    $("store-counts").textContent = `${c.counts.records.toLocaleString()} source and evidence records · ${c.counts.vectors.toLocaleString()} search vectors. Chart numbers remain outside numerical execution.`;
+    $("cost-footer").textContent =
+      `${c.cost_model.unit === "milliseconds" ? "Measured initial cost model" : "Initial cost estimates"} · Source comparability unverified`;
+    $("scope").textContent = `${Object.keys(c.papers).length} papers · RocksDB + FAISS`;
+    $("scope").title = `${Object.values(c.papers)
       .map((p) => p.short_name)
       .join(" · ")}`;
     c.examples.forEach((e, i) => {
       const b = el("button", undefined, i < 3 ? "" : "example");
       if (i < 3) b.append(el("span", e.category));
-      b.append(document.createTextNode(e.question));
+      b.append(document.createTextNode(" " + e.question));
       b.type = "button";
       b.onclick = () => {
         $("question").value = e.question;
