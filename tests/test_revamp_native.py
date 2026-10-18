@@ -567,3 +567,14 @@ def test_capability_semijoin_matches_sqlite_and_does_not_stop_before_filter(api,
     assert results[0]['work']['attribute_hash_build_rows'] == 2
     assert results[1]['work']['attribute_index_nested_loop_probes'] == 3
     assert all(r['evidence'][0]['kind'] == 'attribute_support' for r in results)
+
+
+def test_ordered_max_does_not_hide_a_conflict_in_another_source_row(api):
+    api.store.entries['measurement:z:0']['data']['source_fact']['unit_issue'] = 'header_unit_conflicts_with_value_or_model_unit'
+    api.native = NativeCatalog(api.store, {'paper': {'short_name': 'Renamed source'}})
+    assert api.native.columns[api.native.aliases['c0']]['excluded_counts']['ineligible'] == 1
+    # The conflicting value is below the numerical maximum. Early stop must not
+    # turn an invalid population into a valid ordered answer.
+    for route in ['N_SCAN', 'N_POST', 'N_ORDER']:
+        with pytest.raises(ValueError, match='Ranking cannot mix source units'):
+            native_ops.execute(api, step(operation='max', limit=1), route)

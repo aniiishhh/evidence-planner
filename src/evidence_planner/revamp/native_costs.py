@@ -40,6 +40,8 @@ def identity(api):
                     "access.py",
                     "semantic_ops.py",
                     "unit_semantics.py",
+                    "source_quantities.py",
+                    "composite_units.py",
                     "native_compare.py",
                     "grounded_runtime.py",
                     "resources.py",
@@ -67,6 +69,7 @@ def work(api, q, plan):
                 and not q.group_by
                 and q.operation in {"min", "max", "top_k"}
                 and not q.attribute_filters
+                and not g['excluded_counts']['ineligible']
             )
             n = min(g["count"], q.limit) if early else g["count"]
             out["scanned"] += api.store.stats["kinds"][kind] if plan == "N_SCAN" else 0
@@ -155,6 +158,8 @@ def workload(api):
     for i, pos in enumerate(np.linspace(0, len(columns) - 1, 36, dtype=int)):
         alias, g = columns[pos]
         op = ("max", "lookup", "count")[i % 3]
+        if op == 'max' and g['excluded_counts']['ineligible']:
+            op = 'lookup'
         if api.native.extraction.get(g["region_id"].removeprefix("region:"), {}).get("status") in {
             "partial",
             "quarantined",

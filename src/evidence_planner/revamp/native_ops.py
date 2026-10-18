@@ -30,6 +30,7 @@ def column_rows(api, step, selection, plan, rd, attribute_cache=None):
             and not step.group_by
             and step.operation in {"min", "max", "top_k"}
             and not step.attribute_filters
+            and not g['excluded_counts']['ineligible']
         )
         covers = api.native_index.ordered(gid, step.direction, step.limit if bounded_top else None)
         rd.work["ordered_seeks"] += 1
@@ -88,6 +89,7 @@ def exact_group(api, step, pairs):
     statuses = {effective_unit(r["data"]["source_fact"])[1] for r, _ in numeric}
     if step.operation in {"sum", "mean", *PAIRED} and (
         not numeric or None in units or len(units) != 1 or any("conflict" in s for s in statuses)
+        or any(r['data']['source_fact'].get('configuration_issues') for r, _ in numeric)
     ):
         raise ValueError("Arithmetic needs nonempty source values with one established, nonconflicting unit")
     if len(step.selections) > 1 and step.operation not in PAIRED:
@@ -264,8 +266,10 @@ def execute(api, step, plan):
         if any(r["kind"] != "measurement" or r["data"]["value"]["kind"] != "printed" for r, _ in pairs):
             raise ValueError("Ranking requires printed numerical source values")
         units = {effective_unit(r["data"]["source_fact"])[0] for r, _ in pairs}
-        if len(units) > 1:
+        if len(units) > 1 or any('conflict' in effective_unit(r['data']['source_fact'])[1] for r, _ in pairs):
             raise ValueError("Ranking cannot mix source units")
+        if any(r['data']['source_fact'].get('configuration_issues') for r, _ in pairs):
+            raise ValueError('Ranking requires unambiguous configuration attribution')
         pairs.sort(
             key=lambda p: (
                 (-1 if step.direction == "higher" else 1)

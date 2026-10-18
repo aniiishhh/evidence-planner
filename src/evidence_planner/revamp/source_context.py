@@ -4,7 +4,9 @@ import math
 import re
 from collections import Counter, defaultdict
 
-STOP = frozenset("a an and are as at be been both by can do does for from has have how i in into is it its of on or our per than that the their these they this those to use using was we were what when where which who why with within would you".split())
+STOP = frozenset(
+    "a an and are as at be been both by can do does for from has have how i in into is it its of on or our per than that the their these they this those to use using was we were what when where which who why with within would you".split()
+)
 
 
 def terms(text):
@@ -13,11 +15,19 @@ def terms(text):
 
 def checked_span(record, span):
     data = record["data"]
-    text = data.get("text") or data.get("raw_item", {}).get("text", "")
+    text = (
+        data["source"]["text"]
+        if record.get("kind") == "cell"
+        else data.get("text") or data.get("raw_item", {}).get("text", "")
+    )
     start, end = span["char_span"]
-    if (record["id"] != span["source_id"] or record["paper_id"] != span["paper_id"]
-            or not 0 <= start < end <= len(text) or text[start:end] != span["quote"]
-            or span["id"] != f"{record['id']}@{start}:{end}"):
+    if (
+        record["id"] != span["source_id"]
+        or record["paper_id"] != span["paper_id"]
+        or not 0 <= start < end <= len(text)
+        or text[start:end] != span["quote"]
+        or span["id"] != f"{record['id']}@{start}:{end}"
+    ):
         raise ValueError("Condition support differs from its pinned source span")
     return span["quote"]
 
@@ -46,7 +56,7 @@ class SourceContext:
             self.sources[record["id"]] = record
             words = list(re.finditer(r"\S+", text))
             for offset in range(0, len(words), 200):
-                window = words[offset:offset + 224]
+                window = words[offset : offset + 224]
                 if not window:
                     continue
                 start, end = window[0].start(), window[-1].end()
@@ -55,9 +65,14 @@ class SourceContext:
                 if not counts:
                     continue
                 sid = f"{record['id']}@{start}:{end}"
-                self.fragments[sid] = {"id": sid, "source_id": record["id"],
-                    "paper_id": record["paper_id"], "char_span": [start, end], "quote": quote,
-                    "section": section}
+                self.fragments[sid] = {
+                    "id": sid,
+                    "source_id": record["id"],
+                    "paper_id": record["paper_id"],
+                    "char_span": [start, end],
+                    "quote": quote,
+                    "section": section,
+                }
                 self.lengths[sid] = sum(counts.values())
                 for term, count in counts.items():
                     self.postings[term].add((sid, count))
@@ -84,9 +99,11 @@ class SourceContext:
                 continue
             # Avoid spending the context budget on substantially overlapping windows.
             start, end = item["char_span"]
-            if any(s["source_id"] == item["source_id"] and
-                   max(0, min(end, s["char_span"][1]) - max(start, s["char_span"][0])) > (end-start) / 2
-                   for s in selected):
+            if any(
+                s["source_id"] == item["source_id"]
+                and max(0, min(end, s["char_span"][1]) - max(start, s["char_span"][0])) > (end - start) / 2
+                for s in selected
+            ):
                 continue
             selected.append(dict(item))
             chars += len(item["quote"])
@@ -107,9 +124,14 @@ class SourceContext:
                     continue
                 bounds = [0, len(source)]
             start, end = bounds
-            span = {"id": f"{source_id}@{start}:{end}", "source_id": source_id,
-                    "paper_id": record["paper_id"], "char_span": [start, end], "quote": passage["text"],
-                    "section": " / ".join(passage.get("section_path", []))}
+            span = {
+                "id": f"{source_id}@{start}:{end}",
+                "source_id": source_id,
+                "paper_id": record["paper_id"],
+                "char_span": [start, end],
+                "quote": passage["text"],
+                "section": " / ".join(passage.get("section_path", [])),
+            }
             checked_span(record, span)
             items.setdefault(source_id, span)
             scores[source_id] = max(scores[source_id], 2 / (60 + rank))

@@ -1,0 +1,102 @@
+{
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "descriptor": "data/revamp/composite-units-v2/searchable.json",
+  "real_units": {
+    "tables_examined": 92,
+    "cells_changed": 182,
+    "tables_changed": 4,
+    "raw_values_unchanged": true,
+    "preserved_overlay_records": 948,
+    "records": 35139,
+    "measurements": 4527,
+    "vectors": 3256,
+    "distinct_embedding_texts_changed": 25,
+    "representation_vectors_reused": 3230,
+    "interpretation": "SR (%) and (#N)/(n=N) are separate source facts; multi-line metric headers retain their complete source path. Explicit unit conflicts remain blocked."
+  },
+  "live_question": {
+    "artifact": "artifacts/revamp/qa-v1/composite-unit-check.json",
+    "status": "ok",
+    "answer": [
+      "AGENTOCCAM GPT-4-Turbo \u2014 SR (%) (#812): 43.1 percent."
+    ]
+  },
+  "typed_arithmetic": [
+    {
+      "route": "N_SCAN",
+      "value": "4.9",
+      "unit": "percentage_points"
+    },
+    {
+      "route": "N_POST",
+      "value": "4.9",
+      "unit": "percentage_points"
+    },
+    {
+      "route": "N_ORDER",
+      "value": "4.9",
+      "unit": "percentage_points"
+    }
+  ],
+  "mock_scales": [
+    {
+      "seed": 5101,
+      "measurements": 1000,
+      "descriptor": "data/revamp/mock-attributes-5101/1000/searchable.json",
+      "records": 4626,
+      "memberships": 1047,
+      "vectors": 204
+    },
+    {
+      "seed": 5101,
+      "measurements": 10000,
+      "descriptor": "data/revamp/mock-attributes-5101/10000/searchable.json",
+      "records": 46260,
+      "memberships": 10470,
+      "vectors": 2040
+    },
+    {
+      "seed": 5101,
+      "measurements": 25000,
+      "descriptor": "data/revamp/mock-attributes-5101/25000/searchable.json",
+      "records": 115650,
+      "memberships": 26175,
+      "vectors": 5100
+    },
+    {
+      "seed": 5101,
+      "measurements": 50000,
+      "descriptor": "data/revamp/mock-attributes-5101/50000/searchable.json",
+      "records": 231300,
+      "memberships": 52350,
+      "vectors": 10200
+    },
+    {
+      "seed": 9111,
+      "measurements": 1000,
+      "descriptor": "data/revamp/mock-attributes-9111/1000/searchable.json",
+      "records": 4626,
+      "memberships": 1047,
+      "vectors": 204
+    }
+  ],
+  "mock_policy": "Seeded field-equality truth over printed configuration cells; explicit known nonmatches and unreported/unknown values remain distinct. Existing source records and vectors are preserved; no new mock embedding calls.",
+  "checks": {
+    "focused_tests_passed": 62,
+    "mock_sqlite_cases_passed": 14,
+    "cases_at_50k": 2,
+    "independent_seed_cases_at_1k": 6,
+    "artifacts": [
+      "artifacts/revamp/mock-attribute-small-check.json",
+      "artifacts/revamp/mock-attribute-large-check.json",
+      "artifacts/revamp/mock-attribute-independent-check.json"
+    ],
+    "regression": "Ordered MAX cannot skip a conflicted source row merely because another row has a larger value."
+  },
+  "qualifications": [
+    "Targeted development and independent operator checks, not an overall QA score or latency evaluation.",
+    "Real capability ownership remains automatically agreed with unknown configurations; broader/column-owned identity is still limited.",
+    "50K validation is deliberately two representative capability queries; the six-case suite also passed at 1K on two seeds.",
+    "The active estimator still reports work units. Remaining work is bounded final calibration, QA reporting and delivery/visual review."
+  ]
+}

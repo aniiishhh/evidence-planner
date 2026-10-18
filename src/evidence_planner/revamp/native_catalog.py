@@ -6,7 +6,7 @@ from collections import defaultdict
 from evidence_planner.revamp import attribute_access
 from evidence_planner.revamp.source_adapter import digest
 from evidence_planner.revamp.source_context import SourceContext
-from evidence_planner.revamp.unit_semantics import effective_unit as effective_unit
+from evidence_planner.revamp.source_quantities import effective_unit as effective_unit
 from evidence_planner.revamp.unit_semantics import literal_unit as literal_unit
 
 
@@ -121,6 +121,11 @@ class NativeCatalog:
             for k in g["record_ids"]:
                 if k in self.facts and self.facts[k]["data"]["value"]["kind"] == "missing":
                     g["excluded_counts"]["missing"] += 1
+                elif k in self.facts:
+                    fact = self.facts[k]['data']['source_fact']
+                    unit, status = effective_unit(fact)
+                    if unit is None or 'conflict' in status or fact.get('configuration_issues'):
+                        g['excluded_counts']['ineligible'] += 1
         self.aliases = {f"c{i}": gid for i, gid in enumerate(sorted(self.columns))}
         self.row_aliases = {f"r{i}": rid for i, rid in enumerate(sorted(self.rows))}
         self.column_alias = {v: k for k, v in self.aliases.items()}
