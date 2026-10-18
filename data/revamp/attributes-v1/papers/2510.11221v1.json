@@ -1,0 +1,428 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2510.11221v1",
+  "declarations": [
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/25",
+      "subject": "WebRouter",
+      "property": "query-specific router trained from an information-theoretic perspective",
+      "relation": "present",
+      "id": "attribute_declaration:a8426937923d77d4994561c0",
+      "quote": "LLM-brained web agents offer powerful capabilities for web automation but face a critical cost-performance trade-off. The challenge is amplified by web agents' inherently complex prompts that include goals, action histories, and environmental states, leading to degraded LLM ensemble performance. To address this, we introduce WebRouter, a novel query-specific router trained from an information-theoretic perspective. Our core contribution is a cost-aware Variational Information Bottleneck (ca-VIB) objective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost. Experiments on five real-world websites from the WebVoyager benchmark show that WebRouter reduces operational costs by a striking 87.8% compared to a GPT-4o baseline, while incurring only a 3.8% accuracy drop.",
+      "char_span": [
+        0,
+        841
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/25",
+      "subject": "WebRouter",
+      "property": "cost-aware Variational Information Bottleneck (ca-VIB) objective",
+      "relation": "present",
+      "id": "attribute_declaration:9257554899661f78fae0dca9",
+      "quote": "LLM-brained web agents offer powerful capabilities for web automation but face a critical cost-performance trade-off. The challenge is amplified by web agents' inherently complex prompts that include goals, action histories, and environmental states, leading to degraded LLM ensemble performance. To address this, we introduce WebRouter, a novel query-specific router trained from an information-theoretic perspective. Our core contribution is a cost-aware Variational Information Bottleneck (ca-VIB) objective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost. Experiments on five real-world websites from the WebVoyager benchmark show that WebRouter reduces operational costs by a striking 87.8% compared to a GPT-4o baseline, while incurring only a 3.8% accuracy drop.",
+      "char_span": [
+        0,
+        841
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/25",
+      "subject": "ca-VIB",
+      "property": "learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost",
+      "relation": "present",
+      "id": "attribute_declaration:34fa202616d14c58253221fa",
+      "quote": "LLM-brained web agents offer powerful capabilities for web automation but face a critical cost-performance trade-off. The challenge is amplified by web agents' inherently complex prompts that include goals, action histories, and environmental states, leading to degraded LLM ensemble performance. To address this, we introduce WebRouter, a novel query-specific router trained from an information-theoretic perspective. Our core contribution is a cost-aware Variational Information Bottleneck (ca-VIB) objective, which learns a compressed representation of the input prompt while explicitly penalizing the expected operational cost. Experiments on five real-world websites from the WebVoyager benchmark show that WebRouter reduces operational costs by a striking 87.8% compared to a GPT-4o baseline, while incurring only a 3.8% accuracy drop.",
+      "char_span": [
+        0,
+        841
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/23",
+      "subject": "router",
+      "property": "trained under the Variational Information Bottleneck (VIB) principle",
+      "relation": "present",
+      "id": "attribute_declaration:ff07a4edf5088598b3e4be5c",
+      "quote": "To address this, we propose a router trained under the Variational Information Bottleneck (VIB) principle [14], as compared in Fig. 1. VIB offers a principled framework to learn a compressed representation of the input, explicitly filtering out irrelevant information while preserving only the features critical for the routing decision. This approach yields a more robust and efficient routing function, specifically tailored for the noisy, high-dimensional inputs of web agents [1].",
+      "char_span": [
+        0,
+        484
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/23",
+      "subject": "VIB",
+      "property": "learn a compressed representation of the input, explicitly filtering out irrelevant information while preserving only the features critical for the routing decision",
+      "relation": "present",
+      "id": "attribute_declaration:8f98642865fbd665392be06e",
+      "quote": "To address this, we propose a router trained under the Variational Information Bottleneck (VIB) principle [14], as compared in Fig. 1. VIB offers a principled framework to learn a compressed representation of the input, explicitly filtering out irrelevant information while preserving only the features critical for the routing decision. This approach yields a more robust and efficient routing function, specifically tailored for the noisy, high-dimensional inputs of web agents [1].",
+      "char_span": [
+        0,
+        484
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/51",
+      "subject": "VIB",
+      "property": "handle the noisy and redundant prompts inherent to this domain",
+      "relation": "present",
+      "id": "attribute_declaration:4763e88b1bbd122503e1d2c6",
+      "quote": "Our contributions are threefold: 1) We are the first to formulate web agent routing from an information-theoretic perspective, using VIB to handle the noisy and redundant prompts inherent to this domain. 2) We design a novel costaware VIB objective that integrates a pre-defined cost function, creating a principled trade-off between accuracy and cost. 3) We achieve state-of-the-art cost-efficiency on five real-life websites [15], reducing operational costs by 87.8% with only a 3.8% drop in accuracy.",
+      "char_span": [
+        0,
+        503
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/51",
+      "subject": "costaware VIB objective",
+      "property": "integrates a pre-defined cost function, creating a principled trade-off between accuracy and cost",
+      "relation": "present",
+      "id": "attribute_declaration:88fc233ab4b4c5b2bd8bc62c",
+      "quote": "Our contributions are threefold: 1) We are the first to formulate web agent routing from an information-theoretic perspective, using VIB to handle the noisy and redundant prompts inherent to this domain. 2) We design a novel costaware VIB objective that integrates a pre-defined cost function, creating a principled trade-off between accuracy and cost. 3) We achieve state-of-the-art cost-efficiency on five real-life websites [15], reducing operational costs by 87.8% with only a 3.8% drop in accuracy.",
+      "char_span": [
+        0,
+        503
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/61",
+      "subject": "scoring function",
+      "property": "assigns a score s(t) i to each query-model pair (qi,Mt)",
+      "relation": "present",
+      "id": "attribute_declaration:564399882f375ca63ad1719d",
+      "quote": "To train the router, we require a supervision signal that balances task performance with operational cost. We design a scoring function that assigns a score s(t) i to each query-model pair (qi,Mt). Our scoring is conditioned on task-level success: we only generate scores for the constituent queries qi of a task if the chosen model Mt successfully completes the overall task. This score is only non-zero if the model is successful, and its magnitude is inversely proportional to the operational cost, thus rewarding both correctness and cost.",
+      "char_span": [
+        0,
+        543
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/61",
+      "subject": "scoring",
+      "property": "conditioned on task-level success",
+      "relation": "present",
+      "id": "attribute_declaration:5b914599e82e6d77cfd01f13",
+      "quote": "To train the router, we require a supervision signal that balances task performance with operational cost. We design a scoring function that assigns a score s(t) i to each query-model pair (qi,Mt). Our scoring is conditioned on task-level success: we only generate scores for the constituent queries qi of a task if the chosen model Mt successfully completes the overall task. This score is only non-zero if the model is successful, and its magnitude is inversely proportional to the operational cost, thus rewarding both correctness and cost.",
+      "char_span": [
+        0,
+        543
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/65",
+      "subject": "exponential utility function",
+      "property": "U(c) = exp(-c)",
+      "relation": "present",
+      "id": "attribute_declaration:75b092f712cd9af2aa9c2865",
+      "quote": "Next, let P(qi,Mt) \u2208 {0, 1} be a binary indicator of task success, where 1 denotes a correct outcome. To transform the unbounded operational costs into a bounded utility measure, we employ an exponential utility function, U(c) = exp(-c). This choice is motivated by its property of disproportionately penalizing higher costs, reflecting the severe impact of expensive LLM calls. This utility is then min-max normalized across all models to produce the final cost score, Scost(C (t) i ), which scales the utility to a range in {0, 1} where 1 represents the most cost-effective model.",
+      "char_span": [
+        0,
+        582
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/65",
+      "subject": "utility",
+      "property": "min-max normalized across all models to produce the final cost score",
+      "relation": "present",
+      "id": "attribute_declaration:6b55f50764587e44d826ab06",
+      "quote": "Next, let P(qi,Mt) \u2208 {0, 1} be a binary indicator of task success, where 1 denotes a correct outcome. To transform the unbounded operational costs into a bounded utility measure, we employ an exponential utility function, U(c) = exp(-c). This choice is motivated by its property of disproportionately penalizing higher costs, reflecting the severe impact of expensive LLM calls. This utility is then min-max normalized across all models to produce the final cost score, Scost(C (t) i ), which scales the utility to a range in {0, 1} where 1 represents the most cost-effective model.",
+      "char_span": [
+        0,
+        582
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/66",
+      "subject": "final training score s(t) i",
+      "property": "product of task success and this normalized cost score",
+      "relation": "present",
+      "id": "attribute_declaration:e0c0de0653f646cf769d651d",
+      "quote": "The final training score s(t) i is the product of task success and this normalized cost score, ensuring that only correct and cost-effective models receive a positive supervision signal:",
+      "char_span": [
+        0,
+        186
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/94",
+      "subject": "compression term",
+      "property": "learning a stochastic binary mask",
+      "relation": "present",
+      "id": "attribute_declaration:127bbca74d1051f84fcab806",
+      "quote": "To specifically address the token-level redundancy in web agent prompts, we implement the compression term by learning a stochastic binary mask, inspired by [26]. We define the latent representation z as the element-wise product of the input's feature representation hq and a stochastic binary mask m: z = m\u2299 hq. With this masking formulation, the KLdivergence term simplifies, as it becomes proportional to the KL-divergence of the mask distribution after dropping terms that are constant w.r.t the model parameters:",
+      "char_span": [
+        0,
+        517
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/94",
+      "subject": "latent representation z",
+      "property": "element-wise product of the input's feature representation hq and a stochastic binary mask m",
+      "relation": "present",
+      "id": "attribute_declaration:b562233927ddd6750a23c8f8",
+      "quote": "To specifically address the token-level redundancy in web agent prompts, we implement the compression term by learning a stochastic binary mask, inspired by [26]. We define the latent representation z as the element-wise product of the input's feature representation hq and a stochastic binary mask m: z = m\u2299 hq. With this masking formulation, the KLdivergence term simplifies, as it becomes proportional to the KL-divergence of the mask distribution after dropping terms that are constant w.r.t the model parameters:",
+      "char_span": [
+        0,
+        517
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/97",
+      "subject": "cost-aware VIB (ca-VIB) loss",
+      "property": "augment the standard VIB objective with an explicit cost regularization term that represents the expected operational cost of the router's decision",
+      "relation": "present",
+      "id": "attribute_declaration:21e260da03fb02a7b166adb8",
+      "quote": "On this basis, we introduce our cost-aware VIB (ca-VIB) loss. We augment the standard VIB objective with an explicit cost regularization term that represents the expected operational cost of the router's decision. For a training set Dtrain of N samples, our final objective to minimize is:",
+      "char_span": [
+        0,
+        289
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/116",
+      "subject": "C(Mt)",
+      "property": "pre-defined, query-agnostic unit cost of invoking model Mt",
+      "relation": "present",
+      "id": "attribute_declaration:323b620a6981f19f076e09c8",
+      "quote": "where \u03bb is a hyperparameter controlling cost-sensitivity, and C(Mt) is the pre-defined, query-agnostic unit cost of invoking model Mt. We use a unit cost (e.g., c(t) p +c(t) c fromEq. (2) for a single token) rather than the full query-specific cost because the latter depends on the completion length, which is unknown at routing time. This formulation allows the loss to directly penalize the inherent expense of selecting a model.",
+      "char_span": [
+        0,
+        432
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/117",
+      "subject": "prediction loss term",
+      "property": "cross-entropy loss between the router's output and a target distribution derived from a softmax over the score vector si",
+      "relation": "present",
+      "id": "attribute_declaration:1f9edd985060ee4fd5b71a99",
+      "quote": "The learning process is guided by the training scores s(t) i defined in Eq. (3). The prediction loss term, E[- log p\u03d5(yi|zi)], is a cross-entropy loss between the router's output and a target distribution derived from a softmax over the score vector si. By jointly minimizing this prediction error and the expected operational cost, WebRouter learns to generate a compressed representation zi that is sufficient to select the most cost-effective LLM, effectively learning to replicate the high-contrast signal embedded in our scoring function.",
+      "char_span": [
+        0,
+        543
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/165",
+      "subject": "query encoder",
+      "property": "mDeBERTaV3-base",
+      "relation": "present",
+      "id": "attribute_declaration:9ea43dfbfa6eaf8687980d88",
+      "quote": "Implementation Details. We use mDeBERTaV3-base [27] as the query encoder \u03c8 with a 768-dimensional embedding space. The router is trained for 2000 steps using the AdamW optimizer with a learning rate of 2\u00d710-5 , which we selected based on its stable convergence as shown in Fig 4. We set ca-VIB loss with \u03b2 = 0.3 and \u03bb = 0.2.",
+      "char_span": [
+        0,
+        324
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/165",
+      "subject": "query encoder",
+      "property": "768-dimensional embedding space",
+      "relation": "present",
+      "id": "attribute_declaration:61372f3a8ff0d66666ce72b1",
+      "quote": "Implementation Details. We use mDeBERTaV3-base [27] as the query encoder \u03c8 with a 768-dimensional embedding space. The router is trained for 2000 steps using the AdamW optimizer with a learning rate of 2\u00d710-5 , which we selected based on its stable convergence as shown in Fig 4. We set ca-VIB loss with \u03b2 = 0.3 and \u03bb = 0.2.",
+      "char_span": [
+        0,
+        324
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/121",
+      "subject": "RouterDC",
+      "property": "router",
+      "relation": "present",
+      "id": "attribute_declaration:148441dfc73f40e3cb4b30e7",
+      "quote": "Baselines. We compare WebRouter against strong baselines, including the state-of-the-art web agent, i.e., browser-use [5] configured with individual LLM backbones, and the RouterDC [12] router. All models were accessed through the OpenRouter API, and all pricing is based on their listed rates: Gemini-2.5Flash (0.30/M in, 2.50/M out), GPT-4.1Mini (0.40/M, 1.60/M), and GPT-4o (5/M, 15/M).",
+      "char_span": [
+        0,
+        389
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/22",
+      "subject": "ZOOTER",
+      "property": "employs knowledge distillation from a reward model using KL divergence",
+      "relation": "present",
+      "id": "attribute_declaration:403de8f73bf84e63a03d95f5",
+      "quote": "Indeed, several pioneering works have explored the concept of LLM ensemble and routing [9-13]. Within the routing sub-domain, for example, ZOOTER employs knowledge distillation from a reward model using KL divergence [13], while RouterDC utilizes contrastive learning to differentiate between strong and weak models for a given query [12]. However, these methods face significant challenges in web agent scenarios due to verbose and complex prompts, i.e., concatenating user goals, action histories (memory), and detailed environmental states (perception). This informational redundancy can degrade the performance of conventional routing mechanisms, as illustrated in Fig. 2",
+      "char_span": [
+        0,
+        675
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.11221v1:paragraph:#/texts/22",
+      "subject": "RouterDC",
+      "property": "utilizes contrastive learning to differentiate between strong and weak models for a given query",
+      "relation": "present",
+      "id": "attribute_declaration:8fc8194451705838d659cd8a",
+      "quote": "Indeed, several pioneering works have explored the concept of LLM ensemble and routing [9-13]. Within the routing sub-domain, for example, ZOOTER employs knowledge distillation from a reward model using KL divergence [13], while RouterDC utilizes contrastive learning to differentiate between strong and weak models for a given query [12]. However, these methods face significant challenges in web agent scenarios due to verbose and complex prompts, i.e., concatenating user goals, action histories (memory), and detailed environmental states (perception). This informational redundancy can degrade the performance of conventional routing mechanisms, as illustrated in Fig. 2",
+      "char_span": [
+        0,
+        675
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [],
+  "rejected": [],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:a8426937923d77d4994561c0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:9257554899661f78fae0dca9",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:34fa202616d14c58253221fa",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ff07a4edf5088598b3e4be5c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8f98642865fbd665392be06e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4763e88b1bbd122503e1d2c6",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:88fc233ab4b4c5b2bd8bc62c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:564399882f375ca63ad1719d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5b914599e82e6d77cfd01f13",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:75b092f712cd9af2aa9c2865",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6b55f50764587e44d826ab06",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e0c0de0653f646cf769d651d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:127bbca74d1051f84fcab806",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b562233927ddd6750a23c8f8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:21e260da03fb02a7b166adb8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:323b620a6981f19f076e09c8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:1f9edd985060ee4fd5b71a99",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:9ea43dfbfa6eaf8687980d88",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:61372f3a8ff0d66666ce72b1",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:148441dfc73f40e3cb4b30e7",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:403de8f73bf84e63a03d95f5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8fc8194451705838d659cd8a",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 7089.027292095125
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4480.400665663183
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4444.4277081638575
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "92cfb7b101498ea59fdde326508a23f8000493d079d422476dfc4d81a7b1bd86"
+}

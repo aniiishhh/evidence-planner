@@ -1,0 +1,609 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2510.01524v1",
+  "declarations": [
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/113",
+      "subject": "baseline implementation",
+      "property": "does not use tools",
+      "relation": "absent",
+      "id": "attribute_declaration:897102882a81f590fb2d8b45",
+      "quote": "\u25b7 Tools improve both success rates and efficiency. In Figure 3 (right), we demonstrate both the performance (measured by success rate) and efficiency (measured by average # steps) of WALT on each VisualWebArena split. As a control, we benchmark our baseline implementation which uses an identical architecture but does not use tools. As seen, tools are crucial, improving performance by as much as 30.7% (relative) and efficiency by 1.4x. The baseline agent's significantly lower success rates also validate that gains are not due to a stronger underlying LLM (GPT-5) alone.",
+      "char_span": [
+        0,
+        574
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/48",
+      "subject": "tool-enriched agent",
+      "property": "agentic fallback",
+      "relation": "present",
+      "id": "attribute_declaration:15d207d0884ecd3d90cc47df",
+      "quote": "Only tools that pass validation within a fixed number of attempts are exposed to the agent at runtime. As an additional failsafe for the deployed agent against unanticipated failures (e.g. significant UI changes), we equip the tool-enriched agent with agentic fallback - a last resort that spawns a fresh agent to handle a failing action script on the fly. Finally, we equip the agent with two more generic tools - a multimodal DOM parser that converts an HTML page to an interleaved input that simplifies cross-modal reasoning, and an external verification tool that we use to corroborate the agent's selfreported task outcome, following the verifier design proposed in Xue et al. (2025).",
+      "char_span": [
+        0,
+        689
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/48",
+      "subject": "tool-enriched agent",
+      "property": "multimodal DOM parser",
+      "relation": "present",
+      "id": "attribute_declaration:8895f471deec1d5cea638d10",
+      "quote": "Only tools that pass validation within a fixed number of attempts are exposed to the agent at runtime. As an additional failsafe for the deployed agent against unanticipated failures (e.g. significant UI changes), we equip the tool-enriched agent with agentic fallback - a last resort that spawns a fresh agent to handle a failing action script on the fly. Finally, we equip the agent with two more generic tools - a multimodal DOM parser that converts an HTML page to an interleaved input that simplifies cross-modal reasoning, and an external verification tool that we use to corroborate the agent's selfreported task outcome, following the verifier design proposed in Xue et al. (2025).",
+      "char_span": [
+        0,
+        689
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/48",
+      "subject": "tool-enriched agent",
+      "property": "external verification tool",
+      "relation": "present",
+      "id": "attribute_declaration:a3b2dcc70bf5d7d5d4e4ccd0",
+      "quote": "Only tools that pass validation within a fixed number of attempts are exposed to the agent at runtime. As an additional failsafe for the deployed agent against unanticipated failures (e.g. significant UI changes), we equip the tool-enriched agent with agentic fallback - a last resort that spawns a fresh agent to handle a failing action script on the fly. Finally, we equip the agent with two more generic tools - a multimodal DOM parser that converts an HTML page to an interleaved input that simplifies cross-modal reasoning, and an external verification tool that we use to corroborate the agent's selfreported task outcome, following the verifier design proposed in Xue et al. (2025).",
+      "char_span": [
+        0,
+        689
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/45",
+      "subject": "Tool generation",
+      "property": "UI interaction",
+      "relation": "present",
+      "id": "attribute_declaration:ea8eecc8646410fbcd3183ba",
+      "quote": "Tool generation maps execution traces X into a stepwise action script in two passes. In the first pass, four types of steps are supported: UI interaction uses cached element hashes from the execution trace for precise element targeting, with alternate selectors as backup. Navigation steps allow for changing URL routes or query parameters, which are then used to extract DOM contents for subsequent steps. Extraction steps allow for extracting DOM state for subsequent steps. Agentic steps are used for dynamic interactions that may be difficult to deterministically model, such as lazy-loaded content or file uploads. The multiple safeguards built into the action script ensure higher robustness and recoverability than prior work.",
+      "char_span": [
+        0,
+        733
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/45",
+      "subject": "Tool generation",
+      "property": "Navigation steps",
+      "relation": "present",
+      "id": "attribute_declaration:31d24cb9691713d681a3e56f",
+      "quote": "Tool generation maps execution traces X into a stepwise action script in two passes. In the first pass, four types of steps are supported: UI interaction uses cached element hashes from the execution trace for precise element targeting, with alternate selectors as backup. Navigation steps allow for changing URL routes or query parameters, which are then used to extract DOM contents for subsequent steps. Extraction steps allow for extracting DOM state for subsequent steps. Agentic steps are used for dynamic interactions that may be difficult to deterministically model, such as lazy-loaded content or file uploads. The multiple safeguards built into the action script ensure higher robustness and recoverability than prior work.",
+      "char_span": [
+        0,
+        733
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/45",
+      "subject": "Tool generation",
+      "property": "Extraction steps",
+      "relation": "present",
+      "id": "attribute_declaration:55847bbf8faa4234a5814a1e",
+      "quote": "Tool generation maps execution traces X into a stepwise action script in two passes. In the first pass, four types of steps are supported: UI interaction uses cached element hashes from the execution trace for precise element targeting, with alternate selectors as backup. Navigation steps allow for changing URL routes or query parameters, which are then used to extract DOM contents for subsequent steps. Extraction steps allow for extracting DOM state for subsequent steps. Agentic steps are used for dynamic interactions that may be difficult to deterministically model, such as lazy-loaded content or file uploads. The multiple safeguards built into the action script ensure higher robustness and recoverability than prior work.",
+      "char_span": [
+        0,
+        733
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/45",
+      "subject": "Tool generation",
+      "property": "Agentic steps",
+      "relation": "present",
+      "id": "attribute_declaration:7ef778bfedde57a004134901",
+      "quote": "Tool generation maps execution traces X into a stepwise action script in two passes. In the first pass, four types of steps are supported: UI interaction uses cached element hashes from the execution trace for precise element targeting, with alternate selectors as backup. Navigation steps allow for changing URL routes or query parameters, which are then used to extract DOM contents for subsequent steps. Extraction steps allow for extracting DOM state for subsequent steps. Agentic steps are used for dynamic interactions that may be difficult to deterministically model, such as lazy-loaded content or file uploads. The multiple safeguards built into the action script ensure higher robustness and recoverability than prior work.",
+      "char_span": [
+        0,
+        733
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/46",
+      "subject": "Btool",
+      "property": "reverse-engineering parameterizable URL routes",
+      "relation": "present",
+      "id": "attribute_declaration:7e0fea685ed31e8914832254",
+      "quote": "In the second pass, Btool attempts to further optimize the existing action script by reverse-engineering parameterizable URL routes when the site exposes them (e.g. search query parameters). If successful, this replaces multi-step UI subsequences with a single URL manipulation, shortening execution and typically reducing both StepCount(u) and AgenticRatio(u) - an optimization missing in earlier work. Finally, Btool induces an input schema Sinp with rich validation and support for diverse datatypes (e.g. enums for dropdown menus), optional fields, and usage examples, as well as a detailed tool description that specifies the tool's intended usage, preconditions, and expected outcomes.",
+      "char_span": [
+        0,
+        691
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/46",
+      "subject": "Btool",
+      "property": "input schema Sinp",
+      "relation": "present",
+      "id": "attribute_declaration:cc2c48c85d95c02d12f51a45",
+      "quote": "In the second pass, Btool attempts to further optimize the existing action script by reverse-engineering parameterizable URL routes when the site exposes them (e.g. search query parameters). If successful, this replaces multi-step UI subsequences with a single URL manipulation, shortening execution and typically reducing both StepCount(u) and AgenticRatio(u) - an optimization missing in earlier work. Finally, Btool induces an input schema Sinp with rich validation and support for diverse datatypes (e.g. enums for dropdown menus), optional fields, and usage examples, as well as a detailed tool description that specifies the tool's intended usage, preconditions, and expected outcomes.",
+      "char_span": [
+        0,
+        691
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/44",
+      "subject": "Tool demonstration",
+      "property": "store element hashes",
+      "relation": "present",
+      "id": "attribute_declaration:2471f4aff56fb90f9e0af168",
+      "quote": "Tool demonstration begins with Bbrowser executing the candidate to collect traces X of primitive interactions under realistic timing, focus, and layout conditions. Rather than replaying brittle action sequences as in prior workflow/skill approaches (Wang et al., 2025b; Sarch et al., 2024; Zheng et al., 2025), we explicitly prioritize discovering stable DOM selectors and store element hashes to allow for deterministic replay. This ensures subsequent execution targets elements that remain valid under minor UI changes. During exploration we also record viable alternative selectors, yielding vetted backups without overfitting to a single locator.",
+      "char_span": [
+        0,
+        650
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/44",
+      "subject": "Tool demonstration",
+      "property": "viable alternative selectors",
+      "relation": "present",
+      "id": "attribute_declaration:c2c375d82ca98ac554bbee3f",
+      "quote": "Tool demonstration begins with Bbrowser executing the candidate to collect traces X of primitive interactions under realistic timing, focus, and layout conditions. Rather than replaying brittle action sequences as in prior workflow/skill approaches (Wang et al., 2025b; Sarch et al., 2024; Zheng et al., 2025), we explicitly prioritize discovering stable DOM selectors and store element hashes to allow for deterministic replay. This ensures subsequent execution targets elements that remain valid under minor UI changes. During exploration we also record viable alternative selectors, yielding vetted backups without overfitting to a single locator.",
+      "char_span": [
+        0,
+        650
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/33",
+      "subject": "Stage 2: Tool Construction & Validation",
+      "property": "specialized tool construction agent Btool",
+      "relation": "present",
+      "id": "attribute_declaration:9398a40c73f9e02bf1945f9a",
+      "quote": "Stage 2: Tool Construction & Validation transforms discovered tool candidates \u02dcu into validated, executable tools through a two-agent system. The process introduces a specialized tool construction agent Btool that collaborates with the browser agent Bbrowser: the browser agent executes candidates to produce traces, while the tool construction agent analyzes these traces and induces structured action scripts. Candidate tools are then validated against test inputs before being exposed as callable high-level actions.",
+      "char_span": [
+        0,
+        519
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/32",
+      "subject": "Stage 1: Tool Discovery",
+      "property": "reusable tool candidates",
+      "relation": "present",
+      "id": "attribute_declaration:922334fdcd0c0d0d92becf02",
+      "quote": "Stage 1: Tool Discovery systematically explores user-facing website sections to identify reusable functionality patterns. The process begins by prompting a web agent to navigate to key sections (content, discovery, communication areas) and discovering interactive elements through targeted interactions such as hovering over dropdowns and clicking menus. Finally, it is tasked with strategically proposing a list of reusable tool candidates with clear user intent that maximize coverage and minimize redundancy.",
+      "char_span": [
+        0,
+        511
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/47",
+      "subject": "Tool registration and validation",
+      "property": "closed validation loop",
+      "relation": "present",
+      "id": "attribute_declaration:ece80c0bdd617103183f4a54",
+      "quote": "Tool registration and validation closes the loop. We register (u, Sinp, Itest) as a callable action and execute it end-to-end with a new Bbrowser over pre-vetted Itest. Failures yield structured feedback F (selector drift, uncovered enum values, timing issues, or semantic mismatches after URL promotion) which Btool uses to refine selectors (preferring the most stable hashes observed), amend Sinp (e.g., adding missing options or relaxing optionals), or edit the action script (e.g., relocating a selector or backing off an over-aggressive URL substitution). This closed validation loop systematically improves correctness and robustness, in contrast to one-shot script extraction.",
+      "char_span": [
+        0,
+        683
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/14",
+      "subject": "WALT",
+      "property": "demonstrate-generate-validate loop",
+      "relation": "present",
+      "id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "quote": "On each website, WALT follows a demonstrate-generate-validate loop for each identified tool: (1) a web agent comprehensively demonstrates the functionality (e.g., all filters and sort options for search); (2) a tool generation agent maps execution traces to structured tools with validated input schemas, prioritizing deterministic actions but allowing agentic steps for dynamic elements, and attempting to replace UI sequences with more robust URL manipulation through API reverseengineering; (3) a test agent verifies functionality against pre-vetted test inputs.",
+      "char_span": [
+        0,
+        565
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/13",
+      "subject": "WALT",
+      "property": "high-level deterministic call",
+      "relation": "present",
+      "id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "quote": "We propose WALT (Web Agents that Learn Tools). Unlike prior \"skills\" or \"workflows,\" which are agent-induced action sequences, our tools correspond to website-provided functionality-search bars, filters, sorting mechanisms, commenting systems, and navigation controls-that site designers have already engineered as robust automations. Each tool is exposed to the agent as a high-level deterministic call, with an underlying implementation discovered and validated through reverseengineering. This reframing shifts the agent's capability frontier: instead of learning brittle approximations of interaction patterns, WALT surfaces the functionality already embedded in websites as reliable, reusable tools.",
+      "char_span": [
+        0,
+        704
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/25",
+      "subject": "WALT",
+      "property": "validated action script",
+      "relation": "present",
+      "id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "quote": "We frame browser automation as the discovery and use of tools-high-level, callable operations that abstract away fragile low-level interactions. Unlike prior work that induces ad-hoc skills or scripted action sequences, WALT treats websites as sources of structured functionality (e.g., search, filter, post). Each tool is backed by a validated action script - primarily deterministic URL/DOM operations with targeted agentic steps - Figure 2 summarizes the two-stage pipeline: strategic discovery of tool candidates followed by their construction and validation.",
+      "char_span": [
+        0,
+        563
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/27",
+      "subject": "Bbrowser",
+      "property": "expanded action space Aprim \u222aAtools",
+      "relation": "present",
+      "id": "attribute_declaration:c085fd37bbcaefd9095e2372",
+      "quote": "Let W = {w1,w2, . . . ,wn} denote a set of websites, and T = {t1, t2, . . . , tm} denote a set of tasks. A browser agent Bbrowser typically solves these tasks using primitive actions Aprim = {aclick, atype, anavigate, . . .}. Our goal is to discover and implement tools that can be registered as high-level actions Atools, enabling Bbrowser to operate with an expanded action space Aprim \u222aAtools for more efficient and reliable task execution.",
+      "char_span": [
+        0,
+        443
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/58",
+      "subject": "multimodal DOM parser",
+      "property": "converts a markdown dump of the page into an interleaved representation",
+      "relation": "present",
+      "id": "attribute_declaration:0b009aeb5500589773a5d572",
+      "quote": "For our base agent, we pair a VLM planner (GPT-5 OpenAI (2025)) with a browser action executor (GPT-5-mini) using standard web actions (click, type, navigate, etc.). Observations include a page screenshot with indexed Set-of-Mark (SoM) boxes and a list of interactive elements keyed by the same indices. State is maintained via a multimodal message queue. For retrieval, we store trajectory summaries in a vector database keyed by task intent; at run time we embed the current intent and append the nearest summary in the DB (with similarity threshold 0.3) as additional context. Agents authenticate to each site before execution, run for at most 30 steps, and replan every 15. We use GPT5-mini as the verification LLM following the design of WebJudge Xue et al. (2025). The multimodal DOM parser converts a markdown dump of the page into an interleaved representation. Implementations build on browser-use (Browser-Use Team, 2024a) and workflow-use libraries (Browser-Use Team, 2024b).",
+      "char_span": [
+        0,
+        986
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/58",
+      "subject": "base agent",
+      "property": "indexed Set-of-Mark (SoM) boxes",
+      "relation": "present",
+      "id": "attribute_declaration:36821108b9842532ac5af5ab",
+      "quote": "For our base agent, we pair a VLM planner (GPT-5 OpenAI (2025)) with a browser action executor (GPT-5-mini) using standard web actions (click, type, navigate, etc.). Observations include a page screenshot with indexed Set-of-Mark (SoM) boxes and a list of interactive elements keyed by the same indices. State is maintained via a multimodal message queue. For retrieval, we store trajectory summaries in a vector database keyed by task intent; at run time we embed the current intent and append the nearest summary in the DB (with similarity threshold 0.3) as additional context. Agents authenticate to each site before execution, run for at most 30 steps, and replan every 15. We use GPT5-mini as the verification LLM following the design of WebJudge Xue et al. (2025). The multimodal DOM parser converts a markdown dump of the page into an interleaved representation. Implementations build on browser-use (Browser-Use Team, 2024a) and workflow-use libraries (Browser-Use Team, 2024b).",
+      "char_span": [
+        0,
+        986
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/58",
+      "subject": "base agent",
+      "property": "multimodal message queue",
+      "relation": "present",
+      "id": "attribute_declaration:441eecee633f4c8cf1f20214",
+      "quote": "For our base agent, we pair a VLM planner (GPT-5 OpenAI (2025)) with a browser action executor (GPT-5-mini) using standard web actions (click, type, navigate, etc.). Observations include a page screenshot with indexed Set-of-Mark (SoM) boxes and a list of interactive elements keyed by the same indices. State is maintained via a multimodal message queue. For retrieval, we store trajectory summaries in a vector database keyed by task intent; at run time we embed the current intent and append the nearest summary in the DB (with similarity threshold 0.3) as additional context. Agents authenticate to each site before execution, run for at most 30 steps, and replan every 15. We use GPT5-mini as the verification LLM following the design of WebJudge Xue et al. (2025). The multimodal DOM parser converts a markdown dump of the page into an interleaved representation. Implementations build on browser-use (Browser-Use Team, 2024a) and workflow-use libraries (Browser-Use Team, 2024b).",
+      "char_span": [
+        0,
+        986
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-0:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-0:b1:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-0:b2:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-0:b2:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-1:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8f71a0a09de8637f30661016",
+      "row_id": "row:2510.01524v1-table-1:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-0:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-0:b1:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-0:b2:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-0:b2:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-1:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:66f21b27853ec0306c048db3",
+      "row_id": "row:2510.01524v1-table-1:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-0:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-0:b1:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-0:b2:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-0:b2:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-1:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "row_id": "row:2510.01524v1-table-1:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:0b009aeb5500589773a5d572",
+      "row_id": "row:2510.01524v1-table-2:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:0b009aeb5500589773a5d572",
+      "row_id": "row:2510.01524v1-table-2:b0:r9",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:0b009aeb5500589773a5d572",
+      "row_id": "row:2510.01524v1-table-2:b1:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:0b009aeb5500589773a5d572",
+      "row_id": "row:2510.01524v1-table-2:b1:r9",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/115",
+      "subject": "WALT",
+      "property": "multimodal DOM parsing",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2510.01524v1:paragraph:#/texts/115",
+      "subject": "WALT",
+      "property": "external verification",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:897102882a81f590fb2d8b45",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2510.01524v1-table-2:b0:r0",
+        "row:2510.01524v1-table-2:b0:r2",
+        "row:2510.01524v1-table-2:b0:r4",
+        "row:2510.01524v1-table-2:b0:r7",
+        "row:2510.01524v1-table-2:b0:r8",
+        "row:2510.01524v1-table-2:b1:r0",
+        "row:2510.01524v1-table-2:b1:r2",
+        "row:2510.01524v1-table-2:b1:r4",
+        "row:2510.01524v1-table-2:b1:r7",
+        "row:2510.01524v1-table-2:b1:r8"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:15d207d0884ecd3d90cc47df",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8895f471deec1d5cea638d10",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:a3b2dcc70bf5d7d5d4e4ccd0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ea8eecc8646410fbcd3183ba",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:31d24cb9691713d681a3e56f",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:55847bbf8faa4234a5814a1e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:7ef778bfedde57a004134901",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:7e0fea685ed31e8914832254",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:cc2c48c85d95c02d12f51a45",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:2471f4aff56fb90f9e0af168",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c2c375d82ca98ac554bbee3f",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:9398a40c73f9e02bf1945f9a",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:922334fdcd0c0d0d92becf02",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ece80c0bdd617103183f4a54",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8f71a0a09de8637f30661016",
+      "agreed_rows": [
+        "row:2510.01524v1-table-0:b0:r7",
+        "row:2510.01524v1-table-0:b1:r0",
+        "row:2510.01524v1-table-0:b1:r1",
+        "row:2510.01524v1-table-0:b2:r0",
+        "row:2510.01524v1-table-0:b2:r1",
+        "row:2510.01524v1-table-1:b0:r5",
+        "row:2510.01524v1-table-1:b1:r5"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:66f21b27853ec0306c048db3",
+      "agreed_rows": [
+        "row:2510.01524v1-table-0:b0:r7",
+        "row:2510.01524v1-table-0:b1:r0",
+        "row:2510.01524v1-table-0:b1:r1",
+        "row:2510.01524v1-table-0:b2:r0",
+        "row:2510.01524v1-table-0:b2:r1",
+        "row:2510.01524v1-table-1:b0:r5",
+        "row:2510.01524v1-table-1:b1:r5"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c5ac81430292cf2c5889880e",
+      "agreed_rows": [
+        "row:2510.01524v1-table-0:b0:r7",
+        "row:2510.01524v1-table-0:b1:r0",
+        "row:2510.01524v1-table-0:b1:r1",
+        "row:2510.01524v1-table-0:b2:r0",
+        "row:2510.01524v1-table-0:b2:r1",
+        "row:2510.01524v1-table-1:b0:r5",
+        "row:2510.01524v1-table-1:b1:r5"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c085fd37bbcaefd9095e2372",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0b009aeb5500589773a5d572",
+      "agreed_rows": [
+        "row:2510.01524v1-table-2:b0:r7",
+        "row:2510.01524v1-table-2:b0:r9",
+        "row:2510.01524v1-table-2:b1:r7",
+        "row:2510.01524v1-table-2:b1:r9"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:36821108b9842532ac5af5ab",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:441eecee633f4c8cf1f20214",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 5761.3912909291685
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 6799.697209149599
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 7997.981333173811
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "e4a0584ae9b1297307076fb8b2c5a84dbe5a1459066860b347973b66b8bfde9c"
+}

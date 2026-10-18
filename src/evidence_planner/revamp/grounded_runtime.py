@@ -295,6 +295,7 @@ def merge(results):
         "evidence": list(evidence.values()),
         "analytical": {"operation": "multiple", "groups": groups} if groups else None,
         "signature": [r["signature"] for r in results],
+        "attribute_coverages": [r["attribute_coverage"] for r in results if r.get("attribute_coverage")],
         "work": dict(work),
         "vector_work": {},
         **{k: sum(r[k] for r in results) for k in ("operator_ms", "materialization_ms", "observed_ms")},

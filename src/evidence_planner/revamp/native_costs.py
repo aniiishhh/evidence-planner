@@ -10,12 +10,12 @@ import faiss
 import numpy as np
 from scipy.optimize import nnls
 
-from evidence_planner.revamp.grounded_query import Selection, Step
+from evidence_planner.revamp.grounded_query import AttributeFilter, Selection, Step
 from evidence_planner.revamp.logical import RetrievalQuery
 from evidence_planner.revamp.source_adapter import digest, sha
 
 ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
-FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses")
+FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows")
 
 
 def identity(api):
@@ -44,6 +44,7 @@ def identity(api):
                     "grounded_runtime.py",
                     "resources.py",
                     "source_context.py",
+                    "attribute_access.py",
                 }
             },
         }
@@ -65,15 +66,22 @@ def work(api, q, plan):
                 and not q.upper
                 and not q.group_by
                 and q.operation in {"min", "max", "top_k"}
+                and not q.attribute_filters
             )
             n = min(g["count"], q.limit) if early else g["count"]
             out["scanned"] += api.store.stats["kinds"][kind] if plan == "N_SCAN" else 0
             out["posted"] += g["count"] if plan == "N_POST" else 0
             out["covered"] += n if plan == "N_ORDER" else 0
+            if q.attribute_filters:
+                out["attribute_probes"] += selected * len(q.attribute_filters)
+                candidates = [api.native.row_aliases[r] for r in s.rows] if s.rows else g["rows"]
+                selected = sum(all(api.native.attribute_states[p.attribute_id].get(r) is (p.state == "present") for p in q.attribute_filters) for r in candidates)
             out["witnesses"] += min(
                 selected,
                 2 if q.operation in {"count", "mean", "sum", "distinct", "count_distinct"} else q.limit,
             )
+        if q.attribute_filters and plan != "N_POST":
+            out["attribute_build_rows"] = sum(len(api.native.attribute_states[p.attribute_id]) for p in q.attribute_filters)
     else:
         n = len(api.vectors.ids)
         subset = len(api.eligible_vectors(q))
@@ -119,6 +127,8 @@ def estimate(api, q, plan):
         + 100 * w["subset_dimensions"]
         + 50 * w["vector_dimensions"]
         + w["witnesses"]
+        + w["attribute_probes"]
+        + w["attribute_build_rows"]
     )
 
 
@@ -198,6 +208,28 @@ def workload(api):
                     ("validation" if (i + int(kind == "hybrid") + int(limit == 8)) % 3 == 0 else "calibration",
                      q, (i * 7 + limit) % len(api.vectors.ids))
                 )
+    # Attribute joins need their own calibration terms; never fit those new
+    # coefficients using a workload containing only unfiltered operators.
+    pairs = set()
+    for aid, states in getattr(api.native, "attribute_states", {}).items():
+        for row, state in states.items():
+            if state is not True:
+                continue
+            for gid in api.native.row_columns[row]:
+                group = api.native.columns[gid]
+                oid = group["rows"][row]
+                if oid in api.native.facts and api.native.facts[oid]["data"]["value"]["kind"] == "printed":
+                    pairs.add((aid, gid))
+    candidates = sorted(pairs)
+    if candidates:
+        for i, pos in enumerate(np.linspace(0, len(candidates)-1, min(8, len(candidates)), dtype=int)):
+            aid, gid = candidates[pos]
+            step = Step(label="stored attribute join probe", operation="lookup",
+                        selections=[Selection(column=api.native.column_alias[gid], rows=[])], direction="higher", limit=2,
+                        lower="", upper="", lower_inclusive=True, upper_inclusive=True, count_mode="numeric",
+                        group_by=[], distinct_field="value", conditions=[],
+                        attribute_filters=[AttributeFilter(attribute_id=aid, state="present")])
+            cases.append(("validation" if i % 4 == 0 else "calibration", step, None))
     return cases
 
 

@@ -23,6 +23,8 @@ class Store:
         return self.entries[key]
 
     def posting(self, field, value):
+        if field == "parent":
+            return [r["id"] for r in self.entries.values() if value in r.get("parent_ids", [])]
         return [r["id"] for r in self.records(value)]
 
 
@@ -536,3 +538,32 @@ def test_prose_dependent_population_requires_offered_source_support(api, support
         assert info["condition_support"] == [literal]
     else:
         assert info["status"] == "clarification"
+
+
+@pytest.mark.parametrize('state', ['present', 'absent'])
+def test_capability_semijoin_matches_sqlite_and_does_not_stop_before_filter(api, state):
+    from evidence_planner.revamp import attribute_access
+    from evidence_planner.revamp.grounded_query import AttributeFilter
+
+    records = [
+        {'id': 'attribute:x', 'kind': 'attribute', 'paper_id': 'paper', 'parent_ids': [], 'data': {'name': 'feature', 'declaration_ids': ['declaration:x']}},
+        {'id': 'declaration:x', 'kind': 'attribute_declaration', 'paper_id': 'paper', 'parent_ids': [], 'data': {'quote': 'An explicit source feature declaration.'}},
+    ]
+    for i, present in enumerate([True, False]):
+        records.append({'id': f'membership:{i}', 'kind': 'attribute_membership', 'paper_id': 'paper',
+            'parent_ids': ['attribute:x', f'row:z:{i}'],
+            'data': {'attribute_id': 'attribute:x', 'row_id': f'row:z:{i}', 'state': present, 'declaration_ids': ['declaration:x']}})
+    api.store.entries.update({r['id']: r for r in records})
+    attribute_access.load(api.native, api.store)
+    q = step(operation='max', limit=1, attribute_filters=[AttributeFilter(attribute_id='attribute:x', state=state)])
+    with sqlite3.connect(':memory:') as db:
+        db.execute('create table truth(id text, value real, feature integer)')
+        db.executemany('insert into truth values (?,?,?)', [('measurement:z:0', 2.5, 1), ('measurement:z:1', 10, 0), ('measurement:z:2', None, None)])
+        expected = db.execute('select id from truth where feature=? and value is not null order by value desc limit 1', (int(state == 'present'),)).fetchone()[0]
+    results = [native_ops.execute(api, q, route) for route in ['N_SCAN', 'N_POST', 'N_ORDER']]
+    assert all(r['signature'] == results[0]['signature'] for r in results)
+    assert all(r['measurements'][0]['id'] == expected for r in results)
+    assert all(r['attribute_coverage']['unknown_configurations'] == 1 for r in results)
+    assert results[0]['work']['attribute_hash_build_rows'] == 2
+    assert results[1]['work']['attribute_index_nested_loop_probes'] == 3
+    assert all(r['evidence'][0]['kind'] == 'attribute_support' for r in results)

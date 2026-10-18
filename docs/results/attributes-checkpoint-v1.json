@@ -1,0 +1,76 @@
+{
+  "generation_id": "eed181dbd0ebb1af55e54a9d51504b803a504848e0c21afcbc331c1488f7dc89",
+  "descriptor": "data/revamp/attributes-v1/searchable.json",
+  "ingestion": {
+    "papers": 15,
+    "declarations": 292,
+    "properties": 291,
+    "memberships": 303,
+    "states": {
+      "present": 261,
+      "absent": 42,
+      "conflicting_unknown": 0
+    },
+    "records": 35141,
+    "measurements": 4527,
+    "vectors": 3256,
+    "source_records_preserved": true,
+    "embedding_inputs_unchanged": true,
+    "new_embedding_calls": 0,
+    "policy": "Source-only discovery, literal ownership checks, two independent row-binding passes; only agreed bindings published. No QA inputs or manual corrections."
+  },
+  "operator": {
+    "predicates": "Conjunction of source-local attribute states; unknown is not false.",
+    "routes": {
+      "N_POST": "Index nested-loop membership lookup",
+      "N_SCAN": "Source scan with attribute hash semijoin",
+      "N_ORDER": "Ordered covering access with attribute hash semijoin"
+    },
+    "coverage": {
+      "attributes": [
+        {
+          "attribute_id": "attribute:2c4573eab7f097bf8d7d31d5",
+          "name": "introduce actions branch and prune to allow the agent to autonomously generate plans",
+          "required_state": "present"
+        },
+        {
+          "attribute_id": "attribute:f8c750dae927726f1c74bb20",
+          "name": "exclude historical steps not in the current sub-plan from the prompt context",
+          "required_state": "present"
+        }
+      ],
+      "candidate_configurations": 6,
+      "supported_matching_configurations": 1,
+      "unknown_configurations": 5,
+      "known_nonmatching_configurations": 0,
+      "scope": "source_supported_members_only",
+      "matching_row_ids": [
+        "row:2410.13825v2-table-16:b0:r5"
+      ]
+    },
+    "selected": "N_POST",
+    "equivalent_alternatives": [
+      "N_SCAN",
+      "N_ORDER"
+    ],
+    "answer": [
+      "AGENTOCCAM GPT-4-Turbo \u2014 SR (%) (#812): 43.1 (unit unresolved)."
+    ],
+    "limitations": [
+      "Capability applicability is unknown for 5 other configurations; this result covers source-supported members only."
+    ]
+  },
+  "checks": {
+    "focused_tests_passed": 56,
+    "sqlite": "Positive/negative membership ranking and three-valued conjunction coverage checked against independent SQLite truth.",
+    "live_case": "artifacts/revamp/qa-v1/attribute-conjunction-check.json",
+    "earlier_rejected_contract": "artifacts/revamp/qa-v1/attribute-filter-check.json"
+  },
+  "limitations": [
+    "Semantic ownership remains automatically agreed, not independent human gold. Unknown/unbound properties are retained.",
+    "This stage binds row configurations; explicit column-owned configurations and broader cross-paper identity remain unsupported.",
+    "Combined percent/sample-count headers still leave units unresolved for this lookup; exact arithmetic remains guarded.",
+    "Mocks do not yet contain these new attribute records. Final calibration needs the added attribute workloads; current estimates are work units.",
+    "One repaired development request is not an overall QA accuracy score."
+  ]
+}

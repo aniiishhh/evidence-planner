@@ -1,0 +1,1215 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2410.13825v2",
+  "declarations": [
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/170",
+      "subject": "Simplifying the Action Space",
+      "property": "remove the noop action",
+      "relation": "removed",
+      "id": "attribute_declaration:d12f20b77ba2edc0b4e0e6aa",
+      "quote": "Simplifying the Action Space. First, we eliminate actions that can be replicated using similar actions or replace multiple actions with one action with the same expressiveness (illustrated in Figure 2 step 1). Specifically, we remove the noop action, signifying \"no operation\", as it is shown to be a distraction to the agent in most cases. Similarly, tab operations, which manage the focusing, opening, or closing of tabs are removed because they are only needed in limited cases of multi-site tasks requiring two tabs. Furthermore, we limit page navigation actions like go forward and goto, as their utility is greatly constrained by the agent's poor memory of the relationship between a page's URL and its content. By eliminating these less effective actions, our goal is to minimize distractions and boost the agent's concentration on more meaningful operations. In addition, we introduce the note action, allowing the agent to record key observations for subsequent conclusions, and the stop action, enabling the agent to autonomously conclude the trajectory with answers. We also add a go home command for multi-site tasks, enabling the agent to navigate directly to the homepage where all available sites are listed.",
+      "char_span": [
+        0,
+        1223
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/170",
+      "subject": "Simplifying the Action Space",
+      "property": "tab operations, which manage the focusing, opening, or closing of tabs are removed",
+      "relation": "removed",
+      "id": "attribute_declaration:02c1bd765aa1bcb8cf71b039",
+      "quote": "Simplifying the Action Space. First, we eliminate actions that can be replicated using similar actions or replace multiple actions with one action with the same expressiveness (illustrated in Figure 2 step 1). Specifically, we remove the noop action, signifying \"no operation\", as it is shown to be a distraction to the agent in most cases. Similarly, tab operations, which manage the focusing, opening, or closing of tabs are removed because they are only needed in limited cases of multi-site tasks requiring two tabs. Furthermore, we limit page navigation actions like go forward and goto, as their utility is greatly constrained by the agent's poor memory of the relationship between a page's URL and its content. By eliminating these less effective actions, our goal is to minimize distractions and boost the agent's concentration on more meaningful operations. In addition, we introduce the note action, allowing the agent to record key observations for subsequent conclusions, and the stop action, enabling the agent to autonomously conclude the trajectory with answers. We also add a go home command for multi-site tasks, enabling the agent to navigate directly to the homepage where all available sites are listed.",
+      "char_span": [
+        0,
+        1223
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/170",
+      "subject": "Simplifying the Action Space",
+      "property": "introduce the note action",
+      "relation": "introduced",
+      "id": "attribute_declaration:6aebce253d1bf56952267f81",
+      "quote": "Simplifying the Action Space. First, we eliminate actions that can be replicated using similar actions or replace multiple actions with one action with the same expressiveness (illustrated in Figure 2 step 1). Specifically, we remove the noop action, signifying \"no operation\", as it is shown to be a distraction to the agent in most cases. Similarly, tab operations, which manage the focusing, opening, or closing of tabs are removed because they are only needed in limited cases of multi-site tasks requiring two tabs. Furthermore, we limit page navigation actions like go forward and goto, as their utility is greatly constrained by the agent's poor memory of the relationship between a page's URL and its content. By eliminating these less effective actions, our goal is to minimize distractions and boost the agent's concentration on more meaningful operations. In addition, we introduce the note action, allowing the agent to record key observations for subsequent conclusions, and the stop action, enabling the agent to autonomously conclude the trajectory with answers. We also add a go home command for multi-site tasks, enabling the agent to navigate directly to the homepage where all available sites are listed.",
+      "char_span": [
+        0,
+        1223
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/170",
+      "subject": "Simplifying the Action Space",
+      "property": "the stop action, enabling the agent to autonomously conclude the trajectory with answers",
+      "relation": "introduced",
+      "id": "attribute_declaration:dd45da7d61a13436bf2633ca",
+      "quote": "Simplifying the Action Space. First, we eliminate actions that can be replicated using similar actions or replace multiple actions with one action with the same expressiveness (illustrated in Figure 2 step 1). Specifically, we remove the noop action, signifying \"no operation\", as it is shown to be a distraction to the agent in most cases. Similarly, tab operations, which manage the focusing, opening, or closing of tabs are removed because they are only needed in limited cases of multi-site tasks requiring two tabs. Furthermore, we limit page navigation actions like go forward and goto, as their utility is greatly constrained by the agent's poor memory of the relationship between a page's URL and its content. By eliminating these less effective actions, our goal is to minimize distractions and boost the agent's concentration on more meaningful operations. In addition, we introduce the note action, allowing the agent to record key observations for subsequent conclusions, and the stop action, enabling the agent to autonomously conclude the trajectory with answers. We also add a go home command for multi-site tasks, enabling the agent to navigate directly to the homepage where all available sites are listed.",
+      "char_span": [
+        0,
+        1223
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/170",
+      "subject": "Simplifying the Action Space",
+      "property": "add a go home command for multi-site tasks",
+      "relation": "introduced",
+      "id": "attribute_declaration:7d2c4230ac73e8013a8afccc",
+      "quote": "Simplifying the Action Space. First, we eliminate actions that can be replicated using similar actions or replace multiple actions with one action with the same expressiveness (illustrated in Figure 2 step 1). Specifically, we remove the noop action, signifying \"no operation\", as it is shown to be a distraction to the agent in most cases. Similarly, tab operations, which manage the focusing, opening, or closing of tabs are removed because they are only needed in limited cases of multi-site tasks requiring two tabs. Furthermore, we limit page navigation actions like go forward and goto, as their utility is greatly constrained by the agent's poor memory of the relationship between a page's URL and its content. By eliminating these less effective actions, our goal is to minimize distractions and boost the agent's concentration on more meaningful operations. In addition, we introduce the note action, allowing the agent to record key observations for subsequent conclusions, and the stop action, enabling the agent to autonomously conclude the trajectory with answers. We also add a go home command for multi-site tasks, enabling the agent to navigate directly to the homepage where all available sites are listed.",
+      "char_span": [
+        0,
+        1223
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/172",
+      "subject": "Planning via Generation",
+      "property": "introduce two actions, branch and prune, to generate plans in a tree structure and save them for future observations",
+      "relation": "introduced",
+      "id": "attribute_declaration:7c406edb6f3777d26d2af252",
+      "quote": "Planning via Generation. Web tasks often require a solution that requires navigating multiple paths, e.g. extracting information from one page and submitting it to another page, like the task of creating a refund request on the Contact Us page for a broken product (task template 154), which requires parsing the order ID and refund amount from the order pages. We introduce two actions, branch and prune, to generate plans in a tree structure and save them for future observations. As Figure 2 step 3 shows, the LLM-generated plans start with a root node being the objective of the task. The branch action will generate new subplans under the current node, decomposing high-level objectives into smaller, more manageable subgoals. Conversely, the prune action allows the agent to give up the current sub-plan, often after repetitive failed attempts, and seek alternatives. Together with the branch and the prune actions, the LLM can edit the planning tree autonomously. Note that these two planning actions are of no difference from the native navigation actions in the web environment (e.g. click, type) and the LLM is free to choose when to take these actions to update the plan. The generated plan provides a context for future action generation and enhances the consistency of actions in one trajectory. This approach leverages the intrinsic planning ability of LLM itself. We argue that this will not compromise the agent's generalization capability as this design relies minimally on task-specific prior knowledge.",
+      "char_span": [
+        0,
+        1521
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/172",
+      "subject": "Planning via Generation",
+      "property": "The branch action will generate new subplans under the current node",
+      "relation": "introduced",
+      "id": "attribute_declaration:5897770e71c528abc8a817cb",
+      "quote": "Planning via Generation. Web tasks often require a solution that requires navigating multiple paths, e.g. extracting information from one page and submitting it to another page, like the task of creating a refund request on the Contact Us page for a broken product (task template 154), which requires parsing the order ID and refund amount from the order pages. We introduce two actions, branch and prune, to generate plans in a tree structure and save them for future observations. As Figure 2 step 3 shows, the LLM-generated plans start with a root node being the objective of the task. The branch action will generate new subplans under the current node, decomposing high-level objectives into smaller, more manageable subgoals. Conversely, the prune action allows the agent to give up the current sub-plan, often after repetitive failed attempts, and seek alternatives. Together with the branch and the prune actions, the LLM can edit the planning tree autonomously. Note that these two planning actions are of no difference from the native navigation actions in the web environment (e.g. click, type) and the LLM is free to choose when to take these actions to update the plan. The generated plan provides a context for future action generation and enhances the consistency of actions in one trajectory. This approach leverages the intrinsic planning ability of LLM itself. We argue that this will not compromise the agent's generalization capability as this design relies minimally on task-specific prior knowledge.",
+      "char_span": [
+        0,
+        1521
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/172",
+      "subject": "Planning via Generation",
+      "property": "the prune action allows the agent to give up the current sub-plan",
+      "relation": "introduced",
+      "id": "attribute_declaration:2aa4e4bc1c2e21a275f74042",
+      "quote": "Planning via Generation. Web tasks often require a solution that requires navigating multiple paths, e.g. extracting information from one page and submitting it to another page, like the task of creating a refund request on the Contact Us page for a broken product (task template 154), which requires parsing the order ID and refund amount from the order pages. We introduce two actions, branch and prune, to generate plans in a tree structure and save them for future observations. As Figure 2 step 3 shows, the LLM-generated plans start with a root node being the objective of the task. The branch action will generate new subplans under the current node, decomposing high-level objectives into smaller, more manageable subgoals. Conversely, the prune action allows the agent to give up the current sub-plan, often after repetitive failed attempts, and seek alternatives. Together with the branch and the prune actions, the LLM can edit the planning tree autonomously. Note that these two planning actions are of no difference from the native navigation actions in the web environment (e.g. click, type) and the LLM is free to choose when to take these actions to update the plan. The generated plan provides a context for future action generation and enhances the consistency of actions in one trajectory. This approach leverages the intrinsic planning ability of LLM itself. We argue that this will not compromise the agent's generalization capability as this design relies minimally on task-specific prior knowledge.",
+      "char_span": [
+        0,
+        1521
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/285",
+      "subject": "Simplifying Web Page Observations",
+      "property": "merge function-descriptive web elements",
+      "relation": "introduced",
+      "id": "attribute_declaration:a9834c93d433e64a0fb94857",
+      "quote": "Simplifying Web Page Observations. The content on web pages is represented in HTML or accessibility tree format in most text-only web agents. These formats are designed towards front-end loading and rendering, containing numerous formatting tokens making them lengthy and repetitive, as illustrated in Figure 4 Step 1. Our goal is to optimize the representation to make it more readable to LLMs on one single page. Specifically, we merge function-descriptive web elements (e.g., StaticText [761] 'My Account') with interactive elements that share the same label (e.g., link [1312] 'My Account'). We then convert table and list blocks to Markdown, eliminating repetitive structural tokens (e.g., columnheader, gridcell). Consequently, we achieve a more concise representation while keeping the same information.",
+      "char_span": [
+        0,
+        810
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/285",
+      "subject": "Simplifying Web Page Observations",
+      "property": "convert table and list blocks to Markdown",
+      "relation": "introduced",
+      "id": "attribute_declaration:0b6815a636554d7f811ba2c9",
+      "quote": "Simplifying Web Page Observations. The content on web pages is represented in HTML or accessibility tree format in most text-only web agents. These formats are designed towards front-end loading and rendering, containing numerous formatting tokens making them lengthy and repetitive, as illustrated in Figure 4 Step 1. Our goal is to optimize the representation to make it more readable to LLMs on one single page. Specifically, we merge function-descriptive web elements (e.g., StaticText [761] 'My Account') with interactive elements that share the same label (e.g., link [1312] 'My Account'). We then convert table and list blocks to Markdown, eliminating repetitive structural tokens (e.g., columnheader, gridcell). Consequently, we achieve a more concise representation while keeping the same information.",
+      "char_span": [
+        0,
+        810
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/286",
+      "subject": "Replaying Observation History Selectively",
+      "property": "only selecting the most important and related information on the previous web pages",
+      "relation": "introduced",
+      "id": "attribute_declaration:5b70fd0471a00c3d78a2d1fb",
+      "quote": "Replaying Observation History Selectively. Taking observation history as input is important for decision-making agents to act consistently for tasks requiring long horizons, given that the observation state only contains partial information about the environment's state. For web tasks, it is also important to include both observation and action history as some key information may not be displayed on the current page. However, the observation history will also significantly scale up the context length and increase reasoning difficulty as well as inference cost. We address this issue by only selecting the most important and related information on the previous web pages, according to two rules based on the \"pivotal\" nodes (defined later) and the planning tree. We provide detailed examples of how these two techniques are implemented in Appendix B.",
+      "char_span": [
+        0,
+        855
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/314",
+      "subject": "Removal of non-essential actions (\u2193 Actions)",
+      "property": "removing rarely used actions like tab focus,go forward, hover and press",
+      "relation": "removed",
+      "id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "quote": "i) Removal of non-essential actions (\u2193 Actions): Narrowing the action space can reduce the level of distraction for LLM policies and significantly improves performance across all tested websites as shown in Figure 5. By removing rarely used actions like tab focus,go forward, hover and press, the agent spends fewer steps wandering around and explores more efficiently using actions such as click and type. Table 3 shows it reduces hundreds of hover and goto actions while significantly increasing the number of click and type.",
+      "char_span": [
+        0,
+        527
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/315",
+      "subject": "Disabling scrolling (Above + X Scrolling)",
+      "property": "disabling the scrolling action and passing the entire page to the agent",
+      "relation": "introduced",
+      "id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "quote": "ii) Disabling scrolling (Above + X Scrolling): We observe that LLM policies tend to use scroll up and down often when they do not know what to do (since these actions are revertible). Consequently, it significantly delays the task execution and causes looping in certain tasks. As a result, disabling the scrolling action and passing the entire page to the agent proves advantageous, especially for GitLab and Reddit tasks. However, this strategy increases the number of observation tokens, which will be addressed by subsequent refinements.",
+      "char_span": [
+        0,
+        541
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/321",
+      "subject": "Simplifying web page elements (Above + Obs Opt.)",
+      "property": "remove redundant text and web format",
+      "relation": "removed",
+      "id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "quote": "iii) Simplifying web page elements (Above + Obs Opt.): We remove redundant text and web format as show in Figure 4 Step 1. This results in fewer tokens in the context window, as outlined in Table 4. It helps the agent focus on web elements crucial to task success across all websites and boosts the performance on all task types, except on GitLab, where this sometimes leads the agent to overlook simpler solutions (task id 394).",
+      "char_span": [
+        0,
+        429
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/322",
+      "subject": "Selective replay of web elements in one page (Above + History)",
+      "property": "add a subset of elements from previous web pages as history",
+      "relation": "introduced",
+      "id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "quote": "iv) Selective replay of web elements in one page (Above + History): In this experiment, we follow step 2 shown in Figure 4 to add a subset of elements from previous web pages as history. We observe that it allows the agent to avoid repetitive actions in tasks, significantly decreasing the steps needed for task completion as demonstrated in Table 5. However, this addition slightly hurts performance in tasks with dense single-page content or those requiring navigation across multiple pages, as shopping and Reddit tasks success rate drops by 3.2 and 6.0 points, respectively.",
+      "char_span": [
+        0,
+        578
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/323",
+      "subject": "Planning via generation and selective replay of past pages (AGENTOCCAM; Above + Planning)",
+      "property": "introduce actions branch and prune to allow the agent to autonomously generate plans",
+      "relation": "introduced",
+      "id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "quote": "v) Planning via generation and selective replay of past pages (AGENTOCCAM; Above + Planning): We introduce actions branch and prune to allow the agent to autonomously generate plans and exclude historical steps not in the current sub-plan from the prompt context. This results in performance gains in tasks across nearly all websites, alongside a reduction in the required observation tokens. The actions branch and prune are both primarily used in correcting a failed strategy and trying an alternative path. For example, in the task of identifying the nearest national park to Boston (task id 265), the agent employs a branch action to adopt an alternative search strategy after a failed search attempt. In a GitLab task (task id 563), after multiple failed attempts using the Create project button, the agent opts for a prune action to explore other methods.",
+      "char_span": [
+        0,
+        861
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/323",
+      "subject": "Planning via generation and selective replay of past pages (AGENTOCCAM; Above + Planning)",
+      "property": "exclude historical steps not in the current sub-plan from the prompt context",
+      "relation": "introduced",
+      "id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "quote": "v) Planning via generation and selective replay of past pages (AGENTOCCAM; Above + Planning): We introduce actions branch and prune to allow the agent to autonomously generate plans and exclude historical steps not in the current sub-plan from the prompt context. This results in performance gains in tasks across nearly all websites, alongside a reduction in the required observation tokens. The actions branch and prune are both primarily used in correcting a failed strategy and trying an alternative path. For example, in the task of identifying the nearest national park to Boston (task id 265), the agent employs a branch action to adopt an alternative search strategy after a failed search attempt. In a GitLab task (task id 563), after multiple failed attempts using the Create project button, the agent opts for a prune action to explore other methods.",
+      "char_span": [
+        0,
+        861
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-10:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-10:b0:r7",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-11:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-11:b0:r7",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-12:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-12:b0:r7",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-12:b1:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-12:b1:r7",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-16:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-16:b1:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-2:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-2:b1:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-3:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-3:b1:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-4:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-4:b1:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-9:b0:r1",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "row_id": "row:2410.13825v2-table-9:b0:r7",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-10:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-10:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-11:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-11:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-12:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-12:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-12:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-12:b1:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-16:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-16:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-2:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-2:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-3:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-3:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-4:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-4:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-9:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "row_id": "row:2410.13825v2-table-9:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-10:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-10:b0:r9",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-11:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-11:b0:r9",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-12:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-12:b0:r9",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-12:b1:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-12:b1:r9",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-16:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-16:b1:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-2:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-2:b1:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-3:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-3:b1:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-4:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-4:b1:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-9:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "row_id": "row:2410.13825v2-table-9:b0:r9",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-10:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-10:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-11:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-11:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-12:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-12:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-12:b1:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-12:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-16:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-16:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-2:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-2:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-3:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-3:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-4:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-4:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-9:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:02a74d676d611da55a0d2554",
+      "row_id": "row:2410.13825v2-table-9:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-0:b1:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-10:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-10:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-11:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-11:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-12:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-12:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-12:b1:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-12:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-13:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-13:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-14:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-14:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-15:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-15:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-16:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-16:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-1:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-2:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-2:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-3:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-3:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-4:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-4:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-9:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "row_id": "row:2410.13825v2-table-9:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-0:b1:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-10:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-10:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-11:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-11:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-12:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-12:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-12:b1:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-12:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-13:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-13:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-14:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-14:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-15:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-15:b1:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-16:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-16:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-1:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-2:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-2:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-3:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-3:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-4:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-4:b1:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-9:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "row_id": "row:2410.13825v2-table-9:b0:r5",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/171",
+      "subject": "Simplifying the Action Space",
+      "property": "reduce commands that LLM-based agents struggle with unless provided with detailed context-specific guidance, like hover or press",
+      "relation": "removed",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/171",
+      "subject": "Simplifying the Action Space",
+      "property": "remove the scroll action, opting instead to load the full page content as the web state",
+      "relation": "removed",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/171",
+      "subject": "Simplifying the Action Space",
+      "property": "a single click command with the ID of the desired option now suffices",
+      "relation": "introduced",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/287",
+      "subject": "Replaying Observation History Selectively",
+      "property": "include only the pivotal nodes' ancestor nodes",
+      "relation": "introduced",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/288",
+      "subject": "Replaying Observation History Selectively",
+      "property": "Steps taken for earlier plans and their observations will be dismissed in the current plan's observation window",
+      "relation": "introduced",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/325",
+      "subject": "AGENTOCCAM + Judge",
+      "property": "generate all possible suitable actions instead of one action at each step",
+      "relation": "introduced",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2410.13825v2:paragraph:#/texts/325",
+      "subject": "AGENTOCCAM + Judge",
+      "property": "evaluated by another LLM",
+      "relation": "introduced",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:d12f20b77ba2edc0b4e0e6aa",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-10:b0:r1",
+        "row:2410.13825v2-table-10:b0:r7",
+        "row:2410.13825v2-table-11:b0:r1",
+        "row:2410.13825v2-table-11:b0:r7",
+        "row:2410.13825v2-table-12:b0:r1",
+        "row:2410.13825v2-table-12:b0:r7",
+        "row:2410.13825v2-table-12:b1:r1",
+        "row:2410.13825v2-table-12:b1:r7",
+        "row:2410.13825v2-table-16:b0:r1",
+        "row:2410.13825v2-table-16:b1:r1",
+        "row:2410.13825v2-table-2:b0:r1",
+        "row:2410.13825v2-table-2:b1:r1",
+        "row:2410.13825v2-table-3:b0:r1",
+        "row:2410.13825v2-table-3:b1:r1",
+        "row:2410.13825v2-table-4:b0:r1",
+        "row:2410.13825v2-table-4:b1:r1",
+        "row:2410.13825v2-table-9:b0:r1",
+        "row:2410.13825v2-table-9:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:02c1bd765aa1bcb8cf71b039",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-10:b0:r1",
+        "row:2410.13825v2-table-10:b0:r7",
+        "row:2410.13825v2-table-11:b0:r1",
+        "row:2410.13825v2-table-11:b0:r7",
+        "row:2410.13825v2-table-12:b0:r1",
+        "row:2410.13825v2-table-12:b0:r7",
+        "row:2410.13825v2-table-12:b1:r1",
+        "row:2410.13825v2-table-12:b1:r7",
+        "row:2410.13825v2-table-16:b0:r1",
+        "row:2410.13825v2-table-16:b1:r1",
+        "row:2410.13825v2-table-2:b0:r1",
+        "row:2410.13825v2-table-2:b1:r1",
+        "row:2410.13825v2-table-3:b0:r1",
+        "row:2410.13825v2-table-3:b1:r1",
+        "row:2410.13825v2-table-4:b0:r1",
+        "row:2410.13825v2-table-4:b1:r1",
+        "row:2410.13825v2-table-9:b0:r1",
+        "row:2410.13825v2-table-9:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:6aebce253d1bf56952267f81",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r13",
+        "row:2410.13825v2-table-7:b1:r13"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:dd45da7d61a13436bf2633ca",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r14",
+        "row:2410.13825v2-table-7:b1:r14"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:7d2c4230ac73e8013a8afccc",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r12",
+        "row:2410.13825v2-table-7:b1:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:7c406edb6f3777d26d2af252",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r15",
+        "row:2410.13825v2-table-7:b0:r16",
+        "row:2410.13825v2-table-7:b1:r15",
+        "row:2410.13825v2-table-7:b1:r16"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:5897770e71c528abc8a817cb",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r15",
+        "row:2410.13825v2-table-7:b1:r15"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:2aa4e4bc1c2e21a275f74042",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2410.13825v2-table-7:b0:r16",
+        "row:2410.13825v2-table-7:b1:r16"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:a9834c93d433e64a0fb94857",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0b6815a636554d7f811ba2c9",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5b70fd0471a00c3d78a2d1fb",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:420613cfed1a170bf80f78c0",
+      "agreed_rows": [
+        "row:2410.13825v2-table-10:b0:r1",
+        "row:2410.13825v2-table-10:b0:r7",
+        "row:2410.13825v2-table-11:b0:r1",
+        "row:2410.13825v2-table-11:b0:r7",
+        "row:2410.13825v2-table-12:b0:r1",
+        "row:2410.13825v2-table-12:b0:r7",
+        "row:2410.13825v2-table-12:b1:r1",
+        "row:2410.13825v2-table-12:b1:r7",
+        "row:2410.13825v2-table-16:b0:r1",
+        "row:2410.13825v2-table-16:b1:r1",
+        "row:2410.13825v2-table-2:b0:r1",
+        "row:2410.13825v2-table-2:b1:r1",
+        "row:2410.13825v2-table-3:b0:r1",
+        "row:2410.13825v2-table-3:b1:r1",
+        "row:2410.13825v2-table-4:b0:r1",
+        "row:2410.13825v2-table-4:b1:r1",
+        "row:2410.13825v2-table-9:b0:r1",
+        "row:2410.13825v2-table-9:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5f9f032153cef80d6c8680bb",
+      "agreed_rows": [
+        "row:2410.13825v2-table-10:b0:r2",
+        "row:2410.13825v2-table-10:b0:r8",
+        "row:2410.13825v2-table-11:b0:r2",
+        "row:2410.13825v2-table-11:b0:r8",
+        "row:2410.13825v2-table-12:b0:r2",
+        "row:2410.13825v2-table-12:b0:r8",
+        "row:2410.13825v2-table-12:b1:r2",
+        "row:2410.13825v2-table-12:b1:r8",
+        "row:2410.13825v2-table-16:b0:r2",
+        "row:2410.13825v2-table-16:b1:r2",
+        "row:2410.13825v2-table-2:b0:r2",
+        "row:2410.13825v2-table-2:b1:r2",
+        "row:2410.13825v2-table-3:b0:r2",
+        "row:2410.13825v2-table-3:b1:r2",
+        "row:2410.13825v2-table-4:b0:r2",
+        "row:2410.13825v2-table-4:b1:r2",
+        "row:2410.13825v2-table-9:b0:r2",
+        "row:2410.13825v2-table-9:b0:r8"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0b18c050ce0dcfafa11673a6",
+      "agreed_rows": [
+        "row:2410.13825v2-table-10:b0:r3",
+        "row:2410.13825v2-table-10:b0:r9",
+        "row:2410.13825v2-table-11:b0:r3",
+        "row:2410.13825v2-table-11:b0:r9",
+        "row:2410.13825v2-table-12:b0:r3",
+        "row:2410.13825v2-table-12:b0:r9",
+        "row:2410.13825v2-table-12:b1:r3",
+        "row:2410.13825v2-table-12:b1:r9",
+        "row:2410.13825v2-table-16:b0:r3",
+        "row:2410.13825v2-table-16:b1:r3",
+        "row:2410.13825v2-table-2:b0:r3",
+        "row:2410.13825v2-table-2:b1:r3",
+        "row:2410.13825v2-table-3:b0:r3",
+        "row:2410.13825v2-table-3:b1:r3",
+        "row:2410.13825v2-table-4:b0:r3",
+        "row:2410.13825v2-table-4:b1:r3",
+        "row:2410.13825v2-table-9:b0:r3",
+        "row:2410.13825v2-table-9:b0:r9"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:02a74d676d611da55a0d2554",
+      "agreed_rows": [
+        "row:2410.13825v2-table-10:b0:r10",
+        "row:2410.13825v2-table-10:b0:r4",
+        "row:2410.13825v2-table-11:b0:r10",
+        "row:2410.13825v2-table-11:b0:r4",
+        "row:2410.13825v2-table-12:b0:r10",
+        "row:2410.13825v2-table-12:b0:r4",
+        "row:2410.13825v2-table-12:b1:r10",
+        "row:2410.13825v2-table-12:b1:r4",
+        "row:2410.13825v2-table-16:b0:r4",
+        "row:2410.13825v2-table-16:b1:r4",
+        "row:2410.13825v2-table-2:b0:r4",
+        "row:2410.13825v2-table-2:b1:r4",
+        "row:2410.13825v2-table-3:b0:r4",
+        "row:2410.13825v2-table-3:b1:r4",
+        "row:2410.13825v2-table-4:b0:r4",
+        "row:2410.13825v2-table-4:b1:r4",
+        "row:2410.13825v2-table-9:b0:r10",
+        "row:2410.13825v2-table-9:b0:r4"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:d8916b43472bfbb9e75cfe28",
+      "agreed_rows": [
+        "row:2410.13825v2-table-0:b0:r7",
+        "row:2410.13825v2-table-0:b1:r7",
+        "row:2410.13825v2-table-10:b0:r11",
+        "row:2410.13825v2-table-10:b0:r5",
+        "row:2410.13825v2-table-11:b0:r11",
+        "row:2410.13825v2-table-11:b0:r5",
+        "row:2410.13825v2-table-12:b0:r11",
+        "row:2410.13825v2-table-12:b0:r5",
+        "row:2410.13825v2-table-12:b1:r11",
+        "row:2410.13825v2-table-12:b1:r5",
+        "row:2410.13825v2-table-13:b0:r0",
+        "row:2410.13825v2-table-13:b1:r0",
+        "row:2410.13825v2-table-14:b0:r0",
+        "row:2410.13825v2-table-14:b1:r0",
+        "row:2410.13825v2-table-15:b0:r0",
+        "row:2410.13825v2-table-15:b1:r0",
+        "row:2410.13825v2-table-16:b0:r5",
+        "row:2410.13825v2-table-16:b1:r5",
+        "row:2410.13825v2-table-1:b0:r4",
+        "row:2410.13825v2-table-2:b0:r5",
+        "row:2410.13825v2-table-2:b1:r5",
+        "row:2410.13825v2-table-3:b0:r5",
+        "row:2410.13825v2-table-3:b1:r5",
+        "row:2410.13825v2-table-4:b0:r5",
+        "row:2410.13825v2-table-4:b1:r5",
+        "row:2410.13825v2-table-9:b0:r11",
+        "row:2410.13825v2-table-9:b0:r5"
+      ],
+      "disputed_rows": [
+        "row:2410.13825v2-table-5:b0:r0",
+        "row:2410.13825v2-table-5:b1:r0"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:12ab98e1f409bf043ad9dcb2",
+      "agreed_rows": [
+        "row:2410.13825v2-table-0:b0:r7",
+        "row:2410.13825v2-table-0:b1:r7",
+        "row:2410.13825v2-table-10:b0:r11",
+        "row:2410.13825v2-table-10:b0:r5",
+        "row:2410.13825v2-table-11:b0:r11",
+        "row:2410.13825v2-table-11:b0:r5",
+        "row:2410.13825v2-table-12:b0:r11",
+        "row:2410.13825v2-table-12:b0:r5",
+        "row:2410.13825v2-table-12:b1:r11",
+        "row:2410.13825v2-table-12:b1:r5",
+        "row:2410.13825v2-table-13:b0:r0",
+        "row:2410.13825v2-table-13:b1:r0",
+        "row:2410.13825v2-table-14:b0:r0",
+        "row:2410.13825v2-table-14:b1:r0",
+        "row:2410.13825v2-table-15:b0:r0",
+        "row:2410.13825v2-table-15:b1:r0",
+        "row:2410.13825v2-table-16:b0:r5",
+        "row:2410.13825v2-table-16:b1:r5",
+        "row:2410.13825v2-table-1:b0:r4",
+        "row:2410.13825v2-table-2:b0:r5",
+        "row:2410.13825v2-table-2:b1:r5",
+        "row:2410.13825v2-table-3:b0:r5",
+        "row:2410.13825v2-table-3:b1:r5",
+        "row:2410.13825v2-table-4:b0:r5",
+        "row:2410.13825v2-table-4:b1:r5",
+        "row:2410.13825v2-table-9:b0:r11",
+        "row:2410.13825v2-table-9:b0:r5"
+      ],
+      "disputed_rows": [
+        "row:2410.13825v2-table-5:b0:r0",
+        "row:2410.13825v2-table-5:b1:r0"
+      ]
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": true,
+    "elapsed_ms": 11574.553624726832
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": true,
+      "elapsed_ms": 17441.969875246286
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": true,
+      "elapsed_ms": 19065.50437491387
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "51de9e642d90a4829072fcdda80f0abb0aaa20f8659d9106d9bdccb0f25bb651"
+}

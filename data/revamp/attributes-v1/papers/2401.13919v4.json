@@ -1,0 +1,361 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2401.13919v4",
+  "declarations": [
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/15",
+      "subject": "WebVoyager",
+      "property": "mark interactive web elements on screenshots",
+      "relation": "present",
+      "id": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "quote": "We introduce WebVoyager (Figure 1), a multimodal web agent designed to autonomously accomplish web tasks online from start to finish, managing the entire process end-to-end without any intermediate human intervention. WebVoyager processes the user query by making observations from screenshots and textual content in interactive web elements, formulates a thought on what action to take (such as clicking, typing, or scrolling, etc.), and then executes that action on the websites. Inspired by Set-of-Mark Prompting (Yang et al., 2023a), we mark interactive web elements on screenshots (see Figure 2) to facilitate decisionmaking for WebVoyager.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/15",
+      "subject": "WebVoyager",
+      "property": "managing the entire process end-to-end without any intermediate human intervention",
+      "relation": "present",
+      "id": "attribute_declaration:9add54db1574e66ab554674c",
+      "quote": "We introduce WebVoyager (Figure 1), a multimodal web agent designed to autonomously accomplish web tasks online from start to finish, managing the entire process end-to-end without any intermediate human intervention. WebVoyager processes the user query by making observations from screenshots and textual content in interactive web elements, formulates a thought on what action to take (such as clicking, typing, or scrolling, etc.), and then executes that action on the websites. Inspired by Set-of-Mark Prompting (Yang et al., 2023a), we mark interactive web elements on screenshots (see Figure 2) to facilitate decisionmaking for WebVoyager.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/93",
+      "subject": "text-only baseline",
+      "property": "only receives the websites' accessibility tree as input",
+      "relation": "present",
+      "id": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "quote": "Experimental Details We employ GPT-4 Turbo with vision (gpt-4-vision-preview) as the backbone model of our agent, which showcases strong semantic and visual understanding capabilities equivalent to GPT-4V (OpenAI, 2023). Furthermore, we incorporate two additional backbone models, namely Claude 3 Opus (Anthropic, 2024) and GPT4o (GPT-4 Omni, OpenAI, 2024), to augment the diversity of our research. We include the GPT-4 (All Tools) for baselines, which integrates vision, web browsing, code analysis, and various plugins in one model. Additionally, we consider a text-only baseline where the agent only receives the websites' accessibility tree as input to prediction actions. We used a fixed browser window size of 1024 * 768 pixels for our environment, ensuring a consistent size for the screenshots in our observations. We set the temperature to 1 during generation and allow the agent to explore at most 15 steps.",
+      "char_span": [
+        0,
+        918
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/40",
+      "subject": "WebVoyager",
+      "property": "does not require any additional modules",
+      "relation": "absent",
+      "id": "attribute_declaration:e7221574e095fb364c29f033",
+      "quote": "Along with these new benchmarks, numerous efforts have been made to build autonomous web agents. WebGPT (Nakano et al., 2021) constructs a text-based web browsing environment and finetunes GPT-3 as a web agent. WebAgent (Gur et al., 2023) pretrains a T5 model to extract HTML snippets and leverages Flan-U-PaLM (Chowdhery et al., 2023) to generate Python code to interact with the environment. Besides fine-tuning, another line of work tries to build web agents by prompting LLMs (Yao et al., 2022b; Shinn et al., 2023; Ma et al., 2023). Multimodal web agents that integrate visual signals have also been explored, WebGUM (Furuta et al., 2023) combines T5 (Raffel et al., 2020) with a Vision Transformer (ViT) to navigate using both screenshots and HTML text. PIX2ACT (Shaw et al., 2023) instead solely relies on web screenshots as inputs to predict agent actions. Unlike previous works that only consider a single modality or simplified web environments, we build a multimodal agent that can complete tasks on real-world websites in this work. Concurrently with our work, SeeAct (Zheng et al., 2024) also leverages Large Multimodal Models (LMMs) for integrated visual understanding and actions on websites. However, the best SeeAct agent still relies on a finetuned cross-encoder model to select candidate elements for interaction. In contrast, WebVoyager does not require any additional modules.",
+      "char_span": [
+        0,
+        1397
+      ],
+      "state": false
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "row_id": "row:2401.13919v4-table-0:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "row_id": "row:2401.13919v4-table-0:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "row_id": "row:2401.13919v4-table-0:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "row_id": "row:2401.13919v4-table-0:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9add54db1574e66ab554674c",
+      "row_id": "row:2401.13919v4-table-0:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9add54db1574e66ab554674c",
+      "row_id": "row:2401.13919v4-table-0:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9add54db1574e66ab554674c",
+      "row_id": "row:2401.13919v4-table-0:b1:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9add54db1574e66ab554674c",
+      "row_id": "row:2401.13919v4-table-0:b1:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "row_id": "row:2401.13919v4-table-0:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "row_id": "row:2401.13919v4-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "row_id": "row:2401.13919v4-table-0:b1:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "row_id": "row:2401.13919v4-table-0:b1:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:e7221574e095fb364c29f033",
+      "row_id": "row:2401.13919v4-table-0:b0:r2",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:e7221574e095fb364c29f033",
+      "row_id": "row:2401.13919v4-table-0:b0:r4",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:e7221574e095fb364c29f033",
+      "row_id": "row:2401.13919v4-table-0:b1:r2",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:e7221574e095fb364c29f033",
+      "row_id": "row:2401.13919v4-table-0:b1:r4",
+      "state": false
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/50",
+      "subject": "WebVoyager",
+      "property": "context clipping to remove outdated web page information and only keep the three most recent observations",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/52",
+      "subject": "WebVoyager",
+      "property": "overlay bounding boxes of the interactive elements on the websites",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/52",
+      "subject": "WebVoyager",
+      "property": "do not need any object detection module",
+      "relation": "absent",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/53",
+      "subject": "WebVoyager",
+      "property": "disabled multiple tabs",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/54",
+      "subject": "WebVoyager",
+      "property": "incorporated the error messages in the prompt and asked the model to regenerate the response",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Click",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Input",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Scroll",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Wait",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Back",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Jump to Search Engine",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/56",
+      "subject": "WebVoyager",
+      "property": "Answer",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/188",
+      "subject": "WebVoyager",
+      "property": "haven't supported all possible actions in our environment",
+      "relation": "absent",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/188",
+      "subject": "WebVoyager",
+      "property": "doesn't support all file formats, especially videos",
+      "relation": "absent",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/191",
+      "subject": "WebVoyager",
+      "property": "restrict our web agent to perform only non-login tasks",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/251",
+      "subject": "WebVoyager",
+      "property": "automatically parse its content using the OpenAI Assistant API",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/252",
+      "subject": "WebVoyager",
+      "property": "an automatic ENTER key press follows the input completion",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/257",
+      "subject": "WebVoyager",
+      "property": "consider the forward action unnecessary",
+      "relation": "absent",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/258",
+      "subject": "WebVoyager",
+      "property": "adopt Google Search",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2401.13919v4:paragraph:#/texts/44",
+      "subject": "WebVoyager",
+      "property": "do not host any websites locally",
+      "relation": "absent",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:64b7d44b6d4c3f3e824d095d",
+      "agreed_rows": [
+        "row:2401.13919v4-table-0:b0:r2",
+        "row:2401.13919v4-table-0:b0:r4",
+        "row:2401.13919v4-table-0:b1:r2",
+        "row:2401.13919v4-table-0:b1:r4"
+      ],
+      "disputed_rows": [
+        "row:2401.13919v4-table-0:b0:r5",
+        "row:2401.13919v4-table-0:b0:r6",
+        "row:2401.13919v4-table-0:b1:r5",
+        "row:2401.13919v4-table-0:b1:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:9add54db1574e66ab554674c",
+      "agreed_rows": [
+        "row:2401.13919v4-table-0:b0:r2",
+        "row:2401.13919v4-table-0:b0:r4",
+        "row:2401.13919v4-table-0:b1:r2",
+        "row:2401.13919v4-table-0:b1:r4"
+      ],
+      "disputed_rows": [
+        "row:2401.13919v4-table-0:b0:r5",
+        "row:2401.13919v4-table-0:b0:r6",
+        "row:2401.13919v4-table-0:b1:r5",
+        "row:2401.13919v4-table-0:b1:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:e357f2e5f8608208c9dfba79",
+      "agreed_rows": [
+        "row:2401.13919v4-table-0:b0:r1",
+        "row:2401.13919v4-table-0:b0:r3",
+        "row:2401.13919v4-table-0:b1:r1",
+        "row:2401.13919v4-table-0:b1:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e7221574e095fb364c29f033",
+      "agreed_rows": [
+        "row:2401.13919v4-table-0:b0:r2",
+        "row:2401.13919v4-table-0:b0:r4",
+        "row:2401.13919v4-table-0:b1:r2",
+        "row:2401.13919v4-table-0:b1:r4"
+      ],
+      "disputed_rows": [
+        "row:2401.13919v4-table-0:b0:r5",
+        "row:2401.13919v4-table-0:b0:r6",
+        "row:2401.13919v4-table-0:b1:r5",
+        "row:2401.13919v4-table-0:b1:r6"
+      ]
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 8062.5772923231125
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4046.5202922932804
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 3202.315416187048
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "b88476afffb62904d496bb34a88b0c978bb46c57f2b7b42e321ccac1623de9c5"
+}

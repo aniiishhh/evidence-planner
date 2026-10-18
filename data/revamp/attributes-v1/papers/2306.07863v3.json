@@ -1,0 +1,694 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2306.07863v3",
+  "declarations": [
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/109",
+      "subject": "trajectory-as-exemplar (TaE) prompting",
+      "property": "utilizing complete trajectories to prompt the LLM for action generation",
+      "relation": "introduced",
+      "id": "attribute_declaration:708f489b821cfed46f721fab",
+      "quote": "To address this challenge, we introduce trajectory-as-exemplar (TaE) prompting, utilizing complete trajectories to prompt the LLM for action generation, formatted as \u27e8task, observation, action, . . . , observation, action\u27e9. The first step of TaE prompting is to feed the LLMwith successful trajectories. Subsequently, the LLM is prompted with the current trajectory (the task description and previous clean observations and actions) to produce the next action. Take Fig. 2 as an example, where the agent is asked to delete an item using the terminal. We pass a few successful trajectories to the LLM to illustrate how the problem is solved, followed by the current task description \"Delete a file ending with the extension .gif\" and the clean observation representing \"the terminal is empty\". We then execute the action returned by the LLM (agent.type(ls), agent.press(enter)) and construct the next prompt by appending the action and the next clean observation to the prompt. This process iterates until the agent completes the task or reaches the maximum number of steps. Similarly, in Mind2Web, we iteratively append states filtered by the element-ranking model and target actions to the prompt since it is a static dataset. This straightforward prompting scheme enhances the decision-making ability of the LLM for several reasons. First, the consistent format of interleaved observations and actions is well-suited for grounding actions, which allows conveniently parsing actions and setting stop tokens for LLM responses. Also, it provides more information for decision-making. More importantly, it implicitly prompts the LLM to generate temporally abstracted actions and query new states only when necessary. Temporal abstraction also results in lower cost and latency. Compared to human-crafted plans and MCQs, TaE exemplars can also be directly converted from human demonstrations. Therefore, TaE prompting improves the action accuracy in long-horizon tasks.",
+      "char_span": [
+        0,
+        1966
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/109",
+      "subject": "TaE prompting",
+      "property": "implicitly prompts the LLM to generate temporally abstracted actions and query new states only when necessary",
+      "relation": "present",
+      "id": "attribute_declaration:7d06c10d6c982139c147dd21",
+      "quote": "To address this challenge, we introduce trajectory-as-exemplar (TaE) prompting, utilizing complete trajectories to prompt the LLM for action generation, formatted as \u27e8task, observation, action, . . . , observation, action\u27e9. The first step of TaE prompting is to feed the LLMwith successful trajectories. Subsequently, the LLM is prompted with the current trajectory (the task description and previous clean observations and actions) to produce the next action. Take Fig. 2 as an example, where the agent is asked to delete an item using the terminal. We pass a few successful trajectories to the LLM to illustrate how the problem is solved, followed by the current task description \"Delete a file ending with the extension .gif\" and the clean observation representing \"the terminal is empty\". We then execute the action returned by the LLM (agent.type(ls), agent.press(enter)) and construct the next prompt by appending the action and the next clean observation to the prompt. This process iterates until the agent completes the task or reaches the maximum number of steps. Similarly, in Mind2Web, we iteratively append states filtered by the element-ranking model and target actions to the prompt since it is a static dataset. This straightforward prompting scheme enhances the decision-making ability of the LLM for several reasons. First, the consistent format of interleaved observations and actions is well-suited for grounding actions, which allows conveniently parsing actions and setting stop tokens for LLM responses. Also, it provides more information for decision-making. More importantly, it implicitly prompts the LLM to generate temporally abstracted actions and query new states only when necessary. Temporal abstraction also results in lower cost and latency. Compared to human-crafted plans and MCQs, TaE exemplars can also be directly converted from human demonstrations. Therefore, TaE prompting improves the action accuracy in long-horizon tasks.",
+      "char_span": [
+        0,
+        1966
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/112",
+      "subject": "SYNAPSE",
+      "property": "introduces exemplar memory D = (K, V )",
+      "relation": "introduced",
+      "id": "attribute_declaration:4ff757540d627ae15c2f4ef4",
+      "quote": "To exploit task similarity and enable generalization, SYNAPSE introduces exemplar memory D = (K, V ), where K is a fixed-sized array of embedding vectors of task metadata and V is the corresponding state abstraction prompts and exemplary trajectories. This memory is constructed by encoding all the metadata using an embedding model and storing their corresponding exemplars in a vector database. As illustrated in Fig. 1, for a given task, SYNAPSE first encodes the task metadata and performs similarity search in the vector database, which retrieves relevant trajectories as fewshot exemplars. Formally, the retrieval process can be denoted as arg top-nd\u2208D sim(q, d) where q is the query metadata and sim is the Euclidean distance in the embedding space. In MiniWoB++, the metadata consists of the task description concatenated with the initial state from five random seeds of the selected 48 tasks. We retrieve the top three exemplars from memory and use the most common one to retrieve its exemplars, for there is a clear task division. For example, if the retrieved exemplars belong to enter-date, enter-date, and click-button, we retrieve all exemplars of enter-date. In Mind2Web, we encode the website name, domain, and task description as metadata for trajectories in the training set, and retrieve the corresponding exemplars of matched metadata for few-shot learning. Using the exemplar memory, SYNAPSE can automatically determine which exemplars to prompt, which lays the foundation for a general-purpose and adaptive computer agent.",
+      "char_span": [
+        0,
+        1544
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/112",
+      "subject": "SYNAPSE",
+      "property": "performs similarity search in the vector database, which retrieves relevant trajectories as fewshot exemplars",
+      "relation": "present",
+      "id": "attribute_declaration:60f508ae05899f674f62102c",
+      "quote": "To exploit task similarity and enable generalization, SYNAPSE introduces exemplar memory D = (K, V ), where K is a fixed-sized array of embedding vectors of task metadata and V is the corresponding state abstraction prompts and exemplary trajectories. This memory is constructed by encoding all the metadata using an embedding model and storing their corresponding exemplars in a vector database. As illustrated in Fig. 1, for a given task, SYNAPSE first encodes the task metadata and performs similarity search in the vector database, which retrieves relevant trajectories as fewshot exemplars. Formally, the retrieval process can be denoted as arg top-nd\u2208D sim(q, d) where q is the query metadata and sim is the Euclidean distance in the embedding space. In MiniWoB++, the metadata consists of the task description concatenated with the initial state from five random seeds of the selected 48 tasks. We retrieve the top three exemplars from memory and use the most common one to retrieve its exemplars, for there is a clear task division. For example, if the retrieved exemplars belong to enter-date, enter-date, and click-button, we retrieve all exemplars of enter-date. In Mind2Web, we encode the website name, domain, and task description as metadata for trajectories in the training set, and retrieve the corresponding exemplars of matched metadata for few-shot learning. Using the exemplar memory, SYNAPSE can automatically determine which exemplars to prompt, which lays the foundation for a general-purpose and adaptive computer agent.",
+      "char_span": [
+        0,
+        1544
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/248",
+      "subject": "MindAct",
+      "property": "leverages an element-ranking model to filter the top-50 relevant elements as the clean observation",
+      "relation": "present",
+      "id": "attribute_declaration:452c30cfa58dfab8e0c1080f",
+      "quote": "We also validate the effectiveness of the state abstraction principle, TaE prompting, and exemplar memory in the Mind2Web experiments. The current SOTA agent in this benchmark, MindAct, leverages an element-ranking model to filter the top-50 relevant elements as the clean observation. It uses MCQ to recursively query the LLM to select an action from five candidates until one action is chosen or all options are incorrect. Although MCQ-formatted exemplars outperform direct generation, MindAct often struggles to choose the correct element (Deng et al., 2023). In contrast, in our experiments, both SYNAPSE and its variants use direct generation, a more straightforward prompting scheme. As shown in Tab. 1, we incrementally equip direct generation with state abstraction, trajectory prompting, and exemplar memory, which achieves improvements of 32%, 50%, and 56% in average Step SR across three levels of generalization based on GPT-3.5, respectively. SYNAPSE also achieves 2.5\u00d7 Step SR compared to MindAct on average based on CodeLlama-7B.",
+      "char_span": [
+        0,
+        1044
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/248",
+      "subject": "MindAct",
+      "property": "uses MCQ to recursively query the LLM to select an action from five candidates",
+      "relation": "present",
+      "id": "attribute_declaration:c7d3dc6062c1486db9e6e7ef",
+      "quote": "We also validate the effectiveness of the state abstraction principle, TaE prompting, and exemplar memory in the Mind2Web experiments. The current SOTA agent in this benchmark, MindAct, leverages an element-ranking model to filter the top-50 relevant elements as the clean observation. It uses MCQ to recursively query the LLM to select an action from five candidates until one action is chosen or all options are incorrect. Although MCQ-formatted exemplars outperform direct generation, MindAct often struggles to choose the correct element (Deng et al., 2023). In contrast, in our experiments, both SYNAPSE and its variants use direct generation, a more straightforward prompting scheme. As shown in Tab. 1, we incrementally equip direct generation with state abstraction, trajectory prompting, and exemplar memory, which achieves improvements of 32%, 50%, and 56% in average Step SR across three levels of generalization based on GPT-3.5, respectively. SYNAPSE also achieves 2.5\u00d7 Step SR compared to MindAct on average based on CodeLlama-7B.",
+      "char_span": [
+        0,
+        1044
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/249",
+      "subject": "SYNAPSE w/ state abstraction",
+      "property": "simply use direct generation with fewer top-ranked elements in clean observations",
+      "relation": "present",
+      "id": "attribute_declaration:af5c2781544e9a9e3ea1a756",
+      "quote": "Table 1: Mind2Web results and ablations with CodeLlama-7B (top) and GPT-3.5 (bottom). We gradually add state abstraction, TaE prompting, and memory to demonstrate the effectiveness of each component. In SYNAPSE w/ state abstraction, we simply use direct generation with fewer top-ranked elements in clean observations, outperforming the MCQ-formatted prompting used in MindAct. SYNAPSE w/ state abstraction + TaE further shows the benefits of using trajectories as exemplars. In both these variants, we use static few-shot exemplars. Finally, we encode the training set as memory and retrieve exemplars via similarity search, which further improves performance.",
+      "char_span": [
+        0,
+        661
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/249",
+      "subject": "SYNAPSE w/ state abstraction + TaE",
+      "property": "use static few-shot exemplars",
+      "relation": "present",
+      "id": "attribute_declaration:79c3ddaf668c5274f87236a7",
+      "quote": "Table 1: Mind2Web results and ablations with CodeLlama-7B (top) and GPT-3.5 (bottom). We gradually add state abstraction, TaE prompting, and memory to demonstrate the effectiveness of each component. In SYNAPSE w/ state abstraction, we simply use direct generation with fewer top-ranked elements in clean observations, outperforming the MCQ-formatted prompting used in MindAct. SYNAPSE w/ state abstraction + TaE further shows the benefits of using trajectories as exemplars. In both these variants, we use static few-shot exemplars. Finally, we encode the training set as memory and retrieve exemplars via similarity search, which further improves performance.",
+      "char_span": [
+        0,
+        661
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/252",
+      "subject": "SYNAPSE",
+      "property": "state abstraction",
+      "relation": "present",
+      "id": "attribute_declaration:60f2ecf6c11508eb04caead9",
+      "quote": "Ablating State Abstraction. In Fig. 5, we illustrate the consistent performance improvement achieved by state abstraction in MiniWoB++. Due to the limited context, LLMs without state abstraction struggle to solve tasks with complex states, e.g., book-flight, while SYNAPSE effectively overcomes this. This technique also improves performance on tasks with ambiguous descriptions, such as emailinbox-nl-turk, increasing the success rate from 52% to 100%. In Mind2Web, direct generation with the top five elements improves the success rate by 32% compared to MCQ with the top-50 elements (Tab. 1), although reducing k leads to a drop in recall from 86% to 53%. These results emphasize the effectiveness of state abstraction in helping LLMs generate actions under complex states and vague task descriptions.",
+      "char_span": [
+        0,
+        804
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/281",
+      "subject": "TaE prompting",
+      "property": "comprehensive history and temporal action abstraction",
+      "relation": "introduced",
+      "id": "attribute_declaration:1ed9283fb90533c9204cc798",
+      "quote": "Ablating Trajectory-as-Exemplar Prompting. TaE prompting significantly benefits LLMs in tasks with long horizons and repeated actions such as guess-number, use-spinner, and useautocomplete, which are particularly challenging for SOTA ICL methods. For example, RCI has success rates of 20%, 88%, and 58% for these tasks. In contrast, SYNAPSE solves themwith success rates of 100%, 100%, and 98%. This improvement is attributed to the comprehensive history and temporal action abstraction introduced by TaE prompting. In Mind2Web, TaE prompting further improves the average step success rate by 19% compared to SYNAPSE with state abstraction only. It also outperforms MindAct by 50% across three levels of generalization, as shown in Tab. 1.",
+      "char_span": [
+        0,
+        739
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/282",
+      "subject": "SYNAPSE's memory",
+      "property": "can automatically find relevant exemplars for the task at hand",
+      "relation": "present",
+      "id": "attribute_declaration:9ba42e5c1b02a96910d968f2",
+      "quote": "Exemplar Memory Enables Generalization. Exemplar memory is crucial for generalization, especially for similar computer control tasks. Rather than previous methods that rely on task-specific exemplars, SYNAPSE's memory can automatically find relevant exemplars for the task at hand. It enables the agent to identify and utilize exemplars to generalize from email-inbox-nl-turk to related tasks such as email-inbox-forward-nl-turk and email-inbox. It also adapts to different layouts, e.g., from",
+      "char_span": [
+        0,
+        493
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/286",
+      "subject": "SYNAPSE",
+      "property": "state abstraction, which converts raw states to clean observations",
+      "relation": "present",
+      "id": "attribute_declaration:ccc9607d1352207168c73f29",
+      "quote": "In this paper, we introduce SYNAPSE, a computer agent with a prompting technique that is broadly applicable to any decision-making task. SYNAPSE addresses three main challenges faced by current computer agents: the limited context length, the unexplored exemplar structure, and task-specific exemplars. It has three key components: i) state abstraction, which converts raw states to clean observations, reducing the tokens of each state to allow for more few-shot exemplars, ii) trajectory-asexemplar prompting, which prompts the LLM with trajectory-level exemplars to improve multi-step decision-making, and iii) exemplar memory, which stores and retrieves exemplars to enable generalization. Our method outperforms existing methods on 64 tasks in the MiniWoB++ benchmark with a 99.2% average success rate without self-correction. It is particularly noteworthy that our method successfully solves the challenging book-flight task in MiniWoB++. SYNAPSE also achieves a 56% relative improvement over SOTA ICL methods in Mind2Web, a real-world website benchmark, at three levels of generalization (cross-task, cross-website, and cross-domain).",
+      "char_span": [
+        0,
+        1141
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/286",
+      "subject": "SYNAPSE",
+      "property": "trajectory-asexemplar prompting, which prompts the LLM with trajectory-level exemplars",
+      "relation": "present",
+      "id": "attribute_declaration:a48f7cf7d6f97e17404f87ff",
+      "quote": "In this paper, we introduce SYNAPSE, a computer agent with a prompting technique that is broadly applicable to any decision-making task. SYNAPSE addresses three main challenges faced by current computer agents: the limited context length, the unexplored exemplar structure, and task-specific exemplars. It has three key components: i) state abstraction, which converts raw states to clean observations, reducing the tokens of each state to allow for more few-shot exemplars, ii) trajectory-asexemplar prompting, which prompts the LLM with trajectory-level exemplars to improve multi-step decision-making, and iii) exemplar memory, which stores and retrieves exemplars to enable generalization. Our method outperforms existing methods on 64 tasks in the MiniWoB++ benchmark with a 99.2% average success rate without self-correction. It is particularly noteworthy that our method successfully solves the challenging book-flight task in MiniWoB++. SYNAPSE also achieves a 56% relative improvement over SOTA ICL methods in Mind2Web, a real-world website benchmark, at three levels of generalization (cross-task, cross-website, and cross-domain).",
+      "char_span": [
+        0,
+        1141
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/286",
+      "subject": "SYNAPSE",
+      "property": "exemplar memory, which stores and retrieves exemplars to enable generalization",
+      "relation": "present",
+      "id": "attribute_declaration:f82eae0ac92d124bfed3e43a",
+      "quote": "In this paper, we introduce SYNAPSE, a computer agent with a prompting technique that is broadly applicable to any decision-making task. SYNAPSE addresses three main challenges faced by current computer agents: the limited context length, the unexplored exemplar structure, and task-specific exemplars. It has three key components: i) state abstraction, which converts raw states to clean observations, reducing the tokens of each state to allow for more few-shot exemplars, ii) trajectory-asexemplar prompting, which prompts the LLM with trajectory-level exemplars to improve multi-step decision-making, and iii) exemplar memory, which stores and retrieves exemplars to enable generalization. Our method outperforms existing methods on 64 tasks in the MiniWoB++ benchmark with a 99.2% average success rate without self-correction. It is particularly noteworthy that our method successfully solves the challenging book-flight task in MiniWoB++. SYNAPSE also achieves a 56% relative improvement over SOTA ICL methods in Mind2Web, a real-world website benchmark, at three levels of generalization (cross-task, cross-website, and cross-domain).",
+      "char_span": [
+        0,
+        1141
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/54",
+      "subject": "SYNAPSE",
+      "property": "state abstraction, which extracts task-relevant observations from raw states",
+      "relation": "present",
+      "id": "attribute_declaration:11747c7c47fccf54bad57223",
+      "quote": "To address these challenges, we present SYNAPSE, an LLM-powered computer agent featuring a novel prompting scheme and a memory mechanism. As illustrated in Fig. 1, SYNAPSE has three core components: i) state abstraction, which extracts task-relevant observations from raw states to reduce the token length per trajectory, ii) trajectory-as-exemplar (TaE) prompting, which utilizes full successful trajectories as few-shot exemplars to prompt the LLM for enhanced multi-step decisionmaking, and iii) exemplar memory, which stores successful trajectories and retrieves relevant ones via similarity search for generalization to novel tasks.",
+      "char_span": [
+        0,
+        637
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/54",
+      "subject": "SYNAPSE",
+      "property": "trajectory-as-exemplar (TaE) prompting, which utilizes full successful trajectories as few-shot exemplars",
+      "relation": "present",
+      "id": "attribute_declaration:545abaeae1479fe48844e1bc",
+      "quote": "To address these challenges, we present SYNAPSE, an LLM-powered computer agent featuring a novel prompting scheme and a memory mechanism. As illustrated in Fig. 1, SYNAPSE has three core components: i) state abstraction, which extracts task-relevant observations from raw states to reduce the token length per trajectory, ii) trajectory-as-exemplar (TaE) prompting, which utilizes full successful trajectories as few-shot exemplars to prompt the LLM for enhanced multi-step decisionmaking, and iii) exemplar memory, which stores successful trajectories and retrieves relevant ones via similarity search for generalization to novel tasks.",
+      "char_span": [
+        0,
+        637
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/54",
+      "subject": "SYNAPSE",
+      "property": "exemplar memory, which stores successful trajectories and retrieves relevant ones via similarity search",
+      "relation": "present",
+      "id": "attribute_declaration:01e106589320ce992b0d56e4",
+      "quote": "To address these challenges, we present SYNAPSE, an LLM-powered computer agent featuring a novel prompting scheme and a memory mechanism. As illustrated in Fig. 1, SYNAPSE has three core components: i) state abstraction, which extracts task-relevant observations from raw states to reduce the token length per trajectory, ii) trajectory-as-exemplar (TaE) prompting, which utilizes full successful trajectories as few-shot exemplars to prompt the LLM for enhanced multi-step decisionmaking, and iii) exemplar memory, which stores successful trajectories and retrieves relevant ones via similarity search for generalization to novel tasks.",
+      "char_span": [
+        0,
+        637
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/69",
+      "subject": "SYNAPSE",
+      "property": "propose few-shot state abstraction prompts in both explicit and implicit forms",
+      "relation": "introduced",
+      "id": "attribute_declaration:6368d53934d627f11ebd64c3",
+      "quote": "To reduce the length of each state, SYNAPSE takes advantage of the few-shot learning ability of LLMs to extract task-relevant information from raw states and form clean observations for subsequent action generation, as shown in Fig. 1. Specifically, we propose few-shot state abstraction prompts in both explicit and implicit forms. For scenarios where the context can handle multiple states, such as email-inbox in MiniWoB++, we apply explicit abstraction through state-observation pairs, denoted as \u27e8state, observation\u27e9. In this case, the LLM is prompted with these pairs as fewshot exemplars, followed by the current raw state, to generate the clean observation. Alternatively, in scenarios with complex states where explicit abstraction is not applicable, such as book-flight in MiniWoB++, we adopt implicit abstraction by pairing task descriptions and state-parsing code, denoted as \u27e8task, code\u27e9. We feed these pairs as few-shot exemplars to the LLM, along with the current task, to produce the code. This code takes the task and the raw state as parameters and returns the clean observation. If the code execution raises an error, we ask the LLM to perform zero-shot state abstraction. Within Mind2Web, we further demonstrate that the state abstraction principle can aid in effectively utilizing existing state abstraction tools. Specifically, Mind2Web has a pretrained element-ranking model that ranks and filters HTML elements to obtain a clean observation comprising the top-k elements. As a simplified implementation of state abstraction, we set k to 3 and 5 for the previous and current observations, respectively. In comparison, the SOTA method set k to 50. Although this reduces the recall from 86% to 53%, i.e., only 53% of the clean observations contain the target element, it achieves a higher step success rate (Sec. 4.4). State abstraction shrinks long-winded raw states into concise and shorter ones, enabling trajectory-as-exemplar prompting (Sec. 3.3), which is impossible for previous methods due to context limits.",
+      "char_span": [
+        0,
+        2037
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/69",
+      "subject": "SYNAPSE",
+      "property": "apply explicit abstraction through state-observation pairs",
+      "relation": "present",
+      "id": "attribute_declaration:d89068bb6d0dc14c4ada38d9",
+      "quote": "To reduce the length of each state, SYNAPSE takes advantage of the few-shot learning ability of LLMs to extract task-relevant information from raw states and form clean observations for subsequent action generation, as shown in Fig. 1. Specifically, we propose few-shot state abstraction prompts in both explicit and implicit forms. For scenarios where the context can handle multiple states, such as email-inbox in MiniWoB++, we apply explicit abstraction through state-observation pairs, denoted as \u27e8state, observation\u27e9. In this case, the LLM is prompted with these pairs as fewshot exemplars, followed by the current raw state, to generate the clean observation. Alternatively, in scenarios with complex states where explicit abstraction is not applicable, such as book-flight in MiniWoB++, we adopt implicit abstraction by pairing task descriptions and state-parsing code, denoted as \u27e8task, code\u27e9. We feed these pairs as few-shot exemplars to the LLM, along with the current task, to produce the code. This code takes the task and the raw state as parameters and returns the clean observation. If the code execution raises an error, we ask the LLM to perform zero-shot state abstraction. Within Mind2Web, we further demonstrate that the state abstraction principle can aid in effectively utilizing existing state abstraction tools. Specifically, Mind2Web has a pretrained element-ranking model that ranks and filters HTML elements to obtain a clean observation comprising the top-k elements. As a simplified implementation of state abstraction, we set k to 3 and 5 for the previous and current observations, respectively. In comparison, the SOTA method set k to 50. Although this reduces the recall from 86% to 53%, i.e., only 53% of the clean observations contain the target element, it achieves a higher step success rate (Sec. 4.4). State abstraction shrinks long-winded raw states into concise and shorter ones, enabling trajectory-as-exemplar prompting (Sec. 3.3), which is impossible for previous methods due to context limits.",
+      "char_span": [
+        0,
+        2037
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/69",
+      "subject": "SYNAPSE",
+      "property": "adopt implicit abstraction by pairing task descriptions and state-parsing code",
+      "relation": "present",
+      "id": "attribute_declaration:6ee05e34ac21d140063be94c",
+      "quote": "To reduce the length of each state, SYNAPSE takes advantage of the few-shot learning ability of LLMs to extract task-relevant information from raw states and form clean observations for subsequent action generation, as shown in Fig. 1. Specifically, we propose few-shot state abstraction prompts in both explicit and implicit forms. For scenarios where the context can handle multiple states, such as email-inbox in MiniWoB++, we apply explicit abstraction through state-observation pairs, denoted as \u27e8state, observation\u27e9. In this case, the LLM is prompted with these pairs as fewshot exemplars, followed by the current raw state, to generate the clean observation. Alternatively, in scenarios with complex states where explicit abstraction is not applicable, such as book-flight in MiniWoB++, we adopt implicit abstraction by pairing task descriptions and state-parsing code, denoted as \u27e8task, code\u27e9. We feed these pairs as few-shot exemplars to the LLM, along with the current task, to produce the code. This code takes the task and the raw state as parameters and returns the clean observation. If the code execution raises an error, we ask the LLM to perform zero-shot state abstraction. Within Mind2Web, we further demonstrate that the state abstraction principle can aid in effectively utilizing existing state abstraction tools. Specifically, Mind2Web has a pretrained element-ranking model that ranks and filters HTML elements to obtain a clean observation comprising the top-k elements. As a simplified implementation of state abstraction, we set k to 3 and 5 for the previous and current observations, respectively. In comparison, the SOTA method set k to 50. Although this reduces the recall from 86% to 53%, i.e., only 53% of the clean observations contain the target element, it achieves a higher step success rate (Sec. 4.4). State abstraction shrinks long-winded raw states into concise and shorter ones, enabling trajectory-as-exemplar prompting (Sec. 3.3), which is impossible for previous methods due to context limits.",
+      "char_span": [
+        0,
+        2037
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/64",
+      "subject": "SYNAPSE",
+      "property": "retrieves relevant few-shot exemplars frommemory by similarity search over the embedding space of task metadata",
+      "relation": "present",
+      "id": "attribute_declaration:f9b02340497f83a1bcd1964c",
+      "quote": "As illustrated in Fig. 1, SYNAPSE consists of three main components: state abstraction, trajectoryas-exemplar prompting, and exemplar memory. Here is the general pipeline of SYNAPSE: when a task occurs, SYNAPSE first retrieves relevant few-shot exemplars frommemory by similarity search over the embedding space of task metadata, e.g., task descriptions and initial states. At each step, SYNAPSE first prompts the LLM to convert raw states into clean, task-relevant observations. Exemplary trajectories and the current trajectory (a task description and a sequence of observation-action pairs) are subsequently fed into the LLM to generate the next action.",
+      "char_span": [
+        0,
+        656
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/64",
+      "subject": "SYNAPSE",
+      "property": "prompts the LLM to convert raw states into clean, task-relevant observations",
+      "relation": "present",
+      "id": "attribute_declaration:281c54c852aae24075c16507",
+      "quote": "As illustrated in Fig. 1, SYNAPSE consists of three main components: state abstraction, trajectoryas-exemplar prompting, and exemplar memory. Here is the general pipeline of SYNAPSE: when a task occurs, SYNAPSE first retrieves relevant few-shot exemplars frommemory by similarity search over the embedding space of task metadata, e.g., task descriptions and initial states. At each step, SYNAPSE first prompts the LLM to convert raw states into clean, task-relevant observations. Exemplary trajectories and the current trajectory (a task description and a sequence of observation-action pairs) are subsequently fed into the LLM to generate the next action.",
+      "char_span": [
+        0,
+        656
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/59",
+      "subject": "SYNAPSE",
+      "property": "proposes trajectory-as-exemplar prompting for directly grounding these actions",
+      "relation": "introduced",
+      "id": "attribute_declaration:4c00197a64d8cde130bfefba",
+      "quote": "Building Agents with LLMs. There has been increasing attention on building autonomous agents with LLMs (Yang et al., 2023; Mialon et al., 2023; Xi et al., 2023; Park et al., 2023). Huang et al. (2022) and Brohan et al. (2023) combined the LLM-generated plan with an embedding and a value function to determine robot policies, respectively. Inner Monologue (Huang et al., 2023) incorporated environment feedback into a closed-loop system. These methods focused on prompting for better high-level semantic plans and relied on BC or RL for low-level motor control policies. Unlike robotics, low-level actions for computer control are highly semantic, and the effective prompting scheme for directly grounding actions remains unexplored. To address this, SYNAPSE proposes trajectory-as-exemplar prompting for directly grounding these actions. Recent efforts to improve the capabilities of reasoning, planning, and coding of LLMs, such as chain-of-thought (Wei et al., 2022a; Kojima et al., 2022), least-to-most (Zhou et al., 2022), ReAct (Yao et al., 2022a), tree-ofthoughts (Yao et al., 2023), Reflexion (Shinn et al., 2023), and self-debugging (Chen et al., 2023), can be combined with SYNAPSE to improve decision-making. The methods that leveraged external tools (Wu et al., 2023a; Shen et al., 2023; Schick et al., 2023; Lu et al., 2023; Xu et al., 2023) are also orthogonal to SYNAPSE. Code as Policies (Liang et al., 2023) and ProgPrompt (Singh et al., 2023) formulated agent policies as code generation. Similarly, SYNAPSE can be strengthened using code for both state abstraction and action generation. Voyager (Wang et al., 2023a) used a skill library for life-long skill acquisition, which also complements our framework. Wu et al. (2023b) also identified the issue of limited context, using a pretrained question-answering language model to filter states, similar to MindAct. In comparison, our state-abstraction principle can leverage both LLMs (few-shot learning) and pretrained state abstraction models.",
+      "char_span": [
+        0,
+        2013
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:452c30cfa58dfab8e0c1080f",
+      "row_id": "row:2306.07863v3-table-0:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:452c30cfa58dfab8e0c1080f",
+      "row_id": "row:2306.07863v3-table-0:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c7d3dc6062c1486db9e6e7ef",
+      "row_id": "row:2306.07863v3-table-0:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c7d3dc6062c1486db9e6e7ef",
+      "row_id": "row:2306.07863v3-table-0:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:af5c2781544e9a9e3ea1a756",
+      "row_id": "row:2306.07863v3-table-0:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:af5c2781544e9a9e3ea1a756",
+      "row_id": "row:2306.07863v3-table-0:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:79c3ddaf668c5274f87236a7",
+      "row_id": "row:2306.07863v3-table-0:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:79c3ddaf668c5274f87236a7",
+      "row_id": "row:2306.07863v3-table-0:b0:r6",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:60f2ecf6c11508eb04caead9",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:60f2ecf6c11508eb04caead9",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9ba42e5c1b02a96910d968f2",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:9ba42e5c1b02a96910d968f2",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ccc9607d1352207168c73f29",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ccc9607d1352207168c73f29",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a48f7cf7d6f97e17404f87ff",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a48f7cf7d6f97e17404f87ff",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f82eae0ac92d124bfed3e43a",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f82eae0ac92d124bfed3e43a",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:11747c7c47fccf54bad57223",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:11747c7c47fccf54bad57223",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:545abaeae1479fe48844e1bc",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:545abaeae1479fe48844e1bc",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:01e106589320ce992b0d56e4",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:01e106589320ce992b0d56e4",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f9b02340497f83a1bcd1964c",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f9b02340497f83a1bcd1964c",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:281c54c852aae24075c16507",
+      "row_id": "row:2306.07863v3-table-0:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:281c54c852aae24075c16507",
+      "row_id": "row:2306.07863v3-table-0:b0:r7",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2306.07863v3:paragraph:#/texts/520",
+      "subject": "SYNAPSE",
+      "property": "state-observation pairs",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:708f489b821cfed46f721fab",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:7d06c10d6c982139c147dd21",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4ff757540d627ae15c2f4ef4",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:60f508ae05899f674f62102c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:452c30cfa58dfab8e0c1080f",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r0",
+        "row:2306.07863v3-table-0:b0:r4"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c7d3dc6062c1486db9e6e7ef",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r0",
+        "row:2306.07863v3-table-0:b0:r4"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:af5c2781544e9a9e3ea1a756",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r5"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:79c3ddaf668c5274f87236a7",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r6"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:60f2ecf6c11508eb04caead9",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:1ed9283fb90533c9204cc798",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r6",
+        "row:2306.07863v3-table-0:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:9ba42e5c1b02a96910d968f2",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ccc9607d1352207168c73f29",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:a48f7cf7d6f97e17404f87ff",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:f82eae0ac92d124bfed3e43a",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:11747c7c47fccf54bad57223",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:545abaeae1479fe48844e1bc",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:01e106589320ce992b0d56e4",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6368d53934d627f11ebd64c3",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6",
+        "row:2306.07863v3-table-0:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:d89068bb6d0dc14c4ada38d9",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6",
+        "row:2306.07863v3-table-0:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:6ee05e34ac21d140063be94c",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6",
+        "row:2306.07863v3-table-0:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:f9b02340497f83a1bcd1964c",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:281c54c852aae24075c16507",
+      "agreed_rows": [
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r7"
+      ],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r1",
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r5",
+        "row:2306.07863v3-table-0:b0:r6"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:4c00197a64d8cde130bfefba",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2306.07863v3-table-0:b0:r2",
+        "row:2306.07863v3-table-0:b0:r3",
+        "row:2306.07863v3-table-0:b0:r6",
+        "row:2306.07863v3-table-0:b0:r7"
+      ]
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 17202.676749788225
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 13785.281457938254
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 7569.186749868095
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "b22f569754601e1d2a0d946ffa46720b02edab9b467ed300bc2c0410b62bb141"
+}

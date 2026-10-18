@@ -1,0 +1,454 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2602.14296v1",
+  "declarations": [
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/155",
+      "subject": "FSM proposer",
+      "property": "produces a candidate FSM from the web theme, including the page set, per-page signature fields, and initial definitions of transitions and goal states",
+      "relation": "present",
+      "id": "attribute_declaration:402b49d84aa5f9234dc2086f",
+      "quote": "To improve FSM quality, we adopt a lightweight multi-agent generation and verification framework with a validatordriven loop. The FSM proposer first produces a candidate FSM from the web theme, including the page set, per-page signature fields, and initial definitions of transitions and goal states. Detailed web theme used in AutoWebWorld are listed in Appendix C. The FSM validator then performs automatic checks on the candidate. If the validator determines that the FSM satisfies all requirements, such as ensuring that every terminal state has at least one reachable path and that the page transition logic aligns with real web behavior, it is directly returned as the final FSM. We show the detailed check requirements of the FSM validator in Appendix A.1. Otherwise, the validator outputs structured revision suggestions with localized issues, which are passed to the FSM improver. The improver revises the FSM accordingly and returns a completely new version for the validator to re-check. This validate-revise loop repeats until the validator accepts the FSM. The details of this pipeline for different agents are listed in Appendix A.1. All agents involved in this multi-agent framework, including the proposer, validator, and improver, are based on GPT-5.1 (OpenAI, 2025).",
+      "char_span": [
+        0,
+        1284
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/155",
+      "subject": "FSM validator",
+      "property": "performs automatic checks on the candidate",
+      "relation": "present",
+      "id": "attribute_declaration:551797cbfb416a6284006f3c",
+      "quote": "To improve FSM quality, we adopt a lightweight multi-agent generation and verification framework with a validatordriven loop. The FSM proposer first produces a candidate FSM from the web theme, including the page set, per-page signature fields, and initial definitions of transitions and goal states. Detailed web theme used in AutoWebWorld are listed in Appendix C. The FSM validator then performs automatic checks on the candidate. If the validator determines that the FSM satisfies all requirements, such as ensuring that every terminal state has at least one reachable path and that the page transition logic aligns with real web behavior, it is directly returned as the final FSM. We show the detailed check requirements of the FSM validator in Appendix A.1. Otherwise, the validator outputs structured revision suggestions with localized issues, which are passed to the FSM improver. The improver revises the FSM accordingly and returns a completely new version for the validator to re-check. This validate-revise loop repeats until the validator accepts the FSM. The details of this pipeline for different agents are listed in Appendix A.1. All agents involved in this multi-agent framework, including the proposer, validator, and improver, are based on GPT-5.1 (OpenAI, 2025).",
+      "char_span": [
+        0,
+        1284
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/155",
+      "subject": "FSM improver",
+      "property": "revises the FSM accordingly and returns a completely new version for the validator to re-check",
+      "relation": "present",
+      "id": "attribute_declaration:e9749b57e551eb4f6ba78529",
+      "quote": "To improve FSM quality, we adopt a lightweight multi-agent generation and verification framework with a validatordriven loop. The FSM proposer first produces a candidate FSM from the web theme, including the page set, per-page signature fields, and initial definitions of transitions and goal states. Detailed web theme used in AutoWebWorld are listed in Appendix C. The FSM validator then performs automatic checks on the candidate. If the validator determines that the FSM satisfies all requirements, such as ensuring that every terminal state has at least one reachable path and that the page transition logic aligns with real web behavior, it is directly returned as the final FSM. We show the detailed check requirements of the FSM validator in Appendix A.1. Otherwise, the validator outputs structured revision suggestions with localized issues, which are passed to the FSM improver. The improver revises the FSM accordingly and returns a completely new version for the validator to re-check. This validate-revise loop repeats until the validator accepts the FSM. The details of this pipeline for different agents are listed in Appendix A.1. All agents involved in this multi-agent framework, including the proposer, validator, and improver, are based on GPT-5.1 (OpenAI, 2025).",
+      "char_span": [
+        0,
+        1284
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/158",
+      "subject": "Stage 1: Guidelines generation",
+      "property": "produces project-level guidelines and scaffolding that constrain subsequent code generation",
+      "relation": "present",
+      "id": "attribute_declaration:adbbdf7dabe476bfc2efd8b6",
+      "quote": "Stage 1: Guidelines generation. The coding agent first produces project-level guidelines and scaffolding that constrain subsequent code generation. These artifacts specify the visual style and component conventions, enumerate the required pages, and provide runtime representations needed remind the agent of the intended interaction logic. In our implementation, the outputs include a style specification, a task checklist, an executable FSM runtime module, and a mock data file that backs dynamic UI content.",
+      "char_span": [
+        0,
+        510
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/158",
+      "subject": "Stage 1: Guidelines generation",
+      "property": "outputs include a style specification, a task checklist, an executable FSM runtime module, and a mock data file that backs dynamic UI content",
+      "relation": "present",
+      "id": "attribute_declaration:e667e1960971e7181572a540",
+      "quote": "Stage 1: Guidelines generation. The coding agent first produces project-level guidelines and scaffolding that constrain subsequent code generation. These artifacts specify the visual style and component conventions, enumerate the required pages, and provide runtime representations needed remind the agent of the intended interaction logic. In our implementation, the outputs include a style specification, a task checklist, an executable FSM runtime module, and a mock data file that backs dynamic UI content.",
+      "char_span": [
+        0,
+        510
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/159",
+      "subject": "Stage 2: Web pages synthesis",
+      "property": "agent generates page implementations as Vue components in batches",
+      "relation": "present",
+      "id": "attribute_declaration:44781f3a160e03e2f693479c",
+      "quote": "Stage 2: Web pages synthesis. Conditioned on the Stage-1 guidelines, the agent generates page implementations as Vue components in batches. After producing a fixed number of pages, the agent performs a self-review by inspecting the current repository state and the guidelines, then updates the remaining to-do plan and implementation decisions before continuing. This generate-review-revise loop repeats until all pages and required interactions specified by the FSM are implemented.",
+      "char_span": [
+        0,
+        483
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/159",
+      "subject": "Stage 2: Web pages synthesis",
+      "property": "agent performs a self-review by inspecting the current repository state and the guidelines",
+      "relation": "present",
+      "id": "attribute_declaration:124c47ad9940004eddc2a625",
+      "quote": "Stage 2: Web pages synthesis. Conditioned on the Stage-1 guidelines, the agent generates page implementations as Vue components in batches. After producing a fixed number of pages, the agent performs a self-review by inspecting the current repository state and the guidelines, then updates the remaining to-do plan and implementation decisions before continuing. This generate-review-revise loop repeats until all pages and required interactions specified by the FSM are implemented.",
+      "char_span": [
+        0,
+        483
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/160",
+      "subject": "Stage 3: Web building",
+      "property": "build and run the generated web project to check codelevel executability",
+      "relation": "present",
+      "id": "attribute_declaration:42f0b054392788a88931e4e5",
+      "quote": "Stage 3: Web building. After the page set is completed, we build and run the generated web project to check codelevel executability. If the build succeeds, we finalize the environment.",
+      "char_span": [
+        0,
+        184
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/161",
+      "subject": "Stage 4: Self-repair",
+      "property": "build logs and error messages are fed back to the coding agent, which modifies the project to fix the reported issues",
+      "relation": "present",
+      "id": "attribute_declaration:8e22350788d5b3576b0f5478",
+      "quote": "Stage 4: Self-repair. If the build fails, we trigger a self- AutoWebWorld: Synthesizing Infinite Verifiable Web Environments via Finite State Machines repair loop. The build logs and error messages are fed back to the coding agent, which modifies the project to fix the reported issues. We then rebuild and re-run the project. This repair loop repeats until the project builds successfully, producing a runnable simulated website that can be used for subsequent trajectory execution and filtering.",
+      "char_span": [
+        0,
+        497
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/168",
+      "subject": "execution-based filtering",
+      "property": "batch replaying all collected trajectories on the web environment using Playwright",
+      "relation": "present",
+      "id": "attribute_declaration:53c5bbddae978e4991eb1a74",
+      "quote": "Although trajectories obtained from BFS are valid at the FSM level and can be grounded via selectors, a small fraction of candidates may still fail when executed in the generated front-end due to website implementation mismatches. To address this, we perform execution-based filtering by batch replaying all collected trajectories on the web environment using Playwright. For each candidate trajectory, we sequentially execute its atomic-level GUI operations on the front-end. A trajectory is accepted only if all steps can be carried out successfully. This filtering rule is intentionally strict, as our goal is to obtain a reproducibly executable set of trajectories without relying on external judges. Specifically, during execution, if any action in the trajectory fails to match the expected element on the web page, the trajectory is discarded. Common problems include situations where the page fails to generate the element specified in the selector, or buttons or interactive elements do not function as expected, causing the trajectory to break. After filtering, the remaining trajectories form the final dataset used for training, with each trajectory paired with its grounded GUI actions and aligned internal state sequence. This process ensures that only valid, executable trajectories are included, improving the quality and consistency of the training data. After filtering the invalid trajectories, we generate queries based on the complete path with DeepSeek-V3.2.",
+      "char_span": [
+        0,
+        1480
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/168",
+      "subject": "execution-based filtering",
+      "property": "A trajectory is accepted only if all steps can be carried out successfully",
+      "relation": "present",
+      "id": "attribute_declaration:67f09df17cbddfaae066af08",
+      "quote": "Although trajectories obtained from BFS are valid at the FSM level and can be grounded via selectors, a small fraction of candidates may still fail when executed in the generated front-end due to website implementation mismatches. To address this, we perform execution-based filtering by batch replaying all collected trajectories on the web environment using Playwright. For each candidate trajectory, we sequentially execute its atomic-level GUI operations on the front-end. A trajectory is accepted only if all steps can be carried out successfully. This filtering rule is intentionally strict, as our goal is to obtain a reproducibly executable set of trajectories without relying on external judges. Specifically, during execution, if any action in the trajectory fails to match the expected element on the web page, the trajectory is discarded. Common problems include situations where the page fails to generate the element specified in the selector, or buttons or interactive elements do not function as expected, causing the trajectory to break. After filtering, the remaining trajectories form the final dataset used for training, with each trajectory paired with its grounded GUI actions and aligned internal state sequence. This process ensures that only valid, executable trajectories are included, improving the quality and consistency of the training data. After filtering the invalid trajectories, we generate queries based on the complete path with DeepSeek-V3.2.",
+      "char_span": [
+        0,
+        1480
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/221",
+      "subject": "without grounding",
+      "property": "removing grounding samples excludes a subset of harder training instances",
+      "relation": "removed",
+      "id": "attribute_declaration:325f2f02b08320c92e6abbe6",
+      "quote": "Figure 5 shows that grounding data plays a critical role in GRPO training with coordinate-based rewards. A notable pattern is that without grounding, the total reward is briefly higher at the very beginning. We attribute this to a difficulty shift: removing grounding samples excludes a subset of harder training instances, leading to a temporary reward advantage. However, this advantage quickly disappears. After roughly 25 steps, training with grounding exhibits a faster and more stable increase in the coordinate reward, and it remains consistently higher throughout the rest of the training, which in turn drives a sustained improvement in the total reward. In contrast, filtering out grounding data slows down the coordinate-reward growth and yields a lower plateau, ultimately limiting the achievable total reward. We also include all the GRPO reward functions in Appendix D.4.",
+      "char_span": [
+        0,
+        885
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/221",
+      "subject": "training with grounding",
+      "property": "exhibits a faster and more stable increase in the coordinate reward",
+      "relation": "present",
+      "id": "attribute_declaration:cfb291ce9f08142bb73dc187",
+      "quote": "Figure 5 shows that grounding data plays a critical role in GRPO training with coordinate-based rewards. A notable pattern is that without grounding, the total reward is briefly higher at the very beginning. We attribute this to a difficulty shift: removing grounding samples excludes a subset of harder training instances, leading to a temporary reward advantage. However, this advantage quickly disappears. After roughly 25 steps, training with grounding exhibits a faster and more stable increase in the coordinate reward, and it remains consistently higher throughout the rest of the training, which in turn drives a sustained improvement in the total reward. In contrast, filtering out grounding data slows down the coordinate-reward growth and yields a lower plateau, ultimately limiting the achievable total reward. We also include all the GRPO reward functions in Appendix D.4.",
+      "char_span": [
+        0,
+        885
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/221",
+      "subject": "filtering out grounding data",
+      "property": "slows down the coordinate-reward growth and yields a lower plateau",
+      "relation": "present",
+      "id": "attribute_declaration:217f027f1461b1ba8ea6977d",
+      "quote": "Figure 5 shows that grounding data plays a critical role in GRPO training with coordinate-based rewards. A notable pattern is that without grounding, the total reward is briefly higher at the very beginning. We attribute this to a difficulty shift: removing grounding samples excludes a subset of harder training instances, leading to a temporary reward advantage. However, this advantage quickly disappears. After roughly 25 steps, training with grounding exhibits a faster and more stable increase in the coordinate reward, and it remains consistently higher throughout the rest of the training, which in turn drives a sustained improvement in the total reward. In contrast, filtering out grounding data slows down the coordinate-reward growth and yields a lower plateau, ultimately limiting the achievable total reward. We also include all the GRPO reward functions in Appendix D.4.",
+      "char_span": [
+        0,
+        885
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/305",
+      "subject": "fsm.json",
+      "property": "four top-level components: meta, pages, actions, and nav skeleton",
+      "relation": "present",
+      "id": "attribute_declaration:2cb715c932d656f515a268a0",
+      "quote": "Each environment is described by a single fsm.json file with four top-level components: meta, pages, actions, and nav skeleton. The meta block declares the entry point and success terminals:",
+      "char_span": [
+        0,
+        190
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/308",
+      "subject": "meta.complexity profile",
+      "property": "does not participate in transition semantics",
+      "relation": "absent",
+      "id": "attribute_declaration:d9d1b9930bd16dc1c9419583",
+      "quote": "meta.complexity profile summarizes complexity and interceptor switches for generation/statistics only; it does not participate in transition semantics.",
+      "char_span": [
+        0,
+        151
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/316",
+      "subject": "actions",
+      "property": "four semantic fields-preconditions, effects, is navigation, and (if navigational) to page id-plus an execution field gui procedure",
+      "relation": "present",
+      "id": "attribute_declaration:1167b5ae2dd927a275850796",
+      "quote": "FSM edges are defined in actions. Each action contains four semantic fields-preconditions, effects, is navigation, and (if navigational) to page id-plus an execution field gui procedure. We define a fixed, deterministic execution order:",
+      "char_span": [
+        0,
+        236
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/318",
+      "subject": "Effects",
+      "property": "must be deterministic and satisfy a local-update constraint",
+      "relation": "present",
+      "id": "attribute_declaration:6b06ccdddeda5a45859de952",
+      "quote": "(2) Effects. If and only if all preconditions hold, we apply effects to update the current-page signature. Effects must be deterministic and satisfy a local-update constraint: an action may update only the fields it explicitly declares, leaving all other signature fields unchanged. We only allow enumerable, dependency-free update patterns such as assignment, counter increment/decrement, boolean toggle, enum switch, and set insert/delete.",
+      "char_span": [
+        0,
+        441
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/322",
+      "subject": "Result-set and pagination reset",
+      "property": "pagination-related fields must be reset within effects",
+      "relation": "present",
+      "id": "attribute_declaration:60e3207b35e1270b042f0fb4",
+      "quote": "(4) Result-set and pagination reset. If an action changes the result set (e.g., search, filter, sort), pagination-related fields must be reset within effects, preventing semantic ambiguity where the result set changes but the page index remains stale.",
+      "char_span": [
+        0,
+        251
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/325",
+      "subject": "gui procedure",
+      "property": "expands a semantic action into a sequence of GUI-atomic operations",
+      "relation": "present",
+      "id": "attribute_declaration:492aa7b2bc36e6c9a4c573fe",
+      "quote": "gui procedure expands a semantic action into a sequence of GUI-atomic operations (e.g., scroll until visible, click, type text, and bounded page-next loops when needed). Importantly, gui procedure specifies how to execute an action, but not what the semantic outcome is: semantic correctness is defined solely by preconditions and effects in signature space. For replay consistency and coordinate-level supervision, procedures use a normalized coordinate system in [0, 1]2 and perform frame-consistency checks during execution.",
+      "char_span": [
+        0,
+        527
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/327",
+      "subject": "nav skeleton",
+      "property": "does not introduce new transition semantics",
+      "relation": "absent",
+      "id": "attribute_declaration:e4c96dcd96298a3349d12309",
+      "quote": "nav skeleton is a derived cross-page subgraph extracted from actions for structural visualization and reachability checks. It contains only cross-page edges, and each edge's via must reference an action with is navigation=true. nav skeleton does not introduce new transition semantics; the executable semantics are defined exclusively in actions.",
+      "char_span": [
+        0,
+        346
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/338",
+      "subject": "BFS",
+      "property": "uses a deduplication key",
+      "relation": "present",
+      "id": "attribute_declaration:32b37ec41c27178831cf7533",
+      "quote": "To ensure reproducible enumeration and avoid redundant exploration, BFS uses a deduplication key",
+      "char_span": [
+        0,
+        96
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/351",
+      "subject": "negative trajectories",
+      "property": "truncating before goal satisfaction or by forcing actions whose preconditions are unsatisfied",
+      "relation": "present",
+      "id": "attribute_declaration:f29eb6ab93e2fc6387fd1881",
+      "quote": "To increase data diversity without sacrificing verifiability, we optionally sample multiple distinct trajectories that reach the same goal predicate but end in different semantic keys, for example by varying search queries, filters, or navigation choices. We also support generating negative trajectories by truncating before goal satisfaction or by forcing actions whose preconditions are unsatisfied (recorded as invalid), which can be used for training robustness, while keeping the verification signal explicit.",
+      "char_span": [
+        0,
+        515
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [],
+  "rejected": [
+    {
+      "source": "source_text:2602.14296v1:paragraph:#/texts/343",
+      "subject": "BFS",
+      "property": "cap the maximum depth L to control long-horizon blow-up",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:402b49d84aa5f9234dc2086f",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:551797cbfb416a6284006f3c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e9749b57e551eb4f6ba78529",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:adbbdf7dabe476bfc2efd8b6",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e667e1960971e7181572a540",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:44781f3a160e03e2f693479c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:124c47ad9940004eddc2a625",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:42f0b054392788a88931e4e5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8e22350788d5b3576b0f5478",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:53c5bbddae978e4991eb1a74",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:67f09df17cbddfaae066af08",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:325f2f02b08320c92e6abbe6",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:cfb291ce9f08142bb73dc187",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:217f027f1461b1ba8ea6977d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:2cb715c932d656f515a268a0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:d9d1b9930bd16dc1c9419583",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:1167b5ae2dd927a275850796",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6b06ccdddeda5a45859de952",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:60e3207b35e1270b042f0fb4",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:492aa7b2bc36e6c9a4c573fe",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e4c96dcd96298a3349d12309",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:32b37ec41c27178831cf7533",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:f29eb6ab93e2fc6387fd1881",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 7689.130917191505
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4732.5021657161415
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4321.28379214555
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "90f969c2294220badd302adfe422a6ab3b168083630f4b75c49c4d28e58e5f12"
+}

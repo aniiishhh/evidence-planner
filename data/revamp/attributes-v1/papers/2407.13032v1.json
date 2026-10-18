@@ -1,0 +1,454 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2407.13032v1",
+  "declarations": [
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/100",
+      "subject": "Agent-E",
+      "property": "primitive skills were click, enter text, get DOM, Open URL and Press Keys",
+      "relation": "present",
+      "id": "attribute_declaration:804c2a441da8bf2669a207a9",
+      "quote": "Well crafted set of primitive skills can enable powerful use-cases: A well crafted ensemble of foundational skills can serve as a building block to support more complex functionalities. LLMs can effectively combine these skills to unlock a broad range of usecases. The analysis of the intended use case is crucial to arrive at the requisite primitive skills. In the case of Agent-E these primitive skills were click, enter text, get DOM, Open URL and Press Keys. These were only a subset of what a user could potentially perform on a page (e.g. we did not support drag, double click, right click, tab management, etc. We considered the primitive skills we enabled in Agent-E to be enough for vast majority of general web automation tasks. Nonetheless, if we were to specialise Agent-E to work on certain websites where right-click to select a functionality is a prominent interaction pattern, we would need to introduce that as a primitive skill.",
+      "char_span": [
+        0,
+        946
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/100",
+      "subject": "Agent-E",
+      "property": "did not support drag, double click, right click, tab management",
+      "relation": "absent",
+      "id": "attribute_declaration:3c5c3b3361027d80b9974ad5",
+      "quote": "Well crafted set of primitive skills can enable powerful use-cases: A well crafted ensemble of foundational skills can serve as a building block to support more complex functionalities. LLMs can effectively combine these skills to unlock a broad range of usecases. The analysis of the intended use case is crucial to arrive at the requisite primitive skills. In the case of Agent-E these primitive skills were click, enter text, get DOM, Open URL and Press Keys. These were only a subset of what a user could potentially perform on a page (e.g. we did not support drag, double click, right click, tab management, etc. We considered the primitive skills we enabled in Agent-E to be enough for vast majority of general web automation tasks. Nonetheless, if we were to specialise Agent-E to work on certain websites where right-click to select a functionality is a prominent interaction pattern, we would need to introduce that as a primitive skill.",
+      "char_span": [
+        0,
+        946
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/103",
+      "subject": "Agent-E",
+      "property": "performed denoising on the HTML DOM",
+      "relation": "present",
+      "id": "attribute_declaration:0e729fd32823aa1ce3c59d5f",
+      "quote": "Perform payload denoising when relevant: Mitigating noise in the payload is critical in creating reliable, cost and time efficient agents. Noise could be in the form of unnecessary or irrelevant information, which could lead to incorrect or sub-optimal performance. It is also important to keep in mind that what is considered noise may be dependent on the task. Simple techniques such as filtering irrelevant data, transforming the data to an easily consumable format, and focusing on key information can contribute to more accurate decision-making by the agent. This is especially important in environments with a high degree of uncertainty or very large input payload. In the case of Agent-E, we performed denoising on the HTML DOM. Further, we provided multiple DOM observation capabilities that the agent could adaptively use given the task requirements.",
+      "char_span": [
+        0,
+        859
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/103",
+      "subject": "Agent-E",
+      "property": "provided multiple DOM observation capabilities that the agent could adaptively use given the task requirements",
+      "relation": "present",
+      "id": "attribute_declaration:92d4db4160b5af4436ec52b0",
+      "quote": "Perform payload denoising when relevant: Mitigating noise in the payload is critical in creating reliable, cost and time efficient agents. Noise could be in the form of unnecessary or irrelevant information, which could lead to incorrect or sub-optimal performance. It is also important to keep in mind that what is considered noise may be dependent on the task. Simple techniques such as filtering irrelevant data, transforming the data to an easily consumable format, and focusing on key information can contribute to more accurate decision-making by the agent. This is especially important in environments with a high degree of uncertainty or very large input payload. In the case of Agent-E, we performed denoising on the HTML DOM. Further, we provided multiple DOM observation capabilities that the agent could adaptively use given the task requirements.",
+      "char_span": [
+        0,
+        859
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/110",
+      "subject": "Agent-E",
+      "property": "operational guardrails include domain boundaries within which Agent-E should operate",
+      "relation": "present",
+      "id": "attribute_declaration:c7b221b3ee4fc0bce269eca2",
+      "quote": "Introduce internal and external guardrails into the Agentic System: To ensure safe and effective operation of an agentic system, it's important to introduce various guardrails into its operation. These guardrails can be in the form of rules, guidelines or constitution that the system must adhere to. Some of the guardrails may be external to system, e.g., a task appropriateness guardrail may filter out inappropriate tasks even before agentic system is invoked. In addition, there could be guardrails intrinsic to the system such as guardrails against prompt injection attacks, and operational guardrails that limits how the agent performs different tasks. In the context of Agent-E, the operational guardrails include domain boundaries within which Agent-E should operate (e.g., intranet of an organisation), task specific boundaries (e.g., Agent-E should only respond to a medical question from authoritative websites) or user-configured boundaries (e.g., for shopping, use only Amazon)",
+      "char_span": [
+        0,
+        990
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/110",
+      "subject": "Agent-E",
+      "property": "task specific boundaries",
+      "relation": "present",
+      "id": "attribute_declaration:0b0d3f6cdbcfc0d003a9daf8",
+      "quote": "Introduce internal and external guardrails into the Agentic System: To ensure safe and effective operation of an agentic system, it's important to introduce various guardrails into its operation. These guardrails can be in the form of rules, guidelines or constitution that the system must adhere to. Some of the guardrails may be external to system, e.g., a task appropriateness guardrail may filter out inappropriate tasks even before agentic system is invoked. In addition, there could be guardrails intrinsic to the system such as guardrails against prompt injection attacks, and operational guardrails that limits how the agent performs different tasks. In the context of Agent-E, the operational guardrails include domain boundaries within which Agent-E should operate (e.g., intranet of an organisation), task specific boundaries (e.g., Agent-E should only respond to a medical question from authoritative websites) or user-configured boundaries (e.g., for shopping, use only Amazon)",
+      "char_span": [
+        0,
+        990
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/110",
+      "subject": "Agent-E",
+      "property": "user-configured boundaries",
+      "relation": "present",
+      "id": "attribute_declaration:4a4cf031e4b04c61d4293d49",
+      "quote": "Introduce internal and external guardrails into the Agentic System: To ensure safe and effective operation of an agentic system, it's important to introduce various guardrails into its operation. These guardrails can be in the form of rules, guidelines or constitution that the system must adhere to. Some of the guardrails may be external to system, e.g., a task appropriateness guardrail may filter out inappropriate tasks even before agentic system is invoked. In addition, there could be guardrails intrinsic to the system such as guardrails against prompt injection attacks, and operational guardrails that limits how the agent performs different tasks. In the context of Agent-E, the operational guardrails include domain boundaries within which Agent-E should operate (e.g., intranet of an organisation), task specific boundaries (e.g., Agent-E should only respond to a medical question from authoritative websites) or user-configured boundaries (e.g., for shopping, use only Amazon)",
+      "char_span": [
+        0,
+        990
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/111",
+      "subject": "Agent-E",
+      "property": "generic web agent that can perform a wide range of tasks on the internet",
+      "relation": "present",
+      "id": "attribute_declaration:343b180aed86aabcc2ac8f9b",
+      "quote": "Choose between generic agent vs. task specific agent: Generic agentic systems by definition can perform a wide range of tasks. However, in many practical implementations, a more focused set of capability may be desirable. For example, Agent-E is a generic web agent that can perform a wide range of tasks on the internet, but not necessarily optimized for any specific task. It would be possible to optimize Agent-E for specific type of tasks (e.g., form filling) or specific websites (e.g., Atlassian Confluence pages) to achieve significantly higher performance. Depending on the use case, an optimized agent may suit better for certain workflows than a generic version.",
+      "char_span": [
+        0,
+        672
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/119",
+      "subject": "Agent-E",
+      "property": "hierarchical architecture",
+      "relation": "present",
+      "id": "attribute_declaration:b027a1cbe8f168e2035d73fd",
+      "quote": "In this paper, we introduced Agent-E, a novel web agent designed to perform complex web-based tasks that makes use of numerous architectural improvements over prior state-of-the-art web agents such as hierarchical architecture, flexible DOM distillation and denoising method and concept of change observation to guide the agent towards more accurate performance.",
+      "char_span": [
+        0,
+        362
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/119",
+      "subject": "Agent-E",
+      "property": "flexible DOM distillation and denoising method",
+      "relation": "present",
+      "id": "attribute_declaration:fa8ee55a690f7b849037c77b",
+      "quote": "In this paper, we introduced Agent-E, a novel web agent designed to perform complex web-based tasks that makes use of numerous architectural improvements over prior state-of-the-art web agents such as hierarchical architecture, flexible DOM distillation and denoising method and concept of change observation to guide the agent towards more accurate performance.",
+      "char_span": [
+        0,
+        362
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/119",
+      "subject": "Agent-E",
+      "property": "concept of change observation",
+      "relation": "present",
+      "id": "attribute_declaration:909641634f31725088cf2077",
+      "quote": "In this paper, we introduced Agent-E, a novel web agent designed to perform complex web-based tasks that makes use of numerous architectural improvements over prior state-of-the-art web agents such as hierarchical architecture, flexible DOM distillation and denoising method and concept of change observation to guide the agent towards more accurate performance.",
+      "char_span": [
+        0,
+        362
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/22",
+      "subject": "Agent-E",
+      "property": "two LLM-powered components: the planner agent and the browser navigation agent",
+      "relation": "present",
+      "id": "attribute_declaration:c6765d0d2b2f4c2c315cc516",
+      "quote": "In this paper, we introduce Agent-E, a state-of-the-art web agent capable of performing complex web-based tasks. Central to Agent-E are two LLM-powered components: the planner agent and the browser navigation agent. The planner agent is responsible for task planning and task management. It breaks down the user task into a sequence of sub tasks and delegates them one at a time to the browser navigation agent. The browser navigation agent is tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute and reporting its task success or failure back to the planner. This loop is executed iteratively until the task is completed. This tiered architecture ensures that the planner agent is insulated from the overwhelming and noisy details of the website and DOM, and the browser navigation agent is freed from the complexities of the overall task planning and orchestration.",
+      "char_span": [
+        0,
+        980
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/22",
+      "subject": "planner agent",
+      "property": "responsible for task planning and task management",
+      "relation": "present",
+      "id": "attribute_declaration:e505d1d174b1a5c55c7af254",
+      "quote": "In this paper, we introduce Agent-E, a state-of-the-art web agent capable of performing complex web-based tasks. Central to Agent-E are two LLM-powered components: the planner agent and the browser navigation agent. The planner agent is responsible for task planning and task management. It breaks down the user task into a sequence of sub tasks and delegates them one at a time to the browser navigation agent. The browser navigation agent is tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute and reporting its task success or failure back to the planner. This loop is executed iteratively until the task is completed. This tiered architecture ensures that the planner agent is insulated from the overwhelming and noisy details of the website and DOM, and the browser navigation agent is freed from the complexities of the overall task planning and orchestration.",
+      "char_span": [
+        0,
+        980
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/22",
+      "subject": "browser navigation agent",
+      "property": "tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it",
+      "relation": "present",
+      "id": "attribute_declaration:ad96853de20e3388c8b596a5",
+      "quote": "In this paper, we introduce Agent-E, a state-of-the-art web agent capable of performing complex web-based tasks. Central to Agent-E are two LLM-powered components: the planner agent and the browser navigation agent. The planner agent is responsible for task planning and task management. It breaks down the user task into a sequence of sub tasks and delegates them one at a time to the browser navigation agent. The browser navigation agent is tasked with executing the individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute and reporting its task success or failure back to the planner. This loop is executed iteratively until the task is completed. This tiered architecture ensures that the planner agent is insulated from the overwhelming and noisy details of the website and DOM, and the browser navigation agent is freed from the complexities of the overall task planning and orchestration.",
+      "char_span": [
+        0,
+        980
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/23",
+      "subject": "Agent-E",
+      "property": "can run in twomodes: autonomous mode and human-in-the-loopmode",
+      "relation": "present",
+      "id": "attribute_declaration:476212ffb74719da6169ab68",
+      "quote": "Agent-E can run in twomodes: autonomous mode and human-in-the-loopmode. In the autonomous mode, Agent-E performs the task end to end as best as it can, and in the human-in-the-loop mode, it falls back to the user when it encounters steps that it cannot accomplish (e.g. logging to a web page, solve a captcha triggered by the website) or to ask for clarifications when the task itself is ambiguous. We believe human-in-the-loop workflows are critical for adoption of agentic systems. However, since there are no web automation benchmarks for human-in-the-loop agents [Kapoor et al., 2024], in this paper we will focus on Agent-E as an autonomous web agent.",
+      "char_span": [
+        0,
+        656
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/27",
+      "subject": "browser navigation agent",
+      "property": "can choose the most suitable DOM representation from three different implementations",
+      "relation": "present",
+      "id": "attribute_declaration:4713becb2feaf2611a0e1f58",
+      "quote": "We propose a flexible DOM distillation approach whereby, given a task, the browser navigation agent can choose the most suitable DOM representation from three different implementations. We demonstrate its effectiveness with examples.",
+      "char_span": [
+        0,
+        233
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/28",
+      "subject": "Change observation",
+      "property": "After the execution of each action, the outcome (change in state) is monitored and used to provide verbal feedback to the browser navigation agent",
+      "relation": "present",
+      "id": "attribute_declaration:608c556c77244c9bba870d25",
+      "quote": "We highlight the benefits of 'Change observation', a paradigm conceptually similar to Reflexion [Shinn et al., 2024]. After the execution of each action, the outcome (change in state) is monitored and used to provide verbal feedback to the browser navigation agent. This guides the agent towards better awareness of the current state and more accurate performance.",
+      "char_span": [
+        0,
+        364
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/34",
+      "subject": "Agent-E",
+      "property": "comprises of two LLM-powered agents: Planner Agent and Browser Navigation Agent, and two executor components: Planner Skills executor and Browser Navigation Skills executor",
+      "relation": "present",
+      "id": "attribute_declaration:48a7e66e6514456dd855eb36",
+      "quote": "Figure 2 shows the high level architecture of Agent-E. It comprises of two LLM-powered agents: Planner Agent and Browser Navigation Agent, and two executor components: Planner Skills executor and Browser Navigation Skills executor. Each LLM-powered agent has skills associated with it, which are python functions that are described to the LLM for function calling. We do not make any distinction between skills associated with sensing (e.g. Get DOM) and skills associated with acting on the page (e.g. click on element). The executor components execute the function suggested by the LLM and relays the response back to the LLM.",
+      "char_span": [
+        0,
+        627
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/35",
+      "subject": "Agent-E",
+      "property": "built using Autogen",
+      "relation": "present",
+      "id": "attribute_declaration:0d14c5bdb4437b66883bc73d",
+      "quote": "Agent-E is built using Autogen, the open-source programming framework for building multi-agent collaborative systems [Wu et al., 2023b] and Playwright2 for browser control. Its architecture leverages the interplay between skills and agents as shown in Figure 2.",
+      "char_span": [
+        0,
+        261
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/35",
+      "subject": "Agent-E",
+      "property": "Playwright2 for browser control",
+      "relation": "present",
+      "id": "attribute_declaration:6455a20ea89b6d750c6b6f1e",
+      "quote": "Agent-E is built using Autogen, the open-source programming framework for building multi-agent collaborative systems [Wu et al., 2023b] and Playwright2 for browser control. Its architecture leverages the interplay between skills and agents as shown in Figure 2.",
+      "char_span": [
+        0,
+        261
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/40",
+      "subject": "Agent-E",
+      "property": "supports multiple DOM synthesis techniques that allows the browser navigation agent to choose the approach best suited for the task",
+      "relation": "present",
+      "id": "attribute_declaration:b1fbaa11ac0cc009102b718d",
+      "quote": "Sensing Skills: Agent-E supports multiple DOM synthesis techniques that allows the browser navigation agent to choose the approach best suited for the task (see Figure 4). If the task is to summarise information on a page, it can simply use Get DOM with text only content type. If the task is to identify and execute a search on a page, it can use the content type input fields. If the task is to list all the interactive elements on a page, it can use all fields. This",
+      "char_span": [
+        0,
+        469
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/45",
+      "subject": "Agent-E",
+      "property": "injects a custom identifier attribute (mmid) to each element as part of sensing",
+      "relation": "present",
+      "id": "attribute_declaration:ee28a4ec208de00bba16f7eb",
+      "quote": "optimizes the information available to the agent and prevents the problems associated with noisy DOM. Another key difference is our DOM de-noising techniques for all fields and input fields attempts to preserve the parent child relationship of elements wherever possible and relevant. This is unlike some of the other previous implementations which uses a flat DOM encoding (e.g. [Lutz et al., 2024]). Further, to make identifying and interacting with HTML elements easier, Agent-E injects a custom identifier attribute (mmid) to each element as part of sensing, similar to [Zhou et al., 2023] and [He et al., 2024].",
+      "char_span": [
+        0,
+        616
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/46",
+      "subject": "Action Skills",
+      "property": "designed to not only execute an action but also report on any change in state as an outcome of the action",
+      "relation": "present",
+      "id": "attribute_declaration:f82700a0269f8f0f2d418b35",
+      "quote": "Action Skills: All the action skills are designed to not only execute an action but also report on any change in state as an outcome of the action, a concept we call 'Change observation'. This is conceptually similar to Reflexion paradigm [Shinn et al., 2024] which uses verbal reinforcement to help agents learn from prior failings. However, a key difference is that change observation is not directly associated or limited to a prior failure. The observation returned can be any type of outcome of the action. For example, a click action may return a response Clicked the element with mmid 25. As a consequence, a popup has appeared with following elements. Such verbal responses nudges the agent towards the correct next step.",
+      "char_span": [
+        0,
+        729
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [],
+  "rejected": [
+    {
+      "source": "source_text:2407.13032v1:paragraph:#/texts/26",
+      "subject": "Agent-E",
+      "property": "novel hierarchical architecture for web agents",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:804c2a441da8bf2669a207a9",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:3c5c3b3361027d80b9974ad5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0e729fd32823aa1ce3c59d5f",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:92d4db4160b5af4436ec52b0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c7b221b3ee4fc0bce269eca2",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0b0d3f6cdbcfc0d003a9daf8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4a4cf031e4b04c61d4293d49",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:343b180aed86aabcc2ac8f9b",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b027a1cbe8f168e2035d73fd",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:fa8ee55a690f7b849037c77b",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:909641634f31725088cf2077",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c6765d0d2b2f4c2c315cc516",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e505d1d174b1a5c55c7af254",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ad96853de20e3388c8b596a5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:476212ffb74719da6169ab68",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4713becb2feaf2611a0e1f58",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:608c556c77244c9bba870d25",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:48a7e66e6514456dd855eb36",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0d14c5bdb4437b66883bc73d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6455a20ea89b6d750c6b6f1e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b1fbaa11ac0cc009102b718d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ee28a4ec208de00bba16f7eb",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:f82700a0269f8f0f2d418b35",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 7203.714374918491
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4640.961041208357
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4281.8171246908605
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "8646f31cde574da8a11f37d119dfb3eb1aaec50a677413acec62ceea715f5a65"
+}

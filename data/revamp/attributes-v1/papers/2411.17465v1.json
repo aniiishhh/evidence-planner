@@ -1,0 +1,511 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2411.17465v1",
+  "declarations": [
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/244",
+      "subject": "Baseline",
+      "property": "no visual token optimization strategy applied",
+      "relation": "absent",
+      "id": "attribute_declaration:2058497ead2ff2f41b7367f3",
+      "quote": "Impact by UI-Guided Token Selection. In Tab.9a, we examine various visual token optimization methods through the following variants: (i) Baseline: no visual token optimization strategy applied; (ii) Token Merge: a mainstream method introduced in Sec.2.1, conditioned on our UI-Graph; (iii) Token Select.-Random: a variant that randomly selects a subset of visual tokens, serving as a direct baseline; (iv) Token Select.-UI-Graph: our proposed method leveraging UI-Graph for token selection.",
+      "char_span": [
+        0,
+        490
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/244",
+      "subject": "Token Merge",
+      "property": "conditioned on our UI-Graph",
+      "relation": "present",
+      "id": "attribute_declaration:756a08b0566415ae6970f29c",
+      "quote": "Impact by UI-Guided Token Selection. In Tab.9a, we examine various visual token optimization methods through the following variants: (i) Baseline: no visual token optimization strategy applied; (ii) Token Merge: a mainstream method introduced in Sec.2.1, conditioned on our UI-Graph; (iii) Token Select.-Random: a variant that randomly selects a subset of visual tokens, serving as a direct baseline; (iv) Token Select.-UI-Graph: our proposed method leveraging UI-Graph for token selection.",
+      "char_span": [
+        0,
+        490
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/244",
+      "subject": "Token Select.-Random",
+      "property": "randomly selects a subset of visual tokens",
+      "relation": "present",
+      "id": "attribute_declaration:acd72647804d0b5e4ef41503",
+      "quote": "Impact by UI-Guided Token Selection. In Tab.9a, we examine various visual token optimization methods through the following variants: (i) Baseline: no visual token optimization strategy applied; (ii) Token Merge: a mainstream method introduced in Sec.2.1, conditioned on our UI-Graph; (iii) Token Select.-Random: a variant that randomly selects a subset of visual tokens, serving as a direct baseline; (iv) Token Select.-UI-Graph: our proposed method leveraging UI-Graph for token selection.",
+      "char_span": [
+        0,
+        490
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/244",
+      "subject": "Token Select.-UI-Graph",
+      "property": "leveraging UI-Graph for token selection",
+      "relation": "present",
+      "id": "attribute_declaration:3bffd73f57a3b2402a5e2c16",
+      "quote": "Impact by UI-Guided Token Selection. In Tab.9a, we examine various visual token optimization methods through the following variants: (i) Baseline: no visual token optimization strategy applied; (ii) Token Merge: a mainstream method introduced in Sec.2.1, conditioned on our UI-Graph; (iii) Token Select.-Random: a variant that randomly selects a subset of visual tokens, serving as a direct baseline; (iv) Token Select.-UI-Graph: our proposed method leveraging UI-Graph for token selection.",
+      "char_span": [
+        0,
+        490
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/163",
+      "subject": "token merging methods",
+      "property": "represent all patches within a component into a single token",
+      "relation": "present",
+      "id": "attribute_declaration:78ddc7a6056962421582390e",
+      "quote": "A straightforward approach is to apply token merging methods [6, 20], which represent all patches within a component into a single token, as shown in the Fig.4b left half. In practice, however, we found that this approach disrupts positional relationships, as the original positional information in the pooled token sequence is inevitably lost, which is essential for accurate UI element grounding.",
+      "char_span": [
+        0,
+        398
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/163",
+      "subject": "token merging methods",
+      "property": "disrupts positional relationships",
+      "relation": "present",
+      "id": "attribute_declaration:6ba03aefe980e17d06af76ec",
+      "quote": "A straightforward approach is to apply token merging methods [6, 20], which represent all patches within a component into a single token, as shown in the Fig.4b left half. In practice, however, we found that this approach disrupts positional relationships, as the original positional information in the pooled token sequence is inevitably lost, which is essential for accurate UI element grounding.",
+      "char_span": [
+        0,
+        398
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/164",
+      "subject": "UI connected graph",
+      "property": "provides an effective routing criterion",
+      "relation": "present",
+      "id": "attribute_declaration:30a206c6bd0489f8d19e101e",
+      "quote": "To enable token compression within self-attention without losing positional information, we draw inspiration from Mixture-of-Depth [35], which sparsely samples tokens via a routing mechanism. In our case, the UI connected graph provides an effective routing criterion. Tokens within the same component can be considered redundant, so we randomly skip a portion of tokens within each component during training, leaving single-patch components unaffected to preserve essential elements. For the selected tokens, we retain their original position embeddings, ensuring that selfattention operates on the original positional relationships, even with a less token sequence.",
+      "char_span": [
+        0,
+        667
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/164",
+      "subject": "UI connected graph",
+      "property": "randomly skip a portion of tokens within each component during training",
+      "relation": "present",
+      "id": "attribute_declaration:9fec850eda3f5aaf3c51f399",
+      "quote": "To enable token compression within self-attention without losing positional information, we draw inspiration from Mixture-of-Depth [35], which sparsely samples tokens via a routing mechanism. In our case, the UI connected graph provides an effective routing criterion. Tokens within the same component can be considered redundant, so we randomly skip a portion of tokens within each component during training, leaving single-patch components unaffected to preserve essential elements. For the selected tokens, we retain their original position embeddings, ensuring that selfattention operates on the original positional relationships, even with a less token sequence.",
+      "char_span": [
+        0,
+        667
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/164",
+      "subject": "UI connected graph",
+      "property": "leaving single-patch components unaffected to preserve essential elements",
+      "relation": "present",
+      "id": "attribute_declaration:0cd7755f8cf34081e69bc17d",
+      "quote": "To enable token compression within self-attention without losing positional information, we draw inspiration from Mixture-of-Depth [35], which sparsely samples tokens via a routing mechanism. In our case, the UI connected graph provides an effective routing criterion. Tokens within the same component can be considered redundant, so we randomly skip a portion of tokens within each component during training, leaving single-patch components unaffected to preserve essential elements. For the selected tokens, we retain their original position embeddings, ensuring that selfattention operates on the original positional relationships, even with a less token sequence.",
+      "char_span": [
+        0,
+        667
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/165",
+      "subject": "token selection method",
+      "property": "introduces no additional learnable parameters",
+      "relation": "present",
+      "id": "attribute_declaration:018dc98593ee9040358f79fe",
+      "quote": "Notably, this token selection method introduces no additional learnable parameters. Therefore, we apply random token selection at a set ratio during training, while at inference, the method offers flexibility to use either with or without token selection, as both options maintain consistent positional relationships within the full token sequence.",
+      "char_span": [
+        0,
+        348
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/165",
+      "subject": "token selection method",
+      "property": "apply random token selection at a set ratio during training",
+      "relation": "present",
+      "id": "attribute_declaration:c37ab92dda010af998d60461",
+      "quote": "Notably, this token selection method introduces no additional learnable parameters. Therefore, we apply random token selection at a set ratio during training, while at inference, the method offers flexibility to use either with or without token selection, as both options maintain consistent positional relationships within the full token sequence.",
+      "char_span": [
+        0,
+        348
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/165",
+      "subject": "token selection method",
+      "property": "at inference, the method offers flexibility to use either with or without token selection",
+      "relation": "present",
+      "id": "attribute_declaration:e33fd4cf7763a6800a85afc6",
+      "quote": "Notably, this token selection method introduces no additional learnable parameters. Therefore, we apply random token selection at a set ratio during training, while at inference, the method offers flexibility to use either with or without token selection, as both options maintain consistent positional relationships within the full token sequence.",
+      "char_span": [
+        0,
+        348
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/119",
+      "subject": "UI Connected Graph",
+      "property": "represent each patch as a node in a graph",
+      "relation": "present",
+      "id": "attribute_declaration:440e251e114c555774bb44e8",
+      "quote": "Thus, it is necessary to have a strategy that can differentiate between redundant and essential visual elements, enabling effectively pruning of irrelevant visual tokens without compromising usability. We found that the RGB space can serve as a useful guideline for this purpose as pattern variants, text fonts can be easily identify by its RGB values. Construct a UI Connected Graph. After dividing the screenshot into regular patches, we observed many neighboring patches share exactly the same RGB values and are thus redundant. To leverage this, we represent each patch as a node in a graph. If neighboring patches have the same RGB values, we connect their corresponding nodes, forming connected components. This allows us to group and simplify redundant areas while preserving essential visual elements identified by their unique RGB patterns. Visually identical patches can be easily detected by setting a small threshold on the difference between their patch tensors. Based on this insight, we use the Union-Find method to identify connected components in this UI connected graph, as described in Algorithm 1. This algorithm produces a graph with K connected component, where K is typically smaller than the original number of patches Gh \u00d7 Gw. Based on the assignment of each node to its component, we can model the redundancy relationships among patches.",
+      "char_span": [
+        0,
+        1363
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/119",
+      "subject": "UI Connected Graph",
+      "property": "If neighboring patches have the same RGB values, we connect their corresponding nodes, forming connected components",
+      "relation": "present",
+      "id": "attribute_declaration:4727ef558ec72a189adf2ff0",
+      "quote": "Thus, it is necessary to have a strategy that can differentiate between redundant and essential visual elements, enabling effectively pruning of irrelevant visual tokens without compromising usability. We found that the RGB space can serve as a useful guideline for this purpose as pattern variants, text fonts can be easily identify by its RGB values. Construct a UI Connected Graph. After dividing the screenshot into regular patches, we observed many neighboring patches share exactly the same RGB values and are thus redundant. To leverage this, we represent each patch as a node in a graph. If neighboring patches have the same RGB values, we connect their corresponding nodes, forming connected components. This allows us to group and simplify redundant areas while preserving essential visual elements identified by their unique RGB patterns. Visually identical patches can be easily detected by setting a small threshold on the difference between their patch tensors. Based on this insight, we use the Union-Find method to identify connected components in this UI connected graph, as described in Algorithm 1. This algorithm produces a graph with K connected component, where K is typically smaller than the original number of patches Gh \u00d7 Gw. Based on the assignment of each node to its component, we can model the redundancy relationships among patches.",
+      "char_span": [
+        0,
+        1363
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/119",
+      "subject": "UI Connected Graph",
+      "property": "use the Union-Find method to identify connected components",
+      "relation": "present",
+      "id": "attribute_declaration:52589afe1292a7984a1cd506",
+      "quote": "Thus, it is necessary to have a strategy that can differentiate between redundant and essential visual elements, enabling effectively pruning of irrelevant visual tokens without compromising usability. We found that the RGB space can serve as a useful guideline for this purpose as pattern variants, text fonts can be easily identify by its RGB values. Construct a UI Connected Graph. After dividing the screenshot into regular patches, we observed many neighboring patches share exactly the same RGB values and are thus redundant. To leverage this, we represent each patch as a node in a graph. If neighboring patches have the same RGB values, we connect their corresponding nodes, forming connected components. This allows us to group and simplify redundant areas while preserving essential visual elements identified by their unique RGB patterns. Visually identical patches can be easily detected by setting a small threshold on the difference between their patch tensors. Based on this insight, we use the Union-Find method to identify connected components in this UI connected graph, as described in Algorithm 1. This algorithm produces a graph with K connected component, where K is typically smaller than the original number of patches Gh \u00d7 Gw. Based on the assignment of each node to its component, we can model the redundancy relationships among patches.",
+      "char_span": [
+        0,
+        1363
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/194",
+      "subject": "interleaved vision-action stream",
+      "property": "captures both visual and action information sequentially",
+      "relation": "present",
+      "id": "attribute_declaration:84e88776450b876315c9dce0",
+      "quote": "Action with Visual: The GUI navigation process typically involves multi-step trajectories, requiring the model to recognize current steps and determine the next action in context. This introduces the challenge of managing both past actions and past observations (screenshots): actions indicate what has been done but lack visual context, while screenshots capture the visual state but omit actions taken. To ensure complete history information, we formulate an interleaved vision-action stream, as shown in Fig.3, which captures both visual and action information sequentially. After the i-th action, the resulting (i + 1)-th screenshot enters the queue following the previously executed i-th action, prompting the model to generate the (i + 1)-th action.",
+      "char_span": [
+        0,
+        755
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/196",
+      "subject": "multi-turn dialogue approach",
+      "property": "predicting multiple action annotations for each screenshot within a single forward pass",
+      "relation": "present",
+      "id": "attribute_declaration:c5e0b59b7cb813ad7b2247aa",
+      "quote": "Action with Textual query: In one-step navigation or element grounding, we might encounter one screenshot with multiple parallel actions [22] or multiple elements [11], where screenshots tend to be high-resolution, resulting in long token sequences (e.g., 1-2K tokens). Meanwhile, queries like UI element names and actions (coordinates) are typically much shorter (often fewer than 10 tokens). This discrepancy makes a one-image-per-action approach inefficient. To optimize training data utilization, we adopt a multi-turn dialogue approach, predicting multiple action annotations for each screenshot within a single forward pass.",
+      "char_span": [
+        0,
+        630
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/169",
+      "subject": "action",
+      "property": "structure each action in a JSON format",
+      "relation": "present",
+      "id": "attribute_declaration:6b435a3df84bf6f74b66697d",
+      "quote": "To manage these variations within our model, we first structure each action in a JSON format (i.e., {'action': 'action type', 'value': 'element', 'position': [x,y]}), where [x,y] represents relative coordinates on 0-1. This allows us to standardize actions from diverse devices into a unified format. Secondly, we provide the model with a 'README' in the system prompt, documenting each action's usage within the action space (e.g., 'CLICK': Click on an element, value is not applicable and the position [x,y] is required.) This setup encourages the model to interpret the action space document rather than memorizing fixed actions, enabling it to execute actions at test time in a function-calling manner [52]. Next, we discuss the relationship between action and other modalities, as illustrated in Fig.6.",
+      "char_span": [
+        0,
+        807
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/169",
+      "subject": "action",
+      "property": "provide the model with a 'README' in the system prompt",
+      "relation": "present",
+      "id": "attribute_declaration:c549c19abdd876cddf458d83",
+      "quote": "To manage these variations within our model, we first structure each action in a JSON format (i.e., {'action': 'action type', 'value': 'element', 'position': [x,y]}), where [x,y] represents relative coordinates on 0-1. This allows us to standardize actions from diverse devices into a unified format. Secondly, we provide the model with a 'README' in the system prompt, documenting each action's usage within the action space (e.g., 'CLICK': Click on an element, value is not applicable and the position [x,y] is required.) This setup encourages the model to interpret the action space document rather than memorizing fixed actions, enabling it to execute actions at test time in a function-calling manner [52]. Next, we discuss the relationship between action and other modalities, as illustrated in Fig.6.",
+      "char_span": [
+        0,
+        807
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/199",
+      "subject": "Web-visual elements",
+      "property": "retaining only visual-related elements such as those tagged with 'Button' or 'Checkbox'",
+      "relation": "present",
+      "id": "attribute_declaration:da5d18adebcc00dadb4afa7d",
+      "quote": "(i) Web-visual elements: The web provides a highly accessible, text-rich source of UI data, easily crawled from HTML [44]. Our statistical analysis shows that the 'static text' tag accounts for a significant portion (40%). Given that most VLMs already with strong OCR capabilities [2, 41], we focus on collect visually rich elements. To this end, we developed a parser and collected 22K screenshots, retaining only visual-related elements such as those tagged with 'Button' or 'Checkbox'. By removing static text",
+      "char_span": [
+        0,
+        512
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/199",
+      "subject": "Web-visual elements",
+      "property": "removing static text",
+      "relation": "removed",
+      "id": "attribute_declaration:814a96c26d8b563fabf10b6b",
+      "quote": "(i) Web-visual elements: The web provides a highly accessible, text-rich source of UI data, easily crawled from HTML [44]. Our statistical analysis shows that the 'static text' tag accounts for a significant portion (40%). Given that most VLMs already with strong OCR capabilities [2, 41], we focus on collect visually rich elements. To this end, we developed a parser and collected 22K screenshots, retaining only visual-related elements such as those tagged with 'Button' or 'Checkbox'. By removing static text",
+      "char_span": [
+        0,
+        512
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/211",
+      "subject": "Balance Data by Sampling",
+      "property": "giving each batch a comparable probability of including different data types",
+      "relation": "present",
+      "id": "attribute_declaration:a256e463fc26bd7093caf4ce",
+      "quote": "Balance Data by Sampling: As shown in Tab.1, data scale varies significantly across types (e.g., only 100 desktop samples). To ensure fair exposure over each type, we develop a sampling strategy during training, giving each batch a comparable probability of including different data types.",
+      "char_span": [
+        0,
+        289
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/247",
+      "subject": "cross-layer insertion",
+      "property": "layers alternate between inserted and non-inserted",
+      "relation": "present",
+      "id": "attribute_declaration:18e113c7dee56d216aef467b",
+      "quote": "Selection of Layers Insertion. In Tab.9b, we present an ablation study on different insertion strategies, including insertion across all layers, early or late X layers, and crosslayer insertion, where layers alternate between inserted and non-inserted. With the same number of inserted layers, cross-layer insertion significantly outperforms both early and late insertion.",
+      "char_span": [
+        0,
+        372
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:2058497ead2ff2f41b7367f3",
+      "row_id": "row:2411.17465v1-table-4:b0:r0",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:756a08b0566415ae6970f29c",
+      "row_id": "row:2411.17465v1-table-4:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:acd72647804d0b5e4ef41503",
+      "row_id": "row:2411.17465v1-table-4:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:3bffd73f57a3b2402a5e2c16",
+      "row_id": "row:2411.17465v1-table-4:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:da5d18adebcc00dadb4afa7d",
+      "row_id": "row:2411.17465v1-table-7:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:814a96c26d8b563fabf10b6b",
+      "row_id": "row:2411.17465v1-table-7:b0:r3",
+      "state": false
+    },
+    {
+      "declaration_id": "attribute_declaration:a256e463fc26bd7093caf4ce",
+      "row_id": "row:2411.17465v1-table-7:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:18e113c7dee56d216aef467b",
+      "row_id": "row:2411.17465v1-table-5:b0:r3",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2411.17465v1:paragraph:#/texts/195",
+      "subject": "interleaved vision-action stream",
+      "property": "optionally mask parts of the visual history depending on the application",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:2058497ead2ff2f41b7367f3",
+      "agreed_rows": [
+        "row:2411.17465v1-table-4:b0:r0"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:756a08b0566415ae6970f29c",
+      "agreed_rows": [
+        "row:2411.17465v1-table-4:b0:r1"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:acd72647804d0b5e4ef41503",
+      "agreed_rows": [
+        "row:2411.17465v1-table-4:b0:r2"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:3bffd73f57a3b2402a5e2c16",
+      "agreed_rows": [
+        "row:2411.17465v1-table-4:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:78ddc7a6056962421582390e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6ba03aefe980e17d06af76ec",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:30a206c6bd0489f8d19e101e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:9fec850eda3f5aaf3c51f399",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:0cd7755f8cf34081e69bc17d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:018dc98593ee9040358f79fe",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c37ab92dda010af998d60461",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e33fd4cf7763a6800a85afc6",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:440e251e114c555774bb44e8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4727ef558ec72a189adf2ff0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:52589afe1292a7984a1cd506",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:84e88776450b876315c9dce0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c5e0b59b7cb813ad7b2247aa",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6b435a3df84bf6f74b66697d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c549c19abdd876cddf458d83",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:da5d18adebcc00dadb4afa7d",
+      "agreed_rows": [
+        "row:2411.17465v1-table-7:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:814a96c26d8b563fabf10b6b",
+      "agreed_rows": [
+        "row:2411.17465v1-table-7:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:a256e463fc26bd7093caf4ce",
+      "agreed_rows": [
+        "row:2411.17465v1-table-7:b0:r7"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:18e113c7dee56d216aef467b",
+      "agreed_rows": [
+        "row:2411.17465v1-table-5:b0:r3"
+      ],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 12263.024541083723
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 6084.415125194937
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 5057.79887503013
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "c19e7b4643fc410e97edcac63ded5e08ce8d6a6e88bc9d3d2e827fff5b12943d"
+}

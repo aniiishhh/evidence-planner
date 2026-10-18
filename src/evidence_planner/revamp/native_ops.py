@@ -5,6 +5,7 @@ from decimal import Decimal
 from fractions import Fraction
 from time import perf_counter
 
+from evidence_planner.revamp import attribute_access
 from evidence_planner.revamp.access import Reads
 from evidence_planner.revamp.analytical import quantity
 from evidence_planner.revamp.native_catalog import effective_unit
@@ -13,7 +14,7 @@ PAIRED = {"difference", "percentage_point_change", "relative_change", "ratio"}
 AGGREGATE = {"count", "sum", "mean", "distinct", "count_distinct"}
 
 
-def column_rows(api, step, selection, plan, rd):
+def column_rows(api, step, selection, plan, rd, attribute_cache=None):
     cat = api.native
     gid = cat.aliases[selection.column]
     g = cat.columns[gid]
@@ -28,6 +29,7 @@ def column_rows(api, step, selection, plan, rd):
             and not step.upper
             and not step.group_by
             and step.operation in {"min", "max", "top_k"}
+            and not step.attribute_filters
         )
         covers = api.native_index.ordered(gid, step.direction, step.limit if bounded_top else None)
         rd.work["ordered_seeks"] += 1
@@ -55,6 +57,10 @@ def column_rows(api, step, selection, plan, rd):
         if not rid.startswith("row:"):
             rid = "row:" + rid
         if chosen and rid not in chosen:
+            continue
+        if step.attribute_filters and not all(attribute_access.matches(
+            api, predicate, rid, plan, rd, attribute_cache if attribute_cache is not None else {}
+        ) for predicate in step.attribute_filters):
             continue
         if g["datatype"] == "number":
             val = r["data"]["value"]
@@ -144,7 +150,9 @@ def execute(api, step, plan):
                     "This source table is incompletely extracted; a full-population aggregate or ranking is not reliable yet"
                 )
     rd = Reads(api.store)
-    populations = [column_rows(api, step, s, plan, rd) for s in step.selections]
+    attribute_cache = {}
+    populations = [column_rows(api, step, s, plan, rd, attribute_cache) for s in step.selections]
+    attribute_coverage = attribute_access.coverage(api, step)
     selections = [selected for selected, _ in populations]
     examined = {r['id']: (r, rid) for _, population in populations for r, rid in population}
     pairs = [p for sub in selections for p in sub]
@@ -289,16 +297,19 @@ def execute(api, step, plan):
                     "source": api.source(r, rd),
                 }
             )
+    evidence.extend(attribute_access.source_evidence(api, attribute_coverage, rd))
     materialization_ms = (perf_counter() - start) * 1000
     return {
         "plan": plan,
         "evidence": evidence,
         "measurements": measurements,
         "analytical": analysis,
+        "attribute_coverage": attribute_coverage,
         "signature": {
             "evidence": [e["id"] for e in evidence],
             "measurements": [m["id"] for m in measurements],
             "analytical": analysis,
+            "attribute_coverage": attribute_coverage,
         },
         "work": dict(rd.work),
         "vector_work": {},

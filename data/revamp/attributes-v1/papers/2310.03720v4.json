@@ -1,0 +1,385 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2310.03720v4",
+  "declarations": [
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/49",
+      "subject": "SteP",
+      "property": "defines a Markov Decision Process (MDP) where the state is a stack of policies",
+      "relation": "present",
+      "id": "attribute_declaration:010715cd79a0059b5c8b21e4",
+      "quote": "We propose Stacked LLM Policies for Actions on the Web (SteP), a method to perform a diverse set of web tasks by dynamically composing policies. SteP defines a Markov Decision Process (MDP) where the state is a stack of policies. The stack stores the dynamic control state capturing the chain of policy calls that evolves over time. At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack. For instance, in Fig. 1 task, the stack initializes with a search_list() policy, which can both act on the web page or instantiate another search_list() policy with a different set of arguments.",
+      "char_span": [
+        0,
+        715
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/49",
+      "subject": "SteP",
+      "property": "the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack",
+      "relation": "present",
+      "id": "attribute_declaration:d19bd2ffe0a00a97546dcc20",
+      "quote": "We propose Stacked LLM Policies for Actions on the Web (SteP), a method to perform a diverse set of web tasks by dynamically composing policies. SteP defines a Markov Decision Process (MDP) where the state is a stack of policies. The stack stores the dynamic control state capturing the chain of policy calls that evolves over time. At every time step, the policy on the top of the stack either acts directly on the web page, invokes a new policy that gets pushed onto the stack, or terminates and pops out of the stack. For instance, in Fig. 1 task, the stack initializes with a search_list() policy, which can both act on the web page or instantiate another search_list() policy with a different set of arguments.",
+      "char_span": [
+        0,
+        715
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/52",
+      "subject": "SteP",
+      "property": "defines an MDP over a stack of policies enabling dynamic composition of policies",
+      "relation": "present",
+      "id": "attribute_declaration:f5905937697bb289e92b449d",
+      "quote": "A novel framework SteP that defines an MDP over a stack of policies enabling dynamic composition of policies to solve complex web tasks.",
+      "char_span": [
+        0,
+        136
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/54",
+      "subject": "SteP",
+      "property": "meta-policy that wraps around any existing policy class",
+      "relation": "present",
+      "id": "attribute_declaration:b8c343d6b444e9f8b34d5961",
+      "quote": "Implementation of SteP as a meta-policy that wraps around any existing policy class.",
+      "char_span": [
+        0,
+        84
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/59",
+      "subject": "SteP",
+      "property": "allows any policy to dynamically call any other policy in the library, with control state being tracked using a policy stack",
+      "relation": "present",
+      "id": "attribute_declaration:48fcfd4a0c61b3eaa5178acc",
+      "quote": "Language models for decision making. Instruction following LLMs have shown impressive decision making capabilities (Huang et al., 2022a; Brown et al., 2020) and tool use (Schick et al., 2023; Yang et al., 2024) by chaining together reason and actions (Yao et al., 2022b). However, for long-horizon tasks, a single policy with a long chain of reason and action can be error-prone. Broadly works deal with such issues by hierarchical planning (Prasad et al., 2023; Khot et al., 2023; Zhou et al., 2021), defining state machines (Ma et al., 2023), generating code (Wang et al., 2023a; Liang et al., 2022), or by self-correction (Shinn et al., 2023). Hierarchical decision-making has a rich history in AI (Sutton, 1998), where a high-level policy chooses either from a library of skills (Tessler et al., 2017), or predicts subgoals (Nachum et al., 2018) or predicts rewards (Vezhnevets et al., 2017) for a low-level policy. While these methods focus on efficiently learning policies, they restrict the decomposition to a predefined hierarchy of 2 or 3 levels. Instead, our framework allows any policy to dynamically call any other policy in the library, with control state being tracked using a policy stack. Compared to decomposition approaches like DecomP (Khot et al., 2023) which generates a static program with subroutines that cannot invoke each other, SteP decomposes dynamically based on observations and allows policies to invoke each other. Compared to hierarchical planning approaches like ADaPT (Prasad et al., 2023), which predicts a plan, SteP instead predicts policies that can react to failures more quickly.",
+      "char_span": [
+        0,
+        1620
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/59",
+      "subject": "SteP",
+      "property": "decomposes dynamically based on observations and allows policies to invoke each other",
+      "relation": "present",
+      "id": "attribute_declaration:c75fcb3b26f56f34fb6d1d1b",
+      "quote": "Language models for decision making. Instruction following LLMs have shown impressive decision making capabilities (Huang et al., 2022a; Brown et al., 2020) and tool use (Schick et al., 2023; Yang et al., 2024) by chaining together reason and actions (Yao et al., 2022b). However, for long-horizon tasks, a single policy with a long chain of reason and action can be error-prone. Broadly works deal with such issues by hierarchical planning (Prasad et al., 2023; Khot et al., 2023; Zhou et al., 2021), defining state machines (Ma et al., 2023), generating code (Wang et al., 2023a; Liang et al., 2022), or by self-correction (Shinn et al., 2023). Hierarchical decision-making has a rich history in AI (Sutton, 1998), where a high-level policy chooses either from a library of skills (Tessler et al., 2017), or predicts subgoals (Nachum et al., 2018) or predicts rewards (Vezhnevets et al., 2017) for a low-level policy. While these methods focus on efficiently learning policies, they restrict the decomposition to a predefined hierarchy of 2 or 3 levels. Instead, our framework allows any policy to dynamically call any other policy in the library, with control state being tracked using a policy stack. Compared to decomposition approaches like DecomP (Khot et al., 2023) which generates a static program with subroutines that cannot invoke each other, SteP decomposes dynamically based on observations and allows policies to invoke each other. Compared to hierarchical planning approaches like ADaPT (Prasad et al., 2023), which predicts a plan, SteP instead predicts policies that can react to failures more quickly.",
+      "char_span": [
+        0,
+        1620
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/59",
+      "subject": "SteP",
+      "property": "predicts policies that can react to failures more quickly",
+      "relation": "present",
+      "id": "attribute_declaration:5eda595f4fda51b6451e65b0",
+      "quote": "Language models for decision making. Instruction following LLMs have shown impressive decision making capabilities (Huang et al., 2022a; Brown et al., 2020) and tool use (Schick et al., 2023; Yang et al., 2024) by chaining together reason and actions (Yao et al., 2022b). However, for long-horizon tasks, a single policy with a long chain of reason and action can be error-prone. Broadly works deal with such issues by hierarchical planning (Prasad et al., 2023; Khot et al., 2023; Zhou et al., 2021), defining state machines (Ma et al., 2023), generating code (Wang et al., 2023a; Liang et al., 2022), or by self-correction (Shinn et al., 2023). Hierarchical decision-making has a rich history in AI (Sutton, 1998), where a high-level policy chooses either from a library of skills (Tessler et al., 2017), or predicts subgoals (Nachum et al., 2018) or predicts rewards (Vezhnevets et al., 2017) for a low-level policy. While these methods focus on efficiently learning policies, they restrict the decomposition to a predefined hierarchy of 2 or 3 levels. Instead, our framework allows any policy to dynamically call any other policy in the library, with control state being tracked using a policy stack. Compared to decomposition approaches like DecomP (Khot et al., 2023) which generates a static program with subroutines that cannot invoke each other, SteP decomposes dynamically based on observations and allows policies to invoke each other. Compared to hierarchical planning approaches like ADaPT (Prasad et al., 2023), which predicts a plan, SteP instead predicts policies that can react to failures more quickly.",
+      "char_span": [
+        0,
+        1620
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/70",
+      "subject": "SteP",
+      "property": "utilize a library of policies",
+      "relation": "present",
+      "id": "attribute_declaration:e8abe661f596c14284c442b9",
+      "quote": "We present a framework, Stacked LLM Policies for Web Actions (SteP), that performs a range of web tasks by dynamically composing policies. As previously discussed, designing a single policy that solves all tasks is challenging. Instead, we utilize a library of policies \u03a0 which we compose to solve a task. Fig. 2 shows an illustration of SteP solving a web task by dynamically stacking policies from the library. Sec. 4.1, 4.2 discusses the stacked policy model and SteP algorithm respectively.",
+      "char_span": [
+        0,
+        494
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/181",
+      "subject": "SteP",
+      "property": "meta-policy that wraps around a typical Policy class",
+      "relation": "present",
+      "id": "attribute_declaration:2b7b2d40421ebeb2a7251e6d",
+      "quote": "search_customer(..), it initializes the corresponding policy, pushes it to the top of the stack, and assigns it control. Third, if the action indicates that the current policy is done acting, e.g. stop [response], it pops the current policy out of the stack, sends the response to the next policy on the stack, and assigns it control. Key features. Several characteristics emerge from such an approach, notably: Algorithm 1 presents the pseudo-code for SteP. SteP is a meta-policy that wraps around a typical Policy class. SteP maintains a self.stack variable to store the set of active policies. We focus on the predict_action() that takes as input the observation and returns an action and a reason. It begins by initializing the stack with a root policy. It then takes the policy at the top of the stack and invokes its predict_action() function.",
+      "char_span": [
+        0,
+        849
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/181",
+      "subject": "SteP",
+      "property": "maintains a self.stack variable to store the set of active policies",
+      "relation": "present",
+      "id": "attribute_declaration:c0e5cd91f2e0a95a21163374",
+      "quote": "search_customer(..), it initializes the corresponding policy, pushes it to the top of the stack, and assigns it control. Third, if the action indicates that the current policy is done acting, e.g. stop [response], it pops the current policy out of the stack, sends the response to the next policy on the stack, and assigns it control. Key features. Several characteristics emerge from such an approach, notably: Algorithm 1 presents the pseudo-code for SteP. SteP is a meta-policy that wraps around a typical Policy class. SteP maintains a self.stack variable to store the set of active policies. We focus on the predict_action() that takes as input the observation and returns an action and a reason. It begins by initializing the stack with a root policy. It then takes the policy at the top of the stack and invokes its predict_action() function.",
+      "char_span": [
+        0,
+        849
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/184",
+      "subject": "SteP",
+      "property": "Adding a new policy to SteP is easy",
+      "relation": "present",
+      "id": "attribute_declaration:26835a39bb5dd261cc803073",
+      "quote": "2. Scalability. Adding a new policy to SteP is easy. The user constructs the prompt for the policy and adds it to the library with a description. This policy becomes available as part of the action space for any other policy, without requiring any change to the code. 3. Modularity. Each policy tracks only the local context of the specific subproblem it is to the next policy on the stack, and assigns it control.",
+      "char_span": [
+        0,
+        414
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/184",
+      "subject": "SteP",
+      "property": "This policy becomes available as part of the action space for any other policy, without requiring any change to the code",
+      "relation": "present",
+      "id": "attribute_declaration:c85e06f82b9c782fe50559c5",
+      "quote": "2. Scalability. Adding a new policy to SteP is easy. The user constructs the prompt for the policy and adds it to the library with a description. This policy becomes available as part of the action space for any other policy, without requiring any change to the code. 3. Modularity. Each policy tracks only the local context of the specific subproblem it is to the next policy on the stack, and assigns it control.",
+      "char_span": [
+        0,
+        414
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/200",
+      "subject": "Flat",
+      "property": "a single policy that concatenates instructions and examples from all the policies in the library into a single prompt",
+      "relation": "present",
+      "id": "attribute_declaration:1a66d91f20cc6dbc1243d352",
+      "quote": "Additionally, we create baselines to study the following effects: (i) Single vs Decomposed prompt (Flat vs SteP). Flat is a single policy that concatenates instructions and examples from all the policies in the library into a single prompt. (ii) Varying context lengths of prompts (Flat-4k vs Flat-8k). Since the typical policy prompt is less than 4000 tokens, we create two baselines Flat-4K that caps the prompt size to 4000 tokens and Flat-8K that caps it to 8000. (iii) Effect of in-context examples (Zero-shot vs Few-shot). We study effect of adding observation action examples that help associate language instructions to webpage elements.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/200",
+      "subject": "Flat-4K",
+      "property": "caps the prompt size to 4000 tokens",
+      "relation": "present",
+      "id": "attribute_declaration:56bc0e61fb1b71edf96bd362",
+      "quote": "Additionally, we create baselines to study the following effects: (i) Single vs Decomposed prompt (Flat vs SteP). Flat is a single policy that concatenates instructions and examples from all the policies in the library into a single prompt. (ii) Varying context lengths of prompts (Flat-4k vs Flat-8k). Since the typical policy prompt is less than 4000 tokens, we create two baselines Flat-4K that caps the prompt size to 4000 tokens and Flat-8K that caps it to 8000. (iii) Effect of in-context examples (Zero-shot vs Few-shot). We study effect of adding observation action examples that help associate language instructions to webpage elements.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/200",
+      "subject": "Flat-8K",
+      "property": "caps it to 8000",
+      "relation": "present",
+      "id": "attribute_declaration:7f20e045db69ff32d9cd4d14",
+      "quote": "Additionally, we create baselines to study the following effects: (i) Single vs Decomposed prompt (Flat vs SteP). Flat is a single policy that concatenates instructions and examples from all the policies in the library into a single prompt. (ii) Varying context lengths of prompts (Flat-4k vs Flat-8k). Since the typical policy prompt is less than 4000 tokens, we create two baselines Flat-4K that caps the prompt size to 4000 tokens and Flat-8K that caps it to 8000. (iii) Effect of in-context examples (Zero-shot vs Few-shot). We study effect of adding observation action examples that help associate language instructions to webpage elements.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/231",
+      "subject": "SteP",
+      "property": "introduces a library of 14 policies, each with a small set of dedicated instructions and examples with prompt lengths under 4000",
+      "relation": "present",
+      "id": "attribute_declaration:be9dd443a9a30d0aaa1f3653",
+      "quote": "SteP introduces a library of 14 policies, each with a small set of dedicated instructions and examples with prompt lengths under 4000 (see Appendix A.2). This",
+      "char_span": [
+        0,
+        158
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:1a66d91f20cc6dbc1243d352",
+      "row_id": "row:2310.03720v4-table-4:b0:r0",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/163",
+      "subject": "SteP",
+      "property": "The MDP state is augmented with a stack",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/163",
+      "subject": "SteP",
+      "property": "Each policy in the stack maintains its own history of observation, reason, action",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/164",
+      "subject": "SteP",
+      "property": "augment the original MDP actions with two new actions - invoke a new policy",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/168",
+      "subject": "SteP",
+      "property": "The new policy is initialized with an empty history and is pushed onto the stack",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/171",
+      "subject": "SteP",
+      "property": "The policy is popped off the stack, and the response is added to the history",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/182",
+      "subject": "SteP",
+      "property": "Policies are composed dynamically at test time based on observations from the environment",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/182",
+      "subject": "SteP",
+      "property": "The stack can having a varying depth that adapts to task difficulty",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2310.03720v4:paragraph:#/texts/186",
+      "subject": "SteP",
+      "property": "Each policy tracks only the local context of the specific subproblem it is solving",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:010715cd79a0059b5c8b21e4",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:d19bd2ffe0a00a97546dcc20",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:f5905937697bb289e92b449d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b8c343d6b444e9f8b34d5961",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:48fcfd4a0c61b3eaa5178acc",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c75fcb3b26f56f34fb6d1d1b",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5eda595f4fda51b6451e65b0",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e8abe661f596c14284c442b9",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:2b7b2d40421ebeb2a7251e6d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c0e5cd91f2e0a95a21163374",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:26835a39bb5dd261cc803073",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c85e06f82b9c782fe50559c5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:1a66d91f20cc6dbc1243d352",
+      "agreed_rows": [
+        "row:2310.03720v4-table-4:b0:r0"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:56bc0e61fb1b71edf96bd362",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:7f20e045db69ff32d9cd4d14",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:be9dd443a9a30d0aaa1f3653",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 9692.314540967345
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4345.09712504223
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4163.173833396286
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "9e99294e797cf9c2cac28c00f8312b4f7ef447af07ea20b385a265225037d4ff"
+}

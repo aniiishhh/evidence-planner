@@ -253,7 +253,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
 def render_numerical(result):
     """Closed-form wording of executed facts; no model arithmetic or quote rewriting."""
     sources = packet(result)
-    condition_ids = {e["id"] for e in result["evidence"] if e.get("kind") == "condition_context"}
+    condition_ids = {e["id"] for e in result["evidence"] if e.get("kind") in {"condition_context", "attribute_support"}}
     sentences = []
     computations = [(k, v) for k, v in sources.items() if k.startswith("C")]
     if computations:
@@ -307,10 +307,15 @@ def render_numerical(result):
                 sentences.append({"text": text, "citations": [key], "quotes": [source["text"]]})
             elif key.startswith("S") and source["record_ids"][0] not in condition_ids:
                 sentences.append({"text": source["text"], "citations": [key], "quotes": [source["text"]]})
+    coverages = result.get("attribute_coverages", []) or ([result["attribute_coverage"]] if result.get("attribute_coverage") else [])
+    limitations = []
+    for coverage in coverages:
+        if coverage["unknown_configurations"]:
+            limitations.append(f"Capability applicability is unknown for {coverage['unknown_configurations']} other configurations; this result covers source-supported members only.")
     return {
         "status": "executed_facts" if sentences else "insufficient_evidence",
         "sentences": sentences,
-        "limitations": [],
+        "limitations": limitations,
         "sources": sources,
         "method": "deterministic_database_rendering",
         "qualification": "Wording copies stored source facts and executed computations; source extraction and semantic selection remain separately qualified.",

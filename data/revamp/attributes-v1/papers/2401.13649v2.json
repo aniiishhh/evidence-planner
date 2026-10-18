@@ -1,0 +1,835 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2401.13649v2",
+  "declarations": [
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/49",
+      "subject": "Set-of-Marks (SoM) prompting",
+      "property": "label it with a bounding box and an ID",
+      "relation": "introduced",
+      "id": "attribute_declaration:38987415c66e74682d52344a",
+      "quote": "We introduce a new visual representation inspired by Set-of-Marks (SoM) prompting (Yang et al., 2023a). For every interactable element on the webpage, we label it with a bounding box and an ID (Fig. 2), producing a screenshot for visual agents to reference elements on the page using their unique ID. We provide more details and analysis in Sec. 5.3.",
+      "char_span": [
+        0,
+        350
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/111",
+      "subject": "Image Screenshot + Captions + Accessibility Tree",
+      "property": "accessibility tree representation augmented with image captions as accessibility tree alt-text",
+      "relation": "present",
+      "id": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "quote": "Image Screenshot + Captions + Accessibility Tree: This approach provides the accessibility tree representation augmented with image captions as accessibility tree alt-text from BLIP-2-T5XL (similar to the caption-augmented agent), as well as the screenshot of the current webpage as inputs. This provides the model with both the structural information and the visual context of the website.",
+      "char_span": [
+        0,
+        390
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/111",
+      "subject": "Image Screenshot + Captions + Accessibility Tree",
+      "property": "screenshot of the current webpage as inputs",
+      "relation": "present",
+      "id": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "quote": "Image Screenshot + Captions + Accessibility Tree: This approach provides the accessibility tree representation augmented with image captions as accessibility tree alt-text from BLIP-2-T5XL (similar to the caption-augmented agent), as well as the screenshot of the current webpage as inputs. This provides the model with both the structural information and the visual context of the website.",
+      "char_span": [
+        0,
+        390
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/112",
+      "subject": "Image Screenshot + Captions + SoM",
+      "property": "annotate every interactable element on the webpage with a bounding box and a unique ID",
+      "relation": "present",
+      "id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "quote": "Image Screenshot + Captions + SoM: Inspired by Set-of-Marks prompting (Yang et al., 2023a), we perform an initial preprocessing step by using JavaScript to automatically annotate every interactable element on the webpage with a bounding box and a unique ID. The annotated screenshot containing bounding boxes and IDs, are provided as input to the multimodal model along with a text representation of the SoM (see Fig. 2). Similar to the baselines above, we also provide the captions from BLIP-2-T5XL for all img elements on the page. There have been several projects 3 that propose similar representations. Most have been proofof-concept demos, and to the best of our knowledge, we are the first to systematically benchmark this on a realistic and interactive web environment.",
+      "char_span": [
+        0,
+        776
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/112",
+      "subject": "Image Screenshot + Captions + SoM",
+      "property": "text representation of the SoM",
+      "relation": "present",
+      "id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "quote": "Image Screenshot + Captions + SoM: Inspired by Set-of-Marks prompting (Yang et al., 2023a), we perform an initial preprocessing step by using JavaScript to automatically annotate every interactable element on the webpage with a bounding box and a unique ID. The annotated screenshot containing bounding boxes and IDs, are provided as input to the multimodal model along with a text representation of the SoM (see Fig. 2). Similar to the baselines above, we also provide the captions from BLIP-2-T5XL for all img elements on the page. There have been several projects 3 that propose similar representations. Most have been proofof-concept demos, and to the best of our knowledge, we are the first to systematically benchmark this on a realistic and interactive web environment.",
+      "char_span": [
+        0,
+        776
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/112",
+      "subject": "Image Screenshot + Captions + SoM",
+      "property": "captions from BLIP-2-T5XL for all img elements",
+      "relation": "present",
+      "id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "quote": "Image Screenshot + Captions + SoM: Inspired by Set-of-Marks prompting (Yang et al., 2023a), we perform an initial preprocessing step by using JavaScript to automatically annotate every interactable element on the webpage with a bounding box and a unique ID. The annotated screenshot containing bounding boxes and IDs, are provided as input to the multimodal model along with a text representation of the SoM (see Fig. 2). Similar to the baselines above, we also provide the captions from BLIP-2-T5XL for all img elements on the page. There have been several projects 3 that propose similar representations. Most have been proofof-concept demos, and to the best of our knowledge, we are the first to systematically benchmark this on a realistic and interactive web environment.",
+      "char_span": [
+        0,
+        776
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/108",
+      "subject": "Caption-augmented",
+      "property": "pretrained image captioning models on every img element on the HTML page",
+      "relation": "present",
+      "id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "quote": "VisualWebArena is a visually grounded benchmark, and we expect that leveraging complementary visual information would improve performance. Hence, we run pretrained image captioning models on every img element on the HTML page, and augment the accessibility tree with this information as the image alt-text before passing this as input to the LLM agents. If a task contains input images, we also caption them and include the captions as part of the prompt. We run experiments on GPT-3.5 with two recent image captioning models, BLIP-2-T5XL (Li et al., 2023) and LLaVA-v1.57B (Liu et al., 2023a). Our results with GPT-3.5 as the LLM backbone (\"Caption-augmented\" section of Tab. 3) suggest that the LLaVA and BLIP-2 captioning models achieve comparable performance. Since BLIP-2 achieves a slightly higher success rate, is a smaller model, and requires less GPU VRAM, we use it as the captioning backbone for the remaining experiments.",
+      "char_span": [
+        0,
+        933
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/108",
+      "subject": "Caption-augmented",
+      "property": "augment the accessibility tree with this information as the image alt-text",
+      "relation": "present",
+      "id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "quote": "VisualWebArena is a visually grounded benchmark, and we expect that leveraging complementary visual information would improve performance. Hence, we run pretrained image captioning models on every img element on the HTML page, and augment the accessibility tree with this information as the image alt-text before passing this as input to the LLM agents. If a task contains input images, we also caption them and include the captions as part of the prompt. We run experiments on GPT-3.5 with two recent image captioning models, BLIP-2-T5XL (Li et al., 2023) and LLaVA-v1.57B (Liu et al., 2023a). Our results with GPT-3.5 as the LLM backbone (\"Caption-augmented\" section of Tab. 3) suggest that the LLaVA and BLIP-2 captioning models achieve comparable performance. Since BLIP-2 achieves a slightly higher success rate, is a smaller model, and requires less GPU VRAM, we use it as the captioning backbone for the remaining experiments.",
+      "char_span": [
+        0,
+        933
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/108",
+      "subject": "Caption-augmented",
+      "property": "caption them and include the captions as part of the prompt",
+      "relation": "present",
+      "id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "quote": "VisualWebArena is a visually grounded benchmark, and we expect that leveraging complementary visual information would improve performance. Hence, we run pretrained image captioning models on every img element on the HTML page, and augment the accessibility tree with this information as the image alt-text before passing this as input to the LLM agents. If a task contains input images, we also caption them and include the captions as part of the prompt. We run experiments on GPT-3.5 with two recent image captioning models, BLIP-2-T5XL (Li et al., 2023) and LLaVA-v1.57B (Liu et al., 2023a). Our results with GPT-3.5 as the LLM backbone (\"Caption-augmented\" section of Tab. 3) suggest that the LLaVA and BLIP-2 captioning models achieve comparable performance. Since BLIP-2 achieves a slightly higher success rate, is a smaller model, and requires less GPU VRAM, we use it as the captioning backbone for the remaining experiments.",
+      "char_span": [
+        0,
+        933
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/106",
+      "subject": "text-based LLM agents",
+      "property": "Chain-ofThought prompting",
+      "relation": "present",
+      "id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "quote": "Several prior works developed autonomous agents by prompting text-based LLMs (Zhou et al., 2024; Kim et al., 2023; Liu et al., 2023d). We benchmark several text-based LLM agents with Chain-ofThought prompting (Wei et al., 2022) over the accessibility tree representations of the websites as input, and leave more advanced prompting strategies for future work. We test API-based LLMs, including GPT-4 Turbo (gpt-4-1106-preview), GPT3.5 Turbo (gpt-3.5-turbo-1106), and GeminiPro, as well as open sourced LLMs (LLaMA-270B, Mixtral-8x7B).",
+      "char_span": [
+        0,
+        534
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/106",
+      "subject": "text-based LLM agents",
+      "property": "accessibility tree representations of the websites as input",
+      "relation": "present",
+      "id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "quote": "Several prior works developed autonomous agents by prompting text-based LLMs (Zhou et al., 2024; Kim et al., 2023; Liu et al., 2023d). We benchmark several text-based LLM agents with Chain-ofThought prompting (Wei et al., 2022) over the accessibility tree representations of the websites as input, and leave more advanced prompting strategies for future work. We test API-based LLMs, including GPT-4 Turbo (gpt-4-1106-preview), GPT3.5 Turbo (gpt-3.5-turbo-1106), and GeminiPro, as well as open sourced LLMs (LLaMA-270B, Mixtral-8x7B).",
+      "char_span": [
+        0,
+        534
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/89",
+      "subject": "Classifieds",
+      "property": "OSClass",
+      "relation": "present",
+      "id": "attribute_declaration:6dc709b953c9e72776cb06de",
+      "quote": "Classifieds We introduce a new Classifieds website in VisualWebArena, inspired by real world marketplaces such as Craigslist and Facebook Marketplace. The Classifieds site contains 65,955 listings and provides a distinct environment compared to existing ones in WebArena, introducing visually grounded tasks centered around user interactions typical in classifieds websites (posting, searching, commenting). The site's infrastructure uses OSClass, a robust open-source Content Management System (CMS) designed for classifieds ads, used in multiple real world sites. OSClass enables functions such as search, posting, commenting, and leaving reviews and ratings. More details about the environment are provided in Appendix. D.",
+      "char_span": [
+        0,
+        725
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/89",
+      "subject": "Classifieds",
+      "property": "search, posting, commenting, and leaving reviews and ratings",
+      "relation": "present",
+      "id": "attribute_declaration:4f3531a358a28c221ee6cad1",
+      "quote": "Classifieds We introduce a new Classifieds website in VisualWebArena, inspired by real world marketplaces such as Craigslist and Facebook Marketplace. The Classifieds site contains 65,955 listings and provides a distinct environment compared to existing ones in WebArena, introducing visually grounded tasks centered around user interactions typical in classifieds websites (posting, searching, commenting). The site's infrastructure uses OSClass, a robust open-source Content Management System (CMS) designed for classifieds ads, used in multiple real world sites. OSClass enables functions such as search, posting, commenting, and leaving reviews and ratings. More details about the environment are provided in Appendix. D.",
+      "char_span": [
+        0,
+        725
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/79",
+      "subject": "must_exclude",
+      "property": "converse of must_include",
+      "relation": "introduced",
+      "id": "attribute_declaration:987e95d2f613088fb0c54626",
+      "quote": "must_exclude: We introduce this function, which is the converse of must_include. A reward of 0 is assigned if any element from a set a\u2217 is found in \u02c6a (and 1 otherwise). For instance, if \u02c6a = \"$1.99, $2.50, $10.00\" and a\u2217 = {\"1.50\", \"2.00\"}, the reward is 1 as none of the prohibited elements are in the output.",
+      "char_span": [
+        0,
+        311
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/81",
+      "subject": "eval_vqa",
+      "property": "queries a VLM capable of performing visual question answering (VQA)",
+      "relation": "introduced",
+      "id": "attribute_declaration:aa459f8200bd6f4610be746e",
+      "quote": "eval_vqa: Similar to fuzzy_match, this function queries a VLM capable of performing visual question answering (VQA) (Antol et al., 2015). We use BLIP-2-T5XL (Li et al., 2023) in our implementation. We query the VLM with an image and a question. If the output of the VLM contains the groundtruth answer a\u2217 , a reward of 1 is assigned. This is useful for evaluating more open ended tasks, e.g., \"Buy me a green hoodie under $10.\". There are many possible products that satisfy this objective, and it would be infeasible to enumerate all their IDs.",
+      "char_span": [
+        0,
+        545
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/84",
+      "subject": "eval_fuzzy_image_match",
+      "property": "structural similarity index measure (SSIM)",
+      "relation": "introduced",
+      "id": "attribute_declaration:e65f504f86b7f28f6c5bb863",
+      "quote": "eval_fuzzy_image_match: This function checks whether a query image is similar to a groundtruth image according to the structural similarity index measure (SSIM) (Wang et al., 2004). If the SSIM between the query and groundtruth images is higher than a threshold t \u2208 [0, 1], a reward of 1 is assigned.",
+      "char_span": [
+        0,
+        300
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/46",
+      "subject": "Raw web page HTML as a Document Object Model (DOM) tree",
+      "property": "used in previous works on autonomous web agents",
+      "relation": "present",
+      "id": "attribute_declaration:59262f54d6531a8b4cdc745c",
+      "quote": "Raw web page HTML as a Document Object Model (DOM) tree, used in previous works on autonomous web agents (Shi et al., 2017; Liu et al., 2018; Deng et al., 2023).",
+      "char_span": [
+        0,
+        161
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/48",
+      "subject": "Web screenshots as RGB arrays",
+      "property": "demonstrated efficacy in prior work",
+      "relation": "present",
+      "id": "attribute_declaration:e047754a314658dd6e1e373c",
+      "quote": "Web screenshots as RGB arrays, which has demonstrated efficacy in prior work (Gur et al., 2023; Hong et al., 2023; Yan et al., 2023).",
+      "char_span": [
+        0,
+        133
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/47",
+      "subject": "accessibility tree",
+      "property": "primary representation that WebArena (Zhou et al., 2024) uses for its baseline LLM agents",
+      "relation": "present",
+      "id": "attribute_declaration:730550f813503dd2cd320067",
+      "quote": "The accessibility tree, 1 which provides a structured and simplified representation of the webpage content that is optimized for assistive technologies. This is the primary representation that WebArena (Zhou et al., 2024) uses for its baseline LLM agents.",
+      "char_span": [
+        0,
+        255
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/51",
+      "subject": "agents with accessibility tree representations",
+      "property": "argument is the element ID in the tree",
+      "relation": "present",
+      "id": "attribute_declaration:d630f44fd8442daa580cf41b",
+      "quote": "The full set of actions A is summarized in Tab. 1. The arguments for action at is the unique element ID from the current observation ot. An advantage of this representation (over predicting (x, y) coordinates) is that it allows us to focus on high level reasoning rather than low-level control, as many SOTA VLMs and LLMs were not explicitly trained for referencing elements at such fine granularity. For the agents with accessibility tree representations, the argument is the element ID in the tree.",
+      "char_span": [
+        0,
+        500
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/71",
+      "subject": "SoM representation",
+      "property": "unique IDs assigned in the current page",
+      "relation": "present",
+      "id": "attribute_declaration:2e1cd150fb58a535bae286a8",
+      "quote": "For the SoM representation, we use the unique IDs assigned in the current page (see Fig. 2).",
+      "char_span": [
+        0,
+        92
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/405",
+      "subject": "multimodal and SoM models",
+      "property": "screenshot of each in-context example as well as the screenshot of the current page",
+      "relation": "present",
+      "id": "attribute_declaration:a64cc81bf61ebcca44fc3798",
+      "quote": "The system message and the prompt with incontext examples for the baseline SoM agents are shown in Fig. 16 and Fig. 17 respectively. We prompt the model with 3 in-context examples for all baselines. For multimodal and SoM models, we include the screenshot of each in-context example as well as the screenshot of the current page. For text-only and caption augmented models, the examples consist of just the text and captions.",
+      "char_span": [
+        0,
+        425
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/405",
+      "subject": "text-only and caption augmented models",
+      "property": "examples consist of just the text and captions",
+      "relation": "present",
+      "id": "attribute_declaration:5b9b01f3e2d552ef155ac093",
+      "quote": "The system message and the prompt with incontext examples for the baseline SoM agents are shown in Fig. 16 and Fig. 17 respectively. We prompt the model with 3 in-context examples for all baselines. For multimodal and SoM models, we include the screenshot of each in-context example as well as the screenshot of the current page. For text-only and caption augmented models, the examples consist of just the text and captions.",
+      "char_span": [
+        0,
+        425
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2401.13649v2:paragraph:#/texts/93",
+      "subject": "unachievable tasks",
+      "property": "require agents to output a reason why the task is unachievable",
+      "relation": "present",
+      "id": "attribute_declaration:b9600dec722a1af5fe912786",
+      "quote": "Task Creation We introduce a set of 910 new tasks, split across the three sites detailed earlier. We focus on curating realistic visually grounded tasks, following a similar process as task creation in WebArena. We start by having 6 graduate students (co-authors of this paper) write intent templates (e.g., \"Find me the {{attribute}} {{item}}. It should be between {{range}}.\"), which can be manually expanded by the annotator to form multiple tasks (e.g., \"Find me the cheapest red Toyota. It should be between $3000 to $6000.\"). We encouraged the annotators to be creative, and make use of the visual layouts of the websites, input images, and cross-site functionalities to develop creative and realistic tasks. When tasks include input images, these were sourced from royalty-free, attribution-free sources and MS-COCO (Lin et al., 2014). Annotators also wrote the reward functions using the primitives described in Sec. 3.3. We collected a total of 314 unique templates (average of 2.9 tasks per template). While the majority of tasks can be solved, we also included a small subset (46 tasks, or 5.1%) which are unachievable. This subset tests the ability of agents to terminate early in the event where a task cannot be solved, which is essential in many real world scenarios. For unachievable tasks, we require agents to output a reason why the task is unachievable, which is evaluated using the fuzzy_match function (Sec. 3.3).",
+      "char_span": [
+        0,
+        1435
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "row_id": "row:2401.13649v2-table-2:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "row_id": "row:2401.13649v2-table-2:b0:r12",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "row_id": "row:2401.13649v2-table-2:b0:r13",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "row_id": "row:2401.13649v2-table-2:b0:r14",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "row_id": "row:2401.13649v2-table-2:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "row_id": "row:2401.13649v2-table-2:b0:r12",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "row_id": "row:2401.13649v2-table-2:b0:r13",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "row_id": "row:2401.13649v2-table-2:b0:r14",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-2:b0:r15",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-2:b0:r16",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-2:b0:r17",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-2:b0:r18",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-4:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-4:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "row_id": "row:2401.13649v2-table-4:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-2:b0:r15",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-2:b0:r16",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-2:b0:r17",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-2:b0:r18",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-4:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-4:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "row_id": "row:2401.13649v2-table-4:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-2:b0:r15",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-2:b0:r16",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-2:b0:r17",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-2:b0:r18",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-4:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-4:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "row_id": "row:2401.13649v2-table-4:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r6",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-2:b0:r9",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:1e92c30329ef62543b480f54",
+      "row_id": "row:2401.13649v2-table-4:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r6",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-2:b0:r9",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "row_id": "row:2401.13649v2-table-4:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r5",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r6",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r7",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r8",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-2:b0:r9",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:6c419bbeab468c7861832faa",
+      "row_id": "row:2401.13649v2-table-4:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "row_id": "row:2401.13649v2-table-2:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "row_id": "row:2401.13649v2-table-2:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "row_id": "row:2401.13649v2-table-2:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "row_id": "row:2401.13649v2-table-2:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "row_id": "row:2401.13649v2-table-2:b0:r4",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "row_id": "row:2401.13649v2-table-2:b0:r0",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "row_id": "row:2401.13649v2-table-2:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "row_id": "row:2401.13649v2-table-2:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "row_id": "row:2401.13649v2-table-2:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "row_id": "row:2401.13649v2-table-2:b0:r4",
+      "state": true
+    }
+  ],
+  "rejected": [],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:38987415c66e74682d52344a",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:30658ac96b3d3954a76c1f43",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r11",
+        "row:2401.13649v2-table-2:b0:r12",
+        "row:2401.13649v2-table-2:b0:r13",
+        "row:2401.13649v2-table-2:b0:r14"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ba00e6eca01cb9fea8e0f913",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r11",
+        "row:2401.13649v2-table-2:b0:r12",
+        "row:2401.13649v2-table-2:b0:r13",
+        "row:2401.13649v2-table-2:b0:r14"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:c2e125930e1bf4f6154e1b40",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r15",
+        "row:2401.13649v2-table-2:b0:r16",
+        "row:2401.13649v2-table-2:b0:r17",
+        "row:2401.13649v2-table-2:b0:r18",
+        "row:2401.13649v2-table-4:b0:r1",
+        "row:2401.13649v2-table-4:b0:r2",
+        "row:2401.13649v2-table-4:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:f19887f589d5f617a4f3e934",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r15",
+        "row:2401.13649v2-table-2:b0:r16",
+        "row:2401.13649v2-table-2:b0:r17",
+        "row:2401.13649v2-table-2:b0:r18",
+        "row:2401.13649v2-table-4:b0:r1",
+        "row:2401.13649v2-table-4:b0:r2",
+        "row:2401.13649v2-table-4:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:a9b5441061af52fb23bf9acc",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r15",
+        "row:2401.13649v2-table-2:b0:r16",
+        "row:2401.13649v2-table-2:b0:r17",
+        "row:2401.13649v2-table-2:b0:r18",
+        "row:2401.13649v2-table-4:b0:r1",
+        "row:2401.13649v2-table-4:b0:r2",
+        "row:2401.13649v2-table-4:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:1e92c30329ef62543b480f54",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r10",
+        "row:2401.13649v2-table-2:b0:r5",
+        "row:2401.13649v2-table-2:b0:r6",
+        "row:2401.13649v2-table-2:b0:r7",
+        "row:2401.13649v2-table-2:b0:r8",
+        "row:2401.13649v2-table-2:b0:r9",
+        "row:2401.13649v2-table-4:b0:r0"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:dd7e861f18c65ca0654dcc62",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r10",
+        "row:2401.13649v2-table-2:b0:r5",
+        "row:2401.13649v2-table-2:b0:r6",
+        "row:2401.13649v2-table-2:b0:r7",
+        "row:2401.13649v2-table-2:b0:r8",
+        "row:2401.13649v2-table-2:b0:r9",
+        "row:2401.13649v2-table-4:b0:r0"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6c419bbeab468c7861832faa",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r10",
+        "row:2401.13649v2-table-2:b0:r5",
+        "row:2401.13649v2-table-2:b0:r6",
+        "row:2401.13649v2-table-2:b0:r7",
+        "row:2401.13649v2-table-2:b0:r8",
+        "row:2401.13649v2-table-2:b0:r9",
+        "row:2401.13649v2-table-4:b0:r0"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:883bd4089b2007a3b5c990db",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r0",
+        "row:2401.13649v2-table-2:b0:r1",
+        "row:2401.13649v2-table-2:b0:r2",
+        "row:2401.13649v2-table-2:b0:r3",
+        "row:2401.13649v2-table-2:b0:r4"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:768e726dfbb30d54d4c0d741",
+      "agreed_rows": [
+        "row:2401.13649v2-table-2:b0:r0",
+        "row:2401.13649v2-table-2:b0:r1",
+        "row:2401.13649v2-table-2:b0:r2",
+        "row:2401.13649v2-table-2:b0:r3",
+        "row:2401.13649v2-table-2:b0:r4"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:6dc709b953c9e72776cb06de",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:4f3531a358a28c221ee6cad1",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:987e95d2f613088fb0c54626",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:aa459f8200bd6f4610be746e",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e65f504f86b7f28f6c5bb863",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:59262f54d6531a8b4cdc745c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e047754a314658dd6e1e373c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:730550f813503dd2cd320067",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:d630f44fd8442daa580cf41b",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:2e1cd150fb58a535bae286a8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:a64cc81bf61ebcca44fc3798",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5b9b01f3e2d552ef155ac093",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b9600dec722a1af5fe912786",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 9132.210874930024
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 10006.192333996296
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 9505.02304174006
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "0904aab157f3ca61d61e9a4c670f676098ddbd5cb1f7e086d342ca8cd20b735c"
+}

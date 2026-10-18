@@ -3,6 +3,7 @@
 import re
 from collections import defaultdict
 
+from evidence_planner.revamp import attribute_access
 from evidence_planner.revamp.source_adapter import digest
 from evidence_planner.revamp.source_context import SourceContext
 from evidence_planner.revamp.unit_semantics import effective_unit as effective_unit
@@ -124,6 +125,7 @@ class NativeCatalog:
         self.row_aliases = {f"r{i}": rid for i, rid in enumerate(sorted(self.rows))}
         self.column_alias = {v: k for k, v in self.aliases.items()}
         self.row_alias = {v: k for k, v in self.row_aliases.items()}
+        attribute_access.load(self, store)
 
     def row_data(self, rid):
         row = self.rows[rid]
@@ -219,4 +221,5 @@ class NativeCatalog:
             ][:4]
             for rid in g["rows"]:
                 rows[self.row_alias[rid]] = self.row_data(rid)
-        return {"papers": self.papers, "columns": columns, "rows": rows, "contexts": contexts}
+        return {"papers": self.papers, "columns": columns, "rows": rows, "contexts": contexts,
+                "attributes": attribute_access.wire(self, {self.row_aliases[r] for r in rows})}

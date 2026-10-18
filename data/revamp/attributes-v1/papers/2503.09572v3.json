@@ -1,0 +1,645 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2503.09572v3",
+  "declarations": [
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/53",
+      "subject": "PLAN-AND-ACT",
+      "property": "consists of two modules: a PLANNER and an EXECUTOR",
+      "relation": "present",
+      "id": "attribute_declaration:390da61d83ec6a5fedae28d8",
+      "quote": "To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents. Unlike traditional approaches like ReAct based methods [35, 13, 55] that rely on a single model to directly map user queries to a sequence of actions, PLAN-AND-ACT adopts a framework similar to LLMCompiler [19] which consists of two modules: a PLANNER and an EXECUTOR (Figure 1). The PLANNER model generates a sequence of plans that outline the high-level steps required to achieve the goal, while the Executor translates these steps into environmentspecific actions. Furthermore, our framework provides an effective and scalable solution for generating training data to train the PLANNER without requiring manual annotation or a sandbox environment. The difference with LLMCompiler is that we introduce a scalable method that allows finetuning the PLANNER and EXECUTOR components. In particular, our contributions are as follows:",
+      "char_span": [
+        0,
+        1000
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/53",
+      "subject": "PLAN-AND-ACT",
+      "property": "a scalable method that allows finetuning the PLANNER and EXECUTOR components",
+      "relation": "introduced",
+      "id": "attribute_declaration:74e4a18ce5e54bc308228288",
+      "quote": "To equip LLMs to effectively plan for long-horizon tasks more reliably, we introduce PLAN-AND-ACT, a framework that incorporates explicit planning into LLM-based agents. Unlike traditional approaches like ReAct based methods [35, 13, 55] that rely on a single model to directly map user queries to a sequence of actions, PLAN-AND-ACT adopts a framework similar to LLMCompiler [19] which consists of two modules: a PLANNER and an EXECUTOR (Figure 1). The PLANNER model generates a sequence of plans that outline the high-level steps required to achieve the goal, while the Executor translates these steps into environmentspecific actions. Furthermore, our framework provides an effective and scalable solution for generating training data to train the PLANNER without requiring manual annotation or a sandbox environment. The difference with LLMCompiler is that we introduce a scalable method that allows finetuning the PLANNER and EXECUTOR components. In particular, our contributions are as follows:",
+      "char_span": [
+        0,
+        1000
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/5",
+      "subject": "PLAN-AND-ACT",
+      "property": "a PLANNER model which generates structured, high-level plans to achieve user goals, and an EXECUTOR model that translates these plans into environment-specific actions",
+      "relation": "present",
+      "id": "attribute_declaration:63c939e9a1a7361f47448208",
+      "quote": "To address this, we propose PLAN-AND-ACT, a novel framework that incorporates explicit planning into LLM-based agents and introduces a scalable method to enhance plan generation through a novel synthetic data generation method. PLANAND-ACT consists of a PLANNER model which generates structured, high-level plans to achieve user goals, and an EXECUTOR model that translates these plans into environment-specific actions. To train the PLANNER effectively, we introduce a synthetic data generation method that annotates ground-truth trajectories with feasible plans, augmented with diverse and extensive examples to enhance generalization. We evaluate PLAN-ANDACT using web navigation as a representative long-horizon planning environment, demonstrating a state-of-the-art 57.58% success rate on the WebArena-Lite benchmark as well as a text-only state-of-the-art 81.36% success rate on WebVoyager.",
+      "char_span": [
+        0,
+        896
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/5",
+      "subject": "PLAN-AND-ACT",
+      "property": "a synthetic data generation method that annotates ground-truth trajectories with feasible plans, augmented with diverse and extensive examples to enhance generalization",
+      "relation": "introduced",
+      "id": "attribute_declaration:edba4c9df07756ad1567fcac",
+      "quote": "To address this, we propose PLAN-AND-ACT, a novel framework that incorporates explicit planning into LLM-based agents and introduces a scalable method to enhance plan generation through a novel synthetic data generation method. PLANAND-ACT consists of a PLANNER model which generates structured, high-level plans to achieve user goals, and an EXECUTOR model that translates these plans into environment-specific actions. To train the PLANNER effectively, we introduce a synthetic data generation method that annotates ground-truth trajectories with feasible plans, augmented with diverse and extensive examples to enhance generalization. We evaluate PLAN-ANDACT using web navigation as a representative long-horizon planning environment, demonstrating a state-of-the-art 57.58% success rate on the WebArena-Lite benchmark as well as a text-only state-of-the-art 81.36% success rate on WebVoyager.",
+      "char_span": [
+        0,
+        896
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/56",
+      "subject": "PLANNER",
+      "property": "grounded plan generation, ensuring these plans are grounded in actual executable actions",
+      "relation": "present",
+      "id": "attribute_declaration:07463c088c2eb31086cf8e29",
+      "quote": "To train the PLANNER model effectively, we introduce a synthetic data generation pipeline to generate planner data with and without access to extra ground truth data. First, we use an LLM to analyze successful action trajectories (sequences of actions like clicking, typing, etc.) and generate the corresponding high-level plans through grounded plan generation, ensuring these plans are grounded in actual executable actions (Section 4.2). Second, we synthetically augment our dataset by using these initial plans as seed data to generate additional diverse planning examples (Section 4.3). This comprehensive approach enables us to create high-quality training data despite the scarcity of real-world planning examples.",
+      "char_span": [
+        0,
+        721
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/56",
+      "subject": "PLANNER",
+      "property": "synthetically augment our dataset by using these initial plans as seed data to generate additional diverse planning examples",
+      "relation": "present",
+      "id": "attribute_declaration:176c2df92103fea5177c1127",
+      "quote": "To train the PLANNER model effectively, we introduce a synthetic data generation pipeline to generate planner data with and without access to extra ground truth data. First, we use an LLM to analyze successful action trajectories (sequences of actions like clicking, typing, etc.) and generate the corresponding high-level plans through grounded plan generation, ensuring these plans are grounded in actual executable actions (Section 4.2). Second, we synthetically augment our dataset by using these initial plans as seed data to generate additional diverse planning examples (Section 4.3). This comprehensive approach enables us to create high-quality training data despite the scarcity of real-world planning examples.",
+      "char_span": [
+        0,
+        721
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/72",
+      "subject": "PLANNER",
+      "property": "focuses on strategic decision-making",
+      "relation": "present",
+      "id": "attribute_declaration:20661b81f58ef5bbf08a6504",
+      "quote": "To address this fundamental challenge, our framework separates these responsibilities into two specialized components: a PLANNER that focuses on strategic decision-making and an EXECUTOR that specializes in implementing those decisions (Figure 2). This separation allows each component to excel at its core task. The PLANNER can reason about highlevel strategy without getting bogged down in implementation details, while the EXECUTOR can focus on translating abstract plans into concrete actions [19, 48].",
+      "char_span": [
+        0,
+        506
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/72",
+      "subject": "EXECUTOR",
+      "property": "specializes in implementing those decisions",
+      "relation": "present",
+      "id": "attribute_declaration:e6efc15a07b24211d050cca0",
+      "quote": "To address this fundamental challenge, our framework separates these responsibilities into two specialized components: a PLANNER that focuses on strategic decision-making and an EXECUTOR that specializes in implementing those decisions (Figure 2). This separation allows each component to excel at its core task. The PLANNER can reason about highlevel strategy without getting bogged down in implementation details, while the EXECUTOR can focus on translating abstract plans into concrete actions [19, 48].",
+      "char_span": [
+        0,
+        506
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/81",
+      "subject": "EXECUTOR",
+      "property": "performs garbage collection, removing unnecessary data such as redundant HTML before executing the next action",
+      "relation": "present",
+      "id": "attribute_declaration:cfa9abd23c427cbf4b40cb84",
+      "quote": "For example, in the web task shown in Figure 2, once the PLANNER generates a plan for the query Follow the top contributor of this GitHub project, the EXECUTOR only needs to translate the step Navigate to the \"Contributors\" section into a click action on the HTML. As we can see, EXECUTOR takes HTML as an input and outputs a grounded concrete action in the environment. Importantly, after executing an action, the EXECUTOR performs garbage collection, removing unnecessary data such as redundant HTML before executing the next action. More explicit examples of the PLANNEREXECUTOR trajectories can be found in Appendix A.1.",
+      "char_span": [
+        0,
+        624
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/84",
+      "subject": "dynamic replanning",
+      "property": "the PLANNER updates the plan after each EXECUTOR step rather than relying solely on the initial plan",
+      "relation": "introduced",
+      "id": "attribute_declaration:93d6bd827bcf0468123b4264",
+      "quote": "To address this limitation, we introduce dynamic replanning, where the PLANNER updates the plan after each EXECUTOR step rather than relying solely on the initial plan. After each iteration, the PLANNER takes in the current state as well as the previous plans and actions and generates a new plan for how the EXECUTOR can complete the user instruction.",
+      "char_span": [
+        0,
+        352
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/85",
+      "subject": "dynamic replanning",
+      "property": "allows us to address challenges related to memory for long-horizon tasks without requiring an explicit memory module",
+      "relation": "present",
+      "id": "attribute_declaration:3690d3c402b1589172d77425",
+      "quote": "Conveniently, dynamic replanning allows the planner to retain key information within the evolving plan. For instance, consider the example in Figure 2. The original plan did not know who the top contributor was, so it could only contain the step Identify the top contributor and follow them. After the contributor was identified upon execution of the action clicking \"Contributors\" link, the PLANNER incorporates this information into the remaining plan. Since the plan carries forward the relevant context, this approach also allows us to address challenges related to memory for long-horizon tasks without requiring an explicit memory module [54, 60]. More detailed examples of dynamic replanning can be found at Appendix A.2.",
+      "char_span": [
+        0,
+        728
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/88",
+      "subject": "PLANNER",
+      "property": "generate a CoT reasoning trace in order to improve performance",
+      "relation": "introduced",
+      "id": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "quote": "Currently, the PLANNER and EXECUTOR generate plans and actions directly. However, recent advances in chain-of-thought (CoT) prompting and inference-time scaling [22, 51, 11] have shown that eliciting intermediate, step-by-step rationales can substantially improve performance. Thus, before having the PLANNER and EXECUTOR generate the plan and action respectively, we also have them generate a CoT reasoning trace in order to improve performance.",
+      "char_span": [
+        0,
+        446
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/88",
+      "subject": "EXECUTOR",
+      "property": "generate a CoT reasoning trace in order to improve performance",
+      "relation": "introduced",
+      "id": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "quote": "Currently, the PLANNER and EXECUTOR generate plans and actions directly. However, recent advances in chain-of-thought (CoT) prompting and inference-time scaling [22, 51, 11] have shown that eliciting intermediate, step-by-step rationales can substantially improve performance. Thus, before having the PLANNER and EXECUTOR generate the plan and action respectively, we also have them generate a CoT reasoning trace in order to improve performance.",
+      "char_span": [
+        0,
+        446
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/165",
+      "subject": "teacher LLM",
+      "property": "include which low-level actions in the trajectory would be assigned to which high-level actions in the plan",
+      "relation": "present",
+      "id": "attribute_declaration:f736736138615c598f75aadd",
+      "quote": "To address this, we leverage the in-context learning capabilities of LLMs, which allows them to generalize on tasks outside their pretraining distribution. Specifically, we take advantage of this capability and provide the teacher LLM the trajectories that we created in Sec. 4.1 and prompt it to \"reverse-engineer\" structured plans from these trajectories. Given the trajectory, we prompt the LLM to analyze the sequence of actions and to synthesize a coherent plan that will be used to guide the EXECUTOR downstream. To make sure that the plan is grounded to the actual environment, we further prompt the model to also include which low-level actions in the trajectory would be assigned to which high-level actions in the plan, to ensure that the plan matches actual execution of the trajectory. This ensures that the generated plans align with the real execution environment, making the both accurate and executable.",
+      "char_span": [
+        0,
+        919
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/169",
+      "subject": "replanning data generation",
+      "property": "supply the teacher LLM with original plan data along with the trajectory that the webagent has taken to reach the point that requires replanning",
+      "relation": "present",
+      "id": "attribute_declaration:54b7b681146efc68bedeaff5",
+      "quote": "We can use a similar algorithm to generate synthetic replanning data. The main difference is that for replanning data generation, we need to supply the teacher LLM with original plan data along with the trajectory that the webagent has taken to reach the point that requires replanning. You can find detailed prompts in Appendix A.9.",
+      "char_span": [
+        0,
+        333
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/171",
+      "subject": "plan reasoning generation",
+      "property": "have the teacher LLM generate reasoning before outputting the plan",
+      "relation": "present",
+      "id": "attribute_declaration:ee1ec4f35f65f2167384a286",
+      "quote": "Similarly, we also need to generate synthetic data to elicit CoT reasoning for both the PLANNER and EXECUTOR, since not all models have been trained to generate reasoning traces. We use an algorithm similar to Section 4.2 to generate reasoning traces for both plan and action generation. For plan reasoning generation, we have the teacher LLM generate reasoning before outputting the plan while for action reasoning generation, we provide the original plan data and the trajectory that the webagent has taken, along with the expected correct action and prompt the teacher LLM to generate a reasoning trace for that action.",
+      "char_span": [
+        0,
+        622
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/171",
+      "subject": "action reasoning generation",
+      "property": "provide the original plan data and the trajectory that the webagent has taken, along with the expected correct action and prompt the teacher LLM to generate a reasoning trace for that action",
+      "relation": "present",
+      "id": "attribute_declaration:1accd44be6176e85d266e33d",
+      "quote": "Similarly, we also need to generate synthetic data to elicit CoT reasoning for both the PLANNER and EXECUTOR, since not all models have been trained to generate reasoning traces. We use an algorithm similar to Section 4.2 to generate reasoning traces for both plan and action generation. For plan reasoning generation, we have the teacher LLM generate reasoning before outputting the plan while for action reasoning generation, we provide the original plan data and the trajectory that the webagent has taken, along with the expected correct action and prompt the teacher LLM to generate a reasoning trace for that action.",
+      "char_span": [
+        0,
+        622
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/176",
+      "subject": "PLANNER dataset",
+      "property": "expand the PLANNER dataset by generating similar query-plan pairs that resemble the existing data",
+      "relation": "present",
+      "id": "attribute_declaration:a13197995ecdc93183e696a4",
+      "quote": "Specifically, we expand the PLANNER dataset by generating similar query-plan pairs that resemble the existing data, similar to the Alpaca style query generation in Section 4.1.",
+      "char_span": [
+        0,
+        176
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/179",
+      "subject": "Targeted Plan Augmentation",
+      "property": "explicit control over the data generation by allowing us to analyze the model failures and selectively refine the dataset",
+      "relation": "present",
+      "id": "attribute_declaration:faa720ebd47a49c3f862a54a",
+      "quote": "Targeted Plan Augmentation: While this large-scale data generation enhanced diversity and reduced underfitting for the PLANNER, it is not adaptive, and doesn't take into account what kinds of tasks are more difficult for the model in training. A key advantage of our approach is that we have explicit control over the data generation by allowing us to analyze the model failures and selectively refine the dataset.",
+      "char_span": [
+        0,
+        414
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/180",
+      "subject": "targeted plan augmentation",
+      "property": "used an LLM to classify training data points that could be relevant to the failure nodes on each website and used them as seed data to generate 5,000 more synthetic plans",
+      "relation": "present",
+      "id": "attribute_declaration:a992c76df7a2111068722b53",
+      "quote": "Motivated by previous works [24, 35, 55] around adaptive curriculum-learning, we ran our model through a held-out validation set which revealed several failure patterns in model performance. From there, our goal was to identify training data examples that seemed relevant to the failure patterns, instances where, if the model had seen more similar examples during training, it might improve performance on these tasks. To this end, we used an LLM to classify training data points that could be relevant to the failure nodes on each website and used them as seed data to generate 5,000 more synthetic plans. The prompts used to do this are in Appendix A.7 for classification and Appendix A.8 for generation. As we can see in Table 1, this targeted plan augmentation was able to significantly improve performance.",
+      "char_span": [
+        0,
+        812
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/63",
+      "subject": "PLAN-AND-ACT",
+      "property": "a very simple 2-agent framework",
+      "relation": "present",
+      "id": "attribute_declaration:820ee8f055a30d71b65aec8d",
+      "quote": "In addition, our method uses a very simple 2-agent framework, which is significantly simpler compared to other prior work with planning. AgentOccam [54] uses a \"Planning via Generation\" technique where the planning is incorporated into the action space and the model plans in a tree-like fashion. WebPilot [60] has a significantly more complex infrastructure with 6 different agents in total. AdaPlanner [43] has an In-Plan and Out-of-Plan Refiner to facilitate replanning when the plan is wrong and a skill-discovery module that is orthogonal to our method and can be used in conjunction. ADaPT [34] uses recursive decomposition to decomposes tasks when the executor fails, whereas our dual-agent architecture simply replans at each step. All of these methods use more excessive prompting to improve performance, while our method has a simple PLAN-AND-ACT structure at runtime.",
+      "char_span": [
+        0,
+        878
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:93d6bd827bcf0468123b4264",
+      "row_id": "row:2503.09572v3-table-0:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:3690d3c402b1589172d77425",
+      "row_id": "row:2503.09572v3-table-0:b0:r11",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "row_id": "row:2503.09572v3-table-0:b0:r12",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "row_id": "row:2503.09572v3-table-1:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "row_id": "row:2503.09572v3-table-1:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "row_id": "row:2503.09572v3-table-1:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "row_id": "row:2503.09572v3-table-0:b0:r12",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "row_id": "row:2503.09572v3-table-1:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "row_id": "row:2503.09572v3-table-1:b0:r2",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "row_id": "row:2503.09572v3-table-1:b0:r3",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a13197995ecdc93183e696a4",
+      "row_id": "row:2503.09572v3-table-0:b0:r9",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:faa720ebd47a49c3f862a54a",
+      "row_id": "row:2503.09572v3-table-0:b0:r10",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:a992c76df7a2111068722b53",
+      "row_id": "row:2503.09572v3-table-0:b0:r10",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/161",
+      "subject": "Alpaca-style data generation pipeline",
+      "property": "randomly sample user queries from the training data and use them as seed prompts for an LLM to generate new, similar queries",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/161",
+      "subject": "Alpaca-style data generation pipeline",
+      "property": "score this trajectory by using an outcomesupervised reward model (ORM) to filter for successful and unsuccessful trajectories",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2503.09572v3:paragraph:#/texts/165",
+      "subject": "teacher LLM",
+      "property": "reverse-engineer structured plans from these trajectories",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:390da61d83ec6a5fedae28d8",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:74e4a18ce5e54bc308228288",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:63c939e9a1a7361f47448208",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:edba4c9df07756ad1567fcac",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:07463c088c2eb31086cf8e29",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:176c2df92103fea5177c1127",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r9"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:20661b81f58ef5bbf08a6504",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:e6efc15a07b24211d050cca0",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:cfa9abd23c427cbf4b40cb84",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:93d6bd827bcf0468123b4264",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r11"
+      ],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:3690d3c402b1589172d77425",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r11"
+      ],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:a86094c2c6a9e1512e34141d",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-1:b0:r1",
+        "row:2503.09572v3-table-1:b0:r2",
+        "row:2503.09572v3-table-1:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:554cfd7eaa31b3b6e0a5e949",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-1:b0:r1",
+        "row:2503.09572v3-table-1:b0:r2",
+        "row:2503.09572v3-table-1:b0:r3"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:f736736138615c598f75aadd",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:54b7b681146efc68bedeaff5",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ee1ec4f35f65f2167384a286",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:1accd44be6176e85d266e33d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:a13197995ecdc93183e696a4",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r9"
+      ],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:faa720ebd47a49c3f862a54a",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r10"
+      ],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:a992c76df7a2111068722b53",
+      "agreed_rows": [
+        "row:2503.09572v3-table-0:b0:r10"
+      ],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12"
+      ]
+    },
+    {
+      "declaration": "attribute_declaration:820ee8f055a30d71b65aec8d",
+      "agreed_rows": [],
+      "disputed_rows": [
+        "row:2503.09572v3-table-0:b0:r10",
+        "row:2503.09572v3-table-0:b0:r11",
+        "row:2503.09572v3-table-0:b0:r12",
+        "row:2503.09572v3-table-0:b0:r6",
+        "row:2503.09572v3-table-0:b0:r7",
+        "row:2503.09572v3-table-0:b0:r8",
+        "row:2503.09572v3-table-0:b0:r9",
+        "row:2503.09572v3-table-2:b0:r5",
+        "row:2503.09572v3-table-2:b0:r6",
+        "row:2503.09572v3-table-3:b0:r5",
+        "row:2503.09572v3-table-3:b0:r7"
+      ]
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 9572.808749973774
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 16214.08020844683
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4646.315540652722
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "dfd82abed21ffab6b0c72d88543e998da116e7f7324367d3e63d36f91480f3b2"
+}

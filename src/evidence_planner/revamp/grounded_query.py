@@ -23,11 +23,17 @@ class Scope(Strict):
     purpose: Literal["explanation", "prompt"]
     needs_source_context: bool = False
     context_query: str = Field(default="", max_length=400)
+    attribute_ids: list[str] = Field(default_factory=list, max_length=4)
 
 
 class Selection(Strict):
     column: str
     rows: list[str]  # Empty means the entire source column, not an inferred row substring.
+
+
+class AttributeFilter(Strict):
+    attribute_id: str
+    state: Literal["present", "absent"]
 
 
 class Step(Strict):
@@ -67,6 +73,7 @@ class Step(Strict):
     # Every requested condition is explicitly accounted for, for independent audit.
     conditions: list[str]
     comparison: Literal["lt", "le", "gt", "ge", "eq", "ne"] | None = None
+    attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
 
 
 class Program(Strict):
@@ -108,6 +115,10 @@ For a union/continuation population put multiple selections in ONE step, but onl
 
 COMPILE_PROMPT += """
 source_context contains literal, same-paper paragraphs retrieved independently of evaluation questions. Use them to resolve definitions and ablation/capability conditions that are not stated in the table caption. For conditions relying on these paragraphs, set source_supports to the relevant exact span IDs. Do not invent spans or infer that every baseline/ablation shares the reporting method's architecture. A stage that INTRODUCES a feature does not establish that preceding stages have it. If the condition cannot be established, return unresolved. The excerpt is provenance, not permission to join incompatible populations or invent arithmetic. Pure literal header/row/field lookups can use source_supports=[]."""
+COMPILE_PROMPT += """
+attributes provides stored source-local capabilities with present/absent/unknown configuration memberships and literal declaration provenance. For a requested capability condition, set attribute_filters=[{attribute_id: offered ID, state: present/absent}] on the relevant step. Select the numerical column; rows=[] is normally correct because the database executes the membership semijoin. Do NOT manually reproduce the matched row list or count unknown as false. A lookup returns only supported members and records unknown coverage. Use separate unfiltered steps only for an explicitly requested reference population. attribute_filters=[] when no capability is requested. Multiple filters within a step form a conjunction (AND); unknown is never false. required_attribute_ids must each be applied in the requested population. Do not expand one requested feature into several redundant paraphrases. Stored agreed ownership is sufficient for this source-local execution; do not reject it merely because the table itself omits the architecture definition."""
+SCOPE_PROMPT += """
+source_attributes lists stored, source-supported capability properties. If a numerical population is defined by one of these properties, select its attribute_ids (up to four). Match the requested property and reporting paper, not incidental keywords. Use [] for pure literal lookups, arithmetic, and semantic explanations. The property can have a long literal source phrase; select the matching meaning. Choose ONE owned property per independent requested condition, not every related paraphrase. bound_configurations counts explicit source ownership. Prefer a matching, explicitly owned property over an unbound paraphrase of the same feature; never substitute a different property merely because it has more bindings. Attributes filter configurations in a source table; they do not authorize cross-paper scientific comparisons."""
 
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
@@ -116,6 +127,9 @@ Independently translate the ORIGINAL request into a typed program, without seein
 def program_schema(wire, catalog):
     """Constrain each column/row pair at generation time, before local validation."""
     schema = Program.model_json_schema()
+    attribute_ids = wire.get("required_attribute_ids", [a["id"] for a in wire.get("attributes", [])])
+    if attribute_ids:
+        schema["$defs"]["AttributeFilter"]["properties"]["attribute_id"]["enum"] = attribute_ids
     supports = [s["id"] for s in wire.get("source_context", [])]
     schema["properties"]["source_supports"] = {"type": "array", "maxItems": min(8, len(supports)),
         "items": {"type": "string", **({"enum": supports} if supports else {})}}
@@ -181,6 +195,9 @@ def program_schema(wire, catalog):
             )
         if selections:
             branch = deepcopy(base)
+            branch["required"] = [*branch["required"], "attribute_filters"]
+            if not attribute_ids:
+                branch["properties"]["attribute_filters"]["maxItems"] = 0
             branch["properties"]["operation"]["enum"] = operations
             if operations == ["compare"]:
                 branch["properties"]["operation"]["enum"] = ["compare_rows"]
@@ -225,6 +242,7 @@ def intent_signature(program, catalog):
             "count_mode": step.count_mode, "group_by": sorted(step.group_by),
             "distinct_field": step.distinct_field if operation in {"distinct", "count_distinct"} else None,
             "comparison": predicate})
+        signatures[-1]["attribute_filters"] = sorted((p.model_dump() for p in step.attribute_filters), key=lambda p: (p["attribute_id"], p["state"]))
     return sorted(signatures, key=lambda x: json.dumps(x, sort_keys=True))
 
 
@@ -251,12 +269,18 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
             if rid in catalog.chart_metadata:
                 regions[rid]["chart_metadata"] = catalog.chart_metadata[rid]
         scope_schema = Scope.model_json_schema()
-        scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query"]
+        scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids"]
+        attributes = getattr(catalog, "attributes", {})
+        if attributes:
+            scope_schema["properties"]["attribute_ids"]["items"]["enum"] = sorted(attributes)
+        else:
+            scope_schema["properties"]["attribute_ids"]["maxItems"] = 0
         scope = call(
             api,
             Scope,
             SCOPE_PROMPT,
-            {"question": question, "papers": catalog.papers, "source_regions": regions},
+            {"question": question, "papers": catalog.papers, "source_regions": regions,
+             "source_attributes": [{"id": aid, "paper": a["paper_id"], "name": a["data"]["name"], "bound_configurations": sum(v is not None for v in catalog.attribute_states[aid].values())} for aid, a in attributes.items()]},
             1800,
             schema_override=scope_schema,
         )
@@ -267,9 +291,24 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         if not scope.regions:
             raise ValueError("No source table represents the requested numerical population")
         wire = catalog.wire(scope.regions)
+        wire["required_attribute_ids"] = scope.attribute_ids
+        offered_attributes = {a["id"]: a for a in wire.get("attributes", [])}
+        if set(scope.attribute_ids) - offered_attributes.keys():
+            raise ValueError("Requested attribute is outside the selected source population")
         scope_papers = sorted({regions[r]["paper"] for r in scope.regions})
         context, context_info = [], {"method": "not_required_for_literal_source_operation"}
-        if scope.needs_source_context:
+        if scope.attribute_ids:
+            seen = set()
+            for aid in scope.attribute_ids:
+                for declaration in offered_attributes[aid]["declarations"]:
+                    start, end = declaration["char_span"]
+                    sid = f"{declaration['source']}@{start}:{end}"
+                    if sid not in seen:
+                        context.append({"id": sid, "source_id": declaration["source"], "paper_id": offered_attributes[aid]["paper"],
+                                        "char_span": [start, end], "quote": declaration["quote"]})
+                        seen.add(sid)
+            context_info = {"method": "stored_attribute_source_links"}
+        elif scope.needs_source_context:
             if not scope.context_query.strip():
                 raise ValueError("A prose-dependent condition needs a focused context search")
             if hasattr(catalog, "context_resolver"):
@@ -282,6 +321,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         supports = {s["id"]: s for s in context}
         payload = {"question": question, "catalog": wire,
             "needs_source_context": scope.needs_source_context,
+            "required_attribute_ids": scope.attribute_ids,
             "engine_contract": {
                 "membership": "Exact source row/column aliases, never fuzzy matching",
                 "unions": "Selections deduplicate record IDs; verified continuation regions retain one header identity",
@@ -298,7 +338,10 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
             validate_program(value, catalog, scope.regions, question)
             if set(value.source_supports) - supports.keys():
                 raise ValueError("Condition support is outside the offered same-paper source spans")
-            if scope.needs_source_context and not value.source_supports:
+            filters = {p.attribute_id for s in value.steps for p in s.attribute_filters}
+            if filters != set(scope.attribute_ids):
+                raise ValueError("The requested stored capability must execute as an attribute filter")
+            if scope.needs_source_context and not value.source_supports and not filters:
                 raise ValueError("The requested capability/ablation condition needs a literal source-support span")
             if len(value.source_supports) != len(set(value.source_supports)):
                 raise ValueError("Duplicate condition-support span")
@@ -369,6 +412,12 @@ def validate_program(program, catalog, regions, question):
     from decimal import Decimal
 
     for step in program.steps:
+        for attribute_filter in step.attribute_filters:
+            attribute = getattr(catalog, "attributes", {}).get(attribute_filter.attribute_id)
+            if attribute is None:
+                raise ValueError("Unknown source attribute")
+            if any(catalog.columns[catalog.aliases[s.column]]["paper_id"] != attribute["paper_id"] for s in step.selections if s.column in catalog.aliases):
+                raise ValueError("Capability filters require the same reporting paper as their source evidence")
         if step.group_by and (step.operation not in {"count", "sum", "mean", "distinct", "count_distinct"} or "value" in step.group_by):
             raise ValueError("Grouping requires an aggregate and a supported source-row/configuration field")
         if step.operation != "compare" and step.comparison is not None:

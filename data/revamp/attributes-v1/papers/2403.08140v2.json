@@ -1,0 +1,458 @@
+{
+  "protocol": "source-attributes-v1",
+  "paper_id": "2403.08140v2",
+  "declarations": [
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/101",
+      "subject": "trajectory-first exploration",
+      "property": "first sample a trajectory \u03c4 0 \u223c pexplore(\u00b7) with the exploration policy",
+      "relation": "present",
+      "id": "attribute_declaration:ec9f488d9fe760433ef4df29",
+      "quote": "Initial Exploration We consider and compare two different variations of BAGEL: trajectory-first and instructionfirst exploration. For trajectory-first exploration, we first sample a trajectory \u03c4 0 \u223c pexplore(\u00b7) with the exploration policy. For instruction-first exploration, we first sample an instruction g0 \u223c pinstruct(\u00b7) with the instruction generator.",
+      "char_span": [
+        0,
+        355
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/101",
+      "subject": "instruction-first exploration",
+      "property": "first sample an instruction g0 \u223c pinstruct(\u00b7) with the instruction generator",
+      "relation": "present",
+      "id": "attribute_declaration:d77e8db06fd5e21996ec7b7d",
+      "quote": "Initial Exploration We consider and compare two different variations of BAGEL: trajectory-first and instructionfirst exploration. For trajectory-first exploration, we first sample a trajectory \u03c4 0 \u223c pexplore(\u00b7) with the exploration policy. For instruction-first exploration, we first sample an instruction g0 \u223c pinstruct(\u00b7) with the instruction generator.",
+      "char_span": [
+        0,
+        355
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/104",
+      "subject": "iterative re-labeling procedure",
+      "property": "alternates between sampling instructions and trajectories",
+      "relation": "present",
+      "id": "attribute_declaration:b5b51a1196cdf2f7b8d63e16",
+      "quote": "Iterative Refinement Trajectories sampled from pexplore may not correspond to any reasonable instruction, and, similarly, there may be no feasible trajectory that satisfies instructions sampled from pinstruct. Our iterative re-labeling procedure aims to find an instruction and trajectory pair where the trajectory satisfies the instruction, without sacrificing the diversity of the initial exploration. The process alternates between sampling instructions and trajectories:",
+      "char_span": [
+        0,
+        474
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/107",
+      "subject": "iterative updates",
+      "property": "until we find a pair where s(gt , \u03c4 t ) = 1 or a maximum number of steps is reached",
+      "relation": "present",
+      "id": "attribute_declaration:ffe352ea3a8a12f044387e73",
+      "quote": "We perform these iterative updates until we find a pair where s(gt , \u03c4 t ) = 1 or a maximum number of steps is reached. If we are successful, the demonstration (gt , \u03c4 t ) is added to the set of synthetic demonstrations, M. The overall procedure is repeated to collect multiple demonstrations.",
+      "char_span": [
+        0,
+        293
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/116",
+      "subject": "HER",
+      "property": "relabeling function to map \u03c4 to a new goal g\u2032",
+      "relation": "present",
+      "id": "attribute_declaration:ddaf039cd3a382bbbffb0822",
+      "quote": "Connection to Hindsight Experience Replay. Hindsight Experience Replay (HER, Andrychowicz et al., 2017) is a popular approach for training language conditioned policies. Given some goal g, HER converts an unsuccessful trajectory \u03c4 into positive examples by replacing g with some hindsight goal g\u2032 . That is, HER uses a relabeling function to map \u03c4 to a new goal g\u2032 , resulting in a positive demonstration (g\u2032 , \u03c4), that is used to update the policy.",
+      "char_span": [
+        0,
+        449
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/117",
+      "subject": "BAGEL",
+      "property": "use the full trajectory for relabeling",
+      "relation": "present",
+      "id": "attribute_declaration:5a3a86ffa165f5ff0f21fadc",
+      "quote": "Since the original implementation of HER considers settings where the goal space is the raw environment observation space, applying HER to natural language instructionfollowing requires access to a learnt relabeling function to map observations to language instructions. Such relabeling functions typically map only the final observation oT to the instruction via pre-trained captioning models (Xiao et al., 2022; Cideron et al., 2020; Sumers et al., 2023) that operate on trajectories from trained agents. In BAGEL, we use the full trajectory for relabeling and use an iterative relabeling procedure to reduce noise from zero-shot components.",
+      "char_span": [
+        0,
+        643
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/117",
+      "subject": "BAGEL",
+      "property": "use an iterative relabeling procedure to reduce noise from zero-shot components",
+      "relation": "present",
+      "id": "attribute_declaration:3acfe3a86f116424200b143c",
+      "quote": "Since the original implementation of HER considers settings where the goal space is the raw environment observation space, applying HER to natural language instructionfollowing requires access to a learnt relabeling function to map observations to language instructions. Such relabeling functions typically map only the final observation oT to the instruction via pre-trained captioning models (Xiao et al., 2022; Cideron et al., 2020; Sumers et al., 2023) that operate on trajectories from trained agents. In BAGEL, we use the full trajectory for relabeling and use an iterative relabeling procedure to reduce noise from zero-shot components.",
+      "char_span": [
+        0,
+        643
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/119",
+      "subject": "BAGEL",
+      "property": "retrieval augmented generation",
+      "relation": "present",
+      "id": "attribute_declaration:976620959a57f30b8141108c",
+      "quote": "We use synthetic demonstrations from BAGEL to adapt LM agents via retrieval augmented generation, and leave finetuning for future work. Concretely, given a test instruction gtest, we retrieve top-k most relevant demonstrations in the demonstration set M, pre-pending these to the context window of our agent as in-context examples. More concretely, we use dual encoder retrieval, similar to Lee et al. (2019), using a T5-XXL (Raffel et al., 2020) embedding model. We first compute a vector embedding f\u03b8(g) for each instruction g \u2208M, and then find the top-k demonstrations based on scores f\u03b8(g)\u22a4f\u03b8(gtest). More details can be found in Appendix A.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/119",
+      "subject": "BAGEL",
+      "property": "dual encoder retrieval",
+      "relation": "present",
+      "id": "attribute_declaration:254a8773c818aeb36c1a8592",
+      "quote": "We use synthetic demonstrations from BAGEL to adapt LM agents via retrieval augmented generation, and leave finetuning for future work. Concretely, given a test instruction gtest, we retrieve top-k most relevant demonstrations in the demonstration set M, pre-pending these to the context window of our agent as in-context examples. More concretely, we use dual encoder retrieval, similar to Lee et al. (2019), using a T5-XXL (Raffel et al., 2020) embedding model. We first compute a vector embedding f\u03b8(g) for each instruction g \u2208M, and then find the top-k demonstrations based on scores f\u03b8(g)\u22a4f\u03b8(gtest). More details can be found in Appendix A.",
+      "char_span": [
+        0,
+        645
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/174",
+      "subject": "BAGEL (trajectory-first, no itrs)",
+      "property": "explored trajectories \u03c4 0 are labeled using plabel",
+      "relation": "present",
+      "id": "attribute_declaration:760c53b4ac2ffdc1df1cd6a6",
+      "quote": "Non-iterative Ablations. Similar in spirit to Sumers et al. (2023), in BAGEL (trajectory-first, no itrs), explored trajectories \u03c4 0 are labeled using plabel and resulting demonstrations (g, \u03c4 0 ) are included inM if the score s(g, \u03c4) = 1.",
+      "char_span": [
+        0,
+        238
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/175",
+      "subject": "BAGEL (instruction first, no itrs)",
+      "property": "synthetic instructions sampled from the instruction generator",
+      "relation": "present",
+      "id": "attribute_declaration:be9ecad487aaf19f1b6f8ae1",
+      "quote": "Similarly, in BAGEL (instruction first, no itrs), synthetic instructions sampled from the instruction generator (see \u00a73.1) are converted into trajectories using pagent, and the resulting demonstration (g0 , \u03c4) is added toM, if s(g0 , \u03c4) = 1. This baseline captures a simple way to use LMs to construct synthetic demonstrations via a sample-then-filter approach: prompt an LM to generate possible instructions given the first observation from the environment, create trajectories based on these, and filter based on another criterion. In general, we expect exploration using the instruction generator to work poorly in settings where the LM cannot predict potential instructions from just the first observation (e.g. it might hard to generate candidate instructions solely from the landing page of the website without further interaction).",
+      "char_span": [
+        0,
+        838
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/175",
+      "subject": "BAGEL (instruction first, no itrs)",
+      "property": "converted into trajectories using pagent",
+      "relation": "present",
+      "id": "attribute_declaration:2c21a102d1df204dff17cd79",
+      "quote": "Similarly, in BAGEL (instruction first, no itrs), synthetic instructions sampled from the instruction generator (see \u00a73.1) are converted into trajectories using pagent, and the resulting demonstration (g0 , \u03c4) is added toM, if s(g0 , \u03c4) = 1. This baseline captures a simple way to use LMs to construct synthetic demonstrations via a sample-then-filter approach: prompt an LM to generate possible instructions given the first observation from the environment, create trajectories based on these, and filter based on another criterion. In general, we expect exploration using the instruction generator to work poorly in settings where the LM cannot predict potential instructions from just the first observation (e.g. it might hard to generate candidate instructions solely from the landing page of the website without further interaction).",
+      "char_span": [
+        0,
+        838
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/175",
+      "subject": "BAGEL (instruction first, no itrs)",
+      "property": "sample-then-filter approach",
+      "relation": "present",
+      "id": "attribute_declaration:e300f86d8bd75bb979c94250",
+      "quote": "Similarly, in BAGEL (instruction first, no itrs), synthetic instructions sampled from the instruction generator (see \u00a73.1) are converted into trajectories using pagent, and the resulting demonstration (g0 , \u03c4) is added toM, if s(g0 , \u03c4) = 1. This baseline captures a simple way to use LMs to construct synthetic demonstrations via a sample-then-filter approach: prompt an LM to generate possible instructions given the first observation from the environment, create trajectories based on these, and filter based on another criterion. In general, we expect exploration using the instruction generator to work poorly in settings where the LM cannot predict potential instructions from just the first observation (e.g. it might hard to generate candidate instructions solely from the landing page of the website without further interaction).",
+      "char_span": [
+        0,
+        838
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/179",
+      "subject": "BAGEL",
+      "property": "multiple rounds of relabeling",
+      "relation": "present",
+      "id": "attribute_declaration:725a9a3035b3860e06f0c50d",
+      "quote": "In addition to using ReAct prompting, we use a simple \"resampling\" procedure to recover from issuing syntactically incorrect actions-if an action causes the environment to return an Exception (such as incorrectly invoking a tool, or typing on an element that cannot be typed on), we sam- Table 1. Ablations showing the effect of multiple rounds of relabeling in BAGEL. Multiple iterations improve performance for both instruction-first and trajectory-first variants.",
+      "char_span": [
+        0,
+        466
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/179",
+      "subject": "BAGEL",
+      "property": "ReAct prompting",
+      "relation": "present",
+      "id": "attribute_declaration:e8afa2fde2db425d75d84723",
+      "quote": "In addition to using ReAct prompting, we use a simple \"resampling\" procedure to recover from issuing syntactically incorrect actions-if an action causes the environment to return an Exception (such as incorrectly invoking a tool, or typing on an element that cannot be typed on), we sam- Table 1. Ablations showing the effect of multiple rounds of relabeling in BAGEL. Multiple iterations improve performance for both instruction-first and trajectory-first variants.",
+      "char_span": [
+        0,
+        466
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/179",
+      "subject": "BAGEL",
+      "property": "resampling",
+      "relation": "present",
+      "id": "attribute_declaration:dc976325a640de3eab76671b",
+      "quote": "In addition to using ReAct prompting, we use a simple \"resampling\" procedure to recover from issuing syntactically incorrect actions-if an action causes the environment to return an Exception (such as incorrectly invoking a tool, or typing on an element that cannot be typed on), we sam- Table 1. Ablations showing the effect of multiple rounds of relabeling in BAGEL. Multiple iterations improve performance for both instruction-first and trajectory-first variants.",
+      "char_span": [
+        0,
+        466
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/190",
+      "subject": "Random",
+      "property": "randomly chosen demonstrations instead of using the retriever",
+      "relation": "present",
+      "id": "attribute_declaration:01da82f0175f661f8b9aaf94",
+      "quote": "In-context exemplars can provide a range of useful learning signal to LM agents, ranging from simply providing examples of valid action trajectories or relevant natural language instructions in isolation, to providing rich information about the conditional p(\u03c4 | g) (how to map relevant instructions into action sequences). Indeed, for some text classification tasks, Min et al. (2022) find that improvements from incontext learning may be explained in terms of the former i.e. examples of the label space and input text. To better understand how synthetic demonstrations help in our setting, we report results from two ablations. First, we provide the model with randomly chosen demonstrations instead of using the retriever (Random). Next, we shuffle demonstrations so that trajectories are paired with randomly chosen instruction within the set of retrieved examples (Shuffled).",
+      "char_span": [
+        0,
+        881
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/190",
+      "subject": "Shuffled",
+      "property": "shuffle demonstrations so that trajectories are paired with randomly chosen instruction within the set of retrieved examples",
+      "relation": "present",
+      "id": "attribute_declaration:8a290d812cd6755bf387eb10",
+      "quote": "In-context exemplars can provide a range of useful learning signal to LM agents, ranging from simply providing examples of valid action trajectories or relevant natural language instructions in isolation, to providing rich information about the conditional p(\u03c4 | g) (how to map relevant instructions into action sequences). Indeed, for some text classification tasks, Min et al. (2022) find that improvements from incontext learning may be explained in terms of the former i.e. examples of the label space and input text. To better understand how synthetic demonstrations help in our setting, we report results from two ablations. First, we provide the model with randomly chosen demonstrations instead of using the retriever (Random). Next, we shuffle demonstrations so that trajectories are paired with randomly chosen instruction within the set of retrieved examples (Shuffled).",
+      "char_span": [
+        0,
+        881
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/247",
+      "subject": "filtered demonstrations",
+      "property": "do not achieve the corresponding instruction",
+      "relation": "absent",
+      "id": "attribute_declaration:93ece02d1fa60d87e3453ef8",
+      "quote": "One way to identify the scope for improvements in our method is to manually verify the correctness of demonstrations. We filter demonstrations which, upon execution, do not achieve the corresponding instruction. Using these filtered demonstrations improves performance further by 7% absolute on all 10 tasks fromMiniWoB++.",
+      "char_span": [
+        0,
+        322
+      ],
+      "state": false
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/95",
+      "subject": "Exploration Policy",
+      "property": "selects an action without conditioning on any instruction",
+      "relation": "present",
+      "id": "attribute_declaration:bc6b65bb8ad9bed6445255bd",
+      "quote": "Exploration Policy. The exploration policy, \u03c0explore(at | \u03c4<t), selects an action without conditioning on any instruction. The prompt used is similar to that of ReAct (Yao et al., 2022). We can sample from the resulting distribution over trajectories, pexplore(\u03c4), by sampling actions from \u03c0explore until the episode completes or a \"finish\" action is generated. We can increase the entropy of \u03c0explore with a configurable temperature parameter.",
+      "char_span": [
+        0,
+        444
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/97",
+      "subject": "Instruction Following Policy",
+      "property": "selects actions conditioned on an instruction, g",
+      "relation": "present",
+      "id": "attribute_declaration:3a53129aff191d5c4b7e5b90",
+      "quote": "Instruction Following Policy. Unlike the exploration policy, the instruction following policy, \u03c0agent(at | \u03c4<t, g), selects actions conditioned on an instruction, g. We sample from the resulting distribution over trajectories, pagent(\u03c4 | g), by choosing actions according to \u03c0agent until the episode completes or a \"finish\" action is generated. This component is also implemented using a ReAct based prompt.",
+      "char_span": [
+        0,
+        407
+      ],
+      "state": true
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/99",
+      "subject": "Instruction Generator",
+      "property": "defines a distribution over instructions, pinstruct(g), based on a prompt that elicits plausible instructions based on the initial observation from the environment, and the action space",
+      "relation": "present",
+      "id": "attribute_declaration:136fe490ed0e2a73f0368790",
+      "quote": "Instruction Generator Finally, as an alternative to the exploration policy (see \u00a73.2) we can instead use an instructor generator to initialize exploration. This model defines a distribution over instructions, pinstruct(g), based on a prompt that elicits plausible instructions based on the initial observation from the environment, and the action space.",
+      "char_span": [
+        0,
+        353
+      ],
+      "state": true
+    }
+  ],
+  "memberships": [
+    {
+      "declaration_id": "attribute_declaration:01da82f0175f661f8b9aaf94",
+      "row_id": "row:2403.08140v2-table-1:b0:r1",
+      "state": true
+    },
+    {
+      "declaration_id": "attribute_declaration:8a290d812cd6755bf387eb10",
+      "row_id": "row:2403.08140v2-table-1:b0:r2",
+      "state": true
+    }
+  ],
+  "rejected": [
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/174",
+      "subject": "BAGEL (trajectory-first, no itrs)",
+      "property": "resulting demonstrations (g, \u03c4 0 ) are included inM if the score s(g, \u03c4 ) = 1",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    },
+    {
+      "source": "source_text:2403.08140v2:paragraph:#/texts/98",
+      "subject": "Demonstration Filter",
+      "property": "makes a binary judgement s(g, \u03c4 ) \u2208 {0, 1}",
+      "relation": "present",
+      "reason": "literal_source_ownership_missing"
+    }
+  ],
+  "agreement": [
+    {
+      "declaration": "attribute_declaration:ec9f488d9fe760433ef4df29",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:d77e8db06fd5e21996ec7b7d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:b5b51a1196cdf2f7b8d63e16",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ffe352ea3a8a12f044387e73",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:ddaf039cd3a382bbbffb0822",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:5a3a86ffa165f5ff0f21fadc",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:3acfe3a86f116424200b143c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:976620959a57f30b8141108c",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:254a8773c818aeb36c1a8592",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:760c53b4ac2ffdc1df1cd6a6",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:be9ecad487aaf19f1b6f8ae1",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:2c21a102d1df204dff17cd79",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e300f86d8bd75bb979c94250",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:725a9a3035b3860e06f0c50d",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:e8afa2fde2db425d75d84723",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:dc976325a640de3eab76671b",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:01da82f0175f661f8b9aaf94",
+      "agreed_rows": [
+        "row:2403.08140v2-table-1:b0:r1"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:8a290d812cd6755bf387eb10",
+      "agreed_rows": [
+        "row:2403.08140v2-table-1:b0:r2"
+      ],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:93ece02d1fa60d87e3453ef8",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:bc6b65bb8ad9bed6445255bd",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:3a53129aff191d5c4b7e5b90",
+      "agreed_rows": [],
+      "disputed_rows": []
+    },
+    {
+      "declaration": "attribute_declaration:136fe490ed0e2a73f0368790",
+      "agreed_rows": [],
+      "disputed_rows": []
+    }
+  ],
+  "discovery": {
+    "model": "deepseek/deepseek-v4.1-flash-1017",
+    "provider": "DeepInfra",
+    "provider_replayed": false,
+    "elapsed_ms": 8189.130666200072
+  },
+  "binding_calls": [
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 3935.821833088994
+    },
+    {
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "provider": "DeepInfra",
+      "provider_replayed": false,
+      "elapsed_ms": 4671.462749596685
+    }
+  ],
+  "qualification": "Two source-based bindings agree; semantic ownership is automatically checked, not human gold. Unbound configurations are unknown.",
+  "input_identity": "846627b8e9744c11417d39169d2fe32d8aaf7b17588b769b35831f47a9d1132b"
+}
