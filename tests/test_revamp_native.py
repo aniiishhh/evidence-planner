@@ -1,0 +1,333 @@
+from decimal import Decimal
+from types import SimpleNamespace
+
+import pytest
+
+from evidence_planner.revamp import native_ops
+from evidence_planner.revamp.grounded_query import Program, Selection, Step, validate_program
+from evidence_planner.revamp.native_catalog import NativeCatalog, effective_unit, literal_unit, template_text
+from evidence_planner.revamp.native_index import NativeIndex
+
+
+class Store:
+    def __init__(self, records):
+        self.entries = {r["id"]: r for r in records}
+        self.stats = {"kinds": {"measurement": 3, "cell": 3}}
+
+    def records(self, kind):
+        return [r for r in self.entries.values() if r["kind"] == kind]
+
+    def get(self, key):
+        return self.entries[key]
+
+    def posting(self, field, value):
+        return [r["id"] for r in self.records(value)]
+
+
+@pytest.fixture
+def api(tmp_path):
+    records = [
+        {"id": "region:z", "kind": "region", "data": {"original_caption": "Task latency"}, "parent_ids": []}
+    ]
+    for i, value in enumerate(["2.50", "10.00", None]):
+        rid = f"row:z:{i}"
+        cell = f"cell:z:{i}"
+        facts = {
+            "block": 0,
+            "column": 1,
+            "row_label": {"text": f"machine {i}"},
+            "header": {"text": "Latency (ms)"},
+            "group": {"text": "Tasks"},
+            "metric": "latency",
+            "unit_issue": None,
+            "value": {
+                "kind": "missing" if value is None else "printed",
+                "raw_decimal": value,
+                "raw_token": value or "n/a",
+                "unit": None,
+            },
+        }
+        records.extend(
+            [
+                {
+                    "id": rid,
+                    "kind": "row",
+                    "parent_ids": ["region:z"],
+                    "data": {"label": f"machine {i}", "group": {"text": "Tasks"}},
+                },
+                {
+                    "id": rid.replace("row:", "configuration:"),
+                    "kind": "configuration",
+                    "parent_ids": ["region:z"],
+                    "data": {"fields": [{"header": "engine", "value": "Mistral" if i < 2 else "Unknown"}]},
+                },
+                {
+                    "id": cell,
+                    "kind": "cell",
+                    "parent_ids": ["region:z", rid],
+                    "paper_id": "paper",
+                    "data": facts,
+                },
+                {
+                    "id": f"measurement:z:{i}",
+                    "kind": "measurement",
+                    "parent_ids": ["region:z", rid],
+                    "paper_id": "paper",
+                    "data": {
+                        "source_fact": facts,
+                        "region_id": "region:z",
+                        "row_id": rid,
+                        "value": facts["value"],
+                    },
+                },
+            ]
+        )
+    store = Store(records)
+    cat = NativeCatalog(store, {"paper": {"short_name": "Renamed source"}})
+    index = NativeIndex(tmp_path, cat, "synthetic")
+    instance = SimpleNamespace(
+        store=store,
+        native=cat,
+        native_index=index,
+        source=lambda r, rd: {"paper": "Renamed source", "region_id": "region:z"},
+        measurement=lambda r, rd: {
+            "id": r["id"],
+            "value": r["data"]["value"]["raw_decimal"],
+            "raw_token": r["data"]["value"]["raw_token"],
+            "row": r["data"]["source_fact"]["row_label"]["text"],
+            "column": "Latency (ms)",
+            "source": {"region_id": "region:z"},
+        },
+        _bounded=lambda q, v: not q.lower or Decimal(v) > Decimal(q.lower),
+    )
+    yield instance
+    index.close()
+
+
+def step(**changes):
+    return Step(
+        **(
+            dict(
+                label="native test",
+                operation="lookup",
+                selections=[Selection(column="c0", rows=[])],
+                direction="higher",
+                limit=5,
+                lower="",
+                upper="",
+                lower_inclusive=True,
+                upper_inclusive=True,
+                count_mode="numeric",
+                group_by=[],
+                distinct_field="value",
+                conditions=[],
+            )
+            | changes
+        )
+    )
+
+
+def test_three_actual_routes_agree_and_use_indexes(api):
+    results = [native_ops.execute(api, step(), p) for p in ("N_SCAN", "N_POST", "N_ORDER")]
+    assert all(r["signature"] == results[0]["signature"] for r in results)
+    assert results[0]["work"]["entity_fetches"] >= 3
+    assert results[1]["work"]["posting_entries"] == 3
+    assert results[2]["work"]["ordered_entries"] == 2
+    assert all(m["unit"] == "milliseconds" for m in results[0]["measurements"])
+
+
+def test_exact_mean_grouped_with_config_join(api):
+    q = step(operation="mean", group_by=["field:engine"])
+    result = native_ops.execute(api, q, "N_POST")
+    group = result["analytical"]["groups"][0]
+    assert group["value"] == "6.25"
+    assert group["contributing_count"] == 2
+    assert group["keys"] == ["Mistral"]
+
+
+def test_missing_not_zero_and_empty_not_sum(api):
+    q = step(operation="count", count_mode="missing")
+    assert native_ops.execute(api, q, "N_POST")["analytical"]["groups"][0]["value"] == "1"
+    q = step(operation="sum", selections=[Selection(column="c0", rows=["r2"])])
+    with pytest.raises(ValueError, match="No stored rows"):
+        native_ops.execute(api, q, "N_POST")
+
+
+def test_paired_exact_operands_and_units(api):
+    q = step(
+        operation="difference",
+        selections=[Selection(column="c0", rows=["r1"]), Selection(column="c0", rows=["r0"])],
+    )
+    assert native_ops.execute(api, q, "N_ORDER")["analytical"]["groups"][0]["value"] == "7.5"
+    for f in api.native.facts.values():
+        f["data"]["source_fact"]["header"]["text"] = "Unspecified metric"
+    with pytest.raises(ValueError, match="established"):
+        native_ops.execute(api, q, "N_POST")
+
+
+def test_no_unknown_rows_columns_fields_or_question_bounds(api):
+    for q in (
+        step(selections=[Selection(column="c999", rows=[])]),
+        step(selections=[Selection(column="c0", rows=["r999"])]),
+        step(group_by=["field:imaginary"]),
+        step(lower="19"),
+    ):
+        with pytest.raises(ValueError):
+            validate_program(Program(steps=[q], unresolved=[]), api.native, ["region:z"], "values above 4")
+
+
+def test_unit_conflict_and_templates():
+    assert literal_unit("Latency (ms)") == "milliseconds"
+    assert literal_unit("TCT (seconds)") == "seconds"
+    fact = {
+        "header": {"text": "Time (ms)"},
+        "row_label": {"text": "Rate (%)"},
+        "value": {"raw_token": "5", "unit": None},
+    }
+    assert effective_unit(fact) == (None, "conflicting_literal_units")
+    assert template_text("Paper\nSection: C System prompts\nYou are an agent")
+    assert not template_text("Paper\nSection: 3 Trajectory-as-exemplar prompting\nMethod explanation")
+
+
+def test_bounded_compiler_repair_and_independent_audit(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import compile_question
+
+    scope = dict(
+        kind="numerical",
+        paper_ids=["paper"],
+        regions=["region:z"],
+        labels=[],
+        purpose="explanation",
+    )
+    invalid = Program(steps=[step(group_by=["field:invented"])], unresolved=[]).model_dump()
+    correct = Program(
+        steps=[step(selections=[Selection(column="c0", rows=["r1"])])], unresolved=[]
+    ).model_dump()
+    replies = [scope, invalid, correct, {"approved": True, "issues": []}]
+    payloads = []
+
+    class Provider:
+        def __init__(self, **kw):
+            pass
+
+        def chat(self, messages, **kw):
+            payloads.append(json.loads(messages[1]["content"]))
+            return {"response": {"choices": [{"message": {"content": json.dumps(replies.pop(0))}}]}}
+
+        def close(self):
+            pass
+
+    _, program, info = compile_question(
+        "What latency is listed for machine 1?", api.native, provider_factory=Provider
+    )
+    assert program.steps[0].selections[0].rows == ["r1"]
+    assert len(info["audits"]) == 2
+    assert not info["audits"][0]["approved"]
+    assert len(payloads) == 4  # Scope, compile, one repair, audit; no retry loop.
+    assert "2.50" not in json.dumps(payloads)
+
+
+def test_schema_with_no_context_is_satisfiable_and_cannot_invent_context():
+    from evidence_planner.revamp.schema_provider import table_schema
+
+    payload = {
+        "response_format": {
+            "json_schema": {
+                "schema": {
+                    "$defs": {"Quote": {"properties": {"context_id": {"type": "string", "enum": []}}}},
+                    "properties": {"contexts": {"type": "array", "maxItems": 12}},
+                }
+            }
+        }
+    }
+    new = table_schema(payload)["response_format"]["json_schema"]["schema"]
+    assert new["properties"]["contexts"]["maxItems"] == 0
+    assert "enum" not in new["$defs"]["Quote"]["properties"]["context_id"]
+    assert payload["response_format"]["json_schema"]["schema"]["properties"]["contexts"]["maxItems"] == 12
+
+
+def test_incomplete_population_cannot_silently_become_complete_count(api):
+    api.native.extraction["z"] = {"status": "partial", "errors": ["unresolved_source_cells"]}
+    with pytest.raises(ValueError, match="incompletely extracted"):
+        native_ops.execute(api, step(operation="count"), "N_POST")
+    # An individually grounded printed cell can still be looked up.
+    r = native_ops.execute(api, step(selections=[Selection(column="c0", rows=["r0"])]), "N_POST")
+    assert r["measurements"][0]["value"] == "2.50"
+
+
+def test_numerical_wording_copies_execution_without_model_calls(api):
+    from evidence_planner.revamp.synthesis import render_numerical
+
+    result = native_ops.execute(api, step(operation="mean"), "N_POST")
+    rendered = render_numerical(result)
+    assert rendered["status"] == "executed_facts"
+    assert "6.25" in rendered["sentences"][0]["text"]
+    assert "Contributing values: 2" in rendered["sentences"][0]["text"]
+    assert rendered["sentences"][0]["quotes"][0] in rendered["sources"]["C1"]["text"]
+
+
+def test_annotation_percent_is_not_primary_steps_unit_and_model_name_is_not_unit():
+    assert literal_unit("SteP suc↑") is None
+    fact = {
+        "header": {"text": "avg #steps (↓)"},
+        "row_label": {"text": "Renamed model"},
+        "value": {"raw_token": "6.5−27.0%", "raw_decimal": "6.5", "unit": "steps"},
+    }
+    assert effective_unit(fact) == ("steps", "printed_source_unit")
+
+
+def test_parameter_units_come_from_size_header_not_guessed_model_names(api):
+    rid = api.native.row_aliases["r0"]
+    api.native.row_cells[rid].append({"header": {"text": "Size (B)"}, "source": {"text": "2"}})
+    assert api.native.field(rid, "model_size") == "2B"
+    api.native.row_cells[rid][-1]["source"]["text"] = "*"
+    assert api.native.field(rid, "model_size") is None
+    api.native.row_cells[rid][-1] = {"header": {"text": "Training data size (B)"}, "source": {"text": "50"}}
+    assert api.native.field(rid, "model_size") is None
+
+
+def test_semantic_review_rejects_metric_substitution_even_with_literal_numbers():
+    import json
+
+    from evidence_planner.revamp.semantic_review import review_answer
+
+    answer = {
+        "status": "grounded_candidate",
+        "sentences": [{"text": "It uses 8 steps.", "citations": ["S1"], "quotes": ["8 steps"]}],
+        "sources": {"S1": {"text": "8 steps"}},
+        "limitations": [],
+    }
+
+    class Provider:
+        def __init__(self, **kw):
+            pass
+
+        def chat(self, messages, **kw):
+            assert json.loads(messages[1]["content"])["question"] == "What is the running time?"
+            return {
+                "response": {
+                    "choices": [
+                        {
+                            "message": {
+                                "content": json.dumps(
+                                    {
+                                        "supported": True,
+                                        "answers_question": False,
+                                        "issues": ["Steps do not establish running time."],
+                                    }
+                                )
+                            }
+                        }
+                    ]
+                }
+            }
+
+        def close(self):
+            pass
+
+    result = review_answer("What is the running time?", answer, provider_factory=Provider)
+    assert result["status"] == "insufficient_evidence"
+    assert result["sentences"] == []
+    assert result["sources"] == answer["sources"]

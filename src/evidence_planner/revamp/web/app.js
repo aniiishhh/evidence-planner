@@ -223,7 +223,7 @@ function showAnswer(data) {
   area.replaceChildren();
   const answer = data.answer;
   if (!answer) return;
-  if (answer.status !== "grounded_candidate") {
+  if (!["grounded_candidate", "executed_facts"].includes(answer.status)) {
     area.append(el("p", (answer.limitations || []).join(" "), "note"));
     return;
   }
@@ -244,9 +244,22 @@ function showAnswer(data) {
   if (answer.limitations.length)
     area.append(el("p", answer.limitations.join(" "), "note"));
 }
-function showPlanner(data) {
-  const target = $("planner");
+function showPlanner(data, target = $("planner")) {
   target.replaceChildren();
+  if (data.steps?.length > 1) {
+    target.append(el("h3", `${data.steps.length} database operations`));
+    for (const step of data.steps) {
+      const section = el("section");
+      section.append(el("h3", step.label));
+      const body = el("div");
+      showPlanner({...data, isStep: true, steps: [], plans: step.plans, selected: step.selected,
+        result: {...data.result, observed_ms: step.observed_ms, work: step.work, vector_work: step.vector_work},
+        alternatives: data.alternatives.filter(a => a.step === step.step)}, body);
+      section.append(body);
+      target.append(section);
+    }
+    return;
+  }
   const selected = data.plans.find((p) => p.id === data.selected);
   target.append(el("h3", "How this query ran"));
   const flow = el("div", undefined, "flow");
@@ -266,8 +279,8 @@ function showPlanner(data) {
       data.result.observed_ms.toFixed(2) + " ms",
       "Selected execution + sources",
     ],
-    [Math.round(data.timing.resolution_ms) + " ms", "Language resolution"],
-    [Math.round(data.timing.embedding_ms) + " ms", "Query embedding"],
+    ...(!data.isStep ? [[Math.round(data.timing.resolution_ms) + " ms", "Language resolution"],
+    [Math.round(data.timing.embedding_ms) + " ms", "Query embedding"]] : []),
   ].forEach(([value, label]) => {
     const n = el("div");
     n.append(el("strong", value), el("span", label));

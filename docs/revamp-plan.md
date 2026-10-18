@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M8b implemented on the three-paper generation; M9 full-pilot ingestion is running.** The new generation is active in the development API/app; the selected 15-paper cohort is not fully ingested yet. Raster-chart numbers, curve digitization and some visual associations remain unresolved. See [the cohort report](revamp-pilot-cohort.md), [contracts](revamp-evidence-contracts.md) and [migration ledger](revamp-migration-ledger.md).
+Date: 2026-10-17. Status: **M1–M8b implemented; all 15 pilot papers have been attempted and published. M9 answer quality remains an open gate.** The active generation is the source-grounded relational repair over `full-pilot-v4`; historical three-paper checkpoints below remain historical. Source-schema transport repair, literal units including milliseconds, native column/row identities, exact configuration joins, independent query audit, and separate database execution address the poor first QA results. Known incomplete tables block whole-population rankings/aggregates. See [current measurements](implementation-status.md). No M10 mocks or 100-paper rollout has started.
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -291,6 +291,14 @@ M8 checkpoint: exact relational/arithmetic operators and an evidence-only Qwen w
 - Check relevant-evidence retrieval, operation execution and final answers separately; use source checks and deterministic arithmetic, with convenient optional human review of disagreements.
 
 **Done when:** all questions have source-supported answers or explicit ambiguity/unanswerability, and all failures are reported. Freeze references before evaluating; do not remove questions because a route/model fails.
+
+Current M9 repair: `grounded_query.py` nominates source tables, compiles against native row/column/configuration aliases, and audits against the original question. `native_index.py` persists additional column postings and exact-decimal covering keys; `native_ops.py` executes actual scan/posting/ordered alternatives. `grounded_runtime.py` runs multiple logical operations independently through the planner and exposes per-operation timings. Numerical prose is rendered from executed facts; semantic prose still uses the checked writer. Recovery versions v3/v4 retain earlier candidates and add 320 source-grounded values; dense tables remain incomplete. No QA references enter inference. A schema rejection and a scope-model condition invention were discovered and fixed rather than counted as successful answering.
+
+Continuation authorized 2026-10-18. Keep steps small:
+1. Separate the active runtime and semantic/hybrid operators from old PilotAPI/query resolution; retain legacy only for explicit replay.
+2. Repair dense-table structure and metadata using native Docling/PDF geometry plus bounded VLM interpretation; preserve source identities and existing candidates.
+3. Finish missing relational predicates/joins and usable chart evidence; run focused checks for changed cases, then one consolidated quality scorecard.
+4. Continue M10–M12 below: aligned mocks, scale/cost evaluation and the clean teaching dashboard. Do not force route diversity or replace missing evidence with plausible answers.
 
 ### M10 — Generate schema-aligned mock evidence
 

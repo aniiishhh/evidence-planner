@@ -1,8 +1,10 @@
 # Evidence Planner
 
-CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard. The workspace contains 100 parsed papers, 18,153 genuine text embeddings, 1,720 structured observations from 51 papers, and connected 50K mock datasets.
+CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard.
 
-**Status:** mixed answering now uses three calibrated exact retrieval routes, source-quote selection, support review and deterministic arithmetic. The earlier 95% headline used a permissive grader and is superseded. See the [repair and validation report](docs/results/mixed-evidence-repair-v3.md) for measured results and limits.
+**Active implementation:** the 15-paper ingestion revamp, with 33,262 canonical records and 3,164 vectors. Source-grounded logical programs select native rows, columns and configurations; exact database operators execute numerical requests, and a cited LLM writer handles prose evidence. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
+
+The older 100-paper corpus and 50K mock datasets remain available for legacy replay; they have not been migrated into this pilot's schema. Older accuracy headlines do not describe the active engine.
 
 ## Start here
 
@@ -23,10 +25,10 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv sync --locked --all-extras
-uv run evidence serve --warm-ann
+uv run evidence serve
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What is the best success rate reported in the WebArena paper?” or “Which website is Agent-E least successful on?” No table number is required.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required.
 
 The current workspace already has its data and calibrated artifacts. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
 
@@ -35,7 +37,7 @@ The current workspace already has its data and calibrated artifacts. **A code-on
 | Directory | Purpose |
 | --- | --- |
 | `src/evidence_planner/` | Runtime, planner/operators, source processing and web interface |
-| `tests/` | Code and contract checks; full delivery run: 137 passing tests |
+| `tests/` | Code and contract checks; focused revamp checks; results in the implementation status |
 | `scripts/` | Documented ingestion, experiment and verification entry points |
 | `data/` | [Pinned inputs, scoring references and local generated/indexed data](data/README.md) |
 | `artifacts/` | Local measured runs, calibrated models and preserved failure records; Git-ignored |

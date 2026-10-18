@@ -1,0 +1,269 @@
+"""Measured cost model for the native operators; no QA labels or route targets."""
+
+import inspect
+import json
+from collections import Counter
+from pathlib import Path
+from statistics import median
+
+import numpy as np
+from scipy.optimize import nnls
+
+from evidence_planner.revamp.grounded_query import Selection, Step
+from evidence_planner.revamp.query import Query
+from evidence_planner.revamp.source_adapter import digest, sha
+
+ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
+FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses")
+
+
+def identity(api):
+    return digest(
+        {
+            "generation": api.descriptor["generation_id"],
+            "index": api.native_index.identity,
+            "operators": {
+                name: inspect.getsource(getattr(type(api), name))
+                for name in ("plans", "execute", "eligible_vectors", "source", "measurement", "_bounded")
+            },
+            "code": {
+                p.name: sha(p)
+                for p in Path(__file__).parent.glob("*.py")
+                if p.name
+                in {
+                    "native_costs.py",
+                    "native_ops.py",
+                    "native_catalog.py",
+                    "native_index.py",
+                    "query.py",
+                }
+            },
+        }
+    )
+
+
+def work(api, q, plan):
+    out = dict.fromkeys(FEATURES, 0.0)
+    out[plan] = 1.0
+    if isinstance(q, Step):
+        for s in q.selections:
+            g = api.native.columns[api.native.aliases[s.column]]
+            kind = "measurement" if g["datatype"] == "number" else "cell"
+            selected = len(s.rows) if s.rows else g["count"]
+            early = (
+                len(q.selections) == 1
+                and not s.rows
+                and not q.lower
+                and not q.upper
+                and not q.group_by
+                and q.operation in {"min", "max", "top_k"}
+            )
+            n = min(g["count"], q.limit) if early else g["count"]
+            out["scanned"] += api.store.stats["kinds"][kind] if plan == "N_SCAN" else 0
+            out["posted"] += g["count"] if plan == "N_POST" else 0
+            out["covered"] += n if plan == "N_ORDER" else 0
+            out["witnesses"] += min(
+                selected,
+                2 if q.operation in {"count", "mean", "sum", "distinct", "count_distinct"} else q.limit,
+            )
+    else:
+        n = len(api.vectors.ids)
+        subset = len(api.eligible_vectors(q))
+        out["subset_dimensions"] = (
+            subset * api.vectors.vectors.shape[1] / 1e6 if plan.startswith("P05") else 0
+        )
+        out["vector_dimensions"] = (
+            (subset if plan.startswith("P05") else n) * api.vectors.vectors.shape[1] / 1e6
+        )
+        out["witnesses"] = min(subset, q.limit)
+        if q.kind == "hybrid":
+            priors = [
+                v
+                for (p, label), v in api.join_priors.items()
+                if (not q.paper_ids or p in q.paper_ids) and (not q.labels or label in q.labels)
+            ]
+            fanout = min(
+                api.store.stats["kinds"]["measurement"],
+                q.limit * (sum(priors) / len(priors) if priors else 0),
+            )
+            out["scanned"] = api.store.stats["kinds"]["measurement"] if plan.endswith("SCAN") else 0
+            out["posted"] = fanout if plan.endswith("POST") else 0
+            out["witnesses"] += fanout
+    return out
+
+
+def vector(api, q, plan):
+    w = work(api, q, plan)
+    return np.asarray([w[f] for f in FEATURES], dtype=float)
+
+
+def estimate(api, q, plan):
+    x = vector(api, q, plan)
+    if api.cost_model:
+        return max(0.000001, float(x @ np.asarray(api.cost_model["weights"])))
+    w = work(api, q, plan)
+    return (
+        1
+        + w["scanned"]
+        + w["posted"]
+        + 0.8 * w["covered"]
+        + 100 * w["subset_dimensions"]
+        + 50 * w["vector_dimensions"]
+        + w["witnesses"]
+    )
+
+
+def path(api):
+    return api.root / "artifacts/revamp/native-cost-models" / (identity(api) + ".json")
+
+
+def load(api):
+    p = path(api)
+    if not p.exists():
+        return None
+    result = json.loads(p.read_text())
+    return result if result["identity"] == identity(api) and result["features"] == list(FEATURES) else None
+
+
+def workload(api):
+    cases = []
+    columns = [
+        (a, api.native.columns[g])
+        for a, g in api.native.aliases.items()
+        if api.native.columns[g]["datatype"] == "number" and api.native.columns[g]["ordered"]
+    ]
+    # Deterministic systematic source sampling, independent of QA questions or answers.
+    for i, pos in enumerate(np.linspace(0, len(columns) - 1, 36, dtype=int)):
+        alias, g = columns[pos]
+        op = ("max", "lookup", "count")[i % 3]
+        if api.native.extraction.get(g["region_id"].removeprefix("region:"), {}).get("status") in {
+            "partial",
+            "quarantined",
+        }:
+            op = "lookup"
+        rows = (
+            [
+                api.native.row_alias[
+                    next(
+                        rid
+                        for rid, oid in g["rows"].items()
+                        if oid in api.native.facts
+                        and api.native.facts[oid]["data"]["value"]["kind"] == "printed"
+                    )
+                ]
+            ]
+            if i % 4 == 1
+            else []
+        )
+        step = Step(
+            label="operator probe",
+            operation=op,
+            selections=[Selection(column=alias, rows=rows)],
+            direction="higher",
+            limit=1 if op == "max" else 5,
+            lower="",
+            upper="",
+            lower_inclusive=True,
+            upper_inclusive=True,
+            count_mode="numeric",
+            group_by=[],
+            distinct_field="value",
+            conditions=[],
+        )
+        cases.append(("validation" if i % 3 == 0 else "calibration", step, None))
+    for i, pid in enumerate([None, *list(api.papers)[:3]]):
+        for kind in ("semantic", "hybrid"):
+            for limit in (2, 8):
+                q = Query(
+                    question="operator probe",
+                    kind=kind,
+                    paper_ids=(pid,) if pid else (),
+                    labels=("passage",) if kind == "hybrid" else (),
+                    group_id=None,
+                    operation="evidence",
+                    limit=limit,
+                    retrieval_purpose="explanation",
+                )
+                cases.append(
+                    ("validation" if limit == 8 else "calibration", q, (i * 7 + limit) % len(api.vectors.ids))
+                )
+    return cases
+
+
+def calibrate(api, repetitions=3):
+    api.cost_model = None
+    cases = workload(api)
+    frozen = [
+        {"split": split, "type": type(q).__name__, "query": q.model_dump(), "vector": pos}
+        for split, q, pos in cases
+    ]
+    p = path(api)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.with_name(p.stem + "-workload.json").write_text(json.dumps(frozen, indent=2) + "\n")
+    measured = []
+    rng = np.random.default_rng(510)
+    for split, q, pos in cases:
+        vec = api.vectors.vectors[pos] if pos is not None else None
+        plans = [plan for plan in api.plans(q) if plan["eligible"]]
+        samples = {plan["id"]: [] for plan in plans}
+        signature = None
+        for _ in range(repetitions):
+            for plan in rng.permutation(plans):
+                result = api.execute(q, plan["id"], vec)
+                if signature is not None and result["signature"] != signature:
+                    raise ValueError("Physical plans disagree during cost calibration")
+                signature = result["signature"]
+                samples[plan["id"]].append(result["observed_ms"])
+        measured.append(
+            {
+                "split": split,
+                "plans": [
+                    {
+                        "id": plan["id"],
+                        "features": vector(api, q, plan["id"]).tolist(),
+                        "samples_ms": samples[plan["id"]],
+                        "median_ms": median(samples[plan["id"]]),
+                    }
+                    for plan in plans
+                ],
+            }
+        )
+    training = [p for r in measured if r["split"] == "calibration" for p in r["plans"]]
+    x, y = np.asarray([p["features"] for p in training]), np.asarray([p["median_ms"] for p in training])
+    scales = np.maximum(x.max(axis=0), 1)
+    w, _ = nnls(np.vstack([x / scales, np.eye(len(FEATURES)) * 1e-7]), np.r_[y, np.zeros(len(FEATURES))])
+    w /= scales
+    validation = []
+    routes = Counter()
+    for row in (r for r in measured if r["split"] == "validation"):
+        chosen = min(row["plans"], key=lambda p: np.asarray(p["features"]) @ w)
+        fastest = min(row["plans"], key=lambda p: p["median_ms"])
+        routes[chosen["id"]] += 1
+        validation.append(
+            {
+                "chosen": chosen["id"],
+                "fastest": fastest["id"],
+                "chosen_ms": chosen["median_ms"],
+                "fastest_ms": fastest["median_ms"],
+                "regret_ratio": chosen["median_ms"] / fastest["median_ms"],
+            }
+        )
+    report = {
+        "identity": identity(api),
+        "generation_id": api.descriptor["generation_id"],
+        "features": FEATURES,
+        "weights": w.tolist(),
+        "status": "measured_native_v1",
+        "repetitions": repetitions,
+        "calibration_queries": len(training) and sum(r["split"] == "calibration" for r in measured),
+        "validation_queries": len(validation),
+        "routes": dict(routes),
+        "validation": validation,
+        "within_20_percent": sum(v["regret_ratio"] <= 1.2 for v in validation),
+        "median_regret_ratio": median(v["regret_ratio"] for v in validation),
+        "qualification": "Warm operator/source timings; separate from QA accuracy and model latency. No route quotas.",
+    }
+    p.with_name(p.stem + "-measurements.json").write_text(json.dumps(measured, indent=2) + "\n")
+    p.write_text(json.dumps(report, indent=2) + "\n")
+    api.cost_model = report
+    return report

@@ -39,7 +39,12 @@ def packet(result):
         }
     for i, measurement in enumerate(result["measurements"]):
         sources[f"M{i + 1}"] = {
-            "text": f"{measurement['row']}: {measurement['column']} = {measurement['value']} {measurement['unit']}"
+            "text": (
+                f"Configuration: {json.dumps(measurement.get('configuration', {}))}. "
+                if measurement.get("configuration")
+                else ""
+            )
+            + f"{measurement['row']}: {measurement['column']} = {measurement['value']} {measurement['unit']}"
             + (
                 f"; uncertainty {measurement['uncertainty_token']}"
                 if measurement.get("uncertainty_token")
@@ -49,7 +54,7 @@ def packet(result):
             "record_ids": [measurement["id"]],
         }
     for i, group in enumerate((result.get("analytical") or {}).get("groups", [])):
-        source = (
+        source = group.get("source") or (
             result["measurements"][0]["source"]
             if result["measurements"]
             else next((e["source"] for e in result["evidence"] if "source" in e), None)
@@ -57,14 +62,14 @@ def packet(result):
         # Counts and rounded display values below were computed by database code, not by this model.
         sources[f"C{i + 1}"] = {
             "text": (
-                f"Database calculation: {result['analytical']['operation']} of "
-                f"{result['measurements'][0]['column'] if result['measurements'] else 'configuration metadata'}"
+                f"Database calculation: {group.get('operation', result['analytical']['operation'])} of "
+                f"{group.get('column', result['measurements'][0]['column'] if result['measurements'] else 'configuration metadata')}"
                 f" = {group.get('value')} {group['unit']}. "
                 f"Group: {json.dumps(group['keys'])}. Contributing records: {group['contributing_count']}. "
                 f"Distinct values: {json.dumps(group.get('distinct_values'))}. "
                 f"Unknown values: {group.get('null_count', 0)}. "
                 f"Display rounded: {group.get('rounded', False)}. "
-                f"Scope: {result['analytical'].get('scope', 'selected source operands')}."
+                f"Scope: {group.get('scope', result['analytical'].get('scope', 'selected source operands'))}."
             ),
             "source": source,
             "record_ids": group["member_ids"],
@@ -187,3 +192,51 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
         }
     finally:
         api.close()
+
+
+def render_numerical(result):
+    """Closed-form wording of executed facts; no model arithmetic or quote rewriting."""
+    sources = packet(result)
+    sentences = []
+    computations = [(k, v) for k, v in sources.items() if k.startswith("C")]
+    if computations:
+        for (key, source), group in zip(computations, result["analytical"]["groups"], strict=True):
+            label = (
+                group.get("scope") or result["analytical"].get("scope") or result["analytical"]["operation"]
+            )
+            group_label = ", ".join(str(v) if v is not None else "unknown" for v in group["keys"])
+            text = (
+                f"{label}{' — ' + group_label if group_label else ''}: {group.get('value')} {group['unit']}."
+            )
+            if group.get("rounded"):
+                text += " Display rounded from the exact rational result."
+            if group.get("distinct_values") is not None:
+                text += (
+                    " Known values: "
+                    + (", ".join(map(str, group["distinct_values"])) or "none resolved")
+                    + "."
+                )
+                if group.get("null_count"):
+                    text += f" Unresolved source values: {group['null_count']}."
+            if group.get("operation", result["analytical"]["operation"]) == "mean":
+                text += f" Contributing values: {group['contributing_count']}."
+            sentences.append({"text": text, "citations": [key], "quotes": [source["text"]]})
+    else:
+        for key, source in sources.items():
+            if key.startswith("M"):
+                measurement = result["measurements"][int(key[1:]) - 1]
+                fields = (measurement.get("configuration") or {}).get("fields", [])
+                configuration = "; ".join(f"{f['header']}={f['value']}" for f in fields)
+                row = measurement["row"] + (f" [{configuration}]" if configuration else "")
+                text = f"{row} — {measurement['column']}: {measurement['value']} {measurement.get('unit') or '(unit unresolved)'}."
+                sentences.append({"text": text, "citations": [key], "quotes": [source["text"]]})
+            elif key.startswith("S"):
+                sentences.append({"text": source["text"], "citations": [key], "quotes": [source["text"]]})
+    return {
+        "status": "executed_facts" if sentences else "insufficient_evidence",
+        "sentences": sentences,
+        "limitations": [],
+        "sources": sources,
+        "method": "deterministic_database_rendering",
+        "qualification": "Wording copies stored source facts and executed computations; source extraction and semantic selection remain separately qualified.",
+    }

@@ -115,6 +115,8 @@ class Query(BaseModel):
     approximation: Literal["disallowed"] = "disallowed"
     exactness: str = "exact_stored_values_or_exact_vector_top_k"
     completeness: str = "one_source_column"
+    retrieval_purpose: str = "all"
+    region_ids: tuple[str, ...] = ()
 
 
 def simple_intent(question, papers, groups):

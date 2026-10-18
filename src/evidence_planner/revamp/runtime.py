@@ -616,6 +616,13 @@ class PilotAPI:
             not q.upper or (v <= Decimal(q.upper) if q.upper_inclusive else v < Decimal(q.upper))
         )
 
+    def eligible_vectors(self, q):
+        return [
+            r["id"]
+            for r in self.vectors.records
+            if (not q.paper_ids or r["paper_id"] in q.paper_ids) and (not q.labels or r["label"] in q.labels)
+        ]
+
     def execute(self, q, plan, vector=None):
         rd = Reads(self.store)
         started = perf_counter()
@@ -646,14 +653,9 @@ class PilotAPI:
                 filters["paper_id"] = q.paper_ids[0]
             if len(q.labels) == 1:
                 filters["label"] = q.labels[0]
-            if len(q.paper_ids) > 1 or len(q.labels) > 1:
+            if len(q.paper_ids) > 1 or len(q.labels) > 1 or q.retrieval_purpose != "all" or q.region_ids:
                 # Multiple reporting-paper filters are an explicit union, not silent filter dropping.
-                eligible = [
-                    r["id"]
-                    for r in self.vectors.records
-                    if (not q.paper_ids or r["paper_id"] in q.paper_ids)
-                    and (not q.labels or r["label"] in q.labels)
-                ]
+                eligible = self.eligible_vectors(q)
                 filters = None
                 rd.work["resident_vector_metadata_rows_examined"] += len(self.vectors.records)
             found = self.vectors.search(
@@ -898,16 +900,17 @@ class PilotAPI:
 
 
 def serve_pilot(port):
+    from evidence_planner.revamp.grounded_runtime import EvidenceAPI
     from evidence_planner.server import make_handler
 
-    api = PilotAPI(Path.cwd())
+    api = EvidenceAPI(Path.cwd())
     try:
         with ThreadingHTTPServer(("127.0.0.1", port), make_handler(api)) as server:
             print(
                 json.dumps(
                     {
                         "url": f"http://127.0.0.1:{port}",
-                        "runtime": "revamp_M7",
+                        "runtime": "grounded_relational_v1",
                         "generation": api.descriptor["generation_id"],
                     }
                 ),
