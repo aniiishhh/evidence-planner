@@ -77,11 +77,8 @@ def validate(answer, sources):
     if not answer.sentences or len(answer.sentences) > 8:
         raise ValueError("Expected one to eight grounded sentences")
     for sentence in answer.sentences:
-        if (
-            not sentence.citations
-            or len(set(sentence.citations)) != len(sentence.citations)
-            or set(sentence.citations) - sources.keys()
-        ):
+        sentence.citations = list(dict.fromkeys(sentence.citations))
+        if not sentence.citations or set(sentence.citations) - sources.keys():
             raise ValueError("Unsupported citation")
         texts = [sources[k]["text"] for k in sentence.citations]
         # Models sometimes include typographic quote delimiters as part of a quote.
@@ -128,6 +125,11 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
         "qualification": "Stored source values and descriptive computations; scientific comparability and extraction completeness are unverified. Missing evidence is not a negative scientific finding.",
     }
     api = provider_factory(timeout=90)
+    schema = Answer.model_json_schema()
+    citations = schema["$defs"]["Sentence"]["properties"]["citations"]
+    # DeepInfra's grammar rejects uniqueItems; deduplicate locally, retaining the
+    # enum whitelist and literal-support checks rather than weakening grounding.
+    citations.update(items={"type": "string", "enum": list(selected)}, minItems=1)
     try:
         raw = api.chat(
             [
@@ -152,7 +154,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                 {"role": "user", "content": json.dumps(payload)},
             ],
             model=MODEL,
-            schema=Answer.model_json_schema(),
+            schema=schema,
             max_tokens=1800,
             gateway_addons="off",
         )

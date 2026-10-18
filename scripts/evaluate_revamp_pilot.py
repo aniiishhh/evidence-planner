@@ -84,6 +84,10 @@ def evaluate(url, output):
                 ),
                 flush=True,
             )
+    score(path, references, identity, predictions)
+
+
+def score(path, references, identity, predictions):
     # Retrieval and lexical diagnostics are proxies, not scientific-answer accuracy.
     diagnostics = []
     for prediction, ref in zip(predictions, references["questions"], strict=True):
@@ -92,7 +96,7 @@ def evaluate(url, output):
         response = prediction["response"]
         result = response.get("result") or {}
         evidence = [*result.get("evidence", []), *result.get("measurements", [])]
-        regions = {e.get("source", {}).get("region_id", "").removeprefix("region:") for e in evidence}
+        regions = {((e.get("source") or {}).get("region_id") or "").removeprefix("region:") for e in evidence}
         expected = set(ref["source_region_ids"])
         answer = response.get("answer") or {}
         text = " ".join(s["text"] for s in answer.get("sentences", []))
@@ -130,5 +134,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default="http://127.0.0.1:8765")
     parser.add_argument("--output", default="artifacts/revamp/qa-v1/predictions.json")
+    parser.add_argument("--score-only", action="store_true")
     args = parser.parse_args()
-    evaluate(args.url.rstrip("/"), args.output)
+    if args.score_only:
+        path = Path(args.output)
+        saved = json.loads(path.read_text())
+        refs = json.loads(Path("data/revamp/qa-v1/references.json").read_text())
+        score(path, refs, saved["bindings"], saved["predictions"])
+    else:
+        evaluate(args.url.rstrip("/"), args.output)

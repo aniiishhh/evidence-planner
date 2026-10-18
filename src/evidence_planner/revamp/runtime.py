@@ -335,7 +335,12 @@ class PilotAPI:
                     "options": [],
                 }
             allowed_fields = {"value", "row", "row_group", "configuration", "backbone", "model_size"}
-            for name in (*intent.group_by, intent.distinct_field):
+            fields = [*intent.group_by]
+            if intent.operation in {"distinct", "count_distinct"}:
+                fields.append(intent.distinct_field)
+            else:
+                intent = intent.model_copy(update={"distinct_field": "value"})
+            for name in fields:
                 if name not in allowed_fields and not name.startswith("field:"):
                     raise ValueError("Unsupported grouping or distinct field")
             for selector in [*intent.row_filters, *intent.exclude_rows, *intent.operand_rows]:
@@ -831,7 +836,7 @@ class PilotAPI:
             if request.get("synthesize", False):
                 try:
                     answer = self.synthesizer(q.question, result, self.descriptor["generation_id"])
-                except (RuntimeError, httpx.HTTPError):
+                except (RuntimeError, ValueError, httpx.HTTPError):
                     answer = {
                         "status": "unavailable",
                         "sentences": [],

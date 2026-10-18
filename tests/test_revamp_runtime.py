@@ -300,3 +300,10 @@ def test_ordinary_aggregate_wording(api, wording):
     assert proposal.kind == "numerical"
     assert proposal.operation == ("sum" if wording.startswith("sum") else "mean")
     assert proposal.row_contains == ""
+
+
+def test_irrelevant_distinct_projection_does_not_break_minimum(api, monkeypatch):
+    req = request(api, monkeypatch, distinct_field="unused metric name")
+    result = api.run(req)
+    assert result["status"] == "ok"
+    assert result["query"]["distinct_field"] == "value"
