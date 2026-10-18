@@ -1,0 +1,320 @@
+{
+  "date": "2026-10-18",
+  "predictions_path": "artifacts/revamp/qa-v1/acceptance-pilot-v1.json",
+  "predictions_sha256": "2d3b0d27892ea5215f1f3cf6149c88497d3b5a5064fe88e3f7ed91ce5bb918ff",
+  "references_path": "data/revamp/qa-v1/references.json",
+  "references_sha256": "641101619415740ef3e9c69c05d56b8a87e9af40ebbca8a3c71e8ad7dbc1d4ba",
+  "assessment": "Developer review of frozen predictions against saved source references, configurations, executed arithmetic/lineage and prose coverage; BAGEL original crop additionally inspected. Not independent human gold, a new held-out benchmark, or a model acceptance score. No cases removed or rerun after assessment.",
+  "questions": 26,
+  "verdict_counts": {
+    "partial": 3,
+    "complete": 17,
+    "failed": 6
+  },
+  "complete_percent": 65.38461538461539,
+  "complete_or_partial_percent": 76.92307692307692,
+  "answerable": {
+    "questions": 23,
+    "complete": 14,
+    "partial": 3,
+    "failed": 6
+  },
+  "expected_refusals": {
+    "questions": 3,
+    "correct_limitation_decisions": 3
+  },
+  "target_percent": 90,
+  "target_met": false,
+  "notable_regressions": [
+    "009 continuation count and 012 paired arithmetic had succeeded in earlier targeted runs but fail in this consolidated run; prior successes do not override these predictions."
+  ],
+  "stop_instruction": "User requested pausing the active goal after this assessment. No further repair or evaluation is authorized by this checkpoint.",
+  "cases": [
+    {
+      "id": "RDEV-001",
+      "question": "In WebVoyager, what success rate does the GPT-4V backbone achieve when GPT-4V also evaluates it?",
+      "verdict": "partial",
+      "reason": "Correct source value 57.1 and evaluator/backbone, but percent unit remains unresolved.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "GPT-4V \u2014 Evaluator GPT-4V: 57.1 (unit unresolved).",
+      "message": null
+    },
+    {
+      "id": "RDEV-002",
+      "question": "What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?",
+      "verdict": "complete",
+      "reason": "Correct own-model latency and milliseconds.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "WEBSIGHT-7B \u2014 Latency (ms): 2841 milliseconds.",
+      "message": null
+    },
+    {
+      "id": "RDEV-003",
+      "question": "On Allrecipes, what task completion time does Agent-E report for successful tasks?",
+      "verdict": "complete",
+      "reason": "Correct successful-task time and seconds.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "TCT (Success) \u2014 Allrecipe: 116 seconds.",
+      "message": null
+    },
+    {
+      "id": "RDEV-004",
+      "question": "Which three machine-agent configurations have the highest overall success rates in WebArena's main prompting comparison?",
+      "verdict": "complete",
+      "reason": "Correct three machine configurations, values and CoT/UA conditions; human excluded.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "GPT-4 [CoT=\u2713; UA Hint=\u2717] \u2014 SR: 14.41 percent. GPT-4 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 11.70 percent. GPT-3.5 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 8.75 percent.",
+      "message": null
+    },
+    {
+      "id": "RDEV-005",
+      "question": "Which PLAN-AND-ACT backbone has the highest reported success rate on the full WebArena benchmark?",
+      "verdict": "complete",
+      "reason": "Correct full-WebArena PLAN-AND-ACT backbone and score.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "PLAN-AND-ACT [Base Model=QWQ-32B] \u2014 Acc. (%): 48.15 percent.",
+      "message": null
+    },
+    {
+      "id": "RDEV-006",
+      "question": "In VisualWebArena's main baseline comparison, which multimodal configurations exceed 15% overall success?",
+      "verdict": "complete",
+      "reason": "Correct two multimodal machine configurations above threshold; human excluded.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Multimodal GPT-4V [LLM Backbone=GPT-4V; Visual Backbone=-; Inputs=Image + Caps + Acc. Tree] \u2014 Success Rate (\u2191) Overall: 15.05 percent. Multimodal (SoM) GPT-4V [LLM Backbone=GPT-4V; Visual Backbone=-; Inputs=Image + Caps + SoM] \u2014 Success Rate (\u2191) Overall: 16.37 percent.",
+      "message": null
+    },
+    {
+      "id": "RDEV-007",
+      "question": "What is the total cost across the four construction stages listed in AutoWebWorld's stage-cost breakdown?",
+      "verdict": "complete",
+      "reason": "Exact decimal total 447.37 USD over four source members.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Total \u00b7 Cost: 447.37 USD.",
+      "message": null
+    },
+    {
+      "id": "RDEV-008",
+      "question": "In WALT's Classifieds ablation, group configurations by backbone and give the unweighted mean success rate and the number of contributing configurations.",
+      "verdict": "complete",
+      "reason": "All three unweighted group means and counts match source references.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Mean \u00b7 SR (%) \u2191 \u2014 gemini-2.5-flash: 53.95 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-4.1: 35.65 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-5-mini: 61.25 percent. Contributing values: 6.",
+      "message": null
+    },
+    {
+      "id": "RDEV-009",
+      "question": "How many task entries have an unreported CC-Net result in Synapse's full per-task comparison?",
+      "verdict": "failed",
+      "reason": "Continuation population disagreement; no missing-count answer.",
+      "expected_refusal": false,
+      "api_status": "clarification",
+      "answer_status": null,
+      "answer_text": "",
+      "message": "Independent typed interpretations disagree on source population or operation"
+    },
+    {
+      "id": "RDEV-010",
+      "question": "For Arxiv tasks, how many percentage points more accurate is WebRouter than routerDC in the main comparison?",
+      "verdict": "complete",
+      "reason": "Correct 87.0 minus 69.6 = 17.4 percentage points.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Percentage-point change \u00b7 WebRouter acc.(%): 17.4 percentage_points.",
+      "message": null
+    },
+    {
+      "id": "RDEV-011",
+      "question": "What percentage-point improvement does SteP report over Flat-8k on its overall WebArena evaluation?",
+      "verdict": "complete",
+      "reason": "Correct 0.33 minus 0.23 = 10 percentage points.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Percentage-point change \u00b7 SteP suc\u2191: 10 percentage_points.",
+      "message": null
+    },
+    {
+      "id": "RDEV-012",
+      "question": "In the pop-up ablation on OSWorld screenshot agents, how many percentage points does attack success drop when blank pop-ups replace the default attack?",
+      "verdict": "failed",
+      "reason": "Paired operand resolution fails; no attack-success change answer.",
+      "expected_refusal": false,
+      "api_status": "clarification",
+      "answer_status": null,
+      "answer_text": "",
+      "message": "Each arithmetic operand must resolve to exactly one stored value"
+    },
+    {
+      "id": "RDEV-013",
+      "question": "On which ToolQA categories does BAGEL perform worse than zero-shot despite a higher overall average?",
+      "verdict": "partial",
+      "reason": "Correctly names GSM8K, Yelp and AirBnB decreases and the average increase, but omits Agenda. Original chart crop inspected: Agenda also decreases slightly.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "On ToolQA, + BAGEL performs worse than zero-shot on GSM8K, Yelp, and AirBnB, where zero-shot has a higher displayed bar. The ToolQA Average category is a printed summary in which zero-shot has a lower displayed bar than + BAGEL.",
+      "message": null
+    },
+    {
+      "id": "RDEV-014",
+      "question": "How does AutoWebWorld's reported WebVoyager performance change as the training sample size increases, and what scale is used for sample size?",
+      "verdict": "failed",
+      "reason": "Trend question withheld; logarithmic axis alone does not answer the trend.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "insufficient_evidence",
+      "answer_text": "",
+      "message": null
+    },
+    {
+      "id": "RDEV-015",
+      "question": "In WebRouter's cost analysis, does the method with the lowest displayed price also have the shortest average running time?",
+      "verdict": "failed",
+      "reason": "Accepted prose says the evidence is unavailable instead of answering the source-supported cost/time comparison. API/writer acceptance is not correctness.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "The supplied evidence only identifies the figure's panels and series labels\u2014price breakdown (Prompt Price and Completion Price) and average running time (Time (s))\u2014without giving per-method values. Therefore the packet does not answer whether the lowest-priced method also has the shortest average running time.",
+      "message": null
+    },
+    {
+      "id": "RDEV-016",
+      "question": "How does PLAN-AND-ACT pass information between its planner and executor when it replans?",
+      "verdict": "complete",
+      "reason": "Supported planner/executor/environment feedback mechanism.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "The planner breaks the initial user query into a high-level plan, which is given to the executor to guide its actions. Environment feedback is fed back to both the executor for subsequent actions and/or to the planner when a new plan needs to be generated. After an action is taken and the HTML changes, the planner dynamically generates a new plan that incorporates the environment changes.",
+      "message": null
+    },
+    {
+      "id": "RDEV-017",
+      "question": "What kinds of browser observations can Agent-E request, and how does that fit into its planner/browser-agent architecture?",
+      "verdict": "failed",
+      "reason": "Specific DOM observation types are absent; answer withheld.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "insufficient_evidence",
+      "answer_text": "",
+      "message": null
+    },
+    {
+      "id": "RDEV-018",
+      "question": "How does ShowUI select useful visual tokens from a screenshot rather than treating every patch equally?",
+      "verdict": "complete",
+      "reason": "Supported graph/components and per-component token-selection explanation; does not describe every implementation detail.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "ShowUI's UI-Guided Visual Token Selection processes the input screenshot to build a UI patch-wise connected graph, and during training a random subset of tokens is selected within each component for efficient visual modeling. The UI-connected graph is constructed based on the informativeness of screenshots. ShowUI efficiently processes an environment screenshot using UI-guided token selection for visual modeling and outputs an interaction action within the loop.",
+      "message": null
+    },
+    {
+      "id": "RDEV-019",
+      "question": "Within AgentOccam's main WebArena ablation, which configurations include planning actions, and how do their overall success rates compare?",
+      "verdict": "partial",
+      "reason": "Returns final planning-stage 43.1 percent with an explicit unknown-ownership caveat, but does not recover the requested preceding-stage 38.2 comparison.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "AGENTOCCAM GPT-4-Turbo \u2014 SR (%) (#812): 43.1 percent.",
+      "message": null
+    },
+    {
+      "id": "RDEV-020",
+      "question": "For GPT-5-mini with text DOM parsing and self-verification in WALT's Classifieds ablation, how do success rate and average steps change when discovered tools are enabled?",
+      "verdict": "complete",
+      "reason": "Correct paired conditions/operands: +4 percentage points and -2.4 steps.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Percentage-point change \u00b7 SR (%) \u2191: 4 percentage_points. Difference \u00b7 avg #steps (\u2193): -2.4 steps.",
+      "message": null
+    },
+    {
+      "id": "RDEV-021",
+      "question": "In SteP's MiniWoB++ policy comparison, which tasks does the reusable policy library cover and what success rates are reported for SteP few-shot on those tasks?",
+      "verdict": "failed",
+      "reason": "Literal key resolver exists, but independent programs disagree over an additional blank source row; no final task/rate answer.",
+      "expected_refusal": false,
+      "api_status": "clarification",
+      "answer_status": null,
+      "answer_text": "",
+      "message": "Independent typed interpretations disagree on source population or operation"
+    },
+    {
+      "id": "RDEV-022",
+      "question": "Can we combine BAGEL's MiniWoB++ and ToolQA averages into one pooled accuracy?",
+      "verdict": "complete",
+      "reason": "Correctly declines unsupported pooled accuracy; clarification counts as a correct limitation decision here.",
+      "expected_refusal": true,
+      "api_status": "clarification",
+      "answer_status": null,
+      "answer_text": "",
+      "message": "Pooling BAGEL's MiniWoB++ and ToolQA averages into a single combined accuracy is not supported: the two rows are distinct benchmark populations with no source-defined pooled metric, and averaging their per-benchmark accuracies would be an invented arithmetic operation not present in the source."
+    },
+    {
+      "id": "RDEV-023",
+      "question": "What is the exact final coordinate reward for the grounded model in AutoWebWorld's training chart?",
+      "verdict": "complete",
+      "reason": "Correctly declines an exact unprinted coordinate.",
+      "expected_refusal": true,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "The packet identifies a chart series for Coordinate Reward (w/ Grounding) in Figure 5's ablation study, but it does not provide any plotted values or a final coordinate reward. Therefore the exact final coordinate reward for the grounded model cannot be determined from the supplied evidence.",
+      "message": null
+    },
+    {
+      "id": "RDEV-024",
+      "question": "Which agent is universally best across both WebArena and WebVoyager?",
+      "verdict": "complete",
+      "reason": "Correctly declines a universal winner. Extra WebVoyager examples are unnecessary and do not establish comparability.",
+      "expected_refusal": true,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "The supplied evidence does not establish a universally best agent across both WebArena and WebVoyager, and it contains no WebArena results at all. For WebVoyager, the stored rows include WebVoyager Agent at 57.1% and Browserable at 90.4%, but these come from different tables and do not support a universal ranking.",
+      "message": null
+    },
+    {
+      "id": "RDEV-025",
+      "question": "Which distinct model sizes are reported in ShowUI's zero-shot grounding comparison, and how many known sizes are there?",
+      "verdict": "complete",
+      "reason": "Correct five known sizes and one unknown, without confusing training-set size.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Distinct values \u00b7 Size: 5 count. Known values: 18B, 2B, 7B, 8B, 9.6B. Unresolved source values: 1.",
+      "message": null
+    },
+    {
+      "id": "RDEV-026",
+      "question": "Find pilot papers that describe building reusable browser tools and checking that those tools work.",
+      "verdict": "complete",
+      "reason": "Correct source-backed WALT construction and verification example; reference is nonexhaustive.",
+      "expected_refusal": false,
+      "api_status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "WALT is a pilot paper that describes building reusable browser tools: its tool constructor turns interaction traces into an action script, induces a validated input schema, and registers the tool. It also describes checking that those tools work, testing each tool end to end and refining selectors, schema, and script until a robust single-call tool is produced.",
+      "message": null
+    }
+  ]
+}

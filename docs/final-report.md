@@ -26,7 +26,13 @@ One pooled nonnegative calibration fit used 27 probes, separate from 19 validati
 
 These are reused development workloads and warm local operator/materialization measurements; inference/network latency is excluded and planning is reported separately. No global speedup or superiority to the strongest fixed strategy is established for this revamp. Raw report: `artifacts/revamp/final-costs-v1/report.json`; [saved-sample fixed/heuristic comparisons](results/bounded-planner-checkpoint-v1.json). The pre-existing work heuristic often chooses the same routes; small-data planning overhead can erase a gain.
 
-## Pilot QA and limitations
+## Latest consolidated acceptance check
+
+The updated 26-question development run yielded **17 complete, 3 partial and 6 failed** answers: **65.4% complete**, or **76.9% complete/partial combined**. The latter is a useful-response count, not complete-answer accuracy. The user’s approximate 90% target is not met. All three expected limitation decisions were correct; of 23 answerable questions, 14 were complete. Writer/API approval is not a quality score: the cost/time answer was accepted while declining to answer an answerable question. Prior targeted successes also regressed on continuation counting and paired operand resolution.
+
+[Per-question review](results/pilot-acceptance-v1.json) preserves all 26 outcomes. It uses saved source references, source/configuration/operation checks and prose coverage, with a direct BAGEL chart-crop check; it is development assessment, not independent human gold. The user requested pausing after this assessment. No additional fixes or reruns followed.
+
+## Earlier pilot QA and limitations
 
 The complete 26-question development run recorded **12 executed API responses and 14 clarifications**. Of the 12, five were deterministic numerical outputs, four were accepted prose candidates and three prose outputs were withheld. These are status counts, **not accuracy**. Several failures occurred during source selection before reaching valid stored measurements. A separately recorded targeted follow-up checks a generic finite-source-ID schema and explicit reporting-paper scoping; its results must not be pooled into a fabricated fresh 26-question score. Subsequent targeted checks recovered continuation counts, paired arithmetic and distinct sizes. One initially accepted threshold answer wrongly included a human baseline: typed literal row predicates and exact same-block row joins repaired it, yielding only the two machine configurations at 15.05% and 16.37%. This error demonstrates why translation agreement alone is insufficient.
 

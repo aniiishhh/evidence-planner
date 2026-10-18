@@ -1,5 +1,7 @@
 # Current continuation checkpoint — October 18, 2026
 
+**Latest:** consolidated assessment is 17/26 complete, 3 partial and 6 failed (65.4% complete; 76.9% including partial). The 90% target is not met. See [per-question review](results/pilot-acceptance-v1.json). User explicitly requested stopping the goal after this assessment; await new instructions before further project work.
+
 Read [implementation status](implementation-status.md) and [the current report](final-report.md) first. They supersede historical counts/results below. Active 15-paper descriptor: `data/revamp/composite-units-v2/searchable.json`. The default HTTP and CLI `ask` paths use the separate grounded runtime, not PilotAPI. New mocks: `data/revamp/mock-attributes-{seed}/{size}/searchable.json`.
 
 One bounded cost pass is finished: 17/19 near-fastest choices, with substantial 1K prediction errors retained. Full 26-question QA and targeted follow-ups are separate under `artifacts/revamp/qa-v1/`; never pool them into a new accuracy headline. Current compiler uses finite source IDs, explicit reporting-paper scoping, exact literal field predicates, typed numerical intent agreement and bounded repair. Row predicates resolve into native row selections before normal operator costing/execution.

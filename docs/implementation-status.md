@@ -2,6 +2,14 @@
 
 Updated October 18, 2026. **The revamped pilot runs; general reliable paper answering remains unfinished.** Active branch: `revamp/evidence-ingestion-pilot`. [Current report](final-report.md), [demo](demo.md), [restore guide](replay-and-rebuild.md).
 
+## Latest consolidated answer assessment
+
+The updated 26-question development run is complete: **17 complete, 3 partial, 6 failed**. Complete-answer rate is **65.4%**; counting partial responses as useful gives **76.9%**, which is not full-answer accuracy. The 90% target is **not met**. Among 23 answerable cases: 14 complete, 3 partial, 6 failed. All three expected limitation/refusal decisions were correct. API status was 22 ok/4 clarification; those counts overstate answer quality.
+
+Partial: 001 unresolved percent unit, 013 missing Agenda chart category, 019 missing preceding-stage comparison. Failed: 009 continuation count, 012 operand resolution, 014 chart trend, 015 unanswered cost/time comparison despite writer acceptance, 017 missing observation details, 021 task-list interpretation disagreement. Earlier targeted success does not override regressions in this consolidated run. Review is against saved source references/lineage and answer coverage, with a source-crop check; it is not independent human gold. [Per-question assessment](results/pilot-acceptance-v1.json).
+
+**User stop instruction:** pause the active goal after this assessment; do not launch further fixes, retuning or runs without a new request.
+
 ## Active data and execution
 
 - 15 real papers; descriptor `data/revamp/composite-units-v2/searchable.json`, generation `d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd`.
