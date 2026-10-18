@@ -153,6 +153,33 @@ def test_missing_not_zero_and_empty_not_sum(api):
         native_ops.execute(api, q, "N_POST")
 
 
+def test_zero_count_has_examined_population_and_no_fabricated_group(api):
+    q = step(operation="count", count_mode="missing", selections=[Selection(column="c0", rows=["r0", "r1"])])
+    result = native_ops.execute(api, q, "N_POST")
+    group = result["analytical"]["groups"][0]
+    assert group["value"] == "0"
+    assert group["member_ids"] == []
+    assert group["population"]["examined_record_count"] == 2
+    assert group["source"]["region_id"] == "region:z"
+    grouped = native_ops.execute(api, q.model_copy(update={"group_by": ["field:engine"]}), "N_POST")
+    assert grouped["analytical"]["groups"] == []
+
+
+def test_zero_threshold_count_has_same_population_across_routes(api):
+    q = step(operation="count", lower="100")
+    results = [native_ops.execute(api, q, plan) for plan in ("N_SCAN", "N_POST", "N_ORDER")]
+    assert all(r["signature"] == results[0]["signature"] for r in results)
+    assert results[0]["analytical"]["population"]["examined_record_count"] == 2
+
+
+def test_identity_label_does_not_imply_metric_unit():
+    fact = {"header": {"text": "Success"}, "row_label": {"text": "count-shapes", "word_ids": ["w1"]},
+            "fields": [{"role": "label", "header": "Task"}],
+            "value": {"raw_token": "5", "unit": "count"},
+            "unit_evidence": {"source": {"word_ids": ["w1"]}}}
+    assert effective_unit(fact) == (None, "unresolved_unit")
+
+
 def test_paired_exact_operands_and_units(api):
     q = step(
         operation="difference",
@@ -331,3 +358,20 @@ def test_semantic_review_rejects_metric_substitution_even_with_literal_numbers()
     assert result["status"] == "insufficient_evidence"
     assert result["sentences"] == []
     assert result["sources"] == answer["sources"]
+
+
+def test_active_engine_is_independent_and_rejects_legacy_query_controls():
+    from pydantic import ValidationError
+
+    from evidence_planner.revamp.grounded_runtime import EvidenceAPI
+    from evidence_planner.revamp.logical import RunRequest
+
+    assert all(cls.__name__ != "PilotAPI" for cls in EvidenceAPI.__mro__)
+    assert RunRequest.model_validate({"question": "  Find evidence  "}).question == "Find evidence"
+    for payload in (
+        {"question": "x", "group_id": "old-column"},
+        {"question": "x", "synthesize": "false"},
+        ["x"],
+    ):
+        with pytest.raises(ValidationError):
+            RunRequest.model_validate(payload)

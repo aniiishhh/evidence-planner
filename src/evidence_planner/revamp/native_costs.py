@@ -10,7 +10,7 @@ import numpy as np
 from scipy.optimize import nnls
 
 from evidence_planner.revamp.grounded_query import Selection, Step
-from evidence_planner.revamp.query import Query
+from evidence_planner.revamp.logical import RetrievalQuery
 from evidence_planner.revamp.source_adapter import digest, sha
 
 ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
@@ -35,7 +35,9 @@ def identity(api):
                     "native_ops.py",
                     "native_catalog.py",
                     "native_index.py",
-                    "query.py",
+                    "logical.py",
+                    "access.py",
+                    "semantic_ops.py",
                 }
             },
         }
@@ -174,12 +176,11 @@ def workload(api):
     for i, pid in enumerate([None, *list(api.papers)[:3]]):
         for kind in ("semantic", "hybrid"):
             for limit in (2, 8):
-                q = Query(
+                q = RetrievalQuery(
                     question="operator probe",
                     kind=kind,
                     paper_ids=(pid,) if pid else (),
                     labels=("passage",) if kind == "hybrid" else (),
-                    group_id=None,
                     operation="evidence",
                     limit=limit,
                     retrieval_purpose="explanation",

@@ -741,11 +741,11 @@ def make_handler(api):
 
 def serve(port=8765, *, warm_ann=False, legacy=False):
     if not legacy:
-        from .revamp.runtime import serve_pilot
+        from .revamp.grounded_runtime import serve_evidence
 
         if warm_ann:
             raise ValueError("--warm-ann applies to --legacy; the pilot uses exact vector access")
-        return serve_pilot(port)
+        return serve_evidence(port)
     root = Path.cwd()
     stores = {}
     candidates = {"fixture": root / "data/indexes/pilot-v2", "mock": root / "data/indexes/mock-v2-911"}

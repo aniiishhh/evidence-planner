@@ -73,6 +73,7 @@ def packet(result):
             ),
             "source": source,
             "record_ids": group["member_ids"],
+            "population": group.get("population"),
             "kind": "database_computation",
         }
     return sources

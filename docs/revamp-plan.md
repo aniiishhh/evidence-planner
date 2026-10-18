@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-17. Status: **M1–M8b implemented; all 15 pilot papers have been attempted and published. M9 answer quality remains an open gate.** The active generation is the source-grounded relational repair over `full-pilot-v4`; historical three-paper checkpoints below remain historical. Source-schema transport repair, literal units including milliseconds, native column/row identities, exact configuration joins, independent query audit, and separate database execution address the poor first QA results. Known incomplete tables block whole-population rankings/aggregates. See [current measurements](implementation-status.md). No M10 mocks or 100-paper rollout has started.
+Date: 2026-10-18. Status: **M1–M8b implemented; all 15 papers published as full-pilot-v5. M9 answer quality remains open.** The active engine is independent of legacy PilotAPI. One bounded native-grid pass improved three sections; zero counts retain examined-population provenance. Proceed to M10 schema-aligned mocks, M11 scale/cost validation and M12 delivery; avoid repeated unchanged QA/calibration sweeps. See [current status](implementation-status.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -396,4 +396,4 @@ Source review remains lightweight: inspect mismatches and a small stratified sam
 
 ## Immediate next work
 
-M1–M4/M4a are complete. **Stopped before M5 as requested.** Next: interpret charts/other figures with the Gemma candidate and Qwen where needed. New stores/vectors start at M6. Cleanup follows the migration ledger when replacements become active. No old runtime or dataset has been switched or deleted.
+Continue M10 with the new source schema and separate fictional generations. M11 follows once operators/data stabilize; M12 completes UI and migration cleanup. M9 unresolved source/query gaps remain explicit and do not require repeated broad reruns.

@@ -5,61 +5,53 @@ from time import perf_counter
 
 import httpx
 
-from evidence_planner.revamp import native_costs, native_ops
+from evidence_planner.revamp import native_costs, native_ops, semantic_ops
 from evidence_planner.revamp.grounded_query import Step, compile_question
-from evidence_planner.revamp.native_catalog import NativeCatalog, template_text
-from evidence_planner.revamp.native_index import NativeIndex
-from evidence_planner.revamp.query import Query
-from evidence_planner.revamp.runtime import QUALIFICATION, PilotAPI
-from evidence_planner.revamp.semantic_review import reviewed_synthesis
+from evidence_planner.revamp.logical import RetrievalQuery, RunRequest
+from evidence_planner.revamp.resources import QUALIFICATION, EvidenceResources
 from evidence_planner.revamp.synthesis import render_numerical
 
 
-class EvidenceAPI(PilotAPI):
+class EvidenceAPI(EvidenceResources):
     def __init__(self, root, *, compiler=compile_question, **kwargs):
-        kwargs.setdefault("synthesizer", reviewed_synthesis)
         super().__init__(root, **kwargs)
-        try:
-            self.compiler = compiler
-            self.native = NativeCatalog(self.store, self.papers)
-            self.native_index = NativeIndex(self.root, self.native, self.descriptor["generation_id"])
-            self.template_vectors = {r["id"] for r in self.vectors.records if template_text(r["content"])}
-            self.cost_model = native_costs.load(self)
-        except BaseException:
-            self.close()
-            raise
-
-    def close(self):
-        if hasattr(self, "native_index"):
-            self.native_index.close()
-            del self.native_index
-        super().close()
-
-    def catalog(self):
-        out = super().catalog()
-        out["native_columns"] = len(self.native.columns)
-        out["native_index"] = self.native_index.identity
-        out["runtime"] = "grounded_relational_v1"
-        return out
+        self.compiler = compiler
+        self.cost_model = native_costs.load(self)
 
     def eligible_vectors(self, q):
         return [
-            oid
-            for oid in super().eligible_vectors(q)
-            if (q.retrieval_purpose != "explanation" or oid not in self.template_vectors)
-            and (
-                not q.region_ids
-                or set(q.region_ids).intersection(self.vectors.record(oid).get("record_refs", []))
-            )
+            r["id"]
+            for r in self.vectors.records
+            if (not q.paper_ids or r["paper_id"] in q.paper_ids)
+            and (not q.labels or r["label"] in q.labels)
+            and (q.retrieval_purpose != "explanation" or r["id"] not in self.template_vectors)
+            and (not q.region_ids or set(q.region_ids).intersection(r.get("record_refs", [])))
         ]
 
     def plans(self, q):
         if not isinstance(q, Step):
-            model, self.cost_model = self.cost_model, None
-            try:
-                plans = super().plans(q)
-            finally:
-                self.cost_model = model
+            routes = [
+                ("P05", "Filter source metadata → FAISS subset"),
+                ("P06", "Global FAISS → filter source metadata"),
+            ]
+            if q.kind == "hybrid":
+                routes = [
+                    (pid + "_" + join, label + " → " + joinlabel)
+                    for pid, label in routes
+                    for join, joinlabel in (
+                        ("POST", "source posting join"),
+                        ("SCAN", "measurement scan join"),
+                    )
+                ]
+            plans = [
+                {
+                    "id": pid,
+                    "label": label,
+                    "eligible": True,
+                    "reason": "Same exact eligible-vector and source-link contract",
+                }
+                for pid, label in routes
+            ]
         else:
             ordered = (
                 all(self.native.columns[self.native.aliases[s.column]]["ordered"] for s in q.selections)
@@ -102,7 +94,7 @@ class EvidenceAPI(PilotAPI):
     def execute(self, q, plan, vector=None):
         if isinstance(q, Step):
             return native_ops.execute(self, q, plan)
-        return super().execute(q, plan, vector)
+        return semantic_ops.execute(self, q, plan, vector)
 
     def interpret(self, request):
         with self.lock:
@@ -112,7 +104,8 @@ class EvidenceAPI(PilotAPI):
     def run(self, request):
         with self.lock:
             started = perf_counter()
-            question = request.get("question", "").strip()
+            request = RunRequest.model_validate(request).model_dump()
+            question = request["question"]
             if not question or len(question) > 4000:
                 raise ValueError("Provide a question of 1–4000 characters")
             try:
@@ -136,12 +129,11 @@ class EvidenceAPI(PilotAPI):
                     "steps": program.model_dump()["steps"],
                 }
             else:
-                q = Query(
+                q = RetrievalQuery(
                     question=question,
                     kind=scope.kind,
                     paper_ids=tuple(scope.paper_ids),
                     labels=tuple(scope.labels),
-                    group_id=None,
                     operation="evidence",
                     limit=10,
                     retrieval_purpose=scope.purpose,
@@ -191,16 +183,18 @@ class EvidenceAPI(PilotAPI):
                 for group in (result.get("analytical") or {}).get("groups", []):
                     group["scope"] = getattr(operation, "label", question)
                     group["operation"] = operation.operation
-                    group["column"] = (
+                    group.setdefault("column", (
                         result["measurements"][0]["column"]
                         if result["measurements"]
+                        else " / ".join(self.native.columns[self.native.aliases[s.column]]["header"] for s in operation.selections)
+                        if isinstance(operation, Step)
                         else "configuration metadata"
-                    )
-                    group["source"] = (
+                    ))
+                    group.setdefault("source", (
                         result["measurements"][0]["source"]
                         if result["measurements"]
                         else next((e["source"] for e in result["evidence"] if "source" in e), None)
-                    )
+                    ))
                 results.append(result)
                 traces.append(
                     {
@@ -291,3 +285,28 @@ def merge(results):
         "vector_work": {},
         **{k: sum(r[k] for r in results) for k in ("operator_ms", "materialization_ms", "observed_ms")},
     }
+
+
+def serve_evidence(port):
+    import json
+    from http.server import ThreadingHTTPServer
+    from pathlib import Path
+
+    from evidence_planner.server import make_handler
+
+    api = EvidenceAPI(Path.cwd())
+    try:
+        with ThreadingHTTPServer(("127.0.0.1", port), make_handler(api)) as server:
+            print(
+                json.dumps(
+                    {
+                        "url": f"http://127.0.0.1:{port}",
+                        "runtime": "grounded_relational_v2",
+                        "generation": api.descriptor["generation_id"],
+                    }
+                ),
+                flush=True,
+            )
+            server.serve_forever()
+    finally:
+        api.close()

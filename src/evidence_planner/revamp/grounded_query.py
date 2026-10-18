@@ -212,6 +212,8 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                     "headers": [],
                     "kind": "figure" if "-picture-" in rid else "table",
                 }
+            if record["data"].get("continuation_of"):
+                regions[rid]["continuation_of"] = "region:" + record["data"]["continuation_of"]
         scope = call(
             api,
             Scope,

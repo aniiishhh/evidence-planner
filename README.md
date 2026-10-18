@@ -2,7 +2,7 @@
 
 CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard.
 
-**Active implementation:** the 15-paper ingestion revamp, with 33,262 canonical records and 3,164 vectors. Source-grounded logical programs select native rows, columns and configurations; exact database operators execute numerical requests, and a cited LLM writer handles prose evidence. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
+**Active implementation:** the 15-paper ingestion revamp, with 34,231 canonical records and 3,194 vectors. Source-grounded logical programs select native rows, columns and configurations; exact database operators execute numerical requests, and a cited LLM writer handles prose evidence. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
 
 The older 100-paper corpus and 50K mock datasets remain available for legacy replay; they have not been migrated into this pilot's schema. Older accuracy headlines do not describe the active engine.
 
@@ -30,7 +30,7 @@ uv run evidence serve
 
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required.
 
-The current workspace already has its data and calibrated artifacts. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
+The current workspace has its data; changed runtime operators use disclosed work estimates pending M11 calibration. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
 
 ## Project layout
 
