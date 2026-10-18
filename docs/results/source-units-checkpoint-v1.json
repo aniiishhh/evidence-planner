@@ -1,0 +1,118 @@
+{
+  "generation_id": "9a6a70e9d9789a549d8a5aa5deaf511a7f10eaa89bdddfb13629c2566e26220c",
+  "descriptor": "data/revamp/source-units-v1/searchable.json",
+  "unit_correction": {
+    "tables_examined": 92,
+    "tables_changed": 19,
+    "cells_changed": 452,
+    "methods": {
+      "retract_unsupported_name_based_unit": 95,
+      "explicit_binary_metric_definition": 219,
+      "literal_leaf_header": 72,
+      "explicit_metric_percentage_convention": 66
+    },
+    "raw_values_unchanged": true,
+    "unchanged_embedding_inputs_reused": 3145,
+    "changed_embedding_inputs": 111
+  },
+  "live_arithmetic_checks": [
+    {
+      "id": "RDEV-011",
+      "status": "ok",
+      "selected": "N_ORDER",
+      "values": [
+        {
+          "value": "10",
+          "unit": "percentage_points"
+        }
+      ],
+      "equivalent_alternative_routes": [
+        "N_SCAN",
+        "N_POST"
+      ]
+    },
+    {
+      "id": "RDEV-012",
+      "status": "ok",
+      "selected": "N_ORDER",
+      "values": [
+        {
+          "value": "-90.9",
+          "unit": "percentage_points"
+        }
+      ],
+      "equivalent_alternative_routes": [
+        "N_SCAN",
+        "N_POST"
+      ]
+    }
+  ],
+  "focused_tests_passed": 46,
+  "completed_cost_checks": [
+    {
+      "descriptor": "data/revamp/source-units-v1/searchable.json",
+      "model_identity": "1d16cc628d8cd5533fe58dc1fb95300d802498ea8e053b6b80672001dc7d4b6f",
+      "sql_cases_passed": null,
+      "calibration_queries": 39,
+      "validation_queries": 13,
+      "routes": {
+        "N_ORDER": 6,
+        "N_POST": 2,
+        "P05": 3,
+        "P05_POST": 2
+      },
+      "within_20_percent": 10,
+      "median_regret_ratio": 1.0214305585664814,
+      "median_prediction_ratio_error": 2.2496154449809795,
+      "median_prediction_absolute_error_ms": 1.4624333697893934
+    },
+    {
+      "descriptor": "data/revamp/mock-aligned-5101/1000.json",
+      "model_identity": "4dbc5aa69837eaed054c63c9c86a1e936a2805df8c50bd2ed1d0d067d6652255",
+      "sql_cases_passed": 5,
+      "calibration_queries": 34,
+      "validation_queries": 10,
+      "routes": {
+        "N_ORDER": 8,
+        "P06": 1,
+        "P05_SCAN": 1
+      },
+      "within_20_percent": 8,
+      "median_regret_ratio": 1.0,
+      "median_prediction_ratio_error": 1.572629300371231,
+      "median_prediction_absolute_error_ms": 1.8412613267587004
+    },
+    {
+      "descriptor": "data/revamp/mock-aligned-5101/10000.json",
+      "model_identity": "c8af5affe204277346ae56f6962884ae7a0cad5476937f41051fe3fbea641e88",
+      "sql_cases_passed": 20,
+      "calibration_queries": 39,
+      "validation_queries": 13,
+      "routes": {
+        "N_ORDER": 8,
+        "P06": 1,
+        "P05_POST": 2,
+        "P05": 2
+      },
+      "within_20_percent": 13,
+      "median_regret_ratio": 1.0,
+      "median_prediction_ratio_error": 1.4679316612761655,
+      "median_prediction_absolute_error_ms": 0.5301903848620988
+    }
+  ],
+  "independent_seed": {
+    "seed": 9111,
+    "measurements": 1000,
+    "sql_cases_passed": 5,
+    "artifact": "artifacts/revamp/independent-seed-9111-check.json"
+  },
+  "interrupted_scale_sweep": {
+    "descriptor": "data/revamp/mock-aligned-5101/25000.json",
+    "reason": "Repeated full-scan baseline cost exceeded the useful scope of this reliability fix. Completed results were retained. No 25K or 50K timing result is claimed for this run."
+  },
+  "qualifications": [
+    "Reused development operator workloads, not untouched confirmation. Warm local execution includes materialization; planning overhead and external model time are separate.",
+    "Real-paper cost target missed: 10/13 is below 80%. No repeated fitting to improve that result.",
+    "Two repaired arithmetic requests are not a new overall QA score. Remaining conditions/capability attribution, larger independent-seed tests and UI visual review remain open."
+  ]
+}
