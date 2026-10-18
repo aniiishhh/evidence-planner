@@ -1,10 +1,41 @@
-# Run, verify and rebuild
+# Run and restore the active pilot
+
+Use Python 3.12 and the locked environment:
+
+```sh
+uv sync --locked --all-extras
+uv run evidence serve
+```
+
+Open [the dashboard](http://127.0.0.1:8765/), or run `uv run evidence ask "How does ShowUI select useful visual tokens from a screenshot?"`. Add `--json` for the full trace. Both entry points use `revamp/grounded_runtime.py`, not the legacy query dispatcher. The active descriptor is `data/revamp/composite-units-v2/searchable.json`; startup verifies its generation and source bindings. Compatible local cost models activate by implementation/data identity.
+
+For a separate fictional dataset:
+
+```sh
+uv run evidence serve --port 8766 --descriptor data/revamp/mock-attributes-5101/50000/searchable.json
+```
+
+Fresh text interpretation/synthesis uses the configured OpenRouter DeepSeek provider. Query/document embeddings use Voyager. Credentials remain in private `.env`; `.env.example` supplies names only. Exact cache hits can replay inference, so repeated queries do not establish fresh-provider latency.
+
+## Local inputs and saved verification
+
+A code-only checkout cannot start the populated pilot. Preserve the published descriptor and its referenced generation directory, `artifacts/revamp/active.json`, native index/cost artifacts, original PDFs, source packs/crops, `data/revamp/`, and genuine embedding arrays/caches. These large artifacts are Git-ignored. `src/evidence_planner/revamp/publication.py:verify_generation` checks source and generation bindings when opening a generation. Do not edit frozen ingestion/publication files to bypass a failed binding; restore them or publish a new version.
+
+Saved QA: `artifacts/revamp/qa-v1/final-pilot-predictions.json` (26-question complete development run), plus `scope-followup-v1.json`, `intent-followup-v1.json`, `source-predicates-followup-v1.json` and `source-predicate-domain-v1.json` (separate targeted repairs, including preserved failures). Saved bounded cost report: `artifacts/revamp/final-costs-v1/report.json`. Read these without contacting providers. The full QA runner is `scripts/evaluate_revamp_pilot.py`; do not rerun it merely to read results. `scripts/final_cost_pass.py` resumes its compatible saved samples, but a newly changed implementation requires a distinct experiment; do not refit on validation outputs.
+
+The current generation was verified at publication/startup. The old isolated-rebuild result below applies to the historical engine, not a fresh rebuild of the revamped pilot. Complete from-PDF reconstruction still depends on local pinned inputs/caches and external model availability. See the milestone plan for staged publishers; never run every historical publisher in sequence against active data.
+
+---
+
+The following retained instructions reproduce the **historical engine and its frozen studies only**. They do not validate the current pilot or its accuracy.
+
+# Historical engine replay and rebuild
 
 Use Python3.12 from the locked environment. From the repository root:
 
 ```sh
 uv sync --locked --all-extras
-uv run evidence serve --warm-ann
+uv run evidence serve --legacy --warm-ann
 ```
 
 Open http://127.0.0.1:8765/. The current workspace already has the corpus, calibrated artifacts, genuine embeddings and indexes. Fresh language/embedding calls need the private `.env` configured from `.env.example`. Never commit that file or put credentials in browser code. Repeated identical inference requests can reuse the credential-free content cache; the interface distinguishes replay and original-call time.

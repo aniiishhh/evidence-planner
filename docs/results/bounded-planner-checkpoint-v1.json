@@ -1,0 +1,223 @@
+{
+  "date": "2026-10-18",
+  "qualification": "Saved-sample descriptive summary, no new timing or fitting. Reused development workloads; two warm repetitions per route. Fixed/uncalibrated alternatives exclude planning, calibrated planner totals optionally include measured planning. Families are separate contracts; no one universal fixed route exists. Model/network excluded.",
+  "pooled_calibration_queries": 27,
+  "total_validation_queries": 19,
+  "within_20_percent": 17,
+  "datasets": [
+    {
+      "descriptor": "data/revamp/composite-units-v2/searchable.json",
+      "identity": "98396d500fab8f3e92a3ea24d85917f5ad96f9d36a6b61458f21dc7643c2b5b4",
+      "sample_sha256": "94d9625a15e529190340b7ff66f2d93fdb29730a269fcdcfd68793e5cc0c9046",
+      "validation_queries": 7,
+      "within_20_percent": 6,
+      "routes": {
+        "N_ORDER": 3,
+        "P06": 1,
+        "P05": 1,
+        "P05_POST": 2
+      },
+      "fastest_routes": {
+        "N_ORDER": 2,
+        "N_POST": 1,
+        "P06": 1,
+        "P05": 1,
+        "P05_POST": 2
+      },
+      "median_prediction_factor_error": 1.2649943474508707,
+      "median_prediction_absolute_error_ms": 0.15073582782270034,
+      "p95_prediction_factor_error": 3.7415111988278973,
+      "p50_selected_execution_ms": 0.7195624057203531,
+      "p95_selected_execution_ms": 1.63571904413402,
+      "median_planning_ms": 0.37116697058081627,
+      "families": {
+        "attribute": {
+          "queries": 1,
+          "planner_execution_ms": 0.732792541384697,
+          "planner_plus_planning_ms": 0.8259597234427929,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 0.732792541384697,
+            "N_POST": 0.595936318859458,
+            "N_SCAN": 256.83464552275836
+          },
+          "uncalibrated_work_heuristic_execution_ms": 0.732792541384697
+        },
+        "hybrid": {
+          "queries": 2,
+          "planner_execution_ms": 1.511395676061511,
+          "planner_plus_planning_ms": 2.8600639197975397,
+          "eligible_fixed_execution_ms": {
+            "P05_POST": 1.511395676061511,
+            "P05_SCAN": 649.7657718136907,
+            "P06_POST": 7.135083898901939,
+            "P06_SCAN": 718.2219380047172
+          },
+          "uncalibrated_work_heuristic_execution_ms": 1.511395676061511
+        },
+        "numerical": {
+          "queries": 2,
+          "planner_execution_ms": 1.3994162436574697,
+          "planner_plus_planning_ms": 1.4815402682870626,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 1.3994162436574697,
+            "N_POST": 1.4536678791046143,
+            "N_SCAN": 677.408208604902
+          },
+          "uncalibrated_work_heuristic_execution_ms": 1.3994162436574697
+        },
+        "semantic": {
+          "queries": 2,
+          "planner_execution_ms": 2.56981304846704,
+          "planner_plus_planning_ms": 3.711230354383588,
+          "eligible_fixed_execution_ms": {
+            "P05": 4.847042029723525,
+            "P06": 5.473312688991427
+          },
+          "uncalibrated_work_heuristic_execution_ms": 2.56981304846704
+        }
+      }
+    },
+    {
+      "descriptor": "data/revamp/mock-attributes-5101/1000/searchable.json",
+      "identity": "be94aa5b713df5e9f31e59d9af76f46a4251cf19c932936fdc1b3f82692a61f5",
+      "sample_sha256": "293ff8661680de1ce84db028c12b5226a827b767cee65ddd59e009ccf9579aff",
+      "validation_queries": 5,
+      "within_20_percent": 4,
+      "routes": {
+        "N_ORDER": 3,
+        "P06": 1,
+        "P06_POST": 1
+      },
+      "fastest_routes": {
+        "N_ORDER": 2,
+        "N_POST": 1,
+        "P06": 1,
+        "P06_SCAN": 1
+      },
+      "median_prediction_factor_error": 6.43319639208447,
+      "median_prediction_absolute_error_ms": 5.3313062134419384,
+      "p95_prediction_factor_error": 21.73782322760377,
+      "p50_selected_execution_ms": 7.106770994141698,
+      "p95_selected_execution_ms": 49.22733376733958,
+      "median_planning_ms": 0.07145898416638374,
+      "families": {
+        "attribute": {
+          "queries": 1,
+          "planner_execution_ms": 7.106770994141698,
+          "planner_plus_planning_ms": 8.265062933787704,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 7.106770994141698,
+            "N_POST": 7.204687688499689,
+            "N_SCAN": 69.55106230452657
+          },
+          "uncalibrated_work_heuristic_execution_ms": 7.204687688499689
+        },
+        "hybrid": {
+          "queries": 1,
+          "planner_execution_ms": 59.45412558503449,
+          "planner_plus_planning_ms": 59.551333310082555,
+          "eligible_fixed_execution_ms": {
+            "P05_POST": 81.05054078623652,
+            "P05_SCAN": 58.45983326435089,
+            "P06_POST": 59.45412558503449,
+            "P06_SCAN": 37.21322910860181
+          },
+          "uncalibrated_work_heuristic_execution_ms": 81.05054078623652
+        },
+        "numerical": {
+          "queries": 2,
+          "planner_execution_ms": 14.010979095473886,
+          "planner_plus_planning_ms": 14.122812775895,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 14.010979095473886,
+            "N_POST": 14.041832415387034,
+            "N_SCAN": 118.33683308213949
+          },
+          "uncalibrated_work_heuristic_execution_ms": 14.010979095473886
+        },
+        "semantic": {
+          "queries": 1,
+          "planner_execution_ms": 0.13447925448417664,
+          "planner_plus_planning_ms": 0.19031204283237457,
+          "eligible_fixed_execution_ms": {
+            "P05": 0.37379213608801365,
+            "P06": 0.13447925448417664
+          },
+          "uncalibrated_work_heuristic_execution_ms": 0.13447925448417664
+        }
+      }
+    },
+    {
+      "descriptor": "data/revamp/mock-attributes-5101/50000/searchable.json",
+      "identity": "4aa00649b12e1d58821a98ec4843ba0f4d56998fd3c06aef339acf7c65df2a1a",
+      "sample_sha256": "a13f4162294d642da889902fa4bbeb2bbb80f4f155800223e0f9955691870a99",
+      "validation_queries": 7,
+      "within_20_percent": 7,
+      "routes": {
+        "N_ORDER": 3,
+        "P06": 1,
+        "P05": 1,
+        "P05_POST": 2
+      },
+      "fastest_routes": {
+        "N_ORDER": 2,
+        "N_POST": 1,
+        "P06": 1,
+        "P05": 1,
+        "P05_POST": 2
+      },
+      "median_prediction_factor_error": 1.7329313331855396,
+      "median_prediction_absolute_error_ms": 1.0253125262577574,
+      "p95_prediction_factor_error": 16.180247903199223,
+      "p50_selected_execution_ms": 7.935020606964827,
+      "p95_selected_execution_ms": 36.40430795494467,
+      "median_planning_ms": 1.4362912625074387,
+      "families": {
+        "attribute": {
+          "queries": 1,
+          "planner_execution_ms": 8.187728701159358,
+          "planner_plus_planning_ms": 9.624019963666797,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 8.187728701159358,
+            "N_POST": 7.505458313971758,
+            "N_SCAN": 3975.862395716831
+          },
+          "uncalibrated_work_heuristic_execution_ms": 7.505458313971758
+        },
+        "hybrid": {
+          "queries": 2,
+          "planner_execution_ms": 72.57966580800712,
+          "planner_plus_planning_ms": 76.57699915580451,
+          "eligible_fixed_execution_ms": {
+            "P05_POST": 72.57966580800712,
+            "P05_SCAN": 9267.185479169711,
+            "P06_POST": 104.18314556591213,
+            "P06_SCAN": 9263.860937440768
+          },
+          "uncalibrated_work_heuristic_execution_ms": 72.57966580800712
+        },
+        "numerical": {
+          "queries": 2,
+          "planner_execution_ms": 8.097499841824174,
+          "planner_plus_planning_ms": 8.259083377197385,
+          "eligible_fixed_execution_ms": {
+            "N_ORDER": 8.097499841824174,
+            "N_POST": 16.92470838315785,
+            "N_SCAN": 9272.46483368799
+          },
+          "uncalibrated_work_heuristic_execution_ms": 8.097499841824174
+        },
+        "semantic": {
+          "queries": 2,
+          "planner_execution_ms": 2.9916460625827312,
+          "planner_plus_planning_ms": 6.4285630360245705,
+          "eligible_fixed_execution_ms": {
+            "P05": 11.63185527548194,
+            "P06": 6.9014152977615595
+          },
+          "uncalibrated_work_heuristic_execution_ms": 2.9916460625827312
+        }
+      }
+    }
+  ]
+}

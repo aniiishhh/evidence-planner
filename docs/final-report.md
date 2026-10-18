@@ -1,4 +1,46 @@
-# Evidence Planner: final project report
+# Evidence Planner: current pilot report
+
+Updated October 18, 2026. The active revamp is a **15-paper evidence database**, with RocksDB records/indexes, real FAISS embeddings, a cost-based physical planner and a natural-language dashboard. The original [proposal](../Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf) supplies the database goal. The 100-paper collection remains historical; a broad reliable research assistant is not yet achieved.
+
+## Active system
+
+PDF/Docling source structure → bounded table/figure interpretation and source checks → immutable canonical evidence → RocksDB plus FAISS. At query time: source selection → independent typed-program agreement for numbers → eligible plans/cost estimates → execution → deterministic arithmetic or reviewed, cited prose. Numerical answers preserve raw values, units and source configurations. Unknown ownership/missing evidence stays explicit.
+
+The active generation has **35,139 records**, including **4,527 measurements**, **985 configurations**, **2,240 passages**, **3,256 genuine vectors**, 291 source-local capability properties and 303 memberships. Native PDF geometry contributes 58 qualitative bar relationships. Images/crops remain source-linked files. Unprinted chart coordinates and unsupported dense-chart readings are not exact numerical facts.
+
+The new engine uses N_SCAN/N_POST/N_ORDER for numerical access; P05/P06 for exact subset-first/global-first vector access; and posting/scan source joins for hybrid retrieval. Capability predicates execute as semijoins. Grouping, counts, means, distinct, thresholds, paired arithmetic and row-aligned comparisons are code operations. The old twelve-family planner is a separate historical experiment, not twelve active choices for every question.
+
+Default CLI and HTTP startup now select the revamped engine. Shared storage/vector/provider utilities are retained; the legacy dispatcher and answerers are outside the default query path. Generation-bound ingestion modules remain preserved for reproducibility.
+
+## Bounded estimator result
+
+One pooled nonnegative calibration fit used 27 probes, separate from 19 validation probes across the real pilot and 1K/50K fictional datasets. Each eligible alternative executed twice in randomized order and its output signature agreed. Features include work counts, vector dimensions, source/materialization bytes, capability probes and positive route setup floors. Runtime models bind to operator/data identities.
+
+| Dataset | Choice within 20% of observed fastest | Median prediction factor error | Median absolute error | Median planning time |
+| --- | ---: | ---: | ---: | ---: |
+| Real pilot | 6/7 | 1.265× | 0.151 ms | 0.371 ms |
+| Mock 1K | 4/5 | 6.433× | 5.331 ms | 0.071 ms |
+| Mock 50K | 7/7 | 1.733× | 1.025 ms | 1.436 ms |
+
+**17/19** means the selected route took at most 1.2 times the fastest eligible measured execution on those probes. It does not mean answers were 89% correct. Choices total N_ORDER:9, P05:2, P06:3, P05_POST:4 and P06_POST:1. The model has real weaknesses: the 1K hybrid took 59.45 ms against a 9.24 ms prediction and a 37.21 ms faster alternative. Numerical predictions also understate some 1K/50K materialization costs. No repeated validation-driven refit is claimed.
+
+These are reused development workloads and warm local operator/materialization measurements; inference/network latency is excluded and planning is reported separately. No global speedup or superiority to the strongest fixed strategy is established for this revamp. Raw report: `artifacts/revamp/final-costs-v1/report.json`; [saved-sample fixed/heuristic comparisons](results/bounded-planner-checkpoint-v1.json). The pre-existing work heuristic often chooses the same routes; small-data planning overhead can erase a gain.
+
+## Pilot QA and limitations
+
+The complete 26-question development run recorded **12 executed API responses and 14 clarifications**. Of the 12, five were deterministic numerical outputs, four were accepted prose candidates and three prose outputs were withheld. These are status counts, **not accuracy**. Several failures occurred during source selection before reaching valid stored measurements. A separately recorded targeted follow-up checks a generic finite-source-ID schema and explicit reporting-paper scoping; its results must not be pooled into a fabricated fresh 26-question score. Subsequent targeted checks recovered continuation counts, paired arithmetic and distinct sizes. One initially accepted threshold answer wrongly included a human baseline: typed literal row predicates and exact same-block row joins repaired it, yielding only the two machine configurations at 15.05% and 16.37%. This error demonstrates why translation agreement alone is insufficient.
+
+Working examples include stage-cost aggregation, grouped ablation means, source-supported planning membership and qualitative category comparisons. Remaining problems include inconsistent source-population interpretation, incomplete capability ownership/joins, missed narrative details, unsupported chart coordinates and cross-paper comparison semantics. Model agreement and valid citations do not prove complete semantic correctness. Human review is optional and has not established independent accuracy.
+
+The 50K fictional dataset contains 231,300 linked records, 52,350 memberships and 10,200 genuine vectors. Seeded generated fields determine capability truth; independent SQLite checks cover relevant operators. This establishes execution on generated evidence, not real extraction quality. There is no measured >90% pilot-wide extraction result.
+
+The user confirmed Evidence and Planner views readable. API/JavaScript checks passed in earlier checkpoints; automated browser observation was blocked, so no automated visual pass is claimed. See [demo](demo.md), [run/restore instructions](replay-and-rebuild.md), and [current status](implementation-status.md).
+
+---
+
+The report below is preserved for its **historical implementation and frozen studies**. Its corpus counts, route families, speedups, QA scores and rebuild results do not describe the active revamped engine.
+
+# Historical report — October 16 implementation
 
 CSE 510 database implementation project. October 16, 2026. One implementer; human source review was optional. The project delivers a running cost-based query engine over RocksDB and FAISS, a natural-language visual explorer, measured crossover studies, and an explicit account of source-quality failures.
 

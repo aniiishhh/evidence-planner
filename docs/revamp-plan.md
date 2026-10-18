@@ -1,6 +1,6 @@
 # Evidence Planner revamp: papers to queryable evidence
 
-Date: 2026-10-18. Status: **15 real papers and main M10 mock scales are published; M9 QA and remaining M11/M12 gates are open.** Active `source-units-v1` preserves row comparisons and 58 native bar relationships, and corrects source units across all 92 table extractions. Numerical intent now requires independent typed-program agreement; prose quotes are resolved from source/span IDs. See [current status](implementation-status.md).
+Date: 2026-10-18. Status: **15 real papers and aligned capability mocks are published; the bounded M11 cost study is complete with weaknesses; M9 quality and M12 full reproduction/expansion readiness remain open.** Active `composite-units-v2` has 35,139 records and 3,256 vectors. Scope/typed row predicates are repaired; current QA runs and limitations are separate in [current status](implementation-status.md).
 
 Work branch: `revamp/evidence-ingestion-pilot`, created directly from checkpoint `774f188` on `finish/mixed-evidence-answering`. That checkpoint preserves all previously uncommitted Git-eligible work. Ignored PDFs, caches, indexes and raw experiment artifacts remain in the shared workspace; a Git commit does not back them up.
 
@@ -310,6 +310,8 @@ Continuation authorized 2026-10-18. Keep steps small:
 **Done when:** integrity and independent query references pass, both stores describe the same fictional evidence, and no mock result can be confused with a real paper claim. No need to render 50K charts or run VLMs on generated records; use a small rendered set only for ingestion tests.
 
 ### M11 — Refit costs and demonstrate justified route changes
+
+**Bounded study delivered:** 27 pooled calibration/19 separate validation probes; 17/19 near-fastest choices across real/1K/50K data. Five selected route IDs across numerical, semantic and hybrid families; all eligible outputs agree. Source/materialization bytes and setup floors are modeled. Prediction quality remains weak at 1K; fixed and simple-work comparisons do not establish universal superiority. See [saved-sample summary](results/bounded-planner-checkpoint-v1.json). No further broad sweep or validation-driven fit is planned. The criteria below remain the original design, not claims of fresh/cold/external validation.
 
 - Extend the M8a initial model to the expanded pilot and new mock scales; this is the full scale validation, not a repeat of an unchanged three-paper experiment.
 - Refresh counts, predicate/group cardinalities, numeric distributions, vector subset sizes and join fan-out for the new generation; measure estimation error as well as execution cost.

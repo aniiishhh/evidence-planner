@@ -16,8 +16,8 @@ Start with the current documents below. Older planning notes are grouped under `
 | [Final report](final-report.md) | Database contribution, measured results and weak source-answer quality |
 | [Method applicability](method-applicability.md) | Exact/approximate eligibility and unsupported query combinations |
 | [Demo](demo.md) | Natural-language demonstration sequence |
-| [Replay/rebuild guide](replay-and-rebuild.md) | Saved inputs, credentials, isolated rebuild and reproducibility boundaries |
-| [Delivery checklist](final-delivery-checklist.md) | Scope of the delivered research prototype |
+| [Replay/rebuild guide](replay-and-rebuild.md) | Active startup/restore guidance, plus clearly labeled historical rebuild instructions |
+| [Delivery checklist](final-delivery-checklist.md) | Historical prototype checklist; active-pilot open gates are in implementation status |
 
 ## Evidence and background
 

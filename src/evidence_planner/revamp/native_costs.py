@@ -10,12 +10,13 @@ import faiss
 import numpy as np
 from scipy.optimize import nnls
 
+from evidence_planner.revamp.cost_features import numerical_bytes
 from evidence_planner.revamp.grounded_query import AttributeFilter, Selection, Step
 from evidence_planner.revamp.logical import RetrievalQuery
 from evidence_planner.revamp.source_adapter import digest, sha
 
 ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
-FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows")
+FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows", "entity_mib", "source_mib", "proof_records", "proof_mib")
 
 
 def identity(api):
@@ -47,6 +48,8 @@ def identity(api):
                     "resources.py",
                     "source_context.py",
                     "attribute_access.py",
+                    "cost_features.py",
+                    "bounded_costs.py",
                 }
             },
         }
@@ -85,6 +88,7 @@ def work(api, q, plan):
             )
         if q.attribute_filters and plan != "N_POST":
             out["attribute_build_rows"] = sum(len(api.native.attribute_states[p.attribute_id]) for p in q.attribute_filters)
+        out['entity_mib'], out['source_mib'], out['proof_records'], out['proof_mib'] = numerical_bytes(api, q, plan)
     else:
         n = len(api.vectors.ids)
         subset = len(api.eligible_vectors(q))

@@ -2,9 +2,9 @@
 
 CSE 510 database implementation project: a cost-based planner over **RocksDB and FAISS**, with a natural-language teaching dashboard.
 
-**Active implementation:** the 15-paper ingestion revamp, with 34,293 canonical records and 3,256 vectors. Independent typed programs select native rows, columns and configurations; exact operators execute numerical requests, and a source/span-bound LLM writer handles prose. Native bar geometry contributes 58 qualitative chart relationships. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
+**Active implementation:** the 15-paper ingestion revamp, with 35,139 canonical records and 3,256 vectors. Independent typed programs select native rows, columns and configurations; exact operators execute numerical requests, and a source/span-bound LLM writer handles prose. Native bar geometry contributes 58 qualitative chart relationships, and source-owned capability predicates execute as database semijoins. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
 
-New schema-aligned mocks are published at 1K/10K/25K/50K measurements; 50K has 161,200 linked records and 10,200 real embeddings. The older 100-paper corpus and old mock datasets remain separate for legacy replay. Older accuracy headlines do not describe the active engine.
+New schema-aligned mocks are published at 1K/10K/25K/50K measurements; 50K has 231,300 linked records, 52,350 capability memberships and 10,200 real embeddings. The older 100-paper corpus and old mock datasets remain separate for legacy replay. Older accuracy headlines do not describe the active engine.
 
 ## Start here
 
@@ -26,11 +26,14 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/):
 ```sh
 uv sync --locked --all-extras
 uv run evidence serve
+uv run evidence ask "How does ShowUI select useful visual tokens from a screenshot?"
 ```
 
-Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required. To explore fictional evidence separately, run `uv run evidence serve --port 8766 --descriptor data/revamp/mock-aligned-5101/25000.json`.
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Try “What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?” or “How does WALT discover and construct reusable tools?” No table number is required. To explore fictional evidence separately, run `uv run evidence serve --port 8766 --descriptor data/revamp/mock-attributes-5101/25000/searchable.json`.
 
-The current workspace has its data and a measured real-pilot cost model; its estimator limitations and mock-model activation status are documented in the current status. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
+`evidence ask` and the dashboard use the same active evidence engine; `ask --json` includes its execution trace. The former text-only baseline is available through `ask --legacy`. Legacy `query`, `explain`, `translate`, `search` and `hybrid` commands remain historical experiments.
+
+The current workspace has the published data; compatible cost-model activation and measured limitations are documented in the current status. **A code-only checkout does not.** Restore or reconstruct the large local inputs using the [replay guide](docs/replay-and-rebuild.md). Fresh interpretation/embedding requests need the private `.env`; use `.env.example` for variable names and never commit credentials.
 
 ## Project layout
 

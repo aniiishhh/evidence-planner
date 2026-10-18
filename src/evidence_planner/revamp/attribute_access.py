@@ -1,15 +1,21 @@
 """Source-backed capability semijoins; missing membership never means false."""
 
+from evidence_planner.storage import dumps
+
 
 def load(catalog, store):
     catalog.attributes = {r['id']: r for r in store.records('attribute')}
     catalog.attribute_declarations = {r['id']: r for r in store.records('attribute_declaration')}
     catalog.attribute_states = {aid: {} for aid in catalog.attributes}
     catalog.attribute_membership_ids = {aid: {} for aid in catalog.attributes}
+    catalog.attribute_member_declarations = {aid: {} for aid in catalog.attributes}
+    catalog.attribute_member_bytes = {}
     for record in store.records('attribute_membership'):
         data = record['data']
         catalog.attribute_states[data['attribute_id']][data['row_id']] = data['state']
         catalog.attribute_membership_ids[data['attribute_id']][data['row_id']] = record['id']
+        catalog.attribute_member_declarations[data['attribute_id']][data['row_id']] = data['declaration_ids']
+        catalog.attribute_member_bytes[record['id']] = len(dumps(record))
 
 
 def wire(catalog, row_ids):

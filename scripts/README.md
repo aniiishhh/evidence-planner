@@ -2,9 +2,11 @@ Current revamp checkpoint: see [implementation status](../docs/implementation-st
 
 # Script entry points
 
-Run from the repository root with `.venv/bin/python scripts/<name>.py` or `uv run python scripts/<name>.py`. The dashboard itself is `uv run evidence serve --warm-ann`.
+Run from the repository root with `.venv/bin/python scripts/<name>.py` or `uv run python scripts/<name>.py`. The active dashboard is `uv run evidence serve`; historical ANN startup uses `uv run evidence serve --legacy --warm-ann`.
 
 A script not imported by the server can still be necessary for reproducibility. Frozen experiment entry points stay at their existing paths. Do not run every script to “refresh” the project; most ingestion/inference/evaluation work is already complete.
+
+`final_cost_pass.py` is the completed bounded native calibration pass; `evaluate_revamp_pilot.py` is the current 26-question development runner. Their saved outputs are in `artifacts/revamp/`; ordinary reading does not require rerunning them. Most commands below refer to historical experiments.
 
 ## Ordinary verification and saved-result summaries
 

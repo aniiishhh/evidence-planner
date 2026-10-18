@@ -9,6 +9,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from evidence_planner.revamp.fast_provider import FastProvider
+from evidence_planner.revamp.scope_selection import reporting_papers
+from evidence_planner.revamp.scope_selection import schema as scope_schema_for
 
 
 class Strict(BaseModel):
@@ -34,6 +36,12 @@ class Selection(Strict):
 class AttributeFilter(Strict):
     attribute_id: str
     state: Literal["present", "absent"]
+
+
+class RowPredicate(Strict):
+    column: str
+    field: str
+    values: list[str] = Field(min_length=1)
 
 
 class Step(Strict):
@@ -74,6 +82,7 @@ class Step(Strict):
     conditions: list[str]
     comparison: Literal["lt", "le", "gt", "ge", "eq", "ne"] | None = None
     attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
+    row_predicates: list[RowPredicate] = Field(default_factory=list, max_length=12)
 
 
 class Program(Strict):
@@ -107,9 +116,12 @@ SCOPE_PROMPT += """
 Set needs_source_context=true for a numerical request whose population depends on interpreting an architectural capability, ablation inheritance, or a property described in prose rather than a literal table field. This is an intent requirement, not a claim the evidence exists. Set false for straightforward literal row/header/configuration filters and ordinary arithmetic. context_query is a short search for the required PROPERTY/DEFINITION, excluding benchmark, paper-name and score/ranking boilerplate that can drown out that property. Use an empty context_query when needs_source_context=false. Do not treat a paper's architecture as the architecture of every baseline or ablation row."""
 
 COMPILE_PROMPT = """Compile a source-grounded logical program; never answer or choose a physical access route. Only aliases in this catalog may be used.
+A threshold against a literal number in the question is a one-column lookup with lower/upper bounds, NOT compare_rows. For example 'exceed 12%' uses lookup, lower='12', lower_inclusive=false, upper=''. compare_rows is ONLY for comparing two DISTINCT source columns; never repeat the same column to express a literal threshold.
+Return the minimal requested operations. Paired arithmetic already returns both operands and their configurations, so do not add redundant lookup steps unless the user separately requests a lookup. For distinct projections use count_mode=numeric (known numerical cells), unless missing/all source cells are explicitly requested; unknown projected fields remain null either way. Full-table requests include verified continuation columns; one page is not the full population.
 To FILTER source ROWS where one numerical column is less/greater/equal to another, use operation=compare_rows, selections=[left_column,right_column], comparison=lt/le/gt/ge/eq/ne. This operation does NOT compute a difference or percentage-point improvement; those requests need difference or percentage_point_change instead. Both columns must belong to the same source table block; source row IDs are the join key. Empty row lists compare all rows, including explicit missing markers as unknown; no category-name matching or model arithmetic. comparison describes left relative to right. Use count_mode=all, group_by=[], distinct_field=value, lower=upper="". limit bounds displayed matches, not the comparison population. Do not include printed summary/mean rows unless requested. This operation filters a row population; a descriptive aggregate is a separate step. Other operations must have comparison=null.
 Native headers, captions, row labels, row groups, configuration fields and local context establish meaning. Tables can be transposed: a website/method/condition may be a COLUMN while the metric is a ROW. Evaluator identity can be a header, while backbone identity is a row. Do not assume all conditions occur in row labels. Reporting paper names are not row filters.
 Each selection is one native column and exact row aliases. rows=[] selects ALL source rows in that column. Include/exclude population conditions by enumerating exact matching row IDs when needed. Preserve every question condition, including benchmark, evaluator, modality, human/machine, ablation switches, successful/failed tasks. Row fields can distinguish identically labelled rows. Keep variants and aggregate Overall rows separate. Do not omit a condition to obtain a result.
+Represent literal row/configuration constraints with row_predicates=[{column,field,values}]. Choose exact offered values; values within one predicate are OR, multiple predicates are AND. Fields are row, row_group, or field:<native header>. The predicate column establishes a native table block and row identities; it may be the configuration column or selected metric column in that SAME block. Code applies these predicates to selected source rows BEFORE execution. A prose conditions entry does not filter data. Use these predicates for modality, method/backbone, tools, evaluator, task type or other literal source fields, even with rows=[]. Keep numerical thresholds in lower/upper. Use [] only when no literal source-field restriction is requested. Capabilities established by prose still require attribute_filters, never guessed source-field values.
 For paired operations selections=[target,baseline], each with ONE row. Methods may be columns. percentage_point_change requires a percent or established ratio metric and computes target-baseline; step/time/cost changes use difference or relative_change, relative_change computes (target-baseline)/baseline*100; direction is irrelevant for paired operations. Use separate steps for multiple requested metrics/comparisons. lookup returns source values. top_k/min/max rank exact stored values. min/max limit=1. count/sum/mean consume ALL selected rows, independent of limit. distinct returns BOTH the distinct values and their count; one step covers both requests. For parameter-size questions use model_size so unknown/footnote values stay null, not raw value projection. distinct/count_distinct can project row,row_group,configuration,model_size,backbone,field:<exact configuration header>, or value. group_by uses the same fields. Use backbone for model names found in row labels; never invent field:browser LLM when that header is absent from the configuration fields. A mean includes contributing count automatically. Every output measurement automatically includes its full native row label and all configuration fields from that SAME row; configurations with duplicate model labels remain distinct. No extra projection is necessary to return those fields. model_size additionally reads printed Size (B/M) cells, including columns stored as measurements; numeric values inherit the printed B/M unit and footnote markers remain null. Missing is not zero. For ordinary lookup/rank/arithmetic use count_mode=numeric, group_by=[], distinct_field=value; these fields must not acquire unused predicates. count_mode=missing counts unreported markers; numeric counts printed numbers; all counts both. Text columns may use lookup/distinct/count, never numerical arithmetic. Literal lower/upper bounds must be numbers FROM THE QUESTION; empty string means no bound.
 For a union/continuation population put multiple selections in ONE step, but only semantically identical columns from the same reporting paper; do not combine different benchmarks or metrics. label explains the requested calculation; conditions explains how each user condition maps to the selected headers/rows/fields. Unknown or absent requested population: unresolved, never a guessed row. Translate the requested intent when its source aliases exist. Execution code handles partial/quarantined table eligibility, source coverage and units; literal lookups and arithmetic on two uniquely stored accepted values remain supported. Do not add a different experiment subset merely because it is mentioned in local context. No fuzzy runtime row matching, made-up fields, estimated chart coordinates, undocumented unit conversions, or hidden arithmetic. Return unresolved=[] if the program is supported."""
 
@@ -127,6 +139,11 @@ Independently translate the ORIGINAL request into a typed program, without seein
 def program_schema(wire, catalog):
     """Constrain each column/row pair at generation time, before local validation."""
     schema = Program.model_json_schema()
+    from evidence_planner.revamp.row_predicates import predicate_schema
+
+    row_schema = predicate_schema(catalog, wire["columns"])
+    if row_schema:
+        schema["$defs"]["RowPredicate"] = row_schema
     attribute_ids = wire.get("required_attribute_ids", [a["id"] for a in wire.get("attributes", [])])
     if attribute_ids:
         schema["$defs"]["AttributeFilter"]["properties"]["attribute_id"]["enum"] = attribute_ids
@@ -195,7 +212,7 @@ def program_schema(wire, catalog):
             )
         if selections:
             branch = deepcopy(base)
-            branch["required"] = [*branch["required"], "attribute_filters"]
+            branch["required"] = [*branch["required"], "attribute_filters", "row_predicates"]
             if not attribute_ids:
                 branch["properties"]["attribute_filters"]["maxItems"] = 0
             branch["properties"]["operation"]["enum"] = operations
@@ -217,13 +234,19 @@ def intent_signature(program, catalog):
     signatures = []
     for step in program.steps:
         selections = []
+        merged = {}
         population_size = 0
         for sel in step.selections:
             group = catalog.columns[catalog.aliases[sel.column]]
             rows = sorted(catalog.row_aliases[r] for r in sel.rows) if sel.rows else sorted(group["rows"])
             selections.append([group["id"], rows])
+            merged.setdefault(group["id"], set()).update(rows)
             population_size += len(rows)
         operation, direction, limit = step.operation, step.direction, step.limit
+        if operation not in {"difference", "percentage_point_change", "relative_change", "ratio", "compare"}:
+            # One union selection and several disjoint selections in the same
+            # column have identical meaning. Validation still rejects overlap.
+            selections = [[gid, sorted(rows)] for gid, rows in merged.items()]
         if operation in {"min", "max"}:
             direction, limit, operation = ("lower" if operation == "min" else "higher"), 1, "top_k"
         predicate = step.comparison
@@ -243,6 +266,14 @@ def intent_signature(program, catalog):
             "distinct_field": step.distinct_field if operation in {"distinct", "count_distinct"} else None,
             "comparison": predicate})
         signatures[-1]["attribute_filters"] = sorted((p.model_dump() for p in step.attribute_filters), key=lambda p: (p["attribute_id"], p["state"]))
+        if operation == "lookup" and limit >= population_size:
+            # Complete lookups can be split into separate steps without changing
+            # evidence. Keep predicates/missingness; never flatten a truncated
+            # lookup, aggregation, ranking or ordered pair this way.
+            signature = signatures.pop()
+            for gid, rows in selections:
+                for row in rows:
+                    signatures.append(signature | {"selections": [[gid, [row]]], "limit": 1})
     return sorted(signatures, key=lambda x: json.dumps(x, sort_keys=True))
 
 
@@ -271,16 +302,20 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         scope_schema = Scope.model_json_schema()
         scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids"]
         attributes = getattr(catalog, "attributes", {})
-        if attributes:
-            scope_schema["properties"]["attribute_ids"]["items"]["enum"] = sorted(attributes)
+        hinted = reporting_papers(question, catalog.papers)
+        if hinted:
+            offered_regions = {rid: r for rid, r in regions.items() if r['paper'] in hinted}
+            offered_attributes = {aid: a for aid, a in attributes.items() if a['paper_id'] in hinted}
+            offered_papers = {pid: catalog.papers[pid] for pid in hinted}
         else:
-            scope_schema["properties"]["attribute_ids"]["maxItems"] = 0
+            offered_regions, offered_attributes, offered_papers = regions, attributes, catalog.papers
+        scope_schema = scope_schema_for(scope_schema, offered_regions, offered_attributes)
         scope = call(
             api,
             Scope,
             SCOPE_PROMPT,
-            {"question": question, "papers": catalog.papers, "source_regions": regions,
-             "source_attributes": [{"id": aid, "paper": a["paper_id"], "name": a["data"]["name"], "bound_configurations": sum(v is not None for v in catalog.attribute_states[aid].values())} for aid, a in attributes.items()]},
+            {"question": question, "papers": offered_papers, "source_regions": offered_regions,
+             "source_attributes": [{"id": aid, "paper": a["paper_id"], "name": a["data"]["name"], "bound_configurations": sum(v is not None for v in catalog.attribute_states[aid].values())} for aid, a in offered_attributes.items()]},
             1800,
             schema_override=scope_schema,
         )
@@ -335,6 +370,10 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         def checked(value):
             if value.unresolved or not value.steps:
                 raise ValueError("; ".join(value.unresolved) or "No supported source operation")
+            from evidence_planner.revamp.row_predicates import apply
+
+            for step in value.steps:
+                apply(step, catalog)
             validate_program(value, catalog, scope.regions, question)
             if set(value.source_supports) - supports.keys():
                 raise ValueError("Condition support is outside the offered same-paper source spans")

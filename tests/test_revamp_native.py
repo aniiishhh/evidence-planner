@@ -390,6 +390,61 @@ def test_unresolved_typed_disagreement_stops_after_one_repair(api):
     assert not replies
 
 
+def test_complete_lookup_equivalence_preserves_limits_predicates_and_aggregation(api):
+    from evidence_planner.revamp.grounded_query import intent_signature
+
+    def signature(steps):
+        return intent_signature(Program(steps=steps, unresolved=[]), api.native)
+
+    combined = step(selections=[Selection(column="c0", rows=["r0", "r1"])])
+    split = [step(selections=[Selection(column="c0", rows=[r])], limit=1) for r in ["r0", "r1"]]
+    assert signature([combined]) == signature(split)
+    union = combined.model_copy(update={"selections": [s.selections[0] for s in split]})
+    assert signature([combined]) == signature([union])
+    assert signature([combined.model_copy(update={"limit": 1})]) != signature(split)
+    assert signature([combined.model_copy(update={"lower": "3"})]) != signature(split)
+    assert signature([combined.model_copy(update={"count_mode": "all"})]) != signature(split)
+    assert signature([combined.model_copy(update={"operation": "mean"})]) != signature(
+        [s.model_copy(update={"operation": "mean"}) for s in split]
+    )
+
+
+def test_literal_source_predicates_execute_and_never_expand_to_all_rows(api):
+    from evidence_planner.revamp.grounded_query import RowPredicate
+    from evidence_planner.revamp.row_predicates import apply
+
+    predicate = RowPredicate(column="c0", field="field:engine", values=["Mistral"])
+    q = step(row_predicates=[predicate])
+    apply(q, api.native)
+    assert q.selections[0].rows == ["r0", "r1"]
+    for route in ["N_SCAN", "N_POST", "N_ORDER"]:
+        result = native_ops.execute(api, q, route)
+        assert {m["row"] for m in result["measurements"]} == {"machine 0", "machine 1"}
+
+    q = step(selections=[Selection(column="c0", rows=["r0"])], row_predicates=[predicate])
+    apply(q, api.native)
+    assert q.selections[0].rows == ["r0"]
+    q = step(selections=[Selection(column="c0", rows=["r2"])], row_predicates=[predicate])
+    with pytest.raises(ValueError, match="No source rows"):
+        apply(q, api.native)
+    for field, values in [("field:invented", ["Mistral"]), ("field:engine", ["mistral"])]:
+        q = step(row_predicates=[RowPredicate(column="c0", field=field, values=values)])
+        with pytest.raises(ValueError, match="offered literal"):
+            apply(q, api.native)
+
+    # A literal configuration column can constrain another column only through
+    # exact native row identities in the same source table block.
+    original = api.native.columns[api.native.aliases["c0"]]
+    api.native.columns["configuration-column"] = dict(original, id="configuration-column")
+    api.native.aliases["c9"] = "configuration-column"
+    q = step(row_predicates=[predicate.model_copy(update={"column": "c9"})])
+    apply(q, api.native)
+    assert q.selections[0].rows == ["r0", "r1"]
+    api.native.columns["configuration-column"]["block"] += 1
+    with pytest.raises(ValueError, match="same native table block"):
+        apply(step(row_predicates=[predicate.model_copy(update={"column": "c9"})]), api.native)
+
+
 def test_schema_with_no_context_is_satisfiable_and_cannot_invent_context():
     from evidence_planner.revamp.schema_provider import table_schema
 

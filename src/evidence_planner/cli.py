@@ -32,7 +32,7 @@ def main():
     )
     build.add_argument("--db", default="data/indexes/pilot-v2")
     for name in ("query", "explain"):
-        command = commands.add_parser(name)
+        command = commands.add_parser(name, help="Legacy numerical experiment; use ask for the active engine")
         command.add_argument("query", help="Query JSON object or path to a JSON file")
         command.add_argument("--db", default="data/indexes/pilot-v2")
         command.add_argument(
@@ -47,7 +47,7 @@ def main():
         command.add_argument("query")
         command.add_argument("--db", default="data/indexes/pilot-v2")
     hybrid = commands.add_parser(
-        "hybrid", help="Cost-plan a numerical ranking with a frozen semantic predicate"
+        "hybrid", help="Legacy numerical/semantic predicate experiment"
     )
     hybrid.add_argument("query", help="HybridQuery JSON or file")
     hybrid.add_argument("--db", default="data/indexes/pilot-v2")
@@ -61,18 +61,22 @@ def main():
     extract.add_argument("--ocr", action="store_true")
     for name in ("search", "ask"):
         command = commands.add_parser(
-            name, help="Search actual paper text" if name == "search" else "Text-only RAG baseline"
+            name, help="Legacy text-search baseline" if name == "search" else "Ask the active evidence engine in natural language"
         )
         command.add_argument("question")
         command.add_argument("--index")
         command.add_argument("--paper")
         command.add_argument("-k", type=int, default=5)
+        if name == 'ask':
+            command.add_argument('--legacy', action='store_true', help='Use the historical text-only RAG baseline')
+            command.add_argument('--descriptor', help='Explicit evidence generation, including labeled mocks')
+            command.add_argument('--json', dest='json_output', action='store_true', help='Print the complete answer and execution trace')
         if name == "search":
             command.add_argument("--plan", choices=["auto", "P05", "P06", "P07", "P08"], default="auto")
             command.add_argument("--approximate", action="store_true")
             command.add_argument("--minimum-mean-recall", type=float)
     translate = commands.add_parser(
-        "translate", help="Translate a natural-language request into a validated query contract"
+        "translate", help="Legacy natural-language translation experiment"
     )
     translate.add_argument("question")
     translate.add_argument("--db", default="data/indexes/pilot-v2")
@@ -94,6 +98,32 @@ def main():
             else:
                 serve_evidence(args.port)
         return
+    if args.command == 'ask' and not args.legacy:
+        if args.index or args.paper or args.k != 5:
+            parser.error('--index, --paper and -k belong to ask --legacy; the active engine resolves scope from the question')
+        if not args.question.strip() or len(args.question) > 4000:
+            parser.error('Provide a question of 1–4000 characters')
+        from .revamp.grounded_runtime import EvidenceAPI
+
+        api = EvidenceAPI(Path.cwd(), **({'descriptor_path': args.descriptor} if args.descriptor else {}))
+        try:
+            result = api.run({'question': args.question, 'synthesize': True})
+        finally:
+            api.close()
+        if args.json_output:
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+        elif result.get('status') != 'ok':
+            print(result.get('message') or 'The requested evidence could not be resolved.')
+        else:
+            answer = result.get('answer') or {}
+            sentences = answer.get('sentences', [])
+            print('\n'.join(s['text'] for s in sentences) if sentences else 'Answer withheld; inspect the source evidence in the dashboard or use --json.')
+            for limitation in answer.get('limitations', []):
+                print(limitation)
+            print('Plan: ' + result['selected'])
+        return
+    if args.command == 'ask' and args.descriptor:
+        parser.error('--descriptor selects the active engine; omit --legacy')
     from .datasets import pilot
     from .executor import execute
     from .models import Query

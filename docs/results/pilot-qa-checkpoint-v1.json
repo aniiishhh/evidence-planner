@@ -1,0 +1,403 @@
+{
+  "date": "2026-10-18",
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "notes": {
+    "full_run": "Development status counts, not an accuracy score. Twelve API executions include three withheld prose answers. Do not pool later follow-ups into a freshly measured full run.",
+    "scope_followup": "Six previous failures recovered (001/002/003/005/010/011), 019 partial control; 006/009/020/025 still clarified.",
+    "intent_followup": "Four API executions, but 006 wrongly included the human baseline. Preserve as a wrong answer despite status ok and matching required number strings.",
+    "source_predicates_followup": "020 and 005 executed. 006 safely rejected a predicate column distinct from the selected metric column; same native table-block row identity mapping was then implemented.",
+    "source_predicate_domain": "006 returned only the two intended machine configurations at 15.05 and 16.37 percent. All eligible physical alternatives agreed. Targeted development evidence, not independent semantic accuracy.",
+    "remaining": "014 chart trend unavailable; 015 cost/time semantic mismatch withheld; 017 observations details incomplete; 021 text-task identity join unsupported; 019 only final planning-stage ownership established, other stages unknown. 022/023/024 unsupported pooling/universal comparison/unprinted coordinate need useful limitation responses. 001 raw value 57.1 returned with unresolved unit. No >90% extraction claim."
+  },
+  "runs": [
+    {
+      "artifact": "artifacts/revamp/qa-v1/final-pilot-predictions.json",
+      "sha256": "fe586aec2c891cdd87e139e6c820841aa055688af1d4767ac91947d77881ceb3",
+      "questions": 26,
+      "status_counts": {
+        "clarification": 14,
+        "ok": 12
+      },
+      "answer_status_counts": {
+        "none": 14,
+        "executed_facts": 5,
+        "grounded_candidate": 4,
+        "insufficient_evidence": 2,
+        "rejected_semantic_mismatch": 1
+      },
+      "cases": [
+        {
+          "id": "RDEV-001",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-002",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-003",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-004",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-005",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "No stored values satisfy the requested source conditions"
+        },
+        {
+          "id": "RDEV-006",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Overlapping selections would count a source value twice"
+        },
+        {
+          "id": "RDEV-007",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-008",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-009",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Independent typed interpretations disagree on source population or operation"
+        },
+        {
+          "id": "RDEV-010",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: Compiler selected an unknown source"
+        },
+        {
+          "id": "RDEV-011",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-012",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-013",
+          "status": "ok",
+          "answer_status": "grounded_candidate",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-014",
+          "status": "ok",
+          "answer_status": "insufficient_evidence",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-015",
+          "status": "ok",
+          "answer_status": "rejected_semantic_mismatch",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-016",
+          "status": "ok",
+          "answer_status": "grounded_candidate",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-017",
+          "status": "ok",
+          "answer_status": "insufficient_evidence",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-018",
+          "status": "ok",
+          "answer_status": "grounded_candidate",
+          "selected": "P05",
+          "message": null
+        },
+        {
+          "id": "RDEV-019",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_POST",
+          "message": null
+        },
+        {
+          "id": "RDEV-020",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-021",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "The two requested populations live in different tables with different task sets: Table 4's 'Tasks covered by examples' is a free-text list of task names per policy, while Table 5 reports per-task SteP Few-shot %suc for 45 MiniWoB++ tasks. There is no source column that maps Table 4's covered-task text to Table 5's per-task success-rate rows, so the requested join (success rates for exactly the library-covered tasks) cannot be executed without fuzzy name matching, which is disallowed."
+        },
+        {
+          "id": "RDEV-022",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-023",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: Requested attribute is outside the selected source population"
+        },
+        {
+          "id": "RDEV-024",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-025",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Source interpretation failed: No source table represents the requested numerical population"
+        },
+        {
+          "id": "RDEV-026",
+          "status": "ok",
+          "answer_status": "grounded_candidate",
+          "selected": "P05",
+          "message": null
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/scope-followup-v1.json",
+      "sha256": "cd38ee2537d6834dceaf981ad39e544ea3b00659e1e51212d299973fc452c2e6",
+      "questions": 11,
+      "status_counts": {
+        "ok": 7,
+        "clarification": 4
+      },
+      "answer_status_counts": {
+        "executed_facts": 7,
+        "none": 4
+      },
+      "cases": [
+        {
+          "id": "RDEV-001",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-002",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-003",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-005",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-006",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Overlapping selections would count a source value twice"
+        },
+        {
+          "id": "RDEV-009",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Independent typed interpretations disagree on source population or operation"
+        },
+        {
+          "id": "RDEV-010",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-011",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-019",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_POST",
+          "message": null
+        },
+        {
+          "id": "RDEV-020",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Independent typed interpretations disagree on source population or operation"
+        },
+        {
+          "id": "RDEV-025",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Independent typed interpretations disagree on source population or operation"
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/intent-followup-v1.json",
+      "sha256": "b769253696ccba5917ff494ccfabb0641c27cfe6ea1da373a6656fb6937c55d7",
+      "questions": 4,
+      "status_counts": {
+        "ok": 4
+      },
+      "answer_status_counts": {
+        "executed_facts": 4
+      },
+      "cases": [
+        {
+          "id": "RDEV-006",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-009",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_POST",
+          "message": null
+        },
+        {
+          "id": "RDEV-020",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER + N_ORDER + N_ORDER + N_ORDER + N_ORDER + N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-025",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_POST",
+          "message": null
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/source-predicates-followup-v1.json",
+      "sha256": "17415a67221135c718004c0c16091790cd852900d5909b52c7398689bdeadefd",
+      "questions": 3,
+      "status_counts": {
+        "clarification": 1,
+        "ok": 2
+      },
+      "answer_status_counts": {
+        "none": 1,
+        "executed_facts": 2
+      },
+      "cases": [
+        {
+          "id": "RDEV-006",
+          "status": "clarification",
+          "answer_status": null,
+          "selected": null,
+          "message": "Independent source interpretation failed: A source-field predicate must constrain a selected column"
+        },
+        {
+          "id": "RDEV-020",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER + N_ORDER",
+          "message": null
+        },
+        {
+          "id": "RDEV-005",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        }
+      ]
+    },
+    {
+      "artifact": "artifacts/revamp/qa-v1/source-predicate-domain-v1.json",
+      "sha256": "66f062aeb15b4419bcd09d17700373ff50564405fdf7a43003584d51cc870ca1",
+      "questions": 1,
+      "status_counts": {
+        "ok": 1
+      },
+      "answer_status_counts": {
+        "executed_facts": 1
+      },
+      "cases": [
+        {
+          "id": "RDEV-006",
+          "status": "ok",
+          "answer_status": "executed_facts",
+          "selected": "N_ORDER",
+          "message": null
+        }
+      ]
+    }
+  ]
+}

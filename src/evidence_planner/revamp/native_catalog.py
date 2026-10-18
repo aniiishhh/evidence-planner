@@ -3,7 +3,7 @@
 import re
 from collections import defaultdict
 
-from evidence_planner.revamp import attribute_access
+from evidence_planner.revamp import attribute_access, cost_features
 from evidence_planner.revamp.source_adapter import digest
 from evidence_planner.revamp.source_context import SourceContext
 from evidence_planner.revamp.source_quantities import effective_unit as effective_unit
@@ -131,6 +131,7 @@ class NativeCatalog:
         self.column_alias = {v: k for k, v in self.aliases.items()}
         self.row_alias = {v: k for k, v in self.row_aliases.items()}
         attribute_access.load(self, store)
+        cost_features.attach(self, store)
 
     def row_data(self, rid):
         row = self.rows[rid]

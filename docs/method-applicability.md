@@ -1,3 +1,5 @@
+> Current revamp: read [implementation status](implementation-status.md) and [current report](final-report.md). The older families/checklist below describe historical studies, not complete active-pilot QA or expansion readiness.
+
 # Implemented methods and applicability
 
 The optimizer enumerates valid physical alternatives before comparing estimated milliseconds. Query meaning, source scope, exactness and available state determine eligibility; no method is required to win. `PlannerFacade` preserves the completed legacy planner and delegates analytical operations to their separately evaluated variants.

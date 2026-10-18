@@ -1,3 +1,5 @@
+> Current revamp: read [implementation status](implementation-status.md) and [current report](final-report.md). The older families/checklist below describe historical studies, not complete active-pilot QA or expansion readiness.
+
 # Final delivery checklist
 
 Updated October 16, 2026. The research-prototype delivery is complete, with weak source-QA results and unsupported methods explicitly documented. Optional human review was not a dependency.
