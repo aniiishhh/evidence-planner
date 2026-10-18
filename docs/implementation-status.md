@@ -2,6 +2,12 @@
 
 Updated October 18, 2026. **The revamped pilot runs; general reliable paper answering remains unfinished.** Active branch: `revamp/evidence-ingestion-pilot`. [Current report](final-report.md), [demo](demo.md), [restore guide](replay-and-rebuild.md).
 
+## Scoped update: bounded catalog retrieval
+
+The user subsequently authorized catalog retrieval as a separate task; broader accuracy work remains paused. The first LLM call now receives indexed BM25 metadata candidates: at most 12 regions initially, one expansion to at most 24, and a 24,000-byte metadata budget. Continuation families stay together. Paper names, captions, headers and row/configuration labels are indexed locally once per catalog; no new embedding request is needed. The detailed compiler receives only selected papers, with a separate request-size guard. Source selection exposes candidate counts, byte sizes and retrieval timing. Whole-paper/corpus numerical populations require complete metadata coverage or clarify; semantic corpus discovery can still search the whole FAISS corpus.
+
+Fifty focused tests passed, including a 100-paper/400-region synthetic metadata fixture and bounded expansion/exhaustive-population checks. Offline scoring found a reference region in 25/26 initial candidate lists; all reference regions in 23/26 initially and 25/26 after expansion. Median metadata payload is 4,885.5 UTF-8 bytes, median warm metadata retrieval 0.34 ms. Three live checks (stage-cost sum, ShowUI explanation and reusable-tool discovery) executed successfully. This is catalog-source recall and targeted integration, not a new full answer-accuracy score or a 100-real-paper rollout. [Results](results/catalog-retrieval-v1.json).
+
 ## Latest consolidated answer assessment
 
 The updated 26-question development run is complete: **17 complete, 3 partial, 6 failed**. Complete-answer rate is **65.4%**; counting partial responses as useful gives **76.9%**, which is not full-answer accuracy. The 90% target is **not met**. Among 23 answerable cases: 14 complete, 3 partial, 6 failed. All three expected limitation/refusal decisions were correct. API status was 22 ok/4 clarification; those counts overstate answer quality.

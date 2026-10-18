@@ -360,6 +360,43 @@ def test_bounded_compiler_repair_and_independent_audit(api):
     assert "2.50" not in json.dumps(payloads)
 
 
+def test_scope_shortlist_has_one_expansion_and_does_not_certify_global_aggregates(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import compile_question
+
+    class Index:
+        regions = {"region:z": {"paper": "paper"}}
+        def retrieve(self, question, hinted, *, round_number):
+            return {"papers": api.native.papers, "source_regions": {"region:z": {"paper": "paper"}},
+                    "source_attributes": []}, {"candidate_catalog_complete": False, "round": round_number + 1}
+
+    api.native.scope_catalog_index = Index()
+
+    class Provider:
+        calls = 0
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, *args, **kwargs):
+            self.calls += 1
+            scope = {"kind": "semantic", "paper_ids": [], "regions": [], "labels": ["passage"],
+                     "purpose": "explanation", "search_more": self.calls == 1}
+            return {"response": {"choices": [{"message": {"content": json.dumps(scope)}}]}}
+
+    _, _, info = compile_question("Find a method", api.native, provider_factory=Provider)
+    assert len(info["catalog_retrieval"]) == 2
+
+    class Exhaustive(Provider):
+        def chat(self, *args, **kwargs):
+            self.calls += 1
+            scope = {"kind": "numerical", "paper_ids": [], "regions": ["region:z"], "labels": [],
+                     "purpose": "explanation", "population_scope": "whole_corpus"}
+            return {"response": {"choices": [{"message": {"content": json.dumps(scope)}}]}}
+
+    with pytest.raises(ValueError, match="cannot establish"):
+        compile_question("Maximum across the whole database", api.native, provider_factory=Exhaustive)
+
+
 def test_typed_intent_signature_preserves_population_and_operand_order(api):
     from evidence_planner.revamp.grounded_query import intent_signature
     def signature(q):

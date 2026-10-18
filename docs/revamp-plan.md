@@ -8,6 +8,8 @@ This is the current forward plan. It supersedes the optional SQL/query-language 
 
 **Acceptance update:** aim for roughly 90% or better correct, useful pilot answers; explicitly document remaining edge failures. This is the user’s clarified target, not a measured result. Avoid repeated retries on one edge case.
 
+**Scoped catalog-retrieval update:** BM25 metadata shortlist (12/24 regions, one expansion, byte budgets) replaces whole-catalog source prompting. Selected-paper metadata only enters detailed compilation. Fifty focused tests, a synthetic 100-paper metadata bound check and three live queries passed; see [result](results/catalog-retrieval-v1.json). Broader answer-quality repairs remain paused.
+
 ## Outcome and boundaries
 
 Build a reliable pilot over **12–15 existing research papers**, starting with useful source evidence rather than answer prose. Interpret tables, charts and other figures during ingestion; preserve the actual values, conditions and source anchors; retrieve the appropriate evidence; execute numerical and relational operations through our planner; then synthesize a readable, cited answer from that evidence. Answer synthesis now runs downstream of execution when requested by the API; the UI enables it by default.

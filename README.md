@@ -4,6 +4,8 @@ CSE 510 database implementation project: a cost-based planner over **RocksDB and
 
 **Active implementation:** the 15-paper ingestion revamp, with 35,139 canonical records and 3,256 vectors. Independent typed programs select native rows, columns and configurations; exact operators execute numerical requests, and a source/span-bound LLM writer handles prose. Native bar geometry contributes 58 qualitative chart relationships, and source-owned capability predicates execute as database semijoins. Known incomplete tables cannot silently produce complete-population aggregates. See [current status](docs/implementation-status.md) for QA results and limits.
 
+Catalog routing uses a cached lexical metadata index before the LLM: 12 initial candidate regions, one expansion to 24, and fixed prompt budgets. The full 100-paper corpus is not activated by this change. See [catalog checks](docs/results/catalog-retrieval-v1.json).
+
 New schema-aligned mocks are published at 1K/10K/25K/50K measurements; 50K has 231,300 linked records, 52,350 capability memberships and 10,200 real embeddings. The older 100-paper corpus and old mock datasets remain separate for legacy replay. Older accuracy headlines do not describe the active engine.
 
 ## Start here

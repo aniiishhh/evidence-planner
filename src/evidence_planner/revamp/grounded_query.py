@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from evidence_planner.revamp.fast_provider import FastProvider
-from evidence_planner.revamp.scope_selection import bound_attributes, reporting_papers
+from evidence_planner.revamp.scope_selection import reporting_papers
 from evidence_planner.revamp.scope_selection import schema as scope_schema_for
 
 
@@ -26,6 +26,8 @@ class Scope(Strict):
     needs_source_context: bool = False
     context_query: str = Field(default="", max_length=400)
     attribute_ids: list[str] = Field(default_factory=list, max_length=4)
+    search_more: bool = False
+    population_scope: Literal["selected_source", "whole_paper", "whole_corpus"] = "selected_source"
 
 
 class Selection(Strict):
@@ -140,6 +142,8 @@ COMPILE_PROMPT += """
 attributes provides stored source-local capabilities with present/absent/unknown configuration memberships and literal declaration provenance. For a requested capability condition, set attribute_filters=[{attribute_id: offered ID, state: present/absent}] on the relevant step. Select the numerical column; rows=[] is normally correct because the database executes the membership semijoin. Do NOT manually reproduce the matched row list or count unknown as false. A lookup returns only supported members and records unknown coverage. Use separate unfiltered steps only for an explicitly requested reference population. attribute_filters=[] when no capability is requested. Multiple filters within a step form a conjunction (AND); unknown is never false. required_attribute_ids must each be applied in the requested population. Do not expand one requested feature into several redundant paraphrases. Stored agreed ownership is sufficient for this source-local execution; do not reject it merely because the table itself omits the architecture definition."""
 SCOPE_PROMPT += """
 source_attributes lists stored, source-supported capability properties. If a numerical population is defined by one of these properties, select its attribute_ids (up to four). Match the requested property and reporting paper, not incidental keywords. Use [] for pure literal lookups, arithmetic, and semantic explanations. The property can have a long literal source phrase; select the matching meaning. Choose ONE owned property per independent requested condition, not every related paraphrase. bound_configurations counts explicit source ownership. Prefer a matching, explicitly owned property over an unbound paraphrase of the same feature; never substitute a different property merely because it has more bindings. Attributes filter configurations in a source table; they do not authorize cross-paper scientific comparisons."""
+SCOPE_PROMPT += """
+The catalog is a RETRIEVED SHORTLIST, not the whole database. Set search_more=true if it lacks plausible evidence for the question; one bounded expansion is available. Set false when plausible evidence exists or a broad semantic search needs no specific region. For corpus-wide semantic discovery keep paper_ids=[] and regions=[] so the actual vector search remains corpus-wide. population_scope=selected_source for a defined study/table/benchmark comparison; whole_paper only for explicitly exhaustive numerical claims across a reporting paper, and whole_corpus for exhaustive numerical claims across the database. Never treat shortlisted regions as the complete population of a whole-paper/corpus aggregate. Omitted headers in compact metadata are not evidence that a field is absent; detailed schemas follow after scope selection."""
 
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
@@ -301,51 +305,51 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
     api = provider_factory(timeout=90)
     try:
         context_index = getattr(catalog, "source_context", None)
-        regions = {}
-        for g in catalog.columns.values():
-            r = regions.setdefault(
-                g["region_id"], {"paper": g["paper_id"], "caption": g["caption"], "headers": []}
-            )
-            r["headers"].append(g["header"])
-        for rid, record in catalog.regions.items():
-            if rid not in regions:
-                regions[rid] = {
-                    "paper": record["paper_id"],
-                    "caption": record["data"].get("original_caption", ""),
-                    "headers": [],
-                    "kind": "figure" if "-picture-" in rid else "table",
-                }
-            if record["data"].get("continuation_of"):
-                regions[rid]["continuation_of"] = "region:" + record["data"]["continuation_of"]
-            if rid in catalog.chart_metadata:
-                regions[rid]["chart_metadata"] = catalog.chart_metadata[rid]
-        scope_schema = Scope.model_json_schema()
-        scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids"]
-        attributes = bound_attributes(catalog)
+        from evidence_planner.revamp.catalog_retrieval import CatalogIndex
+
+        if not hasattr(catalog, "scope_catalog_index"):
+            catalog.scope_catalog_index = CatalogIndex.from_catalog(catalog)
+        index = catalog.scope_catalog_index
+        regions = index.regions
         hinted = reporting_papers(question, catalog.papers)
-        if hinted:
-            offered_regions = {rid: r for rid, r in regions.items() if r['paper'] in hinted}
-            offered_attributes = {aid: a for aid, a in attributes.items() if a['paper_id'] in hinted}
-            offered_papers = {pid: catalog.papers[pid] for pid in hinted}
-        else:
-            offered_regions, offered_attributes, offered_papers = regions, attributes, catalog.papers
-        scope_schema = scope_schema_for(scope_schema, offered_regions, offered_attributes)
-        scope = call(
-            api,
-            Scope,
-            SCOPE_PROMPT,
-            {"question": question, "papers": offered_papers, "source_regions": offered_regions,
-             "source_attributes": [{"id": aid, "paper": a["paper_id"], "name": a["data"]["name"], "bound_configurations": sum(v is not None for v in catalog.attribute_states[aid].values())} for aid, a in offered_attributes.items()]},
-            1800,
-            schema_override=scope_schema,
-        )
+        retrieval = []
+        for round_number in range(2):
+            payload, info = index.retrieve(question, hinted, round_number=round_number)
+            if not payload["source_regions"]:
+                raise ValueError("No source family fits the bounded catalog; narrow the reporting source")
+            scope_schema = Scope.model_json_schema()
+            scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope"]
+            scope_schema = scope_schema_for(scope_schema, payload["source_regions"], [a["id"] for a in payload["source_attributes"]])
+            info["schema_bytes"] = len(json.dumps(scope_schema).encode())
+            request = {"question": question, **payload, "catalog_coverage": {
+                "candidate_catalog_complete": info["candidate_catalog_complete"], "round": round_number + 1}}
+            info["serialized_input_bytes"] = len(json.dumps(request).encode()) + len(json.dumps(scope_schema).encode()) + len(SCOPE_PROMPT.encode()) + 80
+            if info["serialized_input_bytes"] > 64000:
+                raise ValueError("Scope metadata exceeds the bounded prompt budget; narrow the reporting source")
+            retrieval.append(info)
+            scope = call(api, Scope, SCOPE_PROMPT, request, 1800, schema_override=scope_schema)
+            if set(scope.paper_ids) - payload["papers"].keys() or set(scope.regions) - payload["source_regions"].keys():
+                raise ValueError("Compiler selected a source outside the retrieved catalog")
+            exhaustive = scope.kind == "numerical" and scope.population_scope != "selected_source"
+            population_complete = info["candidate_catalog_complete"]
+            if exhaustive and scope.population_scope == "whole_paper":
+                pids = set(scope.paper_ids) or {regions[r]["paper"] for r in scope.regions}
+                population_complete = len(pids) == 1 and all(
+                    rid in payload["source_regions"] for rid, r in regions.items() if r["paper"] in pids)
+            info["population_catalog_complete"] = population_complete
+            if not scope.search_more and (not exhaustive or population_complete):
+                break
+            if info["candidate_catalog_complete"] or round_number == 1:
+                raise ValueError("The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison")
         if set(scope.paper_ids) - catalog.papers.keys() or set(scope.regions) - regions.keys():
             raise ValueError("Compiler selected an unknown source")
         if scope.kind != "numerical":
-            return scope, None, {"method": "source_grounded_scope"}
+            return scope, None, {"method": "source_grounded_scope", "catalog_retrieval": retrieval}
         if not scope.regions:
             raise ValueError("No source table represents the requested numerical population")
         wire = catalog.wire(scope.regions)
+        selected_papers = {regions[r]["paper"] for r in scope.regions}
+        wire["papers"] = {pid: catalog.papers[pid] for pid in selected_papers}
         from evidence_planner.revamp.list_memberships import apply as apply_memberships
         from evidence_planner.revamp.list_memberships import offerings
 
@@ -389,6 +393,8 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                 "outputs": "Every measurement includes its complete native configuration; distinct returns list and count",
                 "unknowns": "Missing and unresolved units never become zero; code refuses unsafe arithmetic"}}
         schema = program_schema(wire, catalog)
+        if len(json.dumps(payload).encode()) + len(json.dumps(schema).encode()) > 256000:
+            raise ValueError("The selected detailed schema exceeds the prompt budget; narrow the source population")
         checks, repaired = [], False
 
         def checked(value):
@@ -414,6 +420,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
 
         def refuse(message):
             return scope, None, {"status": "clarification", "message": message,
+                                 "catalog_retrieval": retrieval,
                                  "method": "independent_typed_programs", "audits": checks,
                                  "context_retrieval": context_info,
                                  "offered_context_sources": [s["source_id"] for s in context]}
@@ -468,6 +475,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
             membership_coverage.extend(coverage)
             selected_supports = sorted(set(selected_supports) | {s["id"] for s in spans})
         return scope, program, {"method": "independent_typed_programs", "audits": checks,
+                                "catalog_retrieval": retrieval,
                                 "source_list_coverage": membership_coverage,
                                 "condition_support": [supports[s] for s in selected_supports],
                                 "context_retrieval": {**context_info,

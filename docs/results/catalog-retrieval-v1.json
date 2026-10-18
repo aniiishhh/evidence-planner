@@ -1,0 +1,419 @@
+{
+  "date": "2026-10-18",
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "implementation": {
+    "src/evidence_planner/revamp/catalog_retrieval.py": "dbf99390b1ef168eb1b7c861644d18697b26f6ff55b8ea689553ad60206202c2",
+    "src/evidence_planner/revamp/grounded_query.py": "a5505740fba88bca212c38b6cb14804d43505cba0c03bc751986f8a586dc5e8f"
+  },
+  "limits": {
+    "initial_regions": 12,
+    "expanded_regions": 24,
+    "catalog_payload_bytes": 24000,
+    "scope_serialized_input_byte_guard": 64000,
+    "compiler_payload_and_schema_byte_guard": 256000,
+    "max_scope_calls": 2
+  },
+  "total_real_regions": 257,
+  "initial_at_least_one_reference_hit": 25,
+  "expanded_at_least_one_reference_hit": 25,
+  "questions": 26,
+  "initial_all_reference_regions": 23,
+  "expanded_all_reference_regions": 25,
+  "median_initial_metadata_bytes": 4885.5,
+  "median_retrieval_ms": 0.3371045459061861,
+  "focused_tests_passed": 50,
+  "synthetic_metadata_scale_test": {
+    "papers": 100,
+    "regions": 400,
+    "late_document_retrieved": true,
+    "initial_regions": 12,
+    "expanded_regions": 24,
+    "qualification": "Synthetic metadata fixture, not 100 ingested real papers."
+  },
+  "qualification": "Offline development catalog-source recall only. References are scoring-only and never used by the index. No new full QA accuracy claim. Three live integration examples are separate. Metadata byte counts are UTF-8 JSON, not model tokens or end-to-end latency. Broad universal-best case 024 misses its reference regions; exhaustive requests cannot claim completeness from a shortlist.",
+  "checks": [
+    {
+      "id": "RDEV-001",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 10431,
+      "initial_metadata_bytes": 4257,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.38787489756941795
+    },
+    {
+      "id": "RDEV-002",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 6260,
+      "initial_metadata_bytes": 4923,
+      "initial_regions": 12,
+      "expanded_regions": 19,
+      "retrieval_ms": 0.43841684237122536
+    },
+    {
+      "id": "RDEV-003",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 3628,
+      "initial_metadata_bytes": 3341,
+      "initial_regions": 12,
+      "expanded_regions": 12,
+      "retrieval_ms": 0.1921253278851509
+    },
+    {
+      "id": "RDEV-004",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 5627,
+      "initial_metadata_bytes": 4848,
+      "initial_regions": 12,
+      "expanded_regions": 14,
+      "retrieval_ms": 0.2733753062784672
+    },
+    {
+      "id": "RDEV-005",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 6630,
+      "initial_metadata_bytes": 6041,
+      "initial_regions": 10,
+      "expanded_regions": 10,
+      "retrieval_ms": 0.2744169905781746
+    },
+    {
+      "id": "RDEV-006",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 6852,
+      "initial_metadata_bytes": 4633,
+      "initial_regions": 12,
+      "expanded_regions": 21,
+      "retrieval_ms": 0.4075001925230026
+    },
+    {
+      "id": "RDEV-007",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 4723,
+      "initial_metadata_bytes": 3401,
+      "initial_regions": 12,
+      "expanded_regions": 15,
+      "retrieval_ms": 0.1900000497698784
+    },
+    {
+      "id": "RDEV-008",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 5595,
+      "initial_metadata_bytes": 5151,
+      "initial_regions": 11,
+      "expanded_regions": 11,
+      "retrieval_ms": 0.3259172663092613
+    },
+    {
+      "id": "RDEV-009",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 7600,
+      "initial_metadata_bytes": 7536,
+      "initial_regions": 12,
+      "expanded_regions": 12,
+      "retrieval_ms": 0.5129999481141567
+    },
+    {
+      "id": "RDEV-010",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 7664,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.7255002856254578
+    },
+    {
+      "id": "RDEV-011",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 7332,
+      "initial_metadata_bytes": 4368,
+      "initial_regions": 12,
+      "expanded_regions": 22,
+      "retrieval_ms": 0.26029208675026894
+    },
+    {
+      "id": "RDEV-012",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 6236,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.5723750218749046
+    },
+    {
+      "id": "RDEV-013",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 6927,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.5176672711968422
+    },
+    {
+      "id": "RDEV-014",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 4723,
+      "initial_metadata_bytes": 3656,
+      "initial_regions": 12,
+      "expanded_regions": 15,
+      "retrieval_ms": 0.19066687673330307
+    },
+    {
+      "id": "RDEV-015",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 1717,
+      "initial_metadata_bytes": 1851,
+      "initial_regions": 7,
+      "expanded_regions": 7,
+      "retrieval_ms": 0.11670775711536407
+    },
+    {
+      "id": "RDEV-016",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 8168,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.599707942456007
+    },
+    {
+      "id": "RDEV-017",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 3341,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.30012521892786026
+    },
+    {
+      "id": "RDEV-018",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": false,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 5719,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.47833286225795746
+    },
+    {
+      "id": "RDEV-019",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 10790,
+      "initial_metadata_bytes": 5970,
+      "initial_regions": 12,
+      "expanded_regions": 23,
+      "retrieval_ms": 0.38170814514160156
+    },
+    {
+      "id": "RDEV-020",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 5595,
+      "initial_metadata_bytes": 5151,
+      "initial_regions": 11,
+      "expanded_regions": 11,
+      "retrieval_ms": 0.2747918479144573
+    },
+    {
+      "id": "RDEV-021",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": false,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 7332,
+      "initial_metadata_bytes": 4594,
+      "initial_regions": 12,
+      "expanded_regions": 22,
+      "retrieval_ms": 0.26066694408655167
+    },
+    {
+      "id": "RDEV-022",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 4804,
+      "initial_metadata_bytes": 4829,
+      "initial_regions": 9,
+      "expanded_regions": 9,
+      "retrieval_ms": 0.2126656472682953
+    },
+    {
+      "id": "RDEV-023",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 4723,
+      "initial_metadata_bytes": 3423,
+      "initial_regions": 12,
+      "expanded_regions": 15,
+      "retrieval_ms": 0.17179176211357117
+    },
+    {
+      "id": "RDEV-024",
+      "initial_reference_region_hit": false,
+      "expanded_reference_region_hit": false,
+      "initial_all_reference_regions": false,
+      "expanded_all_reference_regions": false,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 3049,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.3482918255031109
+    },
+    {
+      "id": "RDEV-025",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 10877,
+      "initial_metadata_bytes": 5658,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.41841669008135796
+    },
+    {
+      "id": "RDEV-026",
+      "initial_reference_region_hit": true,
+      "expanded_reference_region_hit": true,
+      "initial_all_reference_regions": true,
+      "expanded_all_reference_regions": true,
+      "baseline_metadata_bytes": 100861,
+      "initial_metadata_bytes": 8534,
+      "initial_regions": 12,
+      "expanded_regions": 24,
+      "retrieval_ms": 0.719582661986351
+    }
+  ],
+  "live_checks": [
+    {
+      "id": "RDEV-007",
+      "status": "ok",
+      "answer_status": "executed_facts",
+      "answer_text": "Total \u00b7 Cost: 447.37 USD.",
+      "catalog_retrieval": [
+        {
+          "method": "indexed_bm25_metadata",
+          "round": 1,
+          "total_regions": 257,
+          "eligible_regions": 15,
+          "offered_regions": 12,
+          "payload_bytes": 3401,
+          "max_payload_bytes": 24000,
+          "candidate_catalog_complete": false,
+          "retrieval_ms": 0.33237505704164505,
+          "qualification": "Schema shortlist only; exact operations still require a defined source population.",
+          "schema_bytes": 3379,
+          "serialized_input_bytes": 12125,
+          "population_catalog_complete": false
+        }
+      ]
+    },
+    {
+      "id": "RDEV-018",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "ShowUI's UI-Guided Visual Token Selection processes the input screenshot to build a UI patch-wise connected graph, and during training a random subset of tokens is selected within each component for efficient visual modeling. Building upon Qwen2-VL-2B, this UI-guided visual token selection reduces visual token redundancy by 33% during training and achieves a 1.4\u00d7 speedup.",
+      "catalog_retrieval": [
+        {
+          "method": "indexed_bm25_metadata",
+          "round": 1,
+          "total_regions": 257,
+          "eligible_regions": 257,
+          "offered_regions": 12,
+          "payload_bytes": 5719,
+          "max_payload_bytes": 24000,
+          "candidate_catalog_complete": false,
+          "retrieval_ms": 1.192708034068346,
+          "qualification": "Schema shortlist only; exact operations still require a defined source population.",
+          "schema_bytes": 4023,
+          "serialized_input_bytes": 15095,
+          "population_catalog_complete": false
+        }
+      ]
+    },
+    {
+      "id": "RDEV-026",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer_text": "WALT is a pilot paper that describes building reusable browser tools: its tool constructor turns interaction traces into an action script, induces a validated input schema, and registers the tool. It also describes checking that those tools work, testing the tool end to end and refining selectors, schema, and script until a robust single-call tool is produced.",
+      "catalog_retrieval": [
+        {
+          "method": "indexed_bm25_metadata",
+          "round": 1,
+          "total_regions": 257,
+          "eligible_regions": 257,
+          "offered_regions": 12,
+          "payload_bytes": 8534,
+          "max_payload_bytes": 24000,
+          "candidate_catalog_complete": false,
+          "retrieval_ms": 1.8019168637692928,
+          "qualification": "Schema shortlist only; exact operations still require a defined source population.",
+          "schema_bytes": 4601,
+          "serialized_input_bytes": 18480,
+          "population_catalog_complete": false
+        }
+      ]
+    }
+  ]
+}
