@@ -45,6 +45,7 @@ EXTENSIONS = [
 
 
 def save(path, value):
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     atomic_json(path, value)
 
@@ -229,21 +230,27 @@ def summarize():
     if any(sha(p) != value for p, value in manifest['code'].items()):
         raise ValueError('Runtime changed after frozen evaluation')
     rows = []
+    constrained = Path('artifacts/revamp/text-rag-citations-v3')
+    use_constrained = (constrained/'complete.json').exists()
+    if use_constrained:
+        assert read(constrained/'manifest.json')['paired_manifest_sha256'] == sha(out/'manifest.json')
     for q in workload['questions']:
         row = {k:q[k] for k in ['id', 'kind', 'question']}
         row['extension'] = q['kind']=='planner_extension'
         row['showcase'] = q['id'] in workload['showcase_ids']
         for variant in ['engine', 'text']:
             name = digest(q['id'])[:20]+'.json'
-            saved, judged = read(out/variant/name), read(out/'judgments'/variant/name)
-            assert judged['prediction_sha256'] == sha(out/variant/name)
+            source = constrained/'responses'/name if variant == 'text' and use_constrained else out/variant/name
+            assessment = constrained/'judgments'/name if variant == 'text' and use_constrained else out/'judgments'/variant/name
+            saved, judged = read(source), read(assessment)
+            assert judged['prediction_sha256'] == sha(source)
             row[variant] = {'grade': judged['assessment']['grade'], 'assessment': judged['assessment'],
                 'seconds': saved['wall_ms']/1000, 'cost_usd': sum(c.get('usage',{}).get('cost') or 0 for c in saved['model_calls']),
                 'answer_routes': dict(Counter(s['selected'] for s in saved['response'].get('steps', []))),
                 'all_routes': dict(Counter(op['selected'] for op in saved['operations'])),
                 'operator_predictions': [{k: op[k] for k in ['selected', 'predicted_ms', 'observed_ms']}
                                          for op in saved['operations'] if op.get('observed_ms')],
-                'response_path': str(out/variant/name)}
+                'response_path': str(source)}
         rows.append(row)
 
     def stats(rs, variant):
@@ -259,6 +266,8 @@ def summarize():
     selected = {'core': [r for r in rows if not r['extension']], 'extension': [r for r in rows if r['extension']],
                 'showcase': [r for r in rows if r['showcase']], 'all': rows}
     result = {'protocol': 'accuracy-routing-v2', 'policy': workload['policy'],
+        'text_baseline': 'citation-constrained-v3' if use_constrained else 'initial-paired-v2',
+        'baseline_format_repair': {'initial_invalid_citations': 38, 'policy': 'Initial paired baseline preserved. One fresh pass over ALL questions, with citations constrained to offered source keys; not selective retries.'} if use_constrained else None,
         'groups': {k:{v:stats(rs,v) for v in ['engine','text']} for k,rs in selected.items()},
         'categories': {kind:{v:stats([r for r in rows if r['kind']==kind],v) for v in ['engine','text']}
                        for kind in sorted({r['kind'] for r in rows})}, 'rows': rows,

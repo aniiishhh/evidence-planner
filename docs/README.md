@@ -6,7 +6,8 @@ Start with the current documents below. Older planning notes are grouped under `
 
 | Document | Purpose |
 | --- | --- |
-| [Overall results](overall-results.md) | Consolidated 283-question accuracy, full question-to-route ledger, estimator studies, latency, costs and historical RAG comparison |
+| [Fresh accuracy/routing results](results/accuracy-routing-v2.md) | Matched-provider engine vs text RAG, original 283 questions, 12 discovery/linked additions, 50-question NL showcase, and mixed-load route audit |
+| [Prior overall results](overall-results.md) | Consolidated 283-question accuracy, full question-to-route ledger, estimator studies, latency, costs and historical RAG comparison |
 | [Revamp plan](revamp-plan.md) | Current forward plan: 12–15-paper pilot, staged VLM ingestion, tables/charts/figures/text, new mocks, 26 starting pilot questions and cost-based planner demonstrations; no new query language |
 | [Pilot cohort: M1 complete](revamp-pilot-cohort.md) | Frozen 15-paper selection, region inventory, representative source anchors and known layout/caption problems |
 | [M2 evidence contracts](revamp-evidence-contracts.md) | Executable design schema, three source-bound examples, numerical/coverage semantics and 26 development question drafts; M3 source/context and M4 table candidates now exist separately |

@@ -8,7 +8,7 @@ The [original proposal](Proposal/Completeness_Aware_Query_Processingfor_Research
 
 ## Current snapshot
 
-Latest consolidated results: **October 19, 2026**, [full report](docs/overall-results.md) · [machine-readable results](docs/results/overall-results-v1.json).
+Latest consolidated results: **October 19, 2026**, [fresh paired report](docs/results/accuracy-routing-v2.md) · [machine-readable results](docs/results/accuracy-routing-v2.json) · [prior snapshot](docs/overall-results.md).
 
 | Item | Current state |
 | --- | --- |
@@ -16,9 +16,9 @@ Latest consolidated results: **October 19, 2026**, [full report](docs/overall-re
 | Real FAISS index | 22,621 genuine 2,560-dimensional embeddings |
 | Numerical evidence | 28,001 measurement candidates; 7,852 executable numeric index entries across 1,191 groups |
 | Mock datasets | Separate 1K, 10K, 25K, and 50K measurement generations |
-| Active QA collection | 283 questions: 257 non-chart questions plus 26 final chart questions |
-| Complete-answer accuracy | **232/283 = 82.0%**; 13 partial, 9 wrong, 29 unanswered |
-| Fresh isolated planner audit | **20/24 exactly fastest**; **22/24 within 20% of fastest** |
+| Active QA collection | Original 283 retained, plus 12 discovery/linked-evidence questions; 50-question intent-curated showcase |
+| Complete-answer accuracy | **245/283 = 86.6%** on the original set; numerical **57/60 = 95%**; curated showcase **46/50 = 92%** |
+| Latest physical-route audit | 10 equivalent-output checks passed; 6/10 fastest and 7/10 within 20%, under mixed background load; estimator remains a limitation |
 | Query-time model | DeepSeek through OpenRouter, pinned to inference.net |
 | Status | Ingestion, storage, querying, planner, and dashboard are implemented; answer accuracy remains below the desired 90% |
 
@@ -265,34 +265,44 @@ For a chart question such as “On which ToolQA categories does BAGEL perform wo
 
 One natural-language question can trigger several per-paper database operations. Execution is bounded to six logical operations rather than an unrestricted agent loop. Separate per-paper results are supported; cross-paper rank, SUM, and mean require explicit compatible benchmark, metric, unit, population, protocol, and evaluation declarations. Unknown conditions do not count as matching conditions, and already aggregated witnesses cannot simply be averaged again.
 
-This capability is implemented but weak in the current end-to-end QA: only **1/5 cross-paper questions was fully correct**, with three partial and one wrong.
+This capability is implemented but weak in the current end-to-end QA: **0/5 cross-paper questions were fully correct**, with three partial and two wrong in the latest pass.
 
 ## Physical routes and observed usage
 
-There are **nine active physical candidates across three logical families**. A numerical query compares its three numerical alternatives; a semantic query compares P05/P06; a hybrid query compares four retrieval-plus-join combinations. Every question does not compare all nine interchangeably.
+Nine physical candidates cover numerical (three), semantic (two), and semantic-plus-measurement-join (four) families. Only eligible alternatives for the same logical operation compete. No route quotas or random rotation are applied.
 
-Latest run: **439 returned answer-plan steps + 204 auxiliary catalog/compiler invocations = 643 DB dispatches**. One question can produce several steps; 18 questions had no returned answer execution steps, although some still performed catalog/source discovery.
+Latest expanded run: **460 returned answer steps plus 211 auxiliary catalog/compiler invocations = 671 DB dispatches** across 295 questions. Counts are operations, not questions. The original 283-question set is preserved separately.
 
-| Route | Method | Answer steps | Auxiliary lookups | Total |
-| --- | --- | ---: | ---: | ---: |
-| `N_SCAN` | Scan canonical source records and apply the exact selection | 0 | 0 | 0 |
-| `N_POST` | Read source-column postings, then filter/compute | 35 | 0 | 35 |
-| `N_ORDER` | Use the Decimal covering/ordered index for eligible columns | 29 | 0 | 29 |
-| `P05` | Filter metadata first, then exact FAISS subset search | 372 | 130 | 502 |
-| `P06` | Exact global FAISS search, then metadata filtering | 1 | 74 | 75 |
-| `P05_POST` | Subset search, then source-posting measurement join | 2 | 0 | 2 |
-| `P05_SCAN` | Subset search, then measurement scan join | 0 | 0 | 0 |
-| `P06_POST` | Global search/filter, then source-posting measurement join | 0 | 0 | 0 |
-| `P06_SCAN` | Global search/filter, then measurement scan join | 0 | 0 | 0 |
+| Route | Method | Answer steps | Auxiliary | All dispatches |
+| --- | --- | --- | --- | --- |
+| N_SCAN | Canonical source scan | 0 | 0 | 0 |
+| N_POST | Column postings | 46 | 0 | 46 |
+| N_ORDER | Decimal covering/ordered index | 32 | 0 | 32 |
+| P05 | Metadata filter then exact subset FAISS | 369 | 109 | 478 |
+| P06 | Global exact FAISS then metadata filter | 2 | 102 | 104 |
+| P05_POST | Subset search plus posting join | 5 | 0 | 5 |
+| P05_SCAN | Subset search plus scan join | 0 | 0 | 0 |
+| P06_POST | Global search/filter plus posting join | 6 | 0 | 6 |
+| P06_SCAN | Global search/filter plus scan join | 0 | 0 | 0 |
 
-`N_ORDER` requires supported indexed numerical selections, numeric count mode, and an eligible operation; it is not restricted to MAX. Metadata selectivity, requested hits, result materialization, and join work can change the relative costs of vector strategies.
+Six answer routes were selected. The scan alternatives remain useful correctness/reference implementations but were not cheapest here. `N_ORDER` supports eligible numeric columns and operations beyond extrema. All paths preserve the same stored-evidence/result contract; choosing a path does not establish that the LLM chose the right scientific source.
 
-Actual examples: `N_POST` handles WebPilot configuration counts and ICAL means; `N_ORDER` handles AdaPlanner score lookup and CC-Net minima; `P05` handles DOM-Q-NET explanations and chart evidence; `P06` answered the LATS/Agent-Pro VRL-Bench exclusion question; `P05_POST` was used for CER and SkillWeaver performance explanations. A route being selected does not mean the final answer was correct.
+**The full workload remains skewed:** P05 is 80.8% of original-core answer steps (previously 84.7%) and 80.2% across all 295 questions. Most questions are still scoped explanations/captions.
 
-P05 accounts for **84.7% of answer steps** and **78.1% of all dispatches**. P06 is used mainly during source discovery. The workload is largely paper-scoped explanation/caption retrieval, so the distribution is skewed. Routes are not rotated to satisfy a quota.
+For demonstration, the [50-question natural-language showcase](data/revamp/corpus-v1/qa/planner-showcase-v2.json) was selected by intent strata and stable ID hash before outcomes. It includes numerical, method, caption, chart, discovery and linked-evidence requests. It runs through the ordinary compiler and optimizer.
 
-A separate deliberately curated **30-probe physical demonstration** chooses `N_POST`, `N_ORDER`, `P05`, `P06`, `P05_POST`, and `P06_POST` five times each. Those are precompiled operator probes selected after timing, not a balanced natural-language QA result. See [demonstration evidence](docs/results/planner-demonstration-v1.json) and the [full question-to-route ledger](docs/overall-results.md#full-question-to-route-ledger).
+| Route | Showcase answer steps | Showcase all dispatches |
+| --- | --- | --- |
+| N_POST | 7 | 7 |
+| N_ORDER | 12 | 12 |
+| P05 | 41 | 51 |
+| P06 | 0 | 17 |
+| P05_POST | 2 | 2 |
+| P06_POST | 4 | 4 |
 
+The showcase has **five answer-route types** and six types including catalog work. P05 accounts for **41/66 answer steps (62.1%)**, or **51/93 total dispatches (54.8%)**. Its answer accuracy is **46/50 (92%)**. This is deliberate workload curation, not a claim of representative traffic or improved balance on the unchanged full set.
+
+The earlier [30-probe physical demonstration](docs/results/planner-demonstration-v1.json) remains historical; it used precompiled queries. The new showcase uses real natural-language requests. See the [fresh full question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger) for actual route/question assignments.
 ## Cost estimator
 
 The deployed estimator is an **Extra Trees regressor on log local latency**, with route-specific post-idle calibration. Its features include route/operation identity, selected sources and rows, eligible vector counts/dimensions, filters, requested hits, metadata work, join fan-out, source bytes, and result materialization.
@@ -363,131 +373,103 @@ These are **not 50,000 natural-language questions**. The attribute study recorde
 
 ## Results
 
-The [overall report](docs/overall-results.md) is the detailed source for these tables and includes all 283 question-to-route mappings, individual failures, measurement protocols, and preserved historical comparisons.
+The [fresh paired report](docs/results/accuracy-routing-v2.md) and [JSON](docs/results/accuracy-routing-v2.json) contain every question, grade, route and failure. The [previous 283-question report](docs/overall-results.md) is preserved. No paper ingestion or physical operator code was changed in this improvement cycle.
 
 ### Answer quality by category
 
-The 257 non-chart questions were refreshed once with the current engine and DeepSeek/inference.net. The 26 chart results come from the matching-code final chart run. A reporting tracker fault was repaired and only tracker-caused failed attempts rerun; valid completed answers and original failed attempts were preserved. No production changes or answer-quality retries were made for that report.
+The original 283 questions were rerun freshly. The 12 new discovery/linked prompts are reported separately. All chart questions and failures remain; there was no removal based on the new results.
 
-| Category | Questions | Complete | Partial | Wrong | Unanswered | Complete accuracy |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Numerical | 60 | 47 | 1 | 3 | 9 | **78.3%** |
-| Methods / explanations | 90 | 69 | 7 | 3 | 11 | **76.7%** |
-| Figure captions / context | 76 | 76 | 0 | 0 | 0 | **100.0%** |
-| Charts / visual evidence | 26 | 23 | 1 | 2 | 0 | **88.5%** |
-| Cross-paper / multi-source | 5 | 1 | 3 | 1 | 0 | **20.0%** |
-| Mixed pilot controls | 26 | 16 | 1 | 0 | 9 | **61.5%** |
-| **Overall** | **283** | **232** | **13** | **9** | **29** | **82.0%** |
+| Category | Questions | Engine complete | Partial | Wrong | Unanswered | Engine strict success | Fresh text RAG strict success |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Figure captions / context | 76 | 74 | 1 | 0 | 1 | 74/76 (97.4%) | 76/76 (100.0%) |
+| Methods / explanations | 90 | 70 | 4 | 4 | 12 | 70/90 (77.8%) | 81/90 (90.0%) |
+| Cross-paper | 5 | 0 | 3 | 2 | 0 | 0/5 (0.0%) | 0/5 (0.0%) |
+| Numerical | 60 | 57 | 1 | 2 | 0 | 57/60 (95.0%) | 3/60 (5.0%) |
+| Mixed pilot | 26 | 20 | 1 | 0 | 5 | 20/26 (76.9%) | 7/26 (26.9%) |
+| Discovery / linked extension | 12 | 10 | 0 | 1 | 1 | 10/12 (83.3%) | 8/12 (66.7%) |
+| Charts / visual evidence | 26 | 24 | 1 | 1 | 0 | 24/26 (92.3%) | 3/26 (11.5%) |
 
-**Complete** covers the requested content correctly. **Partial** contains useful correct content with a missing requested element or localized error. **Wrong** contains a material incorrect answer. **Unanswered** includes compiler blocks, rejected answers, and errors producing no usable answer. Partials do not count as fully correct. There were no correct-refusal or unassessed grades in this latest run.
+| Collection | Engine strict success | Text RAG strict success |
+| --- | --- | --- |
+| Original 283 | 245/283 (86.6%) | 170/283 (60.1%) |
+| 12 new prompts | 10/12 (83.3%) | 8/12 (66.7%) |
+| Curated 50 | 46/50 (92.0%) | 20/50 (40.0%) |
+| All 295 | 255/295 (86.4%) | 178/295 (60.3%) |
 
-The 257 non-chart questions consist of 231 corpus questions—60 numerical, 90 methods, 76 figure-context, and five multi-source—plus 26 mixed pilot controls. Corpus references include source-bound automatic development annotations and independent numerical arithmetic, with invalid drafts retained separately. Figure-context questions often ask what a caption or explanation says; their 100% is not a chart-reading score.
+Original core engine outcomes: **245 complete, 11 partial, 9 wrong, 18 unanswered**. Expanded engine outcomes: **255 complete, 11 partial, 10 wrong, 19 unanswered**. Expanded text-RAG outcomes: **177 complete, one correct expected refusal, 14 partial, 9 wrong, 94 unanswered**. Partial answers are not strict successes; unanswered includes rejected output and compiler/runtime blocks.
 
-The final chart set retains **all 26 questions**, including its failures. Intended source charts were supplied for **26/26**; 23 answers were complete, one partial, and two wrong. Remaining chart mistakes included axis-endpoint wording, confusing the requested real-world category with a simulator, and legend/series identity. The set was curated using earlier outcomes, so 88.5% is a demo/development result, not an unbiased 100-paper chart benchmark.
+**Numerical accuracy rose from 47/60 (78.3%) in the prior snapshot to 57/60 (95%)**, exceeding the historical 53/60. Typed schemas now prevent row subsets being mislabeled as complete continuation unions and single-source arithmetic being mislabeled as cross-source reduction. Source hints distinguish benchmarks/common words from reporting papers; count/population guidance is consistent across translators. Two wrong numerical answers and one partial remain.
 
-### Answer-route distribution by category
+Figure-context scores concern captions/explanations, not general visual comprehension. Current charts score **24/26 (92.3%)** with automatic image-aware grading on both variants. The earlier 23/26 chart result used Codex image review; this is not a controlled before/after chart-reading comparison. The chart set was deliberately curated using earlier outcomes and is not an unseen-paper benchmark.
 
-These counts cover the **439 answer steps**, excluding auxiliary catalog/compiler lookups.
+### Fresh text-only RAG baseline
 
-| Category | N_POST | N_ORDER | P05 | P06 | P05_POST |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Numerical | 25 | 24 | 4 | 0 | 0 |
-| Methods / explanations | 0 | 0 | 160 | 1 | 2 |
-| Figure captions / context | 0 | 0 | 153 | 0 | 0 |
-| Charts | 0 | 0 | 32 | 0 | 0 |
-| Cross-paper | 4 | 3 | 3 | 0 | 0 |
-| Mixed pilot | 6 | 2 | 20 | 0 | 0 |
-| **Total** | **35** | **29** | **372** | **1** | **2** |
+The baseline uses the same corpus and DeepSeek/inference.net, global lexical/vector passage fusion, 20 spans / 28,000 characters and one answer call. It receives no structured cells, visual descriptions, images or database arithmetic. It can calculate from explicitly retrieved text numbers.
 
-### Estimator: current-run prediction error
+The initial paired baseline produced 38 invalid-citation failures. Its outputs were preserved, then **ALL 295 baseline questions** received one fresh pass with citation IDs constrained to the offered source-map keys. This is a formatting constraint, not an extra evidence source or selective retry. The final baseline had no citation-format errors. Engine answers stayed frozen. Both variants use the same question-scoped rubric; the judge can see reference chart images for both, while baseline answering cannot.
 
-All 439 returned answer steps have predictions and observations. Non-chart timings include three concurrent read-only workers, so this table measures loaded/concurrent behavior; it cannot reveal whether unexecuted alternatives were faster. Auxiliary lookups lack separate raw execution timing and are excluded.
+Text RAG remains stronger on methods (**81/90 vs 70/90**) and captions (**76/76 vs 74/76**); the structured engine leads on numerical queries (**57/60 vs 3/60**), charts (**24/26 vs 3/26**) and pilot controls (**20/26 vs 7/26**). Neither system fully answered the five cross-paper questions.
 
-| Category | Timed steps | Median prediction factor | P95 factor | Within 2× |
-| --- | ---: | ---: | ---: | ---: |
-| Numerical | 53 | 1.63× | 4.21× | 35/53 — 66.0% |
-| Methods | 163 | 1.54× | 5.05× | 123/163 — 75.5% |
-| Captions/context | 153 | 1.82× | 4.94× | 92/153 — 60.1% |
-| Charts | 32 | 1.15× | 2.10× | 28/32 — 87.5% |
-| Cross-paper | 10 | 2.30× | 5.15× | 4/10 — 40.0% |
-| Mixed pilot | 28 | 1.38× | 4.03× | 23/28 — 82.1% |
-| **Overall** | **439** | **1.63×** | **4.77×** | **305/439 — 69.5%** |
+The historical 218/257 engine vs 173/257 RAG comparison used earlier settings and remains in the prior report. Use the fresh matched-provider/reference comparison here for current accuracy. The final baseline was a separate batch, so latency is not a controlled paired speed comparison.
 
-### Estimator: isolated alternative-route audit
+### Actual answer routes by category
 
-After inference stopped, four executable questions per category were selected using operation shape and stable hashes, without selecting for answer grades or timing outcomes. The audit includes captured catalog/source-nomination operations as well as answer operations. Each eligible alternative was timed twice in reverse orders, with one second idle outside timers. No training or forced production routing was performed.
+| Category | N_POST | N_ORDER | P05 | P06 | P05_POST | P06_POST |
+| --- | --- | --- | --- | --- | --- | --- |
+| Figure captions / context | 0 | 0 | 150 | 1 | 0 | 0 |
+| Methods / explanations | 0 | 0 | 156 | 1 | 2 | 1 |
+| Cross-paper | 5 | 2 | 3 | 0 | 0 | 0 |
+| Numerical | 32 | 28 | 0 | 0 | 0 | 0 |
+| Mixed pilot | 9 | 2 | 17 | 0 | 1 | 1 |
+| Discovery / linked extension | 0 | 0 | 12 | 0 | 2 | 4 |
+| Charts / visual evidence | 0 | 0 | 31 | 0 | 0 | 0 |
 
-| Category | Audited operations | Exactly fastest | Within 20% of fastest | Median prediction factor |
-| --- | ---: | ---: | ---: | ---: |
-| Numerical | 4 | 3/4 | 3/4 | 1.10× |
-| Methods | 4 | 4/4 | 4/4 | 1.92× |
-| Captions/context | 4 | 4/4 | 4/4 | 1.18× |
-| Charts | 4 | 4/4 | 4/4 | 1.08× |
-| Cross-paper | 4 | 2/4 | 3/4 | 1.36× |
-| Mixed pilot | 4 | 3/4 | 4/4 | 1.16× |
-| **Overall** | **24** | **20/24 — 83.3%** | **22/24 — 91.7%** | **1.16×** |
+### Estimator measurements
 
-Alternative outputs agreed in **24/24 cases**, and 22/24 selected-route predictions were within 2×. The four fastest-route misses chose N_POST where N_ORDER measured faster; their absolute execution differences were roughly 0.4–1.7 ms. This is a small current development audit, not a full-workload held-out guarantee.
+The physical runtime, features and fitted Extra Trees model were unchanged and compatible; no model was trained on these answer outcomes. The table below includes timed auxiliary catalog/compiler work as well as answer operations. Concurrent/cache effects remain, so it differs in scope from the older answer-step-only prediction table. A factor of 1 is perfect.
 
-The larger saved studies use the same compatible physical runtime/model bindings but earlier compiled workloads:
+| Category | Timed DB operations | Median prediction factor | Within 2x |
+| --- | --- | --- | --- |
+| Figure captions / context | 188 | 2.12x | 83/188 (44.1%) |
+| Methods / explanations | 250 | 2.12x | 99/250 (39.6%) |
+| Cross-paper | 24 | 2.11x | 11/24 (45.8%) |
+| Numerical | 72 | 1.66x | 47/72 (65.3%) |
+| Mixed pilot | 52 | 1.87x | 32/52 (61.5%) |
+| Discovery / linked extension | 30 | 1.98x | 16/30 (53.3%) |
+| Charts / visual evidence | 54 | 2.27x | 19/54 (35.2%) |
 
-| Saved study | Operations | Exactly fastest | Within 20% | Median prediction factor |
-| --- | ---: | ---: | ---: | ---: |
-| Warm full workload, includes train/tune | 397 | 384/397 — 96.7% | 391/397 — 98.5% | 1.07× |
-| Warm held-out QA | 57 | 53/57 — 93.0% | 54/57 — 94.7% | 1.09× |
-| Held-out post-idle | 37 | 34/37 — 91.9% | 34/37 — 91.9% | 1.17× |
+The offline showcase audit checked 10 operations, two per selected answer-route type. All equivalent outputs agreed. **6/10 selected routes were fastest; 7/10 were within 20%; median prediction factor 1.17x.** The latter part overlapped baseline startup/context preparation, so these are diagnostic mixed-load timings, not a clean isolated benchmark. No timing retries were used.
 
-The post-idle study had little multi-source coverage and no final-chart stratum. Warm full-workload results are not held-out production accuracy. Timing estimates remain sensitive to CPU/cache/idle state, and planning overhead can exceed execution on tiny requests. [Detailed estimator evidence](docs/results/estimator-refresh-v1.json) · [post-idle study](docs/results/estimator-state-v1.json).
+This audit exposes weaknesses on the newer workload; it does not establish improved fastest-route accuracy. The preserved larger held-out post-idle result remains **34/37 fastest, median prediction factor 1.17x**. Further broad/hybrid calibration is a remaining task. [Audit observations](docs/results/accuracy-routing-audit-v2.json).
 
 ### Latency and model cost
 
-| Category | Median end-to-end seconds | Median returned DB-step total, ms | Known answer-model cost for category, USD |
-| --- | ---: | ---: | ---: |
-| Numerical | 3.22 | 2.9 | 0.1040 |
-| Methods | 3.80 | 12.6 | 0.1601 |
-| Captions/context | 3.69 | 7.5 | 0.1398 |
-| Charts | 6.65 | 11.2 | 0.0367 |
-| Cross-paper | 9.43 | 6.9 | 0.0307 |
-| Mixed pilot | 4.01 | 11.4 | 0.0724 |
+| Category | Engine median seconds | RAG median seconds | Engine answer cost USD | RAG answer cost USD |
+| --- | --- | --- | --- | --- |
+| Figure captions / context | 4.39 | 1.84 | 0.1343 | 0.0600 |
+| Methods / explanations | 4.67 | 1.90 | 0.1601 | 0.0713 |
+| Cross-paper | 10.14 | 1.77 | 0.0275 | 0.0041 |
+| Numerical | 3.32 | 1.44 | 0.1286 | 0.0441 |
+| Mixed pilot | 4.09 | 1.52 | 0.0847 | 0.0179 |
+| Discovery / linked extension | 7.82 | 2.55 | 0.0501 | 0.0087 |
+| Charts / visual evidence | 6.69 | 1.46 | 0.0414 | 0.0180 |
 
-Known answer-call cost was **USD 0.5438 across 1,028 calls**, approximately **USD 0.00192 per question**. Automatic assessment cost another **USD 0.0575**. Totals exclude ingestion, embeddings, question creation, coding-agent work, and interrupted/setup attempts. Chart cost belongs to the reused chart run; no calls in the final-answer subtotal lack reported cost.
-
-Most user-facing time is model interpretation, compilation, chart reading, or synthesis rather than local DB execution. Non-chart latency was measured during a three-worker batch; chart latency was measured serially. These are descriptive measurements, not a controlled single-user speed benchmark.
-
-### Historical text-only RAG comparison
-
-The preserved baseline uses lexical/vector passage fusion over the same corpus, up to 20 spans / 28,000 characters, followed by one DeepSeek answer call. It does not execute structured cell operations or inspect source images. It is not a full-PDF multimodal baseline.
-
-| Category | Historical engine strict success | Historical text-only RAG strict success |
-| --- | ---: | ---: |
-| Numerical | 53/60 — 88.3% | 7/60 — 11.7% |
-| Methods | 72/90 — 80.0% | 84/90 — 93.3% |
-| Captions/context | 72/76 — 94.7% | 75/76 — 98.7% |
-| Cross-paper | 1/5 — 20.0% | 0/5 — 0.0% |
-| Mixed pilot | 20/26 — 76.9% | 7/26 — 26.9% |
-| **Overall** | **218/257 — 84.8%** | **173/257 — 67.3%** |
-
-Historical median latency was **7.47 s engine vs 3.22 s RAG**; known answer-call cost was **USD 0.8216 vs USD 0.0570**, with one missing baseline cost entry. That study used earlier settings/provider and grading. It is not a fresh matched comparison against the current 82.0% collection, and there is no matched text-only baseline for the final 26 curated charts. Historical strict success includes justified expected refusals.
-
-The evidence supports a numerical-query benefit over this passage-only baseline, while plain explanation/caption retrieval was already strong for text RAG. It does not establish universal speed, cost, or answer-quality superiority. [Historical paired results](docs/results/corpus-text-rag-v2.json).
+Across 295: engine median **4.48s**, text RAG **1.65s**; known answer-model costs **USD 0.6268** and **USD 0.2240**, respectively. These exclude judging, ingestion, embeddings, preflight, the preserved initial baseline, and coding-agent work. Most end-to-end time is inference rather than database execution.
 
 ### Evaluation qualifications and remaining limitations
 
-- **Below target:** 82.0% complete answers is below the desired 90%. Cross-paper requests and mixed pilot controls are particularly weak.
-- **Source/compiler errors:** choosing the wrong paper/table, incorrect metric/population interpretation, and independent typed-program disagreement can produce wrong answers or blocks before useful execution.
-- **Incomplete extraction:** unit, ownership, context, and table-coverage uncertainty remain. Verified storage does not certify complete or correct PDF interpretation.
-- **Visual errors:** intended charts can be retrieved correctly while legends, categories, small bars, or axis endpoints are interpreted incorrectly.
-- **Review is fallible:** non-chart labels are automatic development assessments; chart labels are Codex image review, not independent human gold. Runtime semantic review also uses the same model family as synthesis.
-- **Reference issues remain visible:** the reviewer flagged a population inconsistency for `CORPUS-CROSS-3`; its recorded partial grade and assessment are retained rather than silently rewriting the reference.
-- **Limited generalization claims:** question sources are known development papers, several questions are source-specific/formulaic, and chart selection used prior outcomes. Scores are not an unseen-paper benchmark.
-- **Skewed routing:** four physical routes were not chosen in the latest natural-language run. A curated route demonstration is separate from natural workload distribution.
-- **Timing scope:** local cost prediction, fastest-route selection, source relevance, extraction accuracy, and complete-answer correctness measure different things.
-
+- Original-core accuracy is **86.6%**, below the desired 90%; a curated showcase scoring 92% does not change that denominator.
+- Cross-paper execution remains weak: zero of five complete, three partial and two wrong.
+- Source/table/metric interpretation and incomplete ingestion can still produce errors; the numerical values of existing records were not manually patched.
+- Method explanations and some caption queries still lose to text-only retrieval. Runtime semantic checking can reject a useful draft or accept a mistaken interpretation.
+- Automatic judgments and reference-population ambiguities remain; these are development assessments, not independent human gold. The final chart set is curated.
+- The full question mix is still P05-heavy. The showcase intentionally changes intent coverage and is labeled separately.
+- Fresh cost predictions and mixed-load route timings expose estimator limitations; no overall fastest-route improvement is claimed.
 ## Reproduction and verification
 
 ### Read saved results first
 
-[Overall report](docs/overall-results.md), [JSON aggregation](docs/results/overall-results-v1.json), [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json), and [chart assessment](docs/results/curated-chart-v1.json) are the primary current evaluation entry points. The root README summarizes them; older checkpoint documents retain historical claims and scopes.
+[Fresh paired report](docs/results/accuracy-routing-v2.md), [JSON aggregation](docs/results/accuracy-routing-v2.json), [prior report](docs/overall-results.md), [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json), and [chart assessment](docs/results/curated-chart-v1.json) are the primary current evaluation entry points. The root README summarizes them; older checkpoint documents retain historical claims and scopes.
 
 The populated runtime requires the published descriptor/generation, original source bindings, embedding arrays, native indexes/model artifacts, and relevant `data/revamp/` / `artifacts/revamp/` files. A fresh code checkout must restore those or reconstruct the relevant stages. The [replay/rebuild guide](docs/replay-and-rebuild.md) includes historical pilot instructions; use the current active descriptor above when distinguishing them from the 100-paper corpus.
 
@@ -516,15 +498,14 @@ uv run python scripts/overlay_mock_attributes.py --seed 5101 --scales 1000 10000
 
 ### Overall QA and estimator report
 
-The reporting workflow is:
+To aggregate the completed local improvement run without inference:
 
 ```sh
-uv run python scripts/run_overall_qa.py
-uv run python scripts/audit_overall_estimator.py
-uv run python scripts/report_overall_results.py
+uv run python scripts/evaluate_improvements_v2.py report
+uv run python scripts/report_improvements_v2.py
 ```
 
-The first command performs/resumes paid inference for the 257 non-chart questions. The second requires completed QA and runs an offline, stratified physical audit. The third aggregates saved outcomes with the matching-code final chart results. Frozen manifests reject incompatible reuse; changed production/data/models need a new versioned run rather than overwriting the existing one. The chart runner is `scripts/rerun_chart_review.py`.
+Fresh inference entry points are `evaluate_improvements_v2.py run` and `rerun_text_baseline_v3.py`; the offline audit is `audit_improvements_v2.py`. A repeat with changed code/model/schema requires new versioned output paths and frozen manifests. Existing complete runs retain their original code/script bindings; do not overwrite or bypass them. The earlier `run_overall_qa.py` / `audit_overall_estimator.py` / `report_overall_results.py` workflow is the preserved prior snapshot, not the latest paired run.
 
 For code edits, run focused tests relevant to the changed behavior and lint:
 
@@ -560,4 +541,4 @@ The test command is an example for numerical-operator changes; choose the releva
 
 Paths beginning `revamp/` in this table are relative to `src/evidence_planner/`.
 
-Continue with the [overall results](docs/overall-results.md), [implementation status](docs/implementation-status.md), [agent handoff](docs/AGENT_HANDOFF.md), [documentation index](docs/README.md), and [script index](scripts/README.md). The original [revamp plan](docs/revamp-plan.md) explains the staged design; its early pilot counts are historical.
+Continue with the [fresh results](docs/results/accuracy-routing-v2.md) and [prior overall results](docs/overall-results.md), [implementation status](docs/implementation-status.md), [agent handoff](docs/AGENT_HANDOFF.md), [documentation index](docs/README.md), and [script index](scripts/README.md). The original [revamp plan](docs/revamp-plan.md) explains the staged design; its early pilot counts are historical.

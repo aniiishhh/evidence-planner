@@ -1,0 +1,363 @@
+{
+  "policy": "Up to two actual showcase answer-route operations per chosen route, stable hash order, without answer grades or fastest timings. Two measurements per eligible alternative in reversed order; one second idle outside timers. Offline cached vectors. No fitting, forced routing or score retries.",
+  "cases": [
+    {
+      "id": "2510.03285v1:text:0:rephrased:op1",
+      "kind": "figure_context",
+      "status": "ok",
+      "selected": "P05",
+      "fastest": "P05",
+      "predictions_ms": {
+        "P05": 10.593774337852738,
+        "P06": 16.438260626624533
+      },
+      "observations_ms": {
+        "P05": 11.624125065281987,
+        "P06": 19.91247874684632
+      },
+      "samples_ms": {
+        "P05": [
+          13.009500224143267,
+          10.238749906420708
+        ],
+        "P06": [
+          19.519041758030653,
+          20.305915735661983
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.0972600222139612,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "ROUTE-NL-09:op1",
+      "kind": "planner_extension",
+      "status": "ok",
+      "selected": "P06_POST",
+      "fastest": "P05_POST",
+      "predictions_ms": {
+        "P05_POST": 32.3855833092175,
+        "P05_SCAN": 3480.2454016450356,
+        "P06_POST": 28.989292649277424,
+        "P06_SCAN": 2493.989930684137
+      },
+      "observations_ms": {
+        "P05_POST": 22.348812548443675,
+        "P05_SCAN": 2690.6894790008664,
+        "P06_POST": 42.07522957585752,
+        "P06_SCAN": 2662.0456664822996
+      },
+      "samples_ms": {
+        "P05_POST": [
+          32.221667002886534,
+          12.475958094000816
+        ],
+        "P05_SCAN": [
+          2678.9497081190348,
+          2702.429249882698
+        ],
+        "P06_POST": [
+          42.071542236953974,
+          42.078916914761066
+        ],
+        "P06_SCAN": [
+          2664.0562498942018,
+          2660.0350830703974
+        ]
+      },
+      "regret": 1.8826606328481443,
+      "q_error": 1.451405871985161,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "2406.14596v6:numeric:op0",
+      "kind": "numerical",
+      "status": "ok",
+      "selected": "N_POST",
+      "fastest": "N_ORDER",
+      "predictions_ms": {
+        "N_SCAN": 2397.2345905739944,
+        "N_POST": 7.914273404159041,
+        "N_ORDER": 9.322717668361364
+      },
+      "observations_ms": {
+        "N_SCAN": 3236.6629999596626,
+        "N_POST": 8.297665975987911,
+        "N_ORDER": 7.489041890949011
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          3874.7489997185767,
+          2598.5770002007484
+        ],
+        "N_POST": [
+          10.625291150063276,
+          5.970040801912546
+        ],
+        "N_ORDER": [
+          7.79812503606081,
+          7.179958745837212
+        ]
+      },
+      "regret": 1.107974303898096,
+      "q_error": 1.0484431800937524,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "ROUTE-NL-07:op1",
+      "kind": "planner_extension",
+      "status": "ok",
+      "selected": "P05_POST",
+      "fastest": "P05_POST",
+      "predictions_ms": {
+        "P05_POST": 13.9192528233167,
+        "P05_SCAN": 3459.896321858,
+        "P06_POST": 20.11229907764644,
+        "P06_SCAN": 2728.8490721315225
+      },
+      "observations_ms": {
+        "P05_POST": 11.131583014503121,
+        "P05_SCAN": 1947.872791904956,
+        "P06_POST": 26.719332905486226,
+        "P06_SCAN": 3368.7425416428596
+      },
+      "samples_ms": {
+        "P05_POST": [
+          5.253458395600319,
+          17.009707633405924
+        ],
+        "P05_SCAN": [
+          1203.997166827321,
+          2691.748416982591
+        ],
+        "P06_POST": [
+          26.294833049178123,
+          27.14383276179433
+        ],
+        "P06_SCAN": [
+          4046.8158330768347,
+          2690.6692502088845
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.2504288747774308,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "ROUTE-NL-10:op1",
+      "kind": "planner_extension",
+      "status": "ok",
+      "selected": "P06_POST",
+      "fastest": "P05_POST",
+      "predictions_ms": {
+        "P05_POST": 45.60755147368236,
+        "P05_SCAN": 3450.768163768652,
+        "P06_POST": 34.27903316579933,
+        "P06_SCAN": 2603.792768648561
+      },
+      "observations_ms": {
+        "P05_POST": 38.705854676663876,
+        "P05_SCAN": 3280.926125124097,
+        "P06_POST": 693.4481868520379,
+        "P06_SCAN": 1937.1568125206977
+      },
+      "samples_ms": {
+        "P05_POST": [
+          39.96766731142998,
+          37.444042041897774
+        ],
+        "P05_SCAN": [
+          3937.851458322257,
+          2624.000791925937
+        ],
+        "P06_POST": [
+          44.757832773029804,
+          1342.138540931046
+        ],
+        "P06_SCAN": [
+          2645.60225000605,
+          1228.7113750353456
+        ]
+      },
+      "regret": 17.915847425276578,
+      "q_error": 20.229514160974084,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "2509.21072v1:numeric:rephrased:op0",
+      "kind": "numerical",
+      "status": "ok",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "predictions_ms": {
+        "N_SCAN": 2420.1522189372763,
+        "N_POST": 15.200050266184912,
+        "N_ORDER": 8.852615560401059
+      },
+      "observations_ms": {
+        "N_SCAN": 2533.7377288378775,
+        "N_POST": 15.193082857877016,
+        "N_ORDER": 9.323583450168371
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2548.4266658313572,
+          2519.048791844398
+        ],
+        "N_POST": [
+          16.220082994550467,
+          14.166082721203566
+        ],
+        "N_ORDER": [
+          9.40120778977871,
+          9.245959110558033
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.0532009874995605,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "RDEV-004:op1",
+      "kind": "pilot_control",
+      "status": "ok",
+      "selected": "N_POST",
+      "fastest": "N_ORDER",
+      "predictions_ms": {
+        "N_SCAN": 2319.146824336444,
+        "N_POST": 5.480487379629677,
+        "N_ORDER": 7.057316553589505
+      },
+      "observations_ms": {
+        "N_SCAN": 2521.4563955087215,
+        "N_POST": 6.53164554387331,
+        "N_ORDER": 5.1534585654735565
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          1191.9877077452838,
+          3850.925083272159
+        ],
+        "N_POST": [
+          8.176833391189575,
+          4.886457696557045
+        ],
+        "N_ORDER": [
+          7.300625089555979,
+          3.0062920413911343
+        ]
+      },
+      "regret": 1.2674295254129224,
+      "q_error": 1.1918001249579853,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "2610.20107v1:text:1:op0",
+      "kind": "method",
+      "status": "ok",
+      "selected": "P05",
+      "fastest": "P05",
+      "predictions_ms": {
+        "P05": 13.352834683788974,
+        "P06": 19.73573618106716
+      },
+      "observations_ms": {
+        "P05": 11.669395957142115,
+        "P06": 20.47577081248164
+      },
+      "samples_ms": {
+        "P05": [
+          12.527958024293184,
+          10.810833889991045
+        ],
+        "P06": [
+          19.59275035187602,
+          21.358791273087263
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.1442609996978061,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "ROUTE-NL-08:op1",
+      "kind": "planner_extension",
+      "status": "ok",
+      "selected": "P05_POST",
+      "fastest": "P05_POST",
+      "predictions_ms": {
+        "P05_POST": 17.39073572999691,
+        "P05_SCAN": 3585.016092991066,
+        "P06_POST": 19.170184295595167,
+        "P06_SCAN": 2612.9110107834254
+      },
+      "observations_ms": {
+        "P05_POST": 25.58220853097737,
+        "P05_SCAN": 2047.6944379042834,
+        "P06_POST": 34.936374984681606,
+        "P06_SCAN": 2633.1498126965016
+      },
+      "samples_ms": {
+        "P05_POST": [
+          29.069167096167803,
+          22.095249965786934
+        ],
+        "P05_SCAN": [
+          2884.2628337442875,
+          1211.1260420642793
+        ],
+        "P06_POST": [
+          34.29983323439956,
+          35.572916734963655
+        ],
+        "P06_SCAN": [
+          2618.817583657801,
+          2647.482041735202
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.4710250864689505,
+      "equivalent_outputs": true
+    },
+    {
+      "id": "2608.15491v1:numeric:rephrased:op0",
+      "kind": "numerical",
+      "status": "ok",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "predictions_ms": {
+        "N_SCAN": 2539.555257684575,
+        "N_POST": 6.163903387484755,
+        "N_ORDER": 5.441587449958836
+      },
+      "observations_ms": {
+        "N_SCAN": 2578.221603995189,
+        "N_POST": 5.1829584408551455,
+        "N_ORDER": 4.7893954906612635
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2573.004374746233,
+          2583.438833244145
+        ],
+        "N_POST": [
+          6.3788751140236855,
+          3.9870417676866055
+        ],
+        "N_ORDER": [
+          4.9679577350616455,
+          4.610833246260881
+        ]
+      },
+      "regret": 1.0,
+      "q_error": 1.1361741707422714,
+      "equivalent_outputs": true
+    }
+  ],
+  "operations": 10,
+  "exact_fastest": 6,
+  "within_20_percent": 7,
+  "median_prediction_factor": 1.1680305623278957,
+  "errors": 0,
+  "timing_qualification": "Latter audit operations overlapped citation-constrained baseline startup/context preparation. Mixed background load; not a clean isolated timing benchmark. All observations retained, without score-based timing retries."
+}

@@ -14,6 +14,7 @@ A script not imported by the server can still be necessary for reproducibility. 
 
 | Entry point | Purpose |
 | --- | --- |
+| `evaluate_improvements_v2.py`, `rerun_text_baseline_v3.py`, `audit_improvements_v2.py`, `report_improvements_v2.py` | Latest frozen paired QA and citation-constrained passage-only baseline, intent-curated NL showcase, physical audit, and [report](../docs/results/accuracy-routing-v2.md). Read saved results by default; fresh runs require versioned outputs and can incur inference costs. |
 | `run_overall_qa.py` → `audit_overall_estimator.py` → `report_overall_results.py` | Versioned 257-question refresh, offline 24-operation route audit, then aggregation with the final 26 chart results into [overall results](../docs/overall-results.md). Read saved results by default; the first command makes paid inference calls. |
 | `validate_revamp_design.py` | Check isolated M2 schemas, source-bound examples, 26 development drafts and input/scoring separation; no ingestion or runtime publication. Explicit `--write-schemas`/`--write-manifest` freeze intentional design snapshots. |
 | `audit_revamp_dependencies.py` | Rebuild M2a static import/caller, descriptor/UI and frozen-cost binding inventory; no runtime module imports, inference or deletion. |
