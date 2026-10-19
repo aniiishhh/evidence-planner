@@ -8,7 +8,7 @@ The [original proposal](Proposal/Completeness_Aware_Query_Processingfor_Research
 
 ## Current snapshot
 
-Latest consolidated results: **October 19, 2026**, [fresh paired report](docs/results/accuracy-routing-v2.md) · [machine-readable results](docs/results/accuracy-routing-v2.json) · [prior snapshot](docs/overall-results.md).
+Results recorded **October 19, 2026**: [full evaluation report](docs/results/accuracy-routing-v2.md) · [machine-readable results](docs/results/accuracy-routing-v2.json). All scores below describe this run.
 
 | Item | Current state |
 | --- | --- |
@@ -16,8 +16,10 @@ Latest consolidated results: **October 19, 2026**, [fresh paired report](docs/re
 | Real FAISS index | 22,621 genuine 2,560-dimensional embeddings |
 | Numerical evidence | 28,001 measurement candidates; 7,852 executable numeric index entries across 1,191 groups |
 | Mock datasets | Separate 1K, 10K, 25K, and 50K measurement generations |
-| Active QA collection | Original 283 retained, plus 12 discovery/linked-evidence questions; 50-question intent-curated showcase |
-| Complete-answer accuracy | **245/283 = 86.6%** on the original set; numerical **57/60 = 95%**; curated showcase **46/50 = 92%** |
+| Active QA collection | 295 questions: 283 core + 12 discovery/linked-evidence; a 50-question curated subset for demonstrations |
+| Complete-answer accuracy | **255/295 = 86.4%** overall vs **178/295 = 60.3%** text-only RAG; numerical **57/60 = 95%** |
+| Curated demonstration | **46/50 = 92%** complete; a subset of the full collection |
+| Full-dataset estimator | 670 timed DB operations; median prediction mismatch **2.07×**; **45.8%** within 2× of actual time |
 | Latest physical-route audit | 10 equivalent-output checks passed; 6/10 fastest and 7/10 within 20%, under mixed background load; estimator remains a limitation |
 | Query-time model | DeepSeek through OpenRouter, pinned to inference.net |
 | Status | Ingestion, storage, querying, planner, and dashboard are implemented; answer accuracy remains below the desired 90% |
@@ -64,38 +66,31 @@ uv run evidence serve --port 8766 --descriptor data/revamp/mock-attributes-5101/
 
 Fresh model calls require private `.env` values named in [.env.example](.env.example): `VOYAGER_API_KEY`, `VOYAGER_BASE_URL`, and `OPENROUTER_API_KEY`. Credentials stay on the server. Content caches can replay earlier calls, so repeating a query is not necessarily a fresh inference measurement.
 
-The old engine remains available through legacy commands; its P01–P12 experiments and datasets are historical. They are not extra routes in the active planner described here.
-
 ## Architecture
 
 Ingestion runs ahead of querying. It produces immutable source-linked evidence and search representations. The query service opens a verified generation, builds/loads native access structures and statistics, and uses the same resources for the CLI and dashboard.
 
 ```mermaid
 flowchart TB
-    subgraph Offline[Offline ingestion and publication]
-        PDF["Pinned research PDFs"] --> Layout["Docling layout and table detection"]
-        Layout --> Source["Original words, text spans, regions and crops"]
-        Source --> Interpret["Table and figure interpretation"]
-        Interpret --> Validate["Source grounding, units, ownership and validation"]
-        Validate --> Records["Canonical evidence records"]
-        Records --> Reps["Typed search representations and embeddings"]
+    subgraph Ingestion["1. Ingest papers"]
+        direction LR
+        PDF["Research PDFs"] --> Parse["Parse + interpret<br/>Docling, Qwen, Gemma"]
+        Parse --> Publish["Validate + publish"]
     end
-    Records --> Rocks["RocksDB: evidence, links and indexes"]
-    Reps --> Faiss["FAISS: exact semantic vector search"]
-    Source --> Files["Local PDFs, layouts and image crops"]
-    subgraph Online[Online query service]
-        User["Natural-language question"] --> Catalog["Bounded catalog retrieval and source selection"]
-        Catalog --> Program["Typed logical operations"]
-        Program --> Optimizer["Eligibility checks and cost estimator"]
-        Optimizer --> Execute["Selected physical routes"]
-        Execute --> Packet["Source-bound evidence and exact results"]
-        Packet --> Answer["Numeric rendering or model synthesis and checks"]
-        Answer --> UI["Answer, citations and planner trace"]
+    subgraph Storage["2. Store evidence"]
+        direction LR
+        Rocks["RocksDB<br/>Facts, text, links + indexes"]
+        Faiss["FAISS<br/>Semantic vectors"]
+        Files["Source files<br/>PDFs + image crops"]
+        Rocks ~~~ Faiss ~~~ Files
     end
-    Catalog <--> Faiss
-    Execute <--> Rocks
-    Execute <--> Faiss
-    Files --> Packet
+    subgraph Online["3. Answer questions"]
+        direction LR
+        Question["Natural-language question"] --> Engine["Cost-based query engine"]
+        Engine --> Answer["Answer + citations<br/>Planner trace"]
+    end
+    Ingestion --> Storage
+    Storage --> Online
 ```
 
 **RocksDB is the evidence store and numerical access layer. FAISS is the semantic access layer.** SQLite is used only as an independent mock-test oracle, not as a production query backend.
@@ -196,28 +191,24 @@ Canonical records use an envelope containing `id`, `kind`, `paper_id`, `parent_i
 
 Images are local files referenced by source records; their pixels are not stored as ordinary text embeddings. A vector can represent a table row or chart description, but exact table numbers and full metadata remain available in RocksDB. The index does not require one vector per scalar measurement.
 
-The current FAISS routes use exact vector search. Historical ANN/reuse experiments are preserved separately. Exact vector ranking means exact nearest neighbors for the chosen embeddings and scope, not guaranteed scientific relevance.
+The FAISS routes use exact vector search: exact nearest neighbors for the chosen embeddings and scope, not guaranteed scientific relevance.
 
 Publication checks record links, file hashes, vector mappings, and embedding compatibility. A generation's ready marker and descriptor prevent opening a half-published store. Query embeddings must match the published document embedding contract and a repeated numerical compatibility anchor. Changing schemas or embedding models requires a compatible new generation, not mixing old and new vectors.
 
 ## Query execution
 
 ```mermaid
-flowchart TD
-    Q["Natural-language question"] --> C["Retrieve bounded catalog candidates"]
-    C --> S["Resolve papers, regions, intent and source population"]
-    S --> L["Compile typed numerical or retrieval operations"]
-    L --> M["Split bounded multi-paper requests if needed"]
-    M --> E["Check route eligibility and predict local cost"]
-    E --> P["Execute cheapest eligible physical route per operation"]
-    P --> R["Materialize values, source spans and links"]
-    R --> V{"Needs chart pixels?"}
-    V -->|Yes| I["Read relevant source crops with DeepSeek"]
-    V -->|No| A["Render exact numerical result or synthesize prose"]
-    I --> A
-    A --> G["Citation, numeric, scope and semantic checks"]
-    G --> O["Answer or qualified rejection, with evidence and timings"]
+flowchart LR
+    Q["Ask a question"] --> Find["Find sources"]
+    Find --> Compile["Compile<br/>operations"]
+    Compile --> Plan["Estimate +<br/>choose route"]
+    Plan --> Run["Execute<br/>in DB"]
+    Run --> Answer["Check +<br/>answer"]
 ```
+
+**Find:** retrieve catalog entries and source context. **Compile:** turn the request into typed operations. **Plan:** compare eligible routes by estimated DB time. **Execute:** retrieve evidence or calculate exact results. **Answer:** read source images when needed, then return a checked answer, citations, and timings.
+
+One question can produce several operations; the planner chooses a route for each. The stages below explain the details.
 
 ### 1. Retrieve a catalog, then interpret the question
 
@@ -271,7 +262,7 @@ This capability is implemented but weak in the current end-to-end QA: **0/5 cros
 
 Nine physical candidates cover numerical (three), semantic (two), and semantic-plus-measurement-join (four) families. Only eligible alternatives for the same logical operation compete. No route quotas or random rotation are applied.
 
-Latest expanded run: **460 returned answer steps plus 211 auxiliary catalog/compiler invocations = 671 DB dispatches** across 295 questions. Counts are operations, not questions. The original 283-question set is preserved separately.
+Across 295 questions: **460 returned answer steps plus 211 auxiliary catalog/compiler invocations = 671 DB dispatches**. Counts are operations, not questions.
 
 | Route | Method | Answer steps | Auxiliary | All dispatches |
 | --- | --- | --- | --- | --- |
@@ -287,7 +278,7 @@ Latest expanded run: **460 returned answer steps plus 211 auxiliary catalog/comp
 
 Six answer routes were selected. The scan alternatives remain useful correctness/reference implementations but were not cheapest here. `N_ORDER` supports eligible numeric columns and operations beyond extrema. All paths preserve the same stored-evidence/result contract; choosing a path does not establish that the LLM chose the right scientific source.
 
-**The full workload remains skewed:** P05 is 80.8% of original-core answer steps (previously 84.7%) and 80.2% across all 295 questions. Most questions are still scoped explanations/captions.
+**The full workload is skewed:** P05 accounts for **369/460 answer steps (80.2%)**. Most questions are scoped explanations/captions. This run does not establish whether every P05 choice was fastest; that requires timing the alternatives.
 
 For demonstration, the [50-question natural-language showcase](data/revamp/corpus-v1/qa/planner-showcase-v2.json) was selected by intent strata and stable ID hash before outcomes. It includes numerical, method, caption, chart, discovery and linked-evidence requests. It runs through the ordinary compiler and optimizer.
 
@@ -302,7 +293,8 @@ For demonstration, the [50-question natural-language showcase](data/revamp/corpu
 
 The showcase has **five answer-route types** and six types including catalog work. P05 accounts for **41/66 answer steps (62.1%)**, or **51/93 total dispatches (54.8%)**. Its answer accuracy is **46/50 (92%)**. This is deliberate workload curation, not a claim of representative traffic or improved balance on the unchanged full set.
 
-The earlier [30-probe physical demonstration](docs/results/planner-demonstration-v1.json) remains historical; it used precompiled queries. The new showcase uses real natural-language requests. See the [fresh full question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger) for actual route/question assignments.
+See the [full question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger) for actual route/question assignments.
+
 ## Cost estimator
 
 The deployed estimator is an **Extra Trees regressor on log local latency**, with route-specific post-idle calibration. Its features include route/operation identity, selected sources and rows, eligible vector counts/dimensions, filters, requested hits, metadata work, join fan-out, source bytes, and result materialization.
@@ -373,11 +365,11 @@ These are **not 50,000 natural-language questions**. The attribute study recorde
 
 ## Results
 
-The [fresh paired report](docs/results/accuracy-routing-v2.md) and [JSON](docs/results/accuracy-routing-v2.json) contain every question, grade, route and failure. The [previous 283-question report](docs/overall-results.md) is preserved. No paper ingestion or physical operator code was changed in this improvement cycle.
+The [evaluation report](docs/results/accuracy-routing-v2.md) and [JSON](docs/results/accuracy-routing-v2.json) contain every question, grade, route, and failure for the 295-question run.
 
 ### Answer quality by category
 
-The original 283 questions were rerun freshly. The 12 new discovery/linked prompts are reported separately. All chart questions and failures remain; there was no removal based on the new results.
+The collection includes 283 core questions and 12 discovery/linked-evidence questions. The 50-question showcase is a subset, not an additional test set. Every question in this run, including failures, is included in the scores.
 
 | Category | Questions | Engine complete | Partial | Wrong | Unanswered | Engine strict success | Fresh text RAG strict success |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -391,26 +383,26 @@ The original 283 questions were rerun freshly. The 12 new discovery/linked promp
 
 | Collection | Engine strict success | Text RAG strict success |
 | --- | --- | --- |
-| Original 283 | 245/283 (86.6%) | 170/283 (60.1%) |
-| 12 new prompts | 10/12 (83.3%) | 8/12 (66.7%) |
+| Core 283 | 245/283 (86.6%) | 170/283 (60.1%) |
+| Discovery / linked 12 | 10/12 (83.3%) | 8/12 (66.7%) |
 | Curated 50 | 46/50 (92.0%) | 20/50 (40.0%) |
 | All 295 | 255/295 (86.4%) | 178/295 (60.3%) |
 
-Original core engine outcomes: **245 complete, 11 partial, 9 wrong, 18 unanswered**. Expanded engine outcomes: **255 complete, 11 partial, 10 wrong, 19 unanswered**. Expanded text-RAG outcomes: **177 complete, one correct expected refusal, 14 partial, 9 wrong, 94 unanswered**. Partial answers are not strict successes; unanswered includes rejected output and compiler/runtime blocks.
+Core engine outcomes: **245 complete, 11 partial, 9 wrong, 18 unanswered**. Expanded engine outcomes: **255 complete, 11 partial, 10 wrong, 19 unanswered**. Expanded text-RAG outcomes: **177 complete, one correct expected refusal, 14 partial, 9 wrong, 94 unanswered**. Partial answers are not strict successes; unanswered includes rejected output and compiler/runtime blocks.
 
-**Numerical accuracy rose from 47/60 (78.3%) in the prior snapshot to 57/60 (95%)**, exceeding the historical 53/60. Typed schemas now prevent row subsets being mislabeled as complete continuation unions and single-source arithmetic being mislabeled as cross-source reduction. Source hints distinguish benchmarks/common words from reporting papers; count/population guidance is consistent across translators. Two wrong numerical answers and one partial remain.
+**Numerical accuracy is 57/60 (95%)**, with one partial and two wrong answers. Typed schemas distinguish row subsets from complete source populations and single-source arithmetic from cross-source reductions. Source hints distinguish benchmarks/common words from reporting papers; count/population guidance is consistent across translators.
 
-Figure-context scores concern captions/explanations, not general visual comprehension. Current charts score **24/26 (92.3%)** with automatic image-aware grading on both variants. The earlier 23/26 chart result used Codex image review; this is not a controlled before/after chart-reading comparison. The chart set was deliberately curated using earlier outcomes and is not an unseen-paper benchmark.
+Figure-context scores concern captions/explanations, not general visual comprehension. Charts score **24/26 (92.3%)** with automatic image-aware grading on both variants. The chart set was deliberately curated using development outcomes and is not an unseen-paper benchmark.
 
 ### Fresh text-only RAG baseline
 
 The baseline uses the same corpus and DeepSeek/inference.net, global lexical/vector passage fusion, 20 spans / 28,000 characters and one answer call. It receives no structured cells, visual descriptions, images or database arithmetic. It can calculate from explicitly retrieved text numbers.
 
-The initial paired baseline produced 38 invalid-citation failures. Its outputs were preserved, then **ALL 295 baseline questions** received one fresh pass with citation IDs constrained to the offered source-map keys. This is a formatting constraint, not an extra evidence source or selective retry. The final baseline had no citation-format errors. Engine answers stayed frozen. Both variants use the same question-scoped rubric; the judge can see reference chart images for both, while baseline answering cannot.
+All 295 baseline questions use citation IDs constrained to the offered source-map keys; this run had **zero citation-format errors**. Both variants use the same question-scoped rubric. The judge can see reference chart images for both, while baseline answering cannot.
 
 Text RAG remains stronger on methods (**81/90 vs 70/90**) and captions (**76/76 vs 74/76**); the structured engine leads on numerical queries (**57/60 vs 3/60**), charts (**24/26 vs 3/26**) and pilot controls (**20/26 vs 7/26**). Neither system fully answered the five cross-paper questions.
 
-The historical 218/257 engine vs 173/257 RAG comparison used earlier settings and remains in the prior report. Use the fresh matched-provider/reference comparison here for current accuracy. The final baseline was a separate batch, so latency is not a controlled paired speed comparison.
+The engine and baseline use the same provider and scoring references. The baseline ran in a separate batch, so latency is not a controlled paired speed comparison.
 
 ### Actual answer routes by category
 
@@ -426,7 +418,19 @@ The historical 218/257 engine vs 173/257 RAG comparison used earlier settings an
 
 ### Estimator measurements
 
-The physical runtime, features and fitted Extra Trees model were unchanged and compatible; no model was trained on these answer outcomes. The table below includes timed auxiliary catalog/compiler work as well as answer operations. Concurrent/cache effects remain, so it differs in scope from the older answer-step-only prediction table. A factor of 1 is perfect.
+**Full-dataset time prediction remains weak.** These measurements include auxiliary catalog/compiler retrieval and answer operations. The estimator was not trained on these QA outcomes.
+
+| Collection | Questions with timed DB work | Timed operations | Median prediction factor | Within 2× of actual | Median absolute error |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All 295 | 294 | 670 | **2.07×** | **307/670 (45.8%)** | **7.40 ms** |
+| Core 283 | 282 | 640 | 2.08× | 291/640 (45.5%) | 7.28 ms |
+| Curated 50 subset | 49 | 93 | 1.93× | 50/93 (53.8%) | 6.91 ms |
+
+A factor of **1× is perfect**; 2.07× means a typical multiplicative mismatch of roughly twofold. It does not mean a two-second error. One of 671 dispatches failed before recording successful execution timing. Timed work can precede a later compiler failure, so these counts do not imply that every question completed.
+
+The run used four concurrent API workers; CPU load and cache state affect timings. These are predictions for the **chosen DB routes**, not total question latency. They do **not** measure whether the chosen route was the fastest alternative.
+
+By question category:
 
 | Category | Timed DB operations | Median prediction factor | Within 2x |
 | --- | --- | --- | --- |
@@ -440,7 +444,7 @@ The physical runtime, features and fitted Extra Trees model were unchanged and c
 
 The offline showcase audit checked 10 operations, two per selected answer-route type. All equivalent outputs agreed. **6/10 selected routes were fastest; 7/10 were within 20%; median prediction factor 1.17x.** The latter part overlapped baseline startup/context preparation, so these are diagnostic mixed-load timings, not a clean isolated benchmark. No timing retries were used.
 
-This audit exposes weaknesses on the newer workload; it does not establish improved fastest-route accuracy. The preserved larger held-out post-idle result remains **34/37 fastest, median prediction factor 1.17x**. Further broad/hybrid calibration is a remaining task. [Audit observations](docs/results/accuracy-routing-audit-v2.json).
+**Fastest-route accuracy across all 295 questions is unknown** because the full run did not time every eligible alternative. The 6/10 audit result is only a small diagnostic sample, not a full-dataset score. Broader alternative-route measurements and calibration remain necessary. [Audit observations](docs/results/accuracy-routing-audit-v2.json).
 
 ### Latency and model cost
 
@@ -454,24 +458,25 @@ This audit exposes weaknesses on the newer workload; it does not establish impro
 | Discovery / linked extension | 7.82 | 2.55 | 0.0501 | 0.0087 |
 | Charts / visual evidence | 6.69 | 1.46 | 0.0414 | 0.0180 |
 
-Across 295: engine median **4.48s**, text RAG **1.65s**; known answer-model costs **USD 0.6268** and **USD 0.2240**, respectively. These exclude judging, ingestion, embeddings, preflight, the preserved initial baseline, and coding-agent work. Most end-to-end time is inference rather than database execution.
+Across 295: engine median **4.48s**, text RAG **1.65s**; known answer-model costs **USD 0.6268** and **USD 0.2240**, respectively. These cover the reported answering runs only and exclude judging, ingestion, embeddings, preflight, other runs, and coding-agent work. Most end-to-end time is inference rather than database execution.
 
 ### Evaluation qualifications and remaining limitations
 
-- Original-core accuracy is **86.6%**, below the desired 90%; a curated showcase scoring 92% does not change that denominator.
+- Overall accuracy is **86.4% (255/295)**, below the desired 90%; a curated showcase scoring 92% does not change that denominator.
 - Cross-paper execution remains weak: zero of five complete, three partial and two wrong.
 - Source/table/metric interpretation and incomplete ingestion can still produce errors; the numerical values of existing records were not manually patched.
 - Method explanations and some caption queries still lose to text-only retrieval. Runtime semantic checking can reject a useful draft or accept a mistaken interpretation.
 - Automatic judgments and reference-population ambiguities remain; these are development assessments, not independent human gold. The final chart set is curated.
 - The full question mix is still P05-heavy. The showcase intentionally changes intent coverage and is labeled separately.
-- Fresh cost predictions and mixed-load route timings expose estimator limitations; no overall fastest-route improvement is claimed.
+- Timing predictions have a median **2.07×** mismatch; full-dataset fastest-route accuracy is unmeasured.
+
 ## Reproduction and verification
 
 ### Read saved results first
 
-[Fresh paired report](docs/results/accuracy-routing-v2.md), [JSON aggregation](docs/results/accuracy-routing-v2.json), [prior report](docs/overall-results.md), [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json), and [chart assessment](docs/results/curated-chart-v1.json) are the primary current evaluation entry points. The root README summarizes them; older checkpoint documents retain historical claims and scopes.
+[Evaluation report](docs/results/accuracy-routing-v2.md), [JSON aggregation](docs/results/accuracy-routing-v2.json), [question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger), and [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json) are the evaluation entry points for this README.
 
-The populated runtime requires the published descriptor/generation, original source bindings, embedding arrays, native indexes/model artifacts, and relevant `data/revamp/` / `artifacts/revamp/` files. A fresh code checkout must restore those or reconstruct the relevant stages. The [replay/rebuild guide](docs/replay-and-rebuild.md) includes historical pilot instructions; use the current active descriptor above when distinguishing them from the 100-paper corpus.
+The populated runtime requires the published descriptor/generation, original source bindings, embedding arrays, native indexes/model artifacts, and relevant `data/revamp/` / `artifacts/revamp/` files. A fresh code checkout must restore those or reconstruct the relevant stages. Use the active descriptor above for the 100-paper corpus; the [corpus rollout guide](docs/corpus-rollout.md) documents publication prerequisites.
 
 ### Ingestion entry points
 
@@ -505,7 +510,7 @@ uv run python scripts/evaluate_improvements_v2.py report
 uv run python scripts/report_improvements_v2.py
 ```
 
-Fresh inference entry points are `evaluate_improvements_v2.py run` and `rerun_text_baseline_v3.py`; the offline audit is `audit_improvements_v2.py`. A repeat with changed code/model/schema requires new versioned output paths and frozen manifests. Existing complete runs retain their original code/script bindings; do not overwrite or bypass them. The earlier `run_overall_qa.py` / `audit_overall_estimator.py` / `report_overall_results.py` workflow is the preserved prior snapshot, not the latest paired run.
+Fresh inference entry points are `evaluate_improvements_v2.py run` and `rerun_text_baseline_v3.py`; the offline audit is `audit_improvements_v2.py`. A repeat with changed code/model/schema requires new versioned output paths and frozen manifests. Existing complete runs retain their original code/script bindings; do not overwrite or bypass them.
 
 For code edits, run focused tests relevant to the changed behavior and lint:
 
@@ -541,4 +546,4 @@ The test command is an example for numerical-operator changes; choose the releva
 
 Paths beginning `revamp/` in this table are relative to `src/evidence_planner/`.
 
-Continue with the [fresh results](docs/results/accuracy-routing-v2.md) and [prior overall results](docs/overall-results.md), [implementation status](docs/implementation-status.md), [agent handoff](docs/AGENT_HANDOFF.md), [documentation index](docs/README.md), and [script index](scripts/README.md). The original [revamp plan](docs/revamp-plan.md) explains the staged design; its early pilot counts are historical.
+For details, see the [evaluation report](docs/results/accuracy-routing-v2.md), [documentation index](docs/README.md), and [script index](scripts/README.md).
