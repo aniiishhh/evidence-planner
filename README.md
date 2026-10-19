@@ -17,6 +17,7 @@ New schema-aligned mocks are published at 1K/10K/25K/50K measurements; 50K has 2
 | Continue as another agent | [Project handoff](docs/AGENT_HANDOFF.md) |
 | Understand current capabilities | [Implementation status](docs/implementation-status.md) |
 | Read results and limitations | [Final report](docs/final-report.md) |
+| Run the final 26 chart questions | [Final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json) · [Recorded results](docs/results/curated-chart-v1.txt); run `uv run python scripts/rerun_chart_review.py` |
 | Present the project | [Five-minute demo](docs/demo.md) |
 | Restore data, replay or rebuild | [Replay/rebuild guide](docs/replay-and-rebuild.md) |
 | Find a document or script | [Documentation](docs/README.md) · [Scripts](scripts/README.md) |

@@ -10,8 +10,8 @@ from evidence_planner.revamp.grounded_runtime import EvidenceAPI
 from evidence_planner.revamp.source_adapter import digest, read, sha
 from evidence_planner.text_indexing import atomic_json
 
-OUT = Path('artifacts/revamp/chart-codex-review-v1')
-QA = Path('data/revamp/corpus-v1/qa/visual-chart-v2.json')
+OUT = Path('artifacts/revamp/chart-demo-review-v1')
+QA = Path('data/revamp/corpus-v1/qa/chart-demo-v1.json')
 DESCRIPTOR = Path('data/revamp/corpus-v1/searchable.json')
 
 

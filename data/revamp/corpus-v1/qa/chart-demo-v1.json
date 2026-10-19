@@ -1,15 +1,11 @@
 {
   "protocol": "chart-demo-v1",
   "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
-  "selection": "Post-evaluation, explicitly cherry-picked demo list: only the 23 fully correct cases in curated-chart-v1. This is not a new test or a 100% accuracy estimate; future fresh generations can still fail.",
+  "selection": "User-designated final chart question set: all 26 curated-chart-v1 questions, including the one partial and two incorrect cases from the recorded evaluation. Replaces the earlier 23-success-only demo selection and the previous active chart set. Historical workloads and scores remain preserved.",
   "candidate_workload_path": "data/revamp/corpus-v1/qa/curated-chart-v1.json",
   "candidate_workload_sha256": "9b95f0b539116bfbdb542d2118cfb1bbb6b213ff270626caadd8dd4e6b23a06e",
   "candidate_results_path": "docs/results/curated-chart-v1.json",
-  "excluded_candidate_ids": [
-    "VIS-006",
-    "CUR-003",
-    "CUR-006"
-  ],
+  "excluded_candidate_ids": [],
   "questions": [
     {
       "id": "VIS-002",
@@ -135,6 +131,49 @@
         "id": "VIS-004"
       },
       "previous_question": "Comparing the WebArena and WebVoyager panels, which attribute has the largest positive score in each panel, and how do the two largest positive bars compare in height across the two panels?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-006",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+      "reference": {
+        "usable": true,
+        "answer": "WebDreamer's token usage is concentrated in a tall peak near the low end (around 0\u20131000 tokens, reaching ~150 count) and its distribution extends far to the right, with a long tail out to roughly 9000 tokens. The branching variant is concentrated even more sharply at very low token counts (a narrow spike near ~0\u2013500 tokens, peaking around 100 count) and its distribution is much shorter, ending near ~1000\u20131500 tokens with essentially no long tail.",
+        "required_facts": [
+          "WebDreamer has a tall peak at low token counts (~0\u20131000, count ~150)",
+          "WebDreamer's distribution extends far right, to roughly 9000 tokens",
+          "Branching is concentrated in a narrow spike at very low token counts (~0\u2013500, count ~100)",
+          "Branching's distribution ends near ~1000\u20131500 tokens with no long tail"
+        ],
+        "visual_basis": "Histogram bars and KDE curves: blue (webdreamer) vs orange (branching); x-axis token number, y-axis count.",
+        "rejection_reason": "",
+        "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+        "category": "category_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The reference answer matches the histogram: the blue webdreamer distribution has its tallest bar near 0\u20131000 tokens (count ~155) and a long right tail extending to about 9000 tokens, while the orange branching distribution is a narrow spike near 0\u2013500 tokens (count ~100) that ends around 1000\u20131500 tokens with no long tail. The caption's claim about fewer reasoning tokens is consistent with the plot.",
+        "independently_read_answer": "WebDreamer (blue) peaks sharply at low token counts (~0\u20131000, count ~155) and has a long right tail reaching ~9000 tokens. The branching variant (orange) is an even narrower spike at very low token counts (~0\u2013500, count ~100) and its distribution ends near ~1000\u20131500 tokens with no long tail."
+      },
+      "source": {
+        "region_id": "region:2505.20013v2-picture-4",
+        "paper_id": "2505.20013v2",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "caption": "Figure 4: Distribution of generated token number per query for WebDreamer (branching) and WEBCOT. A significantly smaller number of reasoning tokens is required for our method.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2505.20013v2/6a26d7232d659196/revamp-corpus-v1/5810fffaac58c02a21647cd2.png",
+        "crop_sha256": "a2a6a6ee5d4a9255e01b438db563858889db277f9da6939bb866dd04db66693f",
+        "id": "VIS-006"
+      },
+      "previous_question": "In the WebCoT paper's token-count distribution, how do the two series differ in where their counts are concentrated and in how far their distributions extend along the token axis? Describe the visible shapes and supporting marks.",
       "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
       "selection": "retained from original development set; previous success or diagnosed validation failure"
     },
@@ -657,6 +696,30 @@
       "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
     },
     {
+      "id": "CUR-003",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis, which real-world website category has the largest HTML input and which has the smallest?",
+      "reference": {
+        "answer": "Real Estate has the largest HTML token count; Q&A Community has the smallest among the real-world categories. MiniWoB is the simulator, not a real-world category.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2307.12856v4-picture-1",
+        "paper_id": "2307.12856v4",
+        "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+        "caption": "Figure 2: Statistics of HTML tokens among real websites. Compared to simulator (about 0.5K tokens on average), HTML tokens of real websites are much longer (from 7K to 14K), which takes up the context length of large language models. As preprocessing, we remove the irrelevant tags (e.g. <script>, <meta>) and keep necessary attributes (e.g. id, type, value).",
+        "crop_path": "data/extracted/2307.12856v4/441173daa6038b0d/revamp-corpus-v1/6966eb37af2dda02626ecbf1.png",
+        "crop_sha256": "acc4448d193beb705e3b12eea05ad300fd0a6ebd24073df72ce264b8521e1d89",
+        "id": "CUR-003",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
       "id": "CUR-004",
       "kind": "visual_chart",
       "subcategory": "category_comparison",
@@ -697,6 +760,30 @@
         "crop_path": "data/extracted/2602.15384v1/2ed2e5548b8c8ff1/revamp-corpus-v1/f6657e71d2396e9fcd15f6c3.png",
         "crop_sha256": "bf8fe6b9a68e961dbc7608db85c9cae89186d17f1e4155454ddcd41970b56ae0",
         "id": "CUR-005",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-006",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In SkillWeaver, on which website do synthesized skills outperform human-crafted APIs, and do synthesized skills beat the baseline on every shown website?",
+      "reference": {
+        "answer": "Shopping is the only website where synthesized skills exceed human APIs. Synthesized skills beat baseline on all five shown websites.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2504.07079v1-picture-1",
+        "paper_id": "2504.07079v1",
+        "title": "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills",
+        "caption": "Figure 3: Success rate with synthesized vs. human-crafted APIs.",
+        "crop_path": "data/extracted/2504.07079v1/4dbb57e2866f9efd/revamp-corpus-v1/4a38f134a324e21de805d4cd.png",
+        "crop_sha256": "4bbf0d01d997e15473a3cf6bfdc53306d6e6365b43115394dcbe82ae1bc5c544",
+        "id": "CUR-006",
         "family": "bar",
         "chart_types": [
           "bar"
@@ -824,5 +911,8 @@
       },
       "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
     }
-  ]
+  ],
+  "revision": 2,
+  "status": "final",
+  "question_count": 26
 }
