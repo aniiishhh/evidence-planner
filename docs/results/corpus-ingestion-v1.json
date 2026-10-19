@@ -1,0 +1,556 @@
+{
+  "protocol": "corpus-ingestion-audit-v1",
+  "source_manifest": "data/revamp/corpus-v1/manifest.json",
+  "source_manifest_sha256": "86f291ebd357f4f4ebab5f4e23951c3b0b149fb1295d4f041cf5f3cadab225a9",
+  "new_papers": 85,
+  "detected_regions_attempted": 1494,
+  "status": "staged",
+  "status_by_kind": {
+    "table": {
+      "quarantined": 235,
+      "partial": 195,
+      "source_checked_candidate": 393
+    },
+    "figure": {
+      "structured_candidate": 607,
+      "partial_structure": 33,
+      "context_only": 23,
+      "source_text_only": 5,
+      "quarantined": 3
+    }
+  },
+  "source_checks": {
+    "saved_chart_points": 763,
+    "pdf_grounded_series_labels": 901,
+    "accepted_source_word_quantities": 22711,
+    "printed_quantities": 21087,
+    "unknown_unit_quantities": 14794
+  },
+  "unresolved_cell_reasons": {
+    "not_a_single_supported_printed_quantity": 2855,
+    "empty_or_unreadable_source_cell": 248,
+    "missing_metric_or_header": 366,
+    "numeric_value_and_leaf_column_not_aligned": 911,
+    "numeric_value_and_row_label_not_aligned": 475
+  },
+  "saved_response_models": {
+    "deepseek/deepseek-v4.1-flash-1017": 2358,
+    "gemma4-31b-it": 9,
+    "qwen36-27b-fp8": 15
+  },
+  "saved_response_providers": {
+    "DeepInfra": 2358,
+    "Voyager/unreported": 24
+  },
+  "saved_request_failures": {
+    "RuntimeError": 1
+  },
+  "saved_response_files": 2383,
+  "reported_interpretation_cost_usd": 2.9775491018,
+  "responses_without_reported_cost": 24,
+  "original_main_pass_seconds": 2666.3,
+  "cached_replay_seconds": 39.91,
+  "per_paper_statuses": {
+    "1902.07257v1": {
+      "structured_candidate": 16,
+      "quarantined": 1,
+      "partial": 2,
+      "source_checked_candidate": 1
+    },
+    "2202.08137v2": {
+      "structured_candidate": 7,
+      "partial_structure": 7,
+      "quarantined": 3,
+      "source_checked_candidate": 1
+    },
+    "2210.03945v2": {
+      "structured_candidate": 7,
+      "partial_structure": 2,
+      "quarantined": 1,
+      "source_checked_candidate": 7,
+      "partial": 2
+    },
+    "2303.17491v3": {
+      "structured_candidate": 10,
+      "context_only": 1,
+      "source_checked_candidate": 4,
+      "partial": 3,
+      "quarantined": 1
+    },
+    "2305.11854v4": {
+      "structured_candidate": 11,
+      "partial": 2,
+      "source_checked_candidate": 9,
+      "quarantined": 4
+    },
+    "2305.16653v1": {
+      "structured_candidate": 5,
+      "quarantined": 3,
+      "source_checked_candidate": 3
+    },
+    "2306.00245v2": {
+      "structured_candidate": 5,
+      "source_checked_candidate": 3,
+      "quarantined": 1
+    },
+    "2307.12856v4": {
+      "structured_candidate": 9,
+      "partial": 2,
+      "source_checked_candidate": 8,
+      "quarantined": 3
+    },
+    "2310.08740v3": {
+      "structured_candidate": 7,
+      "partial": 5,
+      "quarantined": 6,
+      "source_checked_candidate": 3
+    },
+    "2310.16042v2": {
+      "structured_candidate": 16,
+      "quarantined": 1,
+      "partial": 2,
+      "source_checked_candidate": 2
+    },
+    "2311.18751v3": {
+      "source_text_only": 1,
+      "structured_candidate": 9,
+      "partial_structure": 1,
+      "partial": 3,
+      "source_checked_candidate": 4,
+      "quarantined": 7
+    },
+    "2404.05902v1": {
+      "structured_candidate": 2,
+      "source_checked_candidate": 2,
+      "quarantined": 1
+    },
+    "2405.00516v1": {
+      "structured_candidate": 12,
+      "partial_structure": 1,
+      "source_checked_candidate": 1,
+      "quarantined": 1
+    },
+    "2405.20309v2": {
+      "structured_candidate": 2,
+      "source_checked_candidate": 3,
+      "partial": 2,
+      "quarantined": 2
+    },
+    "2406.12814v3": {
+      "structured_candidate": 10,
+      "source_text_only": 2,
+      "quarantined": 4,
+      "source_checked_candidate": 1,
+      "partial": 1
+    },
+    "2406.14596v6": {
+      "structured_candidate": 9,
+      "source_checked_candidate": 9
+    },
+    "2407.01476v4": {
+      "structured_candidate": 7,
+      "context_only": 1,
+      "quarantined": 1,
+      "partial": 2,
+      "source_checked_candidate": 5
+    },
+    "2408.15978v1": {
+      "context_only": 1,
+      "structured_candidate": 14,
+      "quarantined": 2,
+      "partial": 3,
+      "source_checked_candidate": 1
+    },
+    "2409.07429v1": {
+      "partial_structure": 2,
+      "structured_candidate": 5,
+      "context_only": 1,
+      "partial": 1,
+      "source_checked_candidate": 10
+    },
+    "2409.15637v2": {
+      "structured_candidate": 11,
+      "partial": 1,
+      "quarantined": 2,
+      "source_checked_candidate": 1
+    },
+    "2410.00689v2": {
+      "structured_candidate": 5,
+      "source_checked_candidate": 4
+    },
+    "2410.02052v5": {
+      "structured_candidate": 6,
+      "partial_structure": 2,
+      "quarantined": 6,
+      "partial": 4,
+      "source_checked_candidate": 5
+    },
+    "2410.02907v2": {
+      "structured_candidate": 4,
+      "partial_structure": 1,
+      "source_checked_candidate": 4,
+      "quarantined": 1
+    },
+    "2410.19100v3": {
+      "structured_candidate": 10,
+      "partial": 3,
+      "quarantined": 6,
+      "source_checked_candidate": 1
+    },
+    "2411.13451v1": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 5,
+      "partial": 2
+    },
+    "2503.01861v3": {
+      "structured_candidate": 8,
+      "quarantined": 1,
+      "source_checked_candidate": 2
+    },
+    "2504.07079v1": {
+      "structured_candidate": 11,
+      "partial": 2
+    },
+    "2504.10127v2": {
+      "structured_candidate": 5,
+      "partial": 2,
+      "source_checked_candidate": 3,
+      "quarantined": 3
+    },
+    "2505.00684v2": {
+      "structured_candidate": 14,
+      "source_checked_candidate": 3
+    },
+    "2505.20013v2": {
+      "structured_candidate": 5,
+      "source_checked_candidate": 6
+    },
+    "2505.23678v3": {
+      "structured_candidate": 10,
+      "partial": 4,
+      "quarantined": 8,
+      "source_checked_candidate": 2
+    },
+    "2506.01952v2": {
+      "structured_candidate": 7,
+      "partial_structure": 2,
+      "source_checked_candidate": 10,
+      "quarantined": 2
+    },
+    "2506.02865v2": {
+      "context_only": 1,
+      "structured_candidate": 3,
+      "partial": 2,
+      "source_checked_candidate": 3
+    },
+    "2506.03533v2": {
+      "structured_candidate": 7,
+      "partial": 4,
+      "source_checked_candidate": 5,
+      "quarantined": 4
+    },
+    "2506.06698v1": {
+      "structured_candidate": 6,
+      "quarantined": 1,
+      "source_checked_candidate": 8,
+      "partial": 1
+    },
+    "2506.19998v1": {
+      "structured_candidate": 6,
+      "source_checked_candidate": 3,
+      "partial": 1,
+      "quarantined": 3
+    },
+    "2507.04103v4": {
+      "context_only": 1,
+      "structured_candidate": 10,
+      "partial_structure": 1,
+      "source_checked_candidate": 1
+    },
+    "2507.11662v3": {
+      "structured_candidate": 22,
+      "context_only": 9,
+      "source_checked_candidate": 12,
+      "partial": 7,
+      "quarantined": 5
+    },
+    "2509.21072v1": {
+      "structured_candidate": 4,
+      "context_only": 1,
+      "source_checked_candidate": 1,
+      "quarantined": 2
+    },
+    "2510.03285v1": {
+      "structured_candidate": 6,
+      "partial_structure": 1,
+      "partial": 1,
+      "quarantined": 1,
+      "source_checked_candidate": 1
+    },
+    "2511.19663v1": {
+      "structured_candidate": 29,
+      "context_only": 3,
+      "quarantined": 8,
+      "partial": 3,
+      "source_checked_candidate": 8
+    },
+    "2512.12692v1": {
+      "structured_candidate": 9,
+      "quarantined": 2,
+      "source_checked_candidate": 2,
+      "partial": 2
+    },
+    "2601.07262v3": {
+      "structured_candidate": 10,
+      "partial_structure": 1,
+      "source_checked_candidate": 4
+    },
+    "2601.22701v1": {
+      "structured_candidate": 11,
+      "partial_structure": 2,
+      "source_text_only": 1,
+      "source_checked_candidate": 9,
+      "quarantined": 4
+    },
+    "2602.15384v1": {
+      "structured_candidate": 4,
+      "source_checked_candidate": 5,
+      "quarantined": 1
+    },
+    "2603.00503v1": {
+      "structured_candidate": 11,
+      "source_text_only": 1,
+      "partial": 4
+    },
+    "2603.20340v3": {
+      "structured_candidate": 3,
+      "partial_structure": 1,
+      "quarantined": 3,
+      "source_checked_candidate": 4
+    },
+    "2603.20366v2": {
+      "context_only": 1,
+      "structured_candidate": 4,
+      "partial_structure": 1,
+      "partial": 7,
+      "source_checked_candidate": 7,
+      "quarantined": 5
+    },
+    "2603.21357v4": {
+      "structured_candidate": 5,
+      "source_checked_candidate": 7,
+      "partial": 4,
+      "quarantined": 5
+    },
+    "2603.21362v3": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 11,
+      "partial": 1
+    },
+    "2603.29020v1": {
+      "structured_candidate": 3,
+      "partial": 1
+    },
+    "2604.06240v1": {
+      "structured_candidate": 14,
+      "partial_structure": 1,
+      "quarantined": 14,
+      "partial": 2,
+      "source_checked_candidate": 2
+    },
+    "2604.07863v1": {
+      "structured_candidate": 3,
+      "partial": 1
+    },
+    "2604.08516v1": {
+      "structured_candidate": 11,
+      "quarantined": 2,
+      "partial": 2,
+      "source_checked_candidate": 4
+    },
+    "2604.13318v2": {
+      "structured_candidate": 6,
+      "partial_structure": 1,
+      "quarantined": 1,
+      "source_checked_candidate": 8,
+      "partial": 2
+    },
+    "2604.17821v2": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 3,
+      "quarantined": 1
+    },
+    "2604.18131v1": {
+      "structured_candidate": 7,
+      "context_only": 2,
+      "quarantined": 1,
+      "partial_structure": 1,
+      "source_checked_candidate": 2
+    },
+    "2604.18779v1": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 6,
+      "quarantined": 2
+    },
+    "2604.20148v1": {
+      "partial": 3,
+      "source_checked_candidate": 5,
+      "quarantined": 2
+    },
+    "2605.10448v1": {
+      "structured_candidate": 2,
+      "quarantined": 13,
+      "partial": 1,
+      "source_checked_candidate": 3
+    },
+    "2605.20291v2": {
+      "structured_candidate": 5,
+      "partial": 3,
+      "source_checked_candidate": 8,
+      "quarantined": 2
+    },
+    "2605.24785v2": {
+      "context_only": 1,
+      "structured_candidate": 11,
+      "partial": 7,
+      "quarantined": 4,
+      "source_checked_candidate": 5
+    },
+    "2605.24786v1": {
+      "structured_candidate": 10,
+      "quarantined": 4,
+      "source_checked_candidate": 3
+    },
+    "2606.10423v1": {
+      "structured_candidate": 2,
+      "partial": 1,
+      "source_checked_candidate": 3,
+      "quarantined": 4
+    },
+    "2606.17645v1": {
+      "structured_candidate": 6,
+      "quarantined": 1,
+      "source_checked_candidate": 4
+    },
+    "2608.00335v1": {
+      "structured_candidate": 9,
+      "partial": 2,
+      "source_checked_candidate": 2,
+      "quarantined": 2
+    },
+    "2608.06171v1": {
+      "structured_candidate": 5,
+      "source_checked_candidate": 15,
+      "partial": 30,
+      "quarantined": 4
+    },
+    "2608.12429v1": {
+      "structured_candidate": 9,
+      "source_checked_candidate": 9,
+      "partial": 1,
+      "quarantined": 4
+    },
+    "2608.14641v1": {
+      "source_checked_candidate": 15,
+      "quarantined": 5,
+      "partial": 5
+    },
+    "2608.15491v1": {
+      "structured_candidate": 3,
+      "partial_structure": 2,
+      "source_checked_candidate": 5,
+      "quarantined": 3,
+      "partial": 1
+    },
+    "2608.21867v1": {
+      "structured_candidate": 6,
+      "partial_structure": 1,
+      "quarantined": 10,
+      "partial": 4,
+      "source_checked_candidate": 14
+    },
+    "2609.02885v1": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 5
+    },
+    "2609.05511v1": {
+      "structured_candidate": 5,
+      "partial": 1,
+      "source_checked_candidate": 7,
+      "quarantined": 3
+    },
+    "2609.05513v1": {
+      "structured_candidate": 2,
+      "partial": 8,
+      "source_checked_candidate": 2,
+      "quarantined": 1
+    },
+    "2609.12404v1": {
+      "structured_candidate": 15,
+      "partial_structure": 1,
+      "source_checked_candidate": 7,
+      "partial": 4,
+      "quarantined": 14
+    },
+    "2609.13491v1": {
+      "structured_candidate": 2,
+      "quarantined": 3,
+      "source_checked_candidate": 1
+    },
+    "2609.27770v1": {
+      "structured_candidate": 10,
+      "partial": 1
+    },
+    "2609.32993v1": {
+      "structured_candidate": 7,
+      "source_checked_candidate": 12,
+      "partial": 7,
+      "quarantined": 7
+    },
+    "2609.33335v1": {
+      "partial_structure": 1,
+      "structured_candidate": 4,
+      "quarantined": 3,
+      "source_checked_candidate": 5
+    },
+    "2609.33646v1": {
+      "structured_candidate": 12,
+      "source_checked_candidate": 4,
+      "partial": 5,
+      "quarantined": 2
+    },
+    "2609.34321v1": {
+      "structured_candidate": 2,
+      "quarantined": 2,
+      "source_checked_candidate": 3,
+      "partial": 8
+    },
+    "2609.38778v1": {
+      "structured_candidate": 3,
+      "partial": 1
+    },
+    "2610.01491v1": {
+      "structured_candidate": 1,
+      "partial": 3,
+      "quarantined": 4,
+      "source_checked_candidate": 3
+    },
+    "2610.06829v1": {
+      "structured_candidate": 5,
+      "quarantined": 2,
+      "source_checked_candidate": 4,
+      "partial": 2
+    },
+    "2610.20107v1": {
+      "structured_candidate": 3,
+      "source_checked_candidate": 10,
+      "quarantined": 3,
+      "partial": 4
+    }
+  },
+  "qualification": "Automatic source-word/geometry/format diagnostics, not independent extraction accuracy or detection recall. Unknown units remain unknown; partial/quarantined regions remain explicit. Chart points are not automatically exact executable facts. Source candidate counts may exceed final unique indexed measurements. Reported model cost excludes failed/hidden primary attempts, embeddings, attributes, QA generation and answer evaluation; missing cost is unavailable, not proven free.",
+  "original_ingestion_log": {
+    "path": "artifacts/revamp/corpus-v1/ingestion.log",
+    "sha256": "b9230ef2ee57c551afcf58c056750625fa61574bc2dc233727751d225829080a"
+  }
+}
