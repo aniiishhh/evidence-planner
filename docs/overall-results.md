@@ -192,7 +192,7 @@ Historical overall: engine 218/257 strict successes vs text-only RAG 173/257; me
 
 The real-paper generation has 100 papers, 251,514 canonical records, 15,094 passages and 22,621 FAISS vectors. 28,001 measurement candidates exist, but only 7,852 indexed entries are executable; unresolved units/attribution remain blocked.
 
-The schema-aligned 50K mock has 1,000 measurements, 4,626 linked records, 1,047 capability memberships and 204 real embeddings. It is for operator correctness/scaling, not scientific-answer accuracy. Smaller 1K/10K/25K scales also exist. Saved SQL/reference checks and scaling studies are separate from the 283 natural-language QA results.
+The schema-aligned 50K mock has 50,000 measurements, 231,300 linked records, 52,350 capability memberships and 10,200 real embeddings. It is for operator correctness/scaling, not scientific-answer accuracy. Smaller 1K/10K/25K scales also exist. Saved SQL/reference checks and scaling studies are separate from the 283 natural-language QA results.
 
 The automatic reviewer also flags a reference-population inconsistency for CORPUS-CROSS-3. Its original partial judgment is retained, rather than silently revising the answer key. Scores remain development assessments and need source review for independent accuracy claims.
 

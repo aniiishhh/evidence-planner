@@ -587,7 +587,10 @@ def main():
         "",
     ]
     corpus = read("docs/results/corpus-publication-v1.json")["counts"]
-    mock = read("docs/results/units-and-mock-attributes-v2.json")["mock_scales"][-1]
+    mock = next(
+        scale for scale in read("docs/results/units-and-mock-attributes-v2.json")["mock_scales"]
+        if scale["seed"] == 5101 and scale["measurements"] == 50000
+    )
     lines += [
         f"The real-paper generation has {corpus['papers']} papers, {corpus['records']:,} canonical records, {corpus['kinds']['passage']:,} passages and {corpus['vectors']:,} FAISS vectors. {corpus['kinds']['measurement']:,} measurement candidates exist, but only {corpus['indexed_numeric_entries']:,} indexed entries are executable; unresolved units/attribution remain blocked.",
         "",
