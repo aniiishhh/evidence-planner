@@ -1,6 +1,8 @@
 """Check benchmark isolation and fair physical replay without network/database setup."""
 
 import importlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 
 import pytest
@@ -26,6 +28,15 @@ def test_source_hash_is_checked_before_image_annotation(harness, tmp_path):
     image.write_bytes(b'changed source')
     with pytest.raises(ValueError, match='source image changed'):
         harness.image_message({'crop_path': str(image), 'crop_sha256': 'incorrect'}, {})
+
+
+def test_compiler_worker_calls_belong_to_engine_log(harness):
+    local, lock, engine = threading.local(), threading.Lock(), []
+    local.calls = []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        list(pool.map(lambda n: harness.record_call(local, engine, lock, {'n': n}), range(4)))
+    assert sorted(c['n'] for c in engine) == list(range(4))
+    assert local.calls == []
 
 
 @pytest.mark.parametrize('disagree', [False, True])

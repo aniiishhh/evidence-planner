@@ -179,7 +179,19 @@ def accepted(row):
                 and c.get('image_required') and c.get('reference_supported'))
 
 
-def evaluate():
+def record_call(local, engine_calls, lock, event):
+    # The compiler can start its own workers. Their inference belongs to the
+    # serial engine request, whereas text/judge workers each own a local log.
+    with lock:
+        if engine_calls is not None:
+            engine_calls.append(event)
+        else:
+            if not hasattr(local, 'calls'):
+                local.calls = []
+            local.calls.append(event)
+
+
+def evaluate(*, repair=False):
     source = read(QA)
     manifest = {'protocol': source['protocol'], 'questions_sha256': sha(QA),
         'generation_id': read(DESCRIPTOR)['generation_id'], 'model': MODEL, 'provider': PROVIDER,
@@ -188,7 +200,7 @@ def evaluate():
         'policy': 'One fresh engine and text answer per frozen question; only question text enters answering. Save errors, no score retries. Estimator unchanged; two post-idle timings per route in reversed order, no inference during timing.'}
     if source['generation_id'] != manifest['generation_id']:
         raise ValueError('Frozen references belong to another generation')
-    target = OUT / 'manifest.json'
+    target = OUT / ('repair-manifest.json' if repair else 'manifest.json')
     if target.exists() and read(target) != manifest:
         raise ValueError('Evaluation bindings changed; use a new version')
     save(target, manifest)
@@ -196,6 +208,8 @@ def evaluate():
     if not api.cost_model:
         raise ValueError('Active estimator failed to load')
     local = threading.local()
+    call_lock = threading.Lock()
+    engine_calls = None
     original_request = FastProvider.request
 
     def tracked(provider, endpoint, payload, **kwargs):
@@ -209,7 +223,7 @@ def evaluate():
             event = {'elapsed_ms': (perf_counter()-start)*1000, 'error_type': type(exc).__name__}
             raise
         finally:
-            local.calls.append(event)
+            record_call(local, engine_calls, call_lock, event)
 
     try:
         with patch.object(FastProvider, 'request', tracked):
@@ -218,6 +232,7 @@ def evaluate():
                 local.calls = []
                 target = OUT / 'engine' / (q['id'] + '.json')
                 if not target.exists():
+                    engine_calls = []
                     ops, vectors = [], {}
                     execute, plans = api.execute, api.plans
                     last_plans = []
@@ -245,7 +260,8 @@ def evaluate():
                     except Exception as exc:
                         response = {'status': 'run_error', 'error_type': type(exc).__name__, 'message': str(exc)[:300]}
                     save(target, {'question': q['question'], 'response': response,
-                        'wall_ms': (perf_counter()-started)*1000, 'model_calls': local.calls, 'operations': ops})
+                        'wall_ms': (perf_counter()-started)*1000, 'model_calls': engine_calls, 'operations': ops})
+                    engine_calls = None
                     np.savez(OUT / 'engine' / (q['id'] + '-vectors.npz'), **vectors)
                     print(json.dumps({'engine': q['id'], 'status': response.get('status'),
                         'chart': response.get('resolution', {}).get('chart_reading', {}).get('status')}), flush=True)
@@ -315,6 +331,35 @@ def evaluate():
     report()
 
 
+def repair_harness():
+    """Retry ONLY the known instrumentation error; retain every original artifact."""
+    old = read(OUT / 'manifest.json')
+    if old['questions_sha256'] != sha(QA) or old['code'] != {
+            str(p): sha(p) for p in sorted(Path('src/evidence_planner/revamp').glob('*.py'))}:
+        raise ValueError('Cannot repair instrumentation after changing runtime/questions')
+    repaired = []
+    for q in read(QA)['questions']:
+        path = OUT / 'engine' / (q['id'] + '.json')
+        response = read(path)['response']
+        if (response.get('status') != 'run_error' or response.get('message') !=
+                "'_thread._local' object has no attribute 'calls'"):
+            continue
+        for relative in ('engine/' + q['id'] + '.json', 'engine/' + q['id'] + '-vectors.npz',
+                         'judgments/engine/' + q['id'] + '.json', 'route-audit/' + q['id'] + '.json'):
+            original = OUT / relative
+            archive = OUT / 'harness-failures' / relative
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            if archive.exists():
+                raise ValueError('Harness failure was already archived')
+            if original.exists():
+                original.replace(archive)
+        repaired.append(q['id'])
+    save(OUT / 'harness-repair.json', {'original_manifest_sha256': sha(OUT / 'manifest.json'),
+        'new_harness_sha256': sha(__file__), 'questions': repaired,
+        'reason': 'Instrumentation assumed compiler worker threads already had thread-local call logs. No runtime, estimator, question, reference or text response changed. Only affected engine attempts are repeated; originals archived.'})
+    evaluate(repair=True)
+
+
 def audit_operation(api, op, vectors):
     query = typed(op)
     vector = vectors[op['vector_key']] if op['vector_key'] else None
@@ -360,18 +405,45 @@ def report():
                                     if isinstance(x.get('source'), dict)}
                 image_regions = {im['region_id'] for x in walk(response.get('resolution', {}))
                                  for im in x.get('images', []) if isinstance(im, dict) and 'region_id' in im}
+                interpreted_regions = {x['source'].get('region_id') for x in walk(response.get('result', {}))
+                    if x.get('kind') == 'visual_observation' and isinstance(x.get('source'), dict)}
                 row.update(engine_status=response.get('status'), chart_status=chart.get('status'),
                     expected_region_retrieved=q['source']['region_id'] in evidence_regions,
-                    expected_image_used=q['source']['region_id'] in image_regions,
+                    expected_image_sent=q['source']['region_id'] in image_regions,
+                    expected_image_used=q['source']['region_id'] in interpreted_regions,
                     timing=response.get('timing', {}))
         rows.append(row)
         audits.extend(read(OUT / 'route-audit' / (q['id'] + '.json')))
+    # A disputed reference is excluded from BOTH systems in the paired view;
+    # retain the original full-denominator outcomes alongside it.
+    disputed = [r['id'] for r in rows if 'reference_problem' in (r['engine_grade'], r['text_grade'])]
+    scorable = [r for r in rows if r['id'] not in disputed]
+    failures = Counter()
+    for row in rows:
+        saved = read(OUT / 'engine' / (row['id'] + '.json'))['response']
+        answer_status = (saved.get('answer') or {}).get('status', '')
+        reason = ('reference_dispute' if row['id'] in disputed else
+                  'complete' if row['engine_grade'] == 'complete' else
+                  'runtime_error' if row['engine_status'] == 'run_error' else
+                  'compilation' if row['engine_status'] != 'ok' else
+                  'expected_region_missing' if not row['expected_region_retrieved'] else
+                  'chart_reading_unavailable' if row['chart_status'] == 'unavailable' else
+                  'answer_validation' if answer_status.startswith('rejected') else
+                  'no_visual_observations' if not row['expected_image_used'] else 'answer_content')
+        row['diagnostic_bucket'] = reason
+        failures[reason] += 1
+    inv = read(OUT / 'inventory.json')
     result = {'protocol': 'visual-evidence-v1', 'questions': len(rows), 'papers': len({r['paper_id'] for r in rows}),
+        'inventory': {k: v for k, v in inv.items() if k != 'candidates'},
         'category': 'visual_chart', 'qualification': read(QA)['qualification'],
         'grade_counts': {v: dict(Counter(r[v+'_grade'] for r in rows)) for v in ('engine', 'text')},
+        'paired_scorable_questions': len(scorable), 'reference_disputes': disputed,
+        'paired_grade_counts': {v: dict(Counter(r[v+'_grade'] for r in scorable)) for v in ('engine', 'text')},
+        'diagnostic_buckets': dict(failures),
         'subcategories': {c: {v: dict(Counter(r[v+'_grade'] for r in rows if r['subcategory'] == c))
                             for v in ('engine', 'text')} for c in sorted({r['subcategory'] for r in rows})},
         'expected_region_retrieved': sum(r['expected_region_retrieved'] for r in rows),
+        'expected_image_sent': sum(r['expected_image_sent'] for r in rows),
         'expected_image_used': sum(r['expected_image_used'] for r in rows),
         'median_seconds': {v: median(r[v+'_seconds'] for r in rows) for v in ('engine', 'text')},
         'answer_cost_usd': {v: sum(r[v+'_cost_usd'] for r in rows) for v in ('engine', 'text')},
@@ -384,18 +456,23 @@ def report():
             'median_idle_q_error': median(a['idle_q_error'] for a in audits) if audits else None,
             'median_in_run_q_error': median(a['in_run_q_error'] for a in audits) if audits else None,
             'p95_regret': float(np.percentile([a['selected_regret'] for a in audits], 95)) if audits else None},
-        'rows': rows, 'audits': audits, 'manifest_sha256': sha(OUT / 'manifest.json')}
+        'rows': rows, 'audits': audits, 'manifest_sha256': sha(OUT / 'manifest.json'),
+        'harness_repair': read(OUT / 'harness-repair.json') if (OUT / 'harness-repair.json').exists() else None}
     save(Path('docs/results/visual-evidence-v1.json'), result)
     lines = ['Visual/chart evidence evaluation (100-paper corpus)',
         f"{len(rows)} frozen questions across {result['papers']} papers; automated image-checked references.",
         f"Grades: {json.dumps(result['grade_counts'])}", f"Subcategories: {json.dumps(result['subcategories'])}",
-        f"Expected chart retrieved: {result['expected_region_retrieved']}/{len(rows)}; image used: {result['expected_image_used']}/{len(rows)}.",
+        f"Paired scorable: {len(scorable)}; exclude disputed references from BOTH systems: {disputed}. Paired grades: {result['paired_grade_counts']}.",
+        f"Diagnostic buckets (not independent causal proof): {dict(failures)}",
+        f"Expected chart retrieved: {result['expected_region_retrieved']}/{len(rows)}; image sent: {result['expected_image_sent']}/{len(rows)}; image yielded visual observations: {result['expected_image_used']}/{len(rows)}.",
         f"Median seconds: {result['median_seconds']}; answer-only costs USD: {result['answer_cost_usd']}.",
         f"Estimator: {json.dumps(result['estimator'])}",
         'Costs exclude annotation, checking, judging, offline ingestion and embeddings; missing costs reported in JSON.',
         'Physical route costs exclude all LLM/VLM calls. Timing audit uses two reversed-order post-idle samples per route.',
         'Chart QA is a deliberately curated semantic workload: route variety is measured, never forced.',
         'Caption-insufficient does not mean the answer is absent from the full source prose. Automatic judging is fallible.', '']
+    if result['harness_repair']:
+        lines.insert(-1, 'One instrumentation-only retry is documented in harness_repair; original attempt, judgment, vectors and timings remain archived. No score-based retry of engine failures.')
     lines.extend(f"{r['id']} [{r['subcategory']}] engine={r['engine_grade']} text={r['text_grade']} image={r['expected_image_used']} | {r['question']}" for r in rows)
     Path('docs/results/visual-evidence-v1.txt').write_text('\n'.join(lines) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('rows', 'audits')}), flush=True)
@@ -403,6 +480,6 @@ def report():
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('stage', choices=['freeze', 'evaluate', 'report'])
+    parser.add_argument('stage', choices=['freeze', 'evaluate', 'report', 'repair-harness'])
     args = parser.parse_args()
-    {'freeze': freeze, 'evaluate': evaluate, 'report': report}[args.stage]()
+    {'freeze': freeze, 'evaluate': evaluate, 'report': report, 'repair-harness': repair_harness}[args.stage]()
