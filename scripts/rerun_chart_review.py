@@ -79,4 +79,11 @@ def main():
 
 
 if __name__ == '__main__':
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--qa', type=Path, default=QA)
+    parser.add_argument('--out', type=Path, default=OUT)
+    args = parser.parse_args()
+    QA, OUT = args.qa, args.out
     main()

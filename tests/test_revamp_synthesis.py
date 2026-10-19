@@ -21,6 +21,18 @@ def test_supported_answer_preserves_source_value():
     assert validate(answer(), source).sentences
 
 
+@pytest.mark.parametrize('reference', ['Figure 4', 'Fig. 4', 'Figure 4(a)'])
+def test_source_caption_authorizes_a_figure_identifier_but_not_new_values(reference):
+    source = {'M1': {'text': 'The distribution has a long right tail.',
+                     'source': {'caption': 'Figure 4: Token usage distributions.'}}}
+    proposal = answer(text=reference + ' shows a long right tail.', quotes=['The distribution has a long right tail.'])
+    assert validate(proposal, source).sentences
+    with pytest.raises(ValueError, match='numerical token'):
+        validate(answer(text=reference + ' reports a score of 4.', quotes=proposal.sentences[0].quotes), source)
+    with pytest.raises(ValueError, match='Figure reference'):
+        validate(answer(text='Figure 9 shows a long right tail.', quotes=proposal.sentences[0].quotes), source)
+
+
 @pytest.mark.parametrize(
     "proposal",
     [

@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from evidence_planner.revamp.access import Reads
 from evidence_planner.revamp.fast_provider import MODEL, FastProvider
-from evidence_planner.revamp.source_context import checked_span
+from evidence_planner.revamp.source_context import checked_span, terms
 from evidence_planner.revamp.synthesis import numeric_tokens, synthesize
 
 VISION_MODEL = MODEL
@@ -46,6 +46,7 @@ def render_observation(text, chart):
     # Backward-compatible literal entity names are checked as complete strings,
     # rather than allowing every occurrence of a number found anywhere in a label.
     names = [s.get("label", "") for s in [*chart["panels"], *chart["series"]]]
+    names.extend(label['text'] for label in chart.get('visible_labels', []))
     for name in sorted((n for n in names if n), key=len, reverse=True):
         residual = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", "", residual)
     if numeric_tokens(residual):
@@ -71,9 +72,18 @@ class PanelCheck(BaseModel):
     comparison_trace: str = Field(max_length=1200)
 
 
+class VisibleLabel(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    region_id: str
+    panel_id: str
+    role: Literal['series', 'category', 'horizontal_setting']
+    text: str = Field(min_length=1, max_length=100)
+
+
 class Reading(BaseModel):
     model_config = ConfigDict(extra="forbid")
     panel_checks: list[PanelCheck] = Field(default_factory=list, max_length=12)
+    visible_labels: list[VisibleLabel] = Field(default_factory=list, max_length=48)
     observations: list[Observation] = Field(max_length=8)
     unreadable_regions: list[str] = Field(max_length=MAX_IMAGES)
     category_checks: dict[str, dict[str, Literal["first_higher", "second_higher", "indistinguishable", "unreadable"]]] = Field(default_factory=dict)
@@ -162,6 +172,45 @@ def candidates(api, query, result):
             and (not query.paper_ids or api.native.regions[rid]["paper_id"] in query.paper_ids)]
 
 
+def rank_chart_candidates(api, question, query, offered, rd):
+    """Bounded same-paper rescue using plotted axes/panels, not caption alone."""
+    papers = set(query.paper_ids) or {api.native.regions[r]['paper_id'] for r in offered}
+    info = {'method': 'same_paper_axis_panel_overlap', 'expanded_regions': [], 'scanned': 0}
+    if len(papers) != 1 or not offered:
+        return offered, info
+    query_terms = set(terms(question))
+    for pid in papers:
+        paper = getattr(api, 'papers', {}).get(pid, {})
+        query_terms -= set(terms(paper.get('title', '') + ' ' + paper.get('short_name', '')))
+    pool = list(dict.fromkeys([*offered, *sorted(r for r, d in api.native.regions.items()
+        if d['paper_id'] in papers and d['data'].get('visual_kind') == 'chart')[:32]]))
+    scores = {}
+    for rid in pool:
+        try:
+            figure = rd.get('figure:' + rid.removeprefix('region:'))['data']
+            score = .25 * len(query_terms.intersection(terms(
+                api.native.regions[rid]['data'].get('original_caption', ''))))
+            for field, weight in [('axes', 3), ('panels', 2), ('series', 1)]:
+                text = ' '.join(x.get('label_text') or x.get('label', '') for x in figure.get(field, []))
+                score += weight * len(query_terms.intersection(terms(text)))
+            scores[rid] = score
+        except (KeyError, ValueError):
+            continue
+    info['scanned'] = len(scores)
+    ranked = sorted(scores, key=lambda rid: (-scores[rid], rid not in offered, pool.index(rid)))
+    if not ranked or scores[ranked[0]] <= 0:
+        return offered, info
+    best = ranked[0]
+    chosen = set(offered)
+    if best not in chosen:
+        chosen.add(best)
+        info['expanded_regions'] = [best]
+    ordered = [rid for rid in ranked if rid in chosen]
+    ordered.extend(r for r in offered if r not in ordered)
+    info['ranking'] = [{'region_id': r, 'score': scores[r]} for r in ranked[:8]]
+    return ordered, info
+
+
 def read_chart_context(api, question, query, result, *, provider_factory=FastProvider):
     started = perf_counter()
     regions = candidates(api, query, result)
@@ -171,6 +220,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
         return info, []
     images, charts, omitted = [], {}, []
     rd = Reads(api.store)
+    regions, info['candidate_ranking'] = rank_chart_candidates(api, question, query, regions, rd)
     total_bytes = 0
     for rid in regions:
         if len(images) >= MAX_IMAGES:
@@ -249,13 +299,18 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
             for key, task in comparisons.items()}}
     schema["required"] = list(dict.fromkeys([*schema["required"], "category_checks"]))
     schema['required'].append('panel_checks')
+    schema['required'].append('visible_labels')
+    label_base = schema['$defs']['VisibleLabel']
+    schema['$defs']['VisibleLabel'] = {'anyOf': [dict(label_base, properties=label_base['properties'] | {
+        'region_id': {'type': 'string', 'enum': [rid]},
+        'panel_id': {'type': 'string', 'enum': [p['id'] for p in chart['panels']]},
+    }) for rid, chart in charts.items()]}
     check_base = schema['$defs']['PanelCheck']
     schema['$defs']['PanelCheck'] = {'anyOf': [dict(check_base, properties=check_base['properties'] | {
         'region_id': {'type': 'string', 'enum': [rid]},
         'panel_id': {'type': 'string', 'enum': [p['id'] for p in chart['panels']]},
     }) for rid, chart in charts.items()]}
     base = schema["$defs"]["Observation"]
-    base["properties"]["text"]["pattern"] = r"^(?:[^0-9]|\[\[L[0-9]+\]\])*$"
     schema["$defs"]["Observation"] = {"anyOf": [dict(base, properties=base["properties"] | {
         "region_id": {"type": "string", "enum": [rid]},
         "panel_ids": {"type": "array", "minItems": 1, "maxItems": 4,
@@ -271,6 +326,8 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
              "In comparison_trace inspect requested series at early, middle and late settings before concluding. "
              "For largest-gap questions compare ALL settings, including the final setting; do not assume an early lead is the largest. "
              "Native_printed_labels are literal PDF text with positions, not digitized points: use the image to establish their series/setting associations. "
+             "Fill visible_labels with the actual requested series/category names and horizontal setting labels read from pixels. "
+             "These may contain digits; never put measured vertical values in visible_labels. Correct stale metadata labels instead of repeating them. "
              "Use legible printed annotations to cross-check close comparisons; never substitute axis ticks for measured values. "
              "Keep benchmark, metric, model, setting and reporting study aligned with the question. Different panels may represent different experiments. "
              "Return only directly visible QUALITATIVE observations: curve direction, relative ordering, category comparisons, axis scale, or a limitation. "
@@ -278,9 +335,13 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
              "For category_comparison_tasks, fill EVERY category_checks entry by inspecting its bars against the task's FIRST and SECOND series. "
              "Do not summarize before inspecting each entry. Use indistinguishable for a near tie you cannot resolve; never force a direction. "
              "Metadata is a hint and may be incomplete or wrong; use the image to resolve it. Context is not proof of a visual trend. "
+             "FIRST choose images whose printed axes and series match the question. Captions may be attached to the wrong neighboring crop. "
+             "Do not mix plots from different experiments. For color-encoded scores inspect the colorbar rather than vertical position. "
+             "For grouped bars align each label with its tick before choosing bars. Compare all requested alternatives, allowing ties. "
              "Attach each observation to its offered region and panel IDs (use multiple panels for cross-panel comparisons). "
              "Use [[L...]] references from each chart's label_aliases to mention model names or horizontal settings containing digits. "
              "For example use '[[L0]] is higher than [[L1]]', NOT numeric characters in prose. Code restores the literal labels. "
+             "If an alias is wrong or missing, use a literal entity/setting label declared in visible_labels instead; never substitute the wrong tick. "
              "Horizontal setting labels identify positions/conditions, never measured vertical values. "
              "Do NOT output measured numbers, numerical gaps, vertical tick values, estimates, arithmetic or exact coordinates, even when printed. "
              "Describe sizes and gaps in words; inspect growth, plateaus and exceptions, not just first/last points. "
@@ -296,6 +357,13 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                 raise ValueError('Panel check references an unknown source panel')
         info['panel_checks'] = [c.model_dump() for c in reading.panel_checks]
         image_map = {image["region_id"]: image for image in images}
+        for label in reading.visible_labels:
+            if label.region_id not in charts or label.panel_id not in {p['id'] for p in charts[label.region_id]['panels']}:
+                raise ValueError('Visible label references an unknown source panel')
+            charts[label.region_id].setdefault('visible_labels', []).append(label.model_dump())
+        for rid, chart in charts.items():
+            image_map[rid]['visible_labels'] = chart.get('visible_labels', [])
+        info['visible_labels'] = [label.model_dump() for label in reading.visible_labels]
         added, rejected = [], []
         for index, observation in enumerate(reading.observations):
             if observation.region_id not in charts or observation.region_id in reading.unreadable_regions:
@@ -378,7 +446,9 @@ def synthesize_chart_answer(question, result, generation_id, images, *,
                 'image_sha256': image['sha256'], 'panel_ids': [], 'observation_kind': 'source_image',
                 'text': 'Original source image. Caption: ' + image['source'].get('caption', '')
                     + '\nLiteral PDF labels (positions/associations must be checked against the image): '
-                    + ' '.join(w['text'] for w in image.get('native_printed_labels', []))})
+                    + ' '.join(w['text'] for w in image.get('native_printed_labels', []))
+                    + '\nImage-read series/category/horizontal labels (not exact measurements): '
+                    + '; '.join(v['text'] for v in image.get('visible_labels', []))})
     answer = synthesize(question, result, generation_id, images=images, **kwargs)
     return review_answer(question, answer, provider_factory=vision_provider_factory,
                          images=images, model=VISION_REVIEW_MODEL)

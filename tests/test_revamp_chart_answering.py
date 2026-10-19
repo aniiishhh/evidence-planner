@@ -76,6 +76,39 @@ def test_numeric_entity_and_setting_labels_are_resolved_without_allowing_measure
         render_observation('[[L99]] is higher.', chart)
 
 
+def test_image_read_setting_can_correct_a_stale_tick_without_authorizing_arbitrary_values(fixture):
+    api, query, result = fixture
+    response = {'observations': [observation(text='The curve is highest at setting 50.')],
+        'unreadable_regions': [], 'visible_labels': [
+            {'region_id': 'region:0', 'panel_id': 'p0', 'role': 'horizontal_setting', 'text': '50'}]}
+    info, images = read_chart_context(api, query.question, query, result,
+                                     provider_factory=provider(response, []))
+    assert info['status'] == 'ok' and images[0]['visible_labels'][0]['text'] == '50'
+    assert 'setting 50' in result['evidence'][0]['text']
+    response['observations'][0]['text'] = 'The reward is 87.6.'
+    info, _ = read_chart_context(api, query.question, query, {'evidence': []},
+                                provider_factory=provider(response, []))
+    assert info['status'] == 'unavailable'
+
+
+def test_same_paper_axis_reranking_rescues_a_misleading_caption_and_excludes_foreign_papers():
+    from evidence_planner.revamp.chart_answering import rank_chart_candidates
+
+    regions = {rid: {'paper_id': paper, 'data': {'visual_kind': 'chart', 'original_caption': caption}}
+        for rid, paper, caption in [('region:wrong', 'p', 'Target versus baseline'),
+            ('region:right', 'p', 'Other neighboring caption'), ('region:foreign', 'elsewhere', 'Target versus baseline')]}
+    figures = {'figure:'+name: {'data': {'axes': [{'label': label}], 'panels': [], 'series': []}}
+               for name, label in [('wrong', 'Unrelated experiment'), ('right', 'Target versus baseline'),
+                                   ('foreign', 'Target versus baseline')]}
+    api = SimpleNamespace(native=SimpleNamespace(regions=regions))
+    query = SimpleNamespace(paper_ids=('p',))
+    ranked, info = rank_chart_candidates(api, 'Compare Target versus baseline', query, ['region:wrong'],
+                                         SimpleNamespace(get=figures.__getitem__))
+    assert ranked == ['region:right', 'region:wrong']
+    assert info['expanded_regions'] == ['region:right']
+    assert 'region:foreign' not in ranked
+
+
 def test_bad_scalar_does_not_discard_other_valid_chart_observations(fixture):
     api, query, result = fixture
     response = {'observations': [observation(), observation(text='The score is 87.6.')], 'unreadable_regions': []}
