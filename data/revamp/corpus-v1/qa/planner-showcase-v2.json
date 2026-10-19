@@ -1,0 +1,273 @@
+{
+  "policy": "Original 283 questions retained in full. Twelve added discovery/linked-evidence prompts frozen before answers. Showcase is selected by intent strata and stable ID hash, never answer grade or fastest-route timing. Extension references use source text only, not engine predictions. All outcomes retained. Showcase is curated, not representative usage or unseen-paper evaluation.",
+  "questions": [
+    {
+      "id": "2305.16653v1:numeric",
+      "kind": "numerical",
+      "question": "In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?"
+    },
+    {
+      "id": "2305.16653v1:text:0",
+      "kind": "figure_context",
+      "question": "In the ALFWorld example illustrating AdaPlanner's adaptive closed-loop planning through code, why does the initial plan need to be revised, and how does the out-of-plan feedback change the agent's behavior?"
+    },
+    {
+      "id": "2406.14596v6:numeric",
+      "kind": "numerical",
+      "question": "In the TEACh validation results for ICAL after examples have been learned for each task type, evaluated with GPT3.5 or GPT4, what is the unweighted mean GC (%) across the reported task-type rows (Breakfast, Boil_X, Water_Plant, Salad, Sandwich, Put_All_X_On_Y, Plate_Of_Toast, N_Slices_Of_X_In_Y, Clean_All_X, Put_All_X_In_One_Y, Coffee, and N_Cooked_Slices_Of_X_In_Y), excluding the Average row?"
+    },
+    {
+      "id": "2411.13451v1:text:0",
+      "kind": "figure_context",
+      "question": "How does AdaptAgent adapt web agents differently for proprietary versus open-weights multimodal LLMs, and why does the open-weights path add a meta-learning step?"
+    },
+    {
+      "id": "2505.00684v2:numeric",
+      "kind": "numerical",
+      "question": "In the WebVoyager comparison of various models, what is the minimum Huggingface performance (in percent) reported among the listed rows, including both base models and their RegionFocus variants?"
+    },
+    {
+      "id": "2505.23678v3:numeric",
+      "kind": "numerical",
+      "question": "In ViGoRL's error analysis by type on SAT-2, how many failure categories are reported in the table?"
+    },
+    {
+      "id": "2506.03533v2:numeric",
+      "kind": "numerical",
+      "question": "In Go-Browse's WebArena success-rate results, what Overall (%) success rate is reported for the Closed Models configuration GPT-4O-MINI?"
+    },
+    {
+      "id": "2507.11662v3:text:1",
+      "kind": "method",
+      "question": "In the VisualWebArena verifier system prompt, what information is provided to the verifier and what is its stated job, and how does the prompt distinguish SGV variants from non-SGV variants?"
+    },
+    {
+      "id": "2603.20366v2:numeric",
+      "kind": "numerical",
+      "question": "In WebNavigator's query-level Selector analysis, how many of the reported selector models (GPT-4o, Claude-Sonnet-4, and Gemini-2.5-Pro) have a reported Selector Acc. value?"
+    },
+    {
+      "id": "2603.21357v4:text:1",
+      "kind": "method",
+      "question": "Why does AgentHER's multijudge (MJX) configuration justify its extra cost over the single-judge (SJ) configuration?"
+    },
+    {
+      "id": "2603.21362v3:text:0",
+      "kind": "method",
+      "question": "In AdaRubric's confidence-weighted evaluation stage, how do the Weighted Mean, Geometric Mean, and Min Score aggregation choices differ in what they enforce or suit, and what role does the recency-decay parameter play?"
+    },
+    {
+      "id": "2604.06240v1:numeric",
+      "kind": "numerical",
+      "question": "In the partition of AgentRewardBench's 1302 human-annotated trajectories by relation to the step budget and human-annotated success, what is the maximum Success Rate (in percent) among the reported rows \"Over-budget (truncated)\" and \"Terminated (agent stopped)\"?"
+    },
+    {
+      "id": "2604.17821v2:numeric",
+      "kind": "numerical",
+      "question": "In the WebVoyager comparison using the Qwen-Max backbone reported in the WebUncertainty paper, what is the maximum Avg. Time (s) among the six listed methods (WebVoyager-rep, Browser Use, Agent-E, WebPilot, AgentOccam, and WebUncertainty)?"
+    },
+    {
+      "id": "2606.17645v1:numeric",
+      "kind": "numerical",
+      "question": "In the WebArena per-domain task success rate (SR, %) results reported in Beyond Domains, what is the minimum MULTI SR value among the five listed methods (ReAct, SkillWeaver, ASI, PolySkill, and SKILLMIGRATOR)?"
+    },
+    {
+      "id": "2608.00335v1:numeric",
+      "kind": "numerical",
+      "question": "In the RMSWeb ablation of the RL recipe reporting task success rate in percent, what Online-Mind2Web success rate does the full recipe achieve?"
+    },
+    {
+      "id": "2609.02885v1:text:1",
+      "kind": "method",
+      "question": "Why does the method use predicted-state matching rather than supervising generation of a fixed target like a textual transition summary or DOM/HTML/AXTree snapshot, and how is this training objective evaluated?"
+    },
+    {
+      "id": "2609.13491v1:numeric",
+      "kind": "numerical",
+      "question": "In the evaluation of 45 tasks over five runs, which agent configuration achieved the highest mean task success rate, and what was that success rate in percent?"
+    },
+    {
+      "id": "2609.32993v1:text:0",
+      "kind": "figure_context",
+      "question": "How do the three training integrations with X-Tree differ in the role they give X-Tree nodes, and what does the OPSD integration specifically provide to the self-teacher?"
+    },
+    {
+      "id": "2610.06829v1:numeric",
+      "kind": "numerical",
+      "question": "In the WAI leaderboard slice on the public 9-app comparison set, what success rate (in percent) does the trained Gemma-4 backbone with K=3 Conformal Trajectory Selection (one selected trajectory per task) achieve on the Elation Clinical app?"
+    },
+    {
+      "id": "2610.20107v1:text:1",
+      "kind": "method",
+      "question": "In the compared systems of 'Why Generate a Click? Plug-in Decision Heads for Web Agents', how does the Cascade system differ from the Joint system, and why were the thresholds 0.9 and 0.5 chosen?"
+    },
+    {
+      "id": "2405.00516v1:numeric:rephrased",
+      "kind": "numerical",
+      "question": "In the paper 'Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning', what is the maximum Average Accuracy, in percent, among the ten listed model configurations (fine-tuned T5 variants and combinations with CC-Net)?"
+    },
+    {
+      "id": "2405.20309v2:numeric:rephrased",
+      "kind": "numerical",
+      "question": "In the Large Language Models Can Self-Improve At Web Agent Tasks paper's metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories, what is the maximum number of trajectories reported across the rows 'All Trajectories' and 'Plausible Trajectories P'?"
+    },
+    {
+      "id": "2509.21072v1:numeric:rephrased",
+      "kind": "numerical",
+      "question": "In the Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution paper's success-rate comparison of baseline LLM and VLM agents on VisualWebArena, what is the maximum Success Rate (%) in the Classifieds column across the reported rows?"
+    },
+    {
+      "id": "2510.03285v1:text:0:rephrased",
+      "kind": "figure_context",
+      "question": "In WAREX: Web Agent Reliability Evaluation on Existing Benchmarks, how does the framework's network proxy enable controlled web failures to reach the agent without altering the origin server?"
+    },
+    {
+      "id": "2410.02052v5:text:0:rephrased",
+      "kind": "figure_context",
+      "question": "In the paper \"ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning\", how does the in-context reflection-improvement loop for an R-MCTS agent let the agent reuse experience across tasks, and what does the agent contrast when generating a reflection?"
+    },
+    {
+      "id": "2609.33335v1:text:0:rephrased",
+      "kind": "figure_context",
+      "question": "In \"Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training\", how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions at the 710 fixed ALFWorld decision points, and what does the paper report about the size of that prediction-preference gap?"
+    },
+    {
+      "id": "2608.15491v1:numeric:rephrased",
+      "kind": "numerical",
+      "question": "In the paper HxAgent: Iterative Agent Planning for End-to-End Web Application Testing, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row in the sequence action generation performance evaluation on the real-world dataset?"
+    },
+    {
+      "id": "2608.14641v1:text:1:recovered",
+      "kind": "method",
+      "question": "In the paper \"Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks\", how is a router's operating point on a benchmark defined, and what are the two central coordinates of that metrics vector?"
+    },
+    {
+      "id": "RDEV-002",
+      "kind": "pilot_control",
+      "question": "What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?"
+    },
+    {
+      "id": "RDEV-004",
+      "kind": "pilot_control",
+      "question": "Which three machine-agent configurations have the highest overall success rates in WebArena's main prompting comparison?"
+    },
+    {
+      "id": "RDEV-008",
+      "kind": "pilot_control",
+      "question": "In WALT's Classifieds ablation, group configurations by backbone and give the unweighted mean success rate and the number of contributing configurations."
+    },
+    {
+      "id": "RDEV-020",
+      "kind": "pilot_control",
+      "question": "For GPT-5-mini with text DOM parsing and self-verification in WALT's Classifieds ablation, how do success rate and average steps change when discovered tools are enabled?"
+    },
+    {
+      "id": "VIS-004",
+      "kind": "visual_chart",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "subcategory": "panel_comparison"
+    },
+    {
+      "id": "VIS-012",
+      "kind": "visual_chart",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "subcategory": "trend"
+    },
+    {
+      "id": "VIS-023",
+      "kind": "visual_chart",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "subcategory": "ranking"
+    },
+    {
+      "id": "VIS-032",
+      "kind": "visual_chart",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "subcategory": "trend"
+    },
+    {
+      "id": "CUR-005",
+      "kind": "visual_chart",
+      "question": "In World-Model-Augmented Web Agents with Action Correction, which benchmark has the largest human-versus-web-agent success gap, and which has the smallest?",
+      "subcategory": "category_comparison"
+    },
+    {
+      "id": "CUR-008",
+      "kind": "visual_chart",
+      "question": "In Tree Search for Language Model Agents, does most of the initial VisualWebArena success improvement come from introducing a small search budget or from increasing an already large budget?",
+      "subcategory": "trend"
+    },
+    {
+      "id": "ROUTE-NL-01",
+      "kind": "planner_extension",
+      "question": "Find research papers that describe using memory to improve browser agents. Explain the techniques with source-backed examples.",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-02",
+      "kind": "planner_extension",
+      "question": "Which papers describe reusable tools or skills for browser agents, and how are those tools acquired?",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-03",
+      "kind": "planner_extension",
+      "question": "Find evidence about tree search and planning in web agents. Describe the reported approaches.",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-04",
+      "kind": "planner_extension",
+      "question": "Which studies reduce redundant visual tokens when processing screenshots? Explain their approaches.",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-05",
+      "kind": "planner_extension",
+      "question": "Find papers about feedback-driven self-refinement of web agents and explain how the feedback is used.",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-06",
+      "kind": "planner_extension",
+      "question": "Which studies reuse demonstrations or workflows for web navigation? Explain their methods.",
+      "subcategory": "discovery"
+    },
+    {
+      "id": "ROUTE-NL-07",
+      "kind": "planner_extension",
+      "question": "Find DOM-Q-NET passages about agent evaluation and return their linked numerical measurements with metric names and source citations.",
+      "subcategory": "scoped_linked"
+    },
+    {
+      "id": "ROUTE-NL-08",
+      "kind": "planner_extension",
+      "question": "Find WALT passages about tools and evaluation and show the linked measured results with their metrics and source citations.",
+      "subcategory": "scoped_linked"
+    },
+    {
+      "id": "ROUTE-NL-09",
+      "kind": "planner_extension",
+      "question": "Find AutoWebWorld passages about construction costs and show their linked numerical measurements with units and source citations.",
+      "subcategory": "scoped_linked"
+    },
+    {
+      "id": "ROUTE-NL-10",
+      "kind": "planner_extension",
+      "question": "Across the research corpus, find passages about memory in web agents and show linked measured results with metric names and source citations.",
+      "subcategory": "global_linked"
+    },
+    {
+      "id": "ROUTE-NL-11",
+      "kind": "planner_extension",
+      "question": "Find passages across the papers about agent planning and show their linked numerical measurements with metric names and source citations.",
+      "subcategory": "global_linked"
+    },
+    {
+      "id": "ROUTE-NL-12",
+      "kind": "planner_extension",
+      "question": "Find passages across the papers about reusable tools and show their linked measured results with metric names and source citations.",
+      "subcategory": "global_linked"
+    }
+  ]
+}

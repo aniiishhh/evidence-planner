@@ -115,7 +115,8 @@ class Step(Strict):
     # Strings retain compatibility with saved programs, but are forbidden in new
     # model output. New conditions execute exactly like row_predicates.
     conditions: list[RowPredicate | str]
-    population: Literal["selected_rows", "source_family"] = "selected_rows"
+    population: Literal["selected_rows", "source_family"] = Field(default="selected_rows",
+        description="selected_rows permits explicit rows or [] for all selected column rows; source_family is ONLY a verified continuation union with every rows=[]")
     comparison: Literal["lt", "le", "gt", "ge", "eq", "ne"] | None = None
     attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
     row_predicates: list[RowPredicate] = Field(default_factory=list, max_length=12)
@@ -225,6 +226,16 @@ returns task labels, literal list provenance and unmatched keys; no separate tex
 """
 COMPILE_PROMPT += EXECUTABLE_CONDITIONS
 VERIFY_PROMPT += EXECUTABLE_CONDITIONS
+POPULATION_GUIDANCE = """
+population=selected_rows for literal row subsets and lookup/paired operands, even when their column belongs to a table family. rows=[] already selects every row in that column. population=source_family ONLY requests an unfiltered union of verified continuation columns and requires every rows=[]. It must never accompany an explicit row subset.
+For 'how many rows/configurations/entries are reported', use count (count_distinct only if explicitly distinct), not lookup listing values. Numbers in row labels are identifiers, not the requested count. Within-paper mean/sum/min/max is a Step operation, not a cross-paper combine.
+Read the complete header path, section and row configuration. Repeated same-name metrics under different benchmarks are separate quantities. If the question does not distinguish two matching benchmark columns, report each separately instead of guessing a benchmark.
+"""
+COMPILE_PROMPT += POPULATION_GUIDANCE
+VERIFY_PROMPT += POPULATION_GUIDANCE
+SCOPE_PROMPT += """
+Corpus evidence discovery ('find papers/passages describing ...') without named per-paper answer requests is ONE semantic search, not multi_requests. Keep paper_ids=[] and regions=[] so all papers can compete in retrieval. Discovery requesting passages AND their linked measured results is ONE hybrid search; preserve its global or explicitly named-paper scope. Only decompose when the user asks distinct per-paper answers or a scientific cross-paper reduction. For a broad hybrid request choose labels=[passage,table_row] so source-linked text and numerical evidence are available together.
+"""
 
 
 def literal_question_parts(question):
@@ -341,7 +352,18 @@ def program_schema(wire, catalog):
             else:
                 branch["properties"]["comparison"] = {"type": "null"}
             branch["properties"]["selections"]["items"] = {"anyOf": selections}
-            choices.append(branch)
+            subset = deepcopy(branch)
+            subset["properties"]["population"]["enum"] = ["selected_rows"]
+            choices.append(subset)
+            if not percent_only and operations != ["compare"]:
+                family = deepcopy(branch)
+                family["properties"]["population"]["enum"] = ["source_family"]
+                family["properties"]["selections"]["items"] = {"anyOf": deepcopy(selections)}
+                for selection in family["properties"]["selections"]["items"]["anyOf"]:
+                    selection["properties"]["rows"]["maxItems"] = 0
+                family["properties"]["operation"]["enum"] = [
+                    op for op in operations if op not in {"difference", "relative_change", "ratio"}]
+                choices.append(family)
     schema["$defs"]["Step"] = {"anyOf": choices}
     return schema
 
@@ -477,7 +499,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             if not scope.search_more and (not exhaustive or population_complete):
                 break
             if info["candidate_catalog_complete"] or round_number == 1:
-                if scope.kind == "semantic":
+                if scope.kind in {"semantic", "hybrid"}:
                     # Non-exhaustive evidence discovery can still use the real
                     # FAISS corpus after metadata expansion hits its budget.
                     # This never licenses a numerical all-record aggregate.

@@ -6,7 +6,9 @@ Current mixed-answering work: read [repairs and measured limitations](mixed-evid
 
 | Study | Report |
 | --- | --- |
-| Overall current results | [283-question report](../overall-results.md) · [machine-readable results](overall-results-v1.json); fresh non-chart answers and final curated chart set, with separate estimator studies |
+| Current estimator replay | [Full route replay and calibration](estimator-choice-v2.md) · [JSON](estimator-choice-v2.json) · [fresh forward timings](estimator-choice-v2-forward.json); improved time estimates, retained route ordering, and explicit pause-state limitations |
+| Latest paired improvement | [Fresh engine/RAG comparison](accuracy-routing-v2.md) · [JSON](accuracy-routing-v2.json) · [route audit](accuracy-routing-audit-v2.json); numerical 57/60, original-core 245/283, curated NL showcase 46/50 |
+| Prior overall results | [283-question report](../overall-results.md) · [machine-readable results](overall-results-v1.json); fresh non-chart answers and final curated chart set, with separate estimator studies |
 | Chart metadata pilot | [Two charts, three models, structured interpretation and prose audit](chart-metadata-v1.md); Gemma leads this small development test; no production activation |
 | VLM ingestion pilot | [Four source regions, first-pass results and format diagnostics](vlm-quick-v1.md); small development comparison, not a general model ranking |
 | Numerical/hybrid planner | [Evaluation](planner-evaluation-v1.md) · [route audit](routing-audit-v1.md) |

@@ -23,6 +23,13 @@ FEATURES = (*FEATURES, 'selection_count', 'source_count', 'selected_rows', 'requ
             'eligible_vectors', 'eligible_fraction', 'region_filters', 'paper_filters',
             'text_column', 'row_predicates', 'op_lookup', 'op_extrema', 'op_aggregate',
             'op_distinct', 'op_paired', 'op_compare')
+FEATURES = (*FEATURES, 'operator_idle_seconds', 'op_hybrid')
+
+
+def runtime_state(api):
+    """One pre-execution snapshot; no result/timing of the proposed operation."""
+    now = perf_counter()
+    return {'operator_idle_seconds': min(1.0, max(0.0, now - getattr(api, '_last_operator_finished', now)))}
 
 
 def identity(api):

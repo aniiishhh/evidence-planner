@@ -28,7 +28,7 @@ def test_full_reporting_title_is_not_replaced_by_baseline_names():
 
 def test_numerical_scope_requires_a_known_nonempty_region_but_explanations_do_not():
     s = schema(Scope.model_json_schema(), {"region:x": {"paper": "a"}}, [])
-    numeric, other = s["anyOf"]
+    numeric, other = [b for b in s["anyOf"] if b["properties"]["multi_requests"].get("maxItems") == 0]
     assert numeric["properties"]["regions"]["minItems"] == 1
     assert numeric["properties"]["regions"]["items"]["enum"] == ["region:x"]
     assert other["properties"]["kind"]["enum"] == ["semantic", "hybrid"]
@@ -59,3 +59,20 @@ def test_unbound_descriptions_cannot_be_offered_as_executable_capability_filters
                               attribute_states={"empty": {}, "unknown": {"r": None},
                                                 "present": {"r": True}, "absent": {"r": False}})
     assert set(bound_attributes(catalog)) == {"present", "absent"}
+
+
+def test_benchmark_and_common_unit_words_do_not_hard_restrict_reporting_source():
+    papers = {"arena": {"short_name": "ExampleArena"}, "step": {"short_name": "SteP"},
+              "new": {"short_name": "NewMethod"}}
+    assert reporting_papers("In the ExampleArena comparison of NewMethod variants, which wins?", papers) == []
+    assert reporting_papers("What maximum number of steps (one step per action) is reported?", papers) == []
+    assert reporting_papers("In ExampleArena's own paper, what is reported?", papers) == ["arena"]
+    assert reporting_papers("What does SteP report?", papers) == ["step"]
+
+
+def test_single_paper_schema_cannot_confuse_arithmetic_with_cross_paper_combination():
+    s = schema(Scope.model_json_schema(), {"region:x": {"paper": "a"}}, [])
+    single = [b for b in s["anyOf"] if b["properties"]["multi_requests"].get("maxItems") == 0]
+    assert all(b["properties"]["combine"]["enum"] == ["separate"] for b in single)
+    multiple = [b for b in s["anyOf"] if b not in single]
+    assert all(b["properties"]["multi_requests"]["minItems"] == 2 for b in multiple)

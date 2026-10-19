@@ -1,0 +1,213 @@
+{
+  "protocol": {
+    "cases": [
+      "2405.20309v2:numeric:rephrased:op0",
+      "RDEV-008:op1",
+      "2506.06698v1:numeric:op0",
+      "2410.00689v2:numeric:op0",
+      "CORPUS-CROSS-1:op3",
+      "2606.10423v1:numeric:op0",
+      "RDEV-012:op1",
+      "2608.00335v1:numeric:op0",
+      "2507.11662v3:numeric:op0",
+      "2305.11854v4:numeric:rephrased:op0",
+      "2608.15491v1:text:0:op1",
+      "2605.24786v1:text:0:op0",
+      "2507.11662v3:text:1:op1",
+      "2202.08137v2:text:0:rephrased:op2",
+      "2506.06698v1:text:0:op0",
+      "coverage:DEMO-0-semantic-40-405:0",
+      "CUR-002:op0",
+      "2305.11854v4:text:0:rephrased:op0",
+      "2306.00245v2:text:1:op1",
+      "CORPUS-CROSS-1:op1",
+      "RDEV-019:op1",
+      "coverage:DEMO-8-hybrid-40-558:0",
+      "coverage:DEMO-7-hybrid-2-533:0",
+      "coverage:DEMO-7-hybrid-10-536:0",
+      "ROUTE-NL-10:op1",
+      "ROUTE-NL-11:op1",
+      "ROUTE-NL-08:op1",
+      "coverage:DEMO-5-hybrid-10-500:0",
+      "coverage:DEMO-8-hybrid-10-555:0",
+      "coverage:DEMO-5-hybrid-2-498:0"
+    ],
+    "model_sha256": "abd2bfd9410e03de260685c37b3dd7e21a7856dd86934d8a3753f7e54b773136",
+    "script_sha256": "c8b58b044e6790c3ea313ee8862de62f39db507438eb45bf47bb83a6057bbec4",
+    "policy": "Ten stable-hash distinct questions per physical family from the source-held-out partition; warm two repetitions and post-one-second-pause one repetition per eligible route in randomized order. A single prospective check after the model was chosen, no refit or timing retries. Same corpus/programs, fresh timings; not new unseen-paper QA."
+  },
+  "equivalent_outputs": 60,
+  "results": {
+    "all": {
+      "before": {
+        "operations": 60,
+        "questions": 29,
+        "exact_fastest": 41,
+        "within_20_percent": 47,
+        "within_factor_2": 49,
+        "median_prediction_factor": 1.4524934422690452,
+        "median_absolute_error_ms": 1.5042092754860439,
+        "p95_regret": 1.5778939327965347,
+        "selected_ms": 669.2781669553369,
+        "oracle_ms": 579.1150408331305,
+        "route_counts": {
+          "N_ORDER": 9,
+          "N_POST": 11,
+          "P05": 16,
+          "P06": 4,
+          "P05_POST": 13,
+          "P06_POST": 7
+        },
+        "fastest_route_counts": {
+          "N_POST": 10,
+          "N_ORDER": 10,
+          "P05": 16,
+          "P06": 4,
+          "P05_POST": 19,
+          "P06_POST": 1
+        }
+      },
+      "after": {
+        "operations": 60,
+        "questions": 29,
+        "exact_fastest": 41,
+        "within_20_percent": 47,
+        "within_factor_2": 49,
+        "median_prediction_factor": 1.3712311482958592,
+        "median_absolute_error_ms": 1.0573260338691708,
+        "p95_regret": 1.5778939327965347,
+        "selected_ms": 669.2781669553369,
+        "oracle_ms": 579.1150408331305,
+        "route_counts": {
+          "N_ORDER": 9,
+          "N_POST": 11,
+          "P05": 16,
+          "P06": 4,
+          "P05_POST": 13,
+          "P06_POST": 7
+        },
+        "fastest_route_counts": {
+          "N_POST": 10,
+          "N_ORDER": 10,
+          "P05": 16,
+          "P06": 4,
+          "P05_POST": 19,
+          "P06_POST": 1
+        }
+      }
+    },
+    "warm": {
+      "before": {
+        "operations": 30,
+        "questions": 29,
+        "exact_fastest": 25,
+        "within_20_percent": 28,
+        "within_factor_2": 23,
+        "median_prediction_factor": 1.4524934422690452,
+        "median_absolute_error_ms": 0.7803984627046925,
+        "p95_regret": 1.1902838295807598,
+        "selected_ms": 164.40770938061178,
+        "oracle_ms": 163.623251253739,
+        "route_counts": {
+          "N_ORDER": 7,
+          "N_POST": 3,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 10
+        },
+        "fastest_route_counts": {
+          "N_POST": 6,
+          "N_ORDER": 4,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 10
+        }
+      },
+      "after": {
+        "operations": 30,
+        "questions": 29,
+        "exact_fastest": 25,
+        "within_20_percent": 28,
+        "within_factor_2": 23,
+        "median_prediction_factor": 1.3217070135417406,
+        "median_absolute_error_ms": 0.47753207383385077,
+        "p95_regret": 1.1902838295807598,
+        "selected_ms": 164.40770938061178,
+        "oracle_ms": 163.623251253739,
+        "route_counts": {
+          "N_ORDER": 7,
+          "N_POST": 3,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 10
+        },
+        "fastest_route_counts": {
+          "N_POST": 6,
+          "N_ORDER": 4,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 10
+        }
+      }
+    },
+    "idle": {
+      "before": {
+        "operations": 30,
+        "questions": 29,
+        "exact_fastest": 16,
+        "within_20_percent": 19,
+        "within_factor_2": 26,
+        "median_prediction_factor": 1.4575464618930967,
+        "median_absolute_error_ms": 2.0142710009258136,
+        "p95_regret": 2.193920795974045,
+        "selected_ms": 504.87045757472515,
+        "oracle_ms": 415.4917895793915,
+        "route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 8,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 3,
+          "P06_POST": 7
+        },
+        "fastest_route_counts": {
+          "N_POST": 4,
+          "N_ORDER": 6,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 9,
+          "P06_POST": 1
+        }
+      },
+      "after": {
+        "operations": 30,
+        "questions": 29,
+        "exact_fastest": 16,
+        "within_20_percent": 19,
+        "within_factor_2": 26,
+        "median_prediction_factor": 1.3716106509376074,
+        "median_absolute_error_ms": 3.137910213555908,
+        "p95_regret": 2.193920795974045,
+        "selected_ms": 504.87045757472515,
+        "oracle_ms": 415.4917895793915,
+        "route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 8,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 3,
+          "P06_POST": 7
+        },
+        "fastest_route_counts": {
+          "N_POST": 4,
+          "N_ORDER": 6,
+          "P05": 8,
+          "P06": 2,
+          "P05_POST": 9,
+          "P06_POST": 1
+        }
+      }
+    }
+  },
+  "median_planning_ms": 3.9229998365044594
+}

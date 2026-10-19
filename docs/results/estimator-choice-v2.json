@@ -1,0 +1,737 @@
+{
+  "policy": "All 671 captured DB dispatches from the 295-question evaluation, including auxiliary work; plus separately labeled physical coverage probes. Source-scope groups use a fixed 60/20/20 hash split; broad requests are grouped by original question, not held-out papers. Identical programs never cross splits. Two randomized warm measurements per route; seven stable-hash cases per split/family also get one second idle before each route (outside timers). No QA grades, forced routes, or timing retries.",
+  "identity": "0383903f66d566d7ad7a2d3a0b91471957a3a3a0dd6508bb2e1f64ce022db8c8",
+  "family": "context_calibrated_prior_log",
+  "selection_rule": "Source-group mean(3*log route regret + .25*log prediction factor), tuning only; corrections must not worsen tuning near-fastest choices or summed execution time",
+  "development_note": "Initial absolute/relative candidates failed the activation gate and were preserved. Route-changing corrections also failed to generalize. Final context calibration preserves prior ordering; all candidates use one shared activity snapshot as production does. The same held-out fold is reused for development assessment; a separate forward audit supplies fresh timing validation.",
+  "candidates": [
+    {
+      "family": "context_calibrated_prior_log",
+      "shrinkage": 0.25,
+      "loss": 0.24598134368031968,
+      "admissible": true,
+      "operations": 161,
+      "questions": 68,
+      "exact_fastest": 142,
+      "within_20_percent": 152,
+      "within_factor_2": 143,
+      "median_prediction_factor": 1.249680532471965,
+      "median_absolute_error_ms": 0.3594046838202609,
+      "p95_regret": 1.205081528328018,
+      "selected_ms": 2339.2271297052503,
+      "oracle_ms": 906.0883976053447,
+      "route_counts": {
+        "P05": 110,
+        "P06": 16,
+        "N_ORDER": 15,
+        "N_POST": 6,
+        "P05_POST": 3,
+        "P06_POST": 11
+      },
+      "fastest_route_counts": {
+        "P05": 109,
+        "P06": 17,
+        "N_POST": 12,
+        "P05_POST": 7,
+        "N_ORDER": 9,
+        "P06_POST": 7
+      }
+    },
+    {
+      "family": "context_calibrated_prior_log",
+      "shrinkage": 0.5,
+      "loss": 0.23937245788115377,
+      "admissible": true,
+      "operations": 161,
+      "questions": 68,
+      "exact_fastest": 142,
+      "within_20_percent": 152,
+      "within_factor_2": 145,
+      "median_prediction_factor": 1.2098635210498039,
+      "median_absolute_error_ms": 0.34735305163434127,
+      "p95_regret": 1.205081528328018,
+      "selected_ms": 2339.2271297052503,
+      "oracle_ms": 906.0883976053447,
+      "route_counts": {
+        "P05": 110,
+        "P06": 16,
+        "N_ORDER": 15,
+        "N_POST": 6,
+        "P05_POST": 3,
+        "P06_POST": 11
+      },
+      "fastest_route_counts": {
+        "P05": 109,
+        "P06": 17,
+        "N_POST": 12,
+        "P05_POST": 7,
+        "N_ORDER": 9,
+        "P06_POST": 7
+      }
+    },
+    {
+      "family": "context_calibrated_prior_log",
+      "shrinkage": 1.0,
+      "loss": 0.232666927670522,
+      "admissible": true,
+      "operations": 161,
+      "questions": 68,
+      "exact_fastest": 142,
+      "within_20_percent": 152,
+      "within_factor_2": 144,
+      "median_prediction_factor": 1.1554598085177794,
+      "median_absolute_error_ms": 0.332397986552869,
+      "p95_regret": 1.205081528328018,
+      "selected_ms": 2339.2271297052503,
+      "oracle_ms": 906.0883976053447,
+      "route_counts": {
+        "P05": 110,
+        "P06": 16,
+        "N_ORDER": 15,
+        "N_POST": 6,
+        "P05_POST": 3,
+        "P06_POST": 11
+      },
+      "fastest_route_counts": {
+        "P05": 109,
+        "P06": 17,
+        "N_POST": 12,
+        "P05_POST": 7,
+        "N_ORDER": 9,
+        "P06_POST": 7
+      }
+    }
+  ],
+  "splits": {
+    "train": {
+      "operations": 402,
+      "groups": 64,
+      "route_observations": 891
+    },
+    "tune": {
+      "operations": 163,
+      "groups": 25,
+      "route_observations": 371
+    },
+    "test": {
+      "operations": 202,
+      "groups": 32,
+      "route_observations": 469
+    }
+  },
+  "errors": [
+    {
+      "id": "RDEV-006:op1",
+      "state": "warm",
+      "error": "No stored values satisfy the requested source conditions"
+    },
+    {
+      "id": "RDEV-006:op1",
+      "state": "idle",
+      "error": "No stored values satisfy the requested source conditions"
+    }
+  ],
+  "equivalent_operations": 765,
+  "results": {
+    "qa_all_warm": {
+      "before": {
+        "operations": 670,
+        "questions": 294,
+        "exact_fastest": 635,
+        "within_20_percent": 652,
+        "within_factor_2": 606,
+        "median_prediction_factor": 1.272255597510325,
+        "median_absolute_error_ms": 0.35488070607314426,
+        "p95_regret": 1.00449178992044,
+        "selected_ms": 4021.193661727011,
+        "oracle_ms": 2613.5969914030284,
+        "route_counts": {
+          "P05": 482,
+          "P06": 100,
+          "N_ORDER": 56,
+          "N_POST": 21,
+          "P05_POST": 11
+        },
+        "fastest_route_counts": {
+          "P05": 468,
+          "P06": 114,
+          "N_ORDER": 47,
+          "N_POST": 30,
+          "P05_POST": 11
+        }
+      },
+      "after": {
+        "operations": 670,
+        "questions": 294,
+        "exact_fastest": 635,
+        "within_20_percent": 652,
+        "within_factor_2": 650,
+        "median_prediction_factor": 1.1119129733684407,
+        "median_absolute_error_ms": 0.18809379434365237,
+        "p95_regret": 1.00449178992044,
+        "selected_ms": 4021.193661727011,
+        "oracle_ms": 2613.5969914030284,
+        "route_counts": {
+          "P05": 482,
+          "P06": 100,
+          "N_ORDER": 56,
+          "N_POST": 21,
+          "P05_POST": 11
+        },
+        "fastest_route_counts": {
+          "P05": 468,
+          "P06": 114,
+          "N_ORDER": 47,
+          "N_POST": 30,
+          "P05_POST": 11
+        }
+      }
+    },
+    "qa_heldout_warm": {
+      "before": {
+        "operations": 163,
+        "questions": 71,
+        "exact_fastest": 158,
+        "within_20_percent": 160,
+        "within_factor_2": 138,
+        "median_prediction_factor": 1.2850358041058205,
+        "median_absolute_error_ms": 0.39550001281529745,
+        "p95_regret": 1.0,
+        "selected_ms": 786.6672261152416,
+        "oracle_ms": 782.294434029609,
+        "route_counts": {
+          "P06": 35,
+          "P05": 107,
+          "N_ORDER": 13,
+          "N_POST": 3,
+          "P05_POST": 5
+        },
+        "fastest_route_counts": {
+          "P06": 37,
+          "P05": 105,
+          "N_ORDER": 12,
+          "P05_POST": 5,
+          "N_POST": 4
+        }
+      },
+      "after": {
+        "operations": 163,
+        "questions": 71,
+        "exact_fastest": 158,
+        "within_20_percent": 160,
+        "within_factor_2": 156,
+        "median_prediction_factor": 1.1167676453104598,
+        "median_absolute_error_ms": 0.22959122439903723,
+        "p95_regret": 1.0,
+        "selected_ms": 786.6672261152416,
+        "oracle_ms": 782.294434029609,
+        "route_counts": {
+          "P06": 35,
+          "P05": 107,
+          "N_ORDER": 13,
+          "N_POST": 3,
+          "P05_POST": 5
+        },
+        "fastest_route_counts": {
+          "P06": 37,
+          "P05": 105,
+          "N_ORDER": 12,
+          "P05_POST": 5,
+          "N_POST": 4
+        }
+      }
+    },
+    "heldout_all_states": {
+      "before": {
+        "operations": 202,
+        "questions": 89,
+        "exact_fastest": 189,
+        "within_20_percent": 194,
+        "within_factor_2": 173,
+        "median_prediction_factor": 1.2849629656875514,
+        "median_absolute_error_ms": 0.6370997242242447,
+        "p95_regret": 1.0675912949353068,
+        "selected_ms": 2692.5364362541586,
+        "oracle_ms": 1372.044037329033,
+        "route_counts": {
+          "P06": 44,
+          "P05": 114,
+          "N_ORDER": 15,
+          "N_POST": 8,
+          "P05_POST": 16,
+          "P06_POST": 5
+        },
+        "fastest_route_counts": {
+          "P06": 47,
+          "P05": 111,
+          "N_ORDER": 15,
+          "P05_POST": 18,
+          "P06_POST": 3,
+          "N_POST": 8
+        }
+      },
+      "after": {
+        "operations": 202,
+        "questions": 89,
+        "exact_fastest": 189,
+        "within_20_percent": 194,
+        "within_factor_2": 192,
+        "median_prediction_factor": 1.1384311315154405,
+        "median_absolute_error_ms": 0.4316871590300999,
+        "p95_regret": 1.0675912949353068,
+        "selected_ms": 2692.5364362541586,
+        "oracle_ms": 1372.044037329033,
+        "route_counts": {
+          "P06": 44,
+          "P05": 114,
+          "N_ORDER": 15,
+          "N_POST": 8,
+          "P05_POST": 16,
+          "P06_POST": 5
+        },
+        "fastest_route_counts": {
+          "P06": 47,
+          "P05": 111,
+          "N_ORDER": 15,
+          "P05_POST": 18,
+          "P06_POST": 3,
+          "N_POST": 8
+        }
+      }
+    },
+    "heldout_idle": {
+      "before": {
+        "operations": 21,
+        "questions": 20,
+        "exact_fastest": 14,
+        "within_20_percent": 16,
+        "within_factor_2": 19,
+        "median_prediction_factor": 1.3193894095100511,
+        "median_absolute_error_ms": 2.2432108287564088,
+        "p95_regret": 1.6626691367437292,
+        "selected_ms": 1742.612585425377,
+        "oracle_ms": 426.6769993118942,
+        "route_counts": {
+          "P05": 7,
+          "P06_POST": 5,
+          "P05_POST": 2,
+          "N_POST": 5,
+          "N_ORDER": 2
+        },
+        "fastest_route_counts": {
+          "P05": 6,
+          "P05_POST": 5,
+          "P06_POST": 2,
+          "N_POST": 4,
+          "N_ORDER": 3,
+          "P06": 1
+        }
+      },
+      "after": {
+        "operations": 21,
+        "questions": 20,
+        "exact_fastest": 14,
+        "within_20_percent": 16,
+        "within_factor_2": 20,
+        "median_prediction_factor": 1.3737704508510868,
+        "median_absolute_error_ms": 2.0170054321144493,
+        "p95_regret": 1.6626691367437292,
+        "selected_ms": 1742.612585425377,
+        "oracle_ms": 426.6769993118942,
+        "route_counts": {
+          "P05": 7,
+          "P06_POST": 5,
+          "P05_POST": 2,
+          "N_POST": 5,
+          "N_ORDER": 2
+        },
+        "fastest_route_counts": {
+          "P05": 6,
+          "P05_POST": 5,
+          "P06_POST": 2,
+          "N_POST": 4,
+          "N_ORDER": 3,
+          "P06": 1
+        }
+      }
+    },
+    "coverage_warm": {
+      "before": {
+        "operations": 33,
+        "questions": 33,
+        "exact_fastest": 31,
+        "within_20_percent": 32,
+        "within_factor_2": 30,
+        "median_prediction_factor": 1.2675795261833704,
+        "median_absolute_error_ms": 0.969233106401381,
+        "p95_regret": 1.0013030514552765,
+        "selected_ms": 906.187416985631,
+        "oracle_ms": 256.4162495546043,
+        "route_counts": {
+          "P05_POST": 20,
+          "P06_POST": 4,
+          "P06": 9
+        },
+        "fastest_route_counts": {
+          "P05_POST": 20,
+          "P06_POST": 4,
+          "P06": 9
+        }
+      },
+      "after": {
+        "operations": 33,
+        "questions": 33,
+        "exact_fastest": 31,
+        "within_20_percent": 32,
+        "within_factor_2": 27,
+        "median_prediction_factor": 1.5170977078337793,
+        "median_absolute_error_ms": 2.0020543109067583,
+        "p95_regret": 1.0013030514552765,
+        "selected_ms": 906.187416985631,
+        "oracle_ms": 256.4162495546043,
+        "route_counts": {
+          "P05_POST": 20,
+          "P06_POST": 4,
+          "P06": 9
+        },
+        "fastest_route_counts": {
+          "P05_POST": 20,
+          "P06_POST": 4,
+          "P06": 9
+        }
+      }
+    }
+  },
+  "by_category": {
+    "figure_context": {
+      "before": {
+        "operations": 188,
+        "questions": 76,
+        "exact_fastest": 185,
+        "within_20_percent": 187,
+        "within_factor_2": 180,
+        "median_prediction_factor": 1.2296411983935303,
+        "median_absolute_error_ms": 0.3169135586719868,
+        "p95_regret": 1.0,
+        "selected_ms": 555.3237735293806,
+        "oracle_ms": 551.5944382641464,
+        "route_counts": {
+          "P05": 167,
+          "P06": 21
+        },
+        "fastest_route_counts": {
+          "P05": 164,
+          "P06": 24
+        }
+      },
+      "after": {
+        "operations": 188,
+        "questions": 76,
+        "exact_fastest": 185,
+        "within_20_percent": 187,
+        "within_factor_2": 185,
+        "median_prediction_factor": 1.1018305055126785,
+        "median_absolute_error_ms": 0.15870733190932007,
+        "p95_regret": 1.0,
+        "selected_ms": 555.3237735293806,
+        "oracle_ms": 551.5944382641464,
+        "route_counts": {
+          "P05": 167,
+          "P06": 21
+        },
+        "fastest_route_counts": {
+          "P05": 164,
+          "P06": 24
+        }
+      }
+    },
+    "method": {
+      "before": {
+        "operations": 250,
+        "questions": 90,
+        "exact_fastest": 245,
+        "within_20_percent": 248,
+        "within_factor_2": 228,
+        "median_prediction_factor": 1.2843335936577498,
+        "median_absolute_error_ms": 0.37318995304136404,
+        "p95_regret": 1.0,
+        "selected_ms": 1049.3222286459059,
+        "oracle_ms": 1043.348457897082,
+        "route_counts": {
+          "P05": 198,
+          "P06": 49,
+          "P05_POST": 3
+        },
+        "fastest_route_counts": {
+          "P05": 193,
+          "P06": 54,
+          "P05_POST": 3
+        }
+      },
+      "after": {
+        "operations": 250,
+        "questions": 90,
+        "exact_fastest": 245,
+        "within_20_percent": 248,
+        "within_factor_2": 245,
+        "median_prediction_factor": 1.1059631579924614,
+        "median_absolute_error_ms": 0.1905573440538706,
+        "p95_regret": 1.0,
+        "selected_ms": 1049.3222286459059,
+        "oracle_ms": 1043.348457897082,
+        "route_counts": {
+          "P05": 198,
+          "P06": 49,
+          "P05_POST": 3
+        },
+        "fastest_route_counts": {
+          "P05": 193,
+          "P06": 54,
+          "P05_POST": 3
+        }
+      }
+    },
+    "multi_source": {
+      "before": {
+        "operations": 24,
+        "questions": 5,
+        "exact_fastest": 22,
+        "within_20_percent": 23,
+        "within_factor_2": 17,
+        "median_prediction_factor": 1.3787187095616016,
+        "median_absolute_error_ms": 0.8716035054097762,
+        "p95_regret": 1.0458495385309745,
+        "selected_ms": 119.67880884185433,
+        "oracle_ms": 115.83735072053969,
+        "route_counts": {
+          "P06": 2,
+          "P05": 15,
+          "N_ORDER": 4,
+          "N_POST": 3
+        },
+        "fastest_route_counts": {
+          "P06": 3,
+          "P05": 14,
+          "N_ORDER": 3,
+          "N_POST": 4
+        }
+      },
+      "after": {
+        "operations": 24,
+        "questions": 5,
+        "exact_fastest": 22,
+        "within_20_percent": 23,
+        "within_factor_2": 23,
+        "median_prediction_factor": 1.1979903564970482,
+        "median_absolute_error_ms": 0.25690463110358097,
+        "p95_regret": 1.0458495385309745,
+        "selected_ms": 119.67880884185433,
+        "oracle_ms": 115.83735072053969,
+        "route_counts": {
+          "P06": 2,
+          "P05": 15,
+          "N_ORDER": 4,
+          "N_POST": 3
+        },
+        "fastest_route_counts": {
+          "P06": 3,
+          "P05": 14,
+          "N_ORDER": 3,
+          "N_POST": 4
+        }
+      }
+    },
+    "numerical": {
+      "before": {
+        "operations": 72,
+        "questions": 60,
+        "exact_fastest": 57,
+        "within_20_percent": 62,
+        "within_factor_2": 65,
+        "median_prediction_factor": 1.2208072255252653,
+        "median_absolute_error_ms": 0.16387128277268131,
+        "p95_regret": 1.426840561973875,
+        "selected_ms": 171.6043301858008,
+        "oracle_ms": 167.76945511810482,
+        "route_counts": {
+          "N_ORDER": 45,
+          "N_POST": 15,
+          "P06": 5,
+          "P05": 7
+        },
+        "fastest_route_counts": {
+          "N_ORDER": 38,
+          "N_POST": 22,
+          "P06": 5,
+          "P05": 7
+        }
+      },
+      "after": {
+        "operations": 72,
+        "questions": 60,
+        "exact_fastest": 57,
+        "within_20_percent": 62,
+        "within_factor_2": 70,
+        "median_prediction_factor": 1.198859341808351,
+        "median_absolute_error_ms": 0.1879347246647291,
+        "p95_regret": 1.426840561973875,
+        "selected_ms": 171.6043301858008,
+        "oracle_ms": 167.76945511810482,
+        "route_counts": {
+          "N_ORDER": 45,
+          "N_POST": 15,
+          "P06": 5,
+          "P05": 7
+        },
+        "fastest_route_counts": {
+          "N_ORDER": 38,
+          "N_POST": 22,
+          "P06": 5,
+          "P05": 7
+        }
+      }
+    },
+    "pilot_control": {
+      "before": {
+        "operations": 52,
+        "questions": 25,
+        "exact_fastest": 46,
+        "within_20_percent": 50,
+        "within_factor_2": 42,
+        "median_prediction_factor": 1.3661092153986054,
+        "median_absolute_error_ms": 0.7103053560651704,
+        "p95_regret": 1.0553592464386723,
+        "selected_ms": 279.35643470846117,
+        "oracle_ms": 274.8181635979563,
+        "route_counts": {
+          "P05": 35,
+          "N_POST": 3,
+          "N_ORDER": 7,
+          "P06": 5,
+          "P05_POST": 2
+        },
+        "fastest_route_counts": {
+          "P05": 32,
+          "N_POST": 4,
+          "N_ORDER": 6,
+          "P06": 8,
+          "P05_POST": 2
+        }
+      },
+      "after": {
+        "operations": 52,
+        "questions": 25,
+        "exact_fastest": 46,
+        "within_20_percent": 50,
+        "within_factor_2": 47,
+        "median_prediction_factor": 1.137300985534281,
+        "median_absolute_error_ms": 0.3105189450531065,
+        "p95_regret": 1.0553592464386723,
+        "selected_ms": 279.35643470846117,
+        "oracle_ms": 274.8181635979563,
+        "route_counts": {
+          "P05": 35,
+          "N_POST": 3,
+          "N_ORDER": 7,
+          "P06": 5,
+          "P05_POST": 2
+        },
+        "fastest_route_counts": {
+          "P05": 32,
+          "N_POST": 4,
+          "N_ORDER": 6,
+          "P06": 8,
+          "P05_POST": 2
+        }
+      }
+    },
+    "planner_extension": {
+      "before": {
+        "operations": 30,
+        "questions": 12,
+        "exact_fastest": 29,
+        "within_20_percent": 30,
+        "within_factor_2": 27,
+        "median_prediction_factor": 1.6736629247645078,
+        "median_absolute_error_ms": 4.011842336042233,
+        "p95_regret": 1.0,
+        "selected_ms": 241.63685436360538,
+        "oracle_ms": 241.60554143600166,
+        "route_counts": {
+          "P06": 12,
+          "P05": 12,
+          "P05_POST": 6
+        },
+        "fastest_route_counts": {
+          "P06": 13,
+          "P05": 11,
+          "P05_POST": 6
+        }
+      },
+      "after": {
+        "operations": 30,
+        "questions": 12,
+        "exact_fastest": 29,
+        "within_20_percent": 30,
+        "within_factor_2": 29,
+        "median_prediction_factor": 1.1283476107619301,
+        "median_absolute_error_ms": 0.9443750604987144,
+        "p95_regret": 1.0,
+        "selected_ms": 241.63685436360538,
+        "oracle_ms": 241.60554143600166,
+        "route_counts": {
+          "P06": 12,
+          "P05": 12,
+          "P05_POST": 6
+        },
+        "fastest_route_counts": {
+          "P06": 13,
+          "P05": 11,
+          "P05_POST": 6
+        }
+      }
+    },
+    "visual_chart": {
+      "before": {
+        "operations": 54,
+        "questions": 26,
+        "exact_fastest": 51,
+        "within_20_percent": 52,
+        "within_factor_2": 47,
+        "median_prediction_factor": 1.281596198028156,
+        "median_absolute_error_ms": 0.37427181692083467,
+        "p95_regret": 1.0057580351179582,
+        "selected_ms": 1604.2712314520031,
+        "oracle_ms": 218.6235843691975,
+        "route_counts": {
+          "P05": 48,
+          "P06": 6
+        },
+        "fastest_route_counts": {
+          "P05": 47,
+          "P06": 7
+        }
+      },
+      "after": {
+        "operations": 54,
+        "questions": 26,
+        "exact_fastest": 51,
+        "within_20_percent": 52,
+        "within_factor_2": 51,
+        "median_prediction_factor": 1.1005504305778346,
+        "median_absolute_error_ms": 0.18250292271361646,
+        "p95_regret": 1.0057580351179582,
+        "selected_ms": 1604.2712314520031,
+        "oracle_ms": 218.6235843691975,
+        "route_counts": {
+          "P05": 48,
+          "P06": 6
+        },
+        "fastest_route_counts": {
+          "P05": 47,
+          "P06": 7
+        }
+      }
+    }
+  }
+}

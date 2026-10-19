@@ -1,5 +1,7 @@
 # Focused estimator improvement
 
+Latest update (October 19): [current replay and calibration](results/estimator-choice-v2.md). All captured QA dispatches and separate coverage probes were timed; route-changing candidates did not generalize reliably. The final shared-context calibration improves predicted milliseconds while preserving prior route ordering. The checkpoint below documents the earlier implementation.
+
 1. Audit prediction/measurement boundaries and replay saved QA database operations; preserve frozen answers and references.
 2. Freeze a workload with grouped training/tuning/test partitions and a separately labeled curated route demonstration. Cover numerical, semantic and hybrid access with real data and existing mocks where useful.
 3. Measure eligible alternatives in randomized order, check result agreement, compare existing estimates, corrected regression and a small tree model. Select using tuning data only.
