@@ -1,0 +1,344 @@
+{
+  "protocol": "corpus-estimator-study-v1",
+  "source_report": "artifacts/revamp/corpus-v1/planner-study/report.json",
+  "source_report_sha256": "28e1e0351a91a3e3ad4c4c16673938f11803004ad575a4fbf56124f3c5d34c6e",
+  "descriptor": "data/revamp/corpus-v1/searchable.json",
+  "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
+  "model_family": "log_ridge",
+  "calibration_queries": 13,
+  "tuning_queries": 4,
+  "exact_fastest_choices": 6,
+  "test_summary": {
+    "queries": 7,
+    "within_20_percent": 6,
+    "route_counts": {
+      "N_ORDER": 2,
+      "N_POST": 2,
+      "P05": 1,
+      "P06": 1,
+      "P06_POST": 1
+    },
+    "fastest_route_counts": {
+      "N_ORDER": 2,
+      "N_POST": 2,
+      "P05": 1,
+      "P06": 1,
+      "P05_POST": 1
+    },
+    "median_regret_ratio": 1.0,
+    "p95_regret_ratio": 2.016706447165502,
+    "median_q_error": 1.4709297984287186,
+    "p95_q_error": 11.943321791762333,
+    "median_absolute_error_ms": 0.7061648576827062,
+    "median_all_routes_q_error": 1.5091709834560816,
+    "selected_execution_ms": 18.849729327484965,
+    "fastest_execution_ms": 15.126313315704465
+  },
+  "test_checks": [
+    {
+      "query_id": "5e04cd87064217b425fe3db005aad0a7dfb1cee7c91fbc84495094f5cc596cef",
+      "family": "numerical",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "selected_ms": 1.2792085763067007,
+      "fastest_ms": 1.2792085763067007,
+      "predicted_ms": 0.7416834584002204,
+      "regret_ratio": 1.0,
+      "q_error": 1.7247365595370012,
+      "absolute_error_ms": 0.5375251179064803,
+      "route_predictions": [
+        {
+          "route": "N_SCAN",
+          "predicted_ms": 2336.6991746752474,
+          "observed_ms": 1881.7099169827998,
+          "q_error": 1.2417956421370162
+        },
+        {
+          "route": "N_POST",
+          "predicted_ms": 1.6912722910422937,
+          "observed_ms": 2.1851251367479563,
+          "q_error": 1.292000790364343
+        },
+        {
+          "route": "N_ORDER",
+          "predicted_ms": 0.7416834584002204,
+          "observed_ms": 1.2792085763067007,
+          "q_error": 1.7247365595370012
+        }
+      ],
+      "planning_ms": 0.15641609206795692,
+      "analytical_planning_ms": 0.017709098756313324,
+      "analytical_selected": "N_ORDER"
+    },
+    {
+      "query_id": "938fedad08f5d08cdd8008f5292d5fa3b3615216d434cf7f9a13989ef15fe0a6",
+      "family": "numerical",
+      "selected": "N_POST",
+      "fastest": "N_POST",
+      "selected_ms": 0.4840835463255644,
+      "fastest_ms": 0.4840835463255644,
+      "predicted_ms": 0.46286315143252527,
+      "regret_ratio": 1.0,
+      "q_error": 1.0458459370277449,
+      "absolute_error_ms": 0.02122039489303912,
+      "route_predictions": [
+        {
+          "route": "N_SCAN",
+          "predicted_ms": 2522.6388944680493,
+          "observed_ms": 3224.5512916706502,
+          "q_error": 1.278245292555284
+        },
+        {
+          "route": "N_POST",
+          "predicted_ms": 0.46286315143252527,
+          "observed_ms": 0.4840835463255644,
+          "q_error": 1.0458459370277449
+        }
+      ],
+      "planning_ms": 0.03754207864403725,
+      "analytical_planning_ms": 0.010624993592500687,
+      "analytical_selected": "N_POST"
+    },
+    {
+      "query_id": "63aa884246731e2aaf61725bb1651130ef84e5163091ea11a219e8c2dc1861ff",
+      "family": "numerical",
+      "selected": "N_POST",
+      "fastest": "N_POST",
+      "selected_ms": 2.548791700974107,
+      "fastest_ms": 2.548791700974107,
+      "predicted_ms": 3.7490936629506337,
+      "regret_ratio": 1.0,
+      "q_error": 1.4709297984287186,
+      "absolute_error_ms": 1.200301961976527,
+      "route_predictions": [
+        {
+          "route": "N_SCAN",
+          "predicted_ms": 4402.250622578838,
+          "observed_ms": 1897.0646667294204,
+          "q_error": 2.3205590720154055
+        },
+        {
+          "route": "N_POST",
+          "predicted_ms": 3.7490936629506337,
+          "observed_ms": 2.548791700974107,
+          "q_error": 1.4709297984287186
+        }
+      ],
+      "planning_ms": 0.03295810893177986,
+      "analytical_planning_ms": 0.02437504008412361,
+      "analytical_selected": "N_POST"
+    },
+    {
+      "query_id": "5f27e31fd8a0a56df03b5b2066e29309cbda0d5776a214eca79e92bbb2ad2eaa",
+      "family": "attribute",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "selected_ms": 1.5598961617797613,
+      "fastest_ms": 1.5598961617797613,
+      "predicted_ms": 0.8537313040970551,
+      "regret_ratio": 1.0,
+      "q_error": 1.827151182454974,
+      "absolute_error_ms": 0.7061648576827062,
+      "route_predictions": [
+        {
+          "route": "N_SCAN",
+          "predicted_ms": 2921.385783735883,
+          "observed_ms": 3230.135625228286,
+          "q_error": 1.1056860902148884
+        },
+        {
+          "route": "N_POST",
+          "predicted_ms": 1.353276212182265,
+          "observed_ms": 1.6902294009923935,
+          "q_error": 1.248990698112372
+        },
+        {
+          "route": "N_ORDER",
+          "predicted_ms": 0.8537313040970551,
+          "observed_ms": 1.5598961617797613,
+          "q_error": 1.827151182454974
+        }
+      ],
+      "planning_ms": 0.08595874533057213,
+      "analytical_planning_ms": 0.035624951124191284,
+      "analytical_selected": "N_ORDER"
+    },
+    {
+      "query_id": "2a4b3c3803ba203d76a0c88d586d84cffbdfa3782bc41bd595280c2317e8c1ac",
+      "family": "semantic",
+      "selected": "P05",
+      "fastest": "P05",
+      "selected_ms": 1.5475205145776272,
+      "fastest_ms": 1.5475205145776272,
+      "predicted_ms": 1.4081337333471537,
+      "regret_ratio": 1.0,
+      "q_error": 1.0989868916066297,
+      "absolute_error_ms": 0.13938678123047343,
+      "route_predictions": [
+        {
+          "route": "P05",
+          "predicted_ms": 1.4081337333471537,
+          "observed_ms": 1.5475205145776272,
+          "q_error": 1.0989868916066297
+        },
+        {
+          "route": "P06",
+          "predicted_ms": 3.0369999829910297,
+          "observed_ms": 43.35070797242224,
+          "q_error": 14.274187756078854
+        }
+      ],
+      "planning_ms": 0.6976672448217869,
+      "analytical_planning_ms": 1.3215001672506332,
+      "analytical_selected": "P05"
+    },
+    {
+      "query_id": "dac87e939db9c41df7ff3819e6baf577669eec7bfe2a4ad8acce918db74e3bf2",
+      "family": "semantic",
+      "selected": "P06",
+      "fastest": "P06",
+      "selected_ms": 5.143249640241265,
+      "fastest_ms": 5.143249640241265,
+      "predicted_ms": 4.01163874599741,
+      "regret_ratio": 1.0,
+      "q_error": 1.2820819535091272,
+      "absolute_error_ms": 1.1316108942438552,
+      "route_predictions": [
+        {
+          "route": "P05",
+          "predicted_ms": 18.333337037830933,
+          "observed_ms": 28.369228821247816,
+          "q_error": 1.5474121684834445
+        },
+        {
+          "route": "P06",
+          "predicted_ms": 4.01163874599741,
+          "observed_ms": 5.143249640241265,
+          "q_error": 1.2820819535091272
+        }
+      ],
+      "planning_ms": 11.503833346068859,
+      "analytical_planning_ms": 9.972374886274338,
+      "analytical_selected": "P06"
+    },
+    {
+      "query_id": "2dd9a29580dfbe41092ec5c1b8afd040a769a0676ddb69ba2f58e0975dc43918",
+      "family": "hybrid",
+      "selected": "P06_POST",
+      "fastest": "P05_POST",
+      "selected_ms": 6.28697918727994,
+      "fastest_ms": 2.5635631754994392,
+      "predicted_ms": 0.38620599298457126,
+      "regret_ratio": 2.4524377816650045,
+      "q_error": 16.2788234814655,
+      "absolute_error_ms": 5.900773194295368,
+      "route_predictions": [
+        {
+          "route": "P05_POST",
+          "predicted_ms": 1.0726361391138584,
+          "observed_ms": 2.5635631754994392,
+          "q_error": 2.389965321900572
+        },
+        {
+          "route": "P05_SCAN",
+          "predicted_ms": 1287.125644614967,
+          "observed_ms": 3198.7495420034975,
+          "q_error": 2.4851882606692812
+        },
+        {
+          "route": "P06_POST",
+          "predicted_ms": 0.38620599298457126,
+          "observed_ms": 6.28697918727994,
+          "q_error": 16.2788234814655
+        },
+        {
+          "route": "P06_SCAN",
+          "predicted_ms": 1119.5168764372124,
+          "observed_ms": 1883.7766039650887,
+          "q_error": 1.6826692331428552
+        }
+      ],
+      "planning_ms": 0.8530411869287491,
+      "analytical_planning_ms": 1.2409589253365993,
+      "analytical_selected": "P05_POST"
+    }
+  ],
+  "comparisons": {
+    "attribute": {
+      "queries": 1,
+      "fitted_execution_ms": 1.5598961617797613,
+      "fitted_planning_ms": 0.08595874533057213,
+      "fitted_with_planning_ms": 1.6458549071103334,
+      "analytical_execution_ms": 1.5598961617797613,
+      "analytical_planning_ms": 0.035624951124191284,
+      "analytical_with_planning_ms": 1.5955211129039526,
+      "fixed_execution_ms": {
+        "N_ORDER": 1.5598961617797613,
+        "N_POST": 1.6902294009923935,
+        "N_SCAN": 3230.135625228286
+      },
+      "fixed_with_legal_fallback_ms": {
+        "N_ORDER": 1.5598961617797613,
+        "N_POST": 1.6902294009923935,
+        "N_SCAN": 3230.135625228286
+      }
+    },
+    "hybrid": {
+      "queries": 1,
+      "fitted_execution_ms": 6.28697918727994,
+      "fitted_planning_ms": 0.8530411869287491,
+      "fitted_with_planning_ms": 7.140020374208689,
+      "analytical_execution_ms": 2.5635631754994392,
+      "analytical_planning_ms": 1.2409589253365993,
+      "analytical_with_planning_ms": 3.8045221008360386,
+      "fixed_execution_ms": {
+        "P05_POST": 2.5635631754994392,
+        "P05_SCAN": 3198.7495420034975,
+        "P06_POST": 6.28697918727994,
+        "P06_SCAN": 1883.7766039650887
+      },
+      "fixed_with_legal_fallback_ms": {
+        "P05_POST": 2.5635631754994392,
+        "P05_SCAN": 3198.7495420034975,
+        "P06_POST": 6.28697918727994,
+        "P06_SCAN": 1883.7766039650887
+      }
+    },
+    "numerical": {
+      "queries": 3,
+      "fitted_execution_ms": 4.312083823606372,
+      "fitted_planning_ms": 0.22691627964377403,
+      "fitted_with_planning_ms": 4.539000103250146,
+      "analytical_execution_ms": 4.312083823606372,
+      "analytical_planning_ms": 0.05270913243293762,
+      "analytical_with_planning_ms": 4.3647929560393095,
+      "fixed_execution_ms": {
+        "N_POST": 5.2180003840476274,
+        "N_SCAN": 7003.32587538287
+      },
+      "fixed_with_legal_fallback_ms": {
+        "N_ORDER": 4.312083823606372,
+        "N_POST": 5.2180003840476274,
+        "N_SCAN": 7003.32587538287
+      }
+    },
+    "semantic": {
+      "queries": 2,
+      "fitted_execution_ms": 6.6907701548188925,
+      "fitted_planning_ms": 12.201500590890646,
+      "fitted_with_planning_ms": 18.89227074570954,
+      "analytical_execution_ms": 6.6907701548188925,
+      "analytical_planning_ms": 11.293875053524971,
+      "analytical_with_planning_ms": 17.984645208343863,
+      "fixed_execution_ms": {
+        "P05": 29.916749335825443,
+        "P06": 48.49395761266351
+      },
+      "fixed_with_legal_fallback_ms": {
+        "P05": 29.916749335825443,
+        "P06": 48.49395761266351
+      }
+    }
+  },
+  "qualification": "One warm local study on the expanded real corpus: 13 calibration, four tuning, seven held-out typed physical probes. All eligible alternative executions agreed. No LLM/network time, QA accuracy, route quotas or new mock sweep. Small sample and losing hybrid case are retained; not a universal optimizer guarantee."
+}
