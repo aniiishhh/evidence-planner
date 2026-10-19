@@ -6,6 +6,12 @@ from scipy.optimize import nnls
 
 def predict(model, features):
     x = np.asarray(features, dtype=float)
+    if model.get('model_family') == 'context_calibrated_prior_log':
+        base = prior_prediction(model['prior'], model['features'], x)
+        # Every eligible route receives the SAME source/query context correction.
+        # Route ordering remains the prior's; only predicted milliseconds change.
+        correction = predict(model['context_model'], x[model['context_indices']])
+        return max(.000001, base * correction ** model['shrinkage'])
     if model.get('model_family') == 'extra_trees_log':
         # Portable numerical arrays, not pickle; sklearn is needed only to train.
         x = x.astype(np.float32)
@@ -22,6 +28,19 @@ def predict(model, features):
         x = np.r_[x[:n], np.log1p(np.maximum(0, x[n:]))] / np.asarray(model['scales'])
         return float(np.exp(np.clip(x @ np.asarray(model['weights']), -13, 20)))
     return max(.000001, float(x @ np.asarray(model['weights'])))
+
+
+def prior_prediction(prior, feature_names, features):
+    """Replay a compatible prior's feature contract and activity correction."""
+    values = dict(zip(feature_names, features, strict=True))
+    base = predict(prior, [values[f] for f in prior['features']])
+    calibration = prior.get('idle_calibration')
+    if calibration:
+        fraction = min(1, max(0, (values['operator_idle_seconds'] - calibration['active_seconds']) /
+                             (calibration['idle_seconds'] - calibration['active_seconds'])))
+        route = next((r for r in calibration['route_factors'] if values.get(r) == 1), None)
+        base *= 1 + fraction * (calibration['route_factors'].get(route, 1) - 1)
+    return float(base)
 
 
 def fit(plans, features, routes):

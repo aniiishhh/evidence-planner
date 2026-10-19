@@ -8,7 +8,7 @@ The [original proposal](Proposal/Completeness_Aware_Query_Processingfor_Research
 
 ## Current snapshot
 
-Results recorded **October 19, 2026**: [full evaluation report](docs/results/accuracy-routing-v2.md) · [machine-readable results](docs/results/accuracy-routing-v2.json). All scores below describe this run.
+Results recorded **October 19, 2026**: [full evaluation report](docs/results/accuracy-routing-v2.md) · [machine-readable results](docs/results/accuracy-routing-v2.json). Answer scores below describe this run. Estimator results come from the separate [local route replay](docs/results/estimator-choice-v2.md); no new answer-model inference was run for that update.
 
 | Item | Current state |
 | --- | --- |
@@ -19,8 +19,8 @@ Results recorded **October 19, 2026**: [full evaluation report](docs/results/acc
 | Active QA collection | 295 questions: 283 core + 12 discovery/linked-evidence; a 50-question curated subset for demonstrations |
 | Complete-answer accuracy | **255/295 = 86.4%** overall vs **178/295 = 60.3%** text-only RAG; numerical **57/60 = 95%** |
 | Curated demonstration | **46/50 = 92%** complete; a subset of the full collection |
-| Full-dataset estimator | 670 timed DB operations; median prediction mismatch **2.07×**; **45.8%** within 2× of actual time |
-| Latest physical-route audit | 10 equivalent-output checks passed; 6/10 fastest and 7/10 within 20%, under mixed background load; estimator remains a limitation |
+| Estimator replay | 670 successful QA DB operations; median prediction mismatch **1.11×**; **650/670 (97.0%)** within 2× |
+| Route choice in local replay | **635/670 (94.8%)** fastest; **652/670 (97.3%)** within 20%. Route ordering is retained; improved timing calibration does not increase this score |
 | Query-time model | DeepSeek through OpenRouter, pinned to inference.net |
 | Status | Ingestion, storage, querying, planner, and dashboard are implemented; answer accuracy remains below the desired 90% |
 
@@ -262,7 +262,7 @@ This capability is implemented but weak in the current end-to-end QA: **0/5 cros
 
 Nine physical candidates cover numerical (three), semantic (two), and semantic-plus-measurement-join (four) families. Only eligible alternatives for the same logical operation compete. No route quotas or random rotation are applied.
 
-Across 295 questions: **460 returned answer steps plus 211 auxiliary catalog/compiler invocations = 671 DB dispatches**. Counts are operations, not questions.
+In the saved natural-language answer evaluation, across 295 questions: **460 returned answer steps plus 211 auxiliary catalog/compiler invocations = 671 DB dispatches**. Counts are operations, not questions.
 
 | Route | Method | Answer steps | Auxiliary | All dispatches |
 | --- | --- | --- | --- | --- |
@@ -297,15 +297,17 @@ See the [full question ledger](docs/results/accuracy-routing-v2.md#full-question
 
 ## Cost estimator
 
-The deployed estimator is an **Extra Trees regressor on log local latency**, with route-specific post-idle calibration. Its features include route/operation identity, selected sources and rows, eligible vector counts/dimensions, filters, requested hits, metadata work, join fan-out, source bytes, and result materialization.
+The estimator retains the **Extra Trees log-latency prior** and adds an **Extra Trees calibration model over shared query context**. The correction uses source/row counts, requested hits, eligible vectors, operation type, source payload, join fan-out, and elapsed time since the last operator.
 
-It predicts **operator + evidence materialization + result assembly time in milliseconds**. It excludes model/network time, query interpretation/compilation, embedding requests, planner overhead, and response serialization. Choosing the fastest DB path cannot guarantee a correct source interpretation or a fast overall answer when inference dominates.
+Each planning decision takes **one activity snapshot for all eligible routes**. The calibrator applies the same positive factor to their predicted times, preserving the prior's route ordering. Standalone retraining and route-specific corrections improved prediction error but introduced more route mistakes in development; those candidates were not deployed. No route quotas or desired distribution are learning targets.
 
-The saved training used **458 training, 101 tuning, and 57 held-out physical operations**, with multiple eligible route observations per operation and paper-level splitting. Separate post-idle factors used 27 training observations. Answer correctness and expected answers are not estimator targets.
+The prediction covers **operator execution + evidence materialization + result assembly in milliseconds**. It excludes planning, LLM/network calls, query compilation, embeddings, and serialization. Calibration improves timing estimates; it does not promise faster end-to-end answers or increased fastest-route accuracy.
 
-Activation binds the cost model to the generation, code/features, and runtime environment, including FAISS thread count. An incompatible generation can use analytical work estimates; those must not be presented as measured milliseconds.
+Calibration uses a fixed source/question-grouped train/tune/test split of the captured current operations, with separate physical coverage and pause probes. The test partition is held out from the **new calibrator**; the retained prior may have seen some sources/probes during earlier training. This is a development replay on the resident corpus, not a blind unseen-paper test.
 
-Prediction factor is `max(predicted/observed, observed/predicted)`: **1× is perfect**. Fastest-route accuracy asks a different question: did the selected route actually beat the eligible alternatives? “Within 20%” means the chosen execution took at most 1.2 times the fastest alternative.
+Activation binds the model to the generation, feature/code contract, runtime environment, and FAISS thread count. Incompatible generations use analytical work estimates, which are not measured milliseconds. See the [estimator report](docs/results/estimator-choice-v2.md) for training counts, errors, route distributions, and validation qualifications.
+
+Prediction factor is `max(predicted/observed, observed/predicted)`: **1× is perfect**. Fastest-route accuracy compares the selected route with timed eligible alternatives. “Within 20%” means execution took at most 1.2 times the fastest alternative.
 
 ## Mock datasets
 
@@ -418,33 +420,37 @@ The engine and baseline use the same provider and scoring references. The baseli
 
 ### Estimator measurements
 
-**Full-dataset time prediction remains weak.** These measurements include auxiliary catalog/compiler retrieval and answer operations. The estimator was not trained on these QA outcomes.
+The [local estimator replay](docs/results/estimator-choice-v2.md) times alternatives for the captured QA operations. It includes auxiliary catalog/compiler retrieval. Of 671 captured dispatches, **670 across 294 questions** executed successfully; one numerical request was refused because no stored values satisfied its conditions. Questions can have timed lookups before a later answer failure.
 
-| Collection | Questions with timed DB work | Timed operations | Median prediction factor | Within 2× of actual | Median absolute error |
+| Collection | Operations | Fastest route | Within 20% of fastest | Median prediction factor | Within 2× of actual |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| All 295 | 294 | 670 | **2.07×** | **307/670 (45.8%)** | **7.40 ms** |
-| Core 283 | 282 | 640 | 2.08× | 291/640 (45.5%) | 7.28 ms |
-| Curated 50 subset | 49 | 93 | 1.93× | 50/93 (53.8%) | 6.91 ms |
+| Full QA replay, warm | 670 | 635/670 (94.8%) | 652/670 (97.3%) | **1.11×** | 650/670 (97.0%) |
+| Calibration-held-out QA, warm | 163 | 158/163 (96.9%) | 160/163 (98.2%) | **1.12×** | 156/163 (95.7%) |
+| Calibration-held-out QA + coverage, warm and paused | 202 | 189/202 (93.6%) | 194/202 (96.0%) | **1.14×** | 192/202 (95.0%) |
+| Calibration-held-out after pause | 21 | 14/21 (66.7%) | 16/21 (76.2%) | **1.37×** | 20/21 (95.2%) |
 
-A factor of **1× is perfect**; 2.07× means a typical multiplicative mismatch of roughly twofold. It does not mean a two-second error. One of 671 dispatches failed before recording successful execution timing. Timed work can precede a later compiler failure, so these counts do not imply that every question completed.
+**Route-choice scores are preserved, not improved by calibration.** Within the same local replay, median prediction mismatch falls from 1.27× to 1.11× overall and from 1.28× to 1.14× on the calibration-held-out mixture. Full-replay totals include training/tuning operations; paused routing remains weaker. These measurements do not establish concurrent end-to-end performance.
 
-The run used four concurrent API workers; CPU load and cache state affect timings. These are predictions for the **chosen DB routes**, not total question latency. They do **not** measure whether the chosen route was the fastest alternative.
+| Question category | Timed operations | Fastest route | Within 20% | Median prediction factor |
+| --- | ---: | ---: | ---: | ---: |
+| Figure captions / context | 188 | 185/188 (98.4%) | 187/188 (99.5%) | 1.10× |
+| Methods / explanations | 250 | 245/250 (98.0%) | 248/250 (99.2%) | 1.11× |
+| Cross-paper | 24 | 22/24 (91.7%) | 23/24 (95.8%) | 1.20× |
+| Numerical | 72 | 57/72 (79.2%) | 62/72 (86.1%) | 1.20× |
+| Mixed pilot | 52 | 46/52 (88.5%) | 50/52 (96.2%) | 1.14× |
+| Discovery / linked extension | 30 | 29/30 (96.7%) | 30/30 (100.0%) | 1.13× |
+| Charts / visual evidence | 54 | 51/54 (94.4%) | 52/54 (96.3%) | 1.10× |
 
-By question category:
+Across **765 successful operation/state cases**, eligible alternatives returned matching evidence and results. Two refused cases are the same invalid numerical request in warm and paused states. The report also records a separate fresh forward timing check. Physical replay routes can differ from the saved natural-language run because execution state differs; the observed answer-route tables above remain tied to that answer run.
 
-| Category | Timed DB operations | Median prediction factor | Within 2x |
-| --- | --- | --- | --- |
-| Figure captions / context | 188 | 2.12x | 83/188 (44.1%) |
-| Methods / explanations | 250 | 2.12x | 99/250 (39.6%) |
-| Cross-paper | 24 | 2.11x | 11/24 (45.8%) |
-| Numerical | 72 | 1.66x | 47/72 (65.3%) |
-| Mixed pilot | 52 | 1.87x | 32/52 (61.5%) |
-| Discovery / linked extension | 30 | 1.98x | 16/30 (53.3%) |
-| Charts / visual evidence | 54 | 2.27x | 19/54 (35.2%) |
+The fresh forward check balances ten physical queries per family (numerical, semantic, hybrid), with new timings in each state:
 
-The offline showcase audit checked 10 operations, two per selected answer-route type. All equivalent outputs agreed. **6/10 selected routes were fastest; 7/10 were within 20%; median prediction factor 1.17x.** The latter part overlapped baseline startup/context preparation, so these are diagnostic mixed-load timings, not a clean isolated benchmark. No timing retries were used.
+| State | Operations | Fastest route | Within 20% | Median prediction factor |
+| --- | ---: | ---: | ---: | ---: |
+| Warm | 30 | 25/30 (83.3%) | 28/30 (93.3%) | 1.32× |
+| After a pause | 30 | 16/30 (53.3%) | 19/30 (63.3%) | 1.37× |
 
-**Fastest-route accuracy across all 295 questions is unknown** because the full run did not time every eligible alternative. The 6/10 audit result is only a small diagnostic sample, not a full-dataset score. Broader alternative-route measurements and calibration remain necessary. [Audit observations](docs/results/accuracy-routing-audit-v2.json).
+This exposes the remaining routing weakness after pauses; calibration preserves those choices rather than repairing them. Rare expensive misses also matter: the 202-case calibration-held-out mixture totals **2.69s** of selected execution versus **1.37s** for the measured fastest alternatives. Good median error and high pass counts do not imply optimal total execution time.
 
 ### Latency and model cost
 
@@ -468,13 +474,13 @@ Across 295: engine median **4.48s**, text RAG **1.65s**; known answer-model cost
 - Method explanations and some caption queries still lose to text-only retrieval. Runtime semantic checking can reject a useful draft or accept a mistaken interpretation.
 - Automatic judgments and reference-population ambiguities remain; these are development assessments, not independent human gold. The final chart set is curated.
 - The full question mix is still P05-heavy. The showcase intentionally changes intent coverage and is labeled separately.
-- Timing predictions have a median **2.07×** mismatch; full-dataset fastest-route accuracy is unmeasured.
+- Warm replay timing predictions improve, but route ordering is unchanged. Paused hybrid/numerical routing remains weaker, and concurrent performance of the updated estimator is unmeasured.
 
 ## Reproduction and verification
 
 ### Read saved results first
 
-[Evaluation report](docs/results/accuracy-routing-v2.md), [JSON aggregation](docs/results/accuracy-routing-v2.json), [question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger), and [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json) are the evaluation entry points for this README.
+[Answer evaluation](docs/results/accuracy-routing-v2.md), [estimator replay](docs/results/estimator-choice-v2.md), [JSON aggregation](docs/results/accuracy-routing-v2.json), [question ledger](docs/results/accuracy-routing-v2.md#full-question-ledger), and [final chart set](data/revamp/corpus-v1/qa/chart-demo-v1.json) are the evaluation entry points for this README.
 
 The populated runtime requires the published descriptor/generation, original source bindings, embedding arrays, native indexes/model artifacts, and relevant `data/revamp/` / `artifacts/revamp/` files. A fresh code checkout must restore those or reconstruct the relevant stages. Use the active descriptor above for the 100-paper corpus; the [corpus rollout guide](docs/corpus-rollout.md) documents publication prerequisites.
 
@@ -511,6 +517,8 @@ uv run python scripts/report_improvements_v2.py
 ```
 
 Fresh inference entry points are `evaluate_improvements_v2.py run` and `rerun_text_baseline_v3.py`; the offline audit is `audit_improvements_v2.py`. A repeat with changed code/model/schema requires new versioned output paths and frozen manifests. Existing complete runs retain their original code/script bindings; do not overwrite or bypass them.
+
+The estimator replay uses `improve_estimator_v2.py` for measurement, calibration, and compatible activation; `audit_estimator_choice_v2.py` for the frozen forward check; and `report_estimator_choice_v2.py` for report rendering. It uses captured operations/vectors and a preserved prior model, with no inference. Measurements and binding-sensitive snapshots live under `artifacts/revamp/estimator-choice-v2/`; preserve completed runs rather than overwriting them.
 
 For code edits, run focused tests relevant to the changed behavior and lint:
 

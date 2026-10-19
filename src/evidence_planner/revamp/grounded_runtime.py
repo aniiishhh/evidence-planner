@@ -86,8 +86,11 @@ class EvidenceAPI(EvidenceResources):
             from evidence_planner.revamp.cost_features import retrieval_profile
 
             profile = retrieval_profile(self, q, self.eligible_vectors(q))
+        state = native_costs.runtime_state(self)
         for plan in plans:
             plan["estimated_work"] = native_costs.work(self, q, plan["id"], profile=profile)
+            plan["estimated_work"].update(state)
+            plan["estimated_work"]["op_hybrid"] = float(not isinstance(q, Step) and q.kind == 'hybrid')
             if plan["eligible"]:
                 score = native_costs.estimate(self, q, plan["id"], features=plan["estimated_work"])
                 plan["estimated_cost_units"] = score
@@ -102,7 +105,7 @@ class EvidenceAPI(EvidenceResources):
             "status": self.cost_model["status"] if self.cost_model else "uncalibrated_native_operators",
             "unit": "milliseconds" if self.cost_model else "analytical_work_units",
             "model_family": self.cost_model.get("model_family", "nonnegative_linear") if self.cost_model else None,
-            "note": "Warm local operator, source materialization and result assembly; excludes planning, model/network latency and response serialization.",
+            "note": "Local operator, source materialization and result assembly, conditioned on recent activity; excludes planning, model/network latency and response serialization.",
         }
 
     def execute(self, q, plan, vector=None):
