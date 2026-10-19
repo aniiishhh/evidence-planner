@@ -184,10 +184,21 @@ def rank_chart_candidates(api, question, query, offered, rd):
         query_terms -= set(terms(paper.get('title', '') + ' ' + paper.get('short_name', '')))
     pool = list(dict.fromkeys([*offered, *sorted(r for r, d in api.native.regions.items()
         if d['paper_id'] in papers and d['data'].get('visual_kind') == 'chart')[:32]]))
+    setting_pattern = r'\b([a-z][a-z0-9_-]*)\s*=\s*([+-]?\d+(?:\.\d+)?)'
+    requested_settings = {(name.casefold(), float(value))
+                          for name, value in re.findall(setting_pattern, question, re.I)}
     scores = {}
     for rid in pool:
         try:
             figure = rd.get('figure:' + rid.removeprefix('region:'))['data']
+            label_text = ' '.join(x.get('label_text') or x.get('label', '')
+                                 for field in ['panels', 'axes', 'series'] for x in figure.get(field, []))
+            plotted_settings = {(name.casefold(), float(value))
+                                for name, value in re.findall(setting_pattern, label_text, re.I)}
+            if any({v for n, v in plotted_settings if n == name}
+                   and value not in {v for n, v in plotted_settings if n == name}
+                   for name, value in requested_settings):
+                continue  # A matching topic cannot override an explicit experiment setting.
             score = .25 * len(query_terms.intersection(terms(
                 api.native.regions[rid]['data'].get('original_caption', ''))))
             for field, weight in [('axes', 3), ('panels', 2), ('series', 1)]:

@@ -109,6 +109,21 @@ def test_same_paper_axis_reranking_rescues_a_misleading_caption_and_excludes_for
     assert 'region:foreign' not in ranked
 
 
+def test_chart_rescue_does_not_replace_an_explicit_parameter_with_another_experiment():
+    from evidence_planner.revamp.chart_answering import rank_chart_candidates
+
+    regions = {f'region:{name}': {'paper_id': 'p', 'data': {'visual_kind': 'chart'}}
+               for name in ['seed', 'wrong', 'right']}
+    figures = {f'figure:{name}': {'data': {'panels': [{'label': label}]}}
+               for name, label in [('seed', 'k=0 unrelated'), ('wrong', 'k=1 target baseline'),
+                                   ('right', 'k=0 target baseline')]}
+    api = SimpleNamespace(native=SimpleNamespace(regions=regions))
+    ranked, _ = rank_chart_candidates(api, 'target baseline at k=0', SimpleNamespace(paper_ids=('p',)),
+                                      ['region:seed'], SimpleNamespace(get=figures.__getitem__))
+    assert ranked[0] == 'region:right'
+    assert 'region:wrong' not in ranked
+
+
 def test_bad_scalar_does_not_discard_other_valid_chart_observations(fixture):
     api, query, result = fixture
     response = {'observations': [observation(), observation(text='The score is 87.6.')], 'unreadable_regions': []}
