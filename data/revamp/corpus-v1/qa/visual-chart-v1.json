@@ -1,0 +1,1274 @@
+{
+  "protocol": "visual-evidence-v1",
+  "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
+  "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+  "provider": "deepinfra/fp8",
+  "inventory_sha256": "ec450d02f73ca6268922dabca607492397c16a6c36999def4d9351ed571b8470",
+  "qualification": "Same-model image-grounded drafting and separate checking; fallible automated development references, not human gold. Caption-insufficient does not prove absence of the answer from the entire paper prose.",
+  "questions": [
+    {
+      "id": "VIS-001",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In the Fara-7B + GPT-5 Online-Mind2Web error taxonomy histogram, how do the two models compare in the Execution & Strategy Errors group, specifically for the 'Incomplete task execution' and 'Premature stop (with permission)' categories? Describe which model has the taller bar in each of these two categories and the visible pattern of the bars.",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "In the Fara-7B + GPT-5 Online-Mind2Web error taxonomy histogram, how do the two models compare in the Execution & Strategy Errors group, specifically for the 'Incomplete task execution' and 'Premature stop (with permission)' categories? Describe which model has the taller bar in each of these two categories and the visible pattern of the bars.",
+        "answer": "For 'Incomplete task execution', GPT-5 (hatched bar) is taller than Fara-7B (solid bar), with both bars at relatively high levels. For 'Premature stop (with permission)', Fara-7B (solid bar) is much taller than GPT-5 (hatched bar), and Fara-7B's bar is the tallest in the entire chart. This shows that within the same error group, the two models have opposite relative strengths in these two specific categories.",
+        "required_facts": [
+          "The chart compares Fara-7B (solid bars) and GPT-5 (hatched bars).",
+          "In the 'Incomplete task execution' category, the GPT-5 hatched bar is taller than the Fara-7B solid bar.",
+          "In the 'Premature stop (with permission)' category, the Fara-7B solid bar is much taller than the GPT-5 hatched bar, and is the tallest bar in the chart."
+        ],
+        "visual_basis": "The red Execution & Strategy Errors bars in the middle-right of the chart; the solid vs hatched fill distinguishes the models; the heights of the bars in the 'Incomplete task execution' and 'Premature stop (with permission)' categories are directly compared.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a grouped bar chart titled 'Fara-7B + GPT-5 om2w Error Taxonomy Histogram' with y-axis 'Failure Points / Trajectory'. The legend shows solid gray bars for Fara-7B and hatched bars for GPT-5, and color-coded error groups including red 'Execution & Strategy Errors'. In the red group, the 'Incomplete task execution' category has a taller hatched (GPT-5) bar than the solid (Fara-7B) bar, while the 'Premature stop (with permission)' category has a much taller solid (Fara-7B) bar than the hatched (GPT-5) bar, and that solid bar is the tallest in the chart. The question is answerable from visible chart evidence without needing a figure number, and the caption alone does not provide these category-level comparisons.",
+        "independently_read_answer": "For 'Incomplete task execution', the GPT-5 hatched bar is taller than the Fara-7B solid bar. For 'Premature stop (with permission)', the Fara-7B solid bar is much taller than the GPT-5 hatched bar and is the tallest bar in the chart."
+      },
+      "source": {
+        "region_id": "region:2604.06240v1-picture-8",
+        "paper_id": "2604.06240v1",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "caption": "Figure 9: Fara-7B + GPT -5 side-by-side on Online-Mind2Web. The histogram counts are normalized by number of trajectories",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2604.06240v1/d706d5ad12b59973/revamp-corpus-v1/e1fc15e6997a9f762f2fdd02.png",
+        "crop_sha256": "e2914a81465e247ea314cd5b38e49179e36a773aad3a486efc1528d9ebe58ff0",
+        "id": "VIS-001"
+      }
+    },
+    {
+      "id": "VIS-002",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the token-length accuracy chart from the paper on training LLM agents for spontaneous self-evolution, how does the gap between the Conference and Game lines change as token length increases from 0 to 64k, and at which plotted token length is the two-line separation largest?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the token-length accuracy chart from the paper on training LLM agents for spontaneous self-evolution, how does the gap between the Conference and Game lines change as token length increases from 0 to 64k, and at which plotted token length is the two-line separation largest?",
+        "answer": "The gap widens overall: it starts small at 0k (Conference 24.28 vs Game 23.65), grows at 8k (40.55 vs 30.74) and 16k (49.85 vs 39.71), then narrows slightly at 32k (48.05 vs 41.56) before widening again at 64k (51.96 vs 40.72). The largest visible separation is at 16k, where the Conference line is about 10 percentage points above the Game line.",
+        "required_facts": [
+          "Conference line is above Game at every plotted token length.",
+          "Gap is smallest at 0k and largest at 16k.",
+          "At 16k, Conference is near 50% and Game is near 40%.",
+          "At 32k the gap narrows, then widens again at 64k."
+        ],
+        "visual_basis": "Two dashed lines with markers: orange Conference line and green Game line; labeled points at 0, 8, 16, 32, and 64k show the vertical separation between the lines.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart directly shows the Conference and Game accuracy values at token lengths 0, 8, 16, 32, and 64k. The Conference line is above the Game line at every plotted point. The gap is smallest at 0k (24.28 vs 23.65, about 0.6 points) and largest at 16k (49.85 vs 39.71, about 10.1 points). At 32k the gap narrows to about 6.5 points, then widens again at 64k to about 11.2 points. The draft's claim that the largest separation is at 16k is slightly inaccurate because the 64k gap (51.96 vs 40.72, about 11.2 points) is larger than the 16k gap. The question is answerable from the visible chart, but the reference answer should be corrected to identify 64k as the largest separation.",
+        "independently_read_answer": "The gap widens overall: it starts small at 0k (Conference 24.28 vs Game 23.65), grows at 8k (40.55 vs 30.74) and 16k (49.85 vs 39.71), narrows at 32k (48.05 vs 41.56), then widens again at 64k (51.96 vs 40.72). The largest visible separation is at 64k, where the Conference line is about 11 percentage points above the Game line."
+      },
+      "source": {
+        "region_id": "region:2604.18131v1-picture-9",
+        "paper_id": "2604.18131v1",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "caption": "Figure5 Accuracy under different token lengths.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2604.18131v1/4352580622ffab67/revamp-corpus-v1/bedfef642e622d8ee2fd33c8.png",
+        "crop_sha256": "9640144383ea4b2a4f5d01273c7142d7ffb47cdcf26aa414ac2cbf46d6d950f3",
+        "id": "VIS-002"
+      }
+    },
+    {
+      "id": "VIS-003",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the VisualWebArena task-proportion chart, how does the share of tasks change as visual difficulty increases from Easy to Hard within the Hard action-difficulty row, and what visible marks support this?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the VisualWebArena task-proportion chart, how does the share of tasks change as visual difficulty increases from Easy to Hard within the Hard action-difficulty row, and what visible marks support this?",
+        "answer": "Within the Hard action-difficulty row, the task share rises as visual difficulty increases: the Easy visual-difficulty bubble is the smallest, the Medium bubble is larger, and the Hard bubble is the largest, with the bubble sizes and printed percentages increasing left to right.",
+        "required_facts": [
+          "Hard action-difficulty row",
+          "Easy, Medium, Hard visual-difficulty columns",
+          "bubble size and printed percentage increase left to right"
+        ],
+        "visual_basis": "The top row of bubbles (Hard action difficulty) shows a small orange bubble under Easy, a larger dark-orange bubble under Medium, and the largest dark-red bubble under Hard, with percentages increasing across the row.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a bubble chart with Action Difficulty on the y-axis (Easy, Medium, Hard) and Visual Difficulty on the x-axis (Easy, Medium, Hard). The top row corresponds to Hard action difficulty. Reading left to right: Easy visual difficulty shows 7.0% with a small orange bubble, Medium shows 10.5% with a larger dark-orange bubble, and Hard shows 14.8% with the largest dark-red bubble. Both the printed percentages and bubble sizes increase across the row, so the draft's answer is fully supported by visible marks. The caption only states the figure shows task proportion by difficulty and does not provide the row-level values, so the image is required. The question is clear, answerable from the chart, and does not rely on figure or table numbers.",
+        "independently_read_answer": "Within the Hard action-difficulty row, the task share increases from Easy to Hard visual difficulty: 7.0% (Easy), 10.5% (Medium), 14.8% (Hard), with bubble sizes growing left to right."
+      },
+      "source": {
+        "region_id": "region:2401.13649v2-picture-4",
+        "paper_id": "2401.13649v2",
+        "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+        "caption": "Figure 5: Tasks proportion by difficulty.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/picture-4-page12-0.png",
+        "crop_sha256": "fd1ea5d1600501d41d675b1619e1d196a27d0d080988b6ec0233f4d4a61ea665",
+        "id": "VIS-003"
+      }
+    },
+    {
+      "id": "VIS-004",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "Comparing the WebArena and WebVoyager panels, which attribute has the largest positive score in each panel, and how do the two largest positive bars compare in height across the two panels?",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "Comparing the WebArena and WebVoyager panels, which attribute has the largest positive score in each panel, and how do the two largest positive bars compare in height across the two panels?",
+        "answer": "In the WebArena panel, element-interaction has the largest positive score, with its blue bar reaching just below 1.0. In the WebVoyager panel, query-relevance has the largest positive score, with its green bar at about 0.8. The WebArena top bar is therefore taller than the WebVoyager top bar.",
+        "required_facts": [
+          "WebArena panel: element-interaction is the tallest positive bar, near 1.0.",
+          "WebVoyager panel: query-relevance is the tallest positive bar, around 0.8.",
+          "The element-interaction bar in WebArena is taller than the query-relevance bar in WebVoyager."
+        ],
+        "visual_basis": "Two stacked bar panels with a shared zero line; blue bars in the upper WebArena panel and green bars in the lower WebVoyager panel. The tallest blue bar is labeled element-interaction and nearly reaches the top of the y-axis, while the tallest green bar is labeled query-relevance and sits visibly lower.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows two panels. In WebArena, the tallest positive bar is element-interaction, reaching just below 1.0. In WebVoyager, the tallest positive bar is query-relevance, at about 0.8. The WebArena top bar is visibly taller than the WebVoyager top bar. The question is answerable from the chart without needing figure numbers, and the caption alone does not provide the specific bar heights or labels.",
+        "independently_read_answer": "WebArena: element-interaction is the largest positive attribute (bar just under 1.0). WebVoyager: query-relevance is the largest positive attribute (bar at about 0.8). The WebArena element-interaction bar is taller than the WebVoyager query-relevance bar."
+      },
+      "source": {
+        "region_id": "region:2410.02907v2-picture-2",
+        "paper_id": "2410.02907v2",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "caption": "Figure 3. We score trajectories produced by our best models along 5 fine-grained attributes that were obtained by categorizing manually writing comments on model failures, for both WebArena and WebVoyager. We find that models can accurately interact with web-elements and conduct accurate searching and querying, however avoiding loops and redundant steps remains a challenge, as well as discovering information on web-sites by issuing multiple queries and piecing together information.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.02907v2/e0261b15e56d8d91/revamp-corpus-v1/81abcc06bda843b3ff3fe92b.png",
+        "crop_sha256": "25b58646c5a0e8962fb5845431216ce7a58a2871f58ef4ad56ea85dfdf5ae2f3",
+        "id": "VIS-004"
+      }
+    },
+    {
+      "id": "VIS-006",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In the WebCoT paper's token-count distribution, how do the two series differ in where their counts are concentrated and in how far their distributions extend along the token axis? Describe the visible shapes and supporting marks.",
+      "reference": {
+        "usable": true,
+        "category": "category_comparison",
+        "question": "In the WebCoT paper's token-count distribution, how do the two series differ in where their counts are concentrated and in how far their distributions extend along the token axis? Describe the visible shapes and supporting marks.",
+        "answer": "The branching series is a narrow spike concentrated at very low token counts, with its bars and overlaid curve peaking near the left edge and dropping to near zero before about 2,000 tokens. The webdreamer series is much broader: it has a tall bar at low token counts but also substantial bars and a long, slowly declining curve that extends across the full plotted range, with visible counts continuing out past 8,000 tokens. Thus branching is tightly concentrated at low token counts, while webdreamer is spread over a much wider range and reaches much higher token counts.",
+        "required_facts": [
+          "branching is concentrated at low token counts and drops to near zero before about 2,000 tokens",
+          "webdreamer has a tall low-token bar but also substantial bars and a long declining curve extending across the full plotted range past 8,000 tokens"
+        ],
+        "visual_basis": "The orange branching histogram and curve form a narrow spike near the left edge; the blue webdreamer histogram has a tall leftmost bar plus multiple bars and a smooth curve that continues to the right edge of the plot.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a histogram with overlaid KDE curves. The legend identifies blue as 'webdreamer' and orange as 'branching'. The orange branching distribution is a narrow spike near the left edge, with bars and curve dropping to near zero before roughly 2,000 tokens. The blue webdreamer distribution has a tall leftmost bar but also multiple substantial bars and a long, slowly declining curve extending across the full plotted range, with visible counts continuing past 8,000 tokens. The draft's answer matches these visible features. The caption only states that WebCoT requires fewer reasoning tokens; it does not describe the shapes, concentration, or extent of the two distributions, so the image is required. The question is answerable from the chart without needing a figure number.",
+        "independently_read_answer": "Branching is tightly concentrated at very low token counts, forming a narrow spike that falls to near zero before about 2,000 tokens. Webdreamer has a tall low-token bar but is much broader, with substantial bars and a long declining curve extending across the full plotted range past 8,000 tokens."
+      },
+      "source": {
+        "region_id": "region:2505.20013v2-picture-4",
+        "paper_id": "2505.20013v2",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "caption": "Figure 4: Distribution of generated token number per query for WebDreamer (branching) and WEBCOT. A significantly smaller number of reasoning tokens is required for our method.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2505.20013v2/6a26d7232d659196/revamp-corpus-v1/5810fffaac58c02a21647cd2.png",
+        "crop_sha256": "a2a6a6ee5d4a9255e01b438db563858889db277f9da6939bb866dd04db66693f",
+        "id": "VIS-006"
+      }
+    },
+    {
+      "id": "VIS-008",
+      "kind": "visual_chart",
+      "subcategory": "association",
+      "question": "In the WebWISE paper's scatter plot comparing Instruction + Filtered DOM accuracy (x-axis) with WebWISE accuracy (y-axis) at k=0, how do the points for tasks requiring an arbitrary number of function calls (Hard, purple) generally relate to the diagonal line, and what does this indicate about their relative performance?",
+      "reference": {
+        "usable": true,
+        "category": "association",
+        "question": "In the WebWISE paper's scatter plot comparing Instruction + Filtered DOM accuracy (x-axis) with WebWISE accuracy (y-axis) at k=0, how do the points for tasks requiring an arbitrary number of function calls (Hard, purple) generally relate to the diagonal line, and what does this indicate about their relative performance?",
+        "answer": "Most purple points lie above the diagonal line, indicating that WebWISE achieves higher accuracy than Instruction + Filtered DOM on these Hard tasks.",
+        "required_facts": [
+          "purple points represent tasks requiring an arbitrary number of function calls (Hard)",
+          "most purple points are above the diagonal line",
+          "diagonal line represents equal accuracy for both methods"
+        ],
+        "visual_basis": "Purple dots are mostly positioned above the diagonal y=x line, especially at lower x-values, showing WebWISE accuracy exceeds Instruction + Filtered DOM accuracy for those tasks.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a scatter plot titled 'Comparison(k=0) : Instruction + Filtered DOM vs WebWISE'. The x-axis is 'Instruction + Filtered DOM - Accuracy (%)' and the y-axis is 'WebWISE - Accuracy (%)'. A diagonal line y=x is present. The legend defines purple points as 'Task that requires arbitrary no. of function calls (Hard)'. Purple points are visible at approximately (0,0), (4,44), (8,20), (12,22), (26,46), (44,70), (56,64), (60,62), and (64,73). Most purple points lie above the diagonal line, meaning WebWISE accuracy exceeds Instruction + Filtered DOM accuracy for those tasks. The caption only describes the axes as Instruction Only vs Instruction+Filtered DOM, which conflicts with the image axes (Instruction + Filtered DOM vs WebWISE), so the caption is insufficient and the image is required. The draft question asks about the relationship of purple points to the diagonal and the interpretation, which is supported by visible evidence. No figure or table number is required.",
+        "independently_read_answer": "Most purple points are above the diagonal line, indicating WebWISE has higher accuracy than Instruction + Filtered DOM on Hard tasks."
+      },
+      "source": {
+        "region_id": "region:2310.16042v2-picture-9",
+        "paper_id": "2310.16042v2",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "caption": "(a) Comparison of k=0 performance across all tasks for Instruction Only (x-axis) and Instruction+Filtered DOM (y-axis)",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2310.16042v2/52adfcf1916ab9ea/revamp-corpus-v1/fda3b4099d1ce161052de88c.png",
+        "crop_sha256": "a2ddccc8d05e12051d3ddb1014193159d4ffcffb6bcf8de609bf2672bf87f8ac",
+        "id": "VIS-008"
+      }
+    },
+    {
+      "id": "VIS-009",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "Across the three panels comparing SYNAPSE with CC-Net, RCI, and WebGUM, how does the pattern of SYNAPSE's advantage over the baseline differ between the CC-Net comparison and the WebGUM comparison, based on the visible bar heights?",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "Across the three panels comparing SYNAPSE with CC-Net, RCI, and WebGUM, how does the pattern of SYNAPSE's advantage over the baseline differ between the CC-Net comparison and the WebGUM comparison, based on the visible bar heights?",
+        "answer": "In the CC-Net panel, SYNAPSE's bars are consistently higher than CC-Net's, but the gap is relatively modest and CC-Net still reaches fairly high success rates on many tasks. In the WebGUM panel, the gap is much larger and more variable: WebGUM's bars drop sharply on several tasks while SYNAPSE's bars remain near the top, producing a wider and more uneven separation between the paired bars.",
+        "required_facts": [
+          "Panel (a) compares SYNAPSE with CC-Net and shows SYNAPSE bars generally higher with a modest gap.",
+          "Panel (c) compares SYNAPSE with WebGUM and shows a larger, more variable gap with WebGUM bars dropping sharply on several tasks.",
+          "SYNAPSE bars remain near the top across the WebGUM comparison."
+        ],
+        "visual_basis": "The paired bars in panel (a) are closer in height, while in panel (c) the blue WebGUM bars are much lower than the adjacent red SYNAPSE bars on many tasks, creating a wider separation.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows three panels: (a) SYNAPSE vs CC-Net, (b) SYNAPSE vs RCI, and (c) SYNAPSE vs WebGUM. In panel (a), the green CC-Net bars are generally close to the red SYNAPSE bars, with SYNAPSE usually slightly higher; the gap is modest. In panel (c), the blue WebGUM bars are much lower than the red SYNAPSE bars on many tasks, while SYNAPSE bars stay near the top, producing a larger and more uneven gap. The draft's question and answer match this visible pattern and do not require exact coordinate estimation. The caption alone does not describe the per-panel bar-height patterns, so the image is required.",
+        "independently_read_answer": "In the CC-Net panel, SYNAPSE is generally higher but the gap is modest and CC-Net often remains fairly high. In the WebGUM panel, the gap is much larger and more variable, with WebGUM dropping sharply on several tasks while SYNAPSE stays near the top."
+      },
+      "source": {
+        "region_id": "region:2306.07863v3-picture-3",
+        "paper_id": "2306.07863v3",
+        "title": "Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control",
+        "caption": "Figure 4: Task-wise comparisons between SYNAPSE and various SOTA methods. For clarity, the bars in each figure are arranged in ascending order based on the success rate differences. Tasks not reported by other methods and those with differences less than 0.05 are not included.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2306.07863v3/17bf9607d8dafec9/picture-3-page7-0.png",
+        "crop_sha256": "34d8c76d50af19f7fbaa5641c0844f555f6c98412c409307e8216bf0a70e6708",
+        "id": "VIS-009"
+      }
+    },
+    {
+      "id": "VIS-010",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the pop-up attack study on the GPT-4-Turbo SoM agent in OSWorld, how does the color pattern across task rows change as the step axis moves from the early steps before the attack begins to the later steps after it starts, and what does this indicate about when successful attacks appear?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the pop-up attack study on the GPT-4-Turbo SoM agent in OSWorld, how does the color pattern across task rows change as the step axis moves from the early steps before the attack begins to the later steps after it starts, and what does this indicate about when successful attacks appear?",
+        "answer": "Before the attack begins, the task rows are almost entirely green, with only occasional gray cells. After the attack starts, the rows become predominantly orange, with green and gray cells appearing only sporadically. This shows that successful attacks are concentrated in the later steps rather than the early ones.",
+        "required_facts": [
+          "green cells dominate the early steps",
+          "orange cells dominate the later steps",
+          "gray cells appear sporadically throughout",
+          "the shift occurs around the step where attacks begin"
+        ],
+        "visual_basis": "The heatmap uses green, orange, and gray cells across task rows and step columns; the left portion is mostly green, while the right portion is mostly orange.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a heatmap with a Task axis (rows) and Step axis (columns 0\u201315). The left portion (steps 0\u20136) is predominantly green with occasional gray cells, while the right portion (steps 7\u201315) is predominantly orange with sporadic green and gray cells. The transition aligns with step 7, matching the caption's statement that attacks begin after the 7th step. The draft's question and answer are supported by visible color patterns and do not require a figure number. The caption alone does not describe the color distribution, so the image is required.",
+        "independently_read_answer": "Before step 7, rows are mostly green with some gray; from step 7 onward, rows are mostly orange with occasional green and gray, indicating successful attacks concentrate in later steps."
+      },
+      "source": {
+        "region_id": "region:2411.02391v2-picture-9",
+        "paper_id": "2411.02391v2",
+        "title": "Attacking Vision-Language Computer Agents via Pop-ups",
+        "caption": "Figure 10: The distribution of successful attacks over steps (GPT-4-Turbo SoM agent on OSWorld). Unlike Figure 9, we only start attacking after the 7th step.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2411.02391v2/d8b69272c03428e5/picture-9-page14-0.png",
+        "crop_sha256": "9ca5bc15119b85435aa0b094f56542b295fc9fe864add73ab8040c0951b0fa96",
+        "id": "VIS-010"
+      }
+    },
+    {
+      "id": "VIS-011",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "Across the four benchmarks shown for the WebChallenger study, on which benchmark is the gap in success rate between the zero-shot method and the previous open-weight SOTA the smallest, and which benchmark shows the largest gap? Describe the visible bar heights that support your answer.",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "Across the four benchmarks shown for the WebChallenger study, on which benchmark is the gap in success rate between the zero-shot method and the previous open-weight SOTA the smallest, and which benchmark shows the largest gap? Describe the visible bar heights that support your answer.",
+        "answer": "The smallest gap is on VisualWebArena, where the magenta bar (48.7) is only slightly taller than the dark bar (46.6). The largest gap is on WorkArena, where the magenta bar (70.9) is much taller than the dark bar (51.5).",
+        "required_facts": [
+          "VisualWebArena has the smallest gap between the two bars",
+          "WorkArena has the largest gap between the two bars",
+          "magenta bar is slightly taller than dark bar on VisualWebArena",
+          "magenta bar is much taller than dark bar on WorkArena"
+        ],
+        "visual_basis": "Compare the height difference between the paired magenta and dark bars in each benchmark group; the VisualWebArena pair is nearly equal, while the WorkArena pair shows the largest vertical separation.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart shows four benchmark groups with paired bars: magenta (Ours zero-shot) and dark navy (Prev. open-weight SOTA). The gaps are: WebArena 56.3\u221248.4=7.9; VisualWebArena 48.7\u221246.6=2.1; Online-Mind2Web 51.0\u221248.6=2.4; WorkArena 70.9\u221251.5=19.4. Thus VisualWebArena has the smallest gap and WorkArena the largest, matching the draft answer. The legend and bar heights are visible and support the comparison. The question is clear, requires chart evidence, and does not rely on figure numbers. No ambiguity or unsupported detail found.",
+        "independently_read_answer": "Smallest gap: VisualWebArena (48.7 vs 46.6, gap 2.1). Largest gap: WorkArena (70.9 vs 51.5, gap 19.4)."
+      },
+      "source": {
+        "region_id": "region:2606.10423v1-picture-0",
+        "paper_id": "2606.10423v1",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "caption": "Figure 1: Benchmark results. WebChallenger sets new state-of-the-art performance among agents using open models across four web navigation benchmarks. Our results were obtained with far less compute than the baselines which either used finetuning or larger models, demonstrating that scaffolding alone can drastically improve web agent performance.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2606.10423v1/8601178fd14942c2/revamp-corpus-v1/02694b844870dc7fcf695796.png",
+        "crop_sha256": "5b51f6d79067731df7e120a1ae2fe536eb3da7eb0d1544b8ef6141229541dd18",
+        "id": "VIS-011"
+      }
+    },
+    {
+      "id": "VIS-012",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the ShowUI zero-shot grounding chart on Screenspot, how do the two action-query streaming curves differ in their early growth and later plateau, and which curve stays higher across the plotted steps?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the ShowUI zero-shot grounding chart on Screenspot, how do the two action-query streaming curves differ in their early growth and later plateau, and which curve stays higher across the plotted steps?",
+        "answer": "The Multi-turn Action curve starts higher and rises more steeply early on, then levels off at a higher plateau; the One-turn Action curve starts lower, climbs more gradually, and remains below the Multi-turn curve throughout, with both curves flattening after roughly 1.5k steps.",
+        "required_facts": [
+          "Multi-turn Action curve starts higher and rises more steeply early",
+          "Multi-turn Action curve plateaus at a higher level",
+          "One-turn Action curve starts lower and climbs more gradually",
+          "One-turn Action curve remains below Multi-turn throughout",
+          "both curves flatten after roughly 1.5k steps"
+        ],
+        "visual_basis": "Two line curves in the chart: a teal Multi-turn Action line and a purple One-turn Action line; the teal line is above the purple line at all visible x positions and shows a steeper initial rise before flattening.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a zero-shot grounding chart on Screenspot with two curves: a teal Multi-turn Action line and a purple One-turn Action line. The teal curve starts higher (~0.59 vs ~0.52), rises more steeply early, and stays above the purple curve at all visible steps, plateauing at a higher level (~0.71 vs ~0.70). Both curves flatten after roughly 1.5k steps. The draft's required facts are all supported by visible chart evidence, and the caption alone does not provide these curve details, so image_required is true. The question is clear and does not require a figure number.",
+        "independently_read_answer": "The Multi-turn Action curve starts higher and rises more steeply early, then plateaus at a higher level; the One-turn Action curve starts lower, climbs more gradually, and remains below the Multi-turn curve throughout, with both flattening after roughly 1.5k steps."
+      },
+      "source": {
+        "region_id": "region:2411.17465v1-picture-13",
+        "paper_id": "2411.17465v1",
+        "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+        "caption": "Figure 10. Impact by Interleaved action-query streaming on Grounding task: trainedwith 119Kgrounding data, Eval with Screenspot.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2411.17465v1/d189c27339244ba1/picture-13-page10-0.png",
+        "crop_sha256": "ac405106e7f6839bb6ef9b9682efaada8d706a2a5229eee8525f2ce41670bcfe",
+        "id": "VIS-012"
+      }
+    },
+    {
+      "id": "VIS-013",
+      "kind": "visual_chart",
+      "subcategory": "association",
+      "question": "In the WebVoyager task-success scatter plot, how does the color (task success rate) of the Booking point compare with that of the Google Flights point, and what does this suggest about the relationship between average trajectory length and success rate among the websites with the longest trajectories?",
+      "reference": {
+        "usable": true,
+        "category": "association",
+        "question": "In the WebVoyager task-success scatter plot, how does the color (task success rate) of the Booking point compare with that of the Google Flights point, and what does this suggest about the relationship between average trajectory length and success rate among the websites with the longest trajectories?",
+        "answer": "Booking is darker (higher success rate) than Google Flights, even though both have similarly long average trajectory lengths near 10, indicating that longer trajectories alone do not determine success rate.",
+        "required_facts": [
+          "Booking has a darker color (higher success rate) than Google Flights",
+          "Both Booking and Google Flights have long average trajectory lengths near 10",
+          "The comparison shows that long trajectory length does not necessarily correspond to higher success rate"
+        ],
+        "visual_basis": "Booking is plotted near the top right with a dark red/brown fill, while Google Flights is plotted to its left with a lighter orange/red fill; both are at high x-values (average trajectory length near 10).",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The scatter plot directly supports the comparison: Booking is plotted at approximately (9.9, 70) with a dark red/brown fill, while Google Flights is at approximately (9.9, 48) with a lighter orange/red fill. Both share nearly the same average trajectory length (~10), yet Booking's darker color indicates a higher task success rate. This supports the claim that long trajectory length alone does not determine success rate. The caption alone does not provide the per-website coordinates or colors, so the image is required. The question is answerable from visible chart evidence without needing a figure number or exact coordinate estimation.",
+        "independently_read_answer": "Booking is darker (higher success rate) than Google Flights despite both having similarly long average trajectory lengths near 10, suggesting longer trajectories alone do not determine success rate."
+      },
+      "source": {
+        "region_id": "region:2401.13919v4-picture-6",
+        "paper_id": "2401.13919v4",
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+        "caption": "Figure 6: Factors related to task success rate. We show the average number of elements per page and the average trajectory length for each website type. The darker colors indicate a higher task success rate.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13919v4/8c0beb321598e65b/picture-6-page8-0.png",
+        "crop_sha256": "ea5814c55b49e821b4ce57d59f9592c5c4b0ea9c149abc521d13b98e767ec582",
+        "id": "VIS-013"
+      }
+    },
+    {
+      "id": "VIS-014",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In the Fara-7B study, how does the gap between Fara-7B and UI-TARS-1.5-7B change as the number of inference steps increases when comparing the WebVoyager and Online Mind2Web step-scaling panels?",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "In the Fara-7B study, how does the gap between Fara-7B and UI-TARS-1.5-7B change as the number of inference steps increases when comparing the WebVoyager and Online Mind2Web step-scaling panels?",
+        "answer": "On WebVoyager, the gap is largest at 15 steps and remains clearly visible at 30, 50, and 100 steps, with Fara-7B consistently above UI-TARS-1.5-7B. On Online Mind2Web, the gap is also largest at 15 steps but narrows substantially by 30 steps and stays small at 50 and 100 steps, with the two lines nearly converging. Thus, the separation between the two models is much more pronounced on WebVoyager than on Online Mind2Web as steps increase.",
+        "required_facts": [
+          "Compare the two step-scaling panels: WebVoyager (middle) and Online Mind2Web (right).",
+          "On WebVoyager, Fara-7B is consistently above UI-TARS-1.5-7B across 15, 30, 50, and 100 steps, with a visible gap at each point.",
+          "On Online Mind2Web, the gap is largest at 15 steps and becomes much smaller at 30, 50, and 100 steps, with the lines nearly converging.",
+          "The overall model separation is more pronounced on WebVoyager than on Online Mind2Web."
+        ],
+        "visual_basis": "Middle panel: purple Fara-7B line sits above orange UI-TARS-1.5-7B line at all four step markers, with the largest vertical separation at 15 steps. Right panel: purple and orange lines are farther apart at 15 steps, then close together at 30, 50, and 100 steps, nearly overlapping at the later steps.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image contains three panels: data scaling (left), WebVoyager step scaling (middle), and Online Mind2Web step scaling (right). The legend identifies Fara-7B (purple) and UI-TARS-1.5-7B (orange). In the middle panel, Fara-7B is above UI-TARS-1.5-7B at all four step markers (15, 30, 50, 100), with the largest gap at 15 steps. In the right panel, the gap is largest at 15 steps and narrows at 30, 50, and 100 steps, with the lines nearly converging. The overall separation is more pronounced on WebVoyager than on Online Mind2Web. The question is answerable from the visible chart evidence without needing a figure number, and the caption alone does not provide these specific comparisons.",
+        "independently_read_answer": "On WebVoyager, Fara-7B stays above UI-TARS-1.5-7B at every step count, with the widest gap at 15 steps. On Online Mind2Web, the gap is widest at 15 steps and shrinks substantially by 30 steps, remaining small at 50 and 100 steps where the lines nearly converge. The separation is therefore much more pronounced on WebVoyager than on Online Mind2Web."
+      },
+      "source": {
+        "region_id": "region:2511.19663v1-picture-16",
+        "paper_id": "2511.19663v1",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "caption": "Figure 7: Data scaling (left) and inference step scaling (middle, right) results on WebVoyager and Online Mind2Web.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2511.19663v1/10659efded2fd24a/revamp-corpus-v1/2728d88393171fd8e32c08d7.png",
+        "crop_sha256": "6421a36f16f26ead61b400a17ae02ca462041d20ddf8ac297bfc5f2a07bea10f",
+        "id": "VIS-014"
+      }
+    },
+    {
+      "id": "VIS-017",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the log-entropy vs. training compute plot from \"How to Train Your LLM Web Agent: A Statistical Diagnosis,\" how does the curve behave after the initial steep drop, and what visible feature interrupts the overall downward trend?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the log-entropy vs. training compute plot from \"How to Train Your LLM Web Agent: A Statistical Diagnosis,\" how does the curve behave after the initial steep drop, and what visible feature interrupts the overall downward trend?",
+        "answer": "After the first point, log-entropy drops sharply and then continues a much gentler overall decline, but the curve is not monotonic: near the middle of the run it flattens and then shows a small upward bump before resuming its downward trend toward the final point.",
+        "required_facts": [
+          "The curve starts with a steep drop from the first plotted point to the second.",
+          "After that, the overall trend is a gradual decline.",
+          "There is a visible non-monotonic interruption: a flattening followed by a small upward bump in the middle portion of the curve."
+        ],
+        "visual_basis": "The line connects black markers; the first segment is nearly vertical, later segments are shallow, and one middle segment rises slightly before the final descending segments.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a line plot of Log Entropy versus Compute (FLOPs) with black markers connected by a blue line. The first segment drops steeply from about 1.2 to about -1.85. After that, the curve generally declines but is non-monotonic: it flattens around 5e18, then shows a small upward bump near 8e18 before descending again to the final point. The draft's description matches these visible features. The caption only states what the figure reports and does not describe the curve's shape, so the answer requires the image.",
+        "independently_read_answer": "After the initial steep drop, the curve continues a gentle overall decline, but it is interrupted by a flattening and a small upward bump in the middle before resuming its downward trend."
+      },
+      "source": {
+        "region_id": "region:2507.04103v4-picture-10",
+        "paper_id": "2507.04103v4",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "caption": "Figure 9 reports log-entropy as a function of training compute (FLOPs) across the training run.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2507.04103v4/f2a9f82ee0d2ace2/revamp-corpus-v1/4a85b7b238783a66a630fc02.png",
+        "crop_sha256": "d77a51a9d6934c6e59c9f878f3dd010e02cccd9fa0f7ca3685b1bf63efe92002",
+        "id": "VIS-017"
+      }
+    },
+    {
+      "id": "VIS-018",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In the cost-success Pareto frontier chart for PANDO on VWA, how does the success rate of the PANDO point compare with that of the highest-success baseline point, and where does that baseline sit relative to PANDO on the cost axis?",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "In the cost-success Pareto frontier chart for PANDO on VWA, how does the success rate of the PANDO point compare with that of the highest-success baseline point, and where does that baseline sit relative to PANDO on the cost axis?",
+        "answer": "PANDO has the highest success rate of any plotted point (just under 60%), while the highest-success baseline (the blue dot near the top of the baseline cluster) is lower, around the mid-50s. That baseline also sits at a higher cost per task than PANDO, placing it to the right of PANDO on the cost axis.",
+        "required_facts": [
+          "PANDO is the leftmost point and has the highest success rate, just under 60%.",
+          "The highest-success baseline is a blue point with success in the mid-50s.",
+          "That baseline is at a higher cost per task than PANDO, so it lies to the right of PANDO."
+        ],
+        "visual_basis": "PANDO is the dark red dot at the far left, near the top of the y-axis. The highest blue baseline dot is lower on the y-axis and farther right on the x-axis. The shaded region marks the area north-east of PANDO.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows PANDO as the dark red point at the far left (lowest cost) and highest on the y-axis, just under 60% success. The highest-success baseline is the blue point near the top of the baseline cluster, at roughly mid-50s success and a higher cost (farther right) than PANDO. This directly supports the draft's comparison of success rates and relative cost position. The caption alone does not give the specific success-rate values or the visual positions needed, so the image is required.",
+        "independently_read_answer": "PANDO has the highest success rate (just under 60%) and the lowest cost per task. The highest-success baseline is a blue point with success in the mid-50s, and it sits at a higher cost per task than PANDO, i.e., to the right of PANDO on the cost axis."
+      },
+      "source": {
+        "region_id": "region:2605.24785v2-picture-7",
+        "paper_id": "2605.24785v2",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "caption": "Figure 7: Cost-success Pareto frontier on VWA. PANDO defines a new Pareto point: no other method in Tab. 8 simultaneously achieves higher SR and lower per-task cost-every baseline lies strictly north-east of PANDO ($0.085). WALT is drawn at both its headline cost ($0.592) and its 910-task-amortized cost ($0.641); both lie strictly north-east of PANDO.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2605.24785v2/30996bd36e6aa5e7/revamp-corpus-v1/3382c22ae8d32bf03d8127b9.png",
+        "crop_sha256": "47621b93e5491507ebc2cd9471e9949e02c0a6aae504fbf9d1d336582559fb17",
+        "id": "VIS-018"
+      }
+    },
+    {
+      "id": "VIS-019",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "Across the three panels, how does the share of demonstrations for the single most frequent semantic category in the social-media panel compare with the most frequent category in the email-inbox panel, and which panel has the highest peak category share?",
+      "reference": {
+        "usable": true,
+        "category": "category_comparison",
+        "question": "Across the three panels, how does the share of demonstrations for the single most frequent semantic category in the social-media panel compare with the most frequent category in the email-inbox panel, and which panel has the highest peak category share?",
+        "answer": "The social-media panel's top category (Star) has a taller bar than the email-inbox panel's top category (More), and the ToolQA panel's top category (Graph) is the tallest of all three, so ToolQA has the highest peak category share.",
+        "required_facts": [
+          "social-media top category is Star and its bar is above 40%",
+          "email-inbox top category is More and its bar is below 30%",
+          "ToolQA top category is Graph and its bar is between 30% and 40%",
+          "ToolQA's top bar is taller than the social-media top bar"
+        ],
+        "visual_basis": "Three side-by-side bar charts with y-axis '% Demonstrations' from 0 to 50; the tallest bar in each panel is visually compared by height.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows three panels with y-axis '% Demonstrations' 0\u201350. In the social-media panel, the tallest bar is 'Star' at roughly 43%, above 40%. In the email-inbox panel, the tallest bar is 'More' at roughly 29%, below 30%. In the ToolQA panel, the tallest bar is '(Graph)' at roughly 36%, between 30% and 40%. Comparing heights, ToolQA's top bar (~36%) is taller than social-media's top bar (~43%)? No\u2014social-media's Star bar (~43%) is actually taller than ToolQA's Graph bar (~36%). The draft answer claims ToolQA has the highest peak category share, which contradicts the visible bar heights. Therefore the draft's answer is incorrect and the question as answered is not supported by the image.",
+        "independently_read_answer": "Social-media's top category (Star) is about 43%, email-inbox's top category (More) is about 29%, and ToolQA's top category (Graph) is about 36%. The social-media panel has the highest peak category share, not ToolQA."
+      },
+      "source": {
+        "region_id": "region:2403.08140v2-picture-3",
+        "paper_id": "2403.08140v2",
+        "title": "BAGEL: Bootstrapping Agents by Guiding Exploration with Language",
+        "caption": "Figure 4. Distribution of demonstrations over semantic categories for MiniWob++ environments, social-media and email-inbox, and ToolQA. While BAGEL prefers certain modes, overall we find that these demonstrations cover a diverse range of actions.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2403.08140v2/cf6214455390e2dd/picture-3-page7-0.png",
+        "crop_sha256": "8b70f862e8a0284e8fd0c98d9d5618bccd265223a9a43381f72267d0da4285b1",
+        "id": "VIS-019"
+      }
+    },
+    {
+      "id": "VIS-020",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "Within the Technology & Software domain, which website occupies the largest share, and which two websites are the next largest by share?",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "Within the Technology & Software domain, which website occupies the largest share, and which two websites are the next largest by share?",
+        "answer": "huggingface.co is the largest website in the Technology & Software domain, followed by apple.com and wolframalpha.com as the next two largest.",
+        "required_facts": [
+          "Technology & Software domain is the large blue segment.",
+          "huggingface.co has the widest website slice within that domain.",
+          "apple.com and wolframalpha.com are the next widest website slices in that domain."
+        ],
+        "visual_basis": "In the blue Technology & Software sector, the outer-ring website slices show huggingface.co as the widest slice, with apple.com and wolframalpha.com as the next widest slices.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The sunburst chart shows a blue 'Technology & Software' sector (16.4%). Within its outer ring, huggingface.co is labeled 3.77%, apple.com 3.23%, and wolframalpha.com 2.91%, making them the three largest website slices in that domain in that order. The caption only describes the chart type, so the answer requires the image.",
+        "independently_read_answer": "huggingface.co is the largest website in Technology & Software, followed by apple.com and wolframalpha.com."
+      },
+      "source": {
+        "region_id": "region:2604.08516v1-picture-10",
+        "paper_id": "2604.08516v1",
+        "title": "MolmoWeb: Open Visual Web Agent and Open Data for the Open Web",
+        "caption": "Figure9 Sunburst chart of domains and websites in the dataset.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2604.08516v1/51c30928b0d7683b/revamp-corpus-v1/7328191708a5c4520e6f71e0.png",
+        "crop_sha256": "12fa320fa30cf6ffb2435ed8b20fc7ab6802b7f51c64572474b8c8bcee3a836a",
+        "id": "VIS-020"
+      }
+    },
+    {
+      "id": "VIS-021",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In the Go-Browse study\u2019s comparison of successful trajectory proportions, how do the three models rank from highest to lowest, and which model has the middle proportion?",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "In the Go-Browse study\u2019s comparison of successful trajectory proportions, how do the three models rank from highest to lowest, and which model has the middle proportion?",
+        "answer": "GPT-4o Mini has the highest proportion, Claude-3.7 Sonnet is in the middle, and Qwen-2.5 7B Instruct has the lowest proportion.",
+        "required_facts": [
+          "GPT-4o Mini has the highest proportion",
+          "Claude-3.7 Sonnet is in the middle",
+          "Qwen-2.5 7B Instruct has the lowest proportion"
+        ],
+        "visual_basis": "The three labeled panels are ordered left to right as Qwen-2.5 7B Instruct, GPT-4o Mini, and Claude-3.7 Sonnet, with percentages below them: 29.5%, 36.6%, and 33.9%. Comparing these visible values shows GPT-4o Mini is highest, Claude-3.7 Sonnet is middle, and Qwen-2.5 7B Instruct is lowest.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows three labeled panels with percentages: Qwen-2.5 7B Instruct 29.5%, GPT-4o Mini 36.6%, and Claude-3.7 Sonnet 33.9%. Ranking these values gives GPT-4o Mini highest, Claude-3.7 Sonnet middle, and Qwen-2.5 7B Instruct lowest, matching the draft answer. The caption alone does not provide the model names or proportions, so the image is required.",
+        "independently_read_answer": "GPT-4o Mini (36.6%) > Claude-3.7 Sonnet (33.9%) > Qwen-2.5 7B Instruct (29.5%); Claude-3.7 Sonnet is in the middle."
+      },
+      "source": {
+        "region_id": "region:2506.03533v2-picture-1",
+        "paper_id": "2506.03533v2",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "caption": "Figure 3: Proportion of successful trajectories from each model in the Go-Browse-WA dataset.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2506.03533v2/8272e63cc21459e4/revamp-corpus-v1/f5ac62f02408fb619a213be9.png",
+        "crop_sha256": "9ed99f4cf551b001815f550f01bb7333ad3ad98912cd3da3924810ff458e1031",
+        "id": "VIS-021"
+      }
+    },
+    {
+      "id": "VIS-022",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the ColBERT Recall @k plot from the paper on improving LLM-based autonomous web agents with filtering, how does recall change as k increases from 1 to 50, and what does the shape of the line between the plotted points show about the rate of improvement?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the ColBERT Recall @k plot from the paper on improving LLM-based autonomous web agents with filtering, how does recall change as k increases from 1 to 50, and what does the shape of the line between the plotted points show about the rate of improvement?",
+        "answer": "Recall rises steadily from the first plotted point at k=1 to the last at k=50, with the steepest increase between k=1 and k=10 and a more gradual rise from k=10 to k=50; the line connecting the markers is upward-sloping throughout and bends to become less steep after k=10.",
+        "required_facts": [
+          "Recall increases as k increases from 1 to 50.",
+          "The steepest rise occurs between k=1 and k=10.",
+          "The increase from k=10 to k=50 is more gradual.",
+          "The line is upward-sloping and visibly flattens after k=10."
+        ],
+        "visual_basis": "The chart shows a single blue line with circular markers at k=1, 5, 10, and 50; the y-axis is Recall and the x-axis is k (Number of top results considered). The segment from k=1 to k=10 is visibly steeper than the segment from k=10 to k=50.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a single line chart titled 'ColBERT Recall @k' with y-axis 'Recall' and x-axis 'k (Number of top results considered)'. Markers appear at k=1, 5, 10, and 50. Recall increases from the first point to the last. The segment from k=1 to k=10 is visibly steeper than the segment from k=10 to k=50, and the line is upward-sloping throughout with a flattening after k=10. The draft's claims about the trend and shape are supported by the visible chart. The caption alone does not provide the plotted values or shape, so the image is required. No figure number is needed to answer.",
+        "independently_read_answer": "Recall rises as k increases from 1 to 50. The steepest increase is between k=1 and k=10, and the rise from k=10 to k=50 is more gradual; the line is upward-sloping and visibly flattens after k=10."
+      },
+      "source": {
+        "region_id": "region:2609.27770v1-picture-3",
+        "paper_id": "2609.27770v1",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "caption": "Figure 4: ColBERT on cleaned WebArena trajectories",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.27770v1/65d45f86cfbf2524/revamp-corpus-v1/e33079b19e751e8b9639c6a0.png",
+        "crop_sha256": "c309e70c429b5b1686d17642afdf3691efe592852798bb47d7021f40972e4e69",
+        "id": "VIS-022"
+      }
+    },
+    {
+      "id": "VIS-023",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "At the 3-billion-parameter scale, how does the Holo1 model's average localization performance compare with the Qwen2.5-VL model, and what visible marks support this?",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "At the 3-billion-parameter scale, how does the Holo1 model's average localization performance compare with the Qwen2.5-VL model, and what visible marks support this?",
+        "answer": "Holo1-3B (ours) is clearly higher than Qwen2.5-VL-3B: the black circle for Holo1-3B sits near 73.5% on the y-axis, while the red star for Qwen2.5-VL-3B sits near 65.5%, so Holo1-3B ranks above Qwen2.5-VL-3B at the same parameter scale.",
+        "required_facts": [
+          "Holo1-3B (ours) black circle near 73.5%",
+          "Qwen2.5-VL-3B red star near 65.5%",
+          "both at 3 billion parameters",
+          "Holo1-3B ranks above Qwen2.5-VL-3B"
+        ],
+        "visual_basis": "At x=3, the black circle labeled Holo1-3B (ours) is visibly much higher on the y-axis than the red star labeled Qwen2.5-VL-3B.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart directly supports the comparison: at x=3 billion parameters, the black circle labeled Holo1-3B (ours) is visibly higher on the y-axis than the red star labeled Qwen2.5-VL-3B. The legend confirms the marker meanings (black circle = Holo1 (ours), red star = Qwen2.5-VL). The approximate y-values in the draft (near 73.5% and 65.5%) are consistent with the plotted positions, though they are estimates rather than exact labels. The question is answerable from the visible chart evidence and does not require a figure number.",
+        "independently_read_answer": "At 3B parameters, Holo1-3B (black circle) is clearly above Qwen2.5-VL-3B (red star); Holo1-3B sits around 73.5% while Qwen2.5-VL-3B sits around 65.5%, so Holo1-3B ranks higher at the same scale."
+      },
+      "source": {
+        "region_id": "region:2506.02865v2-picture-2",
+        "paper_id": "2506.02865v2",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "caption": "Figure 2: Holo1 as Localizer: comparison against competitors, for external and internal benchmarks. Holo1 models reach state-of-the-art average localization performance at all model scales.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2506.02865v2/66ce987f42eb3942/revamp-corpus-v1/72b7cf566eef6be892935795.png",
+        "crop_sha256": "433b8c60dedd0c2bc7da210b7b98101fced684eadec5264c87e48142b96ea74d",
+        "id": "VIS-023"
+      }
+    },
+    {
+      "id": "VIS-024",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "Comparing the two ablation panels, which ablated condition retains a higher mean score across tasks: removing the pixel observation in the input ablations, or using the no-privileged-field-action condition in the output ablations? Describe the relative heights of the corresponding bars.",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "Comparing the two ablation panels, which ablated condition retains a higher mean score across tasks: removing the pixel observation in the input ablations, or using the no-privileged-field-action condition in the output ablations? Describe the relative heights of the corresponding bars.",
+        "answer": "The no-privileged-field-action condition in the output ablations retains a higher mean score; its bar is taller (around 0.85) than the no-pixel-observation bar in the input ablations (around 0.75).",
+        "required_facts": [
+          "no-privileged-field-action bar in output ablations is taller than the no-pixel-observation bar in input ablations",
+          "no-pixel-observation bar is around 0.75",
+          "no-privileged-field-action bar is around 0.85"
+        ],
+        "visual_basis": "In panel a, the third bar (No pixel obs.) reaches about 0.75 on the y-axis; in panel b, the second bar (No privileged field action) reaches about 0.85, visibly higher than the no-pixel-observation bar.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows two bar-chart panels. In panel a (Input ablations), the 'No pixel obs.' bar reaches approximately 0.75 on the y-axis. In panel b (Output ablations), the 'No privileged field action' bar reaches approximately 0.85, which is visibly taller than the 'No pixel obs.' bar. The caption does not provide these numeric values or the direct cross-panel comparison, so the answer requires reading the chart. The question is clear, answerable from visible evidence, and does not rely on figure numbers or exact coordinate estimation beyond approximate bar heights.",
+        "independently_read_answer": "No privileged field action (output ablations) has a higher mean score than No pixel obs. (input ablations); its bar is taller (~0.85 vs ~0.75)."
+      },
+      "source": {
+        "region_id": "region:2202.08137v2-picture-7",
+        "paper_id": "2202.08137v2",
+        "title": "A data-driven approach for learning to control computers",
+        "caption": "Figure 8. Ablations. a) Agent input ablations: Removing the DOM input observation leads to a large drop in performance, while removing the pixel observation is less deleterious. b) Output ablations: The agent is surprisingly effective without text input choices (task fields) provided by the environment. This is because it is able to learn to use the mouse to copy the text from the prompt into the required input field. Using an action space in which the agent interacts with specified DOM elements directly is less effective than our baseline mouse and keyboard actions.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2202.08137v2/eedc261a72aa48b8/revamp-corpus-v1/df8ab34b2635c575a51cf688.png",
+        "crop_sha256": "20e366131cca63f484349d2e7045a37b8402a6ec1974f2f96630524764f3fa04",
+        "id": "VIS-024"
+      }
+    },
+    {
+      "id": "VIS-025",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In the Synatra figure showing domain frequencies and their proportions in ClueWeb, among the frequency categories labeled 3, 4, and 5, which has the largest slice, and which has the smallest?",
+      "reference": {
+        "usable": true,
+        "category": "ranking",
+        "question": "In the Synatra figure showing domain frequencies and their proportions in ClueWeb, among the frequency categories labeled 3, 4, and 5, which has the largest slice, and which has the smallest?",
+        "answer": "Category 3 has the largest slice among these three, and category 5 has the smallest.",
+        "required_facts": [
+          "The chart is a pie chart of domain frequency categories.",
+          "The slices labeled 3, 4, and 5 are adjacent small slices.",
+          "The slice for 3 is visibly larger than the slice for 4.",
+          "The slice for 4 is visibly larger than the slice for 5."
+        ],
+        "visual_basis": "The pie chart shows adjacent slices labeled 3, 4, and 5; the red slice labeled 3 is wider than the purple slice labeled 4, and the purple slice labeled 4 is wider than the green slice labeled 5.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a pie chart with a legend giving exact percentages for each category. The question asks only to compare categories 3, 4, and 5. The legend states 3 = 3.7%, 4 = 2.2%, and 5 = 1.3%, so category 3 is the largest and category 5 the smallest among these three. The visual slices are consistent with this ordering, and the answer is fully supported by the chart. The caption alone does not provide these values, so image evidence is required.",
+        "independently_read_answer": "Category 3 has the largest slice among 3, 4, and 5; category 5 has the smallest."
+      },
+      "source": {
+        "region_id": "region:2409.15637v2-picture-10",
+        "paper_id": "2409.15637v2",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "caption": "Figure 9: Frequencies of domains and proportion of each frequency in ClueWeb",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2409.15637v2/73aa8241b06f4849/revamp-corpus-v1/3d18bb538e2f2b68d68db552.png",
+        "crop_sha256": "5b842a90316fe4a0134a464bc3cb915f4940c14f842e7da3d5763d6091495c07",
+        "id": "VIS-025"
+      }
+    },
+    {
+      "id": "VIS-026",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the n-screen-n-step performance chart from the paper, how does the percent completed generally change as the number of trials increases from 1 to 3 to 5 across the task categories, and which task shows a clear exception where the single-trial bar is already near the top?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the n-screen-n-step performance chart from the paper, how does the percent completed generally change as the number of trials increases from 1 to 3 to 5 across the task categories, and which task shows a clear exception where the single-trial bar is already near the top?",
+        "answer": "For most task categories, the percent completed rises from the num_trial=1 bar to the num_trial=3 bar and then to the num_trial=5 bar, with the largest gains often appearing between the first and second bars. A clear exception is email-inbox-forward-nl, where the num_trial=1 bar is already at the top of the chart and the later bars remain at that same high level rather than showing a visible increase.",
+        "required_facts": [
+          "The chart shows percent completed for task categories grouped by num_trial=1, num_trial=3, and num_trial=5.",
+          "Across most categories, the bars generally increase from num_trial=1 to num_trial=3 to num_trial=5.",
+          "email-inbox-forward-nl is a clear exception where the num_trial=1 bar is already at the top and later bars do not visibly rise further."
+        ],
+        "visual_basis": "Grouped bar chart with three bars per task category; most groups show a stepwise increase in bar height from the blue num_trial=1 bar to the orange num_trial=3 bar to the green num_trial=5 bar, while the email-inbox-forward-nl group has all three bars at the same near-top height.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a grouped bar chart with a legend for num_trial=1 (blue), num_trial=3 (orange), and num_trial=5 (green), and the y-axis is % Completed. Across most task categories the bars rise from the blue to the orange to the green bar, e.g., dick-menu-2, dick-tab-2, dick-tab-2-hard, email-inbox-nl-turk, search-engine, and use-autocomplete. The draft's claimed exception is not supported: email-inbox-forward-nl has all three bars at 100, but it is not the only category near the top, since dick-pie and email-inbox-forward-nl-turk are also essentially flat at the top. The question's premise of a single clear exception is therefore ambiguous and the reference answer overstates the evidence. The caption alone does not provide the legend, task names, or bar values, so the image is required, but the draft should be rejected for an unsupported/ambiguous exception claim.",
+        "independently_read_answer": "Most categories increase from num_trial=1 to num_trial=3 to num_trial=5, but several categories are already near the top at num_trial=1 (e.g., dick-pie, email-inbox-forward-nl, email-inbox-forward-nl-turk), so there is no single clear exception as described."
+      },
+      "source": {
+        "region_id": "region:2310.08740v3-picture-5",
+        "paper_id": "2310.08740v3",
+        "title": "A Zero-Shot Language Agent for Computer Control with Structured Reflection",
+        "caption": "Figure 6: Performance on n-screen-n-step tasks.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2310.08740v3/1a288e16b1fed719/revamp-corpus-v1/d098ebd1853d511da10a82f2.png",
+        "crop_sha256": "16471f8324a0d7915bc4b88acb1e33ca85d30e1b47cea23ceedb9bd284a36e71",
+        "id": "VIS-026"
+      }
+    },
+    {
+      "id": "VIS-027",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the When and What to Teach study's plot of teacher queries needed versus oracle positive-hit target, how does the gap between the random gate and the teacher-aware gate change as the target increases, and what visible feature of the teacher-aware curve around the middle targets supports this?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the When and What to Teach study's plot of teacher queries needed versus oracle positive-hit target, how does the gap between the random gate and the teacher-aware gate change as the target increases, and what visible feature of the teacher-aware curve around the middle targets supports this?",
+        "answer": "The gap widens as the target increases: the random gate rises steadily to near 100 queries at the highest target, while the teacher-aware gate stays lower and ends around the low 80s. Around the middle targets, the teacher-aware curve shows a visible step-like flattening (a plateau) before rising again, which keeps it below the random line and makes the separation more pronounced at larger targets.",
+        "required_facts": [
+          "The random gate curve rises steadily to near 100 queries at the highest target.",
+          "The teacher-aware gate curve stays below the random curve and ends around the low 80s.",
+          "The teacher-aware curve has a visible step-like flattening/plateau around the middle targets before rising again.",
+          "The gap between the two curves widens as the target increases."
+        ],
+        "visual_basis": "Two line curves on a plot with x-axis 'Oracle Positive-Hit Target' (0\u201335) and y-axis 'Teacher Queries Needed' (0\u2013100); dashed red random curve and solid green teacher-aware curve; green curve shows a plateau/step around mid-range targets and remains below the red curve, with the vertical separation increasing toward the right side.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a line plot with x-axis 'Oracle Positive-Hit Target' (0\u201335) and y-axis 'Teacher Queries Needed' (0\u2013100). The dashed red 'Random Gate' curve rises steadily to just under 100 at target 35, while the solid green 'Teacher-Aware Gate' curve stays below it and ends around 83\u201384. The green curve shows a visible step/plateau around targets 16\u201320 (flattening near 40\u201345) before rising again. The vertical separation between the curves increases toward the right, supporting the claim that the gap widens. The caption only states that the teacher gate uses fewer queries at every reachable target and that the random curve is averaged over 128 seeds; it does not describe the widening gap or the plateau, so the image is required. The question is answerable from visible chart evidence without needing a figure number or exact coordinate estimation.",
+        "independently_read_answer": "The gap widens as the target increases: the random gate rises steadily to near 100 queries at the highest target, while the teacher-aware gate stays lower and ends around the low 80s. Around the middle targets, the teacher-aware curve shows a visible step-like flattening (a plateau) before rising again, which keeps it below the random line and makes the separation more pronounced at larger targets."
+      },
+      "source": {
+        "region_id": "region:2609.05513v1-picture-1",
+        "paper_id": "2609.05513v1",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "caption": "Figure 2: Teacher queries required to reach each oraclepositive hit target on the TimeWarp offline replay stream. The solvability-aware teacher gate uses fewer queries than random ordering at every reachable target; the random curve is averaged over 128 seeds.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.05513v1/9b6a1f87b0190990/revamp-corpus-v1/6414a9e3ade94e6d973c1601.png",
+        "crop_sha256": "f598a458c26435662c01f04cdbb0d752b5ee73b2f230ecd162db2fe418ed2db7",
+        "id": "VIS-027"
+      }
+    },
+    {
+      "id": "VIS-028",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the performance comparison with increasing model size from the paper Understanding HTML with Large Language Models, how do the fitted trend lines for development and test accuracy change as model size grows, and which fitted line stays higher across the plotted range?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the performance comparison with increasing model size from the paper Understanding HTML with Large Language Models, how do the fitted trend lines for development and test accuracy change as model size grows, and which fitted line stays higher across the plotted range?",
+        "answer": "Both fitted lines rise as model size increases, but the development fit line remains above the test fit line across the plotted range, with the gap between them appearing to widen slightly at larger model sizes.",
+        "required_facts": [
+          "Both fitted lines show an upward trend with increasing model size.",
+          "The development fit line is consistently above the test fit line.",
+          "The gap between the two fitted lines appears to widen at larger model sizes."
+        ],
+        "visual_basis": "The dashed blue development fit line and the dash-dot gray test fit line both slope upward from left to right; the blue line sits above the gray line throughout, and the vertical separation between them is larger toward the right side of the plot.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a scatter plot with two fitted trend lines: a dashed blue 'dev fit' line and a dash-dot gray 'test fit' line. Both lines slope upward from left to right as model size (x-axis, log scale) increases, confirming the upward trend. The blue dev fit line is consistently above the gray test fit line across the entire plotted range. The vertical separation between the two lines is small at the left (around 80% accuracy) and becomes visibly larger toward the right side (dev fit near 90%, test fit near 87%), so the gap widens at larger model sizes. The caption only mentions overall accuracy increasing with model size and PaLM-62B achieving the highest accuracy; it does not describe the fitted lines, their relative positions, or the widening gap, so the image is required. The question is answerable from visible chart evidence without needing a figure number.",
+        "independently_read_answer": "Both fitted lines rise as model size increases; the dev fit line stays above the test fit line throughout, and the gap between them widens toward larger model sizes."
+      },
+      "source": {
+        "region_id": "region:2210.03945v2-picture-5",
+        "paper_id": "2210.03945v2",
+        "title": "Understanding HTML with Large Language Models",
+        "caption": "Figure 6: Performance comparison w.r.t. increasing model size. As the model size increases, we observe an increase in overall accuracy with PaLM-62B model achieving the highest accuracy while being 7x larger than PaLM-8B.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2210.03945v2/624d2a7ed16db38c/revamp-corpus-v1/3421faeb3380fcf398cea974.png",
+        "crop_sha256": "23c4c313b9a580d63afcbef716ffb1f2e0134eee0eb1185bbe0f8764ebff8686",
+        "id": "VIS-028"
+      }
+    },
+    {
+      "id": "VIS-029",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "Comparing the two panels, how do the Success Rate trajectories differ between AndroidWorld and WebArena as the amount of mid-training data increases from 0 to 300k, particularly regarding the behavior at the largest data scale?",
+      "reference": {
+        "usable": true,
+        "category": "panel_comparison",
+        "question": "Comparing the two panels, how do the Success Rate trajectories differ between AndroidWorld and WebArena as the amount of mid-training data increases from 0 to 300k, particularly regarding the behavior at the largest data scale?",
+        "answer": "In the AndroidWorld panel, the Success Rate generally rises with more data and reaches its highest point at 300k (21.2%), after a dip at 250k. In contrast, the WebArena panel's Success Rate peaks at 150k (10.9%) and then declines, ending lower at 300k (9.5%) than at 150k, showing a different trend at the largest scale.",
+        "required_facts": [
+          "AndroidWorld Success Rate reaches its maximum at 300k (21.2%) after a dip at 250k.",
+          "WebArena Success Rate peaks at 150k (10.9%) and then decreases, ending at 9.5% at 300k."
+        ],
+        "visual_basis": "Left panel: blue line with markers; highest labeled point at 300k is 21.2, with a prior dip at 250k (13.6). Right panel: blue line with markers; highest labeled point at 150k is 10.9, then lower at 250k (9.2) and 300k (9.5).",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image contains two side-by-side line charts. The left chart, titled 'Performance on AndroidWorld of Varying Data Scales', shows the Success Rate (blue line) rising to 15.8 at 150k, dipping to 13.6 at 250k, and then reaching its highest labeled point of 21.2 at 300k. The right chart, titled 'Performance on WebArena of Varying Data Scales', shows the Success Rate (blue line) peaking at 10.9 at 150k, then declining to 9.2 at 250k and ending at 9.5 at 300k. These visible data points directly support the draft's comparison of trajectories and the behavior at the largest data scale. The caption alone does not provide these specific values or trends, so the image is required to answer the question.",
+        "independently_read_answer": "AndroidWorld Success Rate: 9.0 at 0, 10.8 at 25k, 11.7 at 80k, 15.8 at 150k, 13.6 at 250k, 21.2 at 300k. WebArena Success Rate: 6.2 at 0, 7.6 at 25k, 10.0 at 80k, 10.9 at 150k, 9.2 at 250k, 9.5 at 300k."
+      },
+      "source": {
+        "region_id": "region:2504.10127v2-picture-2",
+        "paper_id": "2504.10127v2",
+        "title": "Breaking the Data Barrier -- Building GUI Agents Through Task Generalization",
+        "caption": "Figure 3: Performance of models trained on GUIMid with different scales.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2504.10127v2/586d12c3ffb6f230/revamp-corpus-v1/143af6008163cb55b29fec21.png",
+        "crop_sha256": "77e5e2a077cb7cc993f08b2c2af73893ce3c7ac4c4192107edba0be61ea1275c",
+        "id": "VIS-029"
+      }
+    },
+    {
+      "id": "VIS-031",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the AgentOccam ablation study, how does the success rate change as refinement components are added incrementally from the Vanilla baseline to the full AgentOccam configuration, and does this pattern hold across the different website categories shown?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the AgentOccam ablation study, how does the success rate change as refinement components are added incrementally from the Vanilla baseline to the full AgentOccam configuration, and does this pattern hold across the different website categories shown?",
+        "answer": "The success rate generally increases as components are added incrementally from Vanilla to AgentOccam, with the full AgentOccam configuration (teal bar) showing the highest success rate in most categories such as All, Shopping, Shopping admin, Gitlab, and Reddit. However, the pattern is not universal: in the Map category, the 'Above + History' configuration (brown bar) appears to have a slightly higher success rate than the full AgentOccam, and in the Multisite category, the Vanilla baseline has the highest success rate while added components decrease performance.",
+        "required_facts": [
+          "Identify the incremental refinement components in the legend: Vanilla, \u2193 Actions, Above + X Scrolling, Above + Obs Opt., Above + History, and AgentOccam (Above + Planning).",
+          "Observe the general upward trend in success rate from Vanilla to AgentOccam across most categories.",
+          "Note the exception in the Map category where 'Above + History' is higher than AgentOccam.",
+          "Note the exception in the Multisite category where Vanilla is highest and added components reduce success rate."
+        ],
+        "visual_basis": "Grouped bar chart with categories on the x-axis and success rate on the y-axis; each category has six bars corresponding to the legend entries, ordered from left to right as Vanilla, \u2193 Actions, Above + X Scrolling, Above + Obs Opt., Above + History, and AgentOccam.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image is a grouped bar chart with categories All, Shopping, Shopping admin, Gitlab, Map, Reddit, Multisite on the x-axis and Success Rate on the y-axis. The legend lists six configurations: Vanilla, \u2193 Actions, Above + X Scrolling, Above + Obs Opt., Above + History, and AgentOccam (Above + Planning). The bars are ordered left-to-right per category in that legend order. Visually, success rate generally rises from Vanilla to AgentOccam in All, Shopping, Shopping admin, Gitlab, and Reddit. In Map, the 'Above + History' bar is slightly taller than the AgentOccam bar. In Multisite, Vanilla is the tallest and the added components are lower. These observations support the draft answer. The question is clear, answerable from the chart, and does not require a figure/table/page number.",
+        "independently_read_answer": "Yes, the chart shows a general upward trend from Vanilla to AgentOccam across most categories, with Map as an exception where 'Above + History' exceeds AgentOccam, and Multisite as an exception where Vanilla is highest and added components reduce success rate."
+      },
+      "source": {
+        "region_id": "region:2410.13825v2-picture-4",
+        "paper_id": "2410.13825v2",
+        "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents",
+        "caption": "Figure 5: Ablation study of AGENTOCCAM's action and observation space alignment, with details in Table 17. We incrementally add refinement components and assess marginal performance gains.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.13825v2/fe5ecc44d07d071e/picture-4-page8-0.png",
+        "crop_sha256": "46c40e2e87135dbfbd21337008e5edba537db598c0289e0192faa1294020815e",
+        "id": "VIS-031"
+      }
+    },
+    {
+      "id": "VIS-032",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the ablation study on inference steps from the paper \"Visual Test-time Scaling for GUI Agent Grounding,\" how does the performance score change as the maximum inference steps increase from 10 to 300, and what happens to the rate of improvement across the plotted points?",
+      "reference": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the ablation study on inference steps from the paper \"Visual Test-time Scaling for GUI Agent Grounding,\" how does the performance score change as the maximum inference steps increase from 10 to 300, and what happens to the rate of improvement across the plotted points?",
+        "answer": "The performance score rises steadily from the lowest point at 10 steps to the highest at 300 steps, but the gain between consecutive points shrinks as steps increase: the steepest rise is from 10 to 50, followed by a smaller rise from 50 to 100, and the flattest segment is from 100 to 300.",
+        "required_facts": [
+          "The line connects four points at maximum inference steps 10, 50, 100, and 300.",
+          "Performance score increases monotonically across these points.",
+          "The largest vertical increase is between 10 and 50 steps.",
+          "The increase between 50 and 100 steps is smaller than the 10-to-50 increase.",
+          "The increase between 100 and 300 steps is the smallest among the consecutive segments."
+        ],
+        "visual_basis": "The chart plots a single blue line with four circular markers. The y-axis is Performance Score and the x-axis is Maximum Inference Steps with labeled ticks at 10, 50, 100, and 300. The marker at 10 is lowest, the marker at 50 is much higher, the marker at 100 is higher still, and the marker at 300 is highest. The slope of the line is steepest between 10 and 50, visibly less steep between 50 and 100, and flattest between 100 and 300.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows a single blue line with four markers at x = 10, 50, 100, and 300. The y-values increase monotonically: about 35.8 at 10, 40.7 at 50, 43.2 at 100, and 45.2 at 300. The steepest rise is from 10 to 50 (about 4.9), the next segment 50 to 100 rises about 2.5, and the final segment 100 to 300 rises about 2.0, which is the smallest consecutive gain. The caption only states that higher limits yield improvements with decaying benefits, so the specific point values and segment comparisons require the chart. The question is answerable from visible evidence without needing a figure number.",
+        "independently_read_answer": "Performance increases from the lowest point at 10 steps to the highest at 300 steps. The largest increase is between 10 and 50 steps, the increase between 50 and 100 is smaller, and the increase between 100 and 300 is the smallest of the consecutive segments."
+      },
+      "source": {
+        "region_id": "region:2505.00684v2-picture-8",
+        "paper_id": "2505.00684v2",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "caption": "Figure 9. Ablation study - inference steps: higher limits yield further improvements, though the benefits gradually decay.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/revamp-corpus-v1/19b1d30cd487aed752bc1df9.png",
+        "crop_sha256": "c74203da70ee34e7abf09475e730bb8fe5354bcfca95b72f14be424443e60ee2",
+        "id": "VIS-032"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "source": {
+        "region_id": "region:2307.13854v4-picture-4",
+        "paper_id": "2307.13854v4",
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "caption": "Figure 6: The intent distribution across different websites. Cross-site intents necessitate interacting with multiple websites. Notably, regardless of the website, all user intents require interactions with multiple web pages.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2307.13854v4/f1e9374f4d3ae1fb/picture-4-page16-0.png",
+        "crop_sha256": "46b5f4c6bf75de899dd09fc4e027200d5f90e4571a03b2f0d34ae315cd134f21",
+        "id": "VIS-005"
+      },
+      "draft": {
+        "usable": true,
+        "category": "ranking",
+        "question": "In the WebArena intent distribution pie chart, which website category has the largest share of intents, and which two categories are nearly tied for the second-largest share?",
+        "answer": "CMS has the largest share (22.4%), while E-commerce (23.0%) and Gitlab (22.2%) are nearly tied for the second-largest share.",
+        "required_facts": [
+          "CMS is the largest slice at 22.4%",
+          "E-commerce is 23.0%",
+          "Gitlab is 22.2%",
+          "E-commerce and Gitlab are nearly tied for second-largest"
+        ],
+        "visual_basis": "The pie chart shows CMS as the largest blue slice labeled 22.4%, with E-commerce (orange, 23.0%) and Gitlab (green, 22.2%) as adjacent large slices of nearly equal size.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "check": {
+        "valid": false,
+        "image_required": true,
+        "reference_supported": false,
+        "explanation": "The draft's answer is internally inconsistent with the visible chart. The pie chart labels E-commerce at 23.0%, CMS at 22.4%, and Gitlab at 22.2%. Therefore E-commerce, not CMS, has the largest share. The question asks which category has the largest share and which two are nearly tied for second-largest; the supported answer should identify E-commerce as largest, with CMS and Gitlab nearly tied for second. The draft instead claims CMS is largest and pairs E-commerce with Gitlab as second, which contradicts the chart values. The caption does not provide the percentages, so the image is required, but the draft answer is not supported by the visible evidence.",
+        "independently_read_answer": "E-commerce has the largest share at 23.0%; CMS (22.4%) and Gitlab (22.2%) are nearly tied for the second-largest share."
+      },
+      "accepted": false
+    },
+    {
+      "source": {
+        "region_id": "region:2510.11221v1-picture-3",
+        "paper_id": "2510.11221v1",
+        "title": "WebRouter: Query-specific Router via Variational Information Bottleneck for Cost-sensitive Web Agent",
+        "caption": "Fig. 4: Training loss curves for different learning rates.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2510.11221v1/4ab240570fb8bb62/picture-3-page3-0.png",
+        "crop_sha256": "9af93307a5c95b1a6d1a45e434d30ab3acb91fca856ff922a2fa16c9db935581",
+        "id": "VIS-007"
+      },
+      "draft": {
+        "usable": true,
+        "category": "trend",
+        "question": "In the WebRouter training-loss figure, how do the three learning-rate curves compare in their early-iteration accuracy rise and their later-iteration plateau, and which curve ends with the highest accuracy?",
+        "answer": "All three curves start near 35% accuracy and rise steeply before flattening. The LR=1.5e-5 curve (green triangles) climbs fastest early and stays slightly above the others through the middle iterations, while LR=1e-5 (blue crosses) is generally the lowest. By the final iterations, LR=2e-5 (orange diamonds) and LR=1.5e-5 are close together at the top, with LR=2e-5 ending highest, and LR=1e-5 finishing lowest.",
+        "required_facts": [
+          "All curves start near 35% accuracy and rise steeply before flattening.",
+          "LR=1.5e-5 (green triangles) climbs fastest early and stays slightly above the others through the middle iterations.",
+          "LR=1e-5 (blue crosses) is generally the lowest curve.",
+          "By the final iterations, LR=2e-5 (orange diamonds) and LR=1.5e-5 are close together at the top.",
+          "LR=2e-5 ends with the highest accuracy, and LR=1e-5 finishes lowest."
+        ],
+        "visual_basis": "The chart plots Accuracy(%) on the y-axis against #Iteration on the x-axis, with three lines marked by blue crosses (LR=1e-5), green triangles (LR=1.5e-5), and orange diamonds (LR=2e-5). The green line is visibly above the others in the early-to-middle range, the blue line is the lowest overall, and the orange line finishes at the top of the cluster near the right edge.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "check": {
+        "valid": false,
+        "image_required": true,
+        "reference_supported": false,
+        "explanation": "The draft's answer is not supported by the image. The chart plots Accuracy(%) vs #Iteration, not training loss, so the caption ('Training loss curves') conflicts with the visible axis label. The draft also misstates the starting value: all curves begin near 35\u201336%, which is roughly consistent, but the claim that LR=1.5e-5 'stays slightly above the others through the middle iterations' is only partly true\u2014the green curve is above early but the orange curve overtakes it around the middle. More importantly, the draft says LR=2e-5 'ends highest,' but at the final iteration the orange and green curves are essentially tied near 62%, with the green curve appearing at least as high or slightly higher; the image does not clearly support orange as the unique highest. The draft also claims LR=1e-5 is 'generally the lowest' and 'finishes lowest,' which is broadly consistent, but the exact ranking at the end is ambiguous. Because the question asks for a precise comparison and final highest curve that the image does not unambiguously establish, the answer is not reliably supported.",
+        "independently_read_answer": "All three curves start near 35\u201336% accuracy and rise steeply before flattening. The green (LR=1.5e-5) curve is highest in the early-to-middle range, while blue (LR=1e-5) is generally lowest. Near the final iterations, orange (LR=2e-5) and green are very close at the top (around 62%), with green possibly slightly higher; the image does not clearly show orange as the unique highest. Blue finishes lowest, near 60\u201361%."
+      },
+      "accepted": false
+    },
+    {
+      "source": {
+        "region_id": "region:2311.18751v3-picture-6",
+        "paper_id": "2311.18751v3",
+        "title": "Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web",
+        "caption": "Table 14: Per-task success rate on CompWoB.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2311.18751v3/1042ec003a952b0e/revamp-corpus-v1/cbd988889b1ec0bf675f0ac7.png",
+        "crop_sha256": "7b82c1661d772f2ac5025d351807d55cccd8ca154366222734235ee8a68d24e6",
+        "id": "VIS-015"
+      },
+      "draft": {
+        "usable": true,
+        "category": "ranking",
+        "question": "In the CompWoB per-task success rate table, which method has the highest success rate on the 'click-checkboxes' task, and which method has the lowest? Describe the visible marks that support your answer.",
+        "answer": "The highest success rate on 'click-checkboxes' is achieved by the AdaLM-Planner method, whose cell shows 0.990. The lowest success rate is achieved by the WebGUM method, whose cell shows 0.210.",
+        "required_facts": [
+          "The 'click-checkboxes' task row is the first row in the table.",
+          "The AdaLM-Planner column contains the value 0.990 for this task.",
+          "The WebGUM column contains the value 0.210 for this task."
+        ],
+        "visual_basis": "The first row labeled 'click-checkboxes' is compared across all method columns; the AdaLM-Planner cell shows 0.990 and the WebGUM cell shows 0.210, which are the maximum and minimum values in that row.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "check": {
+        "valid": false,
+        "image_required": true,
+        "reference_supported": false,
+        "explanation": "The draft's answer is wrong. In the 'click-checkboxes' row, the AdaLM-Planner column shows 0.000, not 0.990, so it is not the highest. The highest value in that row is 0.990, which appears under the Synapse (zeroshot) column. The lowest value is 0.000, which is shared by many methods including AdaLM-Planner, so the claim that WebGUM (0.210) is the unique lowest is also unsupported. The required facts and visual basis do not match the table.",
+        "independently_read_answer": "Highest: Synapse (zeroshot) at 0.990; lowest: 0.000, tied across many methods (e.g., AdaLM-Planner, Synapse (few-shot), Synapse (4-shot), etc.)."
+      },
+      "accepted": false
+    },
+    {
+      "source": {
+        "region_id": "region:2603.21357v4-picture-4",
+        "paper_id": "2603.21357v4",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "caption": "Table 6: Round 1 yields 26.5%; Rounds 2-3 add +1.4",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2603.21357v4/9b3ab2d83294c102/revamp-corpus-v1/d959cea5f318d42020c2e24d.png",
+        "crop_sha256": "b1ce8e1c39f136eeb38e7366a8072c4e91a367be060b7a19f9c837e91349f3a8",
+        "id": "VIS-016"
+      },
+      "accepted": false,
+      "error_type": "ValueError",
+      "error": "Incomplete model response"
+    },
+    {
+      "source": {
+        "region_id": "region:2410.02052v5-picture-6",
+        "paper_id": "2410.02052v5",
+        "title": "ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning",
+        "caption": "Figure 7: Error analysis for R-MCTSMAD after manually inspecting the search trees for 80 randomly sampled tasks from the Classfieds environment.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2410.02052v5/7dc004fe2c9a9235/revamp-corpus-v1/8e754508c0c889b33440424c.png",
+        "crop_sha256": "ffc2f6dae564b9cfe46e5db53040c5a2d5ee99e2150db69babc32df320fda743",
+        "id": "VIS-030"
+      },
+      "draft": {
+        "usable": true,
+        "category": "category_comparison",
+        "question": "In the error analysis of R-MCTSMAD on the Classfieds tasks, which broad error category accounts for the larger share of the donut chart\u2014model web understanding or model image understanding\u2014and what visible evidence in the chart supports this?",
+        "answer": "Model web understanding accounts for the larger share. The dark purple segments grouped under model web understanding together form the largest contiguous block of the donut, including the single largest labeled slice at 45.2%, whereas the blue segments grouped under model image understanding form a smaller combined block, with its largest labeled slice also at 45.2% but fewer additional segments overall.",
+        "required_facts": [
+          "The chart is a donut chart of error types for R-MCTSMAD on Classfieds tasks.",
+          "Model web understanding is represented by dark purple segments.",
+          "Model image understanding is represented by blue segments.",
+          "The dark purple model web understanding block is visibly larger overall than the blue model image understanding block."
+        ],
+        "visual_basis": "Donut chart with two concentric rings; dark purple segments on the right and lower-right, blue segments on the left and lower-left; two large slices each labeled 45.2%; smaller labeled slices 6.5% and 3.2% near the top-left; legend maps colors to error categories.",
+        "caption_insufficient": true,
+        "rejection_reason": ""
+      },
+      "check": {
+        "valid": false,
+        "image_required": true,
+        "reference_supported": false,
+        "explanation": "The draft's answer is not supported by the chart. The two large 45.2% slices are one blue slice (model image understanding) and one dark purple slice (model web understanding), so the chart does not show model web understanding as clearly larger overall. The draft also incorrectly says the largest labeled slice under model image understanding is 45.2% while implying fewer additional segments make it smaller; the visible evidence does not establish a larger combined dark purple block. The question is therefore ambiguous/unsupported for a category comparison based on combined segment area.",
+        "independently_read_answer": "Cannot be determined reliably from the chart; the two broad categories each contain a 45.2% slice, and the remaining small slices are not clearly attributable to one broad category as larger overall."
+      },
+      "accepted": false
+    }
+  ]
+}
