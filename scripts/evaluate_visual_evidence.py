@@ -457,17 +457,20 @@ def report():
             'median_in_run_q_error': median(a['in_run_q_error'] for a in audits) if audits else None,
             'p95_regret': float(np.percentile([a['selected_regret'] for a in audits], 95)) if audits else None},
         'rows': rows, 'audits': audits, 'manifest_sha256': sha(OUT / 'manifest.json'),
+        'summary_harness_sha256': sha(__file__),
         'harness_repair': read(OUT / 'harness-repair.json') if (OUT / 'harness-repair.json').exists() else None}
     save(Path('docs/results/visual-evidence-v1.json'), result)
     lines = ['Visual/chart evidence evaluation (100-paper corpus)',
         f"{len(rows)} frozen questions across {result['papers']} papers; automated image-checked references.",
+        f"Complete answers on {len(scorable)} paired scorable questions: engine {sum(r['engine_grade']=='complete' for r in scorable)}, text-only RAG {sum(r['text_grade']=='complete' for r in scorable)}.",
         f"Grades: {json.dumps(result['grade_counts'])}", f"Subcategories: {json.dumps(result['subcategories'])}",
         f"Paired scorable: {len(scorable)}; exclude disputed references from BOTH systems: {disputed}. Paired grades: {result['paired_grade_counts']}.",
         f"Diagnostic buckets (not independent causal proof): {dict(failures)}",
         f"Expected chart retrieved: {result['expected_region_retrieved']}/{len(rows)}; image sent: {result['expected_image_sent']}/{len(rows)}; image yielded visual observations: {result['expected_image_used']}/{len(rows)}.",
         f"Median seconds: {result['median_seconds']}; answer-only costs USD: {result['answer_cost_usd']}.",
         f"Estimator: {json.dumps(result['estimator'])}",
-        'Costs exclude annotation, checking, judging, offline ingestion and embeddings; missing costs reported in JSON.',
+        'Routes: P05 = metadata filter then FAISS subset; P06 = global FAISS then filter; N_ORDER = ordered decimal covering index.',
+        'Costs cover the retained answer attempts only; exclude the archived instrumentation failure, annotation, checking, judging, offline ingestion and embeddings. Missing costs reported in JSON.',
         'Physical route costs exclude all LLM/VLM calls. Timing audit uses two reversed-order post-idle samples per route.',
         'Chart QA is a deliberately curated semantic workload: route variety is measured, never forced.',
         'Caption-insufficient does not mean the answer is absent from the full source prose. Automatic judging is fallible.', '']
