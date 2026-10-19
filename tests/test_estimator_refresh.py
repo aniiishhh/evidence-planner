@@ -46,3 +46,29 @@ def test_portable_forest_matches_training_library():
          'value': e.tree_.value[:, 0, 0].tolist()} for e in forest.estimators_]}
     probes = rng.normal(size=(12, 4))
     assert np.allclose(np.log([predict(model, p) for p in probes]), forest.predict(probes))
+
+
+def test_idle_correction_uses_elapsed_activity_and_preserves_hot_estimates(monkeypatch):
+    from types import SimpleNamespace
+
+    from evidence_planner.revamp import cost_regression, native_costs
+
+    api = SimpleNamespace(cost_model={'idle_calibration': {'route_factors': {'P05': 4},
+        'active_seconds': .05, 'idle_seconds': 1.0}}, _last_operator_finished=10.0)
+    monkeypatch.setattr(cost_regression, 'predict', lambda *args: 2.0)
+    work = dict.fromkeys(native_costs.FEATURES, 0)
+    monkeypatch.setattr(native_costs, 'perf_counter', lambda: 10.02)
+    assert native_costs.estimate(api, None, 'P05', features=work) == 2
+    monkeypatch.setattr(native_costs, 'perf_counter', lambda: 11.1)
+    assert native_costs.estimate(api, None, 'P05', features=work) == 8
+    assert native_costs.estimate(api, None, 'P06', features=work) == 2
+
+
+def test_float32_export_floor_preserves_threshold_boundary():
+    # A double split just below 2 must route the float32 value 2 to the right.
+    # Flooring the serialized threshold prevents NumPy promotion rounding it up.
+    t = float(np.nextafter(np.float32(2), np.float32(-np.inf)))
+    model = {'model_family': 'extra_trees_log', 'trees': [{
+        'left': [1,-1,-1], 'right': [2,-1,-1], 'feature': [0,-2,-2],
+        'threshold': [t,-2,-2], 'value': [0,np.log(3),np.log(12)]}]}
+    assert np.isclose(predict(model, [2]),12)

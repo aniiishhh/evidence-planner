@@ -24,6 +24,7 @@ class EvidenceAPI(EvidenceResources):
         self.chart_reader = chart_reader or read_chart_context
         self.chart_synthesizer = chart_synthesizer or synthesize_chart_answer
         self.cost_model = native_costs.load(self)
+        self._last_operator_finished = perf_counter()
 
     def eligible_vectors(self, q):
         return [
@@ -111,7 +112,10 @@ class EvidenceAPI(EvidenceResources):
         else:
             result = semantic_ops.execute(self, q, plan, vector)
         result["core_observed_ms"] = result["observed_ms"]
-        result["observed_ms"] = (perf_counter() - started) * 1000
+        finished = perf_counter()
+        result["observed_ms"] = (finished - started) * 1000
+        if self is not None:
+            self._last_operator_finished = finished
         result["result_overhead_ms"] = max(0, result["observed_ms"] - result["core_observed_ms"])
         return result
 

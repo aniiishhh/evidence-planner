@@ -242,6 +242,8 @@ def assess(rows, model):
 def summary(checks):
     if not checks:
         return {'operations': 0}
+    alternatives = [p | {'q_error': max(p['predicted_ms']/p['observed_ms'], p['observed_ms']/p['predicted_ms'])}
+                    for c in checks for p in c['all_routes']]
     return {'operations': len(checks), 'exact_fastest': sum(c['selected']==c['fastest'] for c in checks),
             'within_20_percent': sum(c['regret']<=1.2 for c in checks),
             'within_factor_2': sum(c['q_error']<=2 for c in checks),
@@ -254,6 +256,12 @@ def summary(checks):
             'oracle_ms': sum(c['fastest_ms'] for c in checks),
             'route_counts': dict(Counter(c['selected'] for c in checks)),
             'oracle_route_counts': dict(Counter(c['fastest'] for c in checks)),
+            'all_routes_median_q_error': median(p['q_error'] for p in alternatives),
+            'candidate_by_route': {r: {'count': len(group), 'median_q_error': median(p['q_error'] for p in group),
+                                      'p95_q_error': float(np.percentile([p['q_error'] for p in group],95)),
+                                      'within_factor_2': sum(p['q_error']<=2 for p in group)}
+                                  for r in sorted({p['id'] for p in alternatives})
+                                  if (group := [p for p in alternatives if p['id']==r])},
             'by_route': {r: {'count': len(group), 'median_q_error': median(c['q_error'] for c in group),
                              'within_factor_2': sum(c['q_error']<=2 for c in group)}
                          for r in sorted({c['selected'] for c in checks})
@@ -276,9 +284,18 @@ def train():
     x = np.asarray([p['features'] for p in training], dtype=np.float32)
     y = np.log([p['median_ms'] for p in training])
     forest.fit(x, y)
+    # sklearn compares float32 inputs against double thresholds. NumPy scalar
+    # promotion can round a Python threshold upward; floor it to float32 so the
+    # portable comparison is equivalent for EVERY representable input value.
+    def portable_thresholds(values):
+        rounded = np.asarray(values, dtype=np.float32)
+        high = rounded.astype(np.float64) > values
+        rounded[high] = np.nextafter(rounded[high], np.float32(-np.inf))
+        return rounded.astype(np.float64).tolist()
+
     tree_model = {'model_family': 'extra_trees_log', 'trees': [
         {'left': e.tree_.children_left.tolist(), 'right': e.tree_.children_right.tolist(),
-         'feature': e.tree_.feature.tolist(), 'threshold': e.tree_.threshold.tolist(),
+         'feature': e.tree_.feature.tolist(), 'threshold': portable_thresholds(e.tree_.threshold),
          'value': e.tree_.value[:,0,0].tolist()} for e in forest.estimators_]}
     if not np.allclose(np.log([cost_regression.predict(tree_model, p) for p in x]), forest.predict(x), atol=1e-10):
         raise ValueError('Portable forest predictions differ from sklearn')
@@ -294,7 +311,9 @@ def train():
     selected = candidates[min(range(len(scores)), key=lambda i: scores[i]['loss'])]
     selected.update(identity=sample['bindings']['identity'], generation_id=read(DESCRIPTOR)['generation_id'],
                     status='measured_estimator_refresh_v1', training_cases=sum(r['split']=='train' for r in rows),
-                    tuning_cases=len(tuning), target='operator_plus_materialization_plus_result_assembly_ms')
+                    tuning_cases=len(tuning), target='operator_plus_materialization_plus_result_assembly_ms',
+                    samples_sha256=sha(OUT/'samples.json'), workload_sha256=sha(OUT/'workload.json'),
+                    training_script_sha256=sha(__file__))
     atomic_json(OUT/'selection.json', {'rule': 'Tuning mean(log Q-error + 2*log route regret); test never used for fitting or selection',
                                     'candidates': scores, 'selected': selected['model_family']})
     atomic_json(OUT/'model.json', selected)
@@ -391,6 +410,30 @@ def activate():
                 case['source_context'] = {'caption': group['caption'], 'header': group['header'], 'section': group['section']}
         demonstration['qualification'] = 'Physical demonstration uses precompiled source-scoped operations. Display questions are descriptive; end-to-end NL compilation is covered by the saved original QA, not rerun for these probes.'
         atomic_json(OUT/'demonstration.json', demonstration)
+        # Fresh, ordinary runtime choices for the curated demonstration: no forced plan IDs.
+        all_cases = {r['id']: r for r in read(OUT/'samples.json')['rows']}
+        vectors = np.load(OUT/'vectors.npz', allow_pickle=False)
+        live_demo = []
+        for case in demonstration['cases']:
+            original = all_cases[case['id']]
+            q = typed(original)
+            vector = vectors[original['vector_key']] if original['vector_key'] else None
+            started = perf_counter()
+            plans = [p for p in api.plans(q) if p['eligible']]
+            chosen = min(plans, key=lambda p: (p['estimated_cost_units'], p['id']))
+            planning = (perf_counter()-started)*1000
+            result = api.execute(q, chosen['id'], vector)
+            if semantic_signature(result['signature']) != original['signature']:
+                raise ValueError('Fresh demonstration changed its physical result')
+            live_demo.append({'id': case['id'], 'question': case['question'], 'selected': chosen['id'],
+                'predicted_ms': chosen['estimated_ms'], 'observed_ms': result['observed_ms'],
+                'planning_ms': planning, 'result_signature_agrees': True,
+                'measurement_count': len(result['measurements']), 'evidence_count': len(result['evidence'])})
+        demo_report = {'policy': demonstration['policy'],
+            'qualification': demonstration['qualification'], 'routes': dict(Counter(c['selected'] for c in live_demo)),
+            'cases': live_demo}
+        atomic_json(OUT/'demonstration-runtime.json', demo_report)
+        atomic_json('docs/results/planner-demonstration-v1.json', demo_report)
         atomic_json(OUT/'activation.json', {'model_path': str(path), 'identity': model['identity'],
             'heldout_runtime_choices_checked': len(times), 'median_planning_ms': median(t['planning_ms'] for t in times),
             'p95_planning_ms': float(np.percentile([t['planning_ms'] for t in times],95)), 'cases': times})

@@ -8,4 +8,11 @@
 
 Use bounded measurements and focused tests; no ingestion rerun, answer-driven tuning, routing overrides or edits to frozen evaluation artifacts. Save a compact JSON report and a readable text report. Commit changes.
 
-Status: audit in progress.
+Status: estimator and route demonstration complete; text-only comparison running.
+
+- Recovered all 397 saved execution steps from 247/257 QA questions; ten questions had no executable program.
+- Measured 631 operations; 15 deliberately constructed operations were refused for incomplete source extraction. Successful alternatives preserve the same results.
+- Extra Trees won the tuning comparison. Warm held-out error: 1.09x median; 53/57 exact fastest choices.
+- A post-idle audit exposed a 6.94x error. Added train-only route calibration for gaps between operations; remaining held-out error is 1.17x median, 35/37 within 2x, 34/37 exact fastest.
+- Curated physical demonstration: six routes, five examples each. It uses precompiled queries/document vectors and is labeled separately from natural-language QA.
+- Production uses the state-aware fitted model. Frozen QA answers/references and ingestion are unchanged.

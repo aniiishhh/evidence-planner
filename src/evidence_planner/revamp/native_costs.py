@@ -5,6 +5,7 @@ import platform
 from collections import Counter
 from pathlib import Path
 from statistics import median
+from time import perf_counter
 
 import faiss
 import numpy as np
@@ -175,7 +176,14 @@ def estimate(api, q, plan, *, features=None):
     if api.cost_model:
         from evidence_planner.revamp.cost_regression import predict
 
-        return predict(api.cost_model, [w[f] for f in FEATURES])
+        base = predict(api.cost_model, [w[f] for f in FEATURES])
+        calibration = api.cost_model.get('idle_calibration')
+        if calibration:
+            gap = max(0, perf_counter() - getattr(api, '_last_operator_finished', perf_counter()))
+            fraction = min(1, max(0, (gap - calibration['active_seconds']) /
+                                  (calibration['idle_seconds'] - calibration['active_seconds'])))
+            base *= 1 + fraction * (calibration['route_factors'].get(plan, 1) - 1)
+        return base
     return analytical_score(w)
 
 

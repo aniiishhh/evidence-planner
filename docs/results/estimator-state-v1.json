@@ -1,0 +1,196 @@
+{
+  "protocol": {
+    "base_model_sha256": "03609e6887511e7114c28d6d1df9d7a12341287aa068c62c7efd579675ec4989",
+    "samples_sha256": "6d166bfe692c0f24783dc6b46813a040fbf3960f0dcd0222b450d5be5c59e116",
+    "identity": "c8a4b0cc669104c00fda629c35f3827af4462920295c7a240dadd3a6f6c5437e",
+    "calibration": [
+      {
+        "id": "RDEV-004:0",
+        "route": "N_SCAN"
+      },
+      {
+        "id": "2511.19663v1:numeric:0",
+        "route": "N_SCAN"
+      },
+      {
+        "id": "2505.23678v3:numeric:0",
+        "route": "N_SCAN"
+      },
+      {
+        "id": "2505.20013v2:numeric:0",
+        "route": "N_POST"
+      },
+      {
+        "id": "2605.20291v2:numeric:0",
+        "route": "N_POST"
+      },
+      {
+        "id": "RDEV-009:0",
+        "route": "N_POST"
+      },
+      {
+        "id": "DEMO-N-736-max:0",
+        "route": "N_ORDER"
+      },
+      {
+        "id": "2603.20366v2:numeric:0",
+        "route": "N_ORDER"
+      },
+      {
+        "id": "2306.00245v2:numeric:0",
+        "route": "N_ORDER"
+      },
+      {
+        "id": "2609.12404v1:text:1:0",
+        "route": "P05"
+      },
+      {
+        "id": "2602.15384v1:text:0:0",
+        "route": "P05"
+      },
+      {
+        "id": "DEMO-0-semantic-2-397:0",
+        "route": "P05"
+      },
+      {
+        "id": "2210.03945v2:text:0:rephrased:0",
+        "route": "P06"
+      },
+      {
+        "id": "2608.14641v1:text:0:recovered:0",
+        "route": "P06"
+      },
+      {
+        "id": "2507.04103v4:text:1:0",
+        "route": "P06"
+      },
+      {
+        "id": "DEMO-8-hybrid-2-551:0",
+        "route": "P05_POST"
+      },
+      {
+        "id": "DEMO-3-hybrid-10-465:0",
+        "route": "P05_POST"
+      },
+      {
+        "id": "DEMO-7-hybrid-40-539:0",
+        "route": "P05_POST"
+      },
+      {
+        "id": "DEMO-4-hybrid-10-482:0",
+        "route": "P05_SCAN"
+      },
+      {
+        "id": "DEMO-8-hybrid-2-550:0",
+        "route": "P05_SCAN"
+      },
+      {
+        "id": "DEMO-4-hybrid-2-479:0",
+        "route": "P05_SCAN"
+      },
+      {
+        "id": "DEMO-5-hybrid-2-497:0",
+        "route": "P06_POST"
+      },
+      {
+        "id": "DEMO-0-hybrid-10-409:0",
+        "route": "P06_POST"
+      },
+      {
+        "id": "DEMO-7-hybrid-40-539:0",
+        "route": "P06_POST"
+      },
+      {
+        "id": "DEMO-1-hybrid-2-424:0",
+        "route": "P06_SCAN"
+      },
+      {
+        "id": "DEMO-8-hybrid-2-551:0",
+        "route": "P06_SCAN"
+      },
+      {
+        "id": "DEMO-1-hybrid-40-432:0",
+        "route": "P06_SCAN"
+      }
+    ],
+    "test": [
+      "2405.00516v1:text:1:0",
+      "2405.20309v2:numeric:rephrased:0",
+      "2405.20309v2:text:0:rephrased:0",
+      "2405.20309v2:text:1:0",
+      "2405.20309v2:text:1:1",
+      "2406.12814v3:text:0:0",
+      "2406.12814v3:text:0:1",
+      "2409.07429v1:text:0:0",
+      "2409.07429v1:text:0:1",
+      "2409.07429v1:text:1:1",
+      "2504.10127v2:text:0:0",
+      "2505.00684v2:numeric:0",
+      "2505.00684v2:text:0:0",
+      "2505.00684v2:text:1:0",
+      "2505.00684v2:text:1:1",
+      "2506.03533v2:text:0:0",
+      "2506.03533v2:text:0:1",
+      "2506.03533v2:text:1:1",
+      "2506.06698v1:numeric:0",
+      "2506.06698v1:text:0:1",
+      "2506.06698v1:text:1:0",
+      "2601.22701v1:numeric:0",
+      "2601.22701v1:text:0:0",
+      "2601.22701v1:text:1:1",
+      "2604.20148v1:numeric:0",
+      "2604.20148v1:text:1:0",
+      "2606.10423v1:text:0:0",
+      "2606.10423v1:text:1:0",
+      "2606.10423v1:text:1:1",
+      "2609.05511v1:text:0:1",
+      "2610.01491v1:numeric:0",
+      "2610.01491v1:text:1:0",
+      "2610.01491v1:text:1:1",
+      "CORPUS-CROSS-4:0",
+      "RDEV-001:0",
+      "RDEV-014:0",
+      "RDEV-023:0"
+    ],
+    "idle_seconds": 1.0,
+    "active_seconds": 0.05,
+    "rule": "Median multiplicative correction per route, minimum 1; linear transition between 50ms active gap and 1s idle gap. Fit train-only state observations. Remaining held-out queries exclude the diagnostic audit."
+  },
+  "factors": {
+    "N_SCAN": 1.050396798466912,
+    "N_POST": 5.8411501296697725,
+    "N_ORDER": 6.529861112759879,
+    "P05": 6.932670738637188,
+    "P06": 5.315863218630141,
+    "P05_POST": 4.359691577535001,
+    "P05_SCAN": 1.4468205828314573,
+    "P06_POST": 2.588028727497625,
+    "P06_SCAN": 1
+  },
+  "before": {
+    "queries": 37,
+    "median_q_error": 7.150757638194899,
+    "p95_q_error": 9.949524874434964,
+    "within_factor_2": 0,
+    "exact_fastest": 33,
+    "within_20_percent": 33,
+    "route_counts": {
+      "P05": 29,
+      "N_ORDER": 8
+    }
+  },
+  "after": {
+    "queries": 37,
+    "median_q_error": 1.1704772770488745,
+    "p95_q_error": 1.9794470194730565,
+    "within_factor_2": 35,
+    "exact_fastest": 34,
+    "within_20_percent": 34,
+    "route_counts": {
+      "P05": 29,
+      "N_ORDER": 3,
+      "N_POST": 5
+    }
+  },
+  "qualification": "One sample per route after one second idle. Untouched remaining scoped QA operations, not new answer questions. No artificial time is included in measurements. Original hot-loop results and failed idle audit are preserved."
+}
