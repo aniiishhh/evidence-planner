@@ -1,0 +1,11 @@
+# Automated corpus rollout
+
+Target: retain the 15-paper revamp evidence verbatim and ingest the remaining 85 papers from the pinned 100-paper manifest. UI work is deferred. Accuracy is reported honestly; 90% is not a release gate.
+
+1. **Sources and cleanup — complete.** Reuse saved Docling layouts, verify PDF/layout hashes, retain original crops/text, and construct source packs automatically. Three zero-area combining-mark anchors are detached in an audited derived view; raw extraction remains unchanged. Removed 7,152,017,200 bytes of retired `data/indexes` and `data/generated` materializations. Active generation verified before and after; current revamp generations, aligned mocks, PDFs, caches, code and reports retained.
+2. **Ingestion — in progress.** `scripts/ingest_corpus.py ingest` resumes per-region table/figure interpretation and source checks. Qwen handles source-word table structure, Gemma figure metadata, and Qwen sampled chart points. The validated DeepSeek transport handles unavailable/slow services. Units use the pilot's source-definition and composite-header rules. Unknowns/quarantines remain explicit; no questions enter ingestion.
+3. **Publication — pending.** Merge new canonical records with the existing pilot, retain its overlays, reuse matching vectors, embed new content under the same checked embedding contract, build fresh RocksDB/FAISS/catalogs, verify, then activate atomically.
+4. **Questions and answers — pending.** Generate natural-language questions and source-grounded references for every added paper, including supported numerical operations and explanatory/visual cases. Keep reference data separate from inference; label automatically generated references as fallible development annotations.
+5. **Evaluation — pending.** Run one frozen corpus QA assessment, pilot regression controls, and an expanded-generation estimator/route study. Report completeness, refusals, extraction/retrieval/compilation/execution failures, latency, cost and route distribution. Do not retry until a desired score appears.
+
+Raw stage/progress ledger: `artifacts/revamp/corpus-v1/`. The original pilot stays active until the expanded generation passes storage/vector/source integrity checks. Legacy replay requires rebuilding deleted materializations.

@@ -1,0 +1,33 @@
+{
+  "mode": "apply",
+  "active_generation": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "candidates": [
+    {
+      "path": "data/indexes",
+      "bytes": 6006727918,
+      "reason": "retired_pre_revamp_materialization",
+      "deleted": true
+    },
+    {
+      "path": "data/generated",
+      "bytes": 1145289282,
+      "reason": "retired_pre_revamp_materialization",
+      "deleted": true
+    }
+  ],
+  "bytes": 7152017200,
+  "preserved": [
+    "data/revamp",
+    "data/corpus",
+    "data/pilot",
+    "data/extracted",
+    "data/cache",
+    "src",
+    "scripts",
+    "tests",
+    "docs",
+    "artifacts"
+  ],
+  "qualification": "Legacy dataset replay requires rebuilding deleted materializations. Revamp canonical data, models, mocks, source PDFs and frozen results are retained.",
+  "active_generation_verified_after": true
+}

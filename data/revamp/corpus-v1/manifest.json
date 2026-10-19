@@ -1,0 +1,642 @@
+{
+  "protocol": "revamp-corpus-ingestion-v1",
+  "status": "prepared",
+  "base": {
+    "descriptor_path": "data/revamp/composite-units-v2/searchable.json",
+    "descriptor": {
+      "protocol": "evidence-published-pilot-v1",
+      "status": "table_refresh_published",
+      "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+      "path": "data/revamp/generations/pilot-expanded/d1c65ce73c0fac5c0283f5f3",
+      "manifest_sha256": "bf7e6f5b8c9516dd30fa2c023e2a5fd25a8e0be3452edb6163e777e08bfb9973",
+      "ready_sha256": "efae05b6d882877138a43fb99e2c4694ed07483def34395acfda5ab4befe249f"
+    }
+  },
+  "bindings": {
+    "src/evidence_planner/revamp/corpus_ingestion.py": "0fa5058d9ac9263df0bb8b5586d8c08977b2022ef6feb8a2c41b55912e562516",
+    "src/evidence_planner/revamp/expansion.py": "0c3b4cf9e6971fe27baa1c4073749588cf3e094ac73b712e2361111882d9f08b",
+    "src/evidence_planner/revamp/source_adapter.py": "4abb1a94f3114778a90c21b47f2a8ae38ea73748e9e5d7e53f5b0d15b74c95c3",
+    "src/evidence_planner/revamp/table_extraction.py": "7ef22cb0c199d2e06f1fcca9c7dccfcce3f126c0c9d67acf3619724dd2a46570",
+    "src/evidence_planner/revamp/reliable_tables.py": "8d2e3853e5bf944be559283c035b8d407375f037d90425d1f717a9f2812779ba",
+    "src/evidence_planner/revamp/figure_extraction.py": "cadeb504b55d239a2308abfc98e8bd99a43e85e8a2f0a64b23f483a4ea49e394",
+    "src/evidence_planner/revamp/schema_provider.py": "9e692f6f61475fb5d8cfabb397f878a88bce4c738bd79f1326fef0c57e0c1c90",
+    "src/evidence_planner/revamp/fast_provider.py": "4069d2121475645b86404f6d915eb752243e03195690e6df964ed6a0fa313522",
+    "src/evidence_planner/revamp/unit_normalization.py": "c46a2a722c19dce97097230552d451838b04809e582a243db54c4909bced9765",
+    "src/evidence_planner/revamp/composite_units.py": "535055363a15cea68f20bf6bdcbcfd1cc5f72af3bbc8acbed823c05f027dc8db",
+    "data/corpus/manifest.json": "af8fd841bb7b18449156375edafdc754ac902d358e30e7839edade2496dfe8b2",
+    "artifacts/extraction-corpus.json": "3270e54ab6f0f7f2cdf3a9a7ec4c91128ff8c1cde1ebf0be03fbe0c36fc1538c"
+  },
+  "policy": {
+    "primary_table_model": "qwen36-27b",
+    "primary_figure_model": "gemma4-31b-it",
+    "chart_point_model": "qwen36-27b",
+    "embedding_model": "qwen3-embedding-4b",
+    "fallback": "Existing DeepSeek/DeepInfra transport on provider errors only",
+    "circuit_breaker": "After three transport failures or two calls exceeding30s per primary model, use validated fallback in this process",
+    "bounded_interpretation": "At most two attempts per existing table/figure stage",
+    "numbers": "Original PDF word selection and geometry checks; no model-transcribed table scalars",
+    "uncertainty": "Quarantine unsupported output; unknown units/ownership stay unknown; chart estimates never exact numerical facts",
+    "qa_in_ingestion": false
+  },
+  "packs": [
+    {
+      "paper_id": "1902.07257v1",
+      "path": "artifacts/revamp/corpus-v1/packs/1902.07257v1.json",
+      "sha256": "d67e4a1428b5097d59aa2f98346163ca2aae7820d6cacdc56869eeb562fed842",
+      "regions": 20,
+      "passages": 91
+    },
+    {
+      "paper_id": "2610.01491v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2610.01491v1.json",
+      "sha256": "e50e6376cd229b475e4eb9a05964e52187bf2ebb477cd101d6e0116e4a093ad7",
+      "regions": 11,
+      "passages": 77
+    },
+    {
+      "paper_id": "2603.29020v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.29020v1.json",
+      "sha256": "af61a807b43afa7f3880412ff531a31a37bb24c1804903d2ffb59dcd4cb9ed42",
+      "regions": 4,
+      "passages": 72
+    },
+    {
+      "paper_id": "2506.06698v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2506.06698v1.json",
+      "sha256": "71fc43f73fa2d35337c2877797150e74cfcd3b46889cd457040e551eacc334cd",
+      "regions": 16,
+      "passages": 122
+    },
+    {
+      "paper_id": "2609.12404v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.12404v1.json",
+      "sha256": "ee8415d59ad938caa3080570107c8c978235261a57e5a222676df136fece45bf",
+      "regions": 41,
+      "passages": 165
+    },
+    {
+      "paper_id": "2609.27770v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.27770v1.json",
+      "sha256": "134d3118624da2323e5e7d4330244247f55830c9fcbc7ea6d16834a368322cb9",
+      "regions": 11,
+      "passages": 93
+    },
+    {
+      "paper_id": "2609.13491v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.13491v1.json",
+      "sha256": "791833b740a7840a5da87ca330dd8205cc2ddecdab2d0372a58785557e67ea1c",
+      "regions": 6,
+      "passages": 102
+    },
+    {
+      "paper_id": "2605.24785v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2605.24785v2.json",
+      "sha256": "b1c08053db5d05f8a2f5b59e40a73554d6ab1d80b4fe9dc334184e63da16bc28",
+      "regions": 28,
+      "passages": 201
+    },
+    {
+      "paper_id": "2603.20340v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.20340v3.json",
+      "sha256": "2d8438367208f0cb116a542874a5038b7c437971d63d3751edfcfaa441f1f5ed",
+      "regions": 11,
+      "passages": 76
+    },
+    {
+      "paper_id": "2506.01952v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2506.01952v2.json",
+      "sha256": "fc22e11b9db64cba5f436cff1ed96287eb2f32c1c851a591545623fc3a29c860",
+      "regions": 21,
+      "passages": 226
+    },
+    {
+      "paper_id": "2604.08516v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.08516v1.json",
+      "sha256": "99ffebc5ea2d65da480a588daf4b1cac10f7b42854468d54712026aa31ff5047",
+      "regions": 19,
+      "passages": 135
+    },
+    {
+      "paper_id": "2609.05513v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.05513v1.json",
+      "sha256": "88a6a1e95ec624e477fe8239d27a2052adf189e6a10c28d52564928750019bda",
+      "regions": 13,
+      "passages": 102
+    },
+    {
+      "paper_id": "2409.07429v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2409.07429v1.json",
+      "sha256": "9f923a262ee7ec75dad3496296b058f0f8b449faf294d82aa4e9d7d0f6294e61",
+      "regions": 19,
+      "passages": 140
+    },
+    {
+      "paper_id": "2507.11662v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2507.11662v3.json",
+      "sha256": "98c1b8a192816818a83b50a4a331ce920d10ff53c26f78f3f77c9a68d6ca81e1",
+      "regions": 55,
+      "passages": 438
+    },
+    {
+      "paper_id": "2311.18751v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2311.18751v3.json",
+      "sha256": "803c393d686b865bb233c870f48498126ff855c681cd60c104cbab76b622a650",
+      "regions": 25,
+      "passages": 129
+    },
+    {
+      "paper_id": "2405.20309v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2405.20309v2.json",
+      "sha256": "1dc05c9cb96191ec7bca6454be515571ca72d11d34683a790360606a714e3f9a",
+      "regions": 9,
+      "passages": 309
+    },
+    {
+      "paper_id": "2608.00335v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.00335v1.json",
+      "sha256": "6d9dbf5221cf383befa9af455caab1b1323d3c90e727408b726f143142b5a0d0",
+      "regions": 15,
+      "passages": 121
+    },
+    {
+      "paper_id": "2609.34321v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.34321v1.json",
+      "sha256": "7a7c31f4362676e8029c9ea42cf341eff15f6c6e0ac2e36d41a56a0b97c6e594",
+      "regions": 15,
+      "passages": 119
+    },
+    {
+      "paper_id": "2405.00516v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2405.00516v1.json",
+      "sha256": "96266c93696aeb3c5216458a0bce9cd417a69b74e534c92f6461175dcfe610fa",
+      "regions": 15,
+      "passages": 110
+    },
+    {
+      "paper_id": "2603.21357v4",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.21357v4.json",
+      "sha256": "f2ba5249fa01a8ea0f15612e1e4f973b868b9772d538c8598d2e3d075a808143",
+      "regions": 21,
+      "passages": 124
+    },
+    {
+      "paper_id": "2410.00689v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2410.00689v2.json",
+      "sha256": "a99430f4464e8f748194a1be39ec710c59b453120a6c9ef36dbece4c756f6288",
+      "regions": 9,
+      "passages": 58
+    },
+    {
+      "paper_id": "2604.07863v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.07863v1.json",
+      "sha256": "3962095d56f2311beca61e5f43908de0613c5ec90450853e7d31cc05da511eb5",
+      "regions": 4,
+      "passages": 64
+    },
+    {
+      "paper_id": "2307.12856v4",
+      "path": "artifacts/revamp/corpus-v1/packs/2307.12856v4.json",
+      "sha256": "07edbd1d58f0706e5a6d5c47852149e4e9b031f125d50823510fc6275622736e",
+      "regions": 22,
+      "passages": 153
+    },
+    {
+      "paper_id": "2506.03533v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2506.03533v2.json",
+      "sha256": "1620eab528b7cc176499e650ef574ab45c816797cbc539579f0f446d7e6dcf13",
+      "regions": 20,
+      "passages": 139
+    },
+    {
+      "paper_id": "2602.15384v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2602.15384v1.json",
+      "sha256": "c6702ff59f35c43e935096d28e6be14e19c8bcade1f2d1af75acdfdf14609d72",
+      "regions": 10,
+      "passages": 67
+    },
+    {
+      "paper_id": "2202.08137v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2202.08137v2.json",
+      "sha256": "2a4a8b8bb07704be1016cae6281659f31b24cdc3f0f6178f72fbaaa3b0c45625",
+      "regions": 18,
+      "passages": 66
+    },
+    {
+      "paper_id": "2603.20366v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.20366v2.json",
+      "sha256": "d4220fad068d1714ef963503c7b5a31db0cff2784cee0f74027aaf6ecd6404c0",
+      "regions": 25,
+      "passages": 268
+    },
+    {
+      "paper_id": "2601.22701v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2601.22701v1.json",
+      "sha256": "c9285c979b4a302132211b4299235fa8fdf9e196044762e2885d9f432c443a9d",
+      "regions": 27,
+      "passages": 178
+    },
+    {
+      "paper_id": "2605.20291v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2605.20291v2.json",
+      "sha256": "6d28ad39ed0c248744fb4f4e5d97530ec274f062e3e9dbb33fb7122f066d277a",
+      "regions": 18,
+      "passages": 115
+    },
+    {
+      "paper_id": "2506.19998v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2506.19998v1.json",
+      "sha256": "ad6bb46032190a4d544ead47c44ad25aebc06a3b0d83a1a9da174bc1855dd562",
+      "regions": 13,
+      "passages": 143
+    },
+    {
+      "paper_id": "2604.17821v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.17821v2.json",
+      "sha256": "ed18014924462cb96554570781b1da5f637b746c02f204f101ebec5f03fa8632",
+      "regions": 7,
+      "passages": 72
+    },
+    {
+      "paper_id": "2210.03945v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2210.03945v2.json",
+      "sha256": "4c2f2c6986f713c14334b5b839dc460dae35c3b5319bb4346c9cda28940136cf",
+      "regions": 19,
+      "passages": 96
+    },
+    {
+      "paper_id": "2601.07262v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2601.07262v3.json",
+      "sha256": "53bb2839c648963119db6308607e12cb5b648c10c8b0338cf87279af07c66186",
+      "regions": 15,
+      "passages": 153
+    },
+    {
+      "paper_id": "2505.20013v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2505.20013v2.json",
+      "sha256": "bbfcf18a669838217f6692e4d766b2df661b2fcec46f06a4a4d6e5905815b357",
+      "regions": 11,
+      "passages": 200
+    },
+    {
+      "paper_id": "2407.01476v4",
+      "path": "artifacts/revamp/corpus-v1/packs/2407.01476v4.json",
+      "sha256": "53da375ba4cfd0498106528fcdfe3f6e02f4bc8997d234f0b6b4b6731a1a35c1",
+      "regions": 16,
+      "passages": 156
+    },
+    {
+      "paper_id": "2605.10448v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2605.10448v1.json",
+      "sha256": "605f1fbfa8e9d3dc3dad8e4e80cf6ba0098deb911b8fd97ae52e8c0ac02c7aa4",
+      "regions": 19,
+      "passages": 89
+    },
+    {
+      "paper_id": "2505.00684v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2505.00684v2.json",
+      "sha256": "d359b63136ac45479515551bb7a18a05392a2d658fb53e4588cff5264f3f76c8",
+      "regions": 17,
+      "passages": 91
+    },
+    {
+      "paper_id": "2605.24786v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2605.24786v1.json",
+      "sha256": "e94af9c630eedc3622894daf815ac8c40e8884e075959b94076a703315c65d1f",
+      "regions": 17,
+      "passages": 214
+    },
+    {
+      "paper_id": "2305.11854v4",
+      "path": "artifacts/revamp/corpus-v1/packs/2305.11854v4.json",
+      "sha256": "50fba89dccc86e9ad58881331b6b1bad41bbe5aacb40b9464f7dc4d03a7c1cc7",
+      "regions": 26,
+      "passages": 139
+    },
+    {
+      "paper_id": "2609.05511v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.05511v1.json",
+      "sha256": "19e5d056673b4f4fdb7127219127df324d488a0dd2bcd953bf9354bd1029bba6",
+      "regions": 16,
+      "passages": 106
+    },
+    {
+      "paper_id": "2510.03285v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2510.03285v1.json",
+      "sha256": "bf85954c4d6e5e321fb93931dee2c323417c9920043543fd3173872f0c0c27a3",
+      "regions": 10,
+      "passages": 71
+    },
+    {
+      "paper_id": "2509.21072v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2509.21072v1.json",
+      "sha256": "2ed3ae8601a25af4e8cfbe456709e1e8cc593f448a17bcddd701b5d6f9e55485",
+      "regions": 8,
+      "passages": 58
+    },
+    {
+      "paper_id": "2310.08740v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2310.08740v3.json",
+      "sha256": "0140eeb7f24a261ec5071b27981e31803ad126be4d4f6e03f28865c0607c1d2d",
+      "regions": 21,
+      "passages": 109
+    },
+    {
+      "paper_id": "2608.14641v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.14641v1.json",
+      "sha256": "f55fb1f1eba8a0fcaeb7a765cf543fedc38eb9d32aaed627dcd5535d1991cde8",
+      "regions": 25,
+      "passages": 166
+    },
+    {
+      "paper_id": "2404.05902v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2404.05902v1.json",
+      "sha256": "ce84d1718ac0315c8d16b3ccda58dac766d20379a096925c21c6eb37841d7509",
+      "regions": 5,
+      "passages": 105
+    },
+    {
+      "paper_id": "2609.33335v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.33335v1.json",
+      "sha256": "28089d26cada6d1a95c09b3dacbf56ec6b167efa4c36e2dd3ad66f65bc6f29af",
+      "regions": 13,
+      "passages": 134
+    },
+    {
+      "paper_id": "2504.07079v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2504.07079v1.json",
+      "sha256": "6b007662b688d529cb1abe39a019edd2997dd5076e845e3c4d423f46f8b48bc0",
+      "regions": 13,
+      "passages": 341
+    },
+    {
+      "paper_id": "2410.02907v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2410.02907v2.json",
+      "sha256": "e94e932253f0f1254a36c0bc7e3f738cfdfeb130a27311598f7610344d95618e",
+      "regions": 10,
+      "passages": 156
+    },
+    {
+      "paper_id": "2406.12814v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2406.12814v3.json",
+      "sha256": "a1bd22f97f8ef8129e4ca09e86fcdb5787ddd6ff53d05a0bcaa8fe50fbc2ff5c",
+      "regions": 18,
+      "passages": 139
+    },
+    {
+      "paper_id": "2507.04103v4",
+      "path": "artifacts/revamp/corpus-v1/packs/2507.04103v4.json",
+      "sha256": "696cf5d4bb298647e08bf5a5ee564f4fede022a051d5680aeb5641bb8b6c9c18",
+      "regions": 13,
+      "passages": 284
+    },
+    {
+      "paper_id": "2409.15637v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2409.15637v2.json",
+      "sha256": "9cb21b30fd9b3ec52668b8000463c5fd9619b616924537fc46e3da1e6cd1195f",
+      "regions": 15,
+      "passages": 233
+    },
+    {
+      "paper_id": "2506.02865v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2506.02865v2.json",
+      "sha256": "7cf7310021f5b22014d54c1f489c555bf8a4f24ac895d2a98383ca3b843c62a3",
+      "regions": 9,
+      "passages": 67
+    },
+    {
+      "paper_id": "2406.14596v6",
+      "path": "artifacts/revamp/corpus-v1/packs/2406.14596v6.json",
+      "sha256": "754f17edfa533866a78aa31e9bdc43a5a95efc4b635c7e37f0ac3ef5048bce6d",
+      "regions": 18,
+      "passages": 353
+    },
+    {
+      "paper_id": "2303.17491v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2303.17491v3.json",
+      "sha256": "11aa5e7b691a107a4c68951d5186b6455b891899965eec0328cd67dbb4aa7c5f",
+      "regions": 19,
+      "passages": 128
+    },
+    {
+      "paper_id": "2609.32993v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.32993v1.json",
+      "sha256": "f837168f726dccca583e904e3d43e45b3b1df6071399c64fe47ad8cd70622598",
+      "regions": 33,
+      "passages": 141
+    },
+    {
+      "paper_id": "2604.18131v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.18131v1.json",
+      "sha256": "de410387615b8e205de6a3ef469718588ce05811b0dca57addaeecf754e01708",
+      "regions": 13,
+      "passages": 257
+    },
+    {
+      "paper_id": "2606.10423v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2606.10423v1.json",
+      "sha256": "5f2deeacfed1a6089a2d1c761775f6fe30c3286de4c2b092099e9c3a9e11239b",
+      "regions": 10,
+      "passages": 315
+    },
+    {
+      "paper_id": "2408.15978v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2408.15978v1.json",
+      "sha256": "458a3113ad0fa7d466f8980accfe68a4e7110e580d05f0833dd5fa00decc7c29",
+      "regions": 21,
+      "passages": 218
+    },
+    {
+      "paper_id": "2604.18779v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.18779v1.json",
+      "sha256": "f02cd40479ffd6f35bdff36ca97dce89a38c3ec6a4e293373696240c9c6ed319",
+      "regions": 11,
+      "passages": 132
+    },
+    {
+      "paper_id": "2410.19100v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2410.19100v3.json",
+      "sha256": "8ef47a548e9513874f2e11e93e96c87a44b153e810aa8ddc27836e4f1e939894",
+      "regions": 20,
+      "passages": 247
+    },
+    {
+      "paper_id": "2306.00245v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2306.00245v2.json",
+      "sha256": "a19dc8f5dd62cbab68dafeab4d6c22eb27f03fc237f63a3e9fc3bede4c87c98e",
+      "regions": 9,
+      "passages": 94
+    },
+    {
+      "paper_id": "2606.17645v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2606.17645v1.json",
+      "sha256": "e88e0b524f3d15da5bdbbb7c8e0cd4862296fd5f2f0edff0b5e07fcc89864706",
+      "regions": 11,
+      "passages": 84
+    },
+    {
+      "paper_id": "2604.13318v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.13318v2.json",
+      "sha256": "aa64de1532c89b13b5701c484409a0b8e4958363dad6171287261a6377551793",
+      "regions": 18,
+      "passages": 119
+    },
+    {
+      "paper_id": "2608.06171v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.06171v1.json",
+      "sha256": "58fabde3fc97451c07e44dfc05f366461b6cb1b17a8af6ebef30628ca3118382",
+      "regions": 54,
+      "passages": 171
+    },
+    {
+      "paper_id": "2310.16042v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2310.16042v2.json",
+      "sha256": "8b080cc980a75afaf328eba70550053f67c829188fb91587af4703b199bd98eb",
+      "regions": 21,
+      "passages": 124
+    },
+    {
+      "paper_id": "2512.12692v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2512.12692v1.json",
+      "sha256": "f522a66f784504b51e67ceff4ff32820a08c2a6396d43ecd8ec9f8c102866f2c",
+      "regions": 15,
+      "passages": 227
+    },
+    {
+      "paper_id": "2505.23678v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2505.23678v3.json",
+      "sha256": "fd8ecf725c0a7a193e1ba663e04eb9b29084d29eefe86657538d1d4db9956de2",
+      "regions": 24,
+      "passages": 235
+    },
+    {
+      "paper_id": "2608.15491v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.15491v1.json",
+      "sha256": "ee0096cc4805400d8ee36e47519831ca79f1dc4b6acb27d24d6febd7bbc15e14",
+      "regions": 14,
+      "passages": 158
+    },
+    {
+      "paper_id": "2608.21867v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.21867v1.json",
+      "sha256": "a43610d7b956a04b335b185c5d88bc9992f9a446c0ce3025e2fb6fbe6119da38",
+      "regions": 35,
+      "passages": 200
+    },
+    {
+      "paper_id": "2608.12429v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2608.12429v1.json",
+      "sha256": "c346397abd287267340ec35db30186ec1b3a8a86dc2ab3d835ada6f58f9f9083",
+      "regions": 23,
+      "passages": 201
+    },
+    {
+      "paper_id": "2610.06829v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2610.06829v1.json",
+      "sha256": "3ca28db008542e76df7f86732d042557e7baf87eff11f0fac7562f930c4b5eb9",
+      "regions": 13,
+      "passages": 127
+    },
+    {
+      "paper_id": "2609.38778v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.38778v1.json",
+      "sha256": "985ad7ce2118e6de90518c0479ca437fe69c14ae548860747901e6df4acd8c50",
+      "regions": 4,
+      "passages": 37
+    },
+    {
+      "paper_id": "2504.10127v2",
+      "path": "artifacts/revamp/corpus-v1/packs/2504.10127v2.json",
+      "sha256": "75a7c21aecb16f2ee0bbc9dd80fe10fed5760a16ab817665da4d57f6241b2427",
+      "regions": 13,
+      "passages": 109
+    },
+    {
+      "paper_id": "2511.19663v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2511.19663v1.json",
+      "sha256": "2e2fcaf8c0cc2766d10838607933c673c8c37f1646eb8e4bd6a20ab161158d8f",
+      "regions": 51,
+      "passages": 227
+    },
+    {
+      "paper_id": "2411.13451v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2411.13451v1.json",
+      "sha256": "d872a7491b0650d5ca6446b90728a72c571dc1678c6680a77482a0dd2c244223",
+      "regions": 10,
+      "passages": 112
+    },
+    {
+      "paper_id": "2609.02885v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.02885v1.json",
+      "sha256": "a0550982e91df615b790d5d6f9c6110c943e8562967a4f595ee3525a43ab7002",
+      "regions": 8,
+      "passages": 121
+    },
+    {
+      "paper_id": "2604.06240v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.06240v1.json",
+      "sha256": "1b62818869fa77b3375edeb20fdcefa114aadac57be0de351c6a3f4b4873e70d",
+      "regions": 33,
+      "passages": 162
+    },
+    {
+      "paper_id": "2609.33646v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2609.33646v1.json",
+      "sha256": "8d81855cb8757a538d4758a6cb57a8a48ae5f9969abba3ccd40aeb498db1b7d7",
+      "regions": 23,
+      "passages": 106
+    },
+    {
+      "paper_id": "2305.16653v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2305.16653v1.json",
+      "sha256": "297aa283c9f486cb7bbe1a996ea55179385df09e34bd433ed01e455fd3054146",
+      "regions": 11,
+      "passages": 202
+    },
+    {
+      "paper_id": "2503.01861v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2503.01861v3.json",
+      "sha256": "6bafc2a99fe34d85fa3e15d5d92bd9dadf8620391dc523fa755f9e0c60a7fdd0",
+      "regions": 11,
+      "passages": 68
+    },
+    {
+      "paper_id": "2410.02052v5",
+      "path": "artifacts/revamp/corpus-v1/packs/2410.02052v5.json",
+      "sha256": "352647c5a86a404bbd68a76b52205d9c4fee67517e45fa11992cd5575b98ce80",
+      "regions": 23,
+      "passages": 117
+    },
+    {
+      "paper_id": "2604.20148v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2604.20148v1.json",
+      "sha256": "af96cdeacbc4f2408e003e70d54ab6cb719e103b544ed0b302644c1da4b4b2be",
+      "regions": 10,
+      "passages": 195
+    },
+    {
+      "paper_id": "2603.00503v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.00503v1.json",
+      "sha256": "4f5ec16bac143c26a0029e750e08eb71df12c8219b78bfdbcceb4378080d6e0e",
+      "regions": 16,
+      "passages": 289
+    },
+    {
+      "paper_id": "2603.21362v3",
+      "path": "artifacts/revamp/corpus-v1/packs/2603.21362v3.json",
+      "sha256": "2d407c3f5ba30d4f911fc7b6162bac175bc66a6c02464802359795eecf8c9339",
+      "regions": 15,
+      "passages": 96
+    },
+    {
+      "paper_id": "2610.20107v1",
+      "path": "artifacts/revamp/corpus-v1/packs/2610.20107v1.json",
+      "sha256": "62d52da10d5bbb83302126c72b6fe887612c4af127bf66569d017cc15c77f99f",
+      "regions": 20,
+      "passages": 100
+    }
+  ],
+  "source_errors": [],
+  "target_papers": 100,
+  "retained_base_papers": 15,
+  "new_regions": 1494
+}
