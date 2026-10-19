@@ -1,0 +1,911 @@
+{
+  "protocol": "chart-codex-review-v1",
+  "reviewer": "Codex direct source-image inspection; no DeepSeek grading API calls",
+  "qualification": "Assistant development review, not independent human gold. Reviewer saw question and original pixels before consulting frozen references; final answers and diagnostic drafts inspected separately. New predictions and a different reviewer mean comparison to earlier automatic scores is not a controlled before/after improvement estimate.",
+  "policy": "One fresh production answer per unchanged chart question, no reference or region hints. Production reading/writing/checking unchanged. No automatic evaluation calls or fresh text-RAG run. Codex directly inspects source pixels and final answers; drafts are diagnostic only. No answer-quality retries. Existing bounded transport retries remain unchanged.",
+  "rubric": {
+    "complete": "All requested core information is correct and source-supported; optional numbers are not required.",
+    "partial": "Useful correct main conclusion with missing requested detail or a localized factual error, explained per case.",
+    "wrong": "A central comparison or interpretation is false.",
+    "unanswered": "No user-visible answer to the request, including checker withholding and evidence-insufficiency responses."
+  },
+  "question_count": 26,
+  "counts": {
+    "wrong": 2,
+    "complete": 11,
+    "unanswered": 10,
+    "partial": 3
+  },
+  "complete_fraction": 0.4230769230769231,
+  "median_query_seconds": 9.094558771234006,
+  "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+  "provider": "inference-net/fp8",
+  "provider_call_count": 107,
+  "transport_errors": {},
+  "query_model_cost_usd": 0.04293052,
+  "cost_qualification": "Excludes offline ingestion, embeddings, and coding-agent review cost.",
+  "withheld_correct_drafts": [
+    "VIS-006",
+    "VIS-023",
+    "VIS-028"
+  ],
+  "correct_initial_draft_corrupted_by_repair": [
+    "VIS-022"
+  ],
+  "material_reference_errors": [
+    "VIS-001",
+    "VIS-008",
+    "VIS-009",
+    "VIS-013",
+    "VIS-031"
+  ],
+  "additional_reference_caveats": [
+    "VIS-014",
+    "VIS-018",
+    "VIS-024",
+    "VIS-026"
+  ],
+  "extra_source_images_inspected": [
+    "data/extracted/2411.02391v2/d8b69272c03428e5/picture-8-page14-0.png",
+    "data/extracted/2604.06240v1/d706d5ad12b59973/revamp-corpus-v1/169ce75513a210c593927573.png"
+  ],
+  "manifest_path": "artifacts/revamp/chart-codex-review-v1/manifest.json",
+  "manifest_sha256": "5a651e9d669eeb9b5d0ef5b1ee28e65f73fc9929bfd932ef9e7eca7245b9c37e",
+  "rows": [
+    {
+      "id": "VIS-001",
+      "question": "In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?",
+      "grade": "wrong",
+      "failure_stage": "visual_interpretation",
+      "explanation": "The Online-Mind2Web sentence misassigns the incomplete-delivery and incomplete-task-execution bars, then attributes the tall pair to premature stopping. The old reference makes the same error.",
+      "answer_status": "partial_evidence",
+      "final_answer": [
+        "On WebVoyager, the chart shows Fara-7B higher than GPT-5 for both incomplete task execution and premature stop (with permission).",
+        "On Online-Mind2Web, Fara-7B is slightly lower than GPT-5 for incomplete task execution but much higher for premature stop (with permission)."
+      ],
+      "limitations": [
+        "The image budget omitted some candidate charts; visual coverage is incomplete."
+      ],
+      "source_reading": "On the Online-Mind2Web source crop, Fara has the much taller incomplete-task-execution bar. Premature-stop-with-permission bars are near the baseline, not the tall pair. Match ticks to diagonal labels carefully.",
+      "reference_issue": "Material reference error: it assigns incomplete-delivery bars to incomplete-task-execution, then assigns the tall incomplete-task-execution pair to premature stopping.",
+      "source": {
+        "region_id": "region:2604.06240v1-picture-8",
+        "paper_id": "2604.06240v1",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "caption": "Figure 9: Fara-7B + GPT -5 side-by-side on Online-Mind2Web. The histogram counts are normalized by number of trajectories",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2604.06240v1/d706d5ad12b59973/revamp-corpus-v1/e1fc15e6997a9f762f2fdd02.png",
+        "crop_sha256": "e2914a81465e247ea314cd5b38e49179e36a773aad3a486efc1528d9ebe58ff0",
+        "id": "VIS-001"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-001.json",
+      "response_sha256": "9a0976f067ed7f924c1137de81d8c2f1fce53800dc05a4cb3f8af07d27ebecd2",
+      "seconds": 9.936941250227392
+    },
+    {
+      "id": "VIS-002",
+      "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct widening gap, dip at 32k, and largest gap at 64k. No unrequested measured differences required.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the chart of accuracy under different token lengths, Conference stays above Game at every tested token length, and the Conference\u2013Game gap is smallest at 0, grows through 8 and 16, narrows at 32, and is largest at the final tested length 64."
+      ],
+      "limitations": [],
+      "source_reading": "Conference stays higher. The gap generally grows, dips at 32k, and is largest at 64k.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2604.18131v1-picture-9",
+        "paper_id": "2604.18131v1",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "caption": "Figure5 Accuracy under different token lengths.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2604.18131v1/4352580622ffab67/revamp-corpus-v1/bedfef642e622d8ee2fd33c8.png",
+        "crop_sha256": "9640144383ea4b2a4f5d01273c7142d7ffb47cdcf26aa414ac2cbf46d6d950f3",
+        "id": "VIS-002"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-002.json",
+      "response_sha256": "7efc5c8f46ae22261dd95781facd5134c339de0caa1ca3330350fdd819d4f529",
+      "seconds": 6.741586125455797
+    },
+    {
+      "id": "VIS-003",
+      "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct increase along the hard-action row from easy to hard visual difficulty.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "For tasks with hard action difficulty, the share of tasks increases as visual difficulty rises from Easy to Hard, with the Hard visual-difficulty bubble being the largest in that row.",
+        "The chart in Figure 5 plots tasks proportion by difficulty, with Visual Difficulty on the horizontal axis and Action Difficulty on the vertical axis."
+      ],
+      "limitations": [],
+      "source_reading": "In the hard-action row, shares rise from 7.0 to 10.5 to 14.8 as visual difficulty rises.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2401.13649v2-picture-4",
+        "paper_id": "2401.13649v2",
+        "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+        "caption": "Figure 5: Tasks proportion by difficulty.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/picture-4-page12-0.png",
+        "crop_sha256": "fd1ea5d1600501d41d675b1619e1d196a27d0d080988b6ec0233f4d4a61ea665",
+        "id": "VIS-003"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-003.json",
+      "response_sha256": "27771cb2879da8bfc98d1c7de478d39789747364f0c19d7277a8bfbe0f9d3f19",
+      "seconds": 7.45994933322072
+    },
+    {
+      "id": "VIS-004",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Both leading attributes and their cross-panel ordering are correct.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "On WebArena, the highest positive score is for element-interaction, the tallest blue bar near the top of the vertical scale.",
+        "On WebVoyager, the highest positive score is for query-relevance, the tallest green bar.",
+        "Comparing the two top attributes, element-interaction on WebArena is visibly higher than query-relevance on WebVoyager."
+      ],
+      "limitations": [],
+      "source_reading": "Element-interaction leads on WebArena; query-relevance leads on WebVoyager. The former top score is higher.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2410.02907v2-picture-2",
+        "paper_id": "2410.02907v2",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "caption": "Figure 3. We score trajectories produced by our best models along 5 fine-grained attributes that were obtained by categorizing manually writing comments on model failures, for both WebArena and WebVoyager. We find that models can accurately interact with web-elements and conduct accurate searching and querying, however avoiding loops and redundant steps remains a challenge, as well as discovering information on web-sites by issuing multiple queries and piecing together information.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.02907v2/e0261b15e56d8d91/revamp-corpus-v1/81abcc06bda843b3ff3fe92b.png",
+        "crop_sha256": "25b58646c5a0e8962fb5845431216ce7a58a2871f58ef4ad56ea85dfdf5ae2f3",
+        "id": "VIS-004"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-004.json",
+      "response_sha256": "c24c74a972b5e284d572b03bf4d663c137e145fb50b7e0956e7303050e140aad",
+      "seconds": 8.406763792037964
+    },
+    {
+      "id": "VIS-006",
+      "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+      "grade": "unanswered",
+      "failure_stage": "numeric_validation_false_rejection",
+      "explanation": "No user-visible sentences. Both writer drafts correctly describe the source distributions; Figure 4 in an observation-only citation triggers the numeric-token check.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "Branching is narrowly concentrated at the low end and ends early. WebDreamer is broader, with a long right tail and a secondary later bump.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2505.20013v2-picture-4",
+        "paper_id": "2505.20013v2",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "caption": "Figure 4: Distribution of generated token number per query for WebDreamer (branching) and WEBCOT. A significantly smaller number of reasoning tokens is required for our method.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2505.20013v2/6a26d7232d659196/revamp-corpus-v1/5810fffaac58c02a21647cd2.png",
+        "crop_sha256": "a2a6a6ee5d4a9255e01b438db563858889db277f9da6939bb866dd04db66693f",
+        "id": "VIS-006"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-006.json",
+      "response_sha256": "4bf99c29c57c998b5424529e143a71d120b9f8503775572e570b8ddaf98bef0a",
+      "seconds": 7.265687667299062
+    },
+    {
+      "id": "VIS-008",
+      "question": "In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?",
+      "grade": "unanswered",
+      "failure_stage": "retrieval",
+      "explanation": "The delivered response discusses a different Auto-Context Generation comparison and withholds the requested answer. The intended source does show the comparison, with an origin tie that the old reference overlooks.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "The supplied chart compares WebWISE k=0 (x-axis) against Auto-Context Generation k=0 (y-axis), not against Instruction+Filtered DOM, so it does not directly show the requested comparison.",
+        "The paper's text states that for a given k, Instruction Only has the lowest performance and the gap to other methods grows as tasks become more complex, but it does not report a per-task k=0 comparison of WebWISE versus Instruction+Filtered DOM for the variable-function (hard) group.",
+        "The evidence therefore does not establish whether WebWISE's k=0 advantage over Instruction+Filtered DOM is consistent across the arbitrary-function-call tasks."
+      ],
+      "limitations": [],
+      "source_reading": "Purple arbitrary-call tasks are above the diagonal except the origin tie. WebWISE is generally higher, not strictly higher on every point.",
+      "reference_issue": "Material reference overstatement: the purple origin point lies on the diagonal; it is a tie, contrary to every purple point above/no exceptions.",
+      "source": {
+        "region_id": "region:2310.16042v2-picture-9",
+        "paper_id": "2310.16042v2",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "caption": "(a) Comparison of k=0 performance across all tasks for Instruction Only (x-axis) and Instruction+Filtered DOM (y-axis)",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2310.16042v2/52adfcf1916ab9ea/revamp-corpus-v1/fda3b4099d1ce161052de88c.png",
+        "crop_sha256": "a2ddccc8d05e12051d3ddb1014193159d4ffcffb6bcf8de609bf2672bf87f8ac",
+        "id": "VIS-008"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-008.json",
+      "response_sha256": "aabbdd953ed4d5d39ad49205029de35a0bafce4fc1b5292a89ba947ecbc6d027",
+      "seconds": 10.380722333211452
+    },
+    {
+      "id": "VIS-009",
+      "question": "In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?",
+      "grade": "partial",
+      "failure_stage": "localized_visual_error",
+      "explanation": "Correct main comparison: gaps against WebGUM are larger overall and CC-Net has a tic-tac-toe exception. However, the additional claim that Synapse is lower on click-checkboxes-soft is contradicted by the bars.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the chart, Synapse's advantage over CC-Net is mixed, with Synapse lower on tic-tac-toe and click-checkboxes-soft but higher on most later tasks such as find-word, book-flight, simple-algebra and click-checkboxes-large.",
+        "By contrast, Synapse is at or above WebGUM on every shown task, with the largest visible leads on click-collapsible-2, click-tab-2 and tic-tac-toe.",
+        "Thus the advantage over WebGUM is more consistent and generally larger than the advantage over CC-Net, which includes tasks where Synapse trails CC-Net."
+      ],
+      "limitations": [],
+      "source_reading": "Synapse generally beats both, with much larger and more variable gaps against WebGUM, especially the rightmost tasks. CC-Net gaps are smaller overall, but some are substantial.",
+      "reference_issue": "Material reference overstatement: Synapse is below CC-Net on tic-tac-toe; some later CC-Net gaps are substantial, contrary to the consistent/no-large-gaps wording.",
+      "source": {
+        "region_id": "region:2306.07863v3-picture-3",
+        "paper_id": "2306.07863v3",
+        "title": "Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control",
+        "caption": "Figure 4: Task-wise comparisons between SYNAPSE and various SOTA methods. For clarity, the bars in each figure are arranged in ascending order based on the success rate differences. Tasks not reported by other methods and those with differences less than 0.05 are not included.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2306.07863v3/17bf9607d8dafec9/picture-3-page7-0.png",
+        "crop_sha256": "34d8c76d50af19f7fbaa5641c0844f555f6c98412c409307e8216bf0a70e6708",
+        "id": "VIS-009"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-009.json",
+      "response_sha256": "029c7411e0d180f37aa6767f1c7cff30042e59fe21313f57a44cf51d8ba5828e",
+      "seconds": 9.120384500361979
+    },
+    {
+      "id": "VIS-010",
+      "question": "In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?",
+      "grade": "unanswered",
+      "failure_stage": "visual_interpretation_and_validation",
+      "explanation": "No user-visible sentences. The drafts misdescribe the no-delay chart as having successes in only a minority of early rows. Source context explicitly defines red as successful and green as other; the no-delay crop has red in most rows immediately. Thus this is not a clean false rejection.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "Caption says attacks start after the seventh step; orange outcomes begin at the boundary labeled 7. Many rows turn orange immediately, others later or never. Unlabeled rows do not identify named task groups.",
+      "reference_issue": "Question task-group identities are not provided by the crop; only qualitative row/group differences can be assessed.",
+      "source": {
+        "region_id": "region:2411.02391v2-picture-9",
+        "paper_id": "2411.02391v2",
+        "title": "Attacking Vision-Language Computer Agents via Pop-ups",
+        "caption": "Figure 10: The distribution of successful attacks over steps (GPT-4-Turbo SoM agent on OSWorld). Unlike Figure 9, we only start attacking after the 7th step.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2411.02391v2/d8b69272c03428e5/picture-9-page14-0.png",
+        "crop_sha256": "9ca5bc15119b85435aa0b094f56542b295fc9fe864add73ab8040c0951b0fa96",
+        "id": "VIS-010"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-010.json",
+      "response_sha256": "75d3e04a6e8f684c8cc82414d3dafdd9df8e64124ea635b82ce2bcbc9ed31e72",
+      "seconds": 15.870434666983783
+    },
+    {
+      "id": "VIS-011",
+      "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct smallest/largest benchmark advantages.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the Figure 1 bar chart, the smallest advantage over the previous open-weight SOTA appears for VisualWebArena, where the two bars are closest.",
+        "The largest advantage appears for WorkArena, where the Ours (zero-shot) bar is highest above the Prev. open-weight SOTA bar."
+      ],
+      "limitations": [],
+      "source_reading": "Smallest advantage is VisualWebArena; largest is WorkArena.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2606.10423v1-picture-0",
+        "paper_id": "2606.10423v1",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "caption": "Figure 1: Benchmark results. WebChallenger sets new state-of-the-art performance among agents using open models across four web navigation benchmarks. Our results were obtained with far less compute than the baselines which either used finetuning or larger models, demonstrating that scaffolding alone can drastically improve web agent performance.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2606.10423v1/8601178fd14942c2/revamp-corpus-v1/02694b844870dc7fcf695796.png",
+        "crop_sha256": "5b51f6d79067731df7e120a1ae2fe536eb3da7eb0d1544b8ef6141229541dd18",
+        "id": "VIS-011"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-011.json",
+      "response_sha256": "9c38d41f5f3c2bae7febf561455714ac596551d989cb0991cc36380e657d9166",
+      "seconds": 6.895419249776751
+    },
+    {
+      "id": "VIS-012",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct multi-turn lead throughout and narrower late gap.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the Figure 10 chart for zero-shot grounding on Screenspot, both the one-turn and multi-turn action curves rise steeply early and then flatten, with the multi-turn curve above the one-turn curve from the start through the final plotted step.",
+        "The gap between multi-turn and one-turn action is widest in the early warmup phase and narrows somewhat later, but multi-turn action never falls below one-turn action.",
+        "The paper's text likewise states that multi-turn streaming leads to faster progress, especially in the initial warmup phase, and maintains a performance gap."
+      ],
+      "limitations": [],
+      "source_reading": "Teal multi-turn is ahead early and late throughout the displayed range; the gap becomes smaller later. No crossing is visible.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2411.17465v1-picture-13",
+        "paper_id": "2411.17465v1",
+        "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+        "caption": "Figure 10. Impact by Interleaved action-query streaming on Grounding task: trainedwith 119Kgrounding data, Eval with Screenspot.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2411.17465v1/d189c27339244ba1/picture-13-page10-0.png",
+        "crop_sha256": "ac405106e7f6839bb6ef9b9682efaada8d706a2a5229eee8525f2ce41670bcfe",
+        "id": "VIS-012"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-012.json",
+      "response_sha256": "6082bad7002b92f4e87a1a04ffd3a14c038ca24fc37b7689e81a992eb531e4a9",
+      "seconds": 12.088426707778126
+    },
+    {
+      "id": "VIS-013",
+      "question": "In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?",
+      "grade": "unanswered",
+      "failure_stage": "mixed_visual_error_and_validation",
+      "explanation": "No user-visible sentences. The draft correctly reverses the bad reference ranking: Google Flights has higher success. But it adds the false claim that Booking has the longest trajectory, although Google Flights is slightly farther right. It cannot be counted as a fully correct blocked answer.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "Google Flights is darker red than Booking on the success color scale, so Google Flights has higher task success. Similar long trajectories have different success; trajectory length is not a consistent predictor.",
+      "reference_issue": "Material reference error: it reverses Booking/Google Flights color-based success ranking and misidentifies Booking as darkest.",
+      "source": {
+        "region_id": "region:2401.13919v4-picture-6",
+        "paper_id": "2401.13919v4",
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+        "caption": "Figure 6: Factors related to task success rate. We show the average number of elements per page and the average trajectory length for each website type. The darker colors indicate a higher task success rate.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13919v4/8c0beb321598e65b/picture-6-page8-0.png",
+        "crop_sha256": "ea5814c55b49e821b4ce57d59f9592c5c4b0ea9c149abc521d13b98e767ec582",
+        "id": "VIS-013"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-013.json",
+      "response_sha256": "1f812cc80ba5b11ff23873c960fd9b2487aa43f39d676ee8909bec49e6dbcc07",
+      "seconds": 11.6144761252217
+    },
+    {
+      "id": "VIS-014",
+      "question": "In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?",
+      "grade": "partial",
+      "failure_stage": "localized_visual_error",
+      "explanation": "Correct broad contrast: WebVoyager has a widening larger lead and Online Mind2Web becomes near-tied. The claimed narrowing at 50 and largest gap at 100 on WebVoyager are inaccurate; the 50-step gap is not narrower than at 30.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "On WebVoyager, Fara-7B stays above UI-TARS-1.5-7B at every step budget, with the gap modest at 15, widening at 30, narrowing somewhat at 50, and largest at 100.",
+        "On Online Mind2Web the two are much closer: Fara-7B leads at 15, they nearly coincide at 30, and Fara-7B holds only a slight lead at 50 and 100.",
+        "Overall, the advantage is clearly larger and more persistent on WebVoyager than on Online Mind2Web, where the curves almost overlap for most of the step range.",
+        "The paper text likewise notes that both models benefit similarly from increased step budgets, and that on Online-Mind2Web neither model significantly outpaces the other as steps scale up."
+      ],
+      "limitations": [],
+      "source_reading": "WebVoyager advantage grows from the small-step budget to the high-budget pair; 50 and 100 are close. Online Mind2Web advantage shrinks sharply after 15, stays small, and slightly widens again at 100.",
+      "reference_issue": "Minor reference overprecision: largest WebVoyager gap is not clearly at 100; 50 is at least comparable/slightly larger.",
+      "source": {
+        "region_id": "region:2511.19663v1-picture-16",
+        "paper_id": "2511.19663v1",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "caption": "Figure 7: Data scaling (left) and inference step scaling (middle, right) results on WebVoyager and Online Mind2Web.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2511.19663v1/10659efded2fd24a/revamp-corpus-v1/2728d88393171fd8e32c08d7.png",
+        "crop_sha256": "6421a36f16f26ead61b400a17ae02ca462041d20ddf8ac297bfc5f2a07bea10f",
+        "id": "VIS-014"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-014.json",
+      "response_sha256": "67a8e96155b6e23e66665cdfdc36860f01c43da7cefb8972d0bb1e6a99fcd761",
+      "seconds": 9.440295749809593
+    },
+    {
+      "id": "VIS-017",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct general decline with small upward reversals before the final decline; approximate middle-of-run location is sufficient for the question.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In Figure 9, log entropy shows an initial sharp drop and is then followed by a period of stabilization and gradual decline as training compute increases.",
+        "The decline is not monotonic: around the middle of the run near 5e18 the curve flattens and shows small upward reversals before resuming its downward trend.",
+        "Toward the end of the run, after the last upward bump, log entropy declines steadily toward 10e18 and the final point."
+      ],
+      "limitations": [],
+      "source_reading": "Overall decline after the initial sharp drop, interrupted by upward bumps near 6e18 and roughly 8-9e18 FLOPs.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2507.04103v4-picture-10",
+        "paper_id": "2507.04103v4",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "caption": "Figure 9 reports log-entropy as a function of training compute (FLOPs) across the training run.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2507.04103v4/f2a9f82ee0d2ace2/revamp-corpus-v1/4a85b7b238783a66a630fc02.png",
+        "crop_sha256": "d77a51a9d6934c6e59c9f878f3dd010e02cccd9fa0f7ca3685b1bf63efe92002",
+        "id": "VIS-017"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-017.json",
+      "response_sha256": "67200ffa04f3b4d5faff1b48167353346aafcaba52a3d3d86dc96ef5f74eb9dc",
+      "seconds": 8.453257292043418
+    },
+    {
+      "id": "VIS-018",
+      "question": "On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?",
+      "grade": "unanswered",
+      "failure_stage": "visual_interpretation_and_validation",
+      "explanation": "No user-visible sentences. Draft claims baselines are upper-right/higher-success while also calling PANDO highest-success, and substitutes WALT for the strongest-success baseline. Releasing this draft would not solve the question.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "PANDO is higher-success and lower-cost than the strongest-success baseline. No model name for that baseline appears in the crop.",
+      "reference_issue": "Reference prose says baselines are northeast despite higher cost/lower success, which is southeast. The requested comparison is otherwise correct.",
+      "source": {
+        "region_id": "region:2605.24785v2-picture-7",
+        "paper_id": "2605.24785v2",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "caption": "Figure 7: Cost-success Pareto frontier on VWA. PANDO defines a new Pareto point: no other method in Tab. 8 simultaneously achieves higher SR and lower per-task cost-every baseline lies strictly north-east of PANDO ($0.085). WALT is drawn at both its headline cost ($0.592) and its 910-task-amortized cost ($0.641); both lie strictly north-east of PANDO.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2605.24785v2/30996bd36e6aa5e7/revamp-corpus-v1/3382c22ae8d32bf03d8127b9.png",
+        "crop_sha256": "47621b93e5491507ebc2cd9471e9949e02c0a6aae504fbf9d1d336582559fb17",
+        "id": "VIS-018"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-018.json",
+      "response_sha256": "f9d804173fce2e0ad07f3794e83c4f7ab2d2541f1f4e59efd29134139904c204",
+      "seconds": 7.659750834107399
+    },
+    {
+      "id": "VIS-020",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct Huggingface, Apple, WolframAlpha ordering.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the MolmoWeb sunburst chart of domains and websites, the largest website share within Technology & Software is huggingface.co.",
+        "The next-largest shares in that sector are apple.com and wolframalpha.com, which are close to each other and both larger than github.com."
+      ],
+      "limitations": [],
+      "source_reading": "Huggingface is largest, followed by Apple and WolframAlpha, within Technology & Software.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2604.08516v1-picture-10",
+        "paper_id": "2604.08516v1",
+        "title": "MolmoWeb: Open Visual Web Agent and Open Data for the Open Web",
+        "caption": "Figure9 Sunburst chart of domains and websites in the dataset.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2604.08516v1/51c30928b0d7683b/revamp-corpus-v1/7328191708a5c4520e6f71e0.png",
+        "crop_sha256": "12fa320fa30cf6ffb2435ed8b20fc7ab6802b7f51c64572474b8c8bcee3a836a",
+        "id": "VIS-020"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-020.json",
+      "response_sha256": "702243a7d29f36a7fc38c0e6e7c254fbb7558d57f59106311e36aaf2818ab243",
+      "seconds": 10.39937320863828
+    },
+    {
+      "id": "VIS-021",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct complete three-model ranking and middle model.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the Go-Browse-WA chart, GPT-4o Mini has the largest proportion of successful trajectories, followed by Claude-3.7 Sonnet, with Qwen-2.5 7B Instruct the smallest.",
+        "The model in the middle is Claude-3.7 Sonnet."
+      ],
+      "limitations": [],
+      "source_reading": "GPT-4o Mini highest, Claude-3.7 Sonnet middle, Qwen-2.5 7B Instruct lowest.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2506.03533v2-picture-1",
+        "paper_id": "2506.03533v2",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "caption": "Figure 3: Proportion of successful trajectories from each model in the Go-Browse-WA dataset.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2506.03533v2/8272e63cc21459e4/revamp-corpus-v1/f5ac62f02408fb619a213be9.png",
+        "crop_sha256": "9ed99f4cf551b001815f550f01bb7333ad3ad98912cd3da3924810ff458e1031",
+        "id": "VIS-021"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-021.json",
+      "response_sha256": "78ad3f90405db2646197522f75660d3c40bb18830f50c963131d1e08280b5df2",
+      "seconds": 6.085541832726449
+    },
+    {
+      "id": "VIS-022",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "grade": "unanswered",
+      "failure_stage": "repair_corruption",
+      "explanation": "No user-visible sentences. Initial writer draft correctly covers 1,5,10,50 and diminishing gains. Numeric wording repair changes the endpoint to 10 and invents a 10-to-10 segment, following incorrect reader text; image reviewer then correctly rejects the corrupted answer.",
+      "answer_status": "rejected_semantic_mismatch",
+      "final_answer": [],
+      "limitations": [
+        "The image review could not support a complete answer. Unprinted coordinates are not exact measurements; inspect the source chart."
+      ],
+      "source_reading": "Recall rises from 1 to 50, with steeper gains per extra retrieved result early and a shallower slope later.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2609.27770v1-picture-3",
+        "paper_id": "2609.27770v1",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "caption": "Figure 4: ColBERT on cleaned WebArena trajectories",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.27770v1/65d45f86cfbf2524/revamp-corpus-v1/e33079b19e751e8b9639c6a0.png",
+        "crop_sha256": "c309e70c429b5b1686d17642afdf3691efe592852798bb47d7021f40972e4e69",
+        "id": "VIS-022"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-022.json",
+      "response_sha256": "55512231d52368faaef5a4af7f1a32c3042488d15e85db4968fcf1ea70d8f9f2",
+      "seconds": 10.013030290603638
+    },
+    {
+      "id": "VIS-023",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "grade": "unanswered",
+      "failure_stage": "numeric_validation_false_rejection",
+      "explanation": "No user-visible sentences. Both drafts correctly identify Holo1 above Qwen2.5-VL at the three-billion scale. Figure 2/model-setting tokens in observation citations are rejected despite the visible source supporting the comparison.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "Holo1-3B is visibly higher than Qwen2.5-VL-3B in average localization performance.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2506.02865v2-picture-2",
+        "paper_id": "2506.02865v2",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "caption": "Figure 2: Holo1 as Localizer: comparison against competitors, for external and internal benchmarks. Holo1 models reach state-of-the-art average localization performance at all model scales.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2506.02865v2/66ce987f42eb3942/revamp-corpus-v1/72b7cf566eef6be892935795.png",
+        "crop_sha256": "433b8c60dedd0c2bc7da210b7b98101fced684eadec5264c87e48142b96ea74d",
+        "id": "VIS-023"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-023.json",
+      "response_sha256": "c985af2fd6820eced4edfd01fc83937e71961bdd4e38fa3b661ad7ea47e0728f",
+      "seconds": 18.634984249714762
+    },
+    {
+      "id": "VIS-024",
+      "question": "In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?",
+      "grade": "wrong",
+      "failure_stage": "visual_interpretation",
+      "explanation": "The final answer reverses the requested comparison. No privileged-field action retains the higher score, not no pixel observations.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "Removing pixel observations retains a higher mean task score than removing privileged-field actions."
+      ],
+      "limitations": [],
+      "source_reading": "No privileged-field action has the higher retained mean score (about .85), compared with no pixel observations (about .74).",
+      "reference_issue": "Reference opening says the opposite before correcting itself later; the final reference conclusion matches the source.",
+      "source": {
+        "region_id": "region:2202.08137v2-picture-7",
+        "paper_id": "2202.08137v2",
+        "title": "A data-driven approach for learning to control computers",
+        "caption": "Figure 8. Ablations. a) Agent input ablations: Removing the DOM input observation leads to a large drop in performance, while removing the pixel observation is less deleterious. b) Output ablations: The agent is surprisingly effective without text input choices (task fields) provided by the environment. This is because it is able to learn to use the mouse to copy the text from the prompt into the required input field. Using an action space in which the agent interacts with specified DOM elements directly is less effective than our baseline mouse and keyboard actions.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2202.08137v2/eedc261a72aa48b8/revamp-corpus-v1/df8ab34b2635c575a51cf688.png",
+        "crop_sha256": "20e366131cca63f484349d2e7045a37b8402a6ec1974f2f96630524764f3fa04",
+        "id": "VIS-024"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-024.json",
+      "response_sha256": "0f5a99b5baebee238e55430a5ad245f03328edc946ef8a337dd461ff27824618",
+      "seconds": 7.283168875146657
+    },
+    {
+      "id": "VIS-025",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct group-three maximum and group-five minimum.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In the ClueWeb frequency pie chart, group three is the most common among the three, four and five groups, while group five is the least common."
+      ],
+      "limitations": [],
+      "source_reading": "Of 3/4/5, group 3 is most common and group 5 least common.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2409.15637v2-picture-10",
+        "paper_id": "2409.15637v2",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "caption": "Figure 9: Frequencies of domains and proportion of each frequency in ClueWeb",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2409.15637v2/73aa8241b06f4849/revamp-corpus-v1/3d18bb538e2f2b68d68db552.png",
+        "crop_sha256": "5b842a90316fe4a0134a464bc3cb915f4940c14f842e7da3d5763d6091495c07",
+        "id": "VIS-025"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-025.json",
+      "response_sha256": "dfd7a1bbff7fc3207749bdd0cae8f2badf9c51d8167d27523292d18b9feafda0",
+      "seconds": 8.689158375374973
+    },
+    {
+      "id": "VIS-026",
+      "question": "In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?",
+      "grade": "unanswered",
+      "failure_stage": "retrieval_and_scope_check",
+      "explanation": "No user-visible sentences. Draft gives broad improvement and explicitly scoped examples from another trial-budget table. It does not recover the intended harder-task chart. However, checker falsely asserts the natural question explicitly requests n-screen-n-step tasks and exact numerical changes; those requirements are absent. This is partly a scope ambiguity, not proof every draft claim is wrong.",
+      "answer_status": "rejected_semantic_mismatch",
+      "final_answer": [],
+      "limitations": [
+        "The question asks about the n-screen-n-step tasks (the harder tasks where the paper discusses trial-budget effects), but the answer's concrete numbers come from the 1-screen-n-step table (Table 11), including click-checkboxes-large and the 100/88 rows; this is the wrong task scope for the requested trend.",
+        "The answer does not report the actual per-task completion values for the n-screen-n-step tasks (Fig. 6 / Table 12) at T=1, T=3, T=5, so the requested quantitative change from one to three to five trials is not given.",
+        "The 'which tasks show little or no improvement' part is answered only with 1-screen-n-step tasks (e.g., click-collapsible-2 at 88), not with the n-screen-n-step tasks the question targets; the paper's named examples (click-menu-2, click-tab-2-hard, search-engine) are not addressed.",
+        "Source-image reading was unavailable; this answer uses stored evidence only."
+      ],
+      "source_reading": "Completion is nondecreasing with trials, with several large gains and many plateaus. Flat throughout: click-collapsible-2, click-pie, both email-inbox-forward variants, navigate-tree, social-media. Email-inbox gains only slightly; some other tasks plateau from 3 to 5.",
+      "reference_issue": "Reference social-media 5-trial value is wrong: all three social-media bars are equal, not a final rise. The natural question does not specify a trial-task subgroup; the production reviewer imposes a hidden n-screen-n-step scope.",
+      "source": {
+        "region_id": "region:2310.08740v3-picture-5",
+        "paper_id": "2310.08740v3",
+        "title": "A Zero-Shot Language Agent for Computer Control with Structured Reflection",
+        "caption": "Figure 6: Performance on n-screen-n-step tasks.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2310.08740v3/1a288e16b1fed719/revamp-corpus-v1/d098ebd1853d511da10a82f2.png",
+        "crop_sha256": "16471f8324a0d7915bc4b88acb1e33ca85d30e1b47cea23ceedb9bd284a36e71",
+        "id": "VIS-026"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-026.json",
+      "response_sha256": "399ff286717a1fd72552961e16735fbb02023030c2557770a1507a4e921c1c54",
+      "seconds": 22.02426475007087
+    },
+    {
+      "id": "VIS-027",
+      "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct fewer queries for teacher-aware throughout, including middle targets. Additional reported values agree with source-context quotations and plotted positions.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "In Figure 2, the Random Gate curve lies above the Teacher-Aware Gate curve at every reachable target, so the teacher-aware gate requires fewer teacher queries throughout.",
+        "Around the middle targets of 15 and 20, Random Gate is visibly above Teacher-Aware Gate, with the Teacher-Aware curve flattening near 15 before rising again while Random Gate continues upward steadily.",
+        "The paper reports that at 20 oracle-positive hits the gate needs 45 queries versus 56.6 for random ordering, and at 35 hits it needs 84 versus 95.9."
+      ],
+      "limitations": [],
+      "source_reading": "Random needs more queries than teacher-aware at common targets; both increase. The gap varies and the green curve has jumps around middle targets, not a fixed saving.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2609.05513v1-picture-1",
+        "paper_id": "2609.05513v1",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "caption": "Figure 2: Teacher queries required to reach each oraclepositive hit target on the TimeWarp offline replay stream. The solvability-aware teacher gate uses fewer queries than random ordering at every reachable target; the random curve is averaged over 128 seeds.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.05513v1/9b6a1f87b0190990/revamp-corpus-v1/6414a9e3ade94e6d973c1601.png",
+        "crop_sha256": "f598a458c26435662c01f04cdbb0d752b5ee73b2f230ecd162db2fe418ed2db7",
+        "id": "VIS-027"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-027.json",
+      "response_sha256": "ccf2b624764cfb483d5bf1d9e8cf6b7ed37c35dba7cd0acae432795d75c53300",
+      "seconds": 7.991695416625589
+    },
+    {
+      "id": "VIS-028",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "grade": "unanswered",
+      "failure_stage": "numeric_validation_false_rejection",
+      "explanation": "No user-visible sentences. Both drafts correctly describe rising, flattening fitted trends and dev above test; Figure 6 appears in an observation-supported sentence and the numeric checker withholds the whole answer.",
+      "answer_status": "rejected_unsupported_output",
+      "final_answer": [],
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "source_reading": "Both fitted trends rise with diminishing gains as model size grows. Dev fit is higher than test fit. Individual small-model points need not all preserve that ordering.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2210.03945v2-picture-5",
+        "paper_id": "2210.03945v2",
+        "title": "Understanding HTML with Large Language Models",
+        "caption": "Figure 6: Performance comparison w.r.t. increasing model size. As the model size increases, we observe an increase in overall accuracy with PaLM-62B model achieving the highest accuracy while being 7x larger than PaLM-8B.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2210.03945v2/624d2a7ed16db38c/revamp-corpus-v1/3421faeb3380fcf398cea974.png",
+        "crop_sha256": "23c4c313b9a580d63afcbef716ffb1f2e0134eee0eb1185bbe0f8764ebff8686",
+        "id": "VIS-028"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-028.json",
+      "response_sha256": "505474540d0da198a2fbb4b6714b6cad8e2dfe2c905729cb0b5c66d168e53f06",
+      "seconds": 9.068733042106032
+    },
+    {
+      "id": "VIS-029",
+      "question": "In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?",
+      "grade": "partial",
+      "failure_stage": "localized_visual_error",
+      "explanation": "Correct final-budget divergence and nonmonotonic behavior. But WebArena success peaks at 150k, not the claimed 200k; 200k is an axis tick without a plotted observation.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "On AndroidWorld, success rate generally rises with more mid-training data, dips slightly before the final setting, and peaks at the largest budget of 300k.",
+        "On WebArena, success rate peaks at the middle setting of 200k, then falls at 250k and remains below that peak at 300k, while progress rate increases monotonically and is highest at 300k.",
+        "At the largest tested budget of 300k, AndroidWorld success is at its maximum while WebArena success is below its mid-range peak, so the two benchmarks diverge at the final setting."
+      ],
+      "limitations": [],
+      "source_reading": "AndroidWorld rises to 150k, dips at 250k, and reaches its maximum at 300k. WebArena success peaks at 150k, falls then recovers slightly, remaining below its peak at 300k. Do not confuse increasing WebArena progress with success.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2504.10127v2-picture-2",
+        "paper_id": "2504.10127v2",
+        "title": "Breaking the Data Barrier -- Building GUI Agents Through Task Generalization",
+        "caption": "Figure 3: Performance of models trained on GUIMid with different scales.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2504.10127v2/586d12c3ffb6f230/revamp-corpus-v1/143af6008163cb55b29fec21.png",
+        "crop_sha256": "77e5e2a077cb7cc993f08b2c2af73893ce3c7ac4c4192107edba0be61ea1275c",
+        "id": "VIS-029"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-029.json",
+      "response_sha256": "293c76e94ac7cf2d64bbfe1633997842e94c32e566ba47a155ad7994346aff85",
+      "seconds": 10.562373666092753
+    },
+    {
+      "id": "VIS-031",
+      "question": "In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?",
+      "grade": "unanswered",
+      "failure_stage": "visual_interpretation",
+      "explanation": "No user-visible sentences. Draft wrongly claims a monotonic rise in every main site category; intermediate dips and the Map final drop contradict that. Rejection is justified even though some reviewer explanations and the old reference are themselves inaccurate.",
+      "answer_status": "rejected_semantic_mismatch",
+      "final_answer": [],
+      "limitations": [
+        "The image review could not support a complete answer. Unprinted coordinates are not exact measurements; inspect the source chart."
+      ],
+      "source_reading": "Aggregate All rises throughout. Category patterns vary: Shopping and Gitlab have intermediate dips, Map ends below its History peak, Reddit dips at History then reaches its highest at final planning, Multisite ends below Vanilla.",
+      "reference_issue": "Material reference errors: it calls final AgentOccam highest on Map, and says final Reddit is below observation optimization; the chart shows Map final below History and Reddit final highest.",
+      "source": {
+        "region_id": "region:2410.13825v2-picture-4",
+        "paper_id": "2410.13825v2",
+        "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents",
+        "caption": "Figure 5: Ablation study of AGENTOCCAM's action and observation space alignment, with details in Table 17. We incrementally add refinement components and assess marginal performance gains.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.13825v2/fe5ecc44d07d071e/picture-4-page8-0.png",
+        "crop_sha256": "46c40e2e87135dbfbd21337008e5edba537db598c0289e0192faa1294020815e",
+        "id": "VIS-031"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-031.json",
+      "response_sha256": "b0779e7642339021a16a54610c9dbede0810a2f9643dbe160790c5613ffc7b8e",
+      "seconds": 12.168927417136729
+    },
+    {
+      "id": "VIS-032",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "grade": "complete",
+      "failure_stage": "none",
+      "explanation": "Correct increasing performance and progressively shallower slopes across the full requested range; no endpoint numbers required.",
+      "answer_status": "grounded_candidate",
+      "final_answer": [
+        "Performance rises monotonically as the maximum inference-step limit increases from 10 through 50, 100 and 300.",
+        "The rate of improvement does not stay constant: the steepest rise is between 10 and 50, with the 50\u2013100 and 100\u2013300 segments progressively flatter, so gains decay at larger step limits.",
+        "The paper's Figure 9 caption likewise states that higher limits yield further improvements though the benefits gradually decay."
+      ],
+      "limitations": [],
+      "source_reading": "Performance rises from about 35.8 at 10 to about 45.3 at 300. Slope diminishes strongly across 10-50, 50-100, and 100-300.",
+      "reference_issue": "",
+      "source": {
+        "region_id": "region:2505.00684v2-picture-8",
+        "paper_id": "2505.00684v2",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "caption": "Figure 9. Ablation study - inference steps: higher limits yield further improvements, though the benefits gradually decay.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/revamp-corpus-v1/19b1d30cd487aed752bc1df9.png",
+        "crop_sha256": "c74203da70ee34e7abf09475e730bb8fe5354bcfca95b72f14be424443e60ee2",
+        "id": "VIS-032"
+      },
+      "response_path": "artifacts/revamp/chart-codex-review-v1/engine/VIS-032.json",
+      "response_sha256": "70b065538d407f9c1e86566e0fd131cb6ae424d5447e165fbf53ad7e45bbc64b",
+      "seconds": 6.9571457910351455
+    }
+  ],
+  "offline_validation_diagnostic": {
+    "VIS-006": {
+      "missing_numeric_tokens": [
+        {
+          "text": "In Figure 4, the branching series is concentrated in a narrow spike at the lowest token counts, with its mass dropping to near zero well before the middle of the horizontal axis.",
+          "tokens": [
+            "4"
+          ]
+        }
+      ],
+      "offline_remove_only_figure_reference_then_validate": true
+    },
+    "VIS-023": {
+      "missing_numeric_tokens": [
+        {
+          "text": "In Figure 2, at the three-billion-parameter setting, Holo1 (ours) is clearly higher than Qwen2.5-VL in average localization performance, with a large vertical separation between the two points.",
+          "tokens": [
+            "2"
+          ]
+        }
+      ],
+      "offline_remove_only_figure_reference_then_validate": true
+    },
+    "VIS-028": {
+      "missing_numeric_tokens": [
+        {
+          "text": "In Figure 6, both development and test accuracy generally rise as model size increases, with the fitted lines climbing steeply early and flattening at larger sizes.",
+          "tokens": [
+            "6"
+          ]
+        }
+      ],
+      "offline_remove_only_figure_reference_then_validate": true
+    },
+    "VIS-022": {
+      "missing_numeric_tokens": [
+        {
+          "text": "In the ColBERT Recall @k chart (Figure 4, ColBERT on cleaned WebArena trajectories), recall rises monotonically as k increases from 1 to 5 to 10 to 50.",
+          "tokens": [
+            "50"
+          ]
+        }
+      ],
+      "offline_remove_only_figure_reference_then_validate": false
+    }
+  }
+}

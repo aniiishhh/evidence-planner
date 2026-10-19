@@ -1,0 +1,149 @@
+Fresh chart run: direct Codex source-image review
+Assistant development review, not independent human gold. Reviewer saw question and original pixels before consulting frozen references; final answers and diagnostic drafts inspected separately. New predictions and a different reviewer mean comparison to earlier automatic scores is not a controlled before/after improvement estimate.
+Pipeline/questions unchanged; all 26 rerun once, inference.net. Production checks retained; no DeepSeek accuracy-grading calls.
+Final-answer outcomes: {'wrong': 2, 'complete': 11, 'unanswered': 10, 'partial': 3}; complete 11/26.
+Median query time: 9.09 s. Transport errors: {}.
+Correct drafts withheld: VIS-006, VIS-023, VIS-028. A correct initial VIS-022 draft was corrupted by wording repair. These are NOT counted as delivered answers.
+Material frozen-reference errors/overstatements: VIS-001, VIS-008, VIS-009, VIS-013, VIS-031. Historical references and scores remain unchanged.
+Partial includes localized factual errors; only complete is included in strict accuracy. No questions excluded.
+
+VIS-001: wrong | In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?
+Delivered: On WebVoyager, the chart shows Fara-7B higher than GPT-5 for both incomplete task execution and premature stop (with permission). On Online-Mind2Web, Fara-7B is slightly lower than GPT-5 for incomplete task execution but much higher for premature stop (with permission).
+Review: The Online-Mind2Web sentence misassigns the incomplete-delivery and incomplete-task-execution bars, then attributes the tall pair to premature stopping. The old reference makes the same error.
+Source reading: On the Online-Mind2Web source crop, Fara has the much taller incomplete-task-execution bar. Premature-stop-with-permission bars are near the baseline, not the tall pair. Match ticks to diagonal labels carefully.
+Reference caveat: Material reference error: it assigns incomplete-delivery bars to incomplete-task-execution, then assigns the tall incomplete-task-execution pair to premature stopping.
+
+VIS-002: complete | In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?
+Delivered: In the chart of accuracy under different token lengths, Conference stays above Game at every tested token length, and the Conference–Game gap is smallest at 0, grows through 8 and 16, narrows at 32, and is largest at the final tested length 64.
+Review: Correct widening gap, dip at 32k, and largest gap at 64k. No unrequested measured differences required.
+Source reading: Conference stays higher. The gap generally grows, dips at 32k, and is largest at 64k.
+
+VIS-003: complete | In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?
+Delivered: For tasks with hard action difficulty, the share of tasks increases as visual difficulty rises from Easy to Hard, with the Hard visual-difficulty bubble being the largest in that row. The chart in Figure 5 plots tasks proportion by difficulty, with Visual Difficulty on the horizontal axis and Action Difficulty on the vertical axis.
+Review: Correct increase along the hard-action row from easy to hard visual difficulty.
+Source reading: In the hard-action row, shares rise from 7.0 to 10.5 to 14.8 as visual difficulty rises.
+
+VIS-004: complete | In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?
+Delivered: On WebArena, the highest positive score is for element-interaction, the tallest blue bar near the top of the vertical scale. On WebVoyager, the highest positive score is for query-relevance, the tallest green bar. Comparing the two top attributes, element-interaction on WebArena is visibly higher than query-relevance on WebVoyager.
+Review: Both leading attributes and their cross-panel ordering are correct.
+Source reading: Element-interaction leads on WebArena; query-relevance leads on WebVoyager. The former top score is higher.
+
+VIS-006: unanswered | In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?
+Delivered: [No answer]
+Review: No user-visible sentences. Both writer drafts correctly describe the source distributions; Figure 4 in an observation-only citation triggers the numeric-token check.
+Source reading: Branching is narrowly concentrated at the low end and ends early. WebDreamer is broader, with a long right tail and a secondary later bump.
+
+VIS-008: unanswered | In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?
+Delivered: The supplied chart compares WebWISE k=0 (x-axis) against Auto-Context Generation k=0 (y-axis), not against Instruction+Filtered DOM, so it does not directly show the requested comparison. The paper's text states that for a given k, Instruction Only has the lowest performance and the gap to other methods grows as tasks become more complex, but it does not report a per-task k=0 comparison of WebWISE versus Instruction+Filtered DOM for the variable-function (hard) group. The evidence therefore does not establish whether WebWISE's k=0 advantage over Instruction+Filtered DOM is consistent across the arbitrary-function-call tasks.
+Review: The delivered response discusses a different Auto-Context Generation comparison and withholds the requested answer. The intended source does show the comparison, with an origin tie that the old reference overlooks.
+Source reading: Purple arbitrary-call tasks are above the diagonal except the origin tie. WebWISE is generally higher, not strictly higher on every point.
+Reference caveat: Material reference overstatement: the purple origin point lies on the diagonal; it is a tie, contrary to every purple point above/no exceptions.
+
+VIS-009: partial | In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?
+Delivered: In the chart, Synapse's advantage over CC-Net is mixed, with Synapse lower on tic-tac-toe and click-checkboxes-soft but higher on most later tasks such as find-word, book-flight, simple-algebra and click-checkboxes-large. By contrast, Synapse is at or above WebGUM on every shown task, with the largest visible leads on click-collapsible-2, click-tab-2 and tic-tac-toe. Thus the advantage over WebGUM is more consistent and generally larger than the advantage over CC-Net, which includes tasks where Synapse trails CC-Net.
+Review: Correct main comparison: gaps against WebGUM are larger overall and CC-Net has a tic-tac-toe exception. However, the additional claim that Synapse is lower on click-checkboxes-soft is contradicted by the bars.
+Source reading: Synapse generally beats both, with much larger and more variable gaps against WebGUM, especially the rightmost tasks. CC-Net gaps are smaller overall, but some are substantial.
+Reference caveat: Material reference overstatement: Synapse is below CC-Net on tic-tac-toe; some later CC-Net gaps are substantial, contrary to the consistent/no-large-gaps wording.
+
+VIS-010: unanswered | In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?
+Delivered: [No answer]
+Review: No user-visible sentences. The drafts misdescribe the no-delay chart as having successes in only a minority of early rows. Source context explicitly defines red as successful and green as other; the no-delay crop has red in most rows immediately. Thus this is not a clean false rejection.
+Source reading: Caption says attacks start after the seventh step; orange outcomes begin at the boundary labeled 7. Many rows turn orange immediately, others later or never. Unlabeled rows do not identify named task groups.
+Reference caveat: Question task-group identities are not provided by the crop; only qualitative row/group differences can be assessed.
+
+VIS-011: complete | In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?
+Delivered: In the Figure 1 bar chart, the smallest advantage over the previous open-weight SOTA appears for VisualWebArena, where the two bars are closest. The largest advantage appears for WorkArena, where the Ours (zero-shot) bar is highest above the Prev. open-weight SOTA bar.
+Review: Correct smallest/largest benchmark advantages.
+Source reading: Smallest advantage is VisualWebArena; largest is WorkArena.
+
+VIS-012: complete | For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?
+Delivered: In the Figure 10 chart for zero-shot grounding on Screenspot, both the one-turn and multi-turn action curves rise steeply early and then flatten, with the multi-turn curve above the one-turn curve from the start through the final plotted step. The gap between multi-turn and one-turn action is widest in the early warmup phase and narrows somewhat later, but multi-turn action never falls below one-turn action. The paper's text likewise states that multi-turn streaming leads to faster progress, especially in the initial warmup phase, and maintains a performance gap.
+Review: Correct multi-turn lead throughout and narrower late gap.
+Source reading: Teal multi-turn is ahead early and late throughout the displayed range; the gap becomes smaller later. No crossing is visible.
+
+VIS-013: unanswered | In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?
+Delivered: [No answer]
+Review: No user-visible sentences. The draft correctly reverses the bad reference ranking: Google Flights has higher success. But it adds the false claim that Booking has the longest trajectory, although Google Flights is slightly farther right. It cannot be counted as a fully correct blocked answer.
+Source reading: Google Flights is darker red than Booking on the success color scale, so Google Flights has higher task success. Similar long trajectories have different success; trajectory length is not a consistent predictor.
+Reference caveat: Material reference error: it reverses Booking/Google Flights color-based success ranking and misidentifies Booking as darkest.
+
+VIS-014: partial | In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?
+Delivered: On WebVoyager, Fara-7B stays above UI-TARS-1.5-7B at every step budget, with the gap modest at 15, widening at 30, narrowing somewhat at 50, and largest at 100. On Online Mind2Web the two are much closer: Fara-7B leads at 15, they nearly coincide at 30, and Fara-7B holds only a slight lead at 50 and 100. Overall, the advantage is clearly larger and more persistent on WebVoyager than on Online Mind2Web, where the curves almost overlap for most of the step range. The paper text likewise notes that both models benefit similarly from increased step budgets, and that on Online-Mind2Web neither model significantly outpaces the other as steps scale up.
+Review: Correct broad contrast: WebVoyager has a widening larger lead and Online Mind2Web becomes near-tied. The claimed narrowing at 50 and largest gap at 100 on WebVoyager are inaccurate; the 50-step gap is not narrower than at 30.
+Source reading: WebVoyager advantage grows from the small-step budget to the high-budget pair; 50 and 100 are close. Online Mind2Web advantage shrinks sharply after 15, stays small, and slightly widens again at 100.
+Reference caveat: Minor reference overprecision: largest WebVoyager gap is not clearly at 100; 50 is at least comparable/slightly larger.
+
+VIS-017: complete | In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?
+Delivered: In Figure 9, log entropy shows an initial sharp drop and is then followed by a period of stabilization and gradual decline as training compute increases. The decline is not monotonic: around the middle of the run near 5e18 the curve flattens and shows small upward reversals before resuming its downward trend. Toward the end of the run, after the last upward bump, log entropy declines steadily toward 10e18 and the final point.
+Review: Correct general decline with small upward reversals before the final decline; approximate middle-of-run location is sufficient for the question.
+Source reading: Overall decline after the initial sharp drop, interrupted by upward bumps near 6e18 and roughly 8-9e18 FLOPs.
+
+VIS-018: unanswered | On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?
+Delivered: [No answer]
+Review: No user-visible sentences. Draft claims baselines are upper-right/higher-success while also calling PANDO highest-success, and substitutes WALT for the strongest-success baseline. Releasing this draft would not solve the question.
+Source reading: PANDO is higher-success and lower-cost than the strongest-success baseline. No model name for that baseline appears in the crop.
+Reference caveat: Reference prose says baselines are northeast despite higher cost/lower success, which is southeast. The requested comparison is otherwise correct.
+
+VIS-020: complete | In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?
+Delivered: In the MolmoWeb sunburst chart of domains and websites, the largest website share within Technology & Software is huggingface.co. The next-largest shares in that sector are apple.com and wolframalpha.com, which are close to each other and both larger than github.com.
+Review: Correct Huggingface, Apple, WolframAlpha ordering.
+Source reading: Huggingface is largest, followed by Apple and WolframAlpha, within Technology & Software.
+
+VIS-021: complete | In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?
+Delivered: In the Go-Browse-WA chart, GPT-4o Mini has the largest proportion of successful trajectories, followed by Claude-3.7 Sonnet, with Qwen-2.5 7B Instruct the smallest. The model in the middle is Claude-3.7 Sonnet.
+Review: Correct complete three-model ranking and middle model.
+Source reading: GPT-4o Mini highest, Claude-3.7 Sonnet middle, Qwen-2.5 7B Instruct lowest.
+
+VIS-022: unanswered | In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?
+Delivered: [No answer]
+Review: No user-visible sentences. Initial writer draft correctly covers 1,5,10,50 and diminishing gains. Numeric wording repair changes the endpoint to 10 and invents a 10-to-10 segment, following incorrect reader text; image reviewer then correctly rejects the corrupted answer.
+Source reading: Recall rises from 1 to 50, with steeper gains per extra retrieved result early and a shallower slope later.
+
+VIS-023: unanswered | In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?
+Delivered: [No answer]
+Review: No user-visible sentences. Both drafts correctly identify Holo1 above Qwen2.5-VL at the three-billion scale. Figure 2/model-setting tokens in observation citations are rejected despite the visible source supporting the comparison.
+Source reading: Holo1-3B is visibly higher than Qwen2.5-VL-3B in average localization performance.
+
+VIS-024: wrong | In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?
+Delivered: Removing pixel observations retains a higher mean task score than removing privileged-field actions.
+Review: The final answer reverses the requested comparison. No privileged-field action retains the higher score, not no pixel observations.
+Source reading: No privileged-field action has the higher retained mean score (about .85), compared with no pixel observations (about .74).
+Reference caveat: Reference opening says the opposite before correcting itself later; the final reference conclusion matches the source.
+
+VIS-025: complete | In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?
+Delivered: In the ClueWeb frequency pie chart, group three is the most common among the three, four and five groups, while group five is the least common.
+Review: Correct group-three maximum and group-five minimum.
+Source reading: Of 3/4/5, group 3 is most common and group 5 least common.
+
+VIS-026: unanswered | In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?
+Delivered: [No answer]
+Review: No user-visible sentences. Draft gives broad improvement and explicitly scoped examples from another trial-budget table. It does not recover the intended harder-task chart. However, checker falsely asserts the natural question explicitly requests n-screen-n-step tasks and exact numerical changes; those requirements are absent. This is partly a scope ambiguity, not proof every draft claim is wrong.
+Source reading: Completion is nondecreasing with trials, with several large gains and many plateaus. Flat throughout: click-collapsible-2, click-pie, both email-inbox-forward variants, navigate-tree, social-media. Email-inbox gains only slightly; some other tasks plateau from 3 to 5.
+Reference caveat: Reference social-media 5-trial value is wrong: all three social-media bars are equal, not a final rise. The natural question does not specify a trial-task subgroup; the production reviewer imposes a hidden n-screen-n-step scope.
+
+VIS-027: complete | In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?
+Delivered: In Figure 2, the Random Gate curve lies above the Teacher-Aware Gate curve at every reachable target, so the teacher-aware gate requires fewer teacher queries throughout. Around the middle targets of 15 and 20, Random Gate is visibly above Teacher-Aware Gate, with the Teacher-Aware curve flattening near 15 before rising again while Random Gate continues upward steadily. The paper reports that at 20 oracle-positive hits the gate needs 45 queries versus 56.6 for random ordering, and at 35 hits it needs 84 versus 95.9.
+Review: Correct fewer queries for teacher-aware throughout, including middle targets. Additional reported values agree with source-context quotations and plotted positions.
+Source reading: Random needs more queries than teacher-aware at common targets; both increase. The gap varies and the green curve has jumps around middle targets, not a fixed saving.
+
+VIS-028: unanswered | In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?
+Delivered: [No answer]
+Review: No user-visible sentences. Both drafts correctly describe rising, flattening fitted trends and dev above test; Figure 6 appears in an observation-supported sentence and the numeric checker withholds the whole answer.
+Source reading: Both fitted trends rise with diminishing gains as model size grows. Dev fit is higher than test fit. Individual small-model points need not all preserve that ordering.
+
+VIS-029: partial | In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?
+Delivered: On AndroidWorld, success rate generally rises with more mid-training data, dips slightly before the final setting, and peaks at the largest budget of 300k. On WebArena, success rate peaks at the middle setting of 200k, then falls at 250k and remains below that peak at 300k, while progress rate increases monotonically and is highest at 300k. At the largest tested budget of 300k, AndroidWorld success is at its maximum while WebArena success is below its mid-range peak, so the two benchmarks diverge at the final setting.
+Review: Correct final-budget divergence and nonmonotonic behavior. But WebArena success peaks at 150k, not the claimed 200k; 200k is an axis tick without a plotted observation.
+Source reading: AndroidWorld rises to 150k, dips at 250k, and reaches its maximum at 300k. WebArena success peaks at 150k, falls then recovers slightly, remaining below its peak at 300k. Do not confuse increasing WebArena progress with success.
+
+VIS-031: unanswered | In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?
+Delivered: [No answer]
+Review: No user-visible sentences. Draft wrongly claims a monotonic rise in every main site category; intermediate dips and the Map final drop contradict that. Rejection is justified even though some reviewer explanations and the old reference are themselves inaccurate.
+Source reading: Aggregate All rises throughout. Category patterns vary: Shopping and Gitlab have intermediate dips, Map ends below its History peak, Reddit dips at History then reaches its highest at final planning, Multisite ends below Vanilla.
+Reference caveat: Material reference errors: it calls final AgentOccam highest on Map, and says final Reddit is below observation optimization; the chart shows Map final below History and Reddit final highest.
+
+VIS-032: complete | In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?
+Delivered: Performance rises monotonically as the maximum inference-step limit increases from 10 through 50, 100 and 300. The rate of improvement does not stay constant: the steepest rise is between 10 and 50, with the 50–100 and 100–300 segments progressively flatter, so gains decay at larger step limits. The paper's Figure 9 caption likewise states that higher limits yield further improvements though the benefits gradually decay.
+Review: Correct increasing performance and progressively shallower slopes across the full requested range; no endpoint numbers required.
+Source reading: Performance rises from about 35.8 at 10 to about 45.3 at 300. Slope diminishes strongly across 10-50, 50-100, and 100-300.
+
