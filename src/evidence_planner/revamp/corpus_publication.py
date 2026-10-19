@@ -1,5 +1,6 @@
 """Atomic publication of the expanded corpus, preserving the entire pilot graph."""
 
+import fcntl
 import hashlib
 import json
 import tempfile
@@ -103,6 +104,13 @@ def source_bindings(records):
 
 
 def source_attributes(records):
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / "attribute-stage.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        return _source_attributes(records)
+
+
+def _source_attributes(records):
     groups = defaultdict(list)
     for record in records:
         groups[record["paper_id"]].append(record)
