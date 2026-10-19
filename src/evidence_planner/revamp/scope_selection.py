@@ -27,14 +27,21 @@ def reporting_papers(question, papers):
     found = []
     for pid, paper in papers.items():
         name = normalized(paper["short_name"])
+        # Short method names can also be ordinary words (Step, Act, ...).
+        # Case-folded unit text must not restrict the entire reporting catalog.
+        if len(name.split()) == 1 and len(name) <= 5:
+            mentions = re.findall(r"\b" + re.escape(paper["short_name"]) + r"\b", question, re.I)
+            if not any(m == paper["short_name"] or m.isupper() for m in mentions):
+                continue
         token = r"\b" + re.escape(name) + r"\b"
         # A benchmark name alone is not a reporting-paper restriction. Require
         # a possessive, an explicit in/within reference, or a reporting verb.
         if (
-            re.search(r"\b(?:in|within)\s+(?:the\s+)?" + token, text)
+            re.search(r"\b(?:in|within)\s+(?:the\s+)?" + token + r"\s+(?:s|paper|study)\b", text)
+            or re.search(r"\b(?:in|within)\s+(?:the\s+)?" + re.escape(paper["short_name"]) + r"\s*[,;:]", question, re.I)
             or re.search(r"\b(?:how|why)\s+(?:does|did|is|was)\s+(?:the\s+)?" + token, text)
             or re.search(token + r"\s+s\b", text)
-            or re.search(token + r"[^?]{0,64}\breport(?:s|ed)?\b", text)
+            or re.search(token + r"\s+(?:(?:paper|study|authors|agent|method)\s+)?report(?:s|ed)?\b", text)
         ):
             found.append(pid)
     return found
@@ -82,4 +89,16 @@ def schema(base, regions, attribute_ids):
     other = deepcopy(base)
     other["properties"]["kind"]["enum"] = ["semantic", "hybrid"]
     other["properties"]["answer_contract"]["enum"] = ["explanation", "qualitative_comparison"]
-    return {"anyOf": [numerical, other], **({"$defs": definitions} if definitions else {})}
+    # A within-paper SUM/mean is not a cross-paper combine. Make that
+    # distinction valid by construction instead of repairing contradictory JSON.
+    choices = []
+    for branch in (numerical, other):
+        single = deepcopy(branch)
+        single["properties"]["multi_requests"]["maxItems"] = 0
+        single["properties"]["combine"]["enum"] = ["separate"]
+        choices.append(single)
+        if branch["properties"]["multi_requests"].get("maxItems", 6) >= 2:
+            multiple = deepcopy(branch)
+            multiple["properties"]["multi_requests"]["minItems"] = 2
+            choices.append(multiple)
+    return {"anyOf": choices, **({"$defs": definitions} if definitions else {})}

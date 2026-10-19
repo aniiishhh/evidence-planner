@@ -102,6 +102,21 @@ def test_only_verified_matching_continuations_expand():
         expand_population(q, wire)
 
 
+def test_generated_family_schema_cannot_include_a_row_subset(api):
+    from evidence_planner.revamp.grounded_query import program_schema
+
+    wire = api.native.wire(["region:z"])
+    schema = program_schema(wire, api.native)
+    families = [b for b in schema["$defs"]["Step"]["anyOf"]
+                if b["properties"]["population"]["enum"] == ["source_family"]]
+    assert families
+    for branch in families:
+        assert not set(branch["properties"]["operation"]["enum"]) & {
+            "compare_rows", "difference", "relative_change", "ratio", "percentage_point_change"}
+        assert all(s["properties"]["rows"]["maxItems"] == 0
+                   for s in branch["properties"]["selections"]["items"]["anyOf"])
+
+
 def test_separate_results_preserve_reporting_papers_without_adding_benchmark():
     papers = {p: {"short_name": p} for p in ("Alpha", "Beta", "Arena")}
     assert multi_paper_hints("Give separate results: Alpha's cost and Beta's improvement on Arena.",
