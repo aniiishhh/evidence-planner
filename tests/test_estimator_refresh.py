@@ -31,6 +31,9 @@ def test_refresh_split_groups_entire_papers():
 
 
 def test_portable_forest_matches_training_library():
+    import pytest
+
+    pytest.importorskip('sklearn')
     from sklearn.ensemble import ExtraTreesRegressor
 
     rng = np.random.default_rng(510)

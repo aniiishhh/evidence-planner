@@ -362,14 +362,10 @@ def activate():
         if held['after']['median_q_error'] >= held['before']['median_q_error']:
             raise ValueError('Held-out prediction quality did not improve; do not activate')
         path = native_costs.path(api)
-        if path.exists():
+        if path.exists() and read(path) != model:
             raise ValueError('Refuse to overwrite an existing model')
-        atomic_json(path, model)
-        loaded = native_costs.load(api)
-        if loaded != model:
-            raise ValueError('Activation did not load the fitted model')
         # Read-only runtime confirmation and planning overhead over every held-out case.
-        api.cost_model = loaded
+        api.cost_model = model
         rows = [r for r in read(OUT/'samples.json')['rows'] if r['split']=='test' and not r['error']]
         times = []
         for row in rows:
@@ -377,11 +373,25 @@ def activate():
             plans = [p for p in api.plans(typed(row)) if p['eligible']]
             choice = min(plans, key=lambda p: (p['estimated_cost_units'], p['id']))
             elapsed = (perf_counter()-start)*1000
-            expected = assess([row], loaded)[0]
+            expected = assess([row], model)[0]
             if choice['id'] != expected['selected']:
                 raise ValueError('Runtime selection differs from study model')
             times.append({'id': row['id'], 'planning_ms': elapsed, 'selected': choice['id']})
-        atomic_json(OUT/'activation.json', {'model_path': str(path), 'identity': loaded['identity'],
+        atomic_json(path, model)
+        if native_costs.load(api) != model:
+            raise ValueError('Activation did not load the fitted model')
+        demonstration = read(OUT/'demonstration.json')
+        for case in demonstration['cases']:
+            if 'selections' in case['query']:
+                q = Step.model_validate(case['query'])
+                group = api.native.columns[api.native.aliases[q.selections[0].column]]
+                name = api.papers[group['paper_id']]['short_name']
+                operation = {'max': 'maximum', 'mean': 'unweighted mean', 'count': 'number of reported values'}.get(q.operation, q.operation)
+                case['question'] = f"In {name}, what is the {operation} for {group['header']} across the reported configurations?"
+                case['source_context'] = {'caption': group['caption'], 'header': group['header'], 'section': group['section']}
+        demonstration['qualification'] = 'Physical demonstration uses precompiled source-scoped operations. Display questions are descriptive; end-to-end NL compilation is covered by the saved original QA, not rerun for these probes.'
+        atomic_json(OUT/'demonstration.json', demonstration)
+        atomic_json(OUT/'activation.json', {'model_path': str(path), 'identity': model['identity'],
             'heldout_runtime_choices_checked': len(times), 'median_planning_ms': median(t['planning_ms'] for t in times),
             'p95_planning_ms': float(np.percentile([t['planning_ms'] for t in times],95)), 'cases': times})
         print(json.dumps({'activated': str(path), 'runtime_checks': len(times)}), flush=True)

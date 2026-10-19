@@ -179,6 +179,7 @@ def summarize(qs, manifest):
                 'median_seconds': median(r[variant+'_seconds'] for r in selected),
                 'p95_seconds': float(np.percentile([r[variant+'_seconds'] for r in selected],95)),
                 'reported_answering_cost_usd': sum(c.get('usage', {}).get('cost', 0) or 0 for c in calls),
+                'calls_without_reported_cost': sum(c.get('usage', {}).get('cost') is None for c in calls),
                 'answering_calls': len(calls)}
     categories = defaultdict(dict)
     for kind in sorted({r['kind'] for r in rows}):
