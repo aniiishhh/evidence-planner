@@ -367,7 +367,7 @@ def test_scope_shortlist_has_one_expansion_and_does_not_certify_global_aggregate
 
     class Index:
         regions = {"region:z": {"paper": "paper"}}
-        def retrieve(self, question, hinted, *, round_number):
+        def retrieve(self, question, hinted, *, round_number, coverage_papers=(), previous_regions=()):
             return {"papers": api.native.papers, "source_regions": {"region:z": {"paper": "paper"}},
                     "source_attributes": []}, {"candidate_catalog_complete": False, "round": round_number + 1}
 
@@ -395,6 +395,18 @@ def test_scope_shortlist_has_one_expansion_and_does_not_certify_global_aggregate
 
     with pytest.raises(ValueError, match="cannot establish"):
         compile_question("Maximum across the whole database", api.native, provider_factory=Exhaustive)
+
+    class Discovery(Provider):
+        def chat(self, *args, **kwargs):
+            self.calls += 1
+            scope = {"kind": "semantic", "paper_ids": [], "regions": [], "labels": ["passage"],
+                     "purpose": "explanation", "search_more": True}
+            return {"response": {"choices": [{"message": {"content": json.dumps(scope)}}]}}
+
+    _, _, info = compile_question("Find relevant studies", api.native, provider_factory=Discovery)
+    assert len(info["catalog_retrieval"]) == 2
+    assert info["catalog_retrieval"][-1]["scope_search_limited"]
+    assert info["catalog_retrieval"][-1]["semantic_coverage"] == "retrieved_subset"
 
 
 def test_typed_intent_signature_preserves_population_and_operand_order(api):
@@ -670,3 +682,211 @@ def test_ordered_max_does_not_hide_a_conflict_in_another_source_row(api):
     for route in ['N_SCAN', 'N_POST', 'N_ORDER']:
         with pytest.raises(ValueError, match='Ranking cannot mix source units'):
             native_ops.execute(api, step(operation='max', limit=1), route)
+
+
+def add_operand_attribute(api):
+    from evidence_planner.revamp.attribute_access import load
+    records = [
+        {'id': 'attribute:t', 'kind': 'attribute', 'paper_id': 'paper', 'parent_ids': [],
+         'data': {'name': 'treatment property', 'declaration_ids': ['declaration:t']}},
+        {'id': 'declaration:t', 'kind': 'attribute_declaration', 'paper_id': 'paper', 'parent_ids': [],
+         'data': {'quote': 'machine 1 has the treatment property.'}},
+        {'id': 'membership:t', 'kind': 'attribute_membership', 'paper_id': 'paper',
+         'parent_ids': ['attribute:t', 'row:z:1'],
+         'data': {'attribute_id': 'attribute:t', 'row_id': 'row:z:1', 'state': True,
+                  'declaration_ids': ['declaration:t']}},
+    ]
+    api.store.entries.update({r['id']: r for r in records})
+    load(api.native, api.store)
+    from evidence_planner.revamp.grounded_query import AttributeFilter
+    return AttributeFilter(attribute_id='attribute:t', state='present')
+
+
+def test_operand_filter_preserves_baseline_and_all_three_routes_agree(api):
+    predicate = add_operand_attribute(api)
+    q = step(operation='difference', selections=[
+        Selection(column='c0', rows=['r1'], attribute_filters=[predicate]),
+        Selection(column='c0', rows=['r0']),
+    ])
+    validate_program(Program(steps=[q], unresolved=[]), api.native, ['region:z'], 'Compare the latency change')
+    results = [native_ops.execute(api, q, route) for route in ['N_SCAN', 'N_POST', 'N_ORDER']]
+    assert all(r['signature'] == results[0]['signature'] for r in results)
+    assert results[0]['analytical']['groups'][0]['value'] == '7.5'
+    assert results[0]['attribute_coverage']['candidate_configurations'] == 1
+    assert results[0]['work']['attribute_membership_probes'] == 1
+    assert [m['row'] for m in results[0]['measurements']] == ['machine 1', 'machine 0']
+
+
+def test_global_operand_filters_still_require_baseline_support(api):
+    predicate = add_operand_attribute(api)
+    q = step(operation='difference', attribute_filters=[predicate], selections=[
+        Selection(column='c0', rows=['r1']), Selection(column='c0', rows=['r0'])])
+    with pytest.raises(ValueError, match='operand lacks'):
+        validate_program(Program(steps=[q], unresolved=[]), api.native, ['region:z'], 'Compare latencies')
+    for route in ['N_SCAN', 'N_POST', 'N_ORDER']:
+        with pytest.raises(ValueError, match='exactly one stored value'):
+            native_ops.execute(api, q, route)
+    q.selections[1].attribute_filters = [predicate.model_copy(update={'state': 'absent'})]
+    with pytest.raises(ValueError, match='Conflicting capability'):
+        validate_program(Program(steps=[q], unresolved=[]), api.native, ['region:z'], 'Compare latencies')
+    q.attribute_filters = []
+    api.native.attributes[predicate.attribute_id]['paper_id'] = 'another-paper'
+    with pytest.raises(ValueError, match='same reporting paper'):
+        validate_program(Program(steps=[q], unresolved=[]), api.native, ['region:z'], 'Compare latencies')
+
+
+def test_intent_equivalence_keeps_effective_predicates_attached_to_operands(api):
+    from evidence_planner.revamp.grounded_query import intent_signature
+    predicate = add_operand_attribute(api)
+    def sig(q):
+        return intent_signature(Program(steps=[q], unresolved=[]), api.native)
+    local = step(selections=[Selection(column='c0', rows=['r1'], attribute_filters=[predicate])])
+    global_filter = step(selections=[Selection(column='c0', rows=['r1'])], attribute_filters=[predicate])
+    assert sig(local) == sig(global_filter)
+    unfiltered = local.model_copy(deep=True)
+    unfiltered.selections[0].attribute_filters = []
+    assert sig(local) != sig(unfiltered)
+    paired = step(operation='difference', selections=[local.selections[0], Selection(column='c0', rows=['r0'])])
+    swapped_filter = paired.model_copy(deep=True)
+    swapped_filter.selections[0].attribute_filters = []
+    swapped_filter.selections[1].attribute_filters = [predicate]
+    assert sig(paired) != sig(swapped_filter)
+
+
+def test_configuration_projection_ignores_only_irrelevant_carrier_column(api):
+    from evidence_planner.revamp.grounded_query import intent_signature
+    original = api.native.columns[api.native.aliases['c0']]
+    api.native.columns['other-column'] = dict(original, id='other-column', header='Other metric')
+    api.native.aliases['c9'] = 'other-column'
+    def sig(**changes):
+        q = step(operation='distinct', distinct_field='field:engine', count_mode='all', **changes)
+        return intent_signature(Program(steps=[q], unresolved=[]), api.native)
+    other = [Selection(column='c9', rows=[])]
+    assert sig() == sig(selections=other)
+    assert sig() == intent_signature(Program(steps=[step(operation='count_distinct',
+        distinct_field='field:engine', count_mode='all')], unresolved=[]), api.native)
+    assert sig() != sig(selections=[Selection(column='c9', rows=['r0'])])
+    assert sig(lower='5') != sig(lower='5', selections=other)
+    api.native.columns['other-column']['block'] += 1
+    assert sig() != sig(selections=other)
+
+
+def test_compaction_preserves_all_source_constraints_in_generated_schema(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import program_schema
+    from evidence_planner.revamp.schema_compaction import compact_schema
+    original = program_schema(api.native.wire(['region:z']), api.native)
+    saved = deepcopy(original)
+    compact = compact_schema(original)
+    assert original == saved
+    assert len(json.dumps(compact)) < len(json.dumps(original))
+
+    def expanded(node, root):
+        if isinstance(node, list):
+            return [expanded(v, root) for v in node]
+        if not isinstance(node, dict):
+            return node
+        if set(node) == {'$ref'}:
+            return expanded(root['$defs'][node['$ref'].removeprefix('#/$defs/')], root)
+        return {k: expanded(v, root) for k, v in node.items() if k != '$defs'}
+    # Equality after reference expansion proves all enums, row/column branches,
+    # required fields and bounds are identical, including rejected combinations.
+    assert expanded(compact, compact) == expanded(original, original)
+
+
+def test_cost_features_probe_only_the_filtered_operand_and_its_proof(api):
+    from evidence_planner.revamp.cost_features import attach, numerical_bytes
+    from evidence_planner.revamp.native_costs import work
+    predicate = add_operand_attribute(api)
+    records = [
+        {'id': 'declaration:b', 'kind': 'attribute_declaration', 'paper_id': 'paper',
+         'data': {'quote': 'An unrelated baseline property declaration.'}},
+        {'id': 'membership:b', 'kind': 'attribute_membership', 'parent_ids': ['attribute:t', 'row:z:0'],
+         'data': {'attribute_id': 'attribute:t', 'row_id': 'row:z:0', 'state': False,
+                  'declaration_ids': ['declaration:b']}},
+    ]
+    api.store.entries.update({r['id']: r for r in records})
+    from evidence_planner.revamp.attribute_access import load
+    load(api.native, api.store)
+    attach(api.native, api.store)
+    q = step(operation='difference', selections=[
+        Selection(column='c0', rows=['r1'], attribute_filters=[predicate]),
+        Selection(column='c0', rows=['r0']),
+    ])
+    assert work(api, q, 'N_POST')['attribute_probes'] == 1
+    assert numerical_bytes(api, q, 'N_POST')[2] == 1
+    assert work(api, q, 'N_SCAN')['attribute_build_rows'] == 2
+
+
+def test_full_source_contract_rejects_narrowing_and_score_missingness(api):
+    from evidence_planner.revamp.grounded_query import SourceRequest, validate_source_request
+    contract = SourceRequest(paper_id='paper', question='Distinct engines', original_excerpt='Distinct engines',
+                             kind='numerical', population='full_source')
+    query = step(operation='distinct', distinct_field='field:engine', count_mode='all')
+    validate_source_request(Program(steps=[query], unresolved=[]), api.native, contract)
+    for narrowed in [query.model_copy(update={'selections': [Selection(column='c0', rows=['r0'])]}),
+                     query.model_copy(update={'count_mode': 'numeric'})]:
+        with pytest.raises(ValueError):
+            validate_source_request(Program(steps=[narrowed], unresolved=[]), api.native, contract)
+
+
+def test_source_contract_cannot_silently_become_semantic(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import SourceRequest, compile_question
+    class Provider:
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, *args, **kwargs):
+            reply = dict(kind='semantic', paper_ids=['paper'], regions=[], labels=['passage'], purpose='explanation')
+            return {'response': {'choices': [{'message': {'content': json.dumps(reply)}}]}}
+    request = SourceRequest(paper_id='paper', question='Exact energy?', original_excerpt='Exact energy?', kind='numerical')
+    with pytest.raises(ValueError, match='contextual prose cannot replace'):
+        compile_question('Exact energy?', api.native, provider_factory=Provider, source_request=request)
+
+
+def test_union_population_is_rejected_before_execution(api):
+    other = deepcopy(api.native.columns[api.native.aliases['c0']])
+    other.update(id='other', header='Other metric (ms)', rows={})
+    api.native.columns['other'] = other
+    api.native.aliases['c1'] = 'other'
+    query = step(operation='sum', selections=[Selection(column='c0', rows=[]), Selection(column='c1', rows=[])])
+    with pytest.raises(ValueError, match='matching source headers'):
+        validate_program(Program(steps=[query], unresolved=[]), api.native, ['region:z'], 'Total cost')
+
+
+def test_unqualified_property_request_does_not_inherit_reporting_method_filter(api):
+    from evidence_planner.revamp.grounded_query import SourceRequest, validate_source_request
+
+    request = SourceRequest(paper_id='paper', question='Distinct engines', kind='numerical',
+                            original_excerpt='Distinct engines in the source comparison', population='specified')
+    narrowed = step(operation='distinct', distinct_field='field:engine', count_mode='all',
+                    selections=[Selection(column='c0', rows=['r0'])])
+    with pytest.raises(ValueError, match='narrowed'):
+        validate_source_request(Program(steps=[narrowed], unresolved=[]), api.native, request)
+    explicit = request.model_copy(update={'original_excerpt': 'Distinct engines only for machine 0'})
+    validate_source_request(Program(steps=[narrowed], unresolved=[]), api.native, explicit)
+
+
+def test_multisource_focus_must_copy_literal_user_text(api):
+    import json
+
+    from evidence_planner.revamp.grounded_query import compile_question
+
+    api.native.papers['other'] = {'short_name': 'Other source'}
+    regions = {'region:z': {'paper': 'paper'}, 'region:other': {'paper': 'other'}}
+    api.native.scope_catalog_index = SimpleNamespace(regions=regions, retrieve=lambda *a, **kw: (
+        {'papers': api.native.papers, 'source_regions': deepcopy(regions), 'source_attributes': []},
+        {'candidate_catalog_complete': True}))
+    question = 'Compare latency in both sources.'
+    class Provider:
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, *args, **kwargs):
+            reply = dict(kind='semantic', paper_ids=['paper', 'other'], regions=[], labels=['passage'],
+                         purpose='explanation', multi_requests=[dict(paper_id=pid, question='proxy energy',
+                         original_excerpt=question, focus_excerpts=['proxy energy']) for pid in ['paper', 'other']])
+            return {'response': {'choices': [{'message': {'content': json.dumps(reply)}}]}}
+    with pytest.raises(ValueError, match='literal pieces'):
+        compile_question(question, api.native, provider_factory=Provider)

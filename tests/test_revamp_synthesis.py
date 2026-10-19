@@ -117,3 +117,24 @@ def test_condition_context_stays_in_citations_without_flooding_numeric_answer():
     assert len(answer["sentences"]) == 1
     assert "Variant" in answer["sentences"][0]["text"]
     assert answer["sources"]["S1"]["text"] == "A source definition."
+
+
+def test_signed_change_names_operands_and_unmatched_source_keys_are_visible():
+    from evidence_planner.revamp.synthesis import render_numerical
+
+    measurements = [
+        {'id': 't', 'row': 'Treatment', 'column': 'ASR', 'value': '2.4', 'unit': 'percent', 'source': {}},
+        {'id': 'b', 'row': 'Baseline', 'column': 'ASR', 'value': '93.3', 'unit': 'percent', 'source': {}},
+    ]
+    result = {'evidence': [], 'measurements': measurements, 'analytical': {
+        'operation': 'percentage_point_change', 'scope': 'Change', 'groups': [
+            {'keys': [], 'value': '-90.9', 'unit': 'percentage_points', 'member_ids': ['t', 'b'],
+             'contributing_count': 2, 'rounded': False}]},
+        'source_list_coverage': [{'unmatched_keys': ['task-x']}]}
+    answer = render_numerical(result)
+    text = answer['sentences'][0]['text']
+    assert '-90.9' in text
+    assert 'Target: Treatment (2.4 percent)' in text
+    assert 'baseline: Baseline (93.3 percent)' in text
+    assert 'task-x' in answer['limitations'][0]
+    assert 'No aliases were inferred' in answer['limitations'][0]

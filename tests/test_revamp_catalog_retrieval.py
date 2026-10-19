@@ -24,7 +24,7 @@ def test_hundred_paper_catalog_stays_bounded_and_finds_a_late_document():
     assert not info["candidate_catalog_complete"]
     bigger, info2 = index.retrieve("What latency is reported for zephyr calibration?", round_number=1)
     assert set(payload["source_regions"]) <= bigger["source_regions"].keys()
-    assert info2["offered_regions"] == 24
+    assert info2["offered_regions"] > 24
     assert size(bigger) <= MAX_PAYLOAD_BYTES
 
 
@@ -47,3 +47,59 @@ def test_metadata_payload_has_a_hard_byte_budget_even_for_large_headers():
     payload, info = index.retrieve("What latency is reported?")
     assert size(payload) <= MAX_PAYLOAD_BYTES
     assert info["offered_regions"] <= 12
+
+
+def test_expansion_covers_more_than_twenty_four_regions_of_a_required_paper():
+    index = make_index()
+    for i in range(40):
+        index.regions[f"extra:{i}"] = {"paper": "p99", "caption": "More experiment metadata", "headers": []}
+    index = CatalogIndex(SimpleNamespace(papers=index.papers, columns={}, attributes={}, attribute_states={}), index.regions)
+    initial, _ = index.retrieve("experiment", hinted=["p99"])
+    expanded, info = index.retrieve("experiment", hinted=["p99"], round_number=1,
+                                    coverage_papers=["p99"], previous_regions=initial["source_regions"])
+    assert info["candidate_catalog_complete"] and info["offered_regions"] == 44
+    assert set(initial["source_regions"]) <= expanded["source_regions"].keys()
+    assert set(expanded["papers"]) == {"p99"}
+
+
+def test_semantic_fallback_finds_a_paraphrase_and_is_cached_and_scope_safe():
+    index = make_index()
+    calls = []
+    def semantic(question, papers):
+        calls.append(papers)
+        return {"regions": ["invented", "region:98:1", "region:99:3"],
+                "papers": ["p98", "p99"], "info": {"status": "ok", "elapsed_ms": 5}}
+    index.semantic_resolver = semantic
+    first, info = index.retrieve("unmatched_paraphrase", hinted=["p99"])
+    expanded, second = index.retrieve("unmatched_paraphrase", hinted=["p99"], round_number=1,
+                                      previous_regions=first["source_regions"])
+    assert list(first["source_regions"])[0] == "region:99:3"
+    assert set(expanded["papers"]) == {"p99"} and "invented" not in expanded["source_regions"]
+    assert calls == [["p99"]] and info["semantic_fallback"]["status"] == "ok"
+    assert second["semantic_fallback"]["cached"] and second["semantic_fallback"]["elapsed_ms"] == 0
+
+
+def test_strong_lexical_hit_needs_no_semantic_request():
+    index = make_index()
+    index.semantic_resolver = lambda *args: (_ for _ in ()).throw(AssertionError("Unneeded semantic call"))
+    payload, info = index.retrieve("zephyr calibration")
+    assert "region:99:3" in payload["source_regions"]
+    assert info["semantic_fallback"]["status"] == "not_needed"
+
+
+def test_byte_budget_reports_incomplete_coverage_and_expansion_preserves_sources():
+    index = make_index()
+    initial, _ = index.retrieve("success latency")
+    expanded, info = index.retrieve("success latency", round_number=1,
+                                    previous_regions=initial["source_regions"])
+    assert not info["candidate_catalog_complete"] and info["omitted_regions"] > 0
+    assert set(initial["source_regions"]) <= expanded["source_regions"].keys()
+    assert size(expanded) <= MAX_PAYLOAD_BYTES
+
+
+def test_unavailable_semantic_service_keeps_lexical_results():
+    index = make_index()
+    index.semantic_resolver = lambda *args: {"regions": [], "papers": [],
+                                            "info": {"status": "lexical_fallback", "error_type": "ReadTimeout"}}
+    payload, info = index.retrieve("unmatchedword")
+    assert payload["source_regions"] and info["semantic_fallback"]["status"] == "lexical_fallback"

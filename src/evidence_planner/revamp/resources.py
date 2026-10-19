@@ -3,7 +3,7 @@
 import hashlib
 import json
 import threading
-from collections import Counter
+from collections import Counter, OrderedDict
 from decimal import Decimal
 from pathlib import Path
 from time import perf_counter
@@ -18,6 +18,7 @@ from evidence_planner.revamp.native_catalog import NativeCatalog, effective_unit
 from evidence_planner.revamp.native_index import NativeIndex
 from evidence_planner.revamp.publication import verify_generation
 from evidence_planner.revamp.semantic_review import reviewed_synthesis
+from evidence_planner.revamp.source_context import checked_span
 from evidence_planner.revamp.store import EvidenceStore
 from evidence_planner.vectors import VectorStore
 
@@ -63,6 +64,7 @@ class EvidenceResources:
         self.path = self.root / self.descriptor["path"]
         self.manifest = json.loads((self.path / "manifest.json").read_text())
         self.embedder, self.synthesizer = embedder, synthesizer
+        self.query_embeddings = OrderedDict()
         self.lock = threading.Lock()
         started = perf_counter()
         try:
@@ -80,6 +82,7 @@ class EvidenceResources:
                 }
             self.native = NativeCatalog(self.store, self.papers)
             self.native.context_resolver = self.compiler_context
+            self.native.catalog_resolver = self.catalog_candidates
             self.chart_fact_counts = Counter()
             for kind in ("chart_relation", "chart_relation_coverage"):
                 for oid in rd.posting("kind", kind):
@@ -105,6 +108,9 @@ class EvidenceResources:
                     sum(self.region_sizes.get(r, 0) for r in regions)
                 )
             self.join_priors = {k: sum(v) / len(v) for k, v in fanouts.items()}
+            from evidence_planner.revamp.cost_features import attach_retrieval
+
+            attach_retrieval(self, rd)
             self.startup = {
                 "catalog_ms": (perf_counter() - started) * 1000,
                 "catalog_work": dict(rd.work),
@@ -114,6 +120,78 @@ class EvidenceResources:
             self.close()
             raise
 
+    def question_embedding(self, question):
+        """Reuse one generation-compatible query vector across retrieval stages."""
+        if question in self.query_embeddings:
+            self.query_embeddings.move_to_end(question)
+            vector, info = self.query_embeddings[question]
+            return vector, {**info, "resident_reused": True}
+        vector, info = self.embedder(question, self.manifest["embedding_contract"], self.anchor)
+        self.query_embeddings[question] = vector, info
+        if len(self.query_embeddings) > 32:
+            self.query_embeddings.popitem(last=False)
+        return vector, {**info, "resident_reused": False}
+
+    def catalog_candidates(self, question, paper_ids):
+        """Use existing exact evidence vectors to nominate metadata sources."""
+        from evidence_planner.revamp.logical import RetrievalQuery
+
+        started = perf_counter()
+        try:
+            vector, embedding = self.question_embedding(question)
+            query = RetrievalQuery(question=question, kind="semantic", paper_ids=tuple(paper_ids),
+                                   limit=32, retrieval_purpose="explanation")
+            plans = self.plans(query)
+            plan = min((p for p in plans if p["eligible"]), key=lambda p: (p["estimated_cost_units"], p["id"]))
+            result = self.execute(query, plan["id"], vector)
+            sources = [e["source"] for e in result["evidence"] if e.get("source")]
+            return {"regions": list(dict.fromkeys(s["region_id"] for s in sources if s.get("region_id"))),
+                    "papers": list(dict.fromkeys(s["paper_id"] for s in sources)),
+                    "info": {"status": "ok", "method": "existing_exact_evidence_vectors", "selected": plan["id"],
+                             "plans": plans, "embedding": embedding, "work": result["work"],
+                             "vector_work": result["vector_work"], "elapsed_ms": (perf_counter()-started)*1000}}
+        except (ValueError, RuntimeError, httpx.HTTPError) as error:
+            return {"regions": [], "papers": [],
+                    "info": {"status": "lexical_fallback", "error_type": type(error).__name__,
+                             "elapsed_ms": (perf_counter()-started)*1000}}
+
+    def explanatory_context(self, question, query, result, *, focused_query=""):
+        """Fuse literal lexical spans and retrieved prose within reporting papers."""
+        from evidence_planner.revamp.retrieval_stages import lexical_candidates
+
+        started = perf_counter()
+        papers = query.paper_ids or tuple(sorted({self.native.regions[r]["paper_id"] for r in query.region_ids}))
+        if query.kind != "semantic" or query.retrieval_purpose != "explanation" or "passage" not in query.labels or not papers:
+            return {"status": "not_required", "elapsed_ms": 0}
+        captions = [self.native.regions[r]["data"].get("original_caption", "") for r in query.region_ids]
+        index = self.native.source_context
+        lexical = lexical_candidates(index, question, papers, captions, focused_query=focused_query)
+        rd, passages = Reads(self.store), []
+        vector_ids = []
+        for evidence in result["evidence"]:
+            if evidence.get("kind") == "passage":
+                rep = self.vectors.record(evidence["id"])
+                record = rd.get(rep["parent_id"])
+                if record["paper_id"] in papers:
+                    passages.append(record["data"])
+                    vector_ids.append(evidence["id"])
+        selected = index.merge_passages(lexical, passages, limit=12, max_chars=12000)
+        if selected:
+            materialized = []
+            for span in selected:
+                record = rd.get(span["source_id"])
+                materialized.append({"id": span["id"], "kind": "passage_context",
+                    "text": checked_span(record, span), "source": self.source(record, rd),
+                    "source_record_id": record["id"], "char_span": span["char_span"],
+                    "qualification": "Literal retrieved context; not a verified configuration/property assertion."})
+            result["evidence"] = [e for e in result["evidence"] if e.get("id") not in vector_ids] + materialized
+        return {"status": "ok", "method": "lexical_vector_source_span_fusion", "paper_ids": list(papers),
+                "vector_record_ids": vector_ids, "source_span_ids": [s["id"] for s in selected],
+                "lexical_candidates": len(lexical), "selected_spans": len(selected),
+                "focused_query": focused_query,
+                "characters": sum(len(s["quote"]) for s in selected), "work": dict(rd.work),
+                "elapsed_ms": (perf_counter()-started)*1000}
+
     def compiler_context(self, question, paper_ids):
         """Plan exact passage retrieval for schema interpretation; charge it to resolution."""
         from evidence_planner.revamp.logical import RetrievalQuery
@@ -121,7 +199,7 @@ class EvidenceResources:
         started = perf_counter()
         lexical = self.native.source_context.search(question, paper_ids)
         try:
-            vector, embedding = self.embedder(question, self.manifest["embedding_contract"], self.anchor)
+            vector, embedding = self.question_embedding(question)
             query = RetrievalQuery(question=question, kind="semantic", paper_ids=tuple(paper_ids),
                                    labels=("passage",), limit=12)
             plans = self.plans(query)
@@ -233,17 +311,21 @@ class EvidenceResources:
         if dataset != "revamp":
             raise ValueError("Only the active source generation is served")
         with self.lock:
-            r = self.store.get(oid)
-            if r["kind"] != "region" or not r["anchor_ids"]:
-                raise ValueError("No source crop")
-            a = self.store.get(r["anchor_ids"][0])["data"]
-            path = (self.root / a["crop_path"]).resolve()
-            if not path.is_relative_to(self.root / "data/extracted") or path.suffix != ".png":
-                raise ValueError("Invalid source crop path")
-            raw = path.read_bytes()
-            if hashlib.sha256(raw).hexdigest() != a["crop_sha256"]:
-                raise ValueError("Source crop changed")
-            return raw
+            return self.source_crop(oid)
+
+    def source_crop(self, oid):
+        """Read a verified crop; caller owns the runtime lock during a request."""
+        r = self.store.get(oid)
+        if r["kind"] != "region" or not r["anchor_ids"]:
+            raise ValueError("No source crop")
+        a = self.store.get(r["anchor_ids"][0])["data"]
+        path = (self.root / a["crop_path"]).resolve()
+        if not path.is_relative_to(self.root / "data/extracted") or path.suffix != ".png":
+            raise ValueError("Invalid source crop path")
+        raw = path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != a["crop_sha256"]:
+            raise ValueError("Source crop changed")
+        return raw
 
     def embed(self, request):
         raise ValueError("Use /api/run; query vectors and execution are generation-bound")

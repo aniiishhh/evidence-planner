@@ -1,0 +1,367 @@
+{
+  "date": "2026-10-18",
+  "scope": "Finish checklist part 4 only",
+  "status": "bounded_multi_source_improved_with_one_partial_rephrasing_diagnostic",
+  "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "questions": "data/revamp/qa-cross-paper-v1/questions.json",
+  "implementation": [
+    "Existing scope call emits 2-6 source-bound requests; no extra general agent router or new query language.",
+    "Each source request compiles through the existing numerical/retrieval engine. Every physical operation is cost-planned and the six-operation budget is shared across sources.",
+    "One optional typed passage follow-up can recover context after a failed request, within the same budget. It cannot fabricate the failed numerical result. Nested decomposition is rejected.",
+    "Combined evidence preserves paper/operation provenance. Writer context is interleaved across source papers to prevent one paper crowding out another.",
+    "Cross-paper rank/sum/mean use exact code arithmetic only for direct values with matching literal benchmark/metric/unit/evaluation/population/protocol declarations and additional non-method conditions. Missing details, different conditions and already-aggregated witnesses are blocked.",
+    "Blocked numerical combinations are rendered deterministically; the answer model cannot override that decision. Separate numerical results expose compatibility information without performing a pooled operation.",
+    "Existing bounded DeepSeek chart reading is reused for multi-source figure questions; those chart combinations were not live-evaluated in this part.",
+    "Top-level and child planning/embedding/compilation timing, follow-up, combination overhead and source failures are recorded separately."
+  ],
+  "verification": {
+    "focused_tests_passed": 111,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "tests_log": "artifacts/revamp/finish-part4-v1/tests-final.log",
+    "core_questions": 5,
+    "core_complete": 2,
+    "core_partial": 2,
+    "core_withheld_answer": 1,
+    "additional_diagnostic_questions": 1,
+    "additional_diagnostic_partial": 1,
+    "physical_route_counts": {
+      "P05": 15,
+      "N_ORDER": 4,
+      "N_POST": 1
+    },
+    "eligible_alternatives_equal": true,
+    "positive_numerical_compatibility": "Explicit controlled fixtures verify exact cross-paper mean/sum/rank. No live real-paper pooled numerical comparison is claimed; required protocol/population declarations are missing in the tested sources.",
+    "qualification": "Development assessment against returned operations, stored evidence and known source values, not independent human gold or a >90% quality claim. Final compatibility inspection for separate results was added after the saved live checks and verified offline."
+  },
+  "checks": [
+    {
+      "id": "CROSS-01",
+      "role": "core",
+      "assessment": "complete",
+      "finding": "WALT and Agent-E are queried separately, with sourced descriptions of tool reuse versus hierarchical planner/browser work.",
+      "prediction": "artifacts/revamp/finish-part4-v1/final/CROSS-01.json",
+      "seconds": 9.39,
+      "operations": 4,
+      "reporting_papers": [
+        "2407.13032v1",
+        "2510.01524v1"
+      ],
+      "routes": [
+        "P05",
+        "P05",
+        "P05",
+        "P05"
+      ],
+      "answer_status": "grounded_candidate",
+      "followup_used": false
+    },
+    {
+      "id": "CROSS-02",
+      "role": "core",
+      "assessment": "complete",
+      "finding": "Unspecified-source discovery nominates WALT, SteP and Agent-E, executes six source-scoped retrieval operations, and explains their approaches.",
+      "prediction": "artifacts/revamp/finish-part4-v1/final/CROSS-02.json",
+      "seconds": 14.58,
+      "operations": 6,
+      "reporting_papers": [
+        "2310.03720v4",
+        "2407.13032v1",
+        "2510.01524v1"
+      ],
+      "routes": [
+        "P05",
+        "P05",
+        "P05",
+        "P05",
+        "P05",
+        "P05"
+      ],
+      "answer_status": "grounded_candidate",
+      "followup_used": false
+    },
+    {
+      "id": "CROSS-03",
+      "role": "core",
+      "assessment": "partial",
+      "finding": "General construction-stage cost request is confused with a per-query cost-component table; one numerical operation fails and one bounded passage follow-up runs. No total is invented. ShowUI sizes appear in text, but the requested numerical execution is incomplete.",
+      "prediction": "artifacts/revamp/finish-part4-v1/final/CROSS-03.json",
+      "seconds": 10.89,
+      "operations": 2,
+      "reporting_papers": [
+        "2411.17465v1",
+        "2602.14296v1"
+      ],
+      "routes": [
+        "P05",
+        "P05"
+      ],
+      "answer_status": "partial_evidence",
+      "followup_used": true
+    },
+    {
+      "id": "CROSS-04",
+      "role": "core",
+      "assessment": "partial",
+      "finding": "Numerical source values are retrieved across WebArena and AgentOccam and no equivalent-evaluation ranking is claimed. The answer names only the 11.70% CoT/UA-hint baseline rather than explaining both GPT-4 baseline variants; the 14.41% variant is also present in retrieved results.",
+      "prediction": "artifacts/revamp/finish-part4-v1/final/CROSS-04.json",
+      "seconds": 25.3,
+      "operations": 3,
+      "reporting_papers": [
+        "2307.13854v4",
+        "2410.13825v2"
+      ],
+      "routes": [
+        "N_ORDER",
+        "N_ORDER",
+        "N_ORDER"
+      ],
+      "answer_status": "grounded_candidate",
+      "followup_used": false
+    },
+    {
+      "id": "CROSS-05",
+      "role": "core",
+      "assessment": "withheld_answer",
+      "finding": "Joules/task is not established by the retrieved evidence. One source operation fails, one passage follow-up runs, and generated wording fails source checks. No usable final answer; withholding is not counted as complete QA success.",
+      "prediction": "artifacts/revamp/finish-part4-v1/final/CROSS-05.json",
+      "seconds": 13.83,
+      "operations": 3,
+      "reporting_papers": [
+        "2407.13032v1",
+        "2510.01524v1"
+      ],
+      "routes": [
+        "P05",
+        "P05",
+        "P05"
+      ],
+      "answer_status": "rejected_unsupported_output",
+      "followup_used": false
+    },
+    {
+      "id": "CROSS-06",
+      "role": "additional_arithmetic_diagnostic",
+      "assessment": "partial",
+      "finding": "Clearer named-stage diagnostic computes the correct 447.37 USD sum using N_ORDER. ShowUI distinct runs through N_POST but selects an overly narrow configuration population and returns one size (2B) instead of the five comparison-wide sizes. Execution is exact for the chosen population; semantic selection is wrong.",
+      "prediction": "artifacts/revamp/finish-part4-v1/CROSS-06.json",
+      "seconds": 39.57,
+      "operations": 2,
+      "reporting_papers": [
+        "2411.17465v1",
+        "2602.14296v1"
+      ],
+      "routes": [
+        "N_ORDER",
+        "N_POST"
+      ],
+      "answer_status": "grounded_candidate",
+      "followup_used": false
+    }
+  ],
+  "preserved_development_failures": [
+    "Initial scope schema exposed nested $defs references; root definitions were repaired before successful source execution.",
+    "An initial reporting-name heuristic hid AgentOccam behind a benchmark/reporting-verb match; explicit multi-source comparisons now retain both named sources.",
+    "Earlier and later unsuccessful numerical/source-wording attempts remain saved. No QA-ID routing, source edits or question-specific numeric patches were used."
+  ],
+  "remaining": [
+    "Numerical subquestion interpretation can still select the wrong table or configuration population.",
+    "Cross-source synthesis can omit requested source variants; missing-evidence wording may be withheld by source checks.",
+    "Real-paper compatibility metadata is too sparse for a verified pooled ranking/aggregate demo. Controlled fixtures establish reducer mechanics, not real scientific comparability.",
+    "Bounded source nomination is not exhaustive corpus coverage. No full 26-question reevaluation or new ingestion/50K mock run was performed."
+  ],
+  "next": "Stop after part 4. Part 5 (estimator study) has not started. Carry these QA gaps into the final quality work; do not interpret backend tests as answer accuracy.",
+  "implementation_sha256": {
+    "src/evidence_planner/revamp/__init__.py": "90a6db61b84f6167ff7e99ed2610155415b4a6b6e17aeb511d38d88f27dfd579",
+    "src/evidence_planner/revamp/access.py": "fe2784068c11b655b3a71666bf88b08eaa5f665d7c0e42871bac3bb3352db98e",
+    "src/evidence_planner/revamp/analytical.py": "3b58d7da3c0de3dd8dbced699a4d3f1de7a95738113ec4e2b4d45ba31f54d148",
+    "src/evidence_planner/revamp/attribute_access.py": "af9b1ef445638bd03b8d8126ab7805a6f81513f3d612c995683b99059da1e8a6",
+    "src/evidence_planner/revamp/attribute_graph.py": "7ae6ddd82b016c3341b206a412918761f186a4548293885f56185afe63b145ee",
+    "src/evidence_planner/revamp/attributes.py": "8884abf5c13315deb75bf71c0bda68279e906b297cf194cda16de1ae062900b5",
+    "src/evidence_planner/revamp/bar_publication.py": "89c6f75895369305b3595d27d211ab639ee3f0a1b2403be4f8813e7e3bc3364d",
+    "src/evidence_planner/revamp/bar_relations.py": "3020d0ef53f301aa1f3a03f9bbeb1252d1d8de1039955f443ddc8f99a5c8bc56",
+    "src/evidence_planner/revamp/bounded_costs.py": "8e70f1e08f1128e8aaf1afb112361c7a12ac2e7a173148015e19a9db89f8e39b",
+    "src/evidence_planner/revamp/catalog_retrieval.py": "ab8ddfa028c3ec2311bec67f6075767a7da0916b492dffc10f07d3e52b5743e0",
+    "src/evidence_planner/revamp/chart_answering.py": "00ddfb892b4c368396e54aca9e872fc528a947c0f5e93a07a89590ab2b3d96e2",
+    "src/evidence_planner/revamp/composite_units.py": "535055363a15cea68f20bf6bdcbcfd1cc5f72af3bbc8acbed823c05f027dc8db",
+    "src/evidence_planner/revamp/contracts.py": "3a5623087acfab3b26569c9ce54f2c77cf6e478e4c58645e02a8a5bbeb950714",
+    "src/evidence_planner/revamp/cost_features.py": "7a1c20da038459fdfd551c0cfbf956af32e7f19cc89b246b70163427c520031c",
+    "src/evidence_planner/revamp/costs.py": "8f7981c13f901b2221af9c1e7c7080d47ff62da97d5ae8369a6acbaa63df4b13",
+    "src/evidence_planner/revamp/embeddings.py": "a25cfc9852460deecf40787f5a0dfaafe3de9b92daef23fc82df02d4796fafdf",
+    "src/evidence_planner/revamp/expanded_publication.py": "dd8cb5e7f728e8618bc00e7bbefdcd04b350c59fb4de0959c2d5f34b4382b495",
+    "src/evidence_planner/revamp/expansion.py": "0c3b4cf9e6971fe27baa1c4073749588cf3e094ac73b712e2361111882d9f08b",
+    "src/evidence_planner/revamp/fast_expansion.py": "508e2596e66d9401af396b7fe291ba059158ee84f03b7c5c27de2bf873890c37",
+    "src/evidence_planner/revamp/fast_provider.py": "4069d2121475645b86404f6d915eb752243e03195690e6df964ed6a0fa313522",
+    "src/evidence_planner/revamp/figure_extraction.py": "cadeb504b55d239a2308abfc98e8bd99a43e85e8a2f0a64b23f483a4ea49e394",
+    "src/evidence_planner/revamp/grid_source.py": "1cb224c6ea7ec221f35d1c2f5c878982ba3a0529b36704bc5b84e5f81c60adaa",
+    "src/evidence_planner/revamp/grid_tables.py": "1a94d81e3aac12ce63b7c7911d9f66f7f9865d22483c1a1af742f536679efb85",
+    "src/evidence_planner/revamp/grounded_query.py": "9ed086fde9b62f8756ad32c666679c2df886028cb434ab3f293cd649699181f8",
+    "src/evidence_planner/revamp/grounded_runtime.py": "eeef017e95a34274d8c8467cab3d8e98df39ab5879a0612f5fe2bca2af7e3fcd",
+    "src/evidence_planner/revamp/http.py": "13950b39d2cbbcb889b8741c0b65b4030dc285164b413a5c0908164ce107ee2f",
+    "src/evidence_planner/revamp/list_memberships.py": "4ffae2d499a62486c7bbf2fa63ec8ade602ae23a825bb1a5737effd8f5c14a03",
+    "src/evidence_planner/revamp/logical.py": "0aef2ecd90184adf3c5596242cc8ee5e25683253d0bba040ac3e7ac1c8ef02f8",
+    "src/evidence_planner/revamp/mock_attributes.py": "2f536586c893f740d591d3abbae2fba4ab3933d074ff09ed09a043ada5592e48",
+    "src/evidence_planner/revamp/mock_evidence.py": "f363a0c40be4529af78de8bc8b041fce0d40a75c9a244adac829e3ba5e7788e0",
+    "src/evidence_planner/revamp/multi_source.py": "ad949539cc7aedfb511d3a7e648c435e004d66e92ae9c4c84a6cca4e957bbb02",
+    "src/evidence_planner/revamp/native_catalog.py": "e80fe8d8e0b357699abc58536d489ce5b3cb83705981c03444a0615b3e2a16ce",
+    "src/evidence_planner/revamp/native_compare.py": "b4b6ec03f0677ee4b4de7fd37e533202095751d1b75b4a9224170745efd4c5f3",
+    "src/evidence_planner/revamp/native_costs.py": "9b55d09df46601c11bc7b5051fbfe7dfdaad769207b66db9fc9f09a6d0391c47",
+    "src/evidence_planner/revamp/native_index.py": "5c108a3bdeb1fcd4947746df2685a2c9c582438355c5d455b6e4d5a7eb1cdddf",
+    "src/evidence_planner/revamp/native_ops.py": "7d81a372ae95a1f9fbd2b2fd3bc09ecfb78d6736e5a94f8d1f07dd4cd54b1c19",
+    "src/evidence_planner/revamp/ordered_store.py": "a1b8e6b2c7b02cb4c36ab0dffbc18433247b84c419c9151f636b084fe3611f2e",
+    "src/evidence_planner/revamp/overlay_publication.py": "0dfd2f5d40f32d2aea50645bbb8e81daa51ddfe91b2b7c0050311d2a9f1b78c5",
+    "src/evidence_planner/revamp/publication.py": "c0d687c4e2c27484753176a6186d55378709274c607384ba9eb5446de22a8bc1",
+    "src/evidence_planner/revamp/query.py": "95e6d7a91433f895904285de7fbf26f04842195bc00f842a142bcd3a24f21b2d",
+    "src/evidence_planner/revamp/recovered_publication.py": "be6df545a8b95a63ef085d329211752430dc8bc31097d377f157a5936f0d7c89",
+    "src/evidence_planner/revamp/reliable_tables.py": "8d2e3853e5bf944be559283c035b8d407375f037d90425d1f717a9f2812779ba",
+    "src/evidence_planner/revamp/representations.py": "00ec6e40caf5868e745bac4f01e63f821ece7770d7a88e2d2380da314fff120d",
+    "src/evidence_planner/revamp/resources.py": "9b33bd6bd7a9b6042981d6a384cb791ef5323f6ddf58a23028f1616e5c228570",
+    "src/evidence_planner/revamp/retrieval_stages.py": "64dafc2f9a6b3da75b625c2a7a09544856a229d4dcfe43c87288c5ac326ddfe8",
+    "src/evidence_planner/revamp/row_predicates.py": "aef00fd8e8964070edab2e3d1548442389ce8f759c64c614b43f68216df1222a",
+    "src/evidence_planner/revamp/runtime.py": "71293a2b2c21bbef4de2c89d793f7a958e636017a535746a040687da4a63c852",
+    "src/evidence_planner/revamp/schema_compaction.py": "8362c94321e30166e98e8997563840688606949f126a03f6e61605e28f160c0b",
+    "src/evidence_planner/revamp/schema_provider.py": "9e692f6f61475fb5d8cfabb397f878a88bce4c738bd79f1326fef0c57e0c1c90",
+    "src/evidence_planner/revamp/scope_selection.py": "1ba51e1e6229e50a9b6b12dc85acd8956e9fb4a3e26b24cb871e87b812728c9c",
+    "src/evidence_planner/revamp/semantic_ops.py": "a76e152c7f56c9413f0a0a2d38a06acf519ab505e55637f30629ff8d42a7b411",
+    "src/evidence_planner/revamp/semantic_review.py": "7b7e9c1208f57a16eea34b85b1bb5c0fd76db0442362da543971bc922ae228e5",
+    "src/evidence_planner/revamp/source_adapter.py": "4abb1a94f3114778a90c21b47f2a8ae38ea73748e9e5d7e53f5b0d15b74c95c3",
+    "src/evidence_planner/revamp/source_context.py": "24d774426f37d9a02b59ea22fe734f7b0781dab6808f5c0b0b46434a9aa6aafb",
+    "src/evidence_planner/revamp/source_quantities.py": "54991fa7e33ca138ba66824e5de754fed38ba9a8562244233a7ce1deefd4c80f",
+    "src/evidence_planner/revamp/store.py": "5bf150f786c44aff48450c23ce0398b55e232821454acc2da8b00de478640287",
+    "src/evidence_planner/revamp/synthesis.py": "37142a38c23e7dfde775fa80acafff783f40d9be92dcf9da87bc883a572ca7f3",
+    "src/evidence_planner/revamp/table_extraction.py": "7ef22cb0c199d2e06f1fcca9c7dccfcce3f126c0c9d67acf3619724dd2a46570",
+    "src/evidence_planner/revamp/table_refresh.py": "c9f1a51dbeca1051b617a4720190359b606d0f8aecdc0f169e55e7f55c618d66",
+    "src/evidence_planner/revamp/unit_normalization.py": "c46a2a722c19dce97097230552d451838b04809e582a243db54c4909bced9765",
+    "src/evidence_planner/revamp/unit_publication.py": "6188a4283fc0100bfaed4c4c99cab0bdbb37380a15f89a3bbbade3610118e27f",
+    "src/evidence_planner/revamp/unit_semantics.py": "049372b6a459bb0bcf0b7afbde7941e381fbb019e8828f077e76ee436a8d9d10"
+  },
+  "improvement_check": {
+    "scope": "Part 4 follow-up only; stop before part 5",
+    "implementation": [
+      "Root decomposition preserves a literal parent excerpt plus source-focused literal fragments. The executable question joins those fragments, rather than trusting a rewritten subquestion.",
+      "Children are bounded to one reporting paper during catalog retrieval and execution. A numerical contract cannot silently become explanatory retrieval.",
+      "Short literal row previews stay within the existing metadata byte budget. Invalid metric/header/unit unions are rejected before execution so the existing bounded repair can respond.",
+      "Full source/property populations cannot silently acquire method filters or omit missing score rows. Unqualified distinct-property requests additionally reject narrowed source configurations; explicit conditional language retains normal compilation.",
+      "Each numerical child is rendered directly from executed computations/measurements, with source-prefixed unique citations. Computation results cannot crowd out lookup variants. Mixed requests keep numerical rendering separate from semantic prose.",
+      "Unavailable source answers use application-generated execution-status provenance, distinguish failure to establish a value from proof of universal absence, and do not substitute proxies or zero.",
+      "Separate numerical results expose missing evaluation compatibility in the answer; pooled operations retain the existing conservative guard. Failed physical operations count toward the shared ceiling."
+    ],
+    "development_attempts_retained": [
+      {
+        "path": "artifacts/revamp/finish-part4-v1/improved",
+        "finding": "An overly specific root operator contract duplicated the detailed compiler and caused disagreement; replaced with numerical versus semantic intent."
+      },
+      {
+        "path": "artifacts/revamp/finish-part4-v1/source-contract",
+        "finding": "Shared full-parent clauses still asked each paper about the other source; literal focused fragments resolved this. No earlier result is pooled into the final check."
+      }
+    ],
+    "verification": {
+      "focused_tests_passed": 84,
+      "ruff": "passed",
+      "diff_check": "passed",
+      "live_questions": 4,
+      "complete": 2,
+      "safe_unavailable": 1,
+      "partial": 1,
+      "physical_route_counts": {
+        "N_ORDER": 4,
+        "N_POST": 1,
+        "P05": 2
+      },
+      "alternative_executions_checked": 9,
+      "eligible_alternatives_equal": true,
+      "qualification": "Targeted development assessment, not independent human gold, not a consolidated six- or 26-question accuracy score. CROSS-01/02 were not rerun. The alternate wording remains partial; no retries after this final checkpoint."
+    },
+    "checks": [
+      {
+        "id": "CROSS-03",
+        "assessment": "complete",
+        "finding": "Exact sum 447.37 USD across four construction-stage records; five known model sizes (2B, 7B, 8B, 9.6B, 18B) plus one unresolved size. Both operations execute; no prose arithmetic.",
+        "prediction": "artifacts/revamp/finish-part4-v1/source-focused/CROSS-03.json",
+        "seconds": 16.91,
+        "operations": 2,
+        "routes": [
+          "N_ORDER",
+          "N_POST"
+        ],
+        "answer_status": "executed_facts",
+        "followup_used": false,
+        "source_failures": []
+      },
+      {
+        "id": "CROSS-04",
+        "assessment": "complete",
+        "finding": "Returns both original GPT-4 variants (14.41% without UA hint and 11.70% with UA hint, both CoT), and AgentOccam 43.1%. States that retrieved declarations do not establish equivalent evaluations; no pooled ranking.",
+        "prediction": "artifacts/revamp/finish-part4-v1/source-focused/CROSS-04.json",
+        "seconds": 16.27,
+        "operations": 2,
+        "routes": [
+          "N_ORDER",
+          "N_ORDER"
+        ],
+        "answer_status": "executed_facts",
+        "followup_used": false,
+        "source_failures": []
+      },
+      {
+        "id": "CROSS-05",
+        "assessment": "safe_unavailable",
+        "finding": "Each source explicitly says the requested joules/task result was not established by retrieved evidence. Does not claim universal absence, invent zero or substitute efficiency proxies. This is a useful limitation response, not a recovered energy measurement.",
+        "prediction": "artifacts/revamp/finish-part4-v1/source-focused/CROSS-05.json",
+        "seconds": 8.03,
+        "operations": 1,
+        "routes": [
+          "P05"
+        ],
+        "answer_status": "partial_evidence",
+        "followup_used": true,
+        "source_failures": [
+          {
+            "paper_id": "2510.01524v1",
+            "question": "What exact energy consumption in joules per task does WALT report?",
+            "message": "Source interpretation failed: The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison"
+          },
+          {
+            "paper_id": "2407.13032v1",
+            "question": "What exact energy consumption in joules per task does Agent-E report?",
+            "message": "Source interpretation failed: The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison"
+          }
+        ]
+      },
+      {
+        "id": "CROSS-06",
+        "assessment": "partial",
+        "finding": "Correct 447.37 USD total. The alternative wording still narrows ShowUI to its own configurations; validation rejects that population within the existing bounded repair and withholds that subanswer. The previously wrong one-size answer is no longer emitted.",
+        "prediction": "artifacts/revamp/finish-part4-v1/source-focused/CROSS-06.json",
+        "seconds": 16.65,
+        "operations": 2,
+        "routes": [
+          "N_ORDER",
+          "P05"
+        ],
+        "answer_status": "partial_evidence",
+        "followup_used": true,
+        "source_failures": [
+          {
+            "paper_id": "2411.17465v1",
+            "question": "ShowUI's distinct known model sizes and their count in the zero-shot grounding comparison",
+            "message": "The requested full source comparison was narrowed to selected configurations"
+          }
+        ]
+      }
+    ],
+    "source_bindings": {
+      "src/evidence_planner/revamp/grounded_query.py": "b812391efb682fc83712865033622e18a7fedc51fdf6660130442905c4915d33",
+      "src/evidence_planner/revamp/grounded_runtime.py": "092745183b53bd67cd426272b79bf01db35d909000bb3bad8256c6f605ca4945",
+      "src/evidence_planner/revamp/multi_source.py": "cc43d6b40376afa58264a45802f9d007532a608faacb7184c6ff99928ef5b622"
+    },
+    "unchanged": [
+      "Ingestion data and models",
+      "Embedding model",
+      "Estimator calibration",
+      "Part 5 and later checklist work"
+    ]
+  }
+}

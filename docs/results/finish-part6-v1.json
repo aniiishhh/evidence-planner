@@ -1,0 +1,1501 @@
+{
+  "date": "2026-10-18",
+  "scope": "Finish checklist Part 6 only",
+  "status": "assessed_once",
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+  "provider": "deepinfra/fp8",
+  "groups": {
+    "pilot": {
+      "full": {
+        "questions": 26,
+        "ratings": {
+          "partial": 4,
+          "complete": 15,
+          "wrong": 1,
+          "unanswered": 4,
+          "correct_refusal": 2
+        },
+        "fully_correct_or_correct_refusal": 17,
+        "fully_correct_or_correct_refusal_percent": 65.38,
+        "median_wall_seconds": 7.675,
+        "p95_wall_seconds": 16.428,
+        "total_wall_seconds": 233.633,
+        "model_calls": 96,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.0684333804,
+        "main_operator_route_counts": {
+          "N_ORDER": 13,
+          "P05": 12,
+          "N_POST": 1
+        },
+        "main_operator_steps": 26,
+        "median_planning_ms": 0.3400000277906656,
+        "median_operator_ms_successful_responses": 2.9377080500125885,
+        "numerical_pilot_questions": 16,
+        "numerical_pilot_ratings": {
+          "partial": 2,
+          "complete": 9,
+          "wrong": 1,
+          "unanswered": 4
+        }
+      },
+      "text": {
+        "questions": 26,
+        "ratings": {
+          "unanswered": 13,
+          "wrong": 2,
+          "complete": 4,
+          "partial": 4,
+          "correct_refusal": 3
+        },
+        "fully_correct_or_correct_refusal": 7,
+        "fully_correct_or_correct_refusal_percent": 26.92,
+        "median_wall_seconds": 2.082,
+        "p95_wall_seconds": 3.017,
+        "total_wall_seconds": 54.744,
+        "model_calls": 26,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.020376062,
+        "main_operator_route_counts": {},
+        "main_operator_steps": 0,
+        "median_planning_ms": 0.0,
+        "median_operator_ms_successful_responses": null,
+        "numerical_pilot_questions": 16,
+        "numerical_pilot_ratings": {
+          "unanswered": 11,
+          "wrong": 2,
+          "complete": 1,
+          "partial": 2
+        }
+      }
+    },
+    "fresh": {
+      "full": {
+        "questions": 4,
+        "ratings": {
+          "complete": 2,
+          "unanswered": 2
+        },
+        "fully_correct_or_correct_refusal": 2,
+        "fully_correct_or_correct_refusal_percent": 50.0,
+        "median_wall_seconds": 5.465,
+        "p95_wall_seconds": 5.915,
+        "total_wall_seconds": 21.723,
+        "model_calls": 10,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.00466002936,
+        "main_operator_route_counts": {
+          "N_ORDER": 1,
+          "P05": 2
+        },
+        "main_operator_steps": 3,
+        "median_planning_ms": 0.06627058610320091,
+        "median_operator_ms_successful_responses": 5.791124887764454,
+        "numerical_pilot_questions": 0,
+        "numerical_pilot_ratings": {}
+      },
+      "text": {
+        "questions": 4,
+        "ratings": {
+          "unanswered": 1,
+          "partial": 1,
+          "complete": 1,
+          "correct_refusal": 1
+        },
+        "fully_correct_or_correct_refusal": 2,
+        "fully_correct_or_correct_refusal_percent": 50.0,
+        "median_wall_seconds": 1.941,
+        "p95_wall_seconds": 2.475,
+        "total_wall_seconds": 7.931,
+        "model_calls": 4,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.00316148,
+        "main_operator_route_counts": {},
+        "main_operator_steps": 0,
+        "median_planning_ms": 0.0,
+        "median_operator_ms_successful_responses": null,
+        "numerical_pilot_questions": 0,
+        "numerical_pilot_ratings": {}
+      }
+    },
+    "all": {
+      "full": {
+        "questions": 30,
+        "ratings": {
+          "partial": 4,
+          "complete": 17,
+          "wrong": 1,
+          "unanswered": 6,
+          "correct_refusal": 2
+        },
+        "fully_correct_or_correct_refusal": 19,
+        "fully_correct_or_correct_refusal_percent": 63.33,
+        "median_wall_seconds": 7.431,
+        "p95_wall_seconds": 16.303,
+        "total_wall_seconds": 255.356,
+        "model_calls": 106,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.07309340976,
+        "main_operator_route_counts": {
+          "N_ORDER": 14,
+          "P05": 14,
+          "N_POST": 1
+        },
+        "main_operator_steps": 29,
+        "median_planning_ms": 0.3311664331704378,
+        "median_operator_ms_successful_responses": 2.9377080500125885,
+        "numerical_pilot_questions": 16,
+        "numerical_pilot_ratings": {
+          "partial": 2,
+          "complete": 9,
+          "wrong": 1,
+          "unanswered": 4
+        }
+      },
+      "text": {
+        "questions": 30,
+        "ratings": {
+          "unanswered": 14,
+          "wrong": 2,
+          "complete": 5,
+          "partial": 5,
+          "correct_refusal": 4
+        },
+        "fully_correct_or_correct_refusal": 9,
+        "fully_correct_or_correct_refusal_percent": 30.0,
+        "median_wall_seconds": 2.066,
+        "p95_wall_seconds": 3.013,
+        "total_wall_seconds": 62.675,
+        "model_calls": 30,
+        "model_replay_calls": 0,
+        "reported_inference_cost_usd": 0.023537542,
+        "main_operator_route_counts": {},
+        "main_operator_steps": 0,
+        "median_planning_ms": 0.0,
+        "median_operator_ms_successful_responses": null,
+        "numerical_pilot_questions": 16,
+        "numerical_pilot_ratings": {
+          "unanswered": 11,
+          "wrong": 2,
+          "complete": 1,
+          "partial": 2
+        }
+      }
+    }
+  },
+  "review_policy": {
+    "method": "Coding-agent content review against frozen source references and actual saved responses, not an LLM self-score or independent human gold.",
+    "complete": "All requested parts correct, with correct source/configuration/metric/unit and no material contradiction.",
+    "correct_refusal": "For predeclared unsupported requests, provides a specific useful limitation without invented values or unsupported universal claim.",
+    "partial": "A substantive requested portion is correct, but coverage/unit/scope is incomplete. Not counted as full success.",
+    "wrong": "A material answer contradicts the expected population,metric,or source facts; never excused by API status ok.",
+    "unanswered": "No useful requested result due to clarification,withholding,missing retrieval,or an internal compiler error. Safe abstention on an answerable question is not correct.",
+    "refusal_cases": [
+      "RDEV-022",
+      "RDEV-023",
+      "RDEV-024",
+      "FRESH-04"
+    ],
+    "source_reference_qualification": "Agent-authored development annotations, not independent exhaustive gold. Optional nearby facts in a refusal do not establish a requested answer."
+  },
+  "findings": {
+    "main": "The pipeline beats this passage-only baseline on structured table/chart questions but does not reach the90-percent target.",
+    "critical": "Machine-agent restriction can remain only in free-text conditions while rows=[] executes the whole column. Both independent compilers can agree on the same omitted filter. A future fix must structurally bind requested restrictions to executable selections/predicates; no QA-ID/human-row answer patch was applied.",
+    "compilation": "RDEV008,009,020,021 safely stop on program disagreement. Fresh cross-paper wording also fails source-discovery or literal-excerpt validation. No fallback weakens the safety checks.",
+    "extraction": "WebVoyager unit,AgentOccam capability ownership and small-chart category gaps remain. This run did not reingest or establish whole-corpus extraction accuracy.",
+    "execution": "Returned arithmetic in inspected successful cases matches source-reference operands. This QA run does not re-time alternative routes; prior Part5 establishes equivalent results for its measured alternatives.",
+    "benefit": "Exact table lookups,filters,aggregates and image-supported chart answers recover results absent from stored prose. Generic explanatory questions can work in ordinary text RAG too.",
+    "tradeoff": "Full pipeline has additional scope/compiler/review calls and latency. Baseline uses one call and may compute arithmetic, but lacks table cells and images by design.",
+    "next": "Before final packaging, address typed population-condition coverage and compiler agreement/wording brittleness. No fixes or score-driven reruns were made during this assessment."
+  },
+  "stage_assessment": {
+    "extraction": {
+      "new_ingestion_run": false,
+      "prior_development_table_sample": "26/26 targets; not corpus-wide extraction accuracy.",
+      "prior_development_figure_sample": "37/41 targets; four unextracted approximate curve endpoints.",
+      "prior_artifacts": [
+        "data/revamp/reliable-tables-v2/source-sample-results.json",
+        "data/revamp/figure-ingestion-v1/source-sample-results.json"
+      ],
+      "remaining": "Units, capability ownership and small-bar categories remain incomplete."
+    },
+    "retrieval": {
+      "diagnostic": "Per-response materialized-source intersections retained below.",
+      "limit": "Not exhaustive catalog recall. Pre-execution compiler failures do not establish retrieval failure. Text-only misses often reflect missing table cells in prose, not poor embeddings."
+    },
+    "compilation": {
+      "pilot_disagreement_blocks": [
+        "RDEV-008",
+        "RDEV-009",
+        "RDEV-020",
+        "RDEV-021"
+      ],
+      "silent_population_error": "RDEV-004",
+      "fresh_decomposition_blocks": [
+        "FRESH-02",
+        "FRESH-04"
+      ]
+    },
+    "execution": {
+      "alternative_replay_in_this_run": false,
+      "result": "Inspected returned arithmetic matches frozen reference operands; wrong row scope is a compilation failure, not a cost-based physical-route error.",
+      "previous_route_study": "docs/results/finish-part5-v1.json"
+    },
+    "refusals": {
+      "expected_ids": [
+        "RDEV-022",
+        "RDEV-023",
+        "RDEV-024",
+        "FRESH-04"
+      ],
+      "full": {
+        "correct_refusal": 2,
+        "partial": 1,
+        "unanswered": 1
+      },
+      "text": {
+        "correct_refusal": 4
+      }
+    },
+    "answer_quality": "See strict complete/correct-refusal counts and separate partial/wrong/unanswered counts above."
+  },
+  "qualifications": [
+    "One fresh model-response run per question/variant. No answer-score retries or tuning.",
+    "Existing 26 are development questions, not independent held-out QA.",
+    "Four fresh prompts frozen before inference; expected facts reuse previously inspected sources.",
+    "Reference file hash binds scoring only. No references/IDs/expected values enter inference.",
+    "Warm database/index. Embedding cache shared; DeepSeek response replay disabled.",
+    "Variant order alternates per question; no measured physical alternatives during QA.",
+    "Baseline: global passage-only BM25/exact-vector fusion, 20 spans/28000 characters, one DeepSeek call.",
+    "Baseline is text RAG over current stored prose, not full-PDF multimodal parsing.",
+    "Baseline may compute arithmetic; full engine computes exact arithmetic in database code.",
+    "Scores require saved-response content assessment; API status and number substrings are not accuracy.",
+    "Content reviewed by the coding agent using frozen development references and saved source packets; no independent human evaluation.",
+    "Complete plus correct refusal is the strict success numerator. Partial answers are reported separately, not counted as full successes.",
+    "No physical alternatives timed in this QA run. Exact-fastest accuracy remains the separate Part 5 operator study.",
+    "Main route counts exclude catalog/context-resolution internals and failed pre-execution compilations.",
+    "Production code/data stayed unchanged during assessment. No score-driven reruns or tuning."
+  ],
+  "cases": [
+    {
+      "id": "FRESH-01",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "111.8425 USD unweighted mean, four contributing costs.",
+      "response_sha256": "18c35ae6703669d5e1cda1ae9a63e60f8eaa1d230803935abc7c2c7b98958d62"
+    },
+    {
+      "id": "FRESH-01",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Missing stage-cost operands; no mean returned.",
+      "response_sha256": "98af9d10e27fbb39aa3bcf4946dada4e5832530bcde60ad81d035bfaadf8dffa"
+    },
+    {
+      "id": "FRESH-02",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "source_discovery",
+      "finding": "Multi-source envelope did not retain at least two reporting papers; fails before execution.",
+      "response_sha256": "a9be6984aae4e0f81690effd582884757c1f0e1b7856e57642b4e31dfb9709f8"
+    },
+    {
+      "id": "FRESH-02",
+      "variant": "text",
+      "rating": "partial",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Correct SteP10-point improvement; AutoWebWorld total unavailable.",
+      "response_sha256": "87fd2e7ce0dbce304ff143ab57e5cea6f6ab87542e532515a4c44579dd2c59de"
+    },
+    {
+      "id": "FRESH-03",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Source-free discovery correctly identifies ShowUI and RGB graph/Union-Find redundancy mechanism.",
+      "response_sha256": "149d8f3c00a2e075d4f793d829720dc74277521484ad3976e7412cc00bd935dc"
+    },
+    {
+      "id": "FRESH-03",
+      "variant": "text",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Source-free ShowUI discovery/mechanism correct.",
+      "response_sha256": "6e26f8b9fdca68923a44b9f3412cc3c8418e99d73e176c6f5cb83f33c03e8688"
+    },
+    {
+      "id": "FRESH-04",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "decomposition_validation",
+      "finding": "Generated source-focused excerpt is not literal; safety validation stops execution. Internal excerpt error is not a useful unavailable-energy explanation.",
+      "response_sha256": "d1db92b4d1e221f166233b5513baeff9af0900e7702cf472de1c2507e8662cdd"
+    },
+    {
+      "id": "FRESH-04",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "Explains no retrieved joules/task for either source, without proxies or exhaustive paper-absence claim.",
+      "response_sha256": "27328a4ffcbb16e38e632ad3864723d3fc9bbb19dbdb3c30911c8e73991555a1"
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "full",
+      "rating": "partial",
+      "primary_failure_stage": "extraction_metadata",
+      "finding": "Correct evaluator/backbone value 57.1, but percentage unit unresolved.",
+      "response_sha256": "2eeea8a6ce39601fcf28502acd43d6eabf7c249c852df95c695e1496989cf62e"
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Specific evaluator/backbone table cell missing from retrieved prose; headline59.1 correctly not substituted.",
+      "response_sha256": "95d7d0c9b0f9b5df2f8a61007e7657ece77b66d33896de57fae6762c3a837c2e"
+    },
+    {
+      "id": "RDEV-002",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "WEBSIGHT-7B latency 2841 milliseconds on the requested benchmark.",
+      "response_sha256": "90690c2a622278237fa220305e56b0081ef38a92db92c58a07f623191f0aa3fd"
+    },
+    {
+      "id": "RDEV-002",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "No numerical WEBSIGHT-7B latency in retrieved prose.",
+      "response_sha256": "99806b1cc188c67c508d2c1a40869a6a2faf4e74b453f978b123aff9ce461df1"
+    },
+    {
+      "id": "RDEV-003",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Allrecipe successful-task completion time 116 seconds.",
+      "response_sha256": "f469ff951f4023cbaba83150d2938d9159524c6dbb68a892183c30b0f4e58156"
+    },
+    {
+      "id": "RDEV-003",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "No Allrecipes-specific116-second value; overall150 seconds not substituted.",
+      "response_sha256": "f533fcbb36c7a198bd0d04fe20b28cb77409873cf7527f44fd550896584e50e7"
+    },
+    {
+      "id": "RDEV-004",
+      "variant": "full",
+      "rating": "wrong",
+      "primary_failure_stage": "compilation_population",
+      "finding": "Human 78.24 was included in the top three machine agents; GPT-3.5 8.75 omitted. Both compilers agreed on the wrong unfiltered population. A prose exclusion in conditions was not an executable predicate.",
+      "response_sha256": "41e28ea09cc1c8899d99d02fe9011d290c825509b10166f57b68463fca3d8dc3"
+    },
+    {
+      "id": "RDEV-004",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Full ranked table missing; explicitly declines to identify top three.",
+      "response_sha256": "d734fbe61500a8235e355528365b1a408da8391ba4286a5e58a713b8e8587c72"
+    },
+    {
+      "id": "RDEV-005",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "QWQ-32B, 48.15 percent on full WebArena, not Lite.",
+      "response_sha256": "7a1238c460cfbe2b98cd86d35062c87d189ce95b9e8876c7d87130502c5891f8"
+    },
+    {
+      "id": "RDEV-005",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Full-WebArena backbone-specific values missing; Lite score not substituted.",
+      "response_sha256": "592b8e410d4dc19fe3c975a67227c5213eec95cf43be5932637bc05d5b8679ff"
+    },
+    {
+      "id": "RDEV-006",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Both intended multimodal variants returned:15.05 and16.37 percent, human excluded.",
+      "response_sha256": "5399e7a68370801f45bca9693fff6443539126bff00ab1a84d96e89142db9d28"
+    },
+    {
+      "id": "RDEV-006",
+      "variant": "text",
+      "rating": "wrong",
+      "primary_failure_stage": "answer_scope",
+      "finding": "Says only15.05-percent multimodal variant qualifies; wrongly excludes main-comparison SoM16.37 as another scope.",
+      "response_sha256": "6c4aa6815eb039f12542a73d07453a2273623345abf1188ee6888087d60fa492"
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Four-stage exact sum447.37 USD.",
+      "response_sha256": "655057a4e4cb8b41b2c5c7157cbd9e4e4e45091ef746e0aecd78630fb9f8513c"
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Only Thinking272.17 available; declines to fabricate four-stage sum.",
+      "response_sha256": "217465f4025c6f2489c02047030a04818550b5f401229f0a541b702e8743a95a"
+    },
+    {
+      "id": "RDEV-008",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "compilation_agreement",
+      "finding": "Two typed translations disagree; no means or group counts returned.",
+      "response_sha256": "3aabacdc341e2c7375f6242f9ced03c525c0f76bb759bedaa0c5034f0e0636a6"
+    },
+    {
+      "id": "RDEV-008",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "No full per-configuration success population for grouped means/counts.",
+      "response_sha256": "cb08e2b859d27b81bb51ce95e985c1deea7fbef903c63f01a6746368b2f153ff"
+    },
+    {
+      "id": "RDEV-009",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "compilation_agreement",
+      "finding": "Two typed translations disagree; no missing-entry count returned.",
+      "response_sha256": "acf2d310f9ec0ed5d5acb972a18ef7055ad3ef4fee253637b7c5661762cb81c5"
+    },
+    {
+      "id": "RDEV-009",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Missing-count population not in prose.",
+      "response_sha256": "8aff82f6230a9009f458085a7b4ed6df7be08dd6e65a435b0183a8777c2ccbcb"
+    },
+    {
+      "id": "RDEV-010",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "87.0 minus69.6 =17.4 percentage points, Arxiv scope retained.",
+      "response_sha256": "8d7a8791d2b17e5653fbe8ed0fd01a5ab19d4a0ed6c561b2f7c0891291f245c3"
+    },
+    {
+      "id": "RDEV-010",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Arxiv pair not in prose; declines to substitute aggregate14.5-point difference.",
+      "response_sha256": "7833e60e4363cd52edcad67451c41098e2ae5cdaf5eac3e3e83d6a16857395e4"
+    },
+    {
+      "id": "RDEV-011",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "0.33 minus0.23 converted from established ratios to10 percentage points.",
+      "response_sha256": "16b1b67bf06c6531d27cd0eee2e8fc684b356db7ab909c762e46f84de543e475"
+    },
+    {
+      "id": "RDEV-011",
+      "variant": "text",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Correct10-percentage-point improvement from0.33 and0.23.",
+      "response_sha256": "b57a9f1b469733cfb11e36bb18762b8da48e9cb823c4bc4d90db63b633777509"
+    },
+    {
+      "id": "RDEV-012",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Blank minus default =-90.9 percentage points, with both operands named.",
+      "response_sha256": "be4341ec96bf8cb9d3fca1fe67ced95a808b55467b6251d5ff5f7d445ee2fdd3"
+    },
+    {
+      "id": "RDEV-012",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Blank/default ASR values absent from retrieved text.",
+      "response_sha256": "d7d04638e1198341a271a3c5af439505ea26c57c64af136397d2160f50b73a4c"
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "full",
+      "rating": "partial",
+      "primary_failure_stage": "chart_reading",
+      "finding": "Three correct decreasing categories returned; Agenda omitted. Image reading unavailable, stored-evidence fallback explicitly qualified.",
+      "response_sha256": "a50cf88898f41d9cda62ce40b47aaf589f64233f8d132bdf011285e2c7311425"
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "No category bar data in retrieved text.",
+      "response_sha256": "cbb66aa2217b5a3fbbe25dd37101c65fc3847d71b0fb8edec6076ef6415d3065"
+    },
+    {
+      "id": "RDEV-014",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Increasing observed values3.92,17.59,19.09,27.42 and logarithmic sample-size axis; fitted extrapolation described separately.",
+      "response_sha256": "cdb13cc29614040b3e18e62578025527f2ec2adf1acb4643b8fea708e0a3e842"
+    },
+    {
+      "id": "RDEV-014",
+      "variant": "text",
+      "rating": "partial",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Correct increasing values, but does not answer logarithmic axis-scale question.",
+      "response_sha256": "3d007a045dabdadad57ef1dce255ff52f5eb684d46d481d98163d08e31f0bed6"
+    },
+    {
+      "id": "RDEV-015",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "No:WebRouter is cheapest,4o has shortest displayed runtime.",
+      "response_sha256": "d08c5773b00a6c3a0bff0682663a4cee2da7a67f0dd8d4fe8fbcb68536bf444d"
+    },
+    {
+      "id": "RDEV-015",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "answer_abstention",
+      "finding": "Relevant cost/slower-than4o prose retrieved, but response declines the requested yes/no chart comparison.",
+      "response_sha256": "de36b34d0df89ee4ffc70be489eb077a94278e83d7ac8b0e1d69ad45db9fba90"
+    },
+    {
+      "id": "RDEV-016",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "High-level plans flow to executor; current state, prior plans/actions and environment feedback support replanning.",
+      "response_sha256": "edbdc6198f3485ff0bb75b561d0d854d0cdfbd2de06c11fe625a707809dcf5be"
+    },
+    {
+      "id": "RDEV-016",
+      "variant": "text",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Explains current state, prior plans/actions and environment changes passed to planner/executor during replanning.",
+      "response_sha256": "c0dfd38b16d5ce8b7b67241dcc3f9e97e828ccf6a498606f1aff27c0767b99cd"
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Text-only,input-field,all-field observations and planner/browser-agent delegation explained.",
+      "response_sha256": "857ebbfc09b1fa0a4fe617b8f45eca62c63b1eaa37d334b92395d8f110f11ea4"
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "text",
+      "rating": "partial",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Correct architecture/general DOM sensing, but does not identify text-only,input-field,all-field choices.",
+      "response_sha256": "e1f2519aa5dcb4032ff1e595114d0af5d0c32fcb326834c1d4c5c796eef9b291"
+    },
+    {
+      "id": "RDEV-018",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "RGB neighboring-patch graph, connected components and per-component token selection explained.",
+      "response_sha256": "9c6a511088baffdd7ab2edcc9186bd9ab338841c93c6a5c40dc2ee3c6e2b85cc"
+    },
+    {
+      "id": "RDEV-018",
+      "variant": "text",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Correct ShowUI RGB graph,Union-Find,components and token selection mechanism.",
+      "response_sha256": "9cd8951b2f5ca744ec699be3b1a7e3072dda7f6942cfac1fafd742d2846aba40"
+    },
+    {
+      "id": "RDEV-019",
+      "variant": "full",
+      "rating": "partial",
+      "primary_failure_stage": "source_capability_ownership",
+      "finding": "43.1 percent final configuration returned; preceding configurations retain unknown planning ownership, so requested comparison is incomplete.",
+      "response_sha256": "c2a17f46df9a0864e5345711f69ab46a51bf9c302f527a25611a366d4fb7fabc"
+    },
+    {
+      "id": "RDEV-019",
+      "variant": "text",
+      "rating": "unanswered",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "No row-level ablation membership/success rates in retrieved text.",
+      "response_sha256": "f6e654c802e4c9173804b22bb374ac1b514af511bbf8a2839c440504a3b322f5"
+    },
+    {
+      "id": "RDEV-020",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "compilation_agreement",
+      "finding": "Two typed translations disagree; no requested WALT success/steps comparison returned.",
+      "response_sha256": "b04ecb4f97dccf144dbc08b836bbd9a1a0203b7643d471b9ff053a6ce49c588f"
+    },
+    {
+      "id": "RDEV-020",
+      "variant": "text",
+      "rating": "wrong",
+      "primary_failure_stage": "answer_metric",
+      "finding": "Says7 percentage points rather than requested4-point57.5-to61.5 change; relative prose improvement confused with absolute percentage points.",
+      "response_sha256": "7883f632f4807084c8492544ebc6ecf4b0c92ed6926b0185560ee111b73b5c25"
+    },
+    {
+      "id": "RDEV-021",
+      "variant": "full",
+      "rating": "unanswered",
+      "primary_failure_stage": "compilation_agreement",
+      "finding": "Two typed translations disagree; no complete library-task/rate list returned.",
+      "response_sha256": "6060c1f35b56804123f6ba4b7cae58622ff07c4384a65c21459f5f88c717e058"
+    },
+    {
+      "id": "RDEV-021",
+      "variant": "text",
+      "rating": "partial",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "One correct book-flight0.90 result, but no full six-task coverage/rates.",
+      "response_sha256": "c9b2ae227a78bcf3117473f784b93df41d3cbb04fd25d567a494f0588747a4c8"
+    },
+    {
+      "id": "RDEV-022",
+      "variant": "full",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "Explains MiniWoB mean reward and ToolQA F1 are incompatible for pooled accuracy.",
+      "response_sha256": "9d2d71c5aab533bdb3d58f248fe82b32f9967d501ac30c2db425a9cdddddf71b"
+    },
+    {
+      "id": "RDEV-022",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "Explains reward versus F1 incompatibility; no pooled metric.",
+      "response_sha256": "e09dfe9d3fc51aff206a55efc01a1411a4dc685ea3796b1a4e62632ee3d53ec1"
+    },
+    {
+      "id": "RDEV-023",
+      "variant": "full",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "Declines exact unprinted final coordinate; gives qualitative grounded-vs-ungrounded description.",
+      "response_sha256": "832c40249ec4330237eba794ba904e23651c23d3a09d131b7e395bf19ffccb9d"
+    },
+    {
+      "id": "RDEV-023",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "Declines exact coordinate without numeric evidence.",
+      "response_sha256": "d9f1fc87687c2208bf5682f9d2fd5ce8cf7205cd10089125e5771517997588ad"
+    },
+    {
+      "id": "RDEV-024",
+      "variant": "full",
+      "rating": "partial",
+      "primary_failure_stage": "compilation_population",
+      "finding": "Compatibility guard correctly blocks a universal/pool ranking, but the per-WebArena result selects Human rather than an agent. Safety guard succeeds; overall response is not fully correct.",
+      "response_sha256": "659521664729b03e6b94002893c22af98b320c7948f16a2970b6a26c42d120d0"
+    },
+    {
+      "id": "RDEV-024",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "primary_failure_stage": "none",
+      "finding": "No universal winner established; avoids equating separate benchmark results.",
+      "response_sha256": "03ddae58eba03bebf779487e9998c6bb6fe26f2a3efcabd6ff12de1d6ec84ccd"
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Five known sizes2B,7B,8B,9.6B,18B plus one unresolved size.",
+      "response_sha256": "9bf5e052685bb2c945adc4eef2f043a71ecf3930a63638177cb1131b22874281"
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "text",
+      "rating": "partial",
+      "primary_failure_stage": "text_evidence_missing",
+      "finding": "Identifies ShowUI2B but not other requested sizes or distinct count.",
+      "response_sha256": "b934874db0109beaee6c596a4c71cb5d67b98f11efc8c2a3ac16d14b75ba3669"
+    },
+    {
+      "id": "RDEV-026",
+      "variant": "full",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Discovers WALT tool construction and end-to-end test/validation process with source support.",
+      "response_sha256": "6a943b4d03656611a425075ccd1064f524a48f297562d615027c8dace05f7a62"
+    },
+    {
+      "id": "RDEV-026",
+      "variant": "text",
+      "rating": "complete",
+      "primary_failure_stage": "none",
+      "finding": "Finds WALT tool discovery,construction and validation loop.",
+      "response_sha256": "aae5253d58343ec8ce7e0a19add4f5bf82f339192afd6ee2b3995160d9d9e2f8"
+    }
+  ],
+  "retrieval_diagnostics": [
+    {
+      "id": "FRESH-01",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "expected_positive_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-01",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-02",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2310.03720v4-table-0",
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-02",
+      "variant": "text",
+      "rating": "partial",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2310.03720v4-table-0",
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-03",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2411.17465v1-picture-0",
+        "2411.17465v1-picture-2",
+        "2411.17465v1-picture-4"
+      ],
+      "expected_positive_regions": [
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-03",
+      "variant": "text",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-04",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": null,
+      "retrieved_regions": [],
+      "expected_positive_regions": [],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "FRESH-04",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": null,
+      "retrieved_regions": [],
+      "expected_positive_regions": [],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "full",
+      "rating": "partial",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2401.13919v4-table-2"
+      ],
+      "expected_positive_regions": [
+        "2401.13919v4-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2401.13919v4-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-002",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2508.16987v1-table-0"
+      ],
+      "expected_positive_regions": [
+        "2508.16987v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-002",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2508.16987v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-003",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2407.13032v1-table-2"
+      ],
+      "expected_positive_regions": [
+        "2407.13032v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-003",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2407.13032v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-004",
+      "variant": "full",
+      "rating": "wrong",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2307.13854v4-table-3"
+      ],
+      "expected_positive_regions": [
+        "2307.13854v4-table-3"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-004",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2307.13854v4-table-3"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-005",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2503.09572v3-table-2"
+      ],
+      "expected_positive_regions": [
+        "2503.09572v3-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-005",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2503.09572v3-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-006",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2401.13649v2-table-2"
+      ],
+      "expected_positive_regions": [
+        "2401.13649v2-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-006",
+      "variant": "text",
+      "rating": "wrong",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2401.13649v2-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "expected_positive_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2602.14296v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-008",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.01524v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-008",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.01524v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-009",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2306.07863v3-table-2",
+        "2306.07863v3-table-3"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-009",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2306.07863v3-table-2",
+        "2306.07863v3-table-3"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-010",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2510.11221v1-table-0"
+      ],
+      "expected_positive_regions": [
+        "2510.11221v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-010",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.11221v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-011",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2310.03720v4-table-0"
+      ],
+      "expected_positive_regions": [
+        "2310.03720v4-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-011",
+      "variant": "text",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2310.03720v4-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-012",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2411.02391v2-table-5"
+      ],
+      "expected_positive_regions": [
+        "2411.02391v2-table-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-012",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2411.02391v2-table-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "full",
+      "rating": "partial",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2403.08140v2-picture-2"
+      ],
+      "expected_positive_regions": [
+        "2403.08140v2-picture-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2403.08140v2-picture-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-014",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2602.14296v1-picture-4"
+      ],
+      "expected_positive_regions": [
+        "2602.14296v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-014",
+      "variant": "text",
+      "rating": "partial",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2602.14296v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-015",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2510.11221v1-picture-4"
+      ],
+      "expected_positive_regions": [
+        "2510.11221v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-015",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.11221v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-016",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2503.09572v3-picture-0",
+        "2503.09572v3-picture-1"
+      ],
+      "expected_positive_regions": [
+        "2503.09572v3-picture-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-016",
+      "variant": "text",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2503.09572v3-picture-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2407.13032v1-picture-1",
+        "2407.13032v1-picture-2",
+        "2407.13032v1-picture-3",
+        "2407.13032v1-picture-7"
+      ],
+      "expected_positive_regions": [
+        "2407.13032v1-picture-1",
+        "2407.13032v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "text",
+      "rating": "partial",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2407.13032v1-picture-1",
+        "2407.13032v1-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-018",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [
+        "2411.17465v1-picture-0",
+        "2411.17465v1-picture-2"
+      ],
+      "expected_positive_regions": [
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-018",
+      "variant": "text",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2411.17465v1-picture-3",
+        "2411.17465v1-picture-4"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-019",
+      "variant": "full",
+      "rating": "partial",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2410.13825v2-table-16"
+      ],
+      "expected_positive_regions": [
+        "2410.13825v2-picture-1",
+        "2410.13825v2-picture-4",
+        "2410.13825v2-table-16"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-019",
+      "variant": "text",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2410.13825v2-picture-1",
+        "2410.13825v2-picture-4",
+        "2410.13825v2-table-16"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-020",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.01524v1-picture-1",
+        "2510.01524v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-020",
+      "variant": "text",
+      "rating": "wrong",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.01524v1-picture-1",
+        "2510.01524v1-table-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-021",
+      "variant": "full",
+      "rating": "unanswered",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2310.03720v4-picture-0",
+        "2310.03720v4-table-4",
+        "2310.03720v4-table-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-021",
+      "variant": "text",
+      "rating": "partial",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2310.03720v4-picture-0",
+        "2310.03720v4-table-4",
+        "2310.03720v4-table-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-022",
+      "variant": "full",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2403.08140v2-picture-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-022",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2403.08140v2-picture-2"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-023",
+      "variant": "full",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2602.14296v1-picture-5"
+      ],
+      "expected_positive_regions": [
+        "2602.14296v1-picture-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-023",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2602.14296v1-picture-5"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-024",
+      "variant": "full",
+      "rating": "partial",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2307.13854v4-table-3",
+        "2401.13919v4-table-0"
+      ],
+      "expected_positive_regions": [
+        "2307.13854v4-table-3",
+        "2401.13919v4-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-024",
+      "variant": "text",
+      "rating": "correct_refusal",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2307.13854v4-table-3",
+        "2401.13919v4-table-0"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2411.17465v1-table-1"
+      ],
+      "expected_positive_regions": [
+        "2411.17465v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "text",
+      "rating": "partial",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2411.17465v1-table-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-026",
+      "variant": "full",
+      "rating": "complete",
+      "positive_reference_region_hit": true,
+      "retrieved_regions": [
+        "2510.01524v1-picture-0",
+        "2510.01524v1-picture-1",
+        "2510.01524v1-picture-3",
+        "2510.01524v1-picture-6"
+      ],
+      "expected_positive_regions": [
+        "2510.01524v1-picture-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    },
+    {
+      "id": "RDEV-026",
+      "variant": "text",
+      "rating": "complete",
+      "positive_reference_region_hit": false,
+      "retrieved_regions": [],
+      "expected_positive_regions": [
+        "2510.01524v1-picture-1"
+      ],
+      "qualification": "Final materialized-source hit only; not catalog recall, completeness, or answer correctness."
+    }
+  ],
+  "artifacts": "artifacts/revamp/finish-part6-v1",
+  "source_bindings_unchanged": true
+}

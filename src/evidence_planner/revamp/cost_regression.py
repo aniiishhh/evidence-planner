@@ -1,0 +1,43 @@
+"""Small latency regressions; calibration data only, never QA answers or route quotas."""
+
+import numpy as np
+from scipy.optimize import nnls
+
+
+def predict(model, features):
+    x = np.asarray(features, dtype=float)
+    if model.get('model_family') == 'log_ridge':
+        n = model['route_features']
+        x = np.r_[x[:n], np.log1p(np.maximum(0, x[n:]))] / np.asarray(model['scales'])
+        return float(np.exp(np.clip(x @ np.asarray(model['weights']), -13, 20)))
+    return max(.000001, float(x @ np.asarray(model['weights'])))
+
+
+def fit(plans, features, routes):
+    """Two prespecified candidates, with no validation-dependent hyperparameters."""
+    x = np.asarray([p['features'] for p in plans], dtype=float)
+    y = np.asarray([p['median_ms'] for p in plans], dtype=float)
+    if not len(x) or not np.isfinite(x).all() or not np.isfinite(y).all() or np.any(y <= 0):
+        raise ValueError('Calibration needs finite positive measured latencies')
+    scales = np.maximum(x.max(axis=0), 1)
+    floor = np.zeros(len(features))
+    for route in routes:
+        values = [p['median_ms'] for p in plans if p['id'] == route]
+        if values:
+            floor[features.index(route)] = .1 * min(values)
+    relative = 1 / np.maximum(y, .1)
+    residual, _ = nnls(
+        np.vstack([(x / scales) * relative[:, None], np.eye(len(features)) * 1e-6]),
+        np.r_[np.maximum(0, y - x @ floor) * relative, np.zeros(len(features))])
+    linear = {'model_family': 'nonnegative_linear', 'weights': (residual / scales + floor).tolist(),
+              'setup_floors_ms': {route: float(floor[features.index(route)]) for route in routes}}
+    n = len(routes)
+    logx = np.c_[x[:, :n], np.log1p(np.maximum(0, x[:, n:]))]
+    logscales = np.maximum(logx.std(axis=0), 1)
+    design = logx / logscales
+    penalty = np.ones(len(features))  # Fixed ridge regularization, not a tuning sweep.
+    penalty[:n] = .001
+    weights = np.linalg.solve(design.T @ design + np.diag(penalty), design.T @ np.log(y))
+    logarithmic = {'model_family': 'log_ridge', 'weights': weights.tolist(), 'scales': logscales.tolist(),
+                   'route_features': n, 'regularization': 1.0}
+    return [linear, logarithmic]

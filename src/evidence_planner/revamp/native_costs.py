@@ -10,13 +10,14 @@ import faiss
 import numpy as np
 from scipy.optimize import nnls
 
-from evidence_planner.revamp.cost_features import numerical_bytes
+from evidence_planner.revamp.attribute_access import predicates
+from evidence_planner.revamp.cost_features import numerical_bytes, retrieval_profile
 from evidence_planner.revamp.grounded_query import AttributeFilter, Selection, Step
 from evidence_planner.revamp.logical import RetrievalQuery
 from evidence_planner.revamp.source_adapter import digest, sha
 
 ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
-FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows", "entity_mib", "source_mib", "proof_records", "proof_mib")
+FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows", "entity_mib", "source_mib", "proof_records", "proof_mib", "metadata_rows", "search_passes", "join_regions", "join_rows", "materialized_mib", "aggregate_rows", "comparison_rows", "projection_rows")
 
 
 def identity(api):
@@ -50,17 +51,20 @@ def identity(api):
                     "attribute_access.py",
                     "cost_features.py",
                     "bounded_costs.py",
+                    "cost_regression.py",
+                    "planner_study.py",
                 }
             },
         }
     )
 
 
-def work(api, q, plan):
+def work(api, q, plan, *, profile=None):
     out = dict.fromkeys(FEATURES, 0.0)
     out[plan] = 1.0
     if isinstance(q, Step):
         for s in q.selections:
+            conditions = predicates(q, s)
             g = api.native.columns[api.native.aliases[s.column]]
             kind = "measurement" if g["datatype"] == "number" else "cell"
             selected = len(s.rows) if s.rows else g["count"]
@@ -71,48 +75,68 @@ def work(api, q, plan):
                 and not q.upper
                 and not q.group_by
                 and q.operation in {"min", "max", "top_k"}
-                and not q.attribute_filters
+                and not conditions
                 and not g['excluded_counts']['ineligible']
             )
             n = min(g["count"], q.limit) if early else g["count"]
             out["scanned"] += api.store.stats["kinds"][kind] if plan == "N_SCAN" else 0
             out["posted"] += g["count"] if plan == "N_POST" else 0
             out["covered"] += n if plan == "N_ORDER" else 0
-            if q.attribute_filters:
-                out["attribute_probes"] += selected * len(q.attribute_filters)
+            if conditions:
+                out["attribute_probes"] += selected * len(conditions)
                 candidates = [api.native.row_aliases[r] for r in s.rows] if s.rows else g["rows"]
-                selected = sum(all(api.native.attribute_states[p.attribute_id].get(r) is (p.state == "present") for p in q.attribute_filters) for r in candidates)
+                selected = sum(all(api.native.attribute_states[p.attribute_id].get(r) is (p.state == "present") for p in conditions) for r in candidates)
             out["witnesses"] += min(
                 selected,
                 2 if q.operation in {"count", "mean", "sum", "distinct", "count_distinct"} else q.limit,
             )
-        if q.attribute_filters and plan != "N_POST":
-            out["attribute_build_rows"] = sum(len(api.native.attribute_states[p.attribute_id]) for p in q.attribute_filters)
+        attribute_ids = {p.attribute_id for s in q.selections for p in predicates(q, s)}
+        if attribute_ids and plan != "N_POST":
+            out["attribute_build_rows"] = sum(len(api.native.attribute_states[aid]) for aid in attribute_ids)
         out['entity_mib'], out['source_mib'], out['proof_records'], out['proof_mib'] = numerical_bytes(api, q, plan)
+        population = sum(len(s.rows) if s.rows else api.native.columns[api.native.aliases[s.column]]['count']
+                         for s in q.selections)
+        out['aggregate_rows'] = population if q.operation in {'count', 'sum', 'mean', 'distinct', 'count_distinct'} else 0
+        out['comparison_rows'] = population / 2 if q.operation == 'compare' else 0
+        out['projection_rows'] = population if q.group_by or q.operation in {'distinct', 'count_distinct'} else 0
+        out['materialized_mib'] = sum(
+            min(len(s.rows) if s.rows else api.native.columns[api.native.aliases[s.column]]['count'],
+                q.limit if q.operation not in {'count', 'sum', 'mean', 'distinct', 'count_distinct'} else 2)
+            * api.native.columns[api.native.aliases[s.column]]['average_record_bytes'] / 1048576
+            for s in q.selections)
     else:
         n = len(api.vectors.ids)
-        subset = len(api.eligible_vectors(q))
-        out["subset_dimensions"] = (
-            subset * api.vectors.vectors.shape[1] / 1e6 if plan.startswith("P05") else 0
-        )
-        out["vector_dimensions"] = (
-            (subset if plan.startswith("P05") else n) * api.vectors.vectors.shape[1] / 1e6
-        )
-        out["witnesses"] = min(subset, q.limit)
-        out["witnesses"] += sum(api.chart_fact_counts.get(rid, 0) for rid in q.region_ids)
-        if q.kind == "hybrid":
-            priors = [
-                v
-                for (p, label), v in api.join_priors.items()
-                if (not q.paper_ids or p in q.paper_ids) and (not q.labels or label in q.labels)
-            ]
-            fanout = min(
-                api.store.stats["kinds"]["measurement"],
-                q.limit * (sum(priors) / len(priors) if priors else 0),
-            )
-            out["scanned"] = api.store.stats["kinds"]["measurement"] if plan.endswith("SCAN") else 0
-            out["posted"] = fanout if plan.endswith("POST") else 0
-            out["witnesses"] += fanout
+        profile = profile or retrieval_profile(api, q, api.eligible_vectors(q))
+        subset, hits = profile['eligible'], profile['hits']
+        fraction = subset / max(1, n)
+        # Expected global prefix size before metadata filtering. Exact FAISS may
+        # rescan the Flat index while doubling its prefix; ties can add more work.
+        prefix = min(n, max(2 * q.limit, q.limit + 1))
+        expected = min(n, hits / max(fraction, 1 / max(1, n)))
+        passes = 0 if not subset else 1
+        if not plan.startswith('P05'):
+            while prefix < expected:
+                prefix = min(n, prefix * 2)
+                passes += 1
+        dimension = api.vectors.vectors.shape[1] / 1e6
+        out['metadata_rows'] = n
+        out['subset_dimensions'] = subset * dimension if plan.startswith('P05') else 0
+        out['vector_dimensions'] = (subset if plan.startswith('P05') else n) * dimension * passes
+        out['search_passes'] = passes
+        out['witnesses'] = hits + profile['chart_facts']
+        out['source_mib'] = profile['source_bytes'] / 1048576
+        out['entity_mib'] = profile['parents_bytes'] / 1048576
+        if q.kind == 'hybrid':
+            out['join_regions'] = profile['join_regions']
+            out['join_rows'] = profile['join_measurements']
+            if plan.endswith('SCAN'):
+                out['scanned'] = api.store.stats['kinds']['measurement']
+                out['entity_mib'] += out['scanned'] * api.native.mean_record_bytes['measurement'] / 1048576
+            else:
+                out['posted'] = profile['join_postings']
+                out['entity_mib'] += profile['join_posting_bytes'] / 1048576
+            out['witnesses'] += profile['join_measurements']
+            out['materialized_mib'] = profile['join_measurement_bytes'] / 1048576
     return out
 
 
@@ -121,22 +145,20 @@ def vector(api, q, plan):
     return np.asarray([w[f] for f in FEATURES], dtype=float)
 
 
-def estimate(api, q, plan):
-    x = vector(api, q, plan)
+def analytical_score(w):
+    """Preserve the transparent unfitted work baseline for comparisons."""
+    return (1 + w['scanned'] + w['posted'] + .8 * w['covered']
+            + 100 * w['subset_dimensions'] + 50 * w['vector_dimensions']
+            + w['witnesses'] + w['attribute_probes'] + w['attribute_build_rows'])
+
+
+def estimate(api, q, plan, *, features=None):
+    w = features if features is not None else work(api, q, plan)
     if api.cost_model:
-        return max(0.000001, float(x @ np.asarray(api.cost_model["weights"])))
-    w = work(api, q, plan)
-    return (
-        1
-        + w["scanned"]
-        + w["posted"]
-        + 0.8 * w["covered"]
-        + 100 * w["subset_dimensions"]
-        + 50 * w["vector_dimensions"]
-        + w["witnesses"]
-        + w["attribute_probes"]
-        + w["attribute_build_rows"]
-    )
+        from evidence_planner.revamp.cost_regression import predict
+
+        return predict(api.cost_model, [w[f] for f in FEATURES])
+    return analytical_score(w)
 
 
 def path(api):

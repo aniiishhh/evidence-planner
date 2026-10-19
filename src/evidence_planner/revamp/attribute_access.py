@@ -3,6 +3,17 @@
 from evidence_planner.storage import dumps
 
 
+def predicates(step, selection):
+    """Conjoin population-wide predicates with this selection's own predicates."""
+    unique = {}
+    for predicate in [*step.attribute_filters, *getattr(selection, 'attribute_filters', [])]:
+        previous = unique.get(predicate.attribute_id)
+        if previous and previous.state != predicate.state:
+            raise ValueError('Conflicting capability states for one source selection')
+        unique[predicate.attribute_id] = predicate
+    return list(unique.values())
+
+
 def load(catalog, store):
     catalog.attributes = {r['id']: r for r in store.records('attribute')}
     catalog.attribute_declarations = {r['id']: r for r in store.records('attribute_declaration')}
@@ -36,29 +47,41 @@ def wire(catalog, row_ids):
 
 
 def coverage(api, step):
-    if not step.attribute_filters:
+    if not any(predicates(step, s) for s in step.selections):
         return None
-    rows = set()
+    rows, matching, unknown_rows, attributes, selections = set(), set(), set(), {}, []
     for selection in step.selections:
+        conditions = predicates(step, selection)
+        if not conditions:
+            continue  # An unfiltered baseline does not establish capability coverage.
         group = api.native.columns[api.native.aliases[selection.column]]
-        rows.update(api.native.row_aliases[r] for r in selection.rows) if selection.rows else rows.update(group['rows'])
-    matching, unknown = set(), 0
-    for row in rows:
-        outcomes = []
-        for predicate in step.attribute_filters:
-            state = api.native.attribute_states[predicate.attribute_id].get(row)
-            outcomes.append(None if state is None else state is (predicate.state == 'present'))
-        if False in outcomes:
-            continue
-        if None in outcomes:
-            unknown += 1
-        else:
-            matching.add(row)
-    return {'attributes': [{'attribute_id': p.attribute_id, 'name': api.native.attributes[p.attribute_id]['data']['name'],
-                            'required_state': p.state} for p in step.attribute_filters],
+        candidates = {api.native.row_aliases[r] for r in selection.rows} if selection.rows else set(group['rows'])
+        rows.update(candidates)
+        selected, unknown = set(), set()
+        for row in candidates:
+            outcomes = [None if (state := api.native.attribute_states[p.attribute_id].get(row)) is None
+                        else state is (p.state == 'present') for p in conditions]
+            if False in outcomes:
+                continue
+            if None in outcomes:
+                unknown.add(row)
+            else:
+                selected.add(row)
+        matching.update(selected)
+        unknown_rows.update(unknown)
+        for predicate in conditions:
+            item = attributes.setdefault((predicate.attribute_id, predicate.state), {
+                'attribute_id': predicate.attribute_id,
+                'name': api.native.attributes[predicate.attribute_id]['data']['name'],
+                'required_state': predicate.state, 'matching_row_ids': set()})
+            item['matching_row_ids'].update(selected)
+        selections.append({'column': selection.column, 'candidate_configurations': len(candidates),
+                           'supported_matching_configurations': len(selected), 'unknown_configurations': len(unknown)})
+    matching -= unknown_rows
+    return {'attributes': [{**item, 'matching_row_ids': sorted(item['matching_row_ids'])} for item in attributes.values()],
             'candidate_configurations': len(rows), 'supported_matching_configurations': len(matching),
-            'unknown_configurations': unknown, 'known_nonmatching_configurations': len(rows)-unknown-len(matching),
-            'scope': 'source_supported_members_only', 'matching_row_ids': sorted(matching)}
+            'unknown_configurations': len(unknown_rows), 'known_nonmatching_configurations': len(rows)-len(unknown_rows)-len(matching),
+            'selections': selections, 'scope': 'selection_scoped_source_memberships', 'matching_row_ids': sorted(matching)}
 
 
 def matches(api, predicate, row, plan, rd, cache):
@@ -91,7 +114,7 @@ def source_evidence(api, summary, rd):
     declarations = set()
     for predicate in summary['attributes']:
         aid = predicate['attribute_id']
-        for row in summary['matching_row_ids']:
+        for row in predicate.get('matching_row_ids', summary['matching_row_ids']):
             oid = api.native.attribute_membership_ids[aid][row]
             declarations.update(rd.get(oid)['data']['declaration_ids'])
     evidence = []

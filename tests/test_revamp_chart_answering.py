@@ -1,0 +1,207 @@
+import hashlib
+import json
+import threading
+from types import SimpleNamespace
+
+import pytest
+
+from evidence_planner.revamp.chart_answering import VISION_MODEL, candidates, read_chart_context
+from evidence_planner.revamp.logical import RetrievalQuery
+from evidence_planner.revamp.resources import EvidenceResources
+from evidence_planner.revamp.semantic_review import review_answer
+from evidence_planner.revamp.source_context import SourceContext
+from evidence_planner.revamp.synthesis import packet
+
+
+@pytest.fixture
+def fixture():
+    regions = {f'region:{i}': {'id': f'region:{i}', 'kind': 'region', 'paper_id': 'p',
+               'data': {'visual_kind': 'chart', 'original_caption': 'A chart'}} for i in range(3)}
+    figures = {'figure:'+str(i): {'id': 'figure:'+str(i), 'data': {
+        'panels': [{'id': 'p0', 'label': 'Comparison', 'chart_type': 'line', 'bbox': [0,0,1,1]}],
+        'axes': [], 'series': [{'label': 'Model-X', 'panel_id': 'p0'}]}} for i in range(3)}
+    api = SimpleNamespace(native=SimpleNamespace(regions=regions, source_context=SourceContext([])),
+        store=SimpleNamespace(get=figures.__getitem__), source_crop=lambda rid: b'source-png-'+rid.encode(),
+        source=lambda record, rd: {'paper_id': record['paper_id'], 'region_id': record['id'], 'crop_url': '/api/crop'})
+    query = RetrievalQuery(question='How does performance change?', kind='semantic', labels=('figure',),
+                           paper_ids=('p',), region_ids=('region:0',))
+    result = {'evidence': [], 'measurements': [], 'analytical': None}
+    return api, query, result
+
+
+def provider(response, calls):
+    class FakeProvider:
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, messages, **kwargs):
+            calls.append((messages, kwargs))
+            return {'response': {'choices': [{'message': {'content': json.dumps(response)}}]}, 'replayed': False}
+    return FakeProvider
+
+
+def observation(**changes):
+    return dict(region_id='region:0', panel_ids=['p0'], kind='trend', text='Performance rises as sample size increases.') | changes
+
+
+def test_source_images_are_attached_and_only_qualitative_evidence_is_added(fixture):
+    api, query, result = fixture
+    calls=[]
+    info, images = read_chart_context(api, query.question, query, result,
+        provider_factory=provider({'observations': [observation()], 'unreadable_regions': []}, calls))
+    assert info['status']=='ok' and len(calls)==1
+    assert calls[0][1]['model']==VISION_MODEL
+    content=calls[0][0][1]['content']
+    assert any(c['type']=='image_url' and c['image_url']['url'].startswith('data:image/png;base64,') for c in content)
+    assert 'raw' not in info['images'][0]
+    assert images[0]['sha256']==hashlib.sha256(images[0]['raw']).hexdigest()
+    evidence=result['evidence'][0]
+    assert evidence['kind']=='visual_observation' and 'not a verbatim paper quote' in evidence['text']
+    assert result['measurements']==[] and result['analytical'] is None
+    assert packet(result)['S1']['image_sha256']==images[0]['sha256']
+
+
+@pytest.mark.parametrize('changes', [dict(region_id='foreign'),dict(panel_ids=['foreign']),dict(text='The exact reward is 87.6.')])
+def test_wrong_image_panel_or_invented_scalar_is_rejected(fixture, changes):
+    api, query, result=fixture
+    info, images=read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[observation(**changes)],'unreadable_regions':[]},[]))
+    assert info['status']=='unavailable' and not images
+    assert not result['evidence'] and not result['measurements']
+
+
+def test_numerical_passage_only_and_foreign_paper_queries_do_not_trigger_vision(fixture):
+    api, query, result=fixture
+    assert candidates(api,query.model_copy(update={'kind':'numerical'}),result)==[]
+    assert candidates(api,query.model_copy(update={'labels':('passage',)}),result)==[]
+    assert candidates(api,query.model_copy(update={'paper_ids':('foreign',)}),result)==[]
+    api.native.regions['region:0']['data']['visual_kind']='diagram'
+    assert candidates(api,query,result)==[]
+
+
+def test_image_budget_and_unreadability_are_explicit(fixture):
+    api, query, result=fixture
+    query=query.model_copy(update={'region_ids':tuple(api.native.regions)})
+    calls=[]
+    info,images=read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[],'unreadable_regions':['region:0','region:1']},calls))
+    assert len(images)==2 and info['omitted_regions']==['region:2']
+    assert info['unreadable_regions']==['region:0','region:1']
+    assert len([c for c in calls[0][0][1]['content'] if c['type']=='image_url'])==2
+
+
+def test_image_review_sees_pixels_and_can_reject_a_well_cited_visual_claim(fixture):
+    api, query, result=fixture
+    _,images=read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[observation()],'unreadable_regions':[]},[]))
+    calls=[]
+    answer={'status':'grounded_candidate','sentences':[{'text':'Performance falls.', 'citations':['S1'],
+              'quotes':[result['evidence'][0]['text']]}], 'sources':packet(result),'limitations':[]}
+    reviewed=review_answer(query.question,answer,images=images,model=VISION_MODEL,
+        provider_factory=provider({'supported':False,'answers_question':True,'issues':['The curve rises.']},calls))
+    assert reviewed['status']=='rejected_semantic_mismatch' and not reviewed['sentences']
+    assert any(c['type']=='image_url' for c in calls[0][0][1]['content'])
+    assert calls[0][1]['model']==VISION_MODEL
+
+
+def test_changed_crop_hash_is_rejected_and_crop_does_not_reacquire_request_lock(tmp_path):
+    path=tmp_path/'data/extracted/chart.png'
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b'png')
+    records={'r':{'kind':'region','anchor_ids':['a']},
+        'a':{'data':{'crop_path':str(path.relative_to(tmp_path)), 'crop_sha256':hashlib.sha256(b'png').hexdigest()}}}
+    api=SimpleNamespace(root=tmp_path,store=SimpleNamespace(get=records.__getitem__),lock=threading.Lock())
+    # Runtime already owns this non-reentrant lock when preparing image evidence.
+    with api.lock:
+        assert EvidenceResources.source_crop(api,'r')==b'png'
+    path.write_bytes(b'changed')
+    with pytest.raises(ValueError,match='crop changed'):
+        EvidenceResources.source_crop(api,'r')
+    records['a']['data']['crop_path']='../../outside.png'
+    with pytest.raises(ValueError,match='Invalid source crop path'):
+        EvidenceResources.source_crop(api,'r')
+
+
+def test_image_review_retains_supported_partial_results_but_labels_them_incomplete(fixture):
+    api, query, result=fixture
+    _,images=read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[observation()],'unreadable_regions':[]},[]))
+    answer={'status':'grounded_candidate','sentences':[{'text':'Performance rises.', 'citations':['S1'],
+              'quotes':[result['evidence'][0]['text']]}], 'sources':packet(result),'limitations':[]}
+    reviewed=review_answer(query.question,answer,images=images,model=VISION_MODEL,
+        provider_factory=provider({'supported':True,'answers_question':False,'issues':['The axis scale was not addressed.']},[]))
+    assert reviewed['status']=='partial_evidence' and reviewed['sentences']==answer['sentences']
+    assert reviewed['limitations']==['The axis scale was not addressed.']
+
+
+def test_truncated_vision_review_cannot_be_treated_as_approval():
+    class Truncated:
+        def __init__(self, **kwargs):pass
+        def close(self):pass
+        def chat(self, *args, **kwargs):
+            return {'response':{'choices':[{'message':{'content':'{"supported": true,'}}]}}
+    answer={'status':'grounded_candidate','sentences':[],'sources':{},'limitations':[]}
+    reviewed=review_answer('Question',answer,images=[{'region_id':'r','raw':b'png'}],
+                           model=VISION_MODEL,provider_factory=Truncated)
+    assert reviewed['status']=='review_unavailable' and not reviewed['sentences']
+    assert reviewed['review_error_type']=='ValidationError'
+
+
+def test_category_matrix_requires_every_source_category_and_reports_near_ties(fixture):
+    api, query, result=fixture
+    figure=api.store.get('figure:0')['data']
+    figure['panels'][0]['chart_type']='bar'
+    figure['series']=[{'label':label,'panel_id':'p0'} for label in ['Baseline','Treatment']]
+    figure['axes']=[{'side':'x','panel_id':'p0','ticks':[{'text':v} for v in ['Alpha','Beta','Gamma']]}]
+    query=query.model_copy(update={'question':'Which categories improve?'})
+    checks={'region:0/p0':{'Alpha':'first_higher','Beta':'second_higher','Gamma':'indistinguishable'}}
+    info,images=read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[],'unreadable_regions':[],'category_checks':checks},[]))
+    assert info['status']=='ok' and info['observations']==3 and images
+    assert info['unresolved_categories']==['Comparison: Gamma']
+    assert any('for Beta, Treatment is higher than Baseline' in e['text'] for e in result['evidence'])
+    del checks['region:0/p0']['Gamma']
+    fresh={'evidence':[],'measurements':[],'analytical':None}
+    info,images=read_chart_context(api,query.question,query,fresh,
+        provider_factory=provider({'observations':[],'unreadable_regions':[],'category_checks':checks},[]))
+    assert info['status']=='unavailable' and not images and not fresh['evidence']
+
+
+def test_review_diagnostics_do_not_introduce_a_numeric_estimate_into_answer_limitations():
+    answer={'status':'grounded_candidate','sentences':[],'sources':{},'limitations':[]}
+    reviewed=review_answer('Exact final coordinate?',answer,images=[{'region_id':'r','raw':b'png'}],model=VISION_MODEL,
+        provider_factory=provider({'supported':False,'answers_question':False,'issues':['The point is approximately 0.8.']},[]))
+    assert '0.8' not in ' '.join(reviewed['limitations'])
+    assert reviewed['status']=='rejected_semantic_mismatch'
+
+
+@pytest.mark.parametrize('info', [
+    {'status':'unavailable'}, {'status':'ok','omitted_regions':['r']},
+    {'status':'ok','unreadable_regions':['r']}, {'status':'ok','unresolved_categories':['Panel: Small bars']},
+])
+def test_application_coverage_gaps_always_qualify_an_approved_answer(info):
+    from evidence_planner.revamp.chart_answering import qualify_chart_answer
+    answer={'status':'grounded_candidate','sentences':[],'limitations':[]}
+    result=qualify_chart_answer(answer,info)
+    assert result['status']=='partial_evidence' and result['limitations']
+
+
+def test_visual_citations_survive_a_crowded_text_packet(fixture):
+    from evidence_planner.revamp.synthesis import synthesize
+    api, query, result=fixture
+    read_chart_context(api,query.question,query,result,
+        provider_factory=provider({'observations':[observation()],'unreadable_regions':[]},[]))
+    visual=result['evidence'].pop()
+    result['evidence']=[{'id':f'old-{i}','text':'Background text. '*60,'source':{}} for i in range(99)]+[visual]
+    class Writer:
+        def __init__(self,**kwargs):pass
+        def close(self):pass
+        def chat(self,messages,**kwargs):
+            payload=json.loads(messages[1]['content'])
+            assert 'S100' in payload['evidence']
+            assert sum(len(v['text']) for v in payload['evidence'].values())<=28000
+            span=next(iter(payload['support_spans']['S100']))
+            return {'response':{'choices':[{'message':{'content':json.dumps({'sentences':[
+                {'text':'Performance rises as sample size increases.','supports':[{'source':'S100','span':span}]}],
+                'limitations':[]})}}]}, 'replayed':False}
+    answer=synthesize(query.question,result,'generation',provider_factory=Writer)
+    assert answer['status']=='grounded_candidate' and answer['sources']['S100']['kind']=='visual_observation'

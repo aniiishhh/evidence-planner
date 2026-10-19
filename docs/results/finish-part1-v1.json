@@ -1,0 +1,1039 @@
+{
+  "scope": "Finish checklist part 1 only",
+  "date": "2026-10-18",
+  "model": "deepseek/deepseek-v4.1-flash-1017:nitro",
+  "generation_id": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+  "implementation": {
+    "src/evidence_planner/revamp/catalog_retrieval.py": "ab8ddfa028c3ec2311bec67f6075767a7da0916b492dffc10f07d3e52b5743e0",
+    "src/evidence_planner/revamp/grounded_query.py": "fb48a07f436e62768482861a9b3a1182bd9796c894b9fd68b4449dedcf28dc69",
+    "src/evidence_planner/revamp/grounded_runtime.py": "bbc435aee5680b67cc5950ff1802152a23dd10dc2e23dfca4e876a2c39b1b158",
+    "src/evidence_planner/revamp/resources.py": "acd86b1d2c37252f66a4a9bf22c24eafcb71a01c590c3d7aefb563c317d4191a",
+    "src/evidence_planner/revamp/source_context.py": "24d774426f37d9a02b59ea22fe734f7b0781dab6808f5c0b0b46434a9aa6aafb",
+    "src/evidence_planner/revamp/retrieval_stages.py": "64dafc2f9a6b3da75b625c2a7a09544856a229d4dcfe43c87288c5ac326ddfe8"
+  },
+  "changes": [
+    "Conditional exact-vector catalog fallback with reciprocal-rank fusion and source-paper restrictions",
+    "One byte-budgeted expansion beyond fixed 24 regions; previously offered regions and continuation families retained",
+    "Non-exhaustive semantic discovery can continue after metadata budget exhaustion; numerical completeness guards retained",
+    "Generation-bound query-vector reuse between stages",
+    "Separately planned same-paper passage retrieval and literal lexical/vector span fusion",
+    "Focused context query from existing scope call, bounded question-clause/caption retrieval, plural matching, scoped keyword statistics",
+    "Source span validation, budget limits and retrieval/cost diagnostics retained"
+  ],
+  "verification": {
+    "focused_tests_passed": 80,
+    "changed_code_lint": "passed",
+    "metadata_scale_fixture": "100 fictional paper metadata entries, 400 regions; byte budget and source filtering checked, not 100 real-paper ingestion",
+    "more_than_24_regions": "44 regions of one required fictional paper covered in the expansion test",
+    "live_development_executions": 8,
+    "qualification": "Incremental development checks across successive fixes, not an unchanged-code final suite, independent human benchmark or new 26-question accuracy score. Earlier failed/incomplete attempts retained.",
+    "final_agent_e_observation_types_retrieved": {
+      "text only": true,
+      "input fields": true,
+      "all fields": true
+    },
+    "final_agent_e_answer_assessment": "Names all three supported observation options and describes the planner/browser-agent relationship; source-supported development success.",
+    "negative_guard": "Universal-best question declined; exhaustive numerical metadata coverage also checked in tests."
+  },
+  "estimator": {
+    "current_status": "uncalibrated_native_operators",
+    "reason": "Source/runtime code changes invalidate the previous fitted model identity. The hash guard correctly selects analytical work estimates. Old model files and published measurements are unchanged. Recalibration belongs to checklist item 5."
+  },
+  "remaining": [
+    "Numerical population/operand/configuration ownership improvements (part 2)",
+    "Query-time chart images (part 3)",
+    "Cross-paper execution semantics (part 4)",
+    "Estimator refit/comparisons (part 5)",
+    "Consolidated QA and baseline comparison (part 6)",
+    "Final UI/cleanup/delivery (part 7)"
+  ],
+  "checks": [
+    {
+      "case": "agent-e",
+      "path": "artifacts/revamp/finish-part1-v1/agent-e.json",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer": "Agent-E provides multiple options for DOM observation, allowing flexible selection of one fit for the task. The browser navigation agent has predefined primitive or foundational skills for observing denoised browser state and controlling the browser instance using Playwright. The browser navigation agent executes individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute, and reporting task success or failure back to the planner. The planner decomposes the user task into a sequence of steps and delegates the next step to the browser navigation agent, which is implemented as a nested chat freshly instantiated by the Planner for each run.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 3831,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 245,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 199.26629168912768,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 66,
+              "entity_json_bytes": 106737
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 9.427000302821398,
+            "cached": false
+          },
+          "scope_search_limited": null
+        }
+      ],
+      "answer_context": {
+        "status": "ok",
+        "method": "lexical_vector_source_span_fusion",
+        "paper_ids": [
+          "2407.13032v1"
+        ],
+        "vector_record_ids": [
+          "search:passage:2407.13032v1:paragraph:#/texts/49:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/36:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/34:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/26:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/11:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/22:chunk-0:0"
+        ],
+        "source_span_ids": [
+          "source_text:2407.13032v1:paragraph:#/texts/49@0:222",
+          "source_text:2407.13032v1:paragraph:#/texts/34@0:627",
+          "source_text:2407.13032v1:paragraph:#/texts/36@0:1070",
+          "source_text:2407.13032v1:paragraph:#/texts/22@0:980",
+          "source_text:2407.13032v1:paragraph:#/texts/26@0:412",
+          "source_text:2407.13032v1:paragraph:#/texts/11@0:186",
+          "source_text:2407.13032v1:paragraph:#/texts/35@0:261",
+          "source_text:2407.13032v1:paragraph:#/texts/37@0:46"
+        ],
+        "lexical_candidates": 12,
+        "selected_spans": 8,
+        "characters": 3804,
+        "work": {
+          "entity_fetches": 22,
+          "entity_json_bytes": 41379
+        },
+        "elapsed_ms": 1.8651247955858707
+      }
+    },
+    {
+      "case": "showui",
+      "path": "artifacts/revamp/finish-part1-v1/showui.json",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer": "ShowUI builds a UI patch-wise connected graph from the screenshot, treating each patch as a node and connecting neighboring patches with the same RGB values into connected components to capture redundancy relationships. During training, a random subset of tokens is selected within each component for efficient visual modeling, which retains their original position relationship rather than pooling tokens and losing positional information. This lets the method group and simplify redundant areas while preserving essential visual elements identified by their unique RGB patterns.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 5773,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 245,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 193.92691692337394,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 68,
+              "entity_json_bytes": 195249,
+              "request_entity_cache_hits": 9
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 18.817249685525894,
+            "cached": false
+          },
+          "scope_search_limited": null
+        }
+      ],
+      "answer_context": {
+        "status": "ok",
+        "method": "lexical_vector_source_span_fusion",
+        "paper_ids": [
+          "2411.17465v1"
+        ],
+        "vector_record_ids": [
+          "search:passage:2411.17465v1:paragraph:#/texts/160:chunk-0:0",
+          "search:passage:2411.17465v1:paragraph:#/texts/60:chunk-0:0",
+          "search:passage:2411.17465v1:paragraph:#/texts/262:chunk-0:0",
+          "search:passage:2411.17465v1:paragraph:#/texts/119:chunk-0:0",
+          "search:passage:2411.17465v1:paragraph:#/texts/120:chunk-0:0",
+          "search:passage:2411.17465v1:paragraph:#/texts/62:chunk-0:0"
+        ],
+        "source_span_ids": [
+          "source_text:2411.17465v1:paragraph:#/texts/160@0:651",
+          "source_text:2411.17465v1:paragraph:#/texts/62@0:673",
+          "source_text:2411.17465v1:paragraph:#/texts/262@0:484",
+          "source_text:2411.17465v1:paragraph:#/texts/60@0:346",
+          "source_text:2411.17465v1:paragraph:#/texts/7@0:238",
+          "source_text:2411.17465v1:paragraph:#/texts/119@0:1328",
+          "source_text:2411.17465v1:paragraph:#/texts/120@0:389",
+          "source_text:2411.17465v1:paragraph:#/texts/161@0:239"
+        ],
+        "lexical_candidates": 12,
+        "selected_spans": 8,
+        "characters": 4348,
+        "work": {
+          "entity_fetches": 22,
+          "entity_json_bytes": 44100
+        },
+        "elapsed_ms": 1.909082755446434
+      }
+    },
+    {
+      "case": "cost-control",
+      "path": "artifacts/revamp/finish-part1-v1/cost-control.json",
+      "status": "ok",
+      "answer_status": "executed_facts",
+      "answer": "Total \u00b7 Cost: 447.37 USD.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 3923,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 3,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P05",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0.50688,
+                  "vector_dimensions": 0.50688,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 109.03200000000001
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": false,
+              "elapsed_ms": 195.2152089215815,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 37,
+              "entity_json_bytes": 220690,
+              "request_entity_cache_hits": 58
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 198,
+              "vector_build_rows": 198,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 216.86349995434284,
+            "cached": false
+          },
+          "scope_search_limited": null
+        }
+      ],
+      "answer_context": {
+        "elapsed_ms": 0
+      }
+    },
+    {
+      "case": "discovery",
+      "path": "artifacts/revamp/finish-part1-v1/discovery.json",
+      "status": "clarification",
+      "answer_status": null,
+      "answer": "",
+      "message": "Source interpretation failed: The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison",
+      "catalog": [],
+      "answer_context": null
+    },
+    {
+      "case": "exhaustive-guard",
+      "path": "artifacts/revamp/finish-part1-v1/exhaustive-guard.json",
+      "status": "clarification",
+      "answer_status": null,
+      "answer": "",
+      "message": "Source interpretation failed: The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison",
+      "catalog": [],
+      "answer_context": null
+    },
+    {
+      "case": "agent-e-final",
+      "path": "artifacts/revamp/finish-part1-v1/agent-e-final.json",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer": "Agent-E provides multiple options for DOM observation, allowing flexible selection of one fit for the task. The browser navigation agent has predefined primitive or foundational skills for observing denoised browser state and controlling the browser instance using Playwright. The browser navigation agent executes individual sub tasks by sensing the page using different DOM distillation capabilities available to it, finding the next actions to execute, and reporting task success or failure back to the planner. This tiered architecture insulates the planner agent from the noisy details of the website and DOM while freeing the browser navigation agent from overall task planning and orchestration.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 3831,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 245,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 199.26629168912768,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 66,
+              "entity_json_bytes": 106737
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 8.989416062831879,
+            "cached": false
+          },
+          "scope_search_limited": null
+        }
+      ],
+      "answer_context": {
+        "status": "ok",
+        "method": "lexical_vector_source_span_fusion",
+        "paper_ids": [
+          "2407.13032v1"
+        ],
+        "vector_record_ids": [
+          "search:passage:2407.13032v1:paragraph:#/texts/49:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/36:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/34:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/26:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/11:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/22:chunk-0:0"
+        ],
+        "source_span_ids": [
+          "source_text:2407.13032v1:paragraph:#/texts/49@0:222",
+          "source_text:2407.13032v1:paragraph:#/texts/34@0:627",
+          "source_text:2407.13032v1:paragraph:#/texts/36@0:1070",
+          "source_text:2407.13032v1:paragraph:#/texts/26@0:412",
+          "source_text:2407.13032v1:paragraph:#/texts/22@0:980",
+          "source_text:2407.13032v1:paragraph:#/texts/92@0:178",
+          "source_text:2407.13032v1:paragraph:#/texts/11@0:186",
+          "source_text:2407.13032v1:paragraph:#/texts/87@0:984",
+          "source_text:2407.13032v1:paragraph:#/texts/35@0:261",
+          "source_text:2407.13032v1:paragraph:#/texts/43@0:153",
+          "source_text:2407.13032v1:paragraph:#/texts/55@0:260",
+          "source_text:2407.13032v1:paragraph:#/texts/88@0:156"
+        ],
+        "lexical_candidates": 12,
+        "selected_spans": 12,
+        "characters": 5489,
+        "work": {
+          "entity_fetches": 30,
+          "entity_json_bytes": 56769
+        },
+        "elapsed_ms": 3.558542113751173
+      }
+    },
+    {
+      "case": "discovery-final",
+      "path": "artifacts/revamp/finish-part1-v1/discovery-final.json",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer": "WALT turns repeated website interactions into reusable, callable tools by reverse-engineering latent website functionality into reusable invocable tools. Its construction and validation stage registers each tool as a callable action and executes it end-to-end against pre-vetted test inputs, with failures feeding back to refine the tool. WALT reports discovering over 50 reusable tools across search and filtering, content creation and management, and communication or social interactions.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 6304,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 245,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 189.57208329811692,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 62,
+              "entity_json_bytes": 291961,
+              "request_entity_cache_hits": 16
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 20.46937495470047,
+            "cached": false
+          },
+          "scope_search_limited": null
+        },
+        {
+          "round": 2,
+          "offered_regions": 40,
+          "payload_bytes": 21844,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 217,
+          "expansion_policy": "scope_and_byte_budget",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 189.57208329811692,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 62,
+              "entity_json_bytes": 291961,
+              "request_entity_cache_hits": 16
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 0,
+            "cached": true,
+            "cached_origin_ms": 20.46937495470047
+          },
+          "scope_search_limited": true
+        }
+      ],
+      "answer_context": {
+        "status": "ok",
+        "method": "lexical_vector_source_span_fusion",
+        "paper_ids": [
+          "2510.01524v1"
+        ],
+        "vector_record_ids": [
+          "search:passage:2510.01524v1:paragraph:#/texts/32:chunk-0:0",
+          "search:passage:2510.01524v1:paragraph:#/texts/130:chunk-0:0",
+          "search:passage:2510.01524v1:paragraph:#/texts/13:chunk-0:0",
+          "search:passage:2510.01524v1:paragraph:#/texts/25:chunk-0:0",
+          "search:passage:2510.01524v1:paragraph:#/texts/5:chunk-0:0",
+          "search:passage:2510.01524v1:paragraph:#/texts/14:chunk-0:0"
+        ],
+        "source_span_ids": [
+          "source_text:2510.01524v1:paragraph:#/texts/130@0:587",
+          "source_text:2510.01524v1:paragraph:#/texts/32@0:511",
+          "source_text:2510.01524v1:paragraph:#/texts/25@0:563",
+          "source_text:2510.01524v1:paragraph:#/texts/14@0:565",
+          "source_text:2510.01524v1:paragraph:#/texts/31@0:553",
+          "source_text:2510.01524v1:paragraph:#/texts/13@0:704",
+          "source_text:2510.01524v1:paragraph:#/texts/5@0:1151",
+          "source_text:2510.01524v1:paragraph:#/texts/9@0:619",
+          "source_text:2510.01524v1:paragraph:#/texts/49@0:289",
+          "source_text:2510.01524v1:paragraph:#/texts/16@0:812",
+          "source_text:2510.01524v1:paragraph:#/texts/33@0:519",
+          "source_text:2510.01524v1:paragraph:#/texts/47@0:683"
+        ],
+        "lexical_candidates": 11,
+        "selected_spans": 12,
+        "characters": 7556,
+        "work": {
+          "entity_fetches": 30,
+          "entity_json_bytes": 62749
+        },
+        "elapsed_ms": 2.3044170811772346
+      }
+    },
+    {
+      "case": "agent-e-focused-query",
+      "path": "artifacts/revamp/finish-part1-v1/agent-e-focused-query.json",
+      "status": "ok",
+      "answer_status": "grounded_candidate",
+      "answer": "Agent-E supports multiple DOM synthesis techniques, allowing the browser navigation agent to choose the approach best suited for the task, such as Get DOM with text-only content for summarization, input fields for search, or all fields to list interactive elements. The browser navigation agent also has primitive skills for observing denoised browser state, and change observation monitors the outcome of each action to provide verbal feedback to the agent. In the tiered architecture, the planner breaks the user task into subtasks and delegates them one at a time to the browser navigation agent, which senses the page using its DOM distillation capabilities and reports success or failure back to the planner. This separation insulates the planner from noisy website and DOM details while freeing the browser navigation agent from overall task planning and orchestration.",
+      "message": null,
+      "catalog": [
+        {
+          "round": 1,
+          "offered_regions": 12,
+          "payload_bytes": 3831,
+          "candidate_catalog_complete": false,
+          "omitted_regions": 245,
+          "expansion_policy": "initial_shortlist",
+          "semantic_fallback": {
+            "status": "ok",
+            "method": "existing_exact_evidence_vectors",
+            "selected": "P06",
+            "plans": [
+              {
+                "id": "P05",
+                "label": "Filter source metadata \u2192 FAISS subset",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 1.0,
+                  "P06": 0.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 7.1296,
+                  "vector_dimensions": 7.1296,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 1102.44
+              },
+              {
+                "id": "P06",
+                "label": "Global FAISS \u2192 filter source metadata",
+                "eligible": true,
+                "reason": "Same exact eligible-vector and source-link contract",
+                "estimated_work": {
+                  "N_SCAN": 0.0,
+                  "N_POST": 0.0,
+                  "N_ORDER": 0.0,
+                  "P05": 0.0,
+                  "P06": 1.0,
+                  "P05_POST": 0.0,
+                  "P05_SCAN": 0.0,
+                  "P06_POST": 0.0,
+                  "P06_SCAN": 0.0,
+                  "scanned": 0.0,
+                  "posted": 0.0,
+                  "covered": 0.0,
+                  "subset_dimensions": 0,
+                  "vector_dimensions": 8.33536,
+                  "witnesses": 32,
+                  "attribute_probes": 0.0,
+                  "attribute_build_rows": 0.0,
+                  "entity_mib": 0.0,
+                  "source_mib": 0.0,
+                  "proof_records": 0.0,
+                  "proof_mib": 0.0
+                },
+                "estimated_cost_units": 449.768
+              }
+            ],
+            "embedding": {
+              "provider_replayed": true,
+              "elapsed_ms": 199.26629168912768,
+              "resident_reused": false
+            },
+            "work": {
+              "resident_vector_metadata_rows_examined": 3256,
+              "vector_result_metadata_fetches": 32,
+              "entity_fetches": 66,
+              "entity_json_bytes": 106737
+            },
+            "vector_work": {
+              "scanned": 64,
+              "postings": 0,
+              "fetches": 0,
+              "bytes_read": 0,
+              "sorted_rows": 0,
+              "seeks": 0,
+              "hydrated": 0,
+              "vector_comparisons": 3256,
+              "vector_build_rows": 0,
+              "semantic_decisions": 0,
+              "join_rows": 0,
+              "switches": 0
+            },
+            "elapsed_ms": 8.405874948948622,
+            "cached": false
+          },
+          "scope_search_limited": null
+        }
+      ],
+      "answer_context": {
+        "status": "ok",
+        "method": "lexical_vector_source_span_fusion",
+        "paper_ids": [
+          "2407.13032v1"
+        ],
+        "vector_record_ids": [
+          "search:passage:2407.13032v1:paragraph:#/texts/49:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/36:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/34:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/26:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/11:chunk-0:0",
+          "search:passage:2407.13032v1:paragraph:#/texts/22:chunk-0:0"
+        ],
+        "source_span_ids": [
+          "source_text:2407.13032v1:paragraph:#/texts/34@0:627",
+          "source_text:2407.13032v1:paragraph:#/texts/49@0:222",
+          "source_text:2407.13032v1:paragraph:#/texts/36@0:1070",
+          "source_text:2407.13032v1:paragraph:#/texts/26@0:412",
+          "source_text:2407.13032v1:paragraph:#/texts/22@0:980",
+          "source_text:2407.13032v1:paragraph:#/texts/28@0:364",
+          "source_text:2407.13032v1:paragraph:#/texts/92@0:178",
+          "source_text:2407.13032v1:paragraph:#/texts/11@0:186",
+          "source_text:2407.13032v1:paragraph:#/texts/87@0:984",
+          "source_text:2407.13032v1:paragraph:#/texts/94@0:1299",
+          "source_text:2407.13032v1:paragraph:#/texts/40@0:469",
+          "source_text:2407.13032v1:paragraph:#/texts/35@0:261"
+        ],
+        "lexical_candidates": 12,
+        "selected_spans": 12,
+        "focused_query": "browser observation DOM options sensing skills planner browser navigation agent architecture",
+        "characters": 7052,
+        "work": {
+          "entity_fetches": 30,
+          "entity_json_bytes": 71842
+        },
+        "elapsed_ms": 4.379916936159134
+      }
+    }
+  ]
+}

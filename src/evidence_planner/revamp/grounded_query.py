@@ -9,12 +9,24 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from evidence_planner.revamp.fast_provider import FastProvider
-from evidence_planner.revamp.scope_selection import reporting_papers
+from evidence_planner.revamp.scope_selection import multi_paper_hints, reporting_papers
 from evidence_planner.revamp.scope_selection import schema as scope_schema_for
 
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+class SourceRequest(Strict):
+    paper_id: str
+    question: str = Field(min_length=1, max_length=700)
+    original_excerpt: str = Field(default="", max_length=1200)
+    focus_excerpts: list[str] = Field(default_factory=list, max_length=6,
+        description="Literal pieces of the original question which together ask ONLY this paper's part; retain operation, metric and conditions")
+    kind: Literal["numerical", "semantic"] = Field(default="semantic",
+        description="numerical for requested quantities, arithmetic, counts or distinct lists EVEN IF UNAVAILABLE; semantic only for qualitative explanations")
+    population: Literal["full_source", "specified"] = Field(default="specified",
+        description="full_source for an unfiltered comparison-wide property list, including baseline models; specified for explicit restrictions")
 
 
 class Scope(Strict):
@@ -28,16 +40,20 @@ class Scope(Strict):
     attribute_ids: list[str] = Field(default_factory=list, max_length=4)
     search_more: bool = False
     population_scope: Literal["selected_source", "whole_paper", "whole_corpus"] = "selected_source"
-
-
-class Selection(Strict):
-    column: str
-    rows: list[str]  # Empty means the entire source column, not an inferred row substring.
+    multi_requests: list[SourceRequest] = Field(default_factory=list, max_length=6)
+    combine: Literal["separate", "rank", "mean", "sum"] = "separate"
+    combine_direction: Literal["higher", "lower"] = "higher"
 
 
 class AttributeFilter(Strict):
     attribute_id: str
     state: Literal["present", "absent"]
+
+
+class Selection(Strict):
+    column: str
+    rows: list[str]  # Empty means the entire source column, not an inferred row substring.
+    attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
 
 
 class RowPredicate(Strict):
@@ -101,6 +117,8 @@ class Program(Strict):
 
 
 def call(api, schema, instruction, payload, tokens=2600, schema_override=None):
+    from evidence_planner.revamp.schema_compaction import compact_schema
+
     raw = api.chat(
         [
             {
@@ -109,7 +127,7 @@ def call(api, schema, instruction, payload, tokens=2600, schema_override=None):
             },
             {"role": "user", "content": json.dumps(payload)},
         ],
-        schema=schema_override or schema.model_json_schema(),
+        schema=compact_schema(schema_override or schema.model_json_schema()),
         max_tokens=tokens,
     )
     return schema.model_validate_json(raw["response"]["choices"][0]["message"]["content"])
@@ -122,7 +140,10 @@ kind=numerical for lookups, comparisons, exact numbers, ranks, counts and arithm
 
 
 SCOPE_PROMPT += """
-Set needs_source_context=true for a numerical request whose population depends on interpreting an architectural capability, ablation inheritance, or a property described in prose rather than a literal table field. This is an intent requirement, not a claim the evidence exists. Set false for straightforward literal row/header/configuration filters and ordinary arithmetic. context_query is a short search for the required PROPERTY/DEFINITION, excluding benchmark, paper-name and score/ranking boilerplate that can drown out that property. Use an empty context_query when needs_source_context=false. Do not treat a paper's architecture as the architecture of every baseline or ablation row."""
+Set needs_source_context=true for a numerical request whose population depends on interpreting an architectural capability, ablation inheritance, or a property described in prose rather than a literal table field. This is an intent requirement, not a claim the evidence exists. Set false for straightforward literal row/header/configuration filters and ordinary arithmetic. context_query is a short search for the required PROPERTY/DEFINITION, excluding benchmark, paper-name and score/ranking boilerplate that can drown out that property. Use an empty context_query for literal numerical requests. For semantic explanations that request passages, provide a focused context_query with the technical concepts needed to answer ALL question parts, using terms in the question and source captions. This is a retrieval query, never an answer, numerical value or new condition. Do not treat a paper's architecture as the architecture of every baseline or ablation row."""
+
+SCOPE_PROMPT += """
+This is a bounded metadata shortlist, not the full database. matching_labels are literal search cues, not filters or proof that every matching configuration is shown. metadata_truncated marks omitted caption/header detail. Set search_more=true if plausible sources or continuations are missing; one byte-budgeted expansion is available. population_scope=whole_paper or whole_corpus declares an exhaustive population requirement; a candidate shortlist is never evidence of a global maximum or complete coverage. Choose selected_source only for a population actually defined by the user's source/experiment request, not to evade a broad question."""
 
 COMPILE_PROMPT = """Compile a source-grounded logical program; never answer or choose a physical access route. Only aliases in this catalog may be used.
 A threshold against a literal number in the question is a one-column lookup with lower/upper bounds, NOT compare_rows. For example 'exceed 12%' uses lookup, lower='12', lower_inclusive=false, upper=''. compare_rows is ONLY for comparing two DISTINCT source columns; never repeat the same column to express a literal threshold.
@@ -140,10 +161,28 @@ COMPILE_PROMPT += """
 list_memberships offers exact source-list identity relations: a delimited text column in one source table names rows in a numerical table from the same paper. For a requested population defined by such a list, use source_memberships=[{target_column,source_column,source_rows}], choosing the appropriate literal list rows by the original question. rows=[] on the target selection lets code apply the identity relation. Source rows must be explicit offered IDs. Do not manually reproduce matched task names as target rows or refuse because a fuzzy join would be needed: code uses exact identifiers only and reports unmatched keys separately. Do not guess singular/plural equivalence. This is source population resolution, not evidence of scientific comparability. Use [] when no source-list population is requested."""
 COMPILE_PROMPT += """
 attributes provides stored source-local capabilities with present/absent/unknown configuration memberships and literal declaration provenance. For a requested capability condition, set attribute_filters=[{attribute_id: offered ID, state: present/absent}] on the relevant step. Select the numerical column; rows=[] is normally correct because the database executes the membership semijoin. Do NOT manually reproduce the matched row list or count unknown as false. A lookup returns only supported members and records unknown coverage. Use separate unfiltered steps only for an explicitly requested reference population. attribute_filters=[] when no capability is requested. Multiple filters within a step form a conjunction (AND); unknown is never false. required_attribute_ids must each be applied in the requested population. Do not expand one requested feature into several redundant paraphrases. Stored agreed ownership is sufficient for this source-local execution; do not reject it merely because the table itself omits the architecture definition."""
+COMPILE_PROMPT += """
+Step attribute_filters apply to EVERY selection. Selection attribute_filters apply ONLY to that selection/operand. In a contrast between a property-bearing treatment and a baseline, put any required capability filter on the treatment selection, not globally on both operands. A baseline explicitly identified by a literal source row does not need an invented absent membership. Do not use a capability predicate when exact row/configuration labels already establish the requested literal condition. Check each operand against its actual source-owned membership; empty, ambiguous and unknown operands must be reported, not replaced by another row.
+For distinct/count_distinct of a configuration property (not value), use count_mode=all so missing score cells do not remove a reported configuration. Its source rows define the population; the chosen carrier column does not define the projected property. Preserve any separately requested score threshold or source-value missingness condition explicitly."""
 SCOPE_PROMPT += """
 source_attributes lists stored, source-supported capability properties. If a numerical population is defined by one of these properties, select its attribute_ids (up to four). Match the requested property and reporting paper, not incidental keywords. Use [] for pure literal lookups, arithmetic, and semantic explanations. The property can have a long literal source phrase; select the matching meaning. Choose ONE owned property per independent requested condition, not every related paraphrase. bound_configurations counts explicit source ownership. Prefer a matching, explicitly owned property over an unbound paraphrase of the same feature; never substitute a different property merely because it has more bindings. Attributes filter configurations in a source table; they do not authorize cross-paper scientific comparisons."""
 SCOPE_PROMPT += """
+A condition expressed directly by a source row/configuration label is a literal condition, not automatically a semantic capability filter. For paired comparisons, a treatment property need not hold for its baseline. Required attributes may therefore be applied to individual operands rather than globally. Do not select extra attributes merely because their descriptions repeat a treatment name."""
+SCOPE_PROMPT += """
 The catalog is a RETRIEVED SHORTLIST, not the whole database. Set search_more=true if it lacks plausible evidence for the question; one bounded expansion is available. Set false when plausible evidence exists or a broad semantic search needs no specific region. For corpus-wide semantic discovery keep paper_ids=[] and regions=[] so the actual vector search remains corpus-wide. population_scope=selected_source for a defined study/table/benchmark comparison; whole_paper only for explicitly exhaustive numerical claims across a reporting paper, and whole_corpus for exhaustive numerical claims across the database. Never treat shortlisted regions as the complete population of a whole-paper/corpus aggregate. Omitted headers in compact metadata are not evidence that a field is absent; detailed schemas follow after scope selection."""
+
+COMPILE_PROMPT += """
+For a source-list lookup, select list-containing source_rows offered in list_memberships for the relevant policies/configurations. An optional proof lookup on that text source column should use these same list-containing rows; structural parents or other rows omitted from the source_rows map do not supply an identifier list. This rule does not omit missing numerical results or change count-mode semantics. Unmatched source-list keys must remain visible, without guessed aliases."""
+
+SCOPE_PROMPT += """
+For a question requiring several REPORTING PAPERS, use multi_requests: a bounded list of 2-6 {paper_id,question} requests, each addressing one specific part in one offered reporting paper. These are independent typed database requests, not answers or code. Keep each requested clause as close to the original wording as possible. Never inject column names, examples, constraints, proxy metrics or alternative fallback questions that the original user did not request. Keep the original conditions. Prefer 2-3 requests; do not decompose ordinary single-paper requests. For a general cross-paper discovery/comparison, choose relevant reporting papers from this retrieved catalog and query each separately so one source cannot crowd out another. No exhaustive-corpus claim follows from a shortlist. Questions may combine numerical operations and explanation retrieval. Each subquestion should be directly executable from that paper and preserve exact entities/metrics, without naming table numbers unnecessarily.
+Each request MUST include original_excerpt: a literal contiguous excerpt of the user's question containing its complete requested clause, never a rewritten subquestion. Execution uses this excerpt; question is only a descriptive label. If one clause applies to multiple papers, reuse that clause for each. kind=numerical for exact reported quantities, arithmetic, counts and distinct lists; kind=semantic for qualitative explanations. The detailed compiler alone chooses the numerical operator. Never substitute prose for a requested numerical operation or substitute another metric for an unavailable quantity. population=full_source for a distinct property/list across a comparison with no requested method/configuration restriction; otherwise specified. A reporting paper's name does not restrict a comparison to its own method. Preserve ALL baseline/configuration variants unless the user supplies a restriction.
+focus_excerpts contains literal substrings of the original question which together ask ONLY this source's part. Reuse shared operation/metric wording and the relevant source/entity phrase; omit clauses belonging to other source requests. Code joins these pieces rather than executing rewritten question. For example, for 'Compare the latency reported for Alpha and the cost reported for Beta', the Alpha pieces are ['the latency reported for Alpha'], while Beta uses ['the cost reported for Beta']. For a shared quantity, retain the quantity wording and the relevant source name, not both source names. Do not drop conditions. Availability never changes a numerical request into a semantic explanation.
+When source_request is supplied, it is a source-bound execution contract: address only that reporting paper's clause, multi_requests=[], and preserve its intent. Numerical contracts require kind=numerical and a relevant source table; never fall back to a proxy or explanation. For a shared clause mentioning multiple papers, handle only source_request.paper_id.
+Set kind=semantic for this multi-source envelope, paper_ids to its reporting papers, regions=[] and labels=["passage"]. combine=separate for explanations, per-paper summaries or different requested aggregates. combine=rank/mean/sum ONLY if the user explicitly requests that cross-paper numerical operation; these request values from each paper, and code requires source-declared benchmark, metric, unit, evaluation, population and protocol compatibility before reducing them. Never compare incompatible benchmark scores. For separate questions, multi_requests=[], combine=separate. combine_direction=higher unless a requested rank prefers lower. Do not emit nested decomposition for a request explicitly scoped to a single reporting paper."""
+
+COMPILE_PROMPT += """
+If source_request is present, execute question: it is assembled from literal user excerpts for ONLY this reporting source. original_excerpt preserves the parent wording for checking meaning, not additional tasks to execute. Other papers mentioned in that parent excerpt are handled by separate requests; do not request their rows in this paper. source_request.question is a descriptive label, never new conditions or proxy metrics. Choose the requested numerical operation from the focused user wording, not from the label. full_source means the entire requested source comparison, including baselines, not just the reporting paper's own method: use unfiltered rows=[] or enumerate every source row, with no invented predicates. Property distinct/count_distinct must keep count_mode=all. For a lookup of a named baseline, include each reported configuration variant unless the question specifies a variant. An unavailable metric is unresolved; contextual prose or a proxy metric cannot fulfill it."""
 
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
@@ -173,10 +212,12 @@ def program_schema(wire, catalog):
             {
                 "type": "object",
                 "additionalProperties": False,
-                "required": ["column", "rows"],
+                "required": ["column", "rows", "attribute_filters"],
                 "properties": {
                     "column": {"type": "string", "enum": [column["id"]]},
                     "rows": {"type": "array", "items": {"type": "string", "enum": column["rows"]}},
+                    "attribute_filters": {"type": "array", "maxItems": 4 if attribute_ids else 0,
+                                          "items": {"$ref": "#/$defs/AttributeFilter"}},
                 },
             }
             for column in wire["columns"]
@@ -217,7 +258,7 @@ def program_schema(wire, catalog):
                 {
                     "type": "object",
                     "additionalProperties": False,
-                    "required": ["column", "rows"],
+                    "required": ["column", "rows", "attribute_filters"],
                     "properties": {
                         "column": {"type": "string", "enum": [column["id"]]},
                         "rows": {
@@ -225,6 +266,8 @@ def program_schema(wire, catalog):
                             "items": {"type": "string", "enum": rows},
                             **({"minItems": 1, "maxItems": 1} if percent_only else {}),
                         },
+                        "attribute_filters": {"type": "array", "maxItems": 4 if attribute_ids else 0,
+                                              "items": {"$ref": "#/$defs/AttributeFilter"}},
                     },
                 }
             )
@@ -253,20 +296,30 @@ def intent_signature(program, catalog):
     """Compare source meaning; free-text labels/conditions never establish facts."""
     signatures = []
     for step in program.steps:
-        selections = []
-        merged = {}
+        from evidence_planner.revamp.attribute_access import predicates
+
+        selections, merged = [], {}
         population_size = 0
+        operation, direction, limit = step.operation, step.direction, step.limit
+        projection = (operation in {"distinct", "count_distinct"} and step.distinct_field != "value"
+                      and step.count_mode == "all" and not step.lower and not step.upper)
+        paired = operation in {"difference", "percentage_point_change", "relative_change", "ratio", "compare"}
         for sel in step.selections:
             group = catalog.columns[catalog.aliases[sel.column]]
             rows = sorted(catalog.row_aliases[r] for r in sel.rows) if sel.rows else sorted(group["rows"])
-            selections.append([group["id"], rows])
-            merged.setdefault(group["id"], set()).update(rows)
+            conditions = sorted((p.attribute_id, p.state) for p in predicates(step, sel))
+            # Configuration properties depend on source row identity, not the
+            # score column used to carry those same rows into the projection.
+            identity = ("configuration_rows:" + json.dumps([group["paper_id"], group["region_id"], group["block"]])
+                        if projection else group["id"])
+            selections.append([identity, rows, conditions])
+            merged.setdefault((identity, tuple(conditions)), set()).update(rows)
             population_size += len(rows)
-        operation, direction, limit = step.operation, step.direction, step.limit
-        if operation not in {"difference", "percentage_point_change", "relative_change", "ratio", "compare"}:
-            # One union selection and several disjoint selections in the same
-            # column have identical meaning. Validation still rejects overlap.
-            selections = [[gid, sorted(rows)] for gid, rows in merged.items()]
+        if not paired:
+            # Union shape is irrelevant only when effective predicates agree.
+            selections = [[gid, sorted(rows), list(filters)] for (gid, filters), rows in merged.items()]
+        if projection:
+            operation = "distinct"
         if operation in {"min", "max"}:
             direction, limit, operation = ("lower" if operation == "min" else "higher"), 1, "top_k"
         predicate = step.comparison
@@ -274,7 +327,7 @@ def intent_signature(program, catalog):
             selections.reverse()
             predicate = {"gt": "lt", "ge": "le"}[predicate]
         if operation not in {"difference", "percentage_point_change", "relative_change", "ratio", "compare"} or predicate in {"eq", "ne"}:
-            selections.sort(key=lambda x: x[0])
+            selections.sort(key=lambda x: json.dumps(x, sort_keys=True))
         signatures.append({"operation": operation, "selections": selections,
             "direction": direction if operation == "top_k" else None,
             "limit": min(limit, population_size) if operation in {"lookup", "top_k", "compare"} else None,
@@ -285,7 +338,6 @@ def intent_signature(program, catalog):
             "count_mode": step.count_mode, "group_by": sorted(step.group_by),
             "distinct_field": step.distinct_field if operation in {"distinct", "count_distinct"} else None,
             "comparison": predicate})
-        signatures[-1]["attribute_filters"] = sorted((p.model_dump() for p in step.attribute_filters), key=lambda p: (p["attribute_id"], p["state"]))
         signatures[-1]["source_memberships"] = sorted(({
             "target_column": catalog.aliases[m.target_column], "source_column": catalog.aliases[m.source_column],
             "source_rows": sorted(catalog.row_aliases[r] for r in m.source_rows),
@@ -295,54 +347,104 @@ def intent_signature(program, catalog):
             # evidence. Keep predicates/missingness; never flatten a truncated
             # lookup, aggregation, ranking or ordered pair this way.
             signature = signatures.pop()
-            for gid, rows in selections:
+            for gid, rows, filters in selections:
                 for row in rows:
-                    signatures.append(signature | {"selections": [[gid, [row]]], "limit": 1})
-    return sorted(signatures, key=lambda x: json.dumps(x, sort_keys=True))
+                    signatures.append(signature | {"selections": [[gid, [row], filters]], "limit": 1})
+    return [value for _, value in sorted({json.dumps(s, sort_keys=True): s for s in signatures}.items())]
 
 
-def compile_question(question, catalog, *, provider_factory=FastProvider):
+def compile_question(question, catalog, *, provider_factory=FastProvider, source_request=None):
     api = provider_factory(timeout=90)
     try:
         context_index = getattr(catalog, "source_context", None)
-        from evidence_planner.revamp.catalog_retrieval import CatalogIndex
+        from evidence_planner.revamp.catalog_retrieval import MAX_PAYLOAD_BYTES, CatalogIndex
 
         if not hasattr(catalog, "scope_catalog_index"):
             catalog.scope_catalog_index = CatalogIndex.from_catalog(catalog)
         index = catalog.scope_catalog_index
         regions = index.regions
-        hinted = reporting_papers(question, catalog.papers)
-        retrieval = []
+        hinted = multi_paper_hints(question, catalog.papers, reporting_papers(question, catalog.papers))
+        if source_request:
+            hinted = [source_request.paper_id]
+        retrieval, coverage_papers, previous_regions = [], (), ()
         for round_number in range(2):
-            payload, info = index.retrieve(question, hinted, round_number=round_number)
+            payload, info = index.retrieve(question, hinted, round_number=round_number,
+                                           coverage_papers=coverage_papers, previous_regions=previous_regions)
             if not payload["source_regions"]:
                 raise ValueError("No source family fits the bounded catalog; narrow the reporting source")
             scope_schema = Scope.model_json_schema()
-            scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope"]
+            scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
+            scope_schema["$defs"]["SourceRequest"]["properties"]["paper_id"]["enum"] = list(payload["papers"])
+            scope_schema["$defs"]["SourceRequest"]["required"] = list(scope_schema["$defs"]["SourceRequest"]["properties"])
+            if source_request:
+                scope_schema["properties"]["multi_requests"]["maxItems"] = 0
+            # Short, literal structural previews distinguish stage-row tables
+            # from similarly named component columns without exposing values.
+            from evidence_planner.revamp.source_context import terms
+
+            cues = set(terms(question))
+            for rid, region in payload["source_regions"].items():
+                labels = {catalog.row_data(row)["label"] for g in catalog.columns.values()
+                          if g["region_id"] == rid for row in g["rows"]}
+                region["row_preview"] = [label[:120] for label in sorted(
+                    labels, key=lambda label: (-len(cues & set(terms(label))), label))[:6]]
+                if len(json.dumps(payload, ensure_ascii=False).encode()) > MAX_PAYLOAD_BYTES:
+                    region.pop("row_preview")
+            info["payload_bytes"] = len(json.dumps(payload, ensure_ascii=False).encode())
             scope_schema = scope_schema_for(scope_schema, payload["source_regions"], [a["id"] for a in payload["source_attributes"]])
             info["schema_bytes"] = len(json.dumps(scope_schema).encode())
             request = {"question": question, **payload, "catalog_coverage": {
                 "candidate_catalog_complete": info["candidate_catalog_complete"], "round": round_number + 1}}
+            if source_request:
+                request["source_request"] = source_request.model_dump()
             info["serialized_input_bytes"] = len(json.dumps(request).encode()) + len(json.dumps(scope_schema).encode()) + len(SCOPE_PROMPT.encode()) + 80
             if info["serialized_input_bytes"] > 64000:
                 raise ValueError("Scope metadata exceeds the bounded prompt budget; narrow the reporting source")
             retrieval.append(info)
+            previous_regions = tuple(payload["source_regions"])
             scope = call(api, Scope, SCOPE_PROMPT, request, 1800, schema_override=scope_schema)
+            if source_request and source_request.kind == "numerical" and scope.kind != "numerical":
+                raise ValueError("Requested numerical operation has no selected numerical source; contextual prose cannot replace it")
             if set(scope.paper_ids) - payload["papers"].keys() or set(scope.regions) - payload["source_regions"].keys():
                 raise ValueError("Compiler selected a source outside the retrieved catalog")
             exhaustive = scope.kind == "numerical" and scope.population_scope != "selected_source"
             population_complete = info["candidate_catalog_complete"]
             if exhaustive and scope.population_scope == "whole_paper":
                 pids = set(scope.paper_ids) or {regions[r]["paper"] for r in scope.regions}
+                coverage_papers = tuple(sorted(pids))
                 population_complete = len(pids) == 1 and all(
                     rid in payload["source_regions"] for rid, r in regions.items() if r["paper"] in pids)
             info["population_catalog_complete"] = population_complete
             if not scope.search_more and (not exhaustive or population_complete):
                 break
             if info["candidate_catalog_complete"] or round_number == 1:
+                if scope.kind == "semantic":
+                    # Non-exhaustive evidence discovery can still use the real
+                    # FAISS corpus after metadata expansion hits its budget.
+                    # This never licenses a numerical all-record aggregate.
+                    info["scope_search_limited"] = not info["candidate_catalog_complete"]
+                    info["semantic_coverage"] = "retrieved_subset"
+                    if not scope.regions:
+                        scope.paper_ids = list(hinted)
+                    break
                 raise ValueError("The bounded catalog cannot establish this requested population; specify a paper, benchmark or source comparison")
         if set(scope.paper_ids) - catalog.papers.keys() or set(scope.regions) - regions.keys():
             raise ValueError("Compiler selected an unknown source")
+        if scope.multi_requests:
+            if len(scope.multi_requests) < 2 or len({r.paper_id for r in scope.multi_requests}) < 2:
+                raise ValueError("Multi-source execution requires at least two reporting papers")
+            if any(r.paper_id not in payload["papers"] for r in scope.multi_requests):
+                raise ValueError("Subquery reporting paper is outside the offered catalog")
+            if len({(r.paper_id, r.question) for r in scope.multi_requests}) != len(scope.multi_requests):
+                raise ValueError("Duplicate multi-source request")
+            for task in scope.multi_requests:
+                if not task.original_excerpt.strip() or task.original_excerpt not in question:
+                    raise ValueError("Each source request must preserve a literal clause of the original question")
+                if not task.focus_excerpts or any(not part.strip() or part not in question for part in task.focus_excerpts):
+                    raise ValueError("Source-focused excerpts must be literal pieces of the original question")
+            return scope, None, {"method": "bounded_multi_source", "catalog_retrieval": retrieval}
+        if scope.combine != "separate":
+            raise ValueError("A cross-source reduction requires explicit per-paper requests")
         if scope.kind != "numerical":
             return scope, None, {"method": "source_grounded_scope", "catalog_retrieval": retrieval}
         if not scope.regions:
@@ -392,8 +494,14 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                 "full_population_operations": "Code blocks known incomplete source tables for ranks and aggregates",
                 "outputs": "Every measurement includes its complete native configuration; distinct returns list and count",
                 "unknowns": "Missing and unresolved units never become zero; code refuses unsafe arithmetic"}}
+        if source_request:
+            payload["source_request"] = source_request.model_dump()
         schema = program_schema(wire, catalog)
-        if len(json.dumps(payload).encode()) + len(json.dumps(schema).encode()) > 256000:
+        from evidence_planner.revamp.schema_compaction import compact_schema
+
+        schema_bytes = len(json.dumps(schema).encode())
+        compact_bytes = len(json.dumps(compact_schema(schema)).encode())
+        if len(json.dumps(payload).encode()) + compact_bytes > 256000:
             raise ValueError("The selected detailed schema exceeds the prompt budget; narrow the source population")
         checks, repaired = [], False
 
@@ -407,9 +515,12 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
                 _, spans = apply_memberships(step, catalog, wire["list_memberships"])
                 supports.update({s["id"]: s for s in spans})
             validate_program(value, catalog, scope.regions, question)
+            if source_request:
+                validate_source_request(value, catalog, source_request)
             if set(value.source_supports) - supports.keys():
                 raise ValueError("Condition support is outside the offered same-paper source spans")
-            filters = {p.attribute_id for s in value.steps for p in s.attribute_filters}
+            filters = {p.attribute_id for s in value.steps for p in [*s.attribute_filters,
+                       *(p for selection in s.selections for p in selection.attribute_filters)]}
             if filters != set(scope.attribute_ids):
                 raise ValueError("The requested stored capability must execute as an attribute filter")
             if scope.needs_source_context and not value.source_supports and not filters:
@@ -475,6 +586,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
             membership_coverage.extend(coverage)
             selected_supports = sorted(set(selected_supports) | {s["id"] for s in spans})
         return scope, program, {"method": "independent_typed_programs", "audits": checks,
+                                "schema_bytes": {"original": schema_bytes, "compacted": compact_bytes},
                                 "catalog_retrieval": retrieval,
                                 "source_list_coverage": membership_coverage,
                                 "condition_support": [supports[s] for s in selected_supports],
@@ -486,17 +598,44 @@ def compile_question(question, catalog, *, provider_factory=FastProvider):
         api.close()
 
 
+def validate_source_request(program, catalog, request):
+    """Check the execution contract before the existing bounded repair step."""
+    import re
+
+    # A property projection cannot inherit the reporting method as a row filter.
+    # Explicit conditional requests retain their source-supported filters.
+    focused = " ".join(request.focus_excerpts) or request.original_excerpt
+    unqualified_property = any(s.operation in {"distinct", "count_distinct"} and s.distinct_field != "value"
+                               for s in program.steps) and not re.search(
+        r"\b(only|where|with|without|among|using|whose|having|restricted|excluding|for|under|that)\b", focused, re.I)
+    if request.population != "full_source" and not unqualified_property:
+        return
+    for step in program.steps:
+        if step.attribute_filters or step.row_predicates or step.source_memberships or step.lower or step.upper:
+            raise ValueError("The full source-comparison population cannot acquire additional filters")
+        if step.operation in {"distinct", "count_distinct"} and step.distinct_field != "value" and step.count_mode != "all":
+            raise ValueError("A full configuration-property population must preserve missing score rows with count_mode=all")
+        for selection in step.selections:
+            group = catalog.columns[catalog.aliases[selection.column]]
+            rows = {catalog.row_aliases[row] for row in selection.rows} if selection.rows else set(group["rows"])
+            if rows != set(group["rows"]) or selection.attribute_filters:
+                raise ValueError("The requested full source comparison was narrowed to selected configurations")
+
+
 def validate_program(program, catalog, regions, question):
     import re
     from decimal import Decimal
 
     for step in program.steps:
-        for attribute_filter in step.attribute_filters:
-            attribute = getattr(catalog, "attributes", {}).get(attribute_filter.attribute_id)
-            if attribute is None:
-                raise ValueError("Unknown source attribute")
-            if any(catalog.columns[catalog.aliases[s.column]]["paper_id"] != attribute["paper_id"] for s in step.selections if s.column in catalog.aliases):
-                raise ValueError("Capability filters require the same reporting paper as their source evidence")
+        from evidence_planner.revamp.attribute_access import predicates
+
+        for selection in step.selections:
+            for attribute_filter in predicates(step, selection):
+                attribute = getattr(catalog, "attributes", {}).get(attribute_filter.attribute_id)
+                if attribute is None:
+                    raise ValueError("Unknown source attribute")
+                if selection.column in catalog.aliases and catalog.columns[catalog.aliases[selection.column]]["paper_id"] != attribute["paper_id"]:
+                    raise ValueError("Capability filters require the same reporting paper as their source evidence")
         if step.group_by and (step.operation not in {"count", "sum", "mean", "distinct", "count_distinct"} or "value" in step.group_by):
             raise ValueError("Grouping requires an aggregate and a supported source-row/configuration field")
         if step.operation != "compare" and step.comparison is not None:
@@ -540,6 +679,12 @@ def validate_program(program, catalog, regions, question):
                 rid = catalog.row_aliases.get(alias)
                 if rid not in g["rows"]:
                     raise ValueError("Selected row does not belong to its source column")
+            if paired:
+                row = catalog.row_aliases[sel.rows[0]]
+                for predicate in predicates(step, sel):
+                    state = catalog.attribute_states[predicate.attribute_id].get(row)
+                    if state is None or state is not (predicate.state == "present"):
+                        raise ValueError("An arithmetic operand lacks its requested source-supported capability state")
             if g["paper_id"] not in catalog.papers:
                 raise ValueError("Unknown reporting paper")
             for rid in [catalog.row_aliases[r] for r in sel.rows] if sel.rows else g["rows"]:
@@ -547,6 +692,10 @@ def validate_program(program, catalog, regions, question):
                 if record in selected:
                     raise ValueError("Overlapping selections would count a source value twice")
                 selected.add(record)
+        if len(step.selections) > 1 and not paired and step.operation not in {"compare", "lookup"}:
+            groups = [catalog.columns[catalog.aliases[s.column]] for s in step.selections]
+            if len({(g["paper_id"], g["header"].casefold(), g.get("unit")) for g in groups}) != 1:
+                raise ValueError("A union requires matching source headers, units and reporting paper; select one metric population")
         for bound in (step.lower, step.upper):
             if bound:
                 if not Decimal(bound).is_finite() or not any(

@@ -76,3 +76,23 @@ def test_code_blocks_do_not_replace_explanatory_definitions():
     assert [s["source_id"] for s in index.search("planning actions")] == [prose["id"]]
     passage = {"parent_paragraph_id": "a:code", "text": code["data"]["raw_item"]["text"], "char_span": [0, len(code["data"]["raw_item"]["text"])]}
     assert index.merge_passages([], [passage]) == []
+
+
+def test_fusion_does_not_lose_a_remote_span_in_the_same_paragraph():
+    item = record("a", "long", " ".join(f"term{i}" for i in range(700)))
+    index = SourceContext([item])
+    text = item["data"]["raw_item"]["text"]
+    end = text.index("term200")
+    passage = {"parent_paragraph_id": "a:long", "char_span": [0, end], "text": text[:end]}
+    lexical = index.search("term600", limit=1)
+    fused = index.merge_passages(lexical, [passage], limit=2, max_chars=10000)
+    assert len(fused) == 2
+    assert any("term600" in checked_span(item, s) for s in fused)
+    assert any("term0 " in checked_span(item, s) for s in fused)
+
+
+def test_plural_question_matches_literal_singular_source_without_rewriting_it():
+    item = record("a", "options", "The observation method returns input fields and page text.")
+    index = SourceContext([item])
+    found = index.search("Which observations are available?", ["a"])
+    assert found and checked_span(item, found[0]) == item["data"]["raw_item"]["text"]

@@ -35,8 +35,25 @@ def reporting_papers(question, papers):
     return found
 
 
+def multi_paper_hints(question, papers, hinted):
+    """A benchmark/reporting-verb match cannot hide an explicit source comparison."""
+    text = " " + normalized(question) + " "
+    named = [pid for pid, paper in papers.items()
+             if " " + normalized(paper["short_name"]) + " " in text]
+    if len(named) < 2 or not re.search(r"\b(compare|across|between|both)\b", question, re.I):
+        return hinted
+    # Preserve an explicit single reporting-paper introduction in child queries.
+    prefix = question.split(",", 1)[0]
+    prefix_names = [pid for pid in named if " " + normalized(papers[pid]["short_name"]) + " "
+                    in " " + normalized(prefix) + " "]
+    if re.match(r"^\s*(?:in|within)\b", question, re.I) and len(prefix_names) == 1:
+        return hinted
+    return named
+
+
 def schema(base, regions, attribute_ids):
     base = deepcopy(base)
+    definitions = base.pop("$defs", {})
     base["properties"]["paper_ids"]["items"]["enum"] = sorted({r["paper"] for r in regions.values()})
     base["properties"]["regions"]["items"]["enum"] = sorted(regions)
     if attribute_ids:
@@ -48,4 +65,4 @@ def schema(base, regions, attribute_ids):
     numerical["properties"]["regions"]["minItems"] = 1
     other = deepcopy(base)
     other["properties"]["kind"]["enum"] = ["semantic", "hybrid"]
-    return {"anyOf": [numerical, other]}
+    return {"anyOf": [numerical, other], **({"$defs": definitions} if definitions else {})}

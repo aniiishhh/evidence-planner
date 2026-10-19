@@ -10,7 +10,19 @@ STOP = frozenset(
 
 
 def terms(text):
-    return [t for t in re.findall(r"[\w]+(?:[+-][\w]+)*", text.casefold()) if len(t) > 1 and t not in STOP]
+    result = []
+    for token in re.findall(r"[\w]+(?:[+-][\w]+)*", text.casefold()):
+        if len(token) <= 1 or token in STOP:
+            continue
+        # Normalize ordinary plural words for search only. Source identifiers,
+        # literal row predicates and stored quotations are never rewritten.
+        if token.isalpha() and len(token) > 4:
+            if token.endswith("ies"):
+                token = token[:-3] + "y"
+            elif token.endswith("s") and not token.endswith(("ss", "us", "is")):
+                token = token[:-1]
+        result.append(token)
+    return result
 
 
 def checked_span(record, span):
@@ -81,9 +93,10 @@ class SourceContext:
     def search(self, question, paper_ids=(), *, limit=8, max_chars=12000):
         scores = defaultdict(float)
         allowed = set(paper_ids)
-        n = len(self.fragments)
+        n = sum(s["paper_id"] in allowed for s in self.fragments.values()) if allowed else len(self.fragments)
         for term in set(terms(question)):
-            posting = self.postings.get(term, ())
+            posting = [(sid, count) for sid, count in self.postings.get(term, ())
+                       if not allowed or self.fragments[sid]["paper_id"] in allowed]
             idf = math.log(1 + (n - len(posting) + 0.5) / (len(posting) + 0.5))
             for sid, frequency in posting:
                 if allowed and self.fragments[sid]["paper_id"] not in allowed:
@@ -133,18 +146,22 @@ class SourceContext:
                 "section": " / ".join(passage.get("section_path", [])),
             }
             checked_span(record, span)
-            items.setdefault(source_id, span)
-            scores[source_id] = max(scores[source_id], 2 / (60 + rank))
+            items[span["id"]] = span
+            scores[span["id"]] += 1 / (60 + rank)
         for rank, span in enumerate(lexical):
-            source_id = span["source_id"]
-            items.setdefault(source_id, span)
-            scores[source_id] += 1 / (60 + rank)
+            items[span["id"]] = span
+            scores[span["id"]] += 1 / (60 + rank)
         selected, chars = [], 0
         for source_id in sorted(scores, key=lambda key: (-scores[key], key)):
             span = items[source_id]
             if len(selected) == limit:
                 break
-            if chars + len(span["quote"]) <= max_chars:
+            start, end = span["char_span"]
+            overlaps = any(s["source_id"] == span["source_id"] and
+                           max(0, min(end, s["char_span"][1]) - max(start, s["char_span"][0]))
+                           > min(end-start, s["char_span"][1]-s["char_span"][0]) / 2
+                           for s in selected)
+            if not overlaps and chars + len(span["quote"]) <= max_chars:
                 selected.append(span)
                 chars += len(span["quote"])
         return selected

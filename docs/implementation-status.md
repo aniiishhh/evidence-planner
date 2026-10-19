@@ -2,13 +2,43 @@
 
 Updated October 18, 2026. **The revamped pilot runs; general reliable paper answering remains unfinished.** Active branch: `revamp/evidence-ingestion-pilot`. [Current report](final-report.md), [demo](demo.md), [restore guide](replay-and-rebuild.md).
 
-## Scoped update: bounded catalog retrieval
+**Current production query-model policy:** DeepSeek v4.1 Flash through the existing OpenRouter route now handles chart reading, answer writing and review, as well as query compilation. Existing validation stages remain in place. Ingestion models and embeddings are unchanged. Earlier Gemma/Qwen chart results below are historical; the separate quick DeepSeek-only experiment is saved under `artifacts/revamp/deepseek-chart-quick-v1/` and does not establish a new production-wide accuracy or latency score.
+
+## Latest scoped update: finish checklist part 6
+
+One frozen paired assessment is complete; stopped before part 7. Full production pipeline: **17/26 strict pilot successes** (15 complete answers and 2 correct refusals), **4 partial, 1 wrong, 4 unanswered**. Passage-only DeepSeek baseline: **7/26**. Four fresh prompts add 2/4 strict successes for each system. Across all 30, full pipeline is **19/30 (63.3%)**, baseline **9/30 (30.0%)**. Median latency: **7.43 s versus 2.07 s**. Partial answers remain outside the strict numerator; roughly 90% answer quality is not established.
+
+The critical silent error is a machine-only top-three query including Human: both compilers agreed while leaving an exclusion in prose rather than executable predicates. Four pilot questions stopped on interpretation disagreement. Fresh multi-paper wording failed source scope/literal-excerpt validation. Remaining partials concern units, small chart categories, capability ownership and an inappropriate per-source human result despite a successful cross-source compatibility guard. No physical-plan or arithmetic repair can compensate for the wrong logical population. The assessment changed no production code, source generation or planner model; no score-driven reruns. All 60 saved outputs and explicit coding-agent ratings are bound and reproducible through the two assessment scripts. These are development references, not independent human gold. [Results](results/finish-part6-v1.json).
+
+## Earlier scoped update: finish checklist part 5
+
+Part 5 is complete; stopped before part 6. Cost planning shares eligibility/features, models source and hybrid payloads, chart facts and result assembly, and predicts local operator milliseconds with a small nonnegative regression selected over log-ridge on a separate tuning split. One fixed run used 39 calibration, 12 tuning and 20 test probes across real/1K/50K datasets. Within-20%-of-fastest choices: real 7/7, 1K 5/6, 50K 7/7 (19/20 total); median selected prediction factors 1.27x, 1.58x, 1.17x. Actual route counts: N_ORDER 7, N_POST 5, P05 4, P06 1, P05_POST 3. All eligible execution signatures agreed; 95 focused tests, lint, model loading and multi-stage estimate accounting passed. The existing catalog remains unchanged. [Detailed results and losing cases](results/finish-part5-v1.json).
+
+The 1K hybrid still chooses 65.53 ms versus 35.23 ms; a real hybrid estimate is 28.25 ms for 1.92 ms actual. Planning may dominate tiny operations, and the analytical heuristic beats the fitted policy on the aggregate 1K test total. No universal learned-model speedup or answer-accuracy claim. Active real/1K/50K models are generation/code/environment-bound; other generations retain analytical estimates. No 26-question rerun, ingestion changes, or part 6/7 work.
+
+## Earlier scoped update: finish checklist part 4
+
+Part 4 follow-up is finished, and work stopped before part 5. Multi-source requests preserve literal user excerpts and source-specific focus pieces; each child remains paper-bound with a shared six-operation ceiling. Full comparison populations receive validation before execution, and deterministic numerical wording retains computations and configuration variants. Missing quantities receive explicit execution-status explanations without proxies or invented zeros.
+
+The final focused check of CROSS-03/04/05/06 yielded two complete answers, one safe unavailable-data explanation and one partial alternate-wording diagnostic. The complete arithmetic query returns 447.37 USD and five known ShowUI-comparison sizes; the comparison retains 43.1%, 14.41% and 11.70%, with missing equivalence metadata explained. Alternate wording still narrows ShowUI incorrectly; validation withholds that part rather than returning a wrong count. Eighty-four focused tests and lint passed; nine eligible alternative executions agreed. CROSS-01/02 remain earlier checks, not a new six-question aggregate or >90% claim. [Checkpoint including retained failed attempts](results/finish-part4-v1.json), [questions](../data/revamp/qa-cross-paper-v1/questions.json).
+
+## Earlier scoped update: finish checklist part 3
+
+Chart questions now receive verified source images, bounded literal context and qualitative Gemma readings. DeepSeek writes the answer; Qwen independently reviews it against chart pixels. Four focused checks produced two complete answers (increasing performance/log scale; cheapest versus fastest), one partial category answer and one correct exact-coordinate limitation. Tiny bars remain unreliable; failed visual readings fall back to stored evidence with a partial-answer caveat. Model approval is not an accuracy guarantee. Ninety-two focused tests and lint passed. [Results](results/finish-part3-v1.json). Part 4 is next and has not started.
+
+## Earlier scoped update: finish checklist parts 1–2
+
+Part 1 completed conditional catalog/vector and literal paper-context retrieval ([checkpoint](results/finish-part1-v1.json)). Part 2 now supports operand-local capability filters, configuration-property projection agreement and lossless repeated-schema factoring. Six targeted DeepSeek checks yielded three complete and three qualified partial answers: Synapse counts 104 task entries with zero missing CC-Net values; pop-up attack success changes by -90.9 percentage points; ShowUI has five known model sizes. WebVoyager's percentage unit, AgentOccam's preceding-stage ownership and SteP's unmatched task identifier remain source limitations. One bounded SteP follow-up resolved its empty-parent interpretation disagreement; the earlier failed prediction is retained. Values retain the source's printed scale. All eligible numerical routes agreed on the six saved programs; 104 focused tests and changed-code lint passed. No full QA rerun or new >90% claim. [Part 2 results](results/finish-part2-v1.json), [short checklist](finish-checklist.md). Part 3 followed this checkpoint; see the latest scoped update above.
+
+The earlier code-binding invalidation was resolved by the part 5 refit above. Historical fitted files and earlier measurements remain preserved; only the newly calibrated runtime/generation identities load the refreshed model.
+
+## Earlier checkpoint: initial bounded catalog retrieval
 
 The user subsequently authorized catalog retrieval as a separate task; broader accuracy work remains paused. The first LLM call now receives indexed BM25 metadata candidates: at most 12 regions initially, one expansion to at most 24, and a 24,000-byte metadata budget. Continuation families stay together. Paper names, captions, headers and row/configuration labels are indexed locally once per catalog; no new embedding request is needed. The detailed compiler receives only selected papers, with a separate request-size guard. Source selection exposes candidate counts, byte sizes and retrieval timing. Whole-paper/corpus numerical populations require complete metadata coverage or clarify; semantic corpus discovery can still search the whole FAISS corpus.
 
 Fifty focused tests passed, including a 100-paper/400-region synthetic metadata fixture and bounded expansion/exhaustive-population checks. Offline scoring found a reference region in 25/26 initial candidate lists; all reference regions in 23/26 initially and 25/26 after expansion. Median metadata payload is 4,885.5 UTF-8 bytes, median warm metadata retrieval 0.34 ms. Three live checks (stage-cost sum, ShowUI explanation and reusable-tool discovery) executed successfully. This is catalog-source recall and targeted integration, not a new full answer-accuracy score or a 100-real-paper rollout. [Results](results/catalog-retrieval-v1.json).
 
-## Latest consolidated answer assessment
+## Earlier consolidated answer assessment
 
 The updated 26-question development run is complete: **17 complete, 3 partial, 6 failed**. Complete-answer rate is **65.4%**; counting partial responses as useful gives **76.9%**, which is not full-answer accuracy. The 90% target is **not met**. Among 23 answerable cases: 14 complete, 3 partial, 6 failed. All three expected limitation/refusal decisions were correct. API status was 22 ok/4 clarification; those counts overstate answer quality.
 

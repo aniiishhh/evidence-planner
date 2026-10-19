@@ -1,0 +1,1326 @@
+{
+  "date": "2026-10-18",
+  "scope": "Finish checklist part 5 only",
+  "status": "complete_with_reported_prediction_and_planning_limits",
+  "production_catalog": "Existing BM25 plus conditional vector fallback; Jev not enabled.",
+  "implementation": [
+    "Physical-route features are computed once per candidate; semantic routes share one eligibility/cardinality profile rather than repeatedly scanning vector metadata.",
+    "Retrieval estimates account for metadata scans, expected repeated exact-Flat searches, source/proof payloads, chart facts and hybrid materialization. Distinct-region occupancy estimates avoid multiplying one table by every retrieved hit.",
+    "Added numerical aggregation, projection and row-comparison work features alongside existing selected-operand capability filters and source-byte estimates.",
+    "Public operator timing includes source materialization and result/provenance assembly. Planning and model/network time remain separate.",
+    "Trained small nonnegative linear and log-ridge latency regressions using existing NumPy/SciPy dependencies. The predeclared tuning rule chose nonnegative regression; no neural network or new provider calls.",
+    "Generation, runtime, environment, auxiliary-index and code bindings control model loading. Old incompatible fitted models remain preserved and are not silently reused.",
+    "Runtime responses expose estimated operator milliseconds accumulated across numerical/retrieval steps, including bounded multi-source plans."
+  ],
+  "study": {
+    "datasets": [
+      "15-paper real pilot",
+      "1K schema-aligned mock measurements",
+      "50K schema-aligned mock measurements"
+    ],
+    "logical_probes": 71,
+    "calibration_queries": 39,
+    "tuning_queries": 12,
+    "held_out_test_queries": 20,
+    "repetitions_per_eligible_route": 2,
+    "features": [
+      "N_SCAN",
+      "N_POST",
+      "N_ORDER",
+      "P05",
+      "P06",
+      "P05_POST",
+      "P05_SCAN",
+      "P06_POST",
+      "P06_SCAN",
+      "scanned",
+      "posted",
+      "covered",
+      "subset_dimensions",
+      "vector_dimensions",
+      "witnesses",
+      "attribute_probes",
+      "attribute_build_rows",
+      "entity_mib",
+      "source_mib",
+      "proof_records",
+      "proof_mib",
+      "metadata_rows",
+      "search_passes",
+      "join_regions",
+      "join_rows",
+      "materialized_mib",
+      "aggregate_rows",
+      "comparison_rows",
+      "projection_rows"
+    ],
+    "fitted_model": "nonnegative_linear",
+    "selection": {
+      "selection_rule": "Tuning within-20% count, then median Q-error, then log regret; no test inputs.",
+      "chosen": "nonnegative_linear",
+      "candidates": [
+        {
+          "model_family": "nonnegative_linear",
+          "queries": 12,
+          "within_20_percent": 11,
+          "route_counts": {
+            "N_ORDER": 6,
+            "P05": 2,
+            "P05_POST": 3,
+            "P06": 1
+          },
+          "fastest_route_counts": {
+            "N_ORDER": 2,
+            "N_POST": 4,
+            "P05": 2,
+            "P05_POST": 3,
+            "P06": 1
+          },
+          "median_regret_ratio": 1.0,
+          "p95_regret_ratio": 1.9460216692498284,
+          "median_q_error": 1.2008401688502162,
+          "p95_q_error": 2.033069782316195,
+          "median_absolute_error_ms": 0.1858802265995282,
+          "median_all_routes_q_error": 1.2291801204359727,
+          "selected_execution_ms": 159.8818958736956,
+          "fastest_execution_ms": 145.0882505159825
+        },
+        {
+          "model_family": "log_ridge",
+          "queries": 12,
+          "within_20_percent": 11,
+          "route_counts": {
+            "N_ORDER": 3,
+            "N_POST": 3,
+            "P05": 2,
+            "P05_POST": 2,
+            "P06": 1,
+            "P05_SCAN": 1
+          },
+          "fastest_route_counts": {
+            "N_ORDER": 2,
+            "N_POST": 4,
+            "P05": 2,
+            "P05_POST": 3,
+            "P06": 1
+          },
+          "median_regret_ratio": 1.0,
+          "p95_regret_ratio": 1.2354297763795121,
+          "median_q_error": 1.31334626300651,
+          "p95_q_error": 3.123066191144356,
+          "median_absolute_error_ms": 0.8803874149400726,
+          "median_all_routes_q_error": 1.3937667656699113,
+          "selected_execution_ms": 162.916730158031,
+          "fastest_execution_ms": 145.0882505159825
+        }
+      ]
+    },
+    "all_eligible_outputs_equal": true,
+    "split_policy": "Logical query IDs deduplicated within each generation; fit only calibration, choose once on tuning, then inspect test. Workloads are development operator probes, not independent QA or unseen corpora.",
+    "timing_target": "Warm local operator result including materialization/provenance/result assembly. Model, embedding, source interpretation, answer synthesis and outer response serialization are excluded; planning reported separately."
+  },
+  "held_out_summary": {
+    "within_20_percent_of_fastest": 19,
+    "queries": 20,
+    "route_counts": {
+      "N_ORDER": 7,
+      "N_POST": 5,
+      "P05": 4,
+      "P05_POST": 3,
+      "P06": 1
+    },
+    "median_selected_prediction_q_error": 1.2882057988495865,
+    "worst_selected_prediction_q_error": 14.727967789259344,
+    "worst_route_regret": 1.8603207718415877
+  },
+  "datasets": [
+    {
+      "descriptor": "data/revamp/composite-units-v2/searchable.json",
+      "identity": "f1cf963e74f9c7324262390c1e664a1b45a008946defe08187716e363054d564",
+      "generation": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+      "startup": {
+        "catalog_ms": 1343.2073327712715,
+        "catalog_work": {
+          "posting_seeks": 260,
+          "posting_entries": 4666,
+          "posting_value_bytes": 195505,
+          "entity_fetches": 4866,
+          "entity_json_bytes": 9570132,
+          "relation_seeks": 6512,
+          "relation_entries": 1514,
+          "relation_json_bytes": 322978,
+          "request_entity_cache_hits": 241
+        },
+        "note": "Verified source resources and native statistics loaded once; startup is separate from request/operator time."
+      },
+      "test_summary": {
+        "queries": 7,
+        "within_20_percent": 7,
+        "route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 2,
+          "P05": 2,
+          "P05_POST": 1
+        },
+        "fastest_route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 2,
+          "P06": 1,
+          "P05": 1,
+          "P05_POST": 1
+        },
+        "median_regret_ratio": 1.0,
+        "p95_regret_ratio": 1.0151645210217528,
+        "median_q_error": 1.2708884745853786,
+        "p95_q_error": 11.356262416024308,
+        "median_absolute_error_ms": 0.3928504397599615,
+        "median_all_routes_q_error": 1.2776735260318794,
+        "selected_execution_ms": 8.281521731987596,
+        "fastest_execution_ms": 8.258146699517965
+      },
+      "median_planning_ms": 0.05720788612961769,
+      "total_fitted_execution_plus_planning_ms": 9.201020700857043,
+      "total_analytical_execution_plus_planning_ms": 9.273729287087917,
+      "comparisons": {
+        "attribute": {
+          "queries": 1,
+          "fitted_execution_ms": 1.2552500702440739,
+          "fitted_planning_ms": 0.036624725908041,
+          "fitted_with_planning_ms": 1.2918747961521149,
+          "analytical_execution_ms": 1.5560833271592855,
+          "analytical_planning_ms": 0.051999930292367935,
+          "analytical_with_planning_ms": 1.6080832574516535,
+          "fixed_execution_ms": {
+            "N_ORDER": 1.2552500702440739,
+            "N_POST": 1.5560833271592855,
+            "N_SCAN": 337.28566695936024
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 1.2552500702440739,
+            "N_POST": 1.5560833271592855,
+            "N_SCAN": 337.28566695936024
+          }
+        },
+        "hybrid": {
+          "queries": 1,
+          "fitted_execution_ms": 1.9180418457835913,
+          "fitted_planning_ms": 0.16208412125706673,
+          "fitted_with_planning_ms": 2.080125967040658,
+          "analytical_execution_ms": 1.9180418457835913,
+          "analytical_planning_ms": 0.1627919264137745,
+          "analytical_with_planning_ms": 2.0808337721973658,
+          "fixed_execution_ms": {
+            "P05_POST": 1.9180418457835913,
+            "P05_SCAN": 343.30916637554765,
+            "P06_POST": 2.4751664604991674,
+            "P06_SCAN": 346.57079144380987
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05_POST": 1.9180418457835913,
+            "P05_SCAN": 343.30916637554765,
+            "P06_POST": 2.4751664604991674,
+            "P06_SCAN": 346.57079144380987
+          }
+        },
+        "numerical": {
+          "queries": 3,
+          "fitted_execution_ms": 3.458417020738125,
+          "fitted_planning_ms": 0.09591551497578621,
+          "fitted_with_planning_ms": 3.554332535713911,
+          "analytical_execution_ms": 3.458417020738125,
+          "analytical_planning_ms": 0.07733236998319626,
+          "analytical_with_planning_ms": 3.535749390721321,
+          "fixed_execution_ms": {
+            "N_POST": 3.6219172179698944,
+            "N_SCAN": 1028.1240206677467
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 3.458417020738125,
+            "N_POST": 3.6219172179698944,
+            "N_SCAN": 1028.1240206677467
+          }
+        },
+        "semantic": {
+          "queries": 2,
+          "fitted_execution_ms": 1.6498127952218056,
+          "fitted_planning_ms": 0.6248746067285538,
+          "fitted_with_planning_ms": 2.2746874019503593,
+          "analytical_execution_ms": 1.6498127952218056,
+          "analytical_planning_ms": 0.3992500714957714,
+          "analytical_with_planning_ms": 2.049062866717577,
+          "fixed_execution_ms": {
+            "P05": 1.6498127952218056,
+            "P06": 1.8358132801949978
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05": 1.6498127952218056,
+            "P06": 1.8358132801949978
+          }
+        }
+      },
+      "test_checks": [
+        {
+          "query_id": "65f32f28a1df361fa0bba58f1e600918dd466d6473d3841574bb4e51918fd84b",
+          "family": "numerical",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 0.5124167073518038,
+          "fastest_ms": 0.5124167073518038,
+          "predicted_ms": 0.44245431657482115,
+          "regret_ratio": 1.0,
+          "q_error": 1.1581234223650108,
+          "absolute_error_ms": 0.06996239077698263,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 262.028043248203,
+              "observed_ms": 346.7867709696293,
+              "q_error": 1.3234719714375747
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 0.6649908125837609,
+              "observed_ms": 0.6759169045835733,
+              "q_error": 1.0164304405309903
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 0.44245431657482115,
+              "observed_ms": 0.5124167073518038,
+              "q_error": 1.1581234223650108
+            }
+          ],
+          "planning_ms": 0.05720788612961769,
+          "analytical_planning_ms": 0.039832666516304016,
+          "analytical_selected": "N_ORDER"
+        },
+        {
+          "query_id": "8fbe01fe049af1e8f7ae2317ba6dc1b8edfd23154645aeac752adc543155429f",
+          "family": "numerical",
+          "selected": "N_POST",
+          "fastest": "N_POST",
+          "selected_ms": 1.4957708772271872,
+          "fastest_ms": 1.4957708772271872,
+          "predicted_ms": 1.3925576485869204,
+          "regret_ratio": 1.0,
+          "q_error": 1.074117742087734,
+          "absolute_error_ms": 0.10321322864026672,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 262.8020180510435,
+              "observed_ms": 273.62439571879804,
+              "q_error": 1.0411807251253777
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 1.3925576485869204,
+              "observed_ms": 1.4957708772271872,
+              "q_error": 1.074117742087734
+            }
+          ],
+          "planning_ms": 0.01754099503159523,
+          "analytical_planning_ms": 0.01695798709988594,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "ab28132ce7b1d0dad780d0d9547a7affe62bc21f74fefb02b49f6da94c5b02cd",
+          "family": "numerical",
+          "selected": "N_POST",
+          "fastest": "N_POST",
+          "selected_ms": 1.450229436159134,
+          "fastest_ms": 1.450229436159134,
+          "predicted_ms": 1.8430798759190954,
+          "regret_ratio": 1.0,
+          "q_error": 1.2708884745853786,
+          "absolute_error_ms": 0.3928504397599615,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 432.6238114238635,
+              "observed_ms": 407.71285397931933,
+              "q_error": 1.0610992692563177
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 1.8430798759190954,
+              "observed_ms": 1.450229436159134,
+              "q_error": 1.2708884745853786
+            }
+          ],
+          "planning_ms": 0.021166633814573288,
+          "analytical_planning_ms": 0.020541716367006302,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "66825bea74ad928656ae620f8a41fdf42227d77a99b538b3de7b473d2bc5f792",
+          "family": "attribute",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 1.2552500702440739,
+          "fastest_ms": 1.2552500702440739,
+          "predicted_ms": 1.3091137688040775,
+          "regret_ratio": 1.0,
+          "q_error": 1.0429107313648907,
+          "absolute_error_ms": 0.053863698560003614,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 262.58975795195494,
+              "observed_ms": 337.28566695936024,
+              "q_error": 1.2844585774783803
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 1.4309429832668172,
+              "observed_ms": 1.5560833271592855,
+              "q_error": 1.0874530609226478
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 1.3091137688040775,
+              "observed_ms": 1.2552500702440739,
+              "q_error": 1.0429107313648907
+            }
+          ],
+          "planning_ms": 0.036624725908041,
+          "analytical_planning_ms": 0.051999930292367935,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "567b865b9960f84d54f37e9e051ebe738018d0447bf90973c255bbf7f916dbe5",
+          "family": "semantic",
+          "selected": "P05",
+          "fastest": "P06",
+          "selected_ms": 1.1023753322660923,
+          "fastest_ms": 1.079000299796462,
+          "predicted_ms": 3.8461322815446324,
+          "regret_ratio": 1.021663601459647,
+          "q_error": 3.488949878475918,
+          "absolute_error_ms": 2.74375694927854,
+          "route_predictions": [
+            {
+              "route": "P05",
+              "predicted_ms": 3.8461322815446324,
+              "observed_ms": 1.1023753322660923,
+              "q_error": 3.488949878475918
+            },
+            {
+              "route": "P06",
+              "predicted_ms": 3.8929937224264073,
+              "observed_ms": 1.079000299796462,
+              "q_error": 3.6079635224946323
+            }
+          ],
+          "planning_ms": 0.4224576987326145,
+          "analytical_planning_ms": 0.19724993035197258,
+          "analytical_selected": "P05"
+        },
+        {
+          "query_id": "ce32b1d68ded8ec8f47defd8326942007dc74c1aa05d3481fa3e9a315f0c38c3",
+          "family": "semantic",
+          "selected": "P05",
+          "fastest": "P05",
+          "selected_ms": 0.5474374629557133,
+          "fastest_ms": 0.5474374629557133,
+          "predicted_ms": 1.6191707043987504,
+          "regret_ratio": 1.0,
+          "q_error": 2.9577272546466893,
+          "absolute_error_ms": 1.0717332414430372,
+          "route_predictions": [
+            {
+              "route": "P05",
+              "predicted_ms": 1.6191707043987504,
+              "observed_ms": 0.5474374629557133,
+              "q_error": 2.9577272546466893
+            },
+            {
+              "route": "P06",
+              "predicted_ms": 1.6660321452805256,
+              "observed_ms": 0.7568129803985357,
+              "q_error": 2.2013789250855575
+            }
+          ],
+          "planning_ms": 0.20241690799593925,
+          "analytical_planning_ms": 0.20200014114379883,
+          "analytical_selected": "P05"
+        },
+        {
+          "query_id": "219c3f7cacd579f3029e1a0b18c1608d19524bed9ddf1cd33e483906c1682cec",
+          "family": "hybrid",
+          "selected": "P05_POST",
+          "fastest": "P05_POST",
+          "selected_ms": 1.9180418457835913,
+          "fastest_ms": 1.9180418457835913,
+          "predicted_ms": 28.24885852315227,
+          "regret_ratio": 1.0,
+          "q_error": 14.727967789259344,
+          "absolute_error_ms": 26.330816677368677,
+          "route_predictions": [
+            {
+              "route": "P05_POST",
+              "predicted_ms": 28.24885852315227,
+              "observed_ms": 1.9180418457835913,
+              "q_error": 14.727967789259344
+            },
+            {
+              "route": "P05_SCAN",
+              "predicted_ms": 272.56713862561094,
+              "observed_ms": 343.30916637554765,
+              "q_error": 1.2595398260650401
+            },
+            {
+              "route": "P06_POST",
+              "predicted_ms": 28.861761352044343,
+              "observed_ms": 2.4751664604991674,
+              "q_error": 11.66053346821118
+            },
+            {
+              "route": "P06_SCAN",
+              "predicted_ms": 268.2164967243832,
+              "observed_ms": 346.57079144380987,
+              "q_error": 1.2921307812022569
+            }
+          ],
+          "planning_ms": 0.16208412125706673,
+          "analytical_planning_ms": 0.1627919264137745,
+          "analytical_selected": "P05_POST"
+        }
+      ]
+    },
+    {
+      "descriptor": "data/revamp/mock-attributes-5101/1000/searchable.json",
+      "identity": "ed7354db1a95c2c214ce7c06edf89d61e318472d3003ff47ff28ddc58e54c9b3",
+      "generation": "81a63075eb4d948e4ab816b43c73683ded4392da8ed652520ca119e8f40c921e",
+      "startup": {
+        "catalog_ms": 158.7694580666721,
+        "catalog_work": {
+          "posting_seeks": 5,
+          "posting_entries": 1001,
+          "posting_value_bytes": 44465,
+          "entity_fetches": 205,
+          "entity_json_bytes": 169199,
+          "relation_seeks": 408,
+          "relation_entries": 6,
+          "relation_json_bytes": 1296
+        },
+        "note": "Verified source resources and native statistics loaded once; startup is separate from request/operator time."
+      },
+      "test_summary": {
+        "queries": 6,
+        "within_20_percent": 5,
+        "route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 2,
+          "P05": 1,
+          "P05_POST": 1
+        },
+        "fastest_route_counts": {
+          "N_ORDER": 2,
+          "N_POST": 2,
+          "P05": 1,
+          "P06_POST": 1
+        },
+        "median_regret_ratio": 1.0,
+        "p95_regret_ratio": 1.6452405788811908,
+        "median_q_error": 1.5798809657466726,
+        "p95_q_error": 2.409616660552485,
+        "median_absolute_error_ms": 0.49394267002838294,
+        "median_all_routes_q_error": 1.2436429513653984,
+        "selected_execution_ms": 106.370456982404,
+        "fastest_execution_ms": 76.06381154619157
+      },
+      "median_planning_ms": 0.03610411658883095,
+      "total_fitted_execution_plus_planning_ms": 107.03512327745557,
+      "total_analytical_execution_plus_planning_ms": 77.2925834171474,
+      "comparisons": {
+        "attribute": {
+          "queries": 1,
+          "fitted_execution_ms": 7.513458142057061,
+          "fitted_planning_ms": 0.4519997164607048,
+          "fitted_with_planning_ms": 7.965457858517766,
+          "analytical_execution_ms": 8.174187503755093,
+          "analytical_planning_ms": 0.3771251067519188,
+          "analytical_with_planning_ms": 8.551312610507011,
+          "fixed_execution_ms": {
+            "N_ORDER": 7.513458142057061,
+            "N_POST": 8.174187503755093,
+            "N_SCAN": 45.993875013664365
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 7.513458142057061,
+            "N_POST": 8.174187503755093,
+            "N_SCAN": 45.993875013664365
+          }
+        },
+        "hybrid": {
+          "queries": 1,
+          "fitted_execution_ms": 65.53379143588245,
+          "fitted_planning_ms": 0.0938749872148037,
+          "fitted_with_planning_ms": 65.62766642309725,
+          "analytical_execution_ms": 35.22714599967003,
+          "analytical_planning_ms": 0.07495889440178871,
+          "analytical_with_planning_ms": 35.30210489407182,
+          "fixed_execution_ms": {
+            "P05_POST": 65.53379143588245,
+            "P05_SCAN": 70.0706874486059,
+            "P06_POST": 35.22714599967003,
+            "P06_SCAN": 50.77883368358016
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05_POST": 65.53379143588245,
+            "P05_SCAN": 70.0706874486059,
+            "P06_POST": 35.22714599967003,
+            "P06_SCAN": 50.77883368358016
+          }
+        },
+        "numerical": {
+          "queries": 3,
+          "fitted_execution_ms": 33.09841617010534,
+          "fitted_planning_ms": 0.0921245664358139,
+          "fitted_with_planning_ms": 33.19054073654115,
+          "analytical_execution_ms": 33.09841617010534,
+          "analytical_planning_ms": 0.07791630923748016,
+          "analytical_with_planning_ms": 33.17633247934282,
+          "fixed_execution_ms": {
+            "N_POST": 57.03947925940156,
+            "N_SCAN": 125.70127146318555
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 33.09841617010534,
+            "N_POST": 57.03947925940156,
+            "N_SCAN": 125.70127146318555
+          }
+        },
+        "semantic": {
+          "queries": 1,
+          "fitted_execution_ms": 0.22479123435914516,
+          "fitted_planning_ms": 0.026667024940252304,
+          "fitted_with_planning_ms": 0.25145825929939747,
+          "analytical_execution_ms": 0.22479123435914516,
+          "analytical_planning_ms": 0.03804219886660576,
+          "analytical_with_planning_ms": 0.2628334332257509,
+          "fixed_execution_ms": {
+            "P05": 0.22479123435914516,
+            "P06": 0.3680626396089792
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05": 0.22479123435914516,
+            "P06": 0.3680626396089792
+          }
+        }
+      },
+      "test_checks": [
+        {
+          "query_id": "61c9c12531e31852d1737e28c08f9681568fff10ce2d5be429223106ee17a11b",
+          "family": "numerical",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 0.13860384933650494,
+          "fastest_ms": 0.13860384933650494,
+          "predicted_ms": 0.23115671288297313,
+          "regret_ratio": 1.0,
+          "q_error": 1.6677510328141514,
+          "absolute_error_ms": 0.09255286354646819,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 53.897006146151355,
+              "observed_ms": 46.53172940015793,
+              "q_error": 1.1582850420764381
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 6.015758562102318,
+              "observed_ms": 24.079666938632727,
+              "q_error": 4.002764853351701
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 0.23115671288297313,
+              "observed_ms": 0.13860384933650494,
+              "q_error": 1.6677510328141514
+            }
+          ],
+          "planning_ms": 0.04554120823740959,
+          "analytical_planning_ms": 0.04424992948770523,
+          "analytical_selected": "N_ORDER"
+        },
+        {
+          "query_id": "d8db50ae665c74c0fe9514cfab933332a0813a37690bd18afb3e0fd2b6dfc888",
+          "family": "numerical",
+          "selected": "N_POST",
+          "fastest": "N_POST",
+          "selected_ms": 9.054000023752451,
+          "fastest_ms": 9.054000023752451,
+          "predicted_ms": 8.962334323155783,
+          "regret_ratio": 1.0,
+          "q_error": 1.0102278823006896,
+          "absolute_error_ms": 0.09166570059666768,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 56.86148063847172,
+              "observed_ms": 47.5895837880671,
+              "q_error": 1.1948303832976472
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 8.962334323155783,
+              "observed_ms": 9.054000023752451,
+              "q_error": 1.0102278823006896
+            }
+          ],
+          "planning_ms": 0.02666609361767769,
+          "analytical_planning_ms": 0.014333054423332214,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "08666a8f435767f9c649e9edaa659b18e5ebbbfd487b8d87610af8e7d121d0c2",
+          "family": "numerical",
+          "selected": "N_POST",
+          "fastest": "N_POST",
+          "selected_ms": 23.905812297016382,
+          "fastest_ms": 23.905812297016382,
+          "predicted_ms": 8.997615823416087,
+          "regret_ratio": 1.0,
+          "q_error": 2.6569052031319296,
+          "absolute_error_ms": 14.908196473600295,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 56.86148063847172,
+              "observed_ms": 31.579958274960518,
+              "q_error": 1.8005559140829108
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 8.997615823416087,
+              "observed_ms": 23.905812297016382,
+              "q_error": 2.6569052031319296
+            }
+          ],
+          "planning_ms": 0.019917264580726624,
+          "analytical_planning_ms": 0.01933332532644272,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "98edb2105997fa967f08b07c1d1b5a3243fc34f02a6b5e475acc9239f0e46db0",
+          "family": "attribute",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 7.513458142057061,
+          "fastest_ms": 7.513458142057061,
+          "predicted_ms": 8.408790618567359,
+          "regret_ratio": 1.0,
+          "q_error": 1.1191638336944498,
+          "absolute_error_ms": 0.8953324765102977,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 56.908471310833875,
+              "observed_ms": 45.993875013664365,
+              "q_error": 1.2373054302105853
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 9.027223726784836,
+              "observed_ms": 8.174187503755093,
+              "q_error": 1.1043573104529192
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 8.408790618567359,
+              "observed_ms": 7.513458142057061,
+              "q_error": 1.1191638336944498
+            }
+          ],
+          "planning_ms": 0.4519997164607048,
+          "analytical_planning_ms": 0.3771251067519188,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "c1abe0dc884c185162064264f7fc45847835372168e5514b28448dfe8d14b6b3",
+          "family": "semantic",
+          "selected": "P05",
+          "fastest": "P05",
+          "selected_ms": 0.22479123435914516,
+          "fastest_ms": 0.22479123435914516,
+          "predicted_ms": 0.1352178121561249,
+          "regret_ratio": 1.0,
+          "q_error": 1.662438038115845,
+          "absolute_error_ms": 0.08957342220302025,
+          "route_predictions": [
+            {
+              "route": "P05",
+              "predicted_ms": 0.1352178121561249,
+              "observed_ms": 0.22479123435914516,
+              "q_error": 1.662438038115845
+            },
+            {
+              "route": "P06",
+              "predicted_ms": 0.2133877215146058,
+              "observed_ms": 0.3680626396089792,
+              "q_error": 1.7248538809848362
+            }
+          ],
+          "planning_ms": 0.026667024940252304,
+          "analytical_planning_ms": 0.03804219886660576,
+          "analytical_selected": "P05"
+        },
+        {
+          "query_id": "536e48a71191a3c404c576b2fd1b9939a2348c86f4738c0a6f7ee0cd34ae25a4",
+          "family": "hybrid",
+          "selected": "P05_POST",
+          "fastest": "P06_POST",
+          "selected_ms": 65.53379143588245,
+          "fastest_ms": 35.22714599967003,
+          "predicted_ms": 43.76727822599456,
+          "regret_ratio": 1.8603207718415877,
+          "q_error": 1.4973238933775,
+          "absolute_error_ms": 21.76651320988789,
+          "route_predictions": [
+            {
+              "route": "P05_POST",
+              "predicted_ms": 43.76727822599456,
+              "observed_ms": 65.53379143588245,
+              "q_error": 1.4973238933775
+            },
+            {
+              "route": "P05_SCAN",
+              "predicted_ms": 61.09419597813296,
+              "observed_ms": 70.0706874486059,
+              "q_error": 1.146928711095336
+            },
+            {
+              "route": "P06_POST",
+              "predicted_ms": 44.03324460220602,
+              "observed_ms": 35.22714599967003,
+              "q_error": 1.2499804725202115
+            },
+            {
+              "route": "P06_SCAN",
+              "predicted_ms": 56.39661762422459,
+              "observed_ms": 50.77883368358016,
+              "q_error": 1.110632394112293
+            }
+          ],
+          "planning_ms": 0.0938749872148037,
+          "analytical_planning_ms": 0.07495889440178871,
+          "analytical_selected": "P06_POST"
+        }
+      ]
+    },
+    {
+      "descriptor": "data/revamp/mock-attributes-5101/50000/searchable.json",
+      "identity": "1c7149ff8d9aebeabe2b309cafcdbc13c9aaf81c7102a40b2ad6ade012586b22",
+      "generation": "45dee2f8a9754a48a1a9c921b2c8dae9ed8968d8bcee2c97005c91366a4ff534",
+      "startup": {
+        "catalog_ms": 15612.114166840911,
+        "catalog_work": {
+          "posting_seeks": 103,
+          "posting_entries": 50050,
+          "posting_value_bytes": 2223250,
+          "entity_fetches": 10250,
+          "entity_json_bytes": 8449858,
+          "relation_seeks": 20400,
+          "relation_entries": 300,
+          "relation_json_bytes": 64800
+        },
+        "note": "Verified source resources and native statistics loaded once; startup is separate from request/operator time."
+      },
+      "test_summary": {
+        "queries": 7,
+        "within_20_percent": 7,
+        "route_counts": {
+          "N_ORDER": 3,
+          "N_POST": 1,
+          "P05": 1,
+          "P06": 1,
+          "P05_POST": 1
+        },
+        "fastest_route_counts": {
+          "N_ORDER": 3,
+          "N_POST": 1,
+          "P05": 1,
+          "P06": 1,
+          "P05_POST": 1
+        },
+        "median_regret_ratio": 1.0,
+        "p95_regret_ratio": 1.0,
+        "median_q_error": 1.1676933007896708,
+        "p95_q_error": 2.4719331759559964,
+        "median_absolute_error_ms": 0.5940273911569971,
+        "median_all_routes_q_error": 1.4511955192890007,
+        "selected_execution_ms": 59.7271672450006,
+        "fastest_execution_ms": 59.7271672450006
+      },
+      "median_planning_ms": 0.2726251259446144,
+      "total_fitted_execution_plus_planning_ms": 66.23462773859501,
+      "total_analytical_execution_plus_planning_ms": 65.49895671196282,
+      "comparisons": {
+        "attribute": {
+          "queries": 1,
+          "fitted_execution_ms": 8.056396152824163,
+          "fitted_planning_ms": 0.6730840541422367,
+          "fitted_with_planning_ms": 8.7294802069664,
+          "analytical_execution_ms": 9.422229370102286,
+          "analytical_planning_ms": 0.38395822048187256,
+          "analytical_with_planning_ms": 9.806187590584159,
+          "fixed_execution_ms": {
+            "N_ORDER": 8.056396152824163,
+            "N_POST": 9.422229370102286,
+            "N_SCAN": 5198.468063026667
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 8.056396152824163,
+            "N_POST": 9.422229370102286,
+            "N_SCAN": 5198.468063026667
+          }
+        },
+        "hybrid": {
+          "queries": 1,
+          "fitted_execution_ms": 37.74416702799499,
+          "fitted_planning_ms": 0.2726251259446144,
+          "fitted_with_planning_ms": 38.016792153939605,
+          "analytical_execution_ms": 37.74416702799499,
+          "analytical_planning_ms": 0.4014577716588974,
+          "analytical_with_planning_ms": 38.14562479965389,
+          "fixed_execution_ms": {
+            "P05_POST": 37.74416702799499,
+            "P05_SCAN": 5220.410604728386,
+            "P06_POST": 40.77789606526494,
+            "P06_SCAN": 4000.0292295590043
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05_POST": 37.74416702799499,
+            "P05_SCAN": 5220.410604728386,
+            "P06_POST": 40.77789606526494,
+            "P06_SCAN": 4000.0292295590043
+          }
+        },
+        "numerical": {
+          "queries": 3,
+          "fitted_execution_ms": 10.816978756338358,
+          "fitted_planning_ms": 0.09650131687521935,
+          "fitted_with_planning_ms": 10.913480073213577,
+          "analytical_execution_ms": 10.816978756338358,
+          "analytical_planning_ms": 0.11420762166380882,
+          "analytical_with_planning_ms": 10.931186378002167,
+          "fixed_execution_ms": {
+            "N_POST": 28.04431295953691,
+            "N_SCAN": 13247.168707894161
+          },
+          "fixed_with_legal_fallback_ms": {
+            "N_ORDER": 10.816978756338358,
+            "N_POST": 28.04431295953691,
+            "N_SCAN": 13247.168707894161
+          }
+        },
+        "semantic": {
+          "queries": 2,
+          "fitted_execution_ms": 3.109625307843089,
+          "fitted_planning_ms": 5.465249996632338,
+          "fitted_with_planning_ms": 8.574875304475427,
+          "analytical_execution_ms": 3.109625307843089,
+          "analytical_planning_ms": 3.5063326358795166,
+          "analytical_with_planning_ms": 6.615957943722606,
+          "fixed_execution_ms": {
+            "P05": 13.956375420093536,
+            "P06": 4.569291602820158
+          },
+          "fixed_with_legal_fallback_ms": {
+            "P05": 13.956375420093536,
+            "P06": 4.569291602820158
+          }
+        }
+      },
+      "test_checks": [
+        {
+          "query_id": "ad82c23a21bc7984bca913cbea3bcb78070d594e35394eb86b95affc0370ce98",
+          "family": "numerical",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 0.2679999452084303,
+          "fastest_ms": 0.2679999452084303,
+          "predicted_ms": 0.23120733915445577,
+          "regret_ratio": 1.0,
+          "q_error": 1.1591325179751133,
+          "absolute_error_ms": 0.036792606053974525,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 2545.8452173601354,
+              "observed_ms": 5283.68914546445,
+              "q_error": 2.0754164901443883
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 6.031056262471311,
+              "observed_ms": 9.23914578743279,
+              "q_error": 1.5319283033262434
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 0.23120733915445577,
+              "observed_ms": 0.2679999452084303,
+              "q_error": 1.1591325179751133
+            }
+          ],
+          "planning_ms": 0.05429191514849663,
+          "analytical_planning_ms": 0.05508260801434517,
+          "analytical_selected": "N_ORDER"
+        },
+        {
+          "query_id": "e082ffb0cde7f067bd1bd695328d77bb82da00e00e6fa6259e450d8eabed7c5f",
+          "family": "numerical",
+          "selected": "N_POST",
+          "fastest": "N_POST",
+          "selected_ms": 10.378062492236495,
+          "fastest_ms": 10.378062492236495,
+          "predicted_ms": 8.980248533290878,
+          "regret_ratio": 1.0,
+          "q_error": 1.1556542621024073,
+          "absolute_error_ms": 1.3978139589456173,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 2548.809718231609,
+              "observed_ms": 4001.439729006961,
+              "q_error": 1.569924855662902
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 8.980248533290878,
+              "observed_ms": 10.378062492236495,
+              "q_error": 1.1556542621024073
+            }
+          ],
+          "planning_ms": 0.020459294319152832,
+          "analytical_planning_ms": 0.030042137950658798,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "0f7793d9aeb98e7d6ca8f5caa4f6ac0aeeb87b0389bdc2f7524df835c6012d62",
+          "family": "numerical",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 0.17091631889343262,
+          "fastest_ms": 0.17091631889343262,
+          "predicted_ms": 0.2310441970664258,
+          "regret_ratio": 1.0,
+          "q_error": 1.3517971751455944,
+          "absolute_error_ms": 0.06012787817299317,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 2545.8452701184424,
+              "observed_ms": 3962.0398334227502,
+              "q_error": 1.556276761956716
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 5.988144842265449,
+              "observed_ms": 8.427104679867625,
+              "q_error": 1.4072980700779882
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 0.2310441970664258,
+              "observed_ms": 0.17091631889343262,
+              "q_error": 1.3517971751455944
+            }
+          ],
+          "planning_ms": 0.021750107407569885,
+          "analytical_planning_ms": 0.029082875698804855,
+          "analytical_selected": "N_ORDER"
+        },
+        {
+          "query_id": "7ce187741ff3da14f8c5f03385a8b3f6df0374955fce6cf44fce3000c6c31393",
+          "family": "attribute",
+          "selected": "N_ORDER",
+          "fastest": "N_ORDER",
+          "selected_ms": 8.056396152824163,
+          "fastest_ms": 8.056396152824163,
+          "predicted_ms": 8.65042354398116,
+          "regret_ratio": 1.0,
+          "q_error": 1.0737336372105735,
+          "absolute_error_ms": 0.5940273911569971,
+          "route_predictions": [
+            {
+              "route": "N_SCAN",
+              "predicted_ms": 2548.852613007627,
+              "observed_ms": 5198.468063026667,
+              "q_error": 2.039532625973423
+            },
+            {
+              "route": "N_POST",
+              "predicted_ms": 9.05433838836324,
+              "observed_ms": 9.422229370102286,
+              "q_error": 1.0406314593026327
+            },
+            {
+              "route": "N_ORDER",
+              "predicted_ms": 8.65042354398116,
+              "observed_ms": 8.056396152824163,
+              "q_error": 1.0737336372105735
+            }
+          ],
+          "planning_ms": 0.6730840541422367,
+          "analytical_planning_ms": 0.38395822048187256,
+          "analytical_selected": "N_POST"
+        },
+        {
+          "query_id": "35fef2f21f7273bb65fd5d3ff947bdb3de3faf8e826014b7a52273ee46d45d24",
+          "family": "semantic",
+          "selected": "P05",
+          "fastest": "P05",
+          "selected_ms": 0.9266671258956194,
+          "fastest_ms": 0.9266671258956194,
+          "predicted_ms": 0.7098052186815597,
+          "regret_ratio": 1.0,
+          "q_error": 1.3055231231137943,
+          "absolute_error_ms": 0.21686190721405973,
+          "route_predictions": [
+            {
+              "route": "P05",
+              "predicted_ms": 0.7098052186815597,
+              "observed_ms": 0.9266671258956194,
+              "q_error": 1.3055231231137943
+            },
+            {
+              "route": "P06",
+              "predicted_ms": 1.6443913925821998,
+              "observed_ms": 2.3863334208726883,
+              "q_error": 1.4511955192890007
+            }
+          ],
+          "planning_ms": 0.6773751229047775,
+          "analytical_planning_ms": 0.2987496554851532,
+          "analytical_selected": "P05"
+        },
+        {
+          "query_id": "dac87e939db9c41df7ff3819e6baf577669eec7bfe2a4ad8acce918db74e3bf2",
+          "family": "semantic",
+          "selected": "P06",
+          "fastest": "P06",
+          "selected_ms": 2.1829581819474697,
+          "fastest_ms": 2.1829581819474697,
+          "predicted_ms": 0.7394866177747961,
+          "regret_ratio": 1.0,
+          "q_error": 2.951991462017599,
+          "absolute_error_ms": 1.4434715641726736,
+          "route_predictions": [
+            {
+              "route": "P05",
+              "predicted_ms": 6.7899353086139635,
+              "observed_ms": 13.029708294197917,
+              "q_error": 1.9189738490833552
+            },
+            {
+              "route": "P06",
+              "predicted_ms": 0.7394866177747961,
+              "observed_ms": 2.1829581819474697,
+              "q_error": 2.951991462017599
+            }
+          ],
+          "planning_ms": 4.78787487372756,
+          "analytical_planning_ms": 3.2075829803943634,
+          "analytical_selected": "P06"
+        },
+        {
+          "query_id": "4e4b784b9e8ddf97fdf4745a99ae500640f26a40a034a4c294504e55f79a293e",
+          "family": "hybrid",
+          "selected": "P05_POST",
+          "fastest": "P05_POST",
+          "selected_ms": 37.74416702799499,
+          "fastest_ms": 37.74416702799499,
+          "predicted_ms": 44.073610982476126,
+          "regret_ratio": 1.0,
+          "q_error": 1.1676933007896708,
+          "absolute_error_ms": 6.329443954481135,
+          "route_predictions": [
+            {
+              "route": "P05_POST",
+              "predicted_ms": 44.073610982476126,
+              "observed_ms": 37.74416702799499,
+              "q_error": 1.1676933007896708
+            },
+            {
+              "route": "P05_SCAN",
+              "predicted_ms": 2553.348766327752,
+              "observed_ms": 5220.410604728386,
+              "q_error": 2.044534876540358
+            },
+            {
+              "route": "P06_POST",
+              "predicted_ms": 46.566358788244465,
+              "observed_ms": 40.77789606526494,
+              "q_error": 1.1419509901569003
+            },
+            {
+              "route": "P06_SCAN",
+              "predicted_ms": 2550.8779694034006,
+              "observed_ms": 4000.0292295590043,
+              "q_error": 1.568099014354078
+            }
+          ],
+          "planning_ms": 0.2726251259446144,
+          "analytical_planning_ms": 0.4014577716588974,
+          "analytical_selected": "P05_POST"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "19/20 is route-choice performance within 20% of the measured fastest route, not 95% answer accuracy or exact runtime prediction.",
+    "The 1K hybrid probe chose P05_POST at 65.53 ms instead of P06_POST at 35.23 ms (1.86x regret). The analytical heuristic was better for that query and for the aggregate 1K test total.",
+    "One real hybrid estimate was 28.25 ms versus 1.92 ms observed (14.73x Q-error), despite selecting the fastest route. Source/region cardinality is estimated before semantic search, with an imperfect locality assumption.",
+    "Planning overhead can dominate small searches: two 50K semantic probes execute in 3.11 ms but planning adds 5.47 ms; fixed P06 totals 4.57 ms without feature planning. There is no universal speedup over a good fixed route or the analytical heuristic.",
+    "Per-dataset median selected-route prediction error is 1.27x (real), 1.58x (1K), 1.17x (50K). Earlier study scores use different probes and code; they are not a controlled before/after comparison.",
+    "No quotas force route diversity. Scan routes losing on these probes remain eligible where their source contracts allow; they were measured rather than removed.",
+    "Only three dataset/runtime identities are newly calibrated. Other generations retain safe analytical estimates until calibrated. No full 26-question assessment, ingestion changes or UI redesign in part 5."
+  ],
+  "verification": {
+    "focused_tests_passed": 95,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "integration": {
+      "qualification": "Typed saved-program integration and stored-vector checks; no natural-language compiler, model calls or answer-quality score.",
+      "checks": [
+        {
+          "kind": "two_numerical_operations",
+          "status": "ok",
+          "cost_model": {
+            "status": "measured_finish_part5_v1",
+            "unit": "milliseconds",
+            "model_family": "nonnegative_linear",
+            "note": "Warm local operator, source materialization and result assembly; excludes planning, model/network latency and response serialization."
+          },
+          "routes": [
+            "N_ORDER",
+            "N_POST"
+          ],
+          "timing": {
+            "resolution_ms": 0.028207898139953613,
+            "embedding_ms": 0,
+            "answer_context_ms": 0,
+            "planning_ms": 0.11224998161196709,
+            "estimated_operator_ms": 1.8350119651617416,
+            "condition_context_ms": 0.0009168870747089386,
+            "operator_ms": 0.9264159016311169,
+            "materialization_ms": 1.4410009607672691,
+            "result_overhead_ms": 0.040457583963871,
+            "chart_reading_ms": 0,
+            "synthesis_ms": 0.02304231747984886,
+            "total_ms": 2.609207760542631
+          }
+        },
+        {
+          "kind": "source_plus_passage",
+          "status": "ok",
+          "cost_model": {
+            "status": "measured_finish_part5_v1",
+            "unit": "milliseconds",
+            "model_family": "nonnegative_linear",
+            "note": "Warm local operator, source materialization and result assembly; excludes planning, model/network latency and response serialization."
+          },
+          "routes": [
+            "P05",
+            "P05"
+          ],
+          "timing": {
+            "resolution_ms": 0.010999850928783417,
+            "embedding_ms": 0.010250136256217957,
+            "answer_context_ms": 1.190749928355217,
+            "planning_ms": 0.3942083567380905,
+            "estimated_operator_ms": 1.0712156937306796,
+            "condition_context_ms": 0.001125037670135498,
+            "operator_ms": 2.367624081671238,
+            "materialization_ms": 0.0003748573362827301,
+            "result_overhead_ms": 0.02466794103384018,
+            "chart_reading_ms": 0,
+            "synthesis_ms": 0,
+            "total_ms": 4.588792100548744
+          }
+        },
+        {
+          "kind": "unchanged_catalog",
+          "method": "indexed_bm25_metadata",
+          "source_regions": 12
+        }
+      ]
+    }
+  },
+  "artifacts": {
+    "raw_directory": "artifacts/revamp/finish-part5-v1",
+    "model_directory": "artifacts/revamp/native-cost-models"
+  },
+  "implementation_bindings": {
+    "scripts/finish_planner_study.py": "331bb36253d9f0a06b6c690da3813c7d313c927892fdb9d6578619def181e70e",
+    "src/evidence_planner/revamp/__init__.py": "90a6db61b84f6167ff7e99ed2610155415b4a6b6e17aeb511d38d88f27dfd579",
+    "src/evidence_planner/revamp/access.py": "fe2784068c11b655b3a71666bf88b08eaa5f665d7c0e42871bac3bb3352db98e",
+    "src/evidence_planner/revamp/analytical.py": "3b58d7da3c0de3dd8dbced699a4d3f1de7a95738113ec4e2b4d45ba31f54d148",
+    "src/evidence_planner/revamp/attribute_access.py": "af9b1ef445638bd03b8d8126ab7805a6f81513f3d612c995683b99059da1e8a6",
+    "src/evidence_planner/revamp/attribute_graph.py": "7ae6ddd82b016c3341b206a412918761f186a4548293885f56185afe63b145ee",
+    "src/evidence_planner/revamp/attributes.py": "8884abf5c13315deb75bf71c0bda68279e906b297cf194cda16de1ae062900b5",
+    "src/evidence_planner/revamp/bar_publication.py": "89c6f75895369305b3595d27d211ab639ee3f0a1b2403be4f8813e7e3bc3364d",
+    "src/evidence_planner/revamp/bar_relations.py": "3020d0ef53f301aa1f3a03f9bbeb1252d1d8de1039955f443ddc8f99a5c8bc56",
+    "src/evidence_planner/revamp/bounded_costs.py": "8e70f1e08f1128e8aaf1afb112361c7a12ac2e7a173148015e19a9db89f8e39b",
+    "src/evidence_planner/revamp/catalog_retrieval.py": "ab8ddfa028c3ec2311bec67f6075767a7da0916b492dffc10f07d3e52b5743e0",
+    "src/evidence_planner/revamp/chart_answering.py": "00ddfb892b4c368396e54aca9e872fc528a947c0f5e93a07a89590ab2b3d96e2",
+    "src/evidence_planner/revamp/composite_units.py": "535055363a15cea68f20bf6bdcbcfd1cc5f72af3bbc8acbed823c05f027dc8db",
+    "src/evidence_planner/revamp/contracts.py": "3a5623087acfab3b26569c9ce54f2c77cf6e478e4c58645e02a8a5bbeb950714",
+    "src/evidence_planner/revamp/cost_features.py": "3a66ff64ced1f3aca8a5678e535b45d1ed819de90a0ccc23dd12c98859359935",
+    "src/evidence_planner/revamp/cost_regression.py": "90e172f9f5ca2be51a683b52cc1d09b7a5195c1df4837b104daf5663a79f049c",
+    "src/evidence_planner/revamp/costs.py": "8f7981c13f901b2221af9c1e7c7080d47ff62da97d5ae8369a6acbaa63df4b13",
+    "src/evidence_planner/revamp/embeddings.py": "a25cfc9852460deecf40787f5a0dfaafe3de9b92daef23fc82df02d4796fafdf",
+    "src/evidence_planner/revamp/expanded_publication.py": "dd8cb5e7f728e8618bc00e7bbefdcd04b350c59fb4de0959c2d5f34b4382b495",
+    "src/evidence_planner/revamp/expansion.py": "0c3b4cf9e6971fe27baa1c4073749588cf3e094ac73b712e2361111882d9f08b",
+    "src/evidence_planner/revamp/fast_expansion.py": "508e2596e66d9401af396b7fe291ba059158ee84f03b7c5c27de2bf873890c37",
+    "src/evidence_planner/revamp/fast_provider.py": "4069d2121475645b86404f6d915eb752243e03195690e6df964ed6a0fa313522",
+    "src/evidence_planner/revamp/figure_extraction.py": "cadeb504b55d239a2308abfc98e8bd99a43e85e8a2f0a64b23f483a4ea49e394",
+    "src/evidence_planner/revamp/grid_source.py": "1cb224c6ea7ec221f35d1c2f5c878982ba3a0529b36704bc5b84e5f81c60adaa",
+    "src/evidence_planner/revamp/grid_tables.py": "1a94d81e3aac12ce63b7c7911d9f66f7f9865d22483c1a1af742f536679efb85",
+    "src/evidence_planner/revamp/grounded_query.py": "b812391efb682fc83712865033622e18a7fedc51fdf6660130442905c4915d33",
+    "src/evidence_planner/revamp/grounded_runtime.py": "e0b433a8da1eea0270851942fdee884bf7ad4c6499ece1985327ad7a63ca4fd7",
+    "src/evidence_planner/revamp/http.py": "13950b39d2cbbcb889b8741c0b65b4030dc285164b413a5c0908164ce107ee2f",
+    "src/evidence_planner/revamp/list_memberships.py": "4ffae2d499a62486c7bbf2fa63ec8ade602ae23a825bb1a5737effd8f5c14a03",
+    "src/evidence_planner/revamp/logical.py": "0aef2ecd90184adf3c5596242cc8ee5e25683253d0bba040ac3e7ac1c8ef02f8",
+    "src/evidence_planner/revamp/mock_attributes.py": "2f536586c893f740d591d3abbae2fba4ab3933d074ff09ed09a043ada5592e48",
+    "src/evidence_planner/revamp/mock_evidence.py": "f363a0c40be4529af78de8bc8b041fce0d40a75c9a244adac829e3ba5e7788e0",
+    "src/evidence_planner/revamp/multi_source.py": "69096e090be23514396982b9c9fbf810128194922f9c3d55bc262b4037458416",
+    "src/evidence_planner/revamp/native_catalog.py": "e80fe8d8e0b357699abc58536d489ce5b3cb83705981c03444a0615b3e2a16ce",
+    "src/evidence_planner/revamp/native_compare.py": "b4b6ec03f0677ee4b4de7fd37e533202095751d1b75b4a9224170745efd4c5f3",
+    "src/evidence_planner/revamp/native_costs.py": "a30f5c636231d46cae411dcd6267e14b941956b2811706acf9103ebd2fb99bb2",
+    "src/evidence_planner/revamp/native_index.py": "5c108a3bdeb1fcd4947746df2685a2c9c582438355c5d455b6e4d5a7eb1cdddf",
+    "src/evidence_planner/revamp/native_ops.py": "7d81a372ae95a1f9fbd2b2fd3bc09ecfb78d6736e5a94f8d1f07dd4cd54b1c19",
+    "src/evidence_planner/revamp/ordered_store.py": "a1b8e6b2c7b02cb4c36ab0dffbc18433247b84c419c9151f636b084fe3611f2e",
+    "src/evidence_planner/revamp/overlay_publication.py": "0dfd2f5d40f32d2aea50645bbb8e81daa51ddfe91b2b7c0050311d2a9f1b78c5",
+    "src/evidence_planner/revamp/planner_study.py": "cf42a31011d634b269eda764fe84e281e8596777afbc416a9d5270d452ba85b3",
+    "src/evidence_planner/revamp/publication.py": "c0d687c4e2c27484753176a6186d55378709274c607384ba9eb5446de22a8bc1",
+    "src/evidence_planner/revamp/query.py": "95e6d7a91433f895904285de7fbf26f04842195bc00f842a142bcd3a24f21b2d",
+    "src/evidence_planner/revamp/recovered_publication.py": "be6df545a8b95a63ef085d329211752430dc8bc31097d377f157a5936f0d7c89",
+    "src/evidence_planner/revamp/reliable_tables.py": "8d2e3853e5bf944be559283c035b8d407375f037d90425d1f717a9f2812779ba",
+    "src/evidence_planner/revamp/representations.py": "00ec6e40caf5868e745bac4f01e63f821ece7770d7a88e2d2380da314fff120d",
+    "src/evidence_planner/revamp/resources.py": "e2caa0a2f11f4908756b3588e8cad5c3b4dbf87bd39a21a9302036ef5c6ac0d5",
+    "src/evidence_planner/revamp/retrieval_stages.py": "64dafc2f9a6b3da75b625c2a7a09544856a229d4dcfe43c87288c5ac326ddfe8",
+    "src/evidence_planner/revamp/row_predicates.py": "aef00fd8e8964070edab2e3d1548442389ce8f759c64c614b43f68216df1222a",
+    "src/evidence_planner/revamp/runtime.py": "71293a2b2c21bbef4de2c89d793f7a958e636017a535746a040687da4a63c852",
+    "src/evidence_planner/revamp/schema_compaction.py": "8362c94321e30166e98e8997563840688606949f126a03f6e61605e28f160c0b",
+    "src/evidence_planner/revamp/schema_provider.py": "9e692f6f61475fb5d8cfabb397f878a88bce4c738bd79f1326fef0c57e0c1c90",
+    "src/evidence_planner/revamp/scope_selection.py": "1ba51e1e6229e50a9b6b12dc85acd8956e9fb4a3e26b24cb871e87b812728c9c",
+    "src/evidence_planner/revamp/semantic_ops.py": "a76e152c7f56c9413f0a0a2d38a06acf519ab505e55637f30629ff8d42a7b411",
+    "src/evidence_planner/revamp/semantic_review.py": "7b7e9c1208f57a16eea34b85b1bb5c0fd76db0442362da543971bc922ae228e5",
+    "src/evidence_planner/revamp/source_adapter.py": "4abb1a94f3114778a90c21b47f2a8ae38ea73748e9e5d7e53f5b0d15b74c95c3",
+    "src/evidence_planner/revamp/source_context.py": "24d774426f37d9a02b59ea22fe734f7b0781dab6808f5c0b0b46434a9aa6aafb",
+    "src/evidence_planner/revamp/source_quantities.py": "54991fa7e33ca138ba66824e5de754fed38ba9a8562244233a7ce1deefd4c80f",
+    "src/evidence_planner/revamp/store.py": "5bf150f786c44aff48450c23ce0398b55e232821454acc2da8b00de478640287",
+    "src/evidence_planner/revamp/synthesis.py": "37142a38c23e7dfde775fa80acafff783f40d9be92dcf9da87bc883a572ca7f3",
+    "src/evidence_planner/revamp/table_extraction.py": "7ef22cb0c199d2e06f1fcca9c7dccfcce3f126c0c9d67acf3619724dd2a46570",
+    "src/evidence_planner/revamp/table_refresh.py": "c9f1a51dbeca1051b617a4720190359b606d0f8aecdc0f169e55e7f55c618d66",
+    "src/evidence_planner/revamp/unit_normalization.py": "c46a2a722c19dce97097230552d451838b04809e582a243db54c4909bced9765",
+    "src/evidence_planner/revamp/unit_publication.py": "6188a4283fc0100bfaed4c4c99cab0bdbb37380a15f89a3bbbade3610118e27f",
+    "src/evidence_planner/revamp/unit_semantics.py": "049372b6a459bb0bcf0b7afbde7941e381fbb019e8828f077e76ee436a8d9d10"
+  }
+}

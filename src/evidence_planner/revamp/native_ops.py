@@ -19,6 +19,7 @@ def column_rows(api, step, selection, plan, rd, attribute_cache=None):
     gid = cat.aliases[selection.column]
     g = cat.columns[gid]
     chosen = {cat.row_aliases[r] for r in selection.rows}
+    predicates = attribute_access.predicates(step, selection)
     ordered = plan == "N_ORDER"
     if ordered:
         # Early stop only without predicates/unions/aggregations, otherwise consume the population.
@@ -29,7 +30,7 @@ def column_rows(api, step, selection, plan, rd, attribute_cache=None):
             and not step.upper
             and not step.group_by
             and step.operation in {"min", "max", "top_k"}
-            and not step.attribute_filters
+            and not predicates
             and not g['excluded_counts']['ineligible']
         )
         covers = api.native_index.ordered(gid, step.direction, step.limit if bounded_top else None)
@@ -59,9 +60,9 @@ def column_rows(api, step, selection, plan, rd, attribute_cache=None):
             rid = "row:" + rid
         if chosen and rid not in chosen:
             continue
-        if step.attribute_filters and not all(attribute_access.matches(
+        if predicates and not all(attribute_access.matches(
             api, predicate, rid, plan, rd, attribute_cache if attribute_cache is not None else {}
-        ) for predicate in step.attribute_filters):
+        ) for predicate in predicates):
             continue
         if g["datatype"] == "number":
             val = r["data"]["value"]

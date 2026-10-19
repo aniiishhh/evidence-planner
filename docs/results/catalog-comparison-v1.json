@@ -1,0 +1,1352 @@
+{
+  "date": "2026-10-18",
+  "scope": "Optional isolated catalog experiment; part 5 not started",
+  "recommendation": "Keep current retrieval in production. Jev after retrieval reduces context but adds classification latency/cost without a demonstrated answer-quality gain here. Whole-catalog Jev is slower, more expensive and loses one positive reference after expansion.",
+  "manifest": {
+    "generation": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+    "threshold": 0.35,
+    "threshold_calibrated": false,
+    "question_count": 12,
+    "classifier_model": "typesafe/jev-1.14",
+    "context_budget_bytes": 24000,
+    "initial_region_ceiling": 12,
+    "embedding_timing": "Question embeddings prewarmed outside strategy timing; database/index warm.",
+    "reference_qualification": "Existing agent-authored positive source references, not exhaustive relevance labels or independent gold. Generic paraphrases may have other valid sources.",
+    "source_bindings": {
+      "/Users/anishk/Documents/ASU Class Files/CSE510/Group Project/scripts/compare_catalog_strategies.py": "ef2ca088f74fb3ebc9e5400cc4602c5a1fa57f8ea6d006417a9da5c4e3502f39",
+      "src/evidence_planner/revamp/__init__.py": "90a6db61b84f6167ff7e99ed2610155415b4a6b6e17aeb511d38d88f27dfd579",
+      "src/evidence_planner/revamp/access.py": "fe2784068c11b655b3a71666bf88b08eaa5f665d7c0e42871bac3bb3352db98e",
+      "src/evidence_planner/revamp/analytical.py": "3b58d7da3c0de3dd8dbced699a4d3f1de7a95738113ec4e2b4d45ba31f54d148",
+      "src/evidence_planner/revamp/attribute_access.py": "af9b1ef445638bd03b8d8126ab7805a6f81513f3d612c995683b99059da1e8a6",
+      "src/evidence_planner/revamp/attribute_graph.py": "7ae6ddd82b016c3341b206a412918761f186a4548293885f56185afe63b145ee",
+      "src/evidence_planner/revamp/attributes.py": "8884abf5c13315deb75bf71c0bda68279e906b297cf194cda16de1ae062900b5",
+      "src/evidence_planner/revamp/bar_publication.py": "89c6f75895369305b3595d27d211ab639ee3f0a1b2403be4f8813e7e3bc3364d",
+      "src/evidence_planner/revamp/bar_relations.py": "3020d0ef53f301aa1f3a03f9bbeb1252d1d8de1039955f443ddc8f99a5c8bc56",
+      "src/evidence_planner/revamp/bounded_costs.py": "8e70f1e08f1128e8aaf1afb112361c7a12ac2e7a173148015e19a9db89f8e39b",
+      "src/evidence_planner/revamp/catalog_retrieval.py": "ab8ddfa028c3ec2311bec67f6075767a7da0916b492dffc10f07d3e52b5743e0",
+      "src/evidence_planner/revamp/chart_answering.py": "00ddfb892b4c368396e54aca9e872fc528a947c0f5e93a07a89590ab2b3d96e2",
+      "src/evidence_planner/revamp/composite_units.py": "535055363a15cea68f20bf6bdcbcfd1cc5f72af3bbc8acbed823c05f027dc8db",
+      "src/evidence_planner/revamp/contracts.py": "3a5623087acfab3b26569c9ce54f2c77cf6e478e4c58645e02a8a5bbeb950714",
+      "src/evidence_planner/revamp/cost_features.py": "7a1c20da038459fdfd551c0cfbf956af32e7f19cc89b246b70163427c520031c",
+      "src/evidence_planner/revamp/costs.py": "8f7981c13f901b2221af9c1e7c7080d47ff62da97d5ae8369a6acbaa63df4b13",
+      "src/evidence_planner/revamp/embeddings.py": "a25cfc9852460deecf40787f5a0dfaafe3de9b92daef23fc82df02d4796fafdf",
+      "src/evidence_planner/revamp/expanded_publication.py": "dd8cb5e7f728e8618bc00e7bbefdcd04b350c59fb4de0959c2d5f34b4382b495",
+      "src/evidence_planner/revamp/expansion.py": "0c3b4cf9e6971fe27baa1c4073749588cf3e094ac73b712e2361111882d9f08b",
+      "src/evidence_planner/revamp/fast_expansion.py": "508e2596e66d9401af396b7fe291ba059158ee84f03b7c5c27de2bf873890c37",
+      "src/evidence_planner/revamp/fast_provider.py": "4069d2121475645b86404f6d915eb752243e03195690e6df964ed6a0fa313522",
+      "src/evidence_planner/revamp/figure_extraction.py": "cadeb504b55d239a2308abfc98e8bd99a43e85e8a2f0a64b23f483a4ea49e394",
+      "src/evidence_planner/revamp/grid_source.py": "1cb224c6ea7ec221f35d1c2f5c878982ba3a0529b36704bc5b84e5f81c60adaa",
+      "src/evidence_planner/revamp/grid_tables.py": "1a94d81e3aac12ce63b7c7911d9f66f7f9865d22483c1a1af742f536679efb85",
+      "src/evidence_planner/revamp/grounded_query.py": "b812391efb682fc83712865033622e18a7fedc51fdf6660130442905c4915d33",
+      "src/evidence_planner/revamp/grounded_runtime.py": "092745183b53bd67cd426272b79bf01db35d909000bb3bad8256c6f605ca4945",
+      "src/evidence_planner/revamp/http.py": "13950b39d2cbbcb889b8741c0b65b4030dc285164b413a5c0908164ce107ee2f",
+      "src/evidence_planner/revamp/list_memberships.py": "4ffae2d499a62486c7bbf2fa63ec8ade602ae23a825bb1a5737effd8f5c14a03",
+      "src/evidence_planner/revamp/logical.py": "0aef2ecd90184adf3c5596242cc8ee5e25683253d0bba040ac3e7ac1c8ef02f8",
+      "src/evidence_planner/revamp/mock_attributes.py": "2f536586c893f740d591d3abbae2fba4ab3933d074ff09ed09a043ada5592e48",
+      "src/evidence_planner/revamp/mock_evidence.py": "f363a0c40be4529af78de8bc8b041fce0d40a75c9a244adac829e3ba5e7788e0",
+      "src/evidence_planner/revamp/multi_source.py": "cc43d6b40376afa58264a45802f9d007532a608faacb7184c6ff99928ef5b622",
+      "src/evidence_planner/revamp/native_catalog.py": "e80fe8d8e0b357699abc58536d489ce5b3cb83705981c03444a0615b3e2a16ce",
+      "src/evidence_planner/revamp/native_compare.py": "b4b6ec03f0677ee4b4de7fd37e533202095751d1b75b4a9224170745efd4c5f3",
+      "src/evidence_planner/revamp/native_costs.py": "9b55d09df46601c11bc7b5051fbfe7dfdaad769207b66db9fc9f09a6d0391c47",
+      "src/evidence_planner/revamp/native_index.py": "5c108a3bdeb1fcd4947746df2685a2c9c582438355c5d455b6e4d5a7eb1cdddf",
+      "src/evidence_planner/revamp/native_ops.py": "7d81a372ae95a1f9fbd2b2fd3bc09ecfb78d6736e5a94f8d1f07dd4cd54b1c19",
+      "src/evidence_planner/revamp/ordered_store.py": "a1b8e6b2c7b02cb4c36ab0dffbc18433247b84c419c9151f636b084fe3611f2e",
+      "src/evidence_planner/revamp/overlay_publication.py": "0dfd2f5d40f32d2aea50645bbb8e81daa51ddfe91b2b7c0050311d2a9f1b78c5",
+      "src/evidence_planner/revamp/publication.py": "c0d687c4e2c27484753176a6186d55378709274c607384ba9eb5446de22a8bc1",
+      "src/evidence_planner/revamp/query.py": "95e6d7a91433f895904285de7fbf26f04842195bc00f842a142bcd3a24f21b2d",
+      "src/evidence_planner/revamp/recovered_publication.py": "be6df545a8b95a63ef085d329211752430dc8bc31097d377f157a5936f0d7c89",
+      "src/evidence_planner/revamp/reliable_tables.py": "8d2e3853e5bf944be559283c035b8d407375f037d90425d1f717a9f2812779ba",
+      "src/evidence_planner/revamp/representations.py": "00ec6e40caf5868e745bac4f01e63f821ece7770d7a88e2d2380da314fff120d",
+      "src/evidence_planner/revamp/resources.py": "9b33bd6bd7a9b6042981d6a384cb791ef5323f6ddf58a23028f1616e5c228570",
+      "src/evidence_planner/revamp/retrieval_stages.py": "64dafc2f9a6b3da75b625c2a7a09544856a229d4dcfe43c87288c5ac326ddfe8",
+      "src/evidence_planner/revamp/row_predicates.py": "aef00fd8e8964070edab2e3d1548442389ce8f759c64c614b43f68216df1222a",
+      "src/evidence_planner/revamp/runtime.py": "71293a2b2c21bbef4de2c89d793f7a958e636017a535746a040687da4a63c852",
+      "src/evidence_planner/revamp/schema_compaction.py": "8362c94321e30166e98e8997563840688606949f126a03f6e61605e28f160c0b",
+      "src/evidence_planner/revamp/schema_provider.py": "9e692f6f61475fb5d8cfabb397f878a88bce4c738bd79f1326fef0c57e0c1c90",
+      "src/evidence_planner/revamp/scope_selection.py": "1ba51e1e6229e50a9b6b12dc85acd8956e9fb4a3e26b24cb871e87b812728c9c",
+      "src/evidence_planner/revamp/semantic_ops.py": "a76e152c7f56c9413f0a0a2d38a06acf519ab505e55637f30629ff8d42a7b411",
+      "src/evidence_planner/revamp/semantic_review.py": "7b7e9c1208f57a16eea34b85b1bb5c0fd76db0442362da543971bc922ae228e5",
+      "src/evidence_planner/revamp/source_adapter.py": "4abb1a94f3114778a90c21b47f2a8ae38ea73748e9e5d7e53f5b0d15b74c95c3",
+      "src/evidence_planner/revamp/source_context.py": "24d774426f37d9a02b59ea22fe734f7b0781dab6808f5c0b0b46434a9aa6aafb",
+      "src/evidence_planner/revamp/source_quantities.py": "54991fa7e33ca138ba66824e5de754fed38ba9a8562244233a7ce1deefd4c80f",
+      "src/evidence_planner/revamp/store.py": "5bf150f786c44aff48450c23ce0398b55e232821454acc2da8b00de478640287",
+      "src/evidence_planner/revamp/synthesis.py": "37142a38c23e7dfde775fa80acafff783f40d9be92dcf9da87bc883a572ca7f3",
+      "src/evidence_planner/revamp/table_extraction.py": "7ef22cb0c199d2e06f1fcca9c7dccfcce3f126c0c9d67acf3619724dd2a46570",
+      "src/evidence_planner/revamp/table_refresh.py": "c9f1a51dbeca1051b617a4720190359b606d0f8aecdc0f169e55e7f55c618d66",
+      "src/evidence_planner/revamp/unit_normalization.py": "c46a2a722c19dce97097230552d451838b04809e582a243db54c4909bced9765",
+      "src/evidence_planner/revamp/unit_publication.py": "6188a4283fc0100bfaed4c4c99cab0bdbb37380a15f89a3bbbade3610118e27f",
+      "src/evidence_planner/revamp/unit_semantics.py": "049372b6a459bb0bcf0b7afbde7941e381fbb019e8828f077e76ee436a8d9d10"
+    }
+  },
+  "variants": {
+    "current": {
+      "catalog_questions": 12,
+      "initial_all_positive_reference_regions": 11,
+      "expanded_all_positive_reference_regions": 12,
+      "initial_median_retrieval_ms": 9.072645800188184,
+      "initial_and_expansion_median_ms": 24.885603692382574,
+      "initial_median_context_bytes": 5943.0,
+      "expanded_median_context_bytes": 19840.5,
+      "initial_mean_classifier_cost_usd": 0,
+      "all_catalog_experiment_classifier_cost_usd": 0,
+      "downstream_questions": 6,
+      "downstream_complete": 4,
+      "downstream_partial": 2,
+      "downstream_median_online_equivalent_seconds": 6.622632228769362,
+      "downstream_mean_api_cost_usd": 0.0012168006666666666,
+      "downstream_mean_deepseek_prompt_tokens": 23840.5
+    },
+    "jev_all": {
+      "catalog_questions": 12,
+      "initial_all_positive_reference_regions": 11,
+      "expanded_all_positive_reference_regions": 11,
+      "initial_median_retrieval_ms": 1477.426333585754,
+      "initial_and_expansion_median_ms": 1510.217541595921,
+      "initial_median_context_bytes": 5754.5,
+      "expanded_median_context_bytes": 11315.5,
+      "initial_mean_classifier_cost_usd": 0.0029261645,
+      "all_catalog_experiment_classifier_cost_usd": 0.035113974,
+      "downstream_questions": 6,
+      "downstream_complete": 4,
+      "downstream_partial": 2,
+      "downstream_median_online_equivalent_seconds": 7.822311666794121,
+      "downstream_mean_api_cost_usd": 0.0046498660133333335,
+      "downstream_mean_deepseek_prompt_tokens": 22285.5
+    },
+    "current_then_jev": {
+      "catalog_questions": 12,
+      "initial_all_positive_reference_regions": 11,
+      "expanded_all_positive_reference_regions": 12,
+      "initial_median_retrieval_ms": 344.41808285191655,
+      "initial_and_expansion_median_ms": 725.8666038978845,
+      "initial_median_context_bytes": 4111.5,
+      "expanded_median_context_bytes": 8493.0,
+      "initial_mean_classifier_cost_usd": 0.000139209,
+      "all_catalog_experiment_classifier_cost_usd": 0.0048153,
+      "downstream_questions": 6,
+      "downstream_complete": 4,
+      "downstream_partial": 2,
+      "downstream_median_online_equivalent_seconds": 6.621830645482987,
+      "downstream_mean_api_cost_usd": 0.0013972197866666666,
+      "downstream_mean_deepseek_prompt_tokens": 23179.333333333332
+    }
+  },
+  "catalog_checks": [
+    {
+      "id": "RDEV-001",
+      "question": "In WebVoyager, what success rate does the GPT-4V backbone achieve when GPT-4V also evaluates it?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4687,
+            "regions": 12,
+            "retrieval_ms": 0.41220802813768387
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 12083,
+            "regions": 33,
+            "retrieval_ms": 5.317125003784895
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4687,
+            "regions": 12,
+            "retrieval_ms": 1476.2930828146636
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 7814,
+            "regions": 21,
+            "retrieval_ms": 15.999125316739082
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3746,
+            "regions": 6,
+            "retrieval_ms": 313.2478748448193
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2401.13919v4-table-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4120,
+            "regions": 8,
+            "retrieval_ms": 367.5207500346005
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-007",
+      "question": "What is the total cost across the four construction stages listed in AutoWebWorld's stage-cost breakdown?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3923,
+            "regions": 12,
+            "retrieval_ms": 7.792208343744278
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 5143,
+            "regions": 15,
+            "retrieval_ms": 0.7107499986886978
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1302,
+            "regions": 4,
+            "retrieval_ms": 1378.4037502482533
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1302,
+            "regions": 4,
+            "retrieval_ms": 2.9918751679360867
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1437,
+            "regions": 3,
+            "retrieval_ms": 285.8561249449849
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1437,
+            "regions": 3,
+            "retrieval_ms": 207.09170820191503
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-009",
+      "question": "How many task entries have an unreported CC-Net result in Synapse's full per-task comparison?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 8063,
+            "regions": 12,
+            "retrieval_ms": 18.093999940901995
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 8063,
+            "regions": 12,
+            "retrieval_ms": 1.030624844133854
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 5605,
+            "regions": 6,
+            "retrieval_ms": 1382.547791581601
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 5605,
+            "regions": 6,
+            "retrieval_ms": 10.177541989833117
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 5449,
+            "regions": 5,
+            "retrieval_ms": 351.3115420937538
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2306.07863v3-table-2",
+              "region:2306.07863v3-table-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 5449,
+            "regions": 5,
+            "retrieval_ms": 6.3650840893387794
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-013",
+      "question": "On which ToolQA categories does BAGEL perform worse than zero-shot despite a higher overall average?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 7594,
+            "regions": 12,
+            "retrieval_ms": 13.472458347678185
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21682,
+            "regions": 40,
+            "retrieval_ms": 21.343167405575514
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4799,
+            "regions": 8,
+            "retrieval_ms": 2315.156291704625
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4799,
+            "regions": 8,
+            "retrieval_ms": 13.841625303030014
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3859,
+            "regions": 5,
+            "retrieval_ms": 1021.9820840284228
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2403.08140v2-picture-2"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3859,
+            "regions": 5,
+            "retrieval_ms": 380.12650003656745
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-014",
+      "question": "How does AutoWebWorld's reported WebVoyager performance change as the training sample size increases, and what scale is used for sample size?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3623,
+            "regions": 12,
+            "retrieval_ms": 11.385374702513218
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 5127,
+            "regions": 15,
+            "retrieval_ms": 0.6711659952998161
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 2128,
+            "regions": 6,
+            "retrieval_ms": 1940.3312499634922
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 2128,
+            "regions": 6,
+            "retrieval_ms": 14.907666947692633
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1543,
+            "regions": 4,
+            "retrieval_ms": 376.93179212510586
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2602.14296v1-picture-4"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 1902,
+            "regions": 5,
+            "retrieval_ms": 202.00724992901087
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-017",
+      "question": "What kinds of browser observations can Agent-E request, and how does that fit into its planner/browser-agent architecture?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 3831,
+            "regions": 12,
+            "retrieval_ms": 6.009332835674286
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 21749,
+            "regions": 51,
+            "retrieval_ms": 24.637249764055014
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 5904,
+            "regions": 12,
+            "retrieval_ms": 1477.9217499308288
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 21734,
+            "regions": 44,
+            "retrieval_ms": 29.21754214912653
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 3444,
+            "regions": 10,
+            "retrieval_ms": 324.9752498231828
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2407.13032v1-picture-1",
+              "region:2407.13032v1-table-0"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 18560,
+            "regions": 39,
+            "retrieval_ms": 399.56145780161023
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-019",
+      "question": "Within AgentOccam's main WebArena ablation, which configurations include planning actions, and how do their overall success rates compare?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 7220,
+            "regions": 12,
+            "retrieval_ms": 9.246749803423882
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 18029,
+            "regions": 37,
+            "retrieval_ms": 2.8324159793555737
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 7083,
+            "regions": 12,
+            "retrieval_ms": 1557.9965831711888
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 14817,
+            "regions": 30,
+            "retrieval_ms": 19.91220796480775
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 6140,
+            "regions": 10,
+            "retrieval_ms": 344.6059157140553
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2410.13825v2-picture-1",
+              "region:2410.13825v2-picture-4",
+              "region:2410.13825v2-table-16"
+            ],
+            "reference_count": 3,
+            "all_positive_references": true,
+            "context_bytes": 11882,
+            "regions": 23,
+            "retrieval_ms": 391.8555830605328
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-025",
+      "question": "Which distinct model sizes are reported in ShowUI's zero-shot grounding comparison, and how many known sizes are there?",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 5953,
+            "regions": 12,
+            "retrieval_ms": 10.308249853551388
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 12503,
+            "regions": 29,
+            "retrieval_ms": 2.167041879147291
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3016,
+            "regions": 4,
+            "retrieval_ms": 1530.266750138253
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3016,
+            "regions": 4,
+            "retrieval_ms": 16.551875043660402
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 2646,
+            "regions": 2,
+            "retrieval_ms": 320.8066252991557
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-table-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 3354,
+            "regions": 3,
+            "retrieval_ms": 298.90266712754965
+          }
+        ]
+      }
+    },
+    {
+      "id": "RDEV-026",
+      "question": "Find pilot papers that describe building reusable browser tools and checking that those tools work.",
+      "split": "development",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 5933,
+            "regions": 12,
+            "retrieval_ms": 8.898541796952486
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21833,
+            "regions": 41,
+            "retrieval_ms": 25.544791016727686
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 7451,
+            "regions": 12,
+            "retrieval_ms": 1463.6850408278406
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21702,
+            "regions": 40,
+            "retrieval_ms": 49.610750284045935
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4724,
+            "regions": 9,
+            "retrieval_ms": 344.2302499897778
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 20624,
+            "regions": 38,
+            "retrieval_ms": 456.35199965909123
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEN-01",
+      "question": "Which approaches build reusable browser tools and check that those tools work?",
+      "reference_id": "RDEV-026",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 5979,
+            "regions": 12,
+            "retrieval_ms": 8.657165803015232
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21845,
+            "regions": 41,
+            "retrieval_ms": 25.925416965037584
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 7487,
+            "regions": 12,
+            "retrieval_ms": 2579.133207909763
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21817,
+            "regions": 39,
+            "retrieval_ms": 40.52362497895956
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 4364,
+            "regions": 8,
+            "retrieval_ms": 372.12250009179115
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2510.01524v1-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 19499,
+            "regions": 33,
+            "retrieval_ms": 413.08416705578566
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEN-02",
+      "question": "How can a web agent pass an updated plan to its executor when it replans?",
+      "reference_id": "RDEV-016",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 9752,
+            "regions": 12,
+            "retrieval_ms": 8.445582818239927
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 21652,
+            "regions": 52,
+            "retrieval_ms": 25.27870936319232
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 9160,
+            "regions": 12,
+            "retrieval_ms": 1476.9309172406793
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 15614,
+            "regions": 31,
+            "retrieval_ms": 20.19420824944973
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 9458,
+            "regions": 11,
+            "retrieval_ms": 313.8011251576245
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2503.09572v3-picture-1"
+            ],
+            "reference_count": 1,
+            "all_positive_references": true,
+            "context_bytes": 12533,
+            "regions": 22,
+            "retrieval_ms": 413.39537501335144
+          }
+        ]
+      }
+    },
+    {
+      "id": "GEN-03",
+      "question": "Which approach selects useful visual tokens from a screenshot instead of treating every patch equally, and how?",
+      "reference_id": "RDEV-018",
+      "variants": {
+        "current": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-picture-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": false,
+            "context_bytes": 5465,
+            "regions": 12,
+            "retrieval_ms": 10.359958279877901
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-picture-3",
+              "region:2411.17465v1-picture-4"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 21682,
+            "regions": 46,
+            "retrieval_ms": 25.184624828398228
+          }
+        ],
+        "jev_all": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-picture-4"
+            ],
+            "reference_count": 2,
+            "all_positive_references": false,
+            "context_bytes": 9069,
+            "regions": 12,
+            "retrieval_ms": 1363.2018752396107
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-picture-4"
+            ],
+            "reference_count": 2,
+            "all_positive_references": false,
+            "context_bytes": 21531,
+            "regions": 45,
+            "retrieval_ms": 25.041333865374327
+          }
+        ],
+        "current_then_jev": [
+          {
+            "round": 1,
+            "reference_hits": [
+              "region:2411.17465v1-picture-3"
+            ],
+            "reference_count": 2,
+            "all_positive_references": false,
+            "context_bytes": 4561,
+            "regions": 9,
+            "retrieval_ms": 354.76866690441966
+          },
+          {
+            "round": 2,
+            "reference_hits": [
+              "region:2411.17465v1-picture-3",
+              "region:2411.17465v1-picture-4"
+            ],
+            "reference_count": 2,
+            "all_positive_references": true,
+            "context_bytes": 11537,
+            "regions": 23,
+            "retrieval_ms": 394.9873340316117
+          }
+        ]
+      }
+    }
+  ],
+  "answer_checks": [
+    {
+      "id": "GEN-01",
+      "variant": "current",
+      "assessment": "complete",
+      "finding": "Identifies WALT and its tool discovery/construction/validation mechanism with citations. Other examples or qualifiers differ; WALT is the required nonexhaustive positive seed.",
+      "answer": "WALT builds reusable browser tools by discovering tool candidates and then constructing and validating them: the tool constructor turns traces into an action script, induces a validated input schema, and registers and tests the tool end to end. WALT's validation loop registers each tool as a callable action and executes it end-to-end with test inputs, using structured failure feedback to refine selectors, schema, and script. AutoWebWorld instead builds and runs generated web projects to check code-level executability, with a self-repair loop that rebuilds until the project builds successfully.",
+      "seconds": 9.494260748848319,
+      "api_cost_usd": 0.0027584452,
+      "deepseek_cost_usd": 0.0027584452,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/GEN-01-current.json"
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "current",
+      "assessment": "partial",
+      "finding": "Correct GPT-4V/GPT-4V value 57.1, but the stored unit remains unresolved. Retrieval changes do not repair this source limitation.",
+      "answer": "GPT-4V \u2014 Evaluator GPT-4V: 57.1 (unit unresolved).",
+      "seconds": 4.719610915984958,
+      "api_cost_usd": 0.00096769904,
+      "deepseek_cost_usd": 0.00096769904,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-001-current.json"
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "current",
+      "assessment": "complete",
+      "finding": "Exact four-stage total 447.37 USD.",
+      "answer": "Total \u00b7 Cost: 447.37 USD.",
+      "seconds": 4.711367500480264,
+      "api_cost_usd": 0.00036568504,
+      "deepseek_cost_usd": 0.00036568504,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-007-current.json"
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "current",
+      "assessment": "partial",
+      "finding": "Retrieves the ToolQA chart and reports GSM8K, Yelp and AirBnB. Agenda remains omitted or indistinguishable; the four-category reference is not fully answered.",
+      "answer": "On ToolQA, the chart shows zero-shot with a higher displayed bar than + BAGEL for GSM8K, Yelp, and AirBnB, while the ToolQA Average bar is lower for zero-shot than + BAGEL. These are qualitative source-geometry comparisons on one shared axis, and exact numerical chart values are not extracted.",
+      "seconds": 7.80629541631788,
+      "api_cost_usd": 0.00142228576,
+      "deepseek_cost_usd": 0.00142228576,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-013-current.json"
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "current",
+      "assessment": "complete",
+      "finding": "Covers text-only, input-field and all-element DOM views, observation/feedback, and hierarchical planner/browser-agent roles.",
+      "answer": "Agent-E supports multiple DOM synthesis techniques, letting the browser navigation agent choose the observation approach best suited to the task, such as Get DOM with text-only content for summarization, input fields for search, or all fields to list interactive elements. It also uses change observation, in which each action execution observes state changes and returns linguistic feedback to the LLM about whether the action completed without errors. In the architecture, the planner decomposes the user task into steps and delegates them one at a time to the browser navigation agent, which executes each subtask by sensing the page using its DOM distillation capabilities and reports success or failure back to the planner. The browser navigation agent has predefined primitive skills for observing denoised browser state and controlling the browser via Playwright, and it is implemented as a nested chat freshly instantiated by the planner for each run.",
+      "seconds": 7.0303642908111215,
+      "api_cost_usd": 0.00134751176,
+      "deepseek_cost_usd": 0.00134751176,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-017-current.json"
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "current",
+      "assessment": "complete",
+      "finding": "Returns five known sizes (2B, 7B, 8B, 9.6B, 18B) and one unresolved source size.",
+      "answer": "Distinct values \u00b7 Size: 5 count. Known values: 18B, 2B, 7B, 8B, 9.6B. Unresolved source values: 1.",
+      "seconds": 6.2149001667276025,
+      "api_cost_usd": 0.0004391772,
+      "deepseek_cost_usd": 0.0004391772,
+      "decision_cost_usd": 0,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-025-current.json"
+    },
+    {
+      "id": "GEN-01",
+      "variant": "jev_all",
+      "assessment": "complete",
+      "finding": "Identifies WALT and its tool discovery/construction/validation mechanism with citations. Other examples or qualifiers differ; WALT is the required nonexhaustive positive seed.",
+      "answer": "WALT reverse-engineers latent website functionality into reusable invocable tools and follows a demonstrate-generate-validate loop in which a test agent verifies functionality against pre-vetted test inputs. Its construction and validation stage registers and tests each tool end to end, with failures yielding structured feedback that refines selectors, schema, and script in a closed validation loop. The supplied evidence does not identify any other approach that both builds reusable browser tools and checks that those tools work.",
+      "seconds": 14.623095958027989,
+      "api_cost_usd": 0.00511713104,
+      "deepseek_cost_usd": 0.00220161704,
+      "decision_cost_usd": 0.002915514,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/GEN-01-jev_all.json"
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "jev_all",
+      "assessment": "partial",
+      "finding": "Correct GPT-4V/GPT-4V value 57.1, but the stored unit remains unresolved. Retrieval changes do not repair this source limitation.",
+      "answer": "GPT-4V \u2014 Evaluator GPT-4V: 57.1 (unit unresolved).",
+      "seconds": 6.116929166018963,
+      "api_cost_usd": 0.0032621696800000004,
+      "deepseek_cost_usd": 0.00033262768,
+      "decision_cost_usd": 0.0029295420000000003,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-001-jev_all.json"
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "jev_all",
+      "assessment": "complete",
+      "finding": "Exact four-stage total 447.37 USD.",
+      "answer": "Total \u00b7 Cost: 447.37 USD.",
+      "seconds": 6.822450750041753,
+      "api_cost_usd": 0.00502739104,
+      "deepseek_cost_usd": 0.00210440104,
+      "decision_cost_usd": 0.00292299,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-007-jev_all.json"
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "jev_all",
+      "assessment": "partial",
+      "finding": "Retrieves the ToolQA chart and reports GSM8K, Yelp and AirBnB. Agenda remains omitted or indistinguishable; the four-category reference is not fully answered.",
+      "answer": "In the ToolQA panel, the categories where the zero-shot bar is higher than the + BAGEL bar are Yelp, AirBnB, and GSM8K. The ToolQA Average is a printed summary where + BAGEL is higher than zero-shot. Agenda and Scirex are indistinguishable within the extraction margin, and the ToolQA y-axis has no printed tick labels, so only relative bar heights can be compared.",
+      "seconds": 11.96541012544185,
+      "api_cost_usd": 0.005176364480000001,
+      "deepseek_cost_usd": 0.0022556424800000002,
+      "decision_cost_usd": 0.002920722,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-013-jev_all.json"
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "jev_all",
+      "assessment": "complete",
+      "finding": "Covers text-only, input-field and all-element DOM views, observation/feedback, and hierarchical planner/browser-agent roles.",
+      "answer": "Agent-E supports multiple DOM synthesis techniques that let the browser navigation agent choose the approach best suited for the task, such as Get DOM with text-only content for summarization, input fields for search, or all fields to list interactive elements. It also uses change observation, in which each action execution observes state changes and returns linguistic feedback to the LLM about whether the action completed without errors. In the hierarchical architecture, the planner breaks the user task into subtasks and delegates them one at a time to the browser navigation agent, which executes each subtask by sensing the page using its DOM distillation capabilities and reports success or failure back to the planner. This tiered separation insulates the planner from noisy website and DOM details while freeing the browser navigation agent from overall task planning and orchestration.",
+      "seconds": 7.76176429213956,
+      "api_cost_usd": 0.0037598147999999996,
+      "deepseek_cost_usd": 0.0008356068,
+      "decision_cost_usd": 0.0029242079999999998,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-017-jev_all.json"
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "jev_all",
+      "assessment": "complete",
+      "finding": "Returns five known sizes (2B, 7B, 8B, 9.6B, 18B) and one unresolved source size.",
+      "answer": "Distinct values \u00b7 Size: 5 count. Known values: 18B, 2B, 7B, 8B, 9.6B. Unresolved source values: 1.",
+      "seconds": 7.8828590414486825,
+      "api_cost_usd": 0.00555632504,
+      "deepseek_cost_usd": 0.00262821104,
+      "decision_cost_usd": 0.002928114,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-025-jev_all.json"
+    },
+    {
+      "id": "GEN-01",
+      "variant": "current_then_jev",
+      "assessment": "complete",
+      "finding": "Identifies WALT and its tool discovery/construction/validation mechanism with citations. Other examples or qualifiers differ; WALT is the required nonexhaustive positive seed.",
+      "answer": "WALT builds reusable browser tools by reverse-engineering website functionality into callable tools and validating them against test inputs before exposure. WALT's construction stage registers each tool and tests it end to end, with failures feeding back to refine selectors, schema, and script. WebArena instead provides validators that programmatically check the functional correctness of each task, not reusable tools.",
+      "seconds": 14.964829499833286,
+      "api_cost_usd": 0.00300489336,
+      "deepseek_cost_usd": 0.00260349936,
+      "decision_cost_usd": 0.000401394,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/GEN-01-current_then_jev.json"
+    },
+    {
+      "id": "RDEV-001",
+      "variant": "current_then_jev",
+      "assessment": "partial",
+      "finding": "Correct GPT-4V/GPT-4V value 57.1, but the stored unit remains unresolved. Retrieval changes do not repair this source limitation.",
+      "answer": "GPT-4V \u2014 Evaluator GPT-4V: 57.1 (unit unresolved).",
+      "seconds": 4.930435792077333,
+      "api_cost_usd": 0.00038383296000000003,
+      "deepseek_cost_usd": 0.00025044096,
+      "decision_cost_usd": 0.000133392,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-001-current_then_jev.json"
+    },
+    {
+      "id": "RDEV-007",
+      "variant": "current_then_jev",
+      "assessment": "complete",
+      "finding": "Exact four-stage total 447.37 USD.",
+      "answer": "Total \u00b7 Cost: 447.37 USD.",
+      "seconds": 6.241814500186592,
+      "api_cost_usd": 0.00042010471999999997,
+      "deepseek_cost_usd": 0.00029024072,
+      "decision_cost_usd": 0.000129864,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-007-current_then_jev.json"
+    },
+    {
+      "id": "RDEV-013",
+      "variant": "current_then_jev",
+      "assessment": "partial",
+      "finding": "Retrieves the ToolQA chart and reports GSM8K, Yelp and AirBnB. Agenda remains omitted or indistinguishable; the four-category reference is not fully answered.",
+      "answer": "In the ToolQA panel, the categories where the zero-shot bar is displayed higher than the + BAGEL bar are GSM8K, Yelp, and AirBnB. The ToolQA Average category is a printed summary in which the zero-shot bar is displayed lower than the + BAGEL bar.",
+      "seconds": 8.904518126044422,
+      "api_cost_usd": 0.0026141304,
+      "deepseek_cost_usd": 0.0024609564,
+      "decision_cost_usd": 0.000153174,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-013-current_then_jev.json"
+    },
+    {
+      "id": "RDEV-017",
+      "variant": "current_then_jev",
+      "assessment": "complete",
+      "finding": "Covers text-only, input-field and all-element DOM views, observation/feedback, and hierarchical planner/browser-agent roles.",
+      "answer": "Agent-E supports multiple DOM synthesis techniques that let the browser navigation agent choose the observation approach best suited to the task, such as Get DOM with text-only content for summarization, input fields for search, or all fields to list interactive elements. It also uses change observation, in which each action execution observes state changes and returns linguistic feedback to the LLM about whether the action completed without errors. In the tiered architecture, the planner breaks the user task into subtasks and delegates them one at a time to the browser navigation agent, which executes each subtask by sensing the page using its DOM distillation capabilities and reports success or failure back to the planner. This separation insulates the planner from noisy website and DOM details while freeing the browser navigation agent from overall task planning and orchestration.",
+      "seconds": 7.001846790779382,
+      "api_cost_usd": 0.00145519136,
+      "deepseek_cost_usd": 0.00132822536,
+      "decision_cost_usd": 0.000126966,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-017-current_then_jev.json"
+    },
+    {
+      "id": "RDEV-025",
+      "variant": "current_then_jev",
+      "assessment": "complete",
+      "finding": "Returns five known sizes (2B, 7B, 8B, 9.6B, 18B) and one unresolved source size.",
+      "answer": "Distinct values \u00b7 Size: 5 count. Known values: 18B, 2B, 7B, 8B, 9.6B. Unresolved source values: 1.",
+      "seconds": 6.22505854209885,
+      "api_cost_usd": 0.00050516592,
+      "deepseek_cost_usd": 0.00036622992,
+      "decision_cost_usd": 0.000138936,
+      "prediction": "artifacts/revamp/catalog-comparison-v1/answers/RDEV-025-current_then_jev.json"
+    }
+  ],
+  "assessment_method": "Agent review of saved answers, source configurations/citations and existing development reference requirements; not an additional LLM judge, not independent human gold. Assessment code is scoring-only, never fed to retrieval or inference.",
+  "notable_findings": [
+    "All three methods retain all positive reference regions initially in 11/12 cases. Current and current-then-Jev recover the final case after expansion; all-entry Jev does not.",
+    "The missed all-entry reference is region:2411.17465v1-picture-3 for source-free screenshot-token selection (GEN-03). This is a catalog recall miss, not an evaluated downstream answer failure: GEN-03 was not in the six-question answer subset.",
+    "Current retrieval was faster in all six paired answer checks than all-entry Jev, and in five of six than current-then-Jev. The almost identical current/hybrid medians are not evidence of a speedup.",
+    "The same four complete and two partial answer cases occur in every variant. The unresolved source unit and difficult Agenda chart category remain; context filtering does not repair either."
+  ],
+  "qualifications": [
+    "15 real papers and 257 table/figure catalog entries, not the later 100-paper rollout. Full-paper paragraphs are not Jev classification entries.",
+    "One measured pass with rotated variant order, warm catalog/database/vectors and prewarmed question embeddings. Embedding startup and first embedding-call latency/cost excluded consistently.",
+    "Catalog classification uses up to four concurrent API requests, bounded batches, a predeclared exploratory p(yes)>=0.35 policy, identical 24KB metadata and initial 12-region caps, same reporting-source restrictions and continuation closure. The threshold is not calibrated or optimized on the scoring references.",
+    "Classified root entries reused within a question during expansion; expansion timings alone do not represent a fresh full-catalog classifier pass.",
+    "Root metadata payloads were frozen from the paired catalog check for downstream fairness; measured root retrieval time/cost added back. New child requests use the matching live strategy.",
+    "DeepSeek response-cache replay disabled; normal provider-side prompt caching can still affect billing/latency. API costs are reported usage for inference, excluding Voyager embeddings and development smoke call.",
+    "Positive-reference coverage is not precision, exhaustive evidence coverage, full answer accuracy, or statistical proof of superiority. Generic queries can have other legitimate sources.",
+    "No production source, ingestion data/models, schema, estimator calibration or UI changed."
+  ],
+  "verification": {
+    "focused_tests_passed": 3,
+    "ruff": "passed",
+    "diff_check": "passed",
+    "implementation_bindings_verified": true
+  },
+  "raw_directory": "artifacts/revamp/catalog-comparison-v1"
+}

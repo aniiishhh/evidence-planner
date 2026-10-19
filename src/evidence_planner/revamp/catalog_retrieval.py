@@ -6,14 +6,15 @@ exhaustive scientific population. No embedding requests or QA references enter i
 
 import json
 import math
-from collections import Counter, defaultdict
+from collections import Counter, OrderedDict, defaultdict
 from time import perf_counter
 
 from evidence_planner.revamp.scope_selection import bound_attributes, normalized
 from evidence_planner.revamp.source_context import terms
 
 MAX_PAYLOAD_BYTES = 24000
-LIMITS = (12, 24)
+INITIAL_LIMIT = 12
+SEMANTIC_CACHE_SIZE = 32
 
 
 def size(value):
@@ -44,6 +45,8 @@ class CatalogIndex:
         self.papers = catalog.papers
         self.attributes = bound_attributes(catalog)
         self.states = getattr(catalog, "attribute_states", {})
+        self.semantic_resolver = getattr(catalog, "catalog_resolver", None)
+        self.semantic_cache = OrderedDict()
         self.postings = defaultdict(dict)
         self.lengths = {}
         row_text = defaultdict(set)
@@ -62,6 +65,7 @@ class CatalogIndex:
             for term, count in counts.items():
                 self.postings[term][rid] = count
         self.average = sum(self.lengths.values()) / max(1, len(regions))
+        self.row_text = row_text
         self.families = {}
         for rid in regions:
             root, seen = rid, set()
@@ -71,17 +75,25 @@ class CatalogIndex:
             self.families.setdefault(root, []).append(rid)
         self.family = {rid: sorted(members) for members in self.families.values() for rid in members}
 
-    def retrieve(self, question, hinted=(), *, round_number=0):
+    def retrieve(self, question, hinted=(), *, round_number=0, coverage_papers=(), previous_regions=()):
+        if round_number not in (0, 1):
+            raise ValueError("Catalog discovery permits one initial round and one expansion")
         start = perf_counter()
-        allowed = {r for r, d in self.regions.items() if not hinted or d["paper"] in hinted}
+        allowed = {r for r, d in self.regions.items()
+                   if (not hinted or d["paper"] in hinted)
+                   and (not coverage_papers or d["paper"] in coverage_papers)}
         scores = defaultdict(float)
-        for term in set(terms(question)):
+        query_terms = set(terms(question))
+        matched = defaultdict(set)
+        for term in query_terms:
             posting = self.postings.get(term, {})
             idf = math.log(1 + (len(self.regions) - len(posting) + .5) / (len(posting) + .5))
             for rid, frequency in posting.items():
                 if rid in allowed:
                     length = self.lengths[rid] / max(1, self.average)
                     scores[rid] += idf * frequency * 2.2 / (frequency + 1.2 * (.25 + .75 * length))
+                    matched[rid].add(term)
+        lexical_coverage = max((len(v) for v in matched.values()), default=0) / max(1, len(query_terms))
         # A named method is a useful ranking cue without imposing a reporting
         # restriction merely because its name is also a benchmark name.
         question_name = " " + normalized(question) + " "
@@ -91,7 +103,42 @@ class CatalogIndex:
             if self.regions[rid]["paper"] in named:
                 scores[rid] += 8
         ranked = sorted(allowed, key=lambda rid: (-scores[rid], rid))
-        limit = LIMITS[round_number]
+        lexical_ms = (perf_counter() - start) * 1000
+        semantic = {"status": "not_needed"}
+        if allowed and (round_number or lexical_coverage < .6):
+            key = (question, tuple(sorted({self.regions[r]["paper"] for r in allowed})))
+            cached = key in self.semantic_cache
+            if cached:
+                found = self.semantic_cache[key]
+                self.semantic_cache.move_to_end(key)
+            elif self.semantic_resolver:
+                found = self.semantic_resolver(question, list(key[1]))
+                self.semantic_cache[key] = found
+                if len(self.semantic_cache) > SEMANTIC_CACHE_SIZE:
+                    self.semantic_cache.popitem(last=False)
+            else:
+                found = {"regions": [], "papers": [], "info": {"status": "not_configured"}}
+            semantic = {**found.get("info", {}), "cached": cached}
+            if cached:
+                semantic["cached_origin_ms"] = semantic.get("elapsed_ms", 0)
+                semantic["elapsed_ms"] = 0
+            semantic_regions = list(dict.fromkeys(r for r in found.get("regions", []) if r in allowed))
+            semantic_papers = list(dict.fromkeys(found.get("papers", [])))
+            fused = defaultdict(float)
+            for rank, rid in enumerate(r for r in ranked if scores[r] > 0):
+                fused[rid] += 1 / (60 + rank)
+            for rank, rid in enumerate(semantic_regions):
+                fused[rid] += 1 / (60 + rank)
+            paper_rank = {pid: rank for rank, pid in enumerate(semantic_papers)}
+            for rid in allowed:
+                if self.regions[rid]["paper"] in paper_rank:
+                    fused[rid] += .25 / (60 + paper_rank[self.regions[rid]["paper"]])
+            ranked.sort(key=lambda rid: (-fused[rid], -scores[rid], rid))
+        previous = set(previous_regions) & allowed
+        ranked.sort(key=lambda rid: rid not in previous)
+        # Expansion is governed by actual metadata bytes and required scope,
+        # rather than assuming a second fixed top-k can cover every paper.
+        limit = INITIAL_LIMIT if round_number == 0 else len(allowed)
         regions, papers = {}, {}
         for rid in ranked:
             family = [r for r in self.family[rid] if r in allowed]
@@ -116,10 +163,14 @@ class CatalogIndex:
             if size({"papers": papers, "source_regions": regions, "source_attributes": attrs + [item]}) <= MAX_PAYLOAD_BYTES:
                 attrs.append(item)
         payload = {"papers": papers, "source_regions": regions, "source_attributes": attrs}
-        info = {"method": "indexed_bm25_metadata", "round": round_number + 1,
+        info = {"method": "indexed_bm25_and_semantic" if semantic.get("status") == "ok" else "indexed_bm25_metadata", "round": round_number + 1,
                 "total_regions": len(self.regions), "eligible_regions": len(allowed),
                 "offered_regions": len(regions), "payload_bytes": size(payload),
                 "max_payload_bytes": MAX_PAYLOAD_BYTES, "candidate_catalog_complete": set(regions) == allowed,
+                "omitted_regions": len(allowed - regions.keys()),
+                "expansion_policy": "initial_shortlist" if round_number == 0 else "scope_and_byte_budget",
+                "coverage_papers": list(coverage_papers),
+                "lexical_coverage": lexical_coverage, "lexical_ms": lexical_ms, "semantic_fallback": semantic,
                 "retrieval_ms": (perf_counter() - start) * 1000,
                 "qualification": "Schema shortlist only; exact operations still require a defined source population."}
         return payload, info
@@ -131,6 +182,12 @@ class CatalogIndex:
         headers.sort(key=lambda h: -len(query_terms.intersection(terms(h))))
         out = {"paper": region["paper"], "caption": region.get("caption", "")[:700],
                "headers": [h[:180] for h in headers[:16]], "header_count": len(headers)}
+        labels = sorted(self.row_text.get(rid, ()),
+                        key=lambda text: (-len(query_terms.intersection(terms(text))), text))
+        matches = [text[:120] for text in labels if query_terms.intersection(terms(text))][:4]
+        if matches:
+            out["matching_labels"] = matches
+        out["metadata_truncated"] = len(region.get("caption", "")) > 700 or len(headers) > 16 or any(len(h) > 180 for h in headers[:16])
         for field in ("kind", "continuation_of"):
             if field in region:
                 out[field] = region[field]
