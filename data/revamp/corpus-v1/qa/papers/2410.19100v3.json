@@ -1,0 +1,448 @@
+{
+  "paper_id": "2410.19100v3",
+  "bindings": {
+    "tasks": "71cd7684ac81f4bffab0b1b6d1db56af39d543dd3a0377482fe5207ab69e32dd",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2410.19100v3:numeric",
+      "question": "In VideoWebArena's skill retention results, what is the minimum VisualWebArena Final Score (in percent) among the five reported configurations: GPT4-o (No Tutorial), GPT4-o Summary Agent (Tutorial), GPT4-o Frame Agent (Tutorial), Human Performance (No Tutorial), and Human Performance (Tutorial)?",
+      "answer": "9.5 percent",
+      "quote": "",
+      "id": "2410.19100v3:numeric",
+      "paper_ids": [
+        "2410.19100v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2410.19100v3:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "VideoWebArena: Evaluating Long Context Multimodal Agents with Video Understanding Web Tasks",
+        "short_name": "VideoWebArena",
+        "caption": "Table 7: Results on VideoWebArena Skill Retention Tasks. Overall performance comparison of GPT4-o and human performance on skill retention tasks. Human performance shows tutorials should help task performance success and efficiency. However, adding tutorials in-context to the model does not necessarily help, but in fact hurts performance by a significant margin. See the failure modes in Appendix B for more analysis. Dashes (-) indicate that data is unavailable for that particular metric.",
+        "header": "VisualWebArena Final Score",
+        "reference": {
+          "exact_fraction": "19/2",
+          "decimal_approximation": "9.5",
+          "operation": "min",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [
+            "GPT4-o Frame Agent (Tutorial)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2410.19100v3-table-6:b0:r0:c3",
+              "row": "GPT4-o (No Tutorial)",
+              "group": "",
+              "value": "19.8",
+              "unit": "percent",
+              "source": {
+                "text": "19.8%",
+                "word_ids": [
+                  "2410.19100v3:p9:w318"
+                ],
+                "boxes": [
+                  [
+                    392.0182800292969,
+                    598.6121215820312,
+                    410.0316162109375,
+                    605.5859375
+                  ]
+                ]
+              },
+              "region_id": "region:2410.19100v3-table-6",
+              "header": "VisualWebArena Final Score"
+            },
+            {
+              "id": "measurement:2410.19100v3-table-6:b0:r1:c3",
+              "row": "GPT4-o Summary Agent (Tutorial)",
+              "group": "",
+              "value": "11.6",
+              "unit": "percent",
+              "source": {
+                "text": "11.6%",
+                "word_ids": [
+                  "2410.19100v3:p9:w326"
+                ],
+                "boxes": [
+                  [
+                    392.0183410644531,
+                    606.5820922851562,
+                    410.03167724609375,
+                    613.555908203125
+                  ]
+                ]
+              },
+              "region_id": "region:2410.19100v3-table-6",
+              "header": "VisualWebArena Final Score"
+            },
+            {
+              "id": "measurement:2410.19100v3-table-6:b0:r2:c3",
+              "row": "GPT4-o Frame Agent (Tutorial)",
+              "group": "",
+              "value": "9.5",
+              "unit": "percent",
+              "source": {
+                "text": "9.5%",
+                "word_ids": [
+                  "2410.19100v3:p9:w334"
+                ],
+                "boxes": [
+                  [
+                    393.7617492675781,
+                    614.5521240234375,
+                    408.2881774902344,
+                    621.5259399414062
+                  ]
+                ]
+              },
+              "region_id": "region:2410.19100v3-table-6",
+              "header": "VisualWebArena Final Score"
+            },
+            {
+              "id": "measurement:2410.19100v3-table-6:b0:r3:c3",
+              "row": "Human Performance (No Tutorial)",
+              "group": "",
+              "value": "72.7",
+              "unit": "percent",
+              "source": {
+                "text": "72.7%",
+                "word_ids": [
+                  "2410.19100v3:p9:w342"
+                ],
+                "boxes": [
+                  [
+                    392.0183410644531,
+                    622.5221557617188,
+                    410.03167724609375,
+                    629.4959716796875
+                  ]
+                ]
+              },
+              "region_id": "region:2410.19100v3-table-6",
+              "header": "VisualWebArena Final Score"
+            },
+            {
+              "id": "measurement:2410.19100v3-table-6:b0:r4:c3",
+              "row": "Human Performance (Tutorial)",
+              "group": "",
+              "value": "88.6",
+              "unit": "percent",
+              "source": {
+                "text": "88.6%",
+                "word_ids": [
+                  "2410.19100v3:p9:w349"
+                ],
+                "boxes": [
+                  [
+                    391.4407958984375,
+                    630.428466796875,
+                    410.6187438964844,
+                    637.4022827148438
+                  ]
+                ]
+              },
+              "region_id": "region:2410.19100v3-table-6",
+              "header": "VisualWebArena Final Score"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2410.19100v3-table-6:b0:r0:c3",
+          "measurement:2410.19100v3-table-6:b0:r1:c3",
+          "measurement:2410.19100v3-table-6:b0:r2:c3",
+          "measurement:2410.19100v3-table-6:b0:r3:c3",
+          "measurement:2410.19100v3-table-6:b0:r4:c3"
+        ],
+        "region_ids": [
+          "region:2410.19100v3-table-6"
+        ],
+        "source_text": "Table 7: Results on VideoWebArena Skill Retention Tasks. Overall performance comparison of GPT4-o and human performance on skill retention tasks. Human performance shows tutorials should help task performance success and efficiency. However, adding tutorials in-context to the model does not necessarily help, but in fact hurts performance by a significant margin. See the failure modes in Appendix B for more analysis. Dashes (-) indicate that data is unavailable for that particular metric."
+      },
+      "review": {
+        "task_id": "2410.19100v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (VideoWebArena), the metric (VisualWebArena Final Score in percent), the population (the five listed configurations), and the operation (minimum). The listed configurations match the five source rows, and the minimum value 9.5 percent corresponds to GPT4-o Frame Agent (Tutorial). The caption mentions Table 7 while the source rows are from table-6, but the question itself does not rely on the caption and the row labels/values are consistent with the provided source. No answer or condition is invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "19/2",
+        "decimal_approximation": "9.5",
+        "operation": "min",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [
+          "GPT4-o Frame Agent (Tutorial)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2410.19100v3-table-6:b0:r0:c3",
+            "row": "GPT4-o (No Tutorial)",
+            "group": "",
+            "value": "19.8",
+            "unit": "percent",
+            "source": {
+              "text": "19.8%",
+              "word_ids": [
+                "2410.19100v3:p9:w318"
+              ],
+              "boxes": [
+                [
+                  392.0182800292969,
+                  598.6121215820312,
+                  410.0316162109375,
+                  605.5859375
+                ]
+              ]
+            },
+            "region_id": "region:2410.19100v3-table-6",
+            "header": "VisualWebArena Final Score"
+          },
+          {
+            "id": "measurement:2410.19100v3-table-6:b0:r1:c3",
+            "row": "GPT4-o Summary Agent (Tutorial)",
+            "group": "",
+            "value": "11.6",
+            "unit": "percent",
+            "source": {
+              "text": "11.6%",
+              "word_ids": [
+                "2410.19100v3:p9:w326"
+              ],
+              "boxes": [
+                [
+                  392.0183410644531,
+                  606.5820922851562,
+                  410.03167724609375,
+                  613.555908203125
+                ]
+              ]
+            },
+            "region_id": "region:2410.19100v3-table-6",
+            "header": "VisualWebArena Final Score"
+          },
+          {
+            "id": "measurement:2410.19100v3-table-6:b0:r2:c3",
+            "row": "GPT4-o Frame Agent (Tutorial)",
+            "group": "",
+            "value": "9.5",
+            "unit": "percent",
+            "source": {
+              "text": "9.5%",
+              "word_ids": [
+                "2410.19100v3:p9:w334"
+              ],
+              "boxes": [
+                [
+                  393.7617492675781,
+                  614.5521240234375,
+                  408.2881774902344,
+                  621.5259399414062
+                ]
+              ]
+            },
+            "region_id": "region:2410.19100v3-table-6",
+            "header": "VisualWebArena Final Score"
+          },
+          {
+            "id": "measurement:2410.19100v3-table-6:b0:r3:c3",
+            "row": "Human Performance (No Tutorial)",
+            "group": "",
+            "value": "72.7",
+            "unit": "percent",
+            "source": {
+              "text": "72.7%",
+              "word_ids": [
+                "2410.19100v3:p9:w342"
+              ],
+              "boxes": [
+                [
+                  392.0183410644531,
+                  622.5221557617188,
+                  410.03167724609375,
+                  629.4959716796875
+                ]
+              ]
+            },
+            "region_id": "region:2410.19100v3-table-6",
+            "header": "VisualWebArena Final Score"
+          },
+          {
+            "id": "measurement:2410.19100v3-table-6:b0:r4:c3",
+            "row": "Human Performance (Tutorial)",
+            "group": "",
+            "value": "88.6",
+            "unit": "percent",
+            "source": {
+              "text": "88.6%",
+              "word_ids": [
+                "2410.19100v3:p9:w349"
+              ],
+              "boxes": [
+                [
+                  391.4407958984375,
+                  630.428466796875,
+                  410.6187438964844,
+                  637.4022827148438
+                ]
+              ]
+            },
+            "region_id": "region:2410.19100v3-table-6",
+            "header": "VisualWebArena Final Score"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2410.19100v3:text:0",
+      "question": "How does the VideoWebArena task taxonomy organize its tasks, and what distinguishes the factual retention group?",
+      "answer": "The taxonomy splits all benchmark tasks into two groups, factual and skill retention. Within the factual retention group, it identifies four task types: Visual Perception, Audio Perception, Full Video Understanding, and Temporal Reasoning.",
+      "quote": "We define a taxonomy for all the tasks in our benchmark, namely splitting them into a factual and skill retention groups.",
+      "id": "2410.19100v3:text:0",
+      "paper_ids": [
+        "2410.19100v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2410.19100v3:text:0",
+        "kind": "figure_context",
+        "title": "VideoWebArena: Evaluating Long Context Multimodal Agents with Video Understanding Web Tasks",
+        "short_name": "VideoWebArena",
+        "section": [
+          "A VIDEOWEBARENA DATA DETAILS",
+          "A.2 TASK CREATION DETAILS"
+        ],
+        "source_text": "Figure 6: VideoWebArena Task Taxonomy We define a taxonomy for all the tasks in our benchmark, namely splitting them into a factual and skill retention groups. Under the factual retention group, there are 4 types of tasks: Visual Perception, Audio Perception, Full Video Understanding, and Temporal Reasoning.",
+        "source_ids": [
+          "passage:2410.19100v3:paragraph:#/texts/213:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.19100v3:texts/213:text-0"
+        ],
+        "region_ids": [
+          "2410.19100v3-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2410.19100v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the taxonomy organization and the factual retention group, which is directly supported by the source text. The answer correctly states the two groups and the four task types under factual retention. The quote supports the split into factual and skill retention groups, though the four task types come from the rest of the source text. No unseen-image details are asserted beyond what the caption text states."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The taxonomy splits all benchmark tasks into two groups, factual and skill retention. Within the factual retention group, it identifies four task types: Visual Perception, Audio Perception, Full Video Understanding, and Temporal Reasoning.",
+        "source_quote": "We define a taxonomy for all the tasks in our benchmark, namely splitting them into a factual and skill retention groups."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2410.19100v3:text:1",
+      "question": "How is an agent's trajectory on VideoWebArena tasks formalized, and how does the reward function behave?",
+      "answer": "The trajectory is modeled as a partially observable Markov decision process (POMDP) with state space, observation space, action space, transition function, and reward function. Given a current observation, the agent generates an executable action leading to a new state and new partial observation. The reward returns a non-zero value at the final step if the agent state achieves the task objective and zero otherwise.",
+      "quote": "The reward function R : S \u00d7 A \u2192 [0, 1] returns a non-zero value at the final step if the agent state achieves the task objective and zero otherwise.",
+      "id": "2410.19100v3:text:1",
+      "paper_ids": [
+        "2410.19100v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2410.19100v3:text:1",
+        "kind": "method",
+        "title": "VideoWebArena: Evaluating Long Context Multimodal Agents with Video Understanding Web Tasks",
+        "short_name": "VideoWebArena",
+        "section": [
+          "3 VIDEOWEBARENA ENVIRONMENT",
+          "3.2 ENVIRONMENT DETAILS",
+          "3.2.1 FRAMEWORK"
+        ],
+        "source_text": "We can define an agent's trajectory on our tasks as a partially observable Markov decision process (POMDP) (S,O,A, T,R) with state space S, observation space O, action space A containing actions a, transition function T : S \u00d7 A \u2192 S, and reward function R : S \u00d7 A \u2192 R. Given current observation ot \u2208 O, an agent generates executable action at \u2208 A, resulting in a new state st+1 \u2208 S and a new partial observation ot+1 \u2208 O. The reward function R : S \u00d7 A \u2192 [0, 1] returns a non-zero value at the final step if the agent state achieves the task objective and zero otherwise. We list available rewards and evaluators in Table 9.",
+        "source_ids": [
+          "passage:2410.19100v3:paragraph:#/texts/84:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.19100v3:texts/84:text-0"
+        ],
+        "region_ids": [
+          "2410.19100v3-table-8"
+        ]
+      },
+      "review": {
+        "task_id": "2410.19100v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the trajectory is formalized and how the reward function behaves, matching the source text. The answer accurately summarizes the POMDP formalization and the reward behavior: non-zero at the final step if the task objective is achieved, zero otherwise. The quote directly supports the reward description. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The trajectory is modeled as a partially observable Markov decision process (POMDP) with state space, observation space, action space, transition function, and reward function. Given a current observation, the agent generates an executable action leading to a new state and new partial observation. The reward returns a non-zero value at the final step if the agent state achieves the task objective and zero otherwise.",
+        "source_quote": "The reward function R : S \u00d7 A \u2192 [0, 1] returns a non-zero value at the final step if the agent state achieves the task objective and zero otherwise."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4485.671458765864,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2023,
+        "completion_tokens": 421,
+        "total_tokens": 2444,
+        "cost": 0.000483042,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000483042,
+          "upstream_inference_prompt_cost": 0.000297381,
+          "upstream_inference_completions_cost": 0.000185661
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 5804.249833803624,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2298,
+        "completion_tokens": 373,
+        "total_tokens": 2671,
+        "cost": 0.000502299,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000502299,
+          "upstream_inference_prompt_cost": 0.000337806,
+          "upstream_inference_completions_cost": 0.000164493
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

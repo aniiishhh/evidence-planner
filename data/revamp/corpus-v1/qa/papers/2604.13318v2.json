@@ -1,0 +1,398 @@
+{
+  "paper_id": "2604.13318v2",
+  "bindings": {
+    "tasks": "03d550b262bb6ac4efbfef5be5f0a608b47bd5047562bfd5aa9edbc6ec068eb0",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.13318v2:numeric",
+      "question": "In WebXSkill's efficiency and skill usage analysis on WebArena with GPT-5, what is the maximum Succ. IR (Invocation Rate, in percent) among the reported rows SkillWeaver, WALT, WEBXSKILL (Grounded), and WEBXSKILL (Guided)?",
+      "answer": "19.5 percent",
+      "quote": "",
+      "id": "2604.13318v2:numeric",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2604.13318v2:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "WebXSkill: Skill Learning for Autonomous Web Agents",
+        "short_name": "WebXSkill",
+        "caption": "Table 6: Efficiency and skill usage analysis on WebArena with GPT-5. IR (Invocation Rate): percentage of agent steps that invoke a skill. UR (Usage Rate): percentage of tasks where at least one skill is invoked. Succ. and Fail. denote successful and failed tasks, respectively.",
+        "header": "Succ. IR",
+        "reference": {
+          "exact_fraction": "39/2",
+          "decimal_approximation": "19.5",
+          "operation": "max",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [
+            "WEBXSKILL (Grounded)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2604.13318v2-table-5:b0:r2:c9",
+              "row": "SkillWeaver",
+              "group": "",
+              "value": "7.5",
+              "unit": "percent",
+              "source": {
+                "text": "7.5",
+                "word_ids": [
+                  "2604.13318v2:p7:w59"
+                ],
+                "boxes": [
+                  [
+                    416.933349609375,
+                    145.34934997558594,
+                    427.8581237792969,
+                    154.08917236328125
+                  ]
+                ]
+              },
+              "region_id": "region:2604.13318v2-table-5",
+              "header": "Succ. IR"
+            },
+            {
+              "id": "measurement:2604.13318v2-table-5:b0:r3:c9",
+              "row": "WALT",
+              "group": "",
+              "value": "9.3",
+              "unit": "percent",
+              "source": {
+                "text": "9.3",
+                "word_ids": [
+                  "2604.13318v2:p7:w72"
+                ],
+                "boxes": [
+                  [
+                    416.933349609375,
+                    155.0605926513672,
+                    427.8581237792969,
+                    163.8004150390625
+                  ]
+                ]
+              },
+              "region_id": "region:2604.13318v2-table-5",
+              "header": "Succ. IR"
+            },
+            {
+              "id": "measurement:2604.13318v2-table-5:b0:r4:c9",
+              "row": "WEBXSKILL (Grounded)",
+              "group": "",
+              "value": "19.5",
+              "unit": "percent",
+              "source": {
+                "text": "19.5",
+                "word_ids": [
+                  "2604.13318v2:p7:w86"
+                ],
+                "boxes": [
+                  [
+                    414.7486267089844,
+                    170.32676696777344,
+                    430.0433349609375,
+                    179.06658935546875
+                  ]
+                ]
+              },
+              "region_id": "region:2604.13318v2-table-5",
+              "header": "Succ. IR"
+            },
+            {
+              "id": "measurement:2604.13318v2-table-5:b0:r5:c9",
+              "row": "WEBXSKILL (Guided)",
+              "group": "",
+              "value": "11.4",
+              "unit": "percent",
+              "source": {
+                "text": "11.4",
+                "word_ids": [
+                  "2604.13318v2:p7:w100"
+                ],
+                "boxes": [
+                  [
+                    414.7458801269531,
+                    180.03794860839844,
+                    430.04058837890625,
+                    188.77777099609375
+                  ]
+                ]
+              },
+              "region_id": "region:2604.13318v2-table-5",
+              "header": "Succ. IR"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2604.13318v2-table-5:b0:r2:c9",
+          "measurement:2604.13318v2-table-5:b0:r3:c9",
+          "measurement:2604.13318v2-table-5:b0:r4:c9",
+          "measurement:2604.13318v2-table-5:b0:r5:c9"
+        ],
+        "region_ids": [
+          "region:2604.13318v2-table-5"
+        ],
+        "source_text": "Table 6: Efficiency and skill usage analysis on WebArena with GPT-5. IR (Invocation Rate): percentage of agent steps that invoke a skill. UR (Usage Rate): percentage of tasks where at least one skill is invoked. Succ. and Fail. denote successful and failed tasks, respectively."
+      },
+      "review": {
+        "task_id": "2604.13318v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies the paper (WebXSkill), experiment (efficiency and skill usage analysis on WebArena with GPT-5), metric (Succ. IR, Invocation Rate, percent), and population (the four named rows). Operation is max, matching the reference. Answer 19.5 percent matches the WEBXSKILL (Grounded) value and is the maximum among the listed rows. No invented conditions. Note: caption text says 'Table 6' while region is table-5, but the question does not rely on a table number, so this is not disqualifying. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "39/2",
+        "decimal_approximation": "19.5",
+        "operation": "max",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [
+          "WEBXSKILL (Grounded)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2604.13318v2-table-5:b0:r2:c9",
+            "row": "SkillWeaver",
+            "group": "",
+            "value": "7.5",
+            "unit": "percent",
+            "source": {
+              "text": "7.5",
+              "word_ids": [
+                "2604.13318v2:p7:w59"
+              ],
+              "boxes": [
+                [
+                  416.933349609375,
+                  145.34934997558594,
+                  427.8581237792969,
+                  154.08917236328125
+                ]
+              ]
+            },
+            "region_id": "region:2604.13318v2-table-5",
+            "header": "Succ. IR"
+          },
+          {
+            "id": "measurement:2604.13318v2-table-5:b0:r3:c9",
+            "row": "WALT",
+            "group": "",
+            "value": "9.3",
+            "unit": "percent",
+            "source": {
+              "text": "9.3",
+              "word_ids": [
+                "2604.13318v2:p7:w72"
+              ],
+              "boxes": [
+                [
+                  416.933349609375,
+                  155.0605926513672,
+                  427.8581237792969,
+                  163.8004150390625
+                ]
+              ]
+            },
+            "region_id": "region:2604.13318v2-table-5",
+            "header": "Succ. IR"
+          },
+          {
+            "id": "measurement:2604.13318v2-table-5:b0:r4:c9",
+            "row": "WEBXSKILL (Grounded)",
+            "group": "",
+            "value": "19.5",
+            "unit": "percent",
+            "source": {
+              "text": "19.5",
+              "word_ids": [
+                "2604.13318v2:p7:w86"
+              ],
+              "boxes": [
+                [
+                  414.7486267089844,
+                  170.32676696777344,
+                  430.0433349609375,
+                  179.06658935546875
+                ]
+              ]
+            },
+            "region_id": "region:2604.13318v2-table-5",
+            "header": "Succ. IR"
+          },
+          {
+            "id": "measurement:2604.13318v2-table-5:b0:r5:c9",
+            "row": "WEBXSKILL (Guided)",
+            "group": "",
+            "value": "11.4",
+            "unit": "percent",
+            "source": {
+              "text": "11.4",
+              "word_ids": [
+                "2604.13318v2:p7:w100"
+              ],
+              "boxes": [
+                [
+                  414.7458801269531,
+                  180.03794860839844,
+                  430.04058837890625,
+                  188.77777099609375
+                ]
+              ]
+            },
+            "region_id": "region:2604.13318v2-table-5",
+            "header": "Succ. IR"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.13318v2:text:0",
+      "question": "In the guided-mode case study of editing an order's shipping address, how does the agent respond when the skill's guidance fails to cover the State/Province dropdown field, and what does this demonstrate about the agent's relationship to the skill?",
+      "answer": "The agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields, and it then independently re-opens the edit form and selects \"New York\" from the dropdown. This demonstrates skill adaptation, described as \"the ability to go beyond the skill's\" guidance, i.e., the agent adapts when the skill does not cover all required fields rather than being limited to the skill's steps.",
+      "quote": "the agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation",
+      "id": "2604.13318v2:text:0",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.13318v2:text:0",
+        "kind": "figure_context",
+        "title": "WebXSkill: Skill Learning for Autonomous Web Agents",
+        "short_name": "WebXSkill",
+        "section": [
+          "B Case Study",
+          "B.2 GuidedMode"
+        ],
+        "source_text": "Figure 6 shows the agent modifying an order's shipping address in the CMS admin panel using guided mode (earlier navigation steps via the open _ orders _grid _ from _ any_ admin _page skill are omitted for brevity). In Step 6, the agent activates the skill edit _ shipping_ address _ for _ order, which provides 5-step guidance for editing the address form. Following the guidance, the agent fills in the street, city, and zip code fields (Step 8) and saves the form (Step 9). In the omitted final steps, the agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields. The agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation: the ability to go beyond the skill's Figure 6: Guided mode case study: the agent modifies an order's shipping address by activating the skill for step-by-step guidance, while independently adapting when the skill does not cover all required fields.",
+        "source_ids": [
+          "passage:2604.13318v2:paragraph:#/texts/404:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.13318v2:texts/404:text-0",
+          "anchor:2604.13318v2:texts/404:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.13318v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question targets the guided-mode case study (Figure 6 context) and asks how the agent responds when guidance misses the State/Province dropdown and what it demonstrates. Answer is fully supported by the source text: agent discovers field not updated, independently re-opens edit form, selects 'New York', demonstrating skill adaptation. Quote is verbatim from source. No unseen-image details are asserted beyond what the caption/text states. Approve."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields, and it then independently re-opens the edit form and selects \"New York\" from the dropdown. This demonstrates skill adaptation, described as \"the ability to go beyond the skill's\" guidance, i.e., the agent adapts when the skill does not cover all required fields rather than being limited to the skill's steps.",
+        "source_quote": "the agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.13318v2:text:1",
+      "question": "Why does WebXSkill expose both step-level guidance and code-based action sequences to the agent, rather than deploying skills as black-box calls like existing executable-skill methods?",
+      "answer": "Because black-box deployment leaves the agent with no visibility into a skill's internal logic, making it unable to adapt when execution fails unexpectedly. By exposing step-level guidance and code-based action sequences, WebXSkill lets the agent understand the skill logic and flexibly adapt to unexpected states or recover from execution errors, which motivates decoupling the \"what\" (textual guidance and code program) from the \"how\" (execution strategy) into grounded and guided modes.",
+      "quote": "enabling it to understand the skill logic and flexibly adapt to unexpected states or recover from execution errors",
+      "id": "2604.13318v2:text:1",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.13318v2:text:1",
+        "kind": "method",
+        "title": "WebXSkill: Skill Learning for Autonomous Web Agents",
+        "short_name": "WebXSkill",
+        "section": [
+          "3 Method",
+          "3.3 Skill Deployment"
+        ],
+        "source_text": "As discussed in Section 2, existing executable-skill methods deploy skills as black-box calls where the agent has no visibility into the internal logic of the skill, making it unable to adapt when execution fails unexpectedly. WEBXSKILL instead exposes both step-level guidance and code-based action sequences to the agent, enabling it to understand the skill logic and flexibly adapt to unexpected states or recover from execution errors. This motivates to decouple the \"what\" (the skill's textual guidance and code program) from the \"how\" (the execution strategy): grounded mode for automated execution and guided mode for agent-driven execution.",
+        "source_ids": [
+          "passage:2604.13318v2:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.13318v2:texts/101:text-0",
+          "anchor:2604.13318v2:texts/101:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.13318v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question targets Section 3.3 Skill Deployment and asks why WebXSkill exposes step-level guidance and code-based action sequences rather than black-box calls. Answer accurately reflects source: black-box leaves no visibility into internal logic, preventing adaptation on unexpected failure; exposing guidance and code lets agent understand logic, adapt, and recover, motivating decoupling 'what' from 'how' into grounded/guided modes. Quote is verbatim. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because black-box deployment leaves the agent with no visibility into a skill's internal logic, making it unable to adapt when execution fails unexpectedly. By exposing step-level guidance and code-based action sequences, WebXSkill lets the agent understand the skill logic and flexibly adapt to unexpected states or recover from execution errors, which motivates decoupling the \"what\" (textual guidance and code program) from the \"how\" (execution strategy) into grounded and guided modes.",
+        "source_quote": "enabling it to understand the skill logic and flexibly adapt to unexpected states or recover from execution errors"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5679.8911252990365,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1822,
+        "completion_tokens": 500,
+        "total_tokens": 2322,
+        "cost": 0.000488334,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000488334,
+          "upstream_inference_prompt_cost": 0.000267834,
+          "upstream_inference_completions_cost": 0.0002205
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4854.888750240207,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2175,
+        "completion_tokens": 413,
+        "total_tokens": 2588,
+        "cost": 0.000501858,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000501858,
+          "upstream_inference_prompt_cost": 0.000319725,
+          "upstream_inference_completions_cost": 0.000182133
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,255 @@
+{
+  "paper_id": "2306.00245v2",
+  "bindings": {
+    "tasks": "94fcd20800a75c523d090765ad9fc301efc867154833388751b3a3b105fdd010",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2306.00245v2:numeric",
+      "question": "In the paper 'From Pixels to UI Actions: Learning to Follow Instructions via Graphical User Interfaces', what score does the CC-Net (BC) configuration achieve on the count-shape MiniWob++ task, as reported in the table of per-task scores?",
+      "answer": "21",
+      "quote": "",
+      "id": "2306.00245v2:numeric",
+      "paper_ids": [
+        "2306.00245v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2306.00245v2:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "From Pixels to UI Actions: Learning to Follow Instructions via Graphical User Interfaces",
+        "short_name": "From Pixels to UI Actions",
+        "caption": "Table 4: Mean scores across 59 MiniWob++ tasks.",
+        "header": "CC-Net (BC)",
+        "reference": {
+          "exact_fraction": "21",
+          "decimal_approximation": "21",
+          "operation": "lookup",
+          "unit": "count",
+          "count": 1,
+          "selected_rows": [
+            "count-shape"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2306.00245v2-table-3:b0:r28:c5",
+              "row": "count-shape",
+              "group": "",
+              "value": "21",
+              "unit": "count",
+              "source": {
+                "text": "21",
+                "word_ids": [
+                  "2306.00245v2:p17:w355"
+                ],
+                "boxes": [
+                  [
+                    300.4251403808594,
+                    376.6583557128906,
+                    306.4027099609375,
+                    382.63592529296875
+                  ]
+                ]
+              },
+              "region_id": "region:2306.00245v2-table-3",
+              "header": "CC-Net (BC)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2306.00245v2-table-3:b0:r28:c5"
+        ],
+        "region_ids": [
+          "region:2306.00245v2-table-3"
+        ],
+        "source_text": "Table 4: Mean scores across 59 MiniWob++ tasks."
+      },
+      "review": {
+        "task_id": "2306.00245v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, configuration (CC-Net (BC)), task (count-shape), and metric (per-task score); answer 21 matches the cited cell. Minor caption/table-number mismatch in source metadata does not affect the question's clarity."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "21",
+        "decimal_approximation": "21",
+        "operation": "lookup",
+        "unit": "count",
+        "count": 1,
+        "selected_rows": [
+          "count-shape"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2306.00245v2-table-3:b0:r28:c5",
+            "row": "count-shape",
+            "group": "",
+            "value": "21",
+            "unit": "count",
+            "source": {
+              "text": "21",
+              "word_ids": [
+                "2306.00245v2:p17:w355"
+              ],
+              "boxes": [
+                [
+                  300.4251403808594,
+                  376.6583557128906,
+                  306.4027099609375,
+                  382.63592529296875
+                ]
+              ]
+            },
+            "region_id": "region:2306.00245v2-table-3",
+            "header": "CC-Net (BC)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2306.00245v2:text:0",
+      "question": "According to the Figure 1 caption, how does the agent's interface differ from most prior GUI instruction-following work, and what does it receive and produce instead?",
+      "answer": "The caption states that, unlike most prior work, the agent does not rely on text-based observations from DOM trees or HTML source code, nor on task-specific actions. Instead, it receives pixel-based observations and generates outputs corresponding to mouse and keyboard actions, with the possible actions encoded as text shown at the top of the figure.",
+      "quote": "our agent does not rely on text-based observations corresponding to DOM trees or HTML source code, or task-specific actions. Instead, our agent receives pixelbased observations and generates outputs corresponding to mouse and keyboard actions.",
+      "id": "2306.00245v2:text:0",
+      "paper_ids": [
+        "2306.00245v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2306.00245v2:text:0",
+        "kind": "figure_context",
+        "title": "From Pixels to UI Actions: Learning to Follow Instructions via Graphical User Interfaces",
+        "short_name": "From Pixels to UI Actions",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Our agent learns to follow instructions via Graphical User Interfaces (GUIs). Unlike most prior work studying instruction following for GUI-based tasks, our agent does not rely on text-based observations corresponding to DOM trees or HTML source code, or task-specific actions. Instead, our agent receives pixelbased observations and generates outputs corresponding to mouse and keyboard actions. The possible actions are encoded as text and shown on the top of the figure. We show examples of observations from various episodes for two benchmarks, MiniWob++ (top row) and WebShop (bottom row), that we adapt to study within the context of our general Chrome-based environment framework. See details in \u00a72.",
+        "source_ids": [
+          "passage:2306.00245v2:paragraph:#/texts/17:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2306.00245v2:texts/17:text-0"
+        ],
+        "region_ids": [
+          "2306.00245v2-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2306.00245v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about the Figure 1 caption's contrast with prior work and what the agent receives/produces; answer is fully supported by the caption text. No unseen-image details are asserted."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that, unlike most prior work, the agent does not rely on text-based observations from DOM trees or HTML source code, nor on task-specific actions. Instead, it receives pixel-based observations and generates outputs corresponding to mouse and keyboard actions, with the possible actions encoded as text shown at the top of the figure.",
+        "source_quote": "our agent does not rely on text-based observations corresponding to DOM trees or HTML source code, or task-specific actions. Instead, our agent receives pixelbased observations and generates outputs corresponding to mouse and keyboard actions."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2306.00245v2:text:1",
+      "question": "Why does the paper argue for pixel-based screenshots and a generic keyboard/mouse action space over prior text-based GUI agent approaches, and what result supports this choice?",
+      "answer": "The abstract notes that text-based representations derived from HTML or other structured sources are not always readily available and were often coupled with custom, task-specific action spaces. The paper instead uses pixel-based screenshots and a generic keyboard/mouse action space, and reports that such agents can outperform human crowdworkers on the MiniWob++ benchmark.",
+      "quote": "which are not always readily available",
+      "id": "2306.00245v2:text:1",
+      "paper_ids": [
+        "2306.00245v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2306.00245v2:text:1",
+        "kind": "method",
+        "title": "From Pixels to UI Actions: Learning to Follow Instructions via Graphical User Interfaces",
+        "short_name": "From Pixels to UI Actions",
+        "section": [
+          "Abstract"
+        ],
+        "source_text": "Much of the previous work towards digital agents for graphical user interfaces (GUIs) has relied on text-based representations (derived from HTML or other structured data sources), which are not always readily available. These input representations have been often coupled with custom, task-specific action spaces. This paper focuses on creating agents that interact with the digital world using the same conceptual interface that humans commonly use - via pixel-based screenshots and a generic action space corresponding to keyboard and mouse actions. Building upon recent progress in pixel-based pretraining, we show, for the first time, that it is possible for such agents to outperform human crowdworkers on the MiniWob++ benchmark of GUI-based instruction following tasks.",
+        "source_ids": [
+          "passage:2306.00245v2:paragraph:#/texts/10:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2306.00245v2:texts/10:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2306.00245v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for the abstract's rationale and supporting result; answer accurately reflects the abstract (text representations not always available, custom task-specific action spaces, pixel screenshots + generic keyboard/mouse actions, outperforming human crowdworkers on MiniWob++)."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The abstract notes that text-based representations derived from HTML or other structured sources are not always readily available and were often coupled with custom, task-specific action spaces. The paper instead uses pixel-based screenshots and a generic keyboard/mouse action space, and reports that such agents can outperform human crowdworkers on the MiniWob++ benchmark.",
+        "source_quote": "which are not always readily available"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4909.562834072858,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 421,
+        "total_tokens": 1553,
+        "cost": 0.000352065,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000352065,
+          "upstream_inference_prompt_cost": 0.000166404,
+          "upstream_inference_completions_cost": 0.000185661
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4571.45516667515,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1406,
+        "completion_tokens": 252,
+        "total_tokens": 1658,
+        "cost": 0.000317814,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000317814,
+          "upstream_inference_prompt_cost": 0.000206682,
+          "upstream_inference_completions_cost": 0.000111132
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

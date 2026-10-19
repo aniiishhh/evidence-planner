@@ -1,0 +1,298 @@
+{
+  "paper_id": "2310.16042v2",
+  "bindings": {
+    "tasks": "d122e4220a8c92f67d1be865963e8ed9570ff11dd0c88ef2e792b3379600fcd5",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2310.16042v2:numeric",
+      "question": "In WebWISE's Table 4 comparison of WebWISE and RCI, what is the unweighted mean of the reported RCI values for the count-shape and guess-number tasks, expressed in count units?",
+      "answer": "0.3",
+      "quote": "",
+      "id": "2310.16042v2:numeric",
+      "paper_ids": [
+        "2310.16042v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2310.16042v2:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "short_name": "WebWISE",
+        "caption": "Table 4: Comparison of WebWISE and RCI. The last column lists the k value for RCI if available.",
+        "header": "RCI",
+        "reference": {
+          "exact_fraction": "3/10",
+          "decimal_approximation": "0.3",
+          "operation": "mean",
+          "unit": "count",
+          "count": 2,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2310.16042v2-table-4:b0:r27:c2",
+              "row": "count-shape",
+              "group": "",
+              "value": "0.40",
+              "unit": "count",
+              "source": {
+                "text": "0.40",
+                "word_ids": [
+                  "2310.16042v2:p23:w116"
+                ],
+                "boxes": [
+                  [
+                    322.97943115234375,
+                    353.17388916015625,
+                    338.5827331542969,
+                    362.090087890625
+                  ]
+                ]
+              },
+              "region_id": "region:2310.16042v2-table-4",
+              "header": "RCI"
+            },
+            {
+              "id": "measurement:2310.16042v2-table-4:b0:r36:c2",
+              "row": "guess-number",
+              "group": "",
+              "value": "0.20",
+              "unit": "count",
+              "source": {
+                "text": "0.20",
+                "word_ids": [
+                  "2310.16042v2:p23:w152"
+                ],
+                "boxes": [
+                  [
+                    322.97955322265625,
+                    442.41729736328125,
+                    338.5828552246094,
+                    451.3334655761719
+                  ]
+                ]
+              },
+              "region_id": "region:2310.16042v2-table-4",
+              "header": "RCI"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2310.16042v2-table-4:b0:r27:c2",
+          "measurement:2310.16042v2-table-4:b0:r36:c2"
+        ],
+        "region_ids": [
+          "region:2310.16042v2-table-4"
+        ],
+        "source_text": "Table 4: Comparison of WebWISE and RCI. The last column lists the k value for RCI if available."
+      },
+      "review": {
+        "task_id": "2310.16042v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 4, RCI column, count-shape and guess-number rows, mean operation, count units. Values 0.40 and 0.20 average to 0.30, matching answer 0.3. No hidden IDs, no invented conditions. Supported by source text and operands."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "3/10",
+        "decimal_approximation": "0.3",
+        "operation": "mean",
+        "unit": "count",
+        "count": 2,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2310.16042v2-table-4:b0:r27:c2",
+            "row": "count-shape",
+            "group": "",
+            "value": "0.40",
+            "unit": "count",
+            "source": {
+              "text": "0.40",
+              "word_ids": [
+                "2310.16042v2:p23:w116"
+              ],
+              "boxes": [
+                [
+                  322.97943115234375,
+                  353.17388916015625,
+                  338.5827331542969,
+                  362.090087890625
+                ]
+              ]
+            },
+            "region_id": "region:2310.16042v2-table-4",
+            "header": "RCI"
+          },
+          {
+            "id": "measurement:2310.16042v2-table-4:b0:r36:c2",
+            "row": "guess-number",
+            "group": "",
+            "value": "0.20",
+            "unit": "count",
+            "source": {
+              "text": "0.20",
+              "word_ids": [
+                "2310.16042v2:p23:w152"
+              ],
+              "boxes": [
+                [
+                  322.97955322265625,
+                  442.41729736328125,
+                  338.5828552246094,
+                  451.3334655761719
+                ]
+              ]
+            },
+            "region_id": "region:2310.16042v2-table-4",
+            "header": "RCI"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2310.16042v2:text:0",
+      "question": "In the WebWISE example for the 'click-tab' task, how does the figure describe the role of the step-by-step in-context example during program generation, and what does it say about the number of actions executed at a time?",
+      "answer": "The caption states that the black box on the left is a step-by-step in-context example with made-up DOM elements and tasks, and that this example is provided at each step of the LLM generating a program based on the current task interface. It also notes that in this example, one action is executed at a time.",
+      "quote": "This example is provided at each step of the LLM generating program based on the current task interface.",
+      "id": "2310.16042v2:text:0",
+      "paper_ids": [
+        "2310.16042v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2310.16042v2:text:0",
+        "kind": "figure_context",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "short_name": "WebWISE",
+        "section": [
+          "5 Experiments and Results",
+          "5.1 Implementation details"
+        ],
+        "source_text": "Figure 4: An example of WebWISE for the 'click-tab' task. The goal is to click on a link that is not visible in the initial set of DOM elements. On each step, a context based on the updated environment is used to generate a new program. The black box on the left part of the image is the step-by-step in-context example with made-up DOM elements and tasks. This example is provided at each step of the LLM generating program based on the current task interface. Notice that in this example, one action is executed at a time. The middle and right part of the image are the actual task provided in the MiniWob++ benchmark and the solution generated by the LLM.",
+        "source_ids": [
+          "passage:2310.16042v2:paragraph:#/texts/60:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2310.16042v2:texts/60:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2310.16042v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about caption description of the in-context example role and number of actions per step. Answer matches caption: black box on left is step-by-step in-context example with made-up DOM elements/tasks, provided at each step, one action at a time. No unseen-image details invented; all claims from caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that the black box on the left is a step-by-step in-context example with made-up DOM elements and tasks, and that this example is provided at each step of the LLM generating a program based on the current task interface. It also notes that in this example, one action is executed at a time.",
+        "source_quote": "This example is provided at each step of the LLM generating program based on the current task interface."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2310.16042v2:text:1",
+      "question": "In the WebWISE problem formulation, how does the agent's program generation and execution proceed from the natural language instruction and initial DOM elements, and what limits the total number of iterations?",
+      "answer": "A program generator \u03c0 produces a program xt = \u03c0(nl, dt) from the natural language instruction nl and observable DOM elements dt. The execution engine \u03c6 then applies it via \u03c6(xt, dt), yielding a success indicator s and updated DOM elements dt+1 for the next state. A maximum number of iterations, maxIter, is set to limit the total number of iterations in which the LLM can generate programs.",
+      "quote": "A maximum number of iterations maxIter has also been set to limit the total number of iterations that the LLM can generate programs.",
+      "id": "2310.16042v2:text:1",
+      "paper_ids": [
+        "2310.16042v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2310.16042v2:text:1",
+        "kind": "method",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "short_name": "WebWISE",
+        "section": [
+          "4 Methods",
+          "4.1 ProblemFormulation"
+        ],
+        "source_text": "The scenario under consideration involves a virtual agent assigned to carry out high-level natural language instructions (task description) denoted as nl. The agent must interact with the environment, which is initially represented by a set of observable DOM Elements dt. A program generator \u03c0 is employed to generate program xt = \u03c0(nl, dt). The execution engine \u03d5 then applies the generated program through \u03d5(xt, dt), resulting in success indicator s and updated DOM Elements dt+1, representing the environment's next state. A maximum number of iterations maxIter has also been set to limit the total number of iterations that the LLM can generate programs.",
+        "source_ids": [
+          "passage:2310.16042v2:paragraph:#/texts/34:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2310.16042v2:texts/34:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2310.16042v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about problem formulation: program generator pi produces xt=pi(nl,dt), execution engine phi applies phi(xt,dt) yielding success s and updated DOM dt+1, and maxIter limits iterations. Answer fully matches source passage. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "A program generator \u03c0 produces a program xt = \u03c0(nl, dt) from the natural language instruction nl and observable DOM elements dt. The execution engine \u03c6 then applies it via \u03c6(xt, dt), yielding a success indicator s and updated DOM elements dt+1 for the next state. A maximum number of iterations, maxIter, is set to limit the total number of iterations in which the LLM can generate programs.",
+        "source_quote": "A maximum number of iterations maxIter has also been set to limit the total number of iterations that the LLM can generate programs."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4999.051166698337,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1320,
+        "completion_tokens": 453,
+        "total_tokens": 1773,
+        "cost": 0.000393813,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000393813,
+          "upstream_inference_prompt_cost": 0.00019404,
+          "upstream_inference_completions_cost": 0.000199773
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 5184.572791680694,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1642,
+        "completion_tokens": 301,
+        "total_tokens": 1943,
+        "cost": 0.000374115,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000374115,
+          "upstream_inference_prompt_cost": 0.000241374,
+          "upstream_inference_completions_cost": 0.000132741
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,258 @@
+{
+  "paper_id": "2608.15491v1",
+  "bindings": {
+    "tasks": "e38790123539f8420fe65d8c1b727b0d8ac058055e165c7ab83695bb221f323d",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2608.15491v1:numeric",
+      "question": "In HxAgent's Table 1 on sequence action generation performance on the real-world dataset, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row?",
+      "answer": "20%",
+      "quote": "",
+      "id": "2608.15491v1:numeric",
+      "paper_ids": [
+        "2608.15491v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.15491v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "HxAgent: Iterative Agent Planning for End-to-End Web Application Testing",
+        "short_name": "HxAgent",
+        "caption": "Table 1: Performance of Sequence Action Generation on Real-world dataset",
+        "header": "Prefix-Match (%) Li et al.",
+        "reference": {
+          "exact_fraction": "20",
+          "decimal_approximation": "20",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "YouTube"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+              "row": "YouTube",
+              "group": "",
+              "value": "20.0",
+              "unit": "percent",
+              "source": {
+                "text": "20.0",
+                "word_ids": [
+                  "2608.15491v1:p5:w383"
+                ],
+                "boxes": [
+                  [
+                    455.2720031738281,
+                    115.78914642333984,
+                    467.4761657714844,
+                    122.76294708251953
+                  ]
+                ]
+              },
+              "region_id": "region:2608.15491v1-table-0",
+              "header": "Prefix-Match (%) Li et al."
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.15491v1-table-0:b0:r0:c6"
+        ],
+        "region_ids": [
+          "region:2608.15491v1-table-0"
+        ],
+        "source_text": "Table 1: Performance of Sequence Action Generation on Real-world dataset"
+      },
+      "review": {
+        "task_id": "2608.15491v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 1, metric (Prefix-Match %), method (Li et al.), and row (YouTube); answer 20% matches the cited cell."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "20",
+        "decimal_approximation": "20",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "YouTube"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+            "row": "YouTube",
+            "group": "",
+            "value": "20.0",
+            "unit": "percent",
+            "source": {
+              "text": "20.0",
+              "word_ids": [
+                "2608.15491v1:p5:w383"
+              ],
+              "boxes": [
+                [
+                  455.2720031738281,
+                  115.78914642333984,
+                  467.4761657714844,
+                  122.76294708251953
+                ]
+              ]
+            },
+            "region_id": "region:2608.15491v1-table-0",
+            "header": "Prefix-Match (%) Li et al."
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.15491v1:text:0",
+      "question": "Why does tracking the moving average of correct SoA over recent training runs matter for HxAgent's experience memory, and how does the presence of experience rules change the moving average after 20 runs compared with training without rules?",
+      "answer": "Tracking the moving average monitors the quality of knowledge in experience memory and helps select the best few-shot examples and textual rules for prediction, allowing training to be halted once a threshold is exceeded and the knowledge captured in Experience prompts. With experience rules the moving average starts at 0.5 and after 20 runs reaches 0.9, whereas without rules it starts at 0 and reaches only 0.4.",
+      "quote": "Tracking the moving average monitors the quality of knowledge in experience memory and helps select the best few-shot examples and textual rules for prediction",
+      "id": "2608.15491v1:text:0",
+      "paper_ids": [
+        "2608.15491v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.15491v1:text:0",
+        "kind": "figure_context",
+        "title": "HxAgent: Iterative Agent Planning for End-to-End Web Application Testing",
+        "short_name": "HxAgent",
+        "section": [
+          "5 Empirical Results",
+          "5.3 Experience Analysis"
+        ],
+        "source_text": "Fig. 3 shows the moving average for Experience, i.e., the average correct SoA over a window of 10 recent runs during training. Comparing Figures 3c and 3d (without experience rules), the moving average starts at 0.5 (5 correct sequences over 10 runs) with rules but at 0 without. Consequently, after 20 runs, the agent without experience rules reaches only 0.4, versus 0.9 (9 correct sequences over the last 10 runs) when rules are included. This rising trend indicates that HxAgent keeps acquiring correct knowledge during training. For click-button, with the best possible initial performance (Fig. 3a), retention stays consistent at a 100% moving average, whereas for a complex task (Alaska-auto) it is lower, as the correct sequence is harder to obtain. Tracking the moving average monitors the quality of knowledge in experience memory and helps select the best few-shot examples and textual rules for prediction: we can halt training once it exceeds a threshold (Fig. 3c) and capture the knowledge at that point in the Experience prompts for subsequent predictions.",
+        "source_ids": [
+          "passage:2608.15491v1:paragraph:#/texts/164:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.15491v1:texts/164:text-0"
+        ],
+        "region_ids": [
+          "2608.15491v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2608.15491v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about the purpose of tracking the moving average and the with/without-rules comparison after 20 runs; answer (0.5\u21920.9 vs 0\u21920.4) is directly supported by the passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Tracking the moving average monitors the quality of knowledge in experience memory and helps select the best few-shot examples and textual rules for prediction, allowing training to be halted once a threshold is exceeded and the knowledge captured in Experience prompts. With experience rules the moving average starts at 0.5 and after 20 runs reaches 0.9, whereas without rules it starts at 0 and reaches only 0.4.",
+        "source_quote": "Tracking the moving average monitors the quality of knowledge in experience memory and helps select the best few-shot examples and textual rules for prediction"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.15491v1:text:1",
+      "question": "How do LLM-based UI agents such as UI-TARS, SeeClick, SeeAct, and CogAgent differ from what is needed for Web application test script generation, according to the paper's discussion of state-of-the-art approaches?",
+      "answer": "These UI agents focus on completing tasks like clicking a particular search result, and they do not explicitly generate the executable actions needed for test script generation for Web applications; for example, the WebArena benchmark would check only whether a model finally clicks on the target link.",
+      "quote": "They do not explicitly generate the executable actions that are needed for test script generation for Web applications.",
+      "id": "2608.15491v1:text:1",
+      "paper_ids": [
+        "2608.15491v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.15491v1:text:1",
+        "kind": "method",
+        "title": "HxAgent: Iterative Agent Planning for End-to-End Web Application Testing",
+        "short_name": "HxAgent",
+        "section": [
+          "B State-of-the-art Approaches"
+        ],
+        "source_text": "First, several LLM-based solutions have emerged to automate the manual process (Gur et al., 2023a). First, the UI agents for Web task execution such as UI-TARS (Qin et al., 2025), SeeClick (Cheng et al.), SeeAct (Zheng et al., 2024), CogAgent (Hong et al., 2024a), and the models used in WebArena (Zhou et al., 2023) and WebLinx (L\u00f9 et al., 2024), focus on completing the task of \"clicking on the 8th search result\", i.e., the link with the word \"Macie\" (Fig. 4). They do not explicitly generate the executable actions that are needed for test script generation for Web applications. For example, the WebArena benchmark would check only whether a model finally clicks on the \"Macie\" link.",
+        "source_ids": [
+          "passage:2608.15491v1:paragraph:#/texts/248:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.15491v1:texts/248:text-0"
+        ],
+        "region_ids": [
+          "2608.15491v1-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2608.15491v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks how listed UI agents differ from test-script needs; answer accurately reflects the passage's claim that they do not explicitly generate executable actions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "These UI agents focus on completing tasks like clicking a particular search result, and they do not explicitly generate the executable actions needed for test script generation for Web applications; for example, the WebArena benchmark would check only whether a model finally clicks on the target link.",
+        "source_quote": "They do not explicitly generate the executable actions that are needed for test script generation for Web applications."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4536.761042196304,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1299,
+        "completion_tokens": 435,
+        "total_tokens": 1734,
+        "cost": 0.000382788,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000382788,
+          "upstream_inference_prompt_cost": 0.000190953,
+          "upstream_inference_completions_cost": 0.000191835
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3294.1821250133216,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1584,
+        "completion_tokens": 226,
+        "total_tokens": 1810,
+        "cost": 0.000332514,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000332514,
+          "upstream_inference_prompt_cost": 0.000232848,
+          "upstream_inference_completions_cost": 9.9666e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

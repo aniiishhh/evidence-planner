@@ -1,0 +1,444 @@
+{
+  "paper_id": "2606.17645v1",
+  "bindings": {
+    "tasks": "208dd486391a13d47a46ad556dde3560c7f71e5b4213189f6047d1dc881d52fb",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2606.17645v1:numeric",
+      "question": "In the WebArena per-domain task success rate (SR, %) results reported in Beyond Domains, what is the minimum MULTI SR value among the five listed methods (ReAct, SkillWeaver, ASI, PolySkill, and SKILLMIGRATOR)?",
+      "answer": "10.3 percent",
+      "quote": "",
+      "id": "2606.17645v1:numeric",
+      "paper_ids": [
+        "2606.17645v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2606.17645v1:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns",
+        "short_name": "Beyond Domains",
+        "caption": "Table 2: WebArena per-domain task success rate (SR, %) and average LLM-action count \u00afN on successful trajectories. \u00afN rows are extracted from trajectory logs under one unified counter.",
+        "header": "MULTI SR",
+        "reference": {
+          "exact_fraction": "103/10",
+          "decimal_approximation": "10.3",
+          "operation": "min",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [
+            "ReAct [4]"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2606.17645v1-table-1:b0:r0:c11",
+              "row": "ReAct [4]",
+              "group": "",
+              "value": "10.3",
+              "unit": "percent",
+              "source": {
+                "text": "10.3",
+                "word_ids": [
+                  "2606.17645v1:p7:w71"
+                ],
+                "boxes": [
+                  [
+                    413.41961669921875,
+                    133.67355346679688,
+                    426.9125671386719,
+                    141.38381958007812
+                  ]
+                ]
+              },
+              "region_id": "region:2606.17645v1-table-1",
+              "header": "MULTI SR"
+            },
+            {
+              "id": "measurement:2606.17645v1-table-1:b0:r1:c11",
+              "row": "SkillWeaver [8]",
+              "group": "",
+              "value": "16.3",
+              "unit": "percent",
+              "source": {
+                "text": "16.3",
+                "word_ids": [
+                  "2606.17645v1:p7:w87"
+                ],
+                "boxes": [
+                  [
+                    413.41961669921875,
+                    142.82901000976562,
+                    426.9125671386719,
+                    150.53927612304688
+                  ]
+                ]
+              },
+              "region_id": "region:2606.17645v1-table-1",
+              "header": "MULTI SR"
+            },
+            {
+              "id": "measurement:2606.17645v1-table-1:b0:r2:c11",
+              "row": "ASI [7]",
+              "group": "",
+              "value": "15.1",
+              "unit": "percent",
+              "source": {
+                "text": "15.1",
+                "word_ids": [
+                  "2606.17645v1:p7:w103"
+                ],
+                "boxes": [
+                  [
+                    413.41961669921875,
+                    151.98550415039062,
+                    426.9125671386719,
+                    159.69577026367188
+                  ]
+                ]
+              },
+              "region_id": "region:2606.17645v1-table-1",
+              "header": "MULTI SR"
+            },
+            {
+              "id": "measurement:2606.17645v1-table-1:b0:r3:c11",
+              "row": "PolySkill [12]",
+              "group": "",
+              "value": "18.9",
+              "unit": "percent",
+              "source": {
+                "text": "18.9",
+                "word_ids": [
+                  "2606.17645v1:p7:w119"
+                ],
+                "boxes": [
+                  [
+                    413.41961669921875,
+                    161.14096069335938,
+                    426.9125671386719,
+                    168.85122680664062
+                  ]
+                ]
+              },
+              "region_id": "region:2606.17645v1-table-1",
+              "header": "MULTI SR"
+            },
+            {
+              "id": "measurement:2606.17645v1-table-1:b0:r4:c11",
+              "row": "SKILLMIGRATOR",
+              "group": "",
+              "value": "16.7",
+              "unit": "percent",
+              "source": {
+                "text": "16.7",
+                "word_ids": [
+                  "2606.17645v1:p7:w134"
+                ],
+                "boxes": [
+                  [
+                    413.41497802734375,
+                    175.33267211914062,
+                    426.9079284667969,
+                    183.04293823242188
+                  ]
+                ]
+              },
+              "region_id": "region:2606.17645v1-table-1",
+              "header": "MULTI SR"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2606.17645v1-table-1:b0:r0:c11",
+          "measurement:2606.17645v1-table-1:b0:r1:c11",
+          "measurement:2606.17645v1-table-1:b0:r2:c11",
+          "measurement:2606.17645v1-table-1:b0:r3:c11",
+          "measurement:2606.17645v1-table-1:b0:r4:c11"
+        ],
+        "region_ids": [
+          "region:2606.17645v1-table-1"
+        ],
+        "source_text": "Table 2: WebArena per-domain task success rate (SR, %) and average LLM-action count \u00afN on successful trajectories. \u00afN rows are extracted from trajectory logs under one unified counter."
+      },
+      "review": {
+        "task_id": "2606.17645v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (WebArena per-domain SR), metric (MULTI SR), population (five listed methods), and operation (min). Answer 10.3 percent matches ReAct, the minimum among the five values (10.3, 16.3, 15.1, 18.9, 16.7)."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "103/10",
+        "decimal_approximation": "10.3",
+        "operation": "min",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [
+          "ReAct [4]"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2606.17645v1-table-1:b0:r0:c11",
+            "row": "ReAct [4]",
+            "group": "",
+            "value": "10.3",
+            "unit": "percent",
+            "source": {
+              "text": "10.3",
+              "word_ids": [
+                "2606.17645v1:p7:w71"
+              ],
+              "boxes": [
+                [
+                  413.41961669921875,
+                  133.67355346679688,
+                  426.9125671386719,
+                  141.38381958007812
+                ]
+              ]
+            },
+            "region_id": "region:2606.17645v1-table-1",
+            "header": "MULTI SR"
+          },
+          {
+            "id": "measurement:2606.17645v1-table-1:b0:r1:c11",
+            "row": "SkillWeaver [8]",
+            "group": "",
+            "value": "16.3",
+            "unit": "percent",
+            "source": {
+              "text": "16.3",
+              "word_ids": [
+                "2606.17645v1:p7:w87"
+              ],
+              "boxes": [
+                [
+                  413.41961669921875,
+                  142.82901000976562,
+                  426.9125671386719,
+                  150.53927612304688
+                ]
+              ]
+            },
+            "region_id": "region:2606.17645v1-table-1",
+            "header": "MULTI SR"
+          },
+          {
+            "id": "measurement:2606.17645v1-table-1:b0:r2:c11",
+            "row": "ASI [7]",
+            "group": "",
+            "value": "15.1",
+            "unit": "percent",
+            "source": {
+              "text": "15.1",
+              "word_ids": [
+                "2606.17645v1:p7:w103"
+              ],
+              "boxes": [
+                [
+                  413.41961669921875,
+                  151.98550415039062,
+                  426.9125671386719,
+                  159.69577026367188
+                ]
+              ]
+            },
+            "region_id": "region:2606.17645v1-table-1",
+            "header": "MULTI SR"
+          },
+          {
+            "id": "measurement:2606.17645v1-table-1:b0:r3:c11",
+            "row": "PolySkill [12]",
+            "group": "",
+            "value": "18.9",
+            "unit": "percent",
+            "source": {
+              "text": "18.9",
+              "word_ids": [
+                "2606.17645v1:p7:w119"
+              ],
+              "boxes": [
+                [
+                  413.41961669921875,
+                  161.14096069335938,
+                  426.9125671386719,
+                  168.85122680664062
+                ]
+              ]
+            },
+            "region_id": "region:2606.17645v1-table-1",
+            "header": "MULTI SR"
+          },
+          {
+            "id": "measurement:2606.17645v1-table-1:b0:r4:c11",
+            "row": "SKILLMIGRATOR",
+            "group": "",
+            "value": "16.7",
+            "unit": "percent",
+            "source": {
+              "text": "16.7",
+              "word_ids": [
+                "2606.17645v1:p7:w134"
+              ],
+              "boxes": [
+                [
+                  413.41497802734375,
+                  175.33267211914062,
+                  426.9079284667969,
+                  183.04293823242188
+                ]
+              ]
+            },
+            "region_id": "region:2606.17645v1-table-1",
+            "header": "MULTI SR"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2606.17645v1:text:0",
+      "question": "Why does the cross-domain example in Figure 1 motivate SKILLMIGRATOR, given that Shopify, GitLab, and Postmill differ in layout and vocabulary?",
+      "answer": "Although the three sites come from very different domains and use different page layouts, field vocabularies, and submit-button labels, the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. The caption states that same-colour fields are paraphrases of the same abstract slot across all three sites, and that SKILLMIGRATOR stores one TIP-intent, operation template, slot schema, and induction-time tree skeleton and reuses it on all three pages, replacing many policy LLM steps with a single skill call. This shared abstract structure is what motivates cross-domain skill reuse.",
+      "quote": "the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button",
+      "id": "2606.17645v1:text:0",
+      "paper_ids": [
+        "2606.17645v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2606.17645v1:text:0",
+        "kind": "figure_context",
+        "title": "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns",
+        "short_name": "Beyond Domains",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Cross-domain skill reuse motivates SKILLMIGRATOR. Three websites drawn from very different domains-Shopify (e-commerce), GitLab (developer tools), and Postmill (online forum)- use different page layouts, field vocabularies, and submit-button labels. Yet the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. Same-colour fields (title-like, body-like, submit) are paraphrases of the same abstract slot across all three sites. SKILLMIGRATOR stores one TIP-intent \u03b9, operation template \u03c3, slot schema \u03a6, and the induction-time tree skeleton \u03c4-and reuses it on all three pages, replacing many policy LLM steps with a single skill call.",
+        "source_ids": [
+          "passage:2606.17645v1:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2606.17645v1:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2606.17645v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2606.17645v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why the figure motivates SKILLMIGRATOR; answer is fully grounded in the caption text (shared programmatic pattern, same-colour slot paraphrases, stored TIP-intent/template/schema/skeleton reused across pages). No unseen-image details invented beyond caption."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "Although the three sites come from very different domains and use different page layouts, field vocabularies, and submit-button labels, the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. The caption states that same-colour fields are paraphrases of the same abstract slot across all three sites, and that SKILLMIGRATOR stores one TIP-intent, operation template, slot schema, and induction-time tree skeleton and reuses it on all three pages, replacing many policy LLM steps with a single skill call. This shared abstract structure is what motivates cross-domain skill reuse.",
+        "source_quote": "the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2606.17645v1:text:1",
+      "question": "How do the existing skill-induction methods described in the background differ in the form of reusable procedural knowledge they produce?",
+      "answer": "The passage distinguishes them by abstraction type: AWM uses textual workflow memory; ASI provides verified programmatic skills callable as high-level actions; SkillWeaver induces self-induced skill APIs from exploration; PolySkill builds polymorphic cross-site abstractions; and WALT discovers website tools. Despite these differences, the passage notes they all compress repeated primitive sequences into reusable abstractions, shortening interaction horizons and reducing policy LLM calls.",
+      "quote": "these methods compress repeated primitive sequences into reusable abstractions, shortening interaction horizons and reducing policy LLM calls",
+      "id": "2606.17645v1:text:1",
+      "paper_ids": [
+        "2606.17645v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2606.17645v1:text:1",
+        "kind": "method",
+        "title": "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns",
+        "short_name": "Beyond Domains",
+        "section": [
+          "2 Background andMotivation",
+          "2.2 Skill InductionMethods"
+        ],
+        "source_text": "Existing Work. Recent work on reusable procedural knowledge for web and tool-use agents includes textual workflow memory (AWM [6]), verified programmatic skills callable as high-level actions (ASI [7]), self-induced skill APIs from exploration (SkillWeaver [8]), polymorphic cross-site abstractions (PolySkill [12]), and discovered website tools (WALT [9]). Together, these methods compress repeated primitive sequences into reusable abstractions, shortening interaction horizons and reducing policy LLM calls.",
+        "source_ids": [
+          "passage:2606.17645v1:paragraph:#/texts/95:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2606.17645v1:texts/95:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2606.17645v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks how existing methods differ in reusable knowledge form; answer accurately maps each method (AWM textual workflow memory, ASI verified programmatic skills, SkillWeaver self-induced skill APIs, PolySkill polymorphic cross-site abstractions, WALT discovered website tools) and the shared compression claim, all supported by the passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The passage distinguishes them by abstraction type: AWM uses textual workflow memory; ASI provides verified programmatic skills callable as high-level actions; SkillWeaver induces self-induced skill APIs from exploration; PolySkill builds polymorphic cross-site abstractions; and WALT discovers website tools. Despite these differences, the passage notes they all compress repeated primitive sequences into reusable abstractions, shortening interaction horizons and reducing policy LLM calls.",
+        "source_quote": "these methods compress repeated primitive sequences into reusable abstractions, shortening interaction horizons and reducing policy LLM calls"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5778.066250029951,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1875,
+        "completion_tokens": 503,
+        "total_tokens": 2378,
+        "cost": 0.000497448,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000497448,
+          "upstream_inference_prompt_cost": 0.000275625,
+          "upstream_inference_completions_cost": 0.000221823
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3702.295041177422,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2228,
+        "completion_tokens": 311,
+        "total_tokens": 2539,
+        "cost": 0.000464667,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000464667,
+          "upstream_inference_prompt_cost": 0.000327516,
+          "upstream_inference_completions_cost": 0.000137151
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,587 @@
+{
+  "paper_id": "2608.06171v1",
+  "bindings": {
+    "tasks": "585481195fadabfa4791149b8bf80529a39674ff615d521408129acfa363eddf",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2608.06171v1:numeric",
+      "question": "In the latency decomposition reported for the paper's eight backbone-by-site cells, what is the minimum model share of measured step time, in percent?",
+      "answer": "22 percent",
+      "quote": "The model is 22-67% of the measured time",
+      "id": "2608.06171v1:numeric",
+      "paper_ids": [
+        "2608.06171v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.06171v1:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "Routing Is Least Learnable Where It Is Most Valuable: Bounds on Representation Routing for Web Agents",
+        "short_name": "Routing Is Least Learnable Where It Is Most Valuable",
+        "caption": "Table 12: What a latency number contains. What a latency number contains. Every latency figure elsewhere in this paper is the whole step; backend_infer isolates the model call and was read by no analysis script until 2026-08-03. The model is 22-67% of the measured time; the rest is the browser and the container, which offsite_navigation_audit measures at 1.69\u00d7 between the two sites. Removing it changes which mode is fastest in 4 of 8 cells, and not at random: 4 of 5 reddit-family cells flip against 0 of 3 classifieds cells: the flips land where the container is slowest. A sentence naming the fastest mode is therefore partly a sentence about this deployment. What survives estimand choice is only that the two orderings disagree. Source: latency_decomposition.json.",
+        "header": "model share",
+        "reference": {
+          "exact_fraction": "22",
+          "decimal_approximation": "22",
+          "operation": "min",
+          "unit": "percent",
+          "count": 8,
+          "selected_rows": [
+            "B0\u00b7wa_reddit"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r0:c3",
+              "row": "B0\u00b7classifieds",
+              "group": "",
+              "value": "28.1",
+              "unit": "percent",
+              "source": {
+                "text": "28.1%",
+                "word_ids": [
+                  "2608.06171v1:p19:w435"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    687.34912109375,
+                    292.5154113769531,
+                    696.3155517578125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r1:c3",
+              "row": "B0\u00b7reddit",
+              "group": "",
+              "value": "22.8",
+              "unit": "percent",
+              "source": {
+                "text": "22.8%",
+                "word_ids": [
+                  "2608.06171v1:p19:w442"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    697.3121337890625,
+                    292.5154113769531,
+                    706.278564453125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r2:c3",
+              "row": "B0\u00b7wa_reddit",
+              "group": "",
+              "value": "22.0",
+              "unit": "percent",
+              "source": {
+                "text": "22.0%",
+                "word_ids": [
+                  "2608.06171v1:p19:w449"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    707.2741088867188,
+                    292.5154113769531,
+                    716.2405395507812
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r3:c3",
+              "row": "B1\u00b7classifieds",
+              "group": "",
+              "value": "57.9",
+              "unit": "percent",
+              "source": {
+                "text": "57.9%",
+                "word_ids": [
+                  "2608.06171v1:p19:w456"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    717.2371215820312,
+                    292.5154113769531,
+                    726.2035522460938
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r4:c3",
+              "row": "B1\u00b7reddit",
+              "group": "",
+              "value": "32.5",
+              "unit": "percent",
+              "source": {
+                "text": "32.5%",
+                "word_ids": [
+                  "2608.06171v1:p19:w463"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    727.2001342773438,
+                    292.5154113769531,
+                    736.1665649414062
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r5:c3",
+              "row": "B1\u00b7wa_reddit",
+              "group": "",
+              "value": "36.5",
+              "unit": "percent",
+              "source": {
+                "text": "36.5%",
+                "word_ids": [
+                  "2608.06171v1:p19:w470"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    737.162109375,
+                    292.5154113769531,
+                    746.1285400390625
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r6:c3",
+              "row": "B2\u00b7classifieds",
+              "group": "",
+              "value": "67.2",
+              "unit": "percent",
+              "source": {
+                "text": "67.2%",
+                "word_ids": [
+                  "2608.06171v1:p19:w477"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    747.1251220703125,
+                    292.5154113769531,
+                    756.091552734375
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            },
+            {
+              "id": "measurement:2608.06171v1-table-11:b0:r7:c3",
+              "row": "B2\u00b7reddit",
+              "group": "",
+              "value": "39.9",
+              "unit": "percent",
+              "source": {
+                "text": "39.9%",
+                "word_ids": [
+                  "2608.06171v1:p19:w484"
+                ],
+                "boxes": [
+                  [
+                    267.8578186035156,
+                    757.0880737304688,
+                    292.5154113769531,
+                    766.0545043945312
+                  ]
+                ]
+              },
+              "region_id": "region:2608.06171v1-table-11",
+              "header": "model share"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.06171v1-table-11:b0:r0:c3",
+          "measurement:2608.06171v1-table-11:b0:r1:c3",
+          "measurement:2608.06171v1-table-11:b0:r2:c3",
+          "measurement:2608.06171v1-table-11:b0:r3:c3",
+          "measurement:2608.06171v1-table-11:b0:r4:c3",
+          "measurement:2608.06171v1-table-11:b0:r5:c3",
+          "measurement:2608.06171v1-table-11:b0:r6:c3",
+          "measurement:2608.06171v1-table-11:b0:r7:c3"
+        ],
+        "region_ids": [
+          "region:2608.06171v1-table-11"
+        ],
+        "source_text": "Table 12: What a latency number contains. What a latency number contains. Every latency figure elsewhere in this paper is the whole step; backend_infer isolates the model call and was read by no analysis script until 2026-08-03. The model is 22-67% of the measured time; the rest is the browser and the container, which offsite_navigation_audit measures at 1.69\u00d7 between the two sites. Removing it changes which mode is fastest in 4 of 8 cells, and not at random: 4 of 5 reddit-family cells flip against 0 of 3 classifieds cells: the flips land where the container is slowest. A sentence naming the fastest mode is therefore partly a sentence about this deployment. What survives estimand choice is only that the two orderings disagree. Source: latency_decomposition.json."
+      },
+      "review": {
+        "task_id": "2608.06171v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the latency decomposition table, the eight backbone-by-site cells, the metric (model share of measured step time), and the operation (minimum), and the answer 22 percent matches the minimum of the eight listed values (22.0 for B0\u00b7wa_reddit) and the caption's stated range. No hidden IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "22",
+        "decimal_approximation": "22",
+        "operation": "min",
+        "unit": "percent",
+        "count": 8,
+        "selected_rows": [
+          "B0\u00b7wa_reddit"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r0:c3",
+            "row": "B0\u00b7classifieds",
+            "group": "",
+            "value": "28.1",
+            "unit": "percent",
+            "source": {
+              "text": "28.1%",
+              "word_ids": [
+                "2608.06171v1:p19:w435"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  687.34912109375,
+                  292.5154113769531,
+                  696.3155517578125
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r1:c3",
+            "row": "B0\u00b7reddit",
+            "group": "",
+            "value": "22.8",
+            "unit": "percent",
+            "source": {
+              "text": "22.8%",
+              "word_ids": [
+                "2608.06171v1:p19:w442"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  697.3121337890625,
+                  292.5154113769531,
+                  706.278564453125
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r2:c3",
+            "row": "B0\u00b7wa_reddit",
+            "group": "",
+            "value": "22.0",
+            "unit": "percent",
+            "source": {
+              "text": "22.0%",
+              "word_ids": [
+                "2608.06171v1:p19:w449"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  707.2741088867188,
+                  292.5154113769531,
+                  716.2405395507812
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r3:c3",
+            "row": "B1\u00b7classifieds",
+            "group": "",
+            "value": "57.9",
+            "unit": "percent",
+            "source": {
+              "text": "57.9%",
+              "word_ids": [
+                "2608.06171v1:p19:w456"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  717.2371215820312,
+                  292.5154113769531,
+                  726.2035522460938
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r4:c3",
+            "row": "B1\u00b7reddit",
+            "group": "",
+            "value": "32.5",
+            "unit": "percent",
+            "source": {
+              "text": "32.5%",
+              "word_ids": [
+                "2608.06171v1:p19:w463"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  727.2001342773438,
+                  292.5154113769531,
+                  736.1665649414062
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r5:c3",
+            "row": "B1\u00b7wa_reddit",
+            "group": "",
+            "value": "36.5",
+            "unit": "percent",
+            "source": {
+              "text": "36.5%",
+              "word_ids": [
+                "2608.06171v1:p19:w470"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  737.162109375,
+                  292.5154113769531,
+                  746.1285400390625
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r6:c3",
+            "row": "B2\u00b7classifieds",
+            "group": "",
+            "value": "67.2",
+            "unit": "percent",
+            "source": {
+              "text": "67.2%",
+              "word_ids": [
+                "2608.06171v1:p19:w477"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  747.1251220703125,
+                  292.5154113769531,
+                  756.091552734375
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          },
+          {
+            "id": "measurement:2608.06171v1-table-11:b0:r7:c3",
+            "row": "B2\u00b7reddit",
+            "group": "",
+            "value": "39.9",
+            "unit": "percent",
+            "source": {
+              "text": "39.9%",
+              "word_ids": [
+                "2608.06171v1:p19:w484"
+              ],
+              "boxes": [
+                [
+                  267.8578186035156,
+                  757.0880737304688,
+                  292.5154113769531,
+                  766.0545043945312
+                ]
+              ]
+            },
+            "region_id": "region:2608.06171v1-table-11",
+            "header": "model share"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.06171v1:text:0",
+      "question": "According to the caption for the zero-token partition figure, on which backbones is the screenshot's worth (Vision minus DOM) large and significant, and how does that contrast with reddit?",
+      "answer": "The caption states that the screenshot's worth (Vision - DOM) on regex-flagged tasks versus the rest is large and significant only on the capable classifieds backbones and is null on reddit. It also notes the predicate flags 71 of 224 classifieds tasks and 63 of 203 reddit tasks.",
+      "quote": "It is large and significant only on the capable classifieds backbones, and null on reddit.",
+      "id": "2608.06171v1:text:0",
+      "paper_ids": [
+        "2608.06171v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.06171v1:text:0",
+        "kind": "figure_context",
+        "title": "Routing Is Least Learnable Where It Is Most Valuable: Bounds on Representation Routing for Web Agents",
+        "short_name": "Routing Is Least Learnable Where It Is Most Valuable",
+        "section": [
+          "6 The lower bound: five routing constructions, five obstructions"
+        ],
+        "source_text": "Figure 4: The zero-token partition (Appendix Table 23): the screenshot's worth (Vision - DOM) on regexflagged tasks versus the rest. It is large and significant only on the capable classifieds backbones, and null on reddit. The predicate flags 71 of 224 classifieds tasks and 63 of 203 reddit tasks.",
+        "source_ids": [
+          "passage:2608.06171v1:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.06171v1:texts/159:text-0"
+        ],
+        "region_ids": [
+          "2608.06171v1-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2608.06171v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks only what the caption states about where the screenshot's worth is large/significant and the reddit contrast; the answer is fully supported by the quoted caption and adds only the predicate counts also present in the caption. No unseen-image details are asserted."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that the screenshot's worth (Vision - DOM) on regex-flagged tasks versus the rest is large and significant only on the capable classifieds backbones and is null on reddit. It also notes the predicate flags 71 of 224 classifieds tasks and 63 of 203 reddit tasks.",
+        "source_quote": "It is large and significant only on the capable classifieds backbones, and null on reddit."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.06171v1:text:1",
+      "question": "Why does the paper treat cost comparisons across deployment classes as orderings only, and how does that relate to its treatment of latency?",
+      "answer": "The paper explains that an estimand is what a number actually measures, and that B0's per-token API bill and B1/B2's electricity estimate are not the same kind of quantity, so they can be ordered but not divided; within a cell mode-to-mode ratios can be read as ratios, but across deployment classes only the ordering carries and the two are never pooled. For latency, it notes that a latency figure is mostly environment, with the model call being 22-67% of a step, and that no bare cross-site latency number appears in the paper.",
+      "quote": "B0's per-token API bill and B1/B2's electricity estimate are not the same kind of quantity, so they can be ordered and not divided.",
+      "id": "2608.06171v1:text:1",
+      "paper_ids": [
+        "2608.06171v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.06171v1:text:1",
+        "kind": "method",
+        "title": "Routing Is Least Learnable Where It Is Most Valuable: Bounds on Representation Routing for Web Agents",
+        "short_name": "Routing Is Least Learnable Where It Is Most Valuable",
+        "section": [
+          "2 Setup"
+        ],
+        "source_text": "Efficiency estimands. An estimand is what a number is actually measuring, as opposed to what it is called. Cost here is per-episode billed cost, but B0's per-token API bill and B1/B2's electricity estimate are not the same kind of quantity, so they can be ordered and not divided. Within a cell, mode-to-mode ratios can therefore be read as ratios; across deployment classes only the ordering carries; the two are never pooled. Switching the denominator from per-attempt to per-success changes which mode is cheapest in four of the six cells with enough successes to divide by. A latency figure is mostly environment: the model call is 22-67% of a step. No bare cross-site latency number appears in this paper (Appendix D, Tables 12 and 13; the per-mode efficiency matrix is Table 9).",
+        "source_ids": [
+          "passage:2608.06171v1:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.06171v1:texts/100:text-0",
+          "anchor:2608.06171v1:texts/100:text-1"
+        ],
+        "region_ids": [
+          "2608.06171v1-table-8"
+        ]
+      },
+      "review": {
+        "task_id": "2608.06171v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the paper's rationale for ordering-only cost comparisons across deployment classes and its relation to latency; the answer accurately reflects the source passage (different quantity types, ratios within cells, ordering across classes, no pooling, model call 22-67% of a step, no bare cross-site latency number). No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper explains that an estimand is what a number actually measures, and that B0's per-token API bill and B1/B2's electricity estimate are not the same kind of quantity, so they can be ordered but not divided; within a cell mode-to-mode ratios can be read as ratios, but across deployment classes only the ordering carries and the two are never pooled. For latency, it notes that a latency figure is mostly environment, with the model call being 22-67% of a step, and that no bare cross-site latency number appears in the paper.",
+        "source_quote": "B0's per-token API bill and B1/B2's electricity estimate are not the same kind of quantity, so they can be ordered and not divided."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5697.66562525183,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2722,
+        "completion_tokens": 467,
+        "total_tokens": 3189,
+        "cost": 0.000606081,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000606081,
+          "upstream_inference_prompt_cost": 0.000400134,
+          "upstream_inference_completions_cost": 0.000205947
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 10080.939749721438,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3038,
+        "completion_tokens": 306,
+        "total_tokens": 3344,
+        "cost": 0.000581532,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000581532,
+          "upstream_inference_prompt_cost": 0.000446586,
+          "upstream_inference_completions_cost": 0.000134946
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

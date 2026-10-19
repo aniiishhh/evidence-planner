@@ -1,0 +1,255 @@
+{
+  "paper_id": "2512.12692v1",
+  "bindings": {
+    "tasks": "04fb66f4fdd4a8f0affa7e90f65d18dc017d26651c0cd9e80bbac26ef49a2235",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2512.12692v1:numeric",
+      "question": "In WebOperator's ablation study on WebArena-lite with gpt-4o, what Success Rate (SR %) does the Base ReAct Agent achieve on GitLab (#30)?",
+      "answer": "56.67 percent",
+      "quote": "",
+      "id": "2512.12692v1:numeric",
+      "paper_ids": [
+        "2512.12692v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2512.12692v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+        "short_name": "WebOperator",
+        "caption": "Table 4: Ablation study on WebArena-lite (gpt-4o) showing the effect of different components on success rate (SR %) and average number of generated actions.",
+        "header": "Success Rate (SR %) GitLab (#30)",
+        "reference": {
+          "exact_fraction": "5667/100",
+          "decimal_approximation": "56.67",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "Base ReAct Agent"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2512.12692v1-table-3:b0:r0:c4",
+              "row": "Base ReAct Agent",
+              "group": "",
+              "value": "56.67",
+              "unit": "percent",
+              "source": {
+                "text": "56.67",
+                "word_ids": [
+                  "2512.12692v1:p10:w60"
+                ],
+                "boxes": [
+                  [
+                    373.83026123046875,
+                    151.1689910888672,
+                    393.8947448730469,
+                    160.08651733398438
+                  ]
+                ]
+              },
+              "region_id": "region:2512.12692v1-table-3",
+              "header": "Success Rate (SR %) GitLab (#30)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2512.12692v1-table-3:b0:r0:c4"
+        ],
+        "region_ids": [
+          "region:2512.12692v1-table-3"
+        ],
+        "source_text": "Table 4: Ablation study on WebArena-lite (gpt-4o) showing the effect of different components on success rate (SR %) and average number of generated actions."
+      },
+      "review": {
+        "task_id": "2512.12692v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, experiment (ablation on WebArena-lite, gpt-4o), metric (SR %), population (Base ReAct Agent, GitLab #30), and operation (lookup). Answer 56.67 percent matches the cited cell. Note: caption text references Table 4 while source region is table-3, but the question itself is clear and the value is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "5667/100",
+        "decimal_approximation": "56.67",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "Base ReAct Agent"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2512.12692v1-table-3:b0:r0:c4",
+            "row": "Base ReAct Agent",
+            "group": "",
+            "value": "56.67",
+            "unit": "percent",
+            "source": {
+              "text": "56.67",
+              "word_ids": [
+                "2512.12692v1:p10:w60"
+              ],
+              "boxes": [
+                [
+                  373.83026123046875,
+                  151.1689910888672,
+                  393.8947448730469,
+                  160.08651733398438
+                ]
+              ]
+            },
+            "region_id": "region:2512.12692v1-table-3",
+            "header": "Success Rate (SR %) GitLab (#30)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2512.12692v1:text:0",
+      "question": "How does WebOperator's tree-search workflow handle candidate actions before they are executed, and why does it merge them?",
+      "answer": "WebOperator generates candidate actions using varied contextual formulations, then validates them through rule-based analysis and simple URL-existence checks, evaluates them with a reward model, and merges duplicate or equivalent actions before updating the search tree and selecting the best unexecuted action. The caption states that the workflow \"merges duplicate or equivalent actions,\" which keeps the search tree from being cluttered with redundant candidates so that action-aware selection can focus on distinct options.",
+      "quote": "merges duplicate or equivalent actions",
+      "id": "2512.12692v1:text:0",
+      "paper_ids": [
+        "2512.12692v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2512.12692v1:text:0",
+        "kind": "figure_context",
+        "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+        "short_name": "WebOperator",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: Overview of WebOperator, a tree-search framework for solving web tasks. The workflow iteratively explores the web environment via a structured tree: it (1) initializes at the start page, (2) observes and encodes the current page state as a node in the search tree, (3) adapts action space using the current observation, and expands the node by generating candidate actions using varied contextual formulations, and these actions are validated through rule-based analysis and simple URL-existence checks; (4) evaluates actions with a reward model, (5) merges duplicate or equivalent actions, (6) updates the search tree, (7) selects the best unexecuted action using action-aware criteria, (8) restores the target state using speculative backtracking, (9) executes the selected action, and (10) repeats until a terminating action produces a complete solution trajectory. The left panel shows an example thought-action sequence produced during task execution, and the right panel details the speculative backtracking mechanism. A detailed step-by-step example of the tree search is provided in Appendix (Figure 8).",
+        "source_ids": [
+          "passage:2512.12692v1:paragraph:#/texts/16:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2512.12692v1:texts/16:text-0"
+        ],
+        "region_ids": [
+          "2512.12692v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2512.12692v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about the workflow's handling of candidate actions before execution and the purpose of merging. The validation, reward evaluation, and merging steps are directly in the caption. The 'why' (avoiding redundant candidates so selection focuses on distinct options) is a reasonable inference from 'merges duplicate or equivalent actions' but is not explicitly stated; it is a mild interpretive addition rather than an invented condition. Acceptable."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "WebOperator generates candidate actions using varied contextual formulations, then validates them through rule-based analysis and simple URL-existence checks, evaluates them with a reward model, and merges duplicate or equivalent actions before updating the search tree and selecting the best unexecuted action. The caption states that the workflow \"merges duplicate or equivalent actions,\" which keeps the search tree from being cluttered with redundant candidates so that action-aware selection can focus on distinct options.",
+        "source_quote": "merges duplicate or equivalent actions"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2512.12692v1:text:1",
+      "question": "Why does WebOperator's best-first search strategy include specialized handling of destructive actions alongside its action generation and backtracking components?",
+      "answer": "The methodology describes destructive actions as \"the primary source of environment corruption,\" so WebOperator adds specialized handling of them to keep the search robust, complementing its rich action generation, improved backtracking, and context-aware action selection that balances reward, safety, reversibility, and search context.",
+      "quote": "the primary source of environment corruption",
+      "id": "2512.12692v1:text:1",
+      "paper_ids": [
+        "2512.12692v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2512.12692v1:text:1",
+        "kind": "method",
+        "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+        "short_name": "WebOperator",
+        "section": [
+          "3 METHODOLOGY"
+        ],
+        "source_text": "In this section, we describe our WebOperator framework for robust and efficient tree search in web environments. Building on the task formalization and action taxonomy introduced in \u00a72.1 and \u00a72.2, WebOperator develops a best-first search strategy that integrates several key components: a rich action generation process (\u00a73.1) that combines adaptive action space, context variation, action validation, and action merging to produce high-quality and diverse candidates; an improved backtracking procedure (\u00a73.3) to ensure efficient and reliable traversal; specialized handling of destructive actions (\u00a73.2), which are the primary source of environment corruption; and a dynamic, context-aware action selection mechanism (\u00a73.4) that balances reward, safety, reversibility, and search context while maintaining a bounded frontier. The complete search algorithm, integrating all these components, is provided in Appendix C..",
+        "source_ids": [
+          "passage:2512.12692v1:paragraph:#/texts/139:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2512.12692v1:texts/139:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2512.12692v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why destructive-action handling is included alongside generation and backtracking. The source explicitly states destructive actions are 'the primary source of environment corruption' and lists specialized handling as a key component. The answer's framing of robustness and complementarity is supported by the methodology text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The methodology describes destructive actions as \"the primary source of environment corruption,\" so WebOperator adds specialized handling of them to keep the search robust, complementing its rich action generation, improved backtracking, and context-aware action selection that balances reward, safety, reversibility, and search context.",
+        "source_quote": "the primary source of environment corruption"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5934.278333093971,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1325,
+        "completion_tokens": 372,
+        "total_tokens": 1697,
+        "cost": 0.000358827,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000358827,
+          "upstream_inference_prompt_cost": 0.000194775,
+          "upstream_inference_completions_cost": 0.000164052
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 5784.823874942958,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1550,
+        "completion_tokens": 341,
+        "total_tokens": 1891,
+        "cost": 0.000378231,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000378231,
+          "upstream_inference_prompt_cost": 0.00022785,
+          "upstream_inference_completions_cost": 0.000150381
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

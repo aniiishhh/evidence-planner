@@ -1,0 +1,441 @@
+{
+  "paper_id": "2505.23678v3",
+  "bindings": {
+    "tasks": "d7e23060d38761e456b42fdf840a5fcd55c0e30bfa63d2c529b62ae876a9efc1",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2505.23678v3:numeric",
+      "question": "In ViGoRL's error analysis by type on SAT-2, how many failure categories are reported in the table?",
+      "answer": "5",
+      "quote": "Table A11: ViGoRL error analysis by type on SAT-2. Percent of failures by category.",
+      "id": "2505.23678v3:numeric",
+      "paper_ids": [
+        "2505.23678v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2505.23678v3:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "Grounded Reinforcement Learning for Visual Reasoning",
+        "short_name": "Grounded Reinforcement Learning for Visual Reasoning",
+        "caption": "Table A11: ViGoRL error analysis by type on SAT-2. Percent of failures by category.",
+        "header": "Percentage",
+        "reference": {
+          "exact_fraction": "5",
+          "decimal_approximation": "5",
+          "operation": "count",
+          "unit": null,
+          "count": 5,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2505.23678v3-table-13:b0:r0:c1",
+              "row": "Excessive Reasoning",
+              "group": "",
+              "value": "20",
+              "unit": "percent",
+              "source": {
+                "text": "20%",
+                "word_ids": [
+                  "2505.23678v3:p27:w20"
+                ],
+                "boxes": [
+                  [
+                    217.49134826660156,
+                    107.06014251708984,
+                    230.27430725097656,
+                    114.03394317626953
+                  ]
+                ]
+              },
+              "region_id": "region:2505.23678v3-table-13",
+              "header": "Percentage"
+            },
+            {
+              "id": "measurement:2505.23678v3-table-13:b0:r1:c1",
+              "row": "Incomplete Reasoning",
+              "group": "",
+              "value": "10",
+              "unit": "percent",
+              "source": {
+                "text": "10%",
+                "word_ids": [
+                  "2505.23678v3:p27:w28"
+                ],
+                "boxes": [
+                  [
+                    217.49134826660156,
+                    115.03011322021484,
+                    230.27430725097656,
+                    122.00391387939453
+                  ]
+                ]
+              },
+              "region_id": "region:2505.23678v3-table-13",
+              "header": "Percentage"
+            },
+            {
+              "id": "measurement:2505.23678v3-table-13:b0:r2:c1",
+              "row": "Hallucination",
+              "group": "",
+              "value": "10",
+              "unit": "percent",
+              "source": {
+                "text": "10%",
+                "word_ids": [
+                  "2505.23678v3:p27:w36"
+                ],
+                "boxes": [
+                  [
+                    217.49136352539062,
+                    123.00008392333984,
+                    230.27432250976562,
+                    129.97389221191406
+                  ]
+                ]
+              },
+              "region_id": "region:2505.23678v3-table-13",
+              "header": "Percentage"
+            },
+            {
+              "id": "measurement:2505.23678v3-table-13:b0:r3:c1",
+              "row": "Challenging Visual QA",
+              "group": "",
+              "value": "30",
+              "unit": "percent",
+              "source": {
+                "text": "30%",
+                "word_ids": [
+                  "2505.23678v3:p27:w45"
+                ],
+                "boxes": [
+                  [
+                    217.49134826660156,
+                    130.97006225585938,
+                    230.27430725097656,
+                    137.94386291503906
+                  ]
+                ]
+              },
+              "region_id": "region:2505.23678v3-table-13",
+              "header": "Percentage"
+            },
+            {
+              "id": "measurement:2505.23678v3-table-13:b0:r4:c1",
+              "row": "Base Perception",
+              "group": "",
+              "value": "30",
+              "unit": "percent",
+              "source": {
+                "text": "30%",
+                "word_ids": [
+                  "2505.23678v3:p27:w59"
+                ],
+                "boxes": [
+                  [
+                    217.4913787841797,
+                    138.94003295898438,
+                    230.2743377685547,
+                    145.91383361816406
+                  ]
+                ]
+              },
+              "region_id": "region:2505.23678v3-table-13",
+              "header": "Percentage"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2505.23678v3-table-13:b0:r0:c1",
+          "measurement:2505.23678v3-table-13:b0:r1:c1",
+          "measurement:2505.23678v3-table-13:b0:r2:c1",
+          "measurement:2505.23678v3-table-13:b0:r3:c1",
+          "measurement:2505.23678v3-table-13:b0:r4:c1"
+        ],
+        "region_ids": [
+          "region:2505.23678v3-table-13"
+        ],
+        "source_text": "Table A11: ViGoRL error analysis by type on SAT-2. Percent of failures by category."
+      },
+      "review": {
+        "task_id": "2505.23678v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper, table (SAT-2 error analysis), and asks for the count of failure categories; the table lists 5 categories (Excessive Reasoning, Incomplete Reasoning, Hallucination, Challenging Visual QA, Base Perception), matching the answer 5."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "5",
+        "decimal_approximation": "5",
+        "operation": "count",
+        "unit": null,
+        "count": 5,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2505.23678v3-table-13:b0:r0:c1",
+            "row": "Excessive Reasoning",
+            "group": "",
+            "value": "20",
+            "unit": "percent",
+            "source": {
+              "text": "20%",
+              "word_ids": [
+                "2505.23678v3:p27:w20"
+              ],
+              "boxes": [
+                [
+                  217.49134826660156,
+                  107.06014251708984,
+                  230.27430725097656,
+                  114.03394317626953
+                ]
+              ]
+            },
+            "region_id": "region:2505.23678v3-table-13",
+            "header": "Percentage"
+          },
+          {
+            "id": "measurement:2505.23678v3-table-13:b0:r1:c1",
+            "row": "Incomplete Reasoning",
+            "group": "",
+            "value": "10",
+            "unit": "percent",
+            "source": {
+              "text": "10%",
+              "word_ids": [
+                "2505.23678v3:p27:w28"
+              ],
+              "boxes": [
+                [
+                  217.49134826660156,
+                  115.03011322021484,
+                  230.27430725097656,
+                  122.00391387939453
+                ]
+              ]
+            },
+            "region_id": "region:2505.23678v3-table-13",
+            "header": "Percentage"
+          },
+          {
+            "id": "measurement:2505.23678v3-table-13:b0:r2:c1",
+            "row": "Hallucination",
+            "group": "",
+            "value": "10",
+            "unit": "percent",
+            "source": {
+              "text": "10%",
+              "word_ids": [
+                "2505.23678v3:p27:w36"
+              ],
+              "boxes": [
+                [
+                  217.49136352539062,
+                  123.00008392333984,
+                  230.27432250976562,
+                  129.97389221191406
+                ]
+              ]
+            },
+            "region_id": "region:2505.23678v3-table-13",
+            "header": "Percentage"
+          },
+          {
+            "id": "measurement:2505.23678v3-table-13:b0:r3:c1",
+            "row": "Challenging Visual QA",
+            "group": "",
+            "value": "30",
+            "unit": "percent",
+            "source": {
+              "text": "30%",
+              "word_ids": [
+                "2505.23678v3:p27:w45"
+              ],
+              "boxes": [
+                [
+                  217.49134826660156,
+                  130.97006225585938,
+                  230.27430725097656,
+                  137.94386291503906
+                ]
+              ]
+            },
+            "region_id": "region:2505.23678v3-table-13",
+            "header": "Percentage"
+          },
+          {
+            "id": "measurement:2505.23678v3-table-13:b0:r4:c1",
+            "row": "Base Perception",
+            "group": "",
+            "value": "30",
+            "unit": "percent",
+            "source": {
+              "text": "30%",
+              "word_ids": [
+                "2505.23678v3:p27:w59"
+              ],
+              "boxes": [
+                [
+                  217.4913787841797,
+                  138.94003295898438,
+                  230.2743377685547,
+                  145.91383361816406
+                ]
+              ]
+            },
+            "region_id": "region:2505.23678v3-table-13",
+            "header": "Percentage"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.23678v3:text:0",
+      "question": "Why does the figure caption argue that RL without actively reinforcing visually grounded behaviors leads to worse visual reasoning, and how does Visually Grounded RL differ in its reasoning references?",
+      "answer": "The caption states that without actively reinforcing visually grounded behaviors, RL collapses onto shortcuts that maximize immediate rewards at the expense of richer visual reasoning. Standard CoT and Vanilla GRPO rely on vague references to scene elements, which often results in incorrect answers. In contrast, Visually Grounded RL explicitly references object positions, demonstrating precise spatial grounding and more often producing correct reasoning outcomes.",
+      "quote": "RL collapses onto shortcuts that maximize immediate rewards at the expense of richer visual reasoning",
+      "id": "2505.23678v3:text:0",
+      "paper_ids": [
+        "2505.23678v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2505.23678v3:text:0",
+        "kind": "figure_context",
+        "title": "Grounded Reinforcement Learning for Visual Reasoning",
+        "short_name": "Grounded Reinforcement Learning for Visual Reasoning",
+        "section": [
+          "3 Preliminaries",
+          "3.1 Do Current RL Recipes Amplify VLMBehaviors That Support Visual Reasoning?"
+        ],
+        "source_text": "Figure 2: Without actively reinforcing visually grounded behaviors, RL collapses onto shortcuts that maximize immediate rewards at the expense of richer visual reasoning. Standard CoT and Vanilla GRPO (left and center) exhibit visually ungrounded reasoning, relying on vague references to scene elements (shown in yellow), which often results in incorrect answers (marked in red). In contrast, Visually Grounded RL (right) explicitly references object positions, demonstrating precise spatial grounding (shown in blue) and more often producing correct reasoning outcomes (marked in green). See Section 5.3 for further analysis.",
+        "source_ids": [
+          "passage:2505.23678v3:paragraph:#/texts/33:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.23678v3:texts/33:text-0"
+        ],
+        "region_ids": [
+          "2505.23678v3-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2505.23678v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about the caption's argument and the contrast with Visually Grounded RL; the answer faithfully paraphrases the caption without inventing unseen image details or conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that without actively reinforcing visually grounded behaviors, RL collapses onto shortcuts that maximize immediate rewards at the expense of richer visual reasoning. Standard CoT and Vanilla GRPO rely on vague references to scene elements, which often results in incorrect answers. In contrast, Visually Grounded RL explicitly references object positions, demonstrating precise spatial grounding and more often producing correct reasoning outcomes.",
+        "source_quote": "RL collapses onto shortcuts that maximize immediate rewards at the expense of richer visual reasoning"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.23678v3:text:1",
+      "question": "How does the proposed two-stage pipeline in ViGoRL address the ungrounded reasoning patterns found in VLMs, and what does the multi-turn extension add?",
+      "answer": "The pipeline first uses warm-start supervised finetuning to bias the model toward generating structured reasoning chains with explicit spatial grounding, then applies reinforcement learning to systematically refine these grounded behaviors. The multi-turn RL extension enables fine-grained visual feedback at each reasoning step, yielding models that invest test-time compute into examining diverse image regions.",
+      "quote": "warm-start supervised finetuning that biases the model toward generating structured reasoning chains with explicit spatial grounding",
+      "id": "2505.23678v3:text:1",
+      "paper_ids": [
+        "2505.23678v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2505.23678v3:text:1",
+        "kind": "method",
+        "title": "Grounded Reinforcement Learning for Visual Reasoning",
+        "short_name": "Grounded Reinforcement Learning for Visual Reasoning",
+        "section": [
+          "4 Visually Grounded Reinforcement Learning (ViGoRL)",
+          "4.1 Our Approach for Grounded Reinforcement Learning"
+        ],
+        "source_text": "Building on our findings in Section 3.1, we introduce a comprehensive approach that directly addresses the ungrounded reasoning patterns in VLMs. We propose a two-stage pipeline to incorporate grounded reasoning as detailed in the previous section: (1) warm-start supervised finetuning that biases the model toward generating structured reasoning chains with explicit spatial grounding, followed by (2) reinforcement learning that systematically refines these grounded behaviors. Finally, we extend our approach to multi-turn RL (Section 4.3.1), enabling fine-grained visual feedback at each reasoning step. This pipeline yields models that invest test-time compute into examining diverse image regions-precisely the behaviors our analysis showed were absent in standard VLM reasoning.",
+        "source_ids": [
+          "passage:2505.23678v3:paragraph:#/texts/41:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.23678v3:texts/41:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2505.23678v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question targets the two-stage pipeline and multi-turn extension; the answer is fully supported by the source text, including warm-start SFT, RL refinement, and fine-grained visual feedback at each reasoning step."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The pipeline first uses warm-start supervised finetuning to bias the model toward generating structured reasoning chains with explicit spatial grounding, then applies reinforcement learning to systematically refine these grounded behaviors. The multi-turn RL extension enables fine-grained visual feedback at each reasoning step, yielding models that invest test-time compute into examining diverse image regions.",
+        "source_quote": "warm-start supervised finetuning that biases the model toward generating structured reasoning chains with explicit spatial grounding"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4626.794958021492,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1788,
+        "completion_tokens": 409,
+        "total_tokens": 2197,
+        "cost": 0.000443205,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000443205,
+          "upstream_inference_prompt_cost": 0.000262836,
+          "upstream_inference_completions_cost": 0.000180369
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2874.6492909267545,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2049,
+        "completion_tokens": 245,
+        "total_tokens": 2294,
+        "cost": 0.000409248,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000409248,
+          "upstream_inference_prompt_cost": 0.000301203,
+          "upstream_inference_completions_cost": 0.000108045
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}
