@@ -20,6 +20,10 @@ def normalized(text):
 
 def reporting_papers(question, papers):
     text = " " + normalized(question) + " "
+    titled = [pid for pid, paper in papers.items() if len(normalized(paper.get('title', '')).split()) >= 4
+              and ' ' + normalized(paper['title']) + ' ' in text]
+    if titled:
+        return titled
     found = []
     for pid, paper in papers.items():
         name = normalized(paper["short_name"])
@@ -28,6 +32,7 @@ def reporting_papers(question, papers):
         # a possessive, an explicit in/within reference, or a reporting verb.
         if (
             re.search(r"\b(?:in|within)\s+(?:the\s+)?" + token, text)
+            or re.search(r"\b(?:how|why)\s+(?:does|did|is|was)\s+(?:the\s+)?" + token, text)
             or re.search(token + r"\s+s\b", text)
             or re.search(token + r"[^?]{0,64}\breport(?:s|ed)?\b", text)
         ):
@@ -38,6 +43,10 @@ def reporting_papers(question, papers):
 def multi_paper_hints(question, papers, hinted):
     """A benchmark/reporting-verb match cannot hide an explicit source comparison."""
     text = " " + normalized(question) + " "
+    if len(hinted) == 1:
+        title = normalized(papers[hinted[0]].get('title', ''))
+        if len(title.split()) >= 4 and ' ' + title + ' ' in text:
+            return hinted
     named = [pid for pid, paper in papers.items()
              if " " + normalized(paper["short_name"]) + " " in text]
     if len(named) < 2 or not re.search(r"\b(compare|across|between|both|separate|respectively)\b", question, re.I):
@@ -65,7 +74,9 @@ def schema(base, regions, attribute_ids):
         base["properties"]["attribute_ids"]["maxItems"] = 0
     numerical = deepcopy(base)
     numerical["properties"]["kind"]["enum"] = ["numerical"]
+    numerical["properties"]["answer_contract"]["enum"] = ["exact_operation"]
     numerical["properties"]["regions"]["minItems"] = 1
     other = deepcopy(base)
     other["properties"]["kind"]["enum"] = ["semantic", "hybrid"]
+    other["properties"]["answer_contract"]["enum"] = ["explanation", "qualitative_comparison"]
     return {"anyOf": [numerical, other], **({"$defs": definitions} if definitions else {})}

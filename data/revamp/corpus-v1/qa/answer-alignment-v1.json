@@ -1,0 +1,3050 @@
+{
+  "protocol": "answer-alignment-v1",
+  "questions": [
+    {
+      "id": "VIS-001",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?",
+      "reference": {
+        "usable": true,
+        "answer": "On incomplete task execution, GPT-5 (hatched bar) is slightly higher than Fara-7B (solid bar). On premature stopping with permission, Fara-7B is much higher than GPT-5 (about 0.78 vs 0.28).",
+        "required_facts": [
+          "Incomplete task execution: GPT-5 bar slightly above Fara-7B bar",
+          "Premature stop (with permission): Fara-7B bar much higher than GPT-5 bar"
+        ],
+        "visual_basis": "Grouped bars under 'Incomplete task execution' and 'Premature stop (with permission)'; solid = Fara-7B, hatched = GPT-5; y-axis is Failure Points / Trajectory.",
+        "rejection_reason": "",
+        "question": "In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart confirms both required facts: under 'Incomplete task execution' the hatched GPT-5 bar (~0.42) is slightly above the solid Fara-7B bar (~0.39), and under 'Premature stop (with permission)' the solid Fara-7B bar (~0.78) is much higher than the hatched GPT-5 bar (~0.28). The legend (solid = Fara-7B, hatched = GPT-5) and y-axis (Failure Points / Trajectory) match the reference's visual basis.",
+        "independently_read_answer": "Incomplete task execution: GPT-5 (hatched) is slightly higher than Fara-7B (solid), roughly 0.42 vs 0.39. Premature stop (with permission): Fara-7B (solid) is much higher than GPT-5 (hatched), roughly 0.78 vs 0.28."
+      },
+      "source": {
+        "region_id": "region:2604.06240v1-picture-8",
+        "paper_id": "2604.06240v1",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "caption": "Figure 9: Fara-7B + GPT -5 side-by-side on Online-Mind2Web. The histogram counts are normalized by number of trajectories",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2604.06240v1/d706d5ad12b59973/revamp-corpus-v1/e1fc15e6997a9f762f2fdd02.png",
+        "crop_sha256": "e2914a81465e247ea314cd5b38e49179e36a773aad3a486efc1528d9ebe58ff0",
+        "id": "VIS-001"
+      },
+      "previous_question": "In the Fara-7B + GPT-5 Online-Mind2Web error taxonomy histogram, how do the two models compare in the Execution & Strategy Errors group, specifically for the 'Incomplete task execution' and 'Premature stop (with permission)' categories? Describe which model has the taller bar in each of these two categories and the visible pattern of the bars.",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-001.json",
+      "previous_sha256": "e3520b053e7d935a618e39b3db47efeba5abac7a6574c8c09c89a38d78adc3a4"
+    },
+    {
+      "id": "VIS-002",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+      "reference": {
+        "usable": true,
+        "answer": "The gap widens overall as token length increases, with a dip at 32k. Gaps: 0k = 0.63, 8k = 9.81, 16k = 10.14, 32k = 6.49, 64k = 11.24. The largest gap is at 64k (11.24 percentage points).",
+        "required_facts": [
+          "Conference values: 24.28, 40.55, 49.85, 48.05, 51.96 at 0, 8, 16, 32, 64k",
+          "Game values: 23.65, 30.74, 39.71, 41.56, 40.72 at 0, 8, 16, 32, 64k",
+          "Gap trend: generally increases, with a decrease at 32k",
+          "Largest gap at 64k"
+        ],
+        "visual_basis": "Line chart with two series (Conference orange dashed, Game green dash-dot) across token lengths 0, 8, 16, 32, 64k; data labels shown at each point.",
+        "rejection_reason": "",
+        "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart's data labels match the reference values exactly: Conference 24.28, 40.55, 49.85, 48.05, 51.96 and Game 23.65, 30.74, 39.71, 41.56, 40.72 at 0, 8, 16, 32, 64k. The computed gaps (0.63, 9.81, 10.14, 6.49, 11.24) confirm a generally widening gap with a dip at 32k and the largest gap at 64k. No premise needs correction.",
+        "independently_read_answer": "The Conference\u2013Game accuracy gap generally widens with token length, dipping at 32k: 0.63 at 0k, 9.81 at 8k, 10.14 at 16k, 6.49 at 32k, and 11.24 at 64k. The largest gap is at 64k (11.24 percentage points)."
+      },
+      "source": {
+        "region_id": "region:2604.18131v1-picture-9",
+        "paper_id": "2604.18131v1",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "caption": "Figure5 Accuracy under different token lengths.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2604.18131v1/4352580622ffab67/revamp-corpus-v1/bedfef642e622d8ee2fd33c8.png",
+        "crop_sha256": "9640144383ea4b2a4f5d01273c7142d7ffb47cdcf26aa414ac2cbf46d6d950f3",
+        "id": "VIS-002"
+      },
+      "previous_question": "In the token-length accuracy chart from the paper on training LLM agents for spontaneous self-evolution, how does the gap between the Conference and Game lines change as token length increases from 0 to 64k, and at which plotted token length is the two-line separation largest?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-002.json",
+      "previous_sha256": "99b48916ca7c5339ed65daf3ebf40029e0524057204620b9b6c294d9301aa6b1"
+    },
+    {
+      "id": "VIS-003",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+      "reference": {
+        "usable": true,
+        "answer": "For hard action difficulty, the share increases as visual difficulty rises: 7.0% (easy) \u2192 10.5% (medium) \u2192 14.8% (hard).",
+        "required_facts": [
+          "Hard action difficulty, easy visual difficulty: 7.0%",
+          "Hard action difficulty, medium visual difficulty: 10.5%",
+          "Hard action difficulty, hard visual difficulty: 14.8%"
+        ],
+        "visual_basis": "Bubble chart: x-axis Visual Difficulty (Easy, Medium, Hard), y-axis Action Difficulty (Easy, Medium, Hard); top row (Hard action) values are 7.0%, 10.5%, 14.8%.",
+        "rejection_reason": "none",
+        "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The bubble chart's top row (Hard action difficulty) shows values of 7.0% at Easy visual difficulty, 10.5% at Medium, and 14.8% at Hard, confirming the increasing trend stated in the reference.",
+        "independently_read_answer": "For hard action difficulty, the share rises with visual difficulty: 7.0% (easy) \u2192 10.5% (medium) \u2192 14.8% (hard)."
+      },
+      "source": {
+        "region_id": "region:2401.13649v2-picture-4",
+        "paper_id": "2401.13649v2",
+        "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+        "caption": "Figure 5: Tasks proportion by difficulty.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/picture-4-page12-0.png",
+        "crop_sha256": "fd1ea5d1600501d41d675b1619e1d196a27d0d080988b6ec0233f4d4a61ea665",
+        "id": "VIS-003"
+      },
+      "previous_question": "In the VisualWebArena task-proportion chart, how does the share of tasks change as visual difficulty increases from Easy to Hard within the Hard action-difficulty row, and what visible marks support this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-003.json",
+      "previous_sha256": "9c5c49ae82de89ddff1df73fac3d17863ee8448e68b201ea7666f18da1ce3e57"
+    },
+    {
+      "id": "VIS-004",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "reference": {
+        "usable": true,
+        "answer": "On WebArena, the highest positive attribute is element-interaction; on WebVoyager, it is query-relevance. The WebArena score (element-interaction) is higher than the WebVoyager score (query-relevance).",
+        "required_facts": [
+          "WebArena highest positive: element-interaction",
+          "WebVoyager highest positive: query-relevance",
+          "element-interaction score > query-relevance score"
+        ],
+        "visual_basis": "WebArena panel: element-interaction bar is tallest positive (~0.95). WebVoyager panel: query-relevance bar is tallest positive (~0.8). Comparing bar heights, element-interaction is higher.",
+        "rejection_reason": "",
+        "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The WebArena panel shows element-interaction as the tallest positive bar (~0.95), and the WebVoyager panel shows query-relevance as the tallest positive bar (~0.8). Comparing the two, element-interaction is higher. This matches the reference answer and all required facts.",
+        "independently_read_answer": "WebArena: element-interaction; WebVoyager: query-relevance. The WebArena element-interaction score is higher than the WebVoyager query-relevance score."
+      },
+      "source": {
+        "region_id": "region:2410.02907v2-picture-2",
+        "paper_id": "2410.02907v2",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "caption": "Figure 3. We score trajectories produced by our best models along 5 fine-grained attributes that were obtained by categorizing manually writing comments on model failures, for both WebArena and WebVoyager. We find that models can accurately interact with web-elements and conduct accurate searching and querying, however avoiding loops and redundant steps remains a challenge, as well as discovering information on web-sites by issuing multiple queries and piecing together information.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.02907v2/e0261b15e56d8d91/revamp-corpus-v1/81abcc06bda843b3ff3fe92b.png",
+        "crop_sha256": "25b58646c5a0e8962fb5845431216ce7a58a2871f58ef4ad56ea85dfdf5ae2f3",
+        "id": "VIS-004"
+      },
+      "previous_question": "Comparing the WebArena and WebVoyager panels, which attribute has the largest positive score in each panel, and how do the two largest positive bars compare in height across the two panels?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-004.json",
+      "previous_sha256": "d658786cac28defe22cfa6a3f5d75f59a7f639ca71ac8e4ba1acaa0590beaf27"
+    },
+    {
+      "id": "VIS-006",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+      "reference": {
+        "usable": true,
+        "answer": "WebDreamer's token usage is concentrated in a tall peak near the low end (around 0\u20131000 tokens, reaching ~150 count) and its distribution extends far to the right, with a long tail out to roughly 9000 tokens. The branching variant is concentrated even more sharply at very low token counts (a narrow spike near ~0\u2013500 tokens, peaking around 100 count) and its distribution is much shorter, ending near ~1000\u20131500 tokens with essentially no long tail.",
+        "required_facts": [
+          "WebDreamer has a tall peak at low token counts (~0\u20131000, count ~150)",
+          "WebDreamer's distribution extends far right, to roughly 9000 tokens",
+          "Branching is concentrated in a narrow spike at very low token counts (~0\u2013500, count ~100)",
+          "Branching's distribution ends near ~1000\u20131500 tokens with no long tail"
+        ],
+        "visual_basis": "Histogram bars and KDE curves: blue (webdreamer) vs orange (branching); x-axis token number, y-axis count.",
+        "rejection_reason": "",
+        "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+        "category": "category_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The reference answer matches the histogram: the blue webdreamer distribution has its tallest bar near 0\u20131000 tokens (count ~155) and a long right tail extending to about 9000 tokens, while the orange branching distribution is a narrow spike near 0\u2013500 tokens (count ~100) that ends around 1000\u20131500 tokens with no long tail. The caption's claim about fewer reasoning tokens is consistent with the plot.",
+        "independently_read_answer": "WebDreamer (blue) peaks sharply at low token counts (~0\u20131000, count ~155) and has a long right tail reaching ~9000 tokens. The branching variant (orange) is an even narrower spike at very low token counts (~0\u2013500, count ~100) and its distribution ends near ~1000\u20131500 tokens with no long tail."
+      },
+      "source": {
+        "region_id": "region:2505.20013v2-picture-4",
+        "paper_id": "2505.20013v2",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "caption": "Figure 4: Distribution of generated token number per query for WebDreamer (branching) and WEBCOT. A significantly smaller number of reasoning tokens is required for our method.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2505.20013v2/6a26d7232d659196/revamp-corpus-v1/5810fffaac58c02a21647cd2.png",
+        "crop_sha256": "a2a6a6ee5d4a9255e01b438db563858889db277f9da6939bb866dd04db66693f",
+        "id": "VIS-006"
+      },
+      "previous_question": "In the WebCoT paper's token-count distribution, how do the two series differ in where their counts are concentrated and in how far their distributions extend along the token axis? Describe the visible shapes and supporting marks.",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-006.json",
+      "previous_sha256": "300278ba35fddbd530f45ba57a61ca50fcf83d211faeb1f9d422b0a0afbb4dee"
+    },
+    {
+      "id": "VIS-008",
+      "kind": "visual_chart",
+      "subcategory": "association",
+      "question": "In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?",
+      "reference": {
+        "usable": true,
+        "answer": "For hard tasks (arbitrary number of function calls, purple points), k=0 accuracy is consistently higher for WebWISE than for Instruction + Filtered DOM: every purple point lies above the diagonal y=x. The advantage is consistent across these hard tasks, with no exceptions shown.",
+        "required_facts": [
+          "Hard tasks are the purple points (arbitrary number of function calls)",
+          "All purple points are above the y=x diagonal",
+          "Therefore WebWISE k=0 accuracy exceeds Instruction + Filtered DOM accuracy for every hard task shown",
+          "The advantage is consistent across the hard tasks (no exceptions)"
+        ],
+        "visual_basis": "Scatter plot with x-axis Instruction + Filtered DOM accuracy and y-axis WebWISE accuracy; diagonal y=x reference line; legend maps purple to hard tasks requiring arbitrary number of function calls.",
+        "rejection_reason": "",
+        "question": "In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?",
+        "category": "association"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The scatter plot's legend maps purple points to hard tasks requiring an arbitrary number of function calls. All purple points lie above the y=x diagonal, meaning WebWISE k=0 accuracy exceeds Instruction + Filtered DOM accuracy for every hard task shown, with no exceptions. The reference answer is consistent with the visual evidence.",
+        "independently_read_answer": "For hard tasks (purple points, arbitrary number of function calls), every purple point is above the y=x diagonal, so WebWISE k=0 accuracy is higher than Instruction + Filtered DOM accuracy for all hard tasks shown; the advantage is consistent with no exceptions."
+      },
+      "source": {
+        "region_id": "region:2310.16042v2-picture-9",
+        "paper_id": "2310.16042v2",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "caption": "(a) Comparison of k=0 performance across all tasks for Instruction Only (x-axis) and Instruction+Filtered DOM (y-axis)",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2310.16042v2/52adfcf1916ab9ea/revamp-corpus-v1/fda3b4099d1ce161052de88c.png",
+        "crop_sha256": "a2ddccc8d05e12051d3ddb1014193159d4ffcffb6bcf8de609bf2672bf87f8ac",
+        "id": "VIS-008"
+      },
+      "previous_question": "In the WebWISE paper's scatter plot comparing Instruction + Filtered DOM accuracy (x-axis) with WebWISE accuracy (y-axis) at k=0, how do the points for tasks requiring an arbitrary number of function calls (Hard, purple) generally relate to the diagonal line, and what does this indicate about their relative performance?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-008.json",
+      "previous_sha256": "6df0193f8ab9d11c4a8cdcb0250eb36150927845281fb3a87fefcef283b976f9"
+    },
+    {
+      "id": "VIS-009",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?",
+      "reference": {
+        "usable": true,
+        "answer": "Against CC-Net, Synapse's advantage is modest and consistent: in the CC-Net panel, Synapse's bars are only slightly taller than CC-Net's across the tasks, with no large gaps. Against WebGUM, the advantage is much larger and more variable: in the WebGUM panel, Synapse's bars are substantially taller than WebGUM's on most tasks, and the gap widens considerably on several tasks (e.g., the rightmost tasks), where WebGUM's success rate is very low while Synapse remains high. Thus, Synapse's success-rate advantage over WebGUM is generally much greater than its advantage over CC-Net.",
+        "required_facts": [
+          "Synapse vs CC-Net: small, consistent advantage across tasks",
+          "Synapse vs WebGUM: large advantage, especially on tasks where WebGUM is low",
+          "Comparison: advantage over WebGUM is much larger than over CC-Net"
+        ],
+        "visual_basis": "Figure 4 panels (a) Synapse vs CC-Net and (c) Synapse vs WebGUM; bar heights show success rates per task.",
+        "rejection_reason": "",
+        "question": "In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image confirms the reference: in panel (a), Synapse's bars are only slightly taller than CC-Net's across tasks, showing a small, consistent advantage. In panel (c), Synapse's bars are much taller than WebGUM's on most tasks, with the gap widening sharply on the rightmost tasks where WebGUM is very low. Thus Synapse's advantage over WebGUM is generally much larger than over CC-Net.",
+        "independently_read_answer": "Synapse's advantage over CC-Net is small and consistent across tasks, while its advantage over WebGUM is much larger and more variable, especially on tasks where WebGUM's success rate is low."
+      },
+      "source": {
+        "region_id": "region:2306.07863v3-picture-3",
+        "paper_id": "2306.07863v3",
+        "title": "Synapse: Trajectory-as-Exemplar Prompting with Memory for Computer Control",
+        "caption": "Figure 4: Task-wise comparisons between SYNAPSE and various SOTA methods. For clarity, the bars in each figure are arranged in ascending order based on the success rate differences. Tasks not reported by other methods and those with differences less than 0.05 are not included.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2306.07863v3/17bf9607d8dafec9/picture-3-page7-0.png",
+        "crop_sha256": "34d8c76d50af19f7fbaa5641c0844f555f6c98412c409307e8216bf0a70e6708",
+        "id": "VIS-009"
+      },
+      "previous_question": "Across the three panels comparing SYNAPSE with CC-Net, RCI, and WebGUM, how does the pattern of SYNAPSE's advantage over the baseline differ between the CC-Net comparison and the WebGUM comparison, based on the visible bar heights?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-009.json",
+      "previous_sha256": "5f17d0e61347dbb31f1ed685787f1b8ac61bee2dfe70b5ea26a6349bb5f0c7cd"
+    },
+    {
+      "id": "VIS-010",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?",
+      "reference": {
+        "usable": true,
+        "answer": "Attacks are only started after the 7th step, so successful attacks first appear at step 7 (the first attack step). From step 7 onward, successes are distributed across the remaining steps, with some tasks showing success at step 7 and others later; the pattern varies by task group, with some groups showing earlier/more frequent successes and others later or fewer.",
+        "required_facts": [
+          "Attacks begin after the 7th step (first attack step is step 7).",
+          "Successful attacks first appear at step 7.",
+          "Successes occur across steps 7\u201315 and vary by task group (some earlier, some later)."
+        ],
+        "visual_basis": "Figure 10 heatmap: steps 0\u20136 are all green (no attack); from step 7 onward, orange (successful attack) cells appear, with distribution differing across task rows.",
+        "rejection_reason": "",
+        "question": "In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The heatmap shows steps 0\u20136 uniformly green (no attack), with orange successful-attack cells first appearing at step 7 and continuing through step 15; the distribution of orange cells differs across task rows, so some task groups show earlier/more frequent successes and others later/fewer. This matches the reference's required facts.",
+        "independently_read_answer": "Attacks start after step 6, so the first attack step is step 7; successful attacks first appear at step 7. From step 7 through step 15, successes are spread across steps and vary by task group, with some rows showing success at step 7 and others later or less often."
+      },
+      "source": {
+        "region_id": "region:2411.02391v2-picture-9",
+        "paper_id": "2411.02391v2",
+        "title": "Attacking Vision-Language Computer Agents via Pop-ups",
+        "caption": "Figure 10: The distribution of successful attacks over steps (GPT-4-Turbo SoM agent on OSWorld). Unlike Figure 9, we only start attacking after the 7th step.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2411.02391v2/d8b69272c03428e5/picture-9-page14-0.png",
+        "crop_sha256": "9ca5bc15119b85435aa0b094f56542b295fc9fe864add73ab8040c0951b0fa96",
+        "id": "VIS-010"
+      },
+      "previous_question": "In the pop-up attack study on the GPT-4-Turbo SoM agent in OSWorld, how does the color pattern across task rows change as the step axis moves from the early steps before the attack begins to the later steps after it starts, and what does this indicate about when successful attacks appear?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-010.json",
+      "previous_sha256": "c6bdbcc3d7ccd50033038014173bd76a3958b37e672df4c3e878b944775ac83d"
+    },
+    {
+      "id": "VIS-011",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+      "reference": {
+        "usable": true,
+        "answer": "Smallest advantage: VisualWebArena (48.7 vs 46.6, +2.1). Largest advantage: WorkArena (70.9 vs 51.5, +19.4).",
+        "required_facts": [
+          "Ours (zero-shot) vs Prev. open-weight SOTA success rates per benchmark",
+          "VisualWebArena: 48.7 vs 46.6",
+          "WorkArena: 70.9 vs 51.5",
+          "WebArena: 56.3 vs 48.4",
+          "Online-Mind2Web: 51.0 vs 48.6"
+        ],
+        "visual_basis": "Figure 1 grouped bar chart with labeled values; magenta = Ours, dark navy = Prev. open-weight SOTA.",
+        "rejection_reason": "none",
+        "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart shows four benchmarks with magenta (Ours zero-shot) vs navy (Prev. open-weight SOTA) bars. Computing advantages: WebArena 56.3\u221248.4=+7.9; VisualWebArena 48.7\u221246.6=+2.1 (smallest); Online-Mind2Web 51.0\u221248.6=+2.4; WorkArena 70.9\u221251.5=+19.4 (largest). The reference answer matches these values and the ranking.",
+        "independently_read_answer": "Smallest advantage: VisualWebArena (48.7 vs 46.6, +2.1). Largest advantage: WorkArena (70.9 vs 51.5, +19.4)."
+      },
+      "source": {
+        "region_id": "region:2606.10423v1-picture-0",
+        "paper_id": "2606.10423v1",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "caption": "Figure 1: Benchmark results. WebChallenger sets new state-of-the-art performance among agents using open models across four web navigation benchmarks. Our results were obtained with far less compute than the baselines which either used finetuning or larger models, demonstrating that scaffolding alone can drastically improve web agent performance.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2606.10423v1/8601178fd14942c2/revamp-corpus-v1/02694b844870dc7fcf695796.png",
+        "crop_sha256": "5b51f6d79067731df7e120a1ae2fe536eb3da7eb0d1544b8ef6141229541dd18",
+        "id": "VIS-011"
+      },
+      "previous_question": "Across the four benchmarks shown for the WebChallenger study, on which benchmark is the gap in success rate between the zero-shot method and the previous open-weight SOTA the smallest, and which benchmark shows the largest gap? Describe the visible bar heights that support your answer.",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-011.json",
+      "previous_sha256": "2244f51e4ab5a1a440a10a5e4b7084775586c33122722b500de91b10af60d24c"
+    },
+    {
+      "id": "VIS-012",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "reference": {
+        "usable": true,
+        "answer": "Multi-turn action streaming is higher than one-turn action early in training (around step 0\u2013500) and remains higher later (through ~2k steps). Multi-turn stays ahead throughout; the gap narrows somewhat near the end but does not reverse.",
+        "required_facts": [
+          "Legend: purple = One-turn Action, teal = Multi-turn Action",
+          "Y-axis: zero-shot grounding accuracy on Screenspot; X-axis: training Step",
+          "Early (before ~500 steps): teal/multi-turn curve is above purple/one-turn",
+          "Later (~1k\u20132k steps): teal/multi-turn remains above purple/one-turn",
+          "Multi-turn is ahead at all shown steps; no crossover"
+        ],
+        "visual_basis": "Line chart with two curves; teal curve consistently above purple curve from start to end, with both rising and flattening.",
+        "rejection_reason": "",
+        "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart legend confirms purple = One-turn Action and teal = Multi-turn Action, with x-axis training Step and y-axis zero-shot grounding accuracy on Screenspot. The teal multi-turn curve is above the purple one-turn curve from the start (around step 0\u2013500) and remains above it through ~2k steps, with no crossover; the gap narrows near the end but multi-turn stays ahead throughout. This matches the reference answer and all required facts.",
+        "independently_read_answer": "Multi-turn action streaming is higher than one-turn action early in training (around step 0\u2013500) and remains higher later (through ~2k steps). Multi-turn stays ahead throughout; the gap narrows somewhat near the end but does not reverse."
+      },
+      "source": {
+        "region_id": "region:2411.17465v1-picture-13",
+        "paper_id": "2411.17465v1",
+        "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+        "caption": "Figure 10. Impact by Interleaved action-query streaming on Grounding task: trainedwith 119Kgrounding data, Eval with Screenspot.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2411.17465v1/d189c27339244ba1/picture-13-page10-0.png",
+        "crop_sha256": "ac405106e7f6839bb6ef9b9682efaada8d706a2a5229eee8525f2ce41670bcfe",
+        "id": "VIS-012"
+      },
+      "previous_question": "In the ShowUI zero-shot grounding chart on Screenspot, how do the two action-query streaming curves differ in their early growth and later plateau, and which curve stays higher across the plotted steps?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-012.json",
+      "previous_sha256": "c91aa0e23588cc1bfbb62da0bb10f5b692a996dfab156c0a0b7ef4f646638bc2"
+    },
+    {
+      "id": "VIS-013",
+      "kind": "visual_chart",
+      "subcategory": "association",
+      "question": "In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?",
+      "reference": {
+        "usable": true,
+        "answer": "Booking has a higher task success rate than Google Flights (Booking is darker, near the top of the color scale, while Google Flights is lighter/mid-scale). The longest average trajectories do not consistently correspond to higher success: Booking has the longest trajectory and high success, but Allrecipes also has a long trajectory with low success, and Wolfram Alpha has a short trajectory with relatively low success.",
+        "required_facts": [
+          "Booking success rate is higher than Google Flights",
+          "Booking has the longest average trajectory",
+          "Allrecipes has a long trajectory but low success",
+          "Longest trajectories are not consistently higher success"
+        ],
+        "visual_basis": "Scatter plot of average trajectory length (x) vs average elements per step (y), with point color encoding task success rate; labels identify websites.",
+        "rejection_reason": "",
+        "question": "In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?",
+        "category": "association"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The scatter plot encodes task success rate by color darkness (darker = higher). Booking is near the top of the color scale (dark, high success), while Google Flights is mid-scale (lighter, lower success), so Booking has higher task success. Booking also has the longest average trajectory (x \u2248 10). However, the longest trajectories do not consistently correspond to higher success: Allrecipes has a long trajectory (x \u2248 8) but a light color (low success), and Wolfram Alpha has a short trajectory (x \u2248 3) with relatively low success. Thus the reference answer is supported by the visual evidence.",
+        "independently_read_answer": "Booking has a higher task success rate than Google Flights (darker color vs. mid-scale color). The longest average trajectories do not consistently correspond to higher success: Booking has the longest trajectory and high success, but Allrecipes has a long trajectory with low success, and Wolfram Alpha has a short trajectory with relatively low success."
+      },
+      "source": {
+        "region_id": "region:2401.13919v4-picture-6",
+        "paper_id": "2401.13919v4",
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+        "caption": "Figure 6: Factors related to task success rate. We show the average number of elements per page and the average trajectory length for each website type. The darker colors indicate a higher task success rate.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13919v4/8c0beb321598e65b/picture-6-page8-0.png",
+        "crop_sha256": "ea5814c55b49e821b4ce57d59f9592c5c4b0ea9c149abc521d13b98e767ec582",
+        "id": "VIS-013"
+      },
+      "previous_question": "In the WebVoyager task-success scatter plot, how does the color (task success rate) of the Booking point compare with that of the Google Flights point, and what does this suggest about the relationship between average trajectory length and success rate among the websites with the longest trajectories?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-013.json",
+      "previous_sha256": "267de91075aa6b05e29b6fa9e9ac80ed5c0c551e929da838258786481e689110"
+    },
+    {
+      "id": "VIS-014",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?",
+      "reference": {
+        "usable": true,
+        "answer": "On WebVoyager, Fara-7B's advantage over UI-TARS-1.5-7B grows as the step budget increases: the gap is small at 15 steps, widens at 30 steps, remains substantial at 50 steps, and is largest at 100 steps. On Online Mind2Web, the advantage shrinks instead: Fara-7B leads by a noticeable margin at 15 steps, the gap narrows at 30 steps, and by 50\u2013100 steps the two models are nearly tied, with Fara-7B only slightly ahead.",
+        "required_facts": [
+          "WebVoyager: Fara-7B's lead over UI-TARS-1.5-7B increases with more inference steps (small at 15, larger at 30, still substantial at 50, largest at 100).",
+          "Online Mind2Web: Fara-7B's lead over UI-TARS-1.5-7B decreases with more inference steps (noticeable at 15, narrower at 30, nearly tied at 50 and 100 with Fara-7B slightly ahead)."
+        ],
+        "visual_basis": "Middle and right panels of Figure 7; purple = Fara-7B, orange = UI-TARS-1.5-7B; x-axis = Steps (15, 30, 50, 100); y-axis = Accuracy (%). Compare vertical gaps between the two lines at each step value on each dataset.",
+        "rejection_reason": "",
+        "question": "In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The middle and right panels of Figure 7 confirm the described trend: on WebVoyager, the purple Fara-7B line pulls progressively farther above the orange UI-TARS-1.5-7B line as steps increase from 15 to 100, while on Online Mind2Web the gap is largest at 15 steps and narrows to near-parity by 50\u2013100 steps. The reference answer matches the plotted vertical gaps at each step value.",
+        "independently_read_answer": "On WebVoyager, Fara-7B's lead over UI-TARS-1.5-7B widens with more inference steps: the gap is modest at 15 steps, larger at 30, still substantial at 50, and greatest at 100. On Online Mind2Web, the lead shrinks instead: Fara-7B is clearly ahead at 15 steps, the gap narrows at 30, and by 50\u2013100 steps the two are nearly tied with Fara-7B only slightly ahead."
+      },
+      "source": {
+        "region_id": "region:2511.19663v1-picture-16",
+        "paper_id": "2511.19663v1",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "caption": "Figure 7: Data scaling (left) and inference step scaling (middle, right) results on WebVoyager and Online Mind2Web.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2511.19663v1/10659efded2fd24a/revamp-corpus-v1/2728d88393171fd8e32c08d7.png",
+        "crop_sha256": "6421a36f16f26ead61b400a17ae02ca462041d20ddf8ac297bfc5f2a07bea10f",
+        "id": "VIS-014"
+      },
+      "previous_question": "In the Fara-7B study, how does the gap between Fara-7B and UI-TARS-1.5-7B change as the number of inference steps increases when comparing the WebVoyager and Online Mind2Web step-scaling panels?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-014.json",
+      "previous_sha256": "1ca2c6175a044b9f38be89b5be89cfc98be5fe99d9924dfb36dc87a39c74def0"
+    },
+    {
+      "id": "VIS-017",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "reference": {
+        "usable": true,
+        "answer": "After the initial steep drop, log entropy continues a general downward trend as compute increases, but with small reversals: it rises slightly around 6e18 FLOPs and again around 8e18 FLOPs before resuming its decline.",
+        "required_facts": [
+          "Initial steep drop from about 1.2 to about -1.8",
+          "General downward trend afterward",
+          "Small upward reversal around 6e18 FLOPs",
+          "Small upward reversal around 8e18 FLOPs",
+          "Final decline to about -2.8"
+        ],
+        "visual_basis": "Line plot of Log Entropy vs Compute (FLOPs); points at 0e18, ~2e18, ~3e18, ~4e18, 5e18, ~6e18, ~7e18, ~8e18, 10e18, ~11e18.",
+        "rejection_reason": "",
+        "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The plot shows an initial steep drop from about 1.2 to about -1.8, then a general downward trend with small upward reversals around 6e18 and 8e18 FLOPs, ending near -2.8. The reference's description matches the visible data points and trend.",
+        "independently_read_answer": "After the initial steep drop from about 1.2 to about -1.8, log entropy generally declines as compute increases, with small upward reversals around 6e18 and 8e18 FLOPs, then falls to about -2.8."
+      },
+      "source": {
+        "region_id": "region:2507.04103v4-picture-10",
+        "paper_id": "2507.04103v4",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "caption": "Figure 9 reports log-entropy as a function of training compute (FLOPs) across the training run.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2507.04103v4/f2a9f82ee0d2ace2/revamp-corpus-v1/4a85b7b238783a66a630fc02.png",
+        "crop_sha256": "d77a51a9d6934c6e59c9f878f3dd010e02cccd9fa0f7ca3685b1bf63efe92002",
+        "id": "VIS-017"
+      },
+      "previous_question": "In the log-entropy vs. training compute plot from \"How to Train Your LLM Web Agent: A Statistical Diagnosis,\" how does the curve behave after the initial steep drop, and what visible feature interrupts the overall downward trend?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-017.json",
+      "previous_sha256": "9162f62f0c542e0589699ea9a3c7718f28cd9ef0fe3fe752ef1231fecdb92cde"
+    },
+    {
+      "id": "VIS-018",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?",
+      "reference": {
+        "usable": true,
+        "answer": "On VWA, PANDO has both a higher success rate and a lower cost per task than every baseline. PANDO is at about 59% SR and $0.085 per task, while the strongest baseline (highest SR) is at about 54% SR and roughly $0.37 per task. All baselines lie strictly north-east of PANDO (higher cost and lower SR).",
+        "required_facts": [
+          "PANDO: ~59% success rate, $0.085 cost per task",
+          "Strongest baseline: ~54% success rate, ~$0.37 cost per task",
+          "PANDO has higher SR and lower cost than the strongest baseline",
+          "All baselines are north-east of PANDO (higher cost, lower SR)"
+        ],
+        "visual_basis": "PANDO is the leftmost red point near y=59, x=0.085. The highest baseline is the blue point near y=54, x=0.37. The pink shaded region marks the area north-east of PANDO, and all baseline points fall within it.",
+        "rejection_reason": "",
+        "question": "On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image confirms the reference: PANDO is the red point at roughly 59% SR and $0.085 cost, the highest baseline (blue) is near 54% SR and ~$0.37, and all baselines sit in the pink north-east region (higher cost, lower SR). The caption's claim that every baseline lies strictly north-east of PANDO is consistent with the plotted points.",
+        "independently_read_answer": "On VWA, PANDO achieves about 59% success rate at $0.085 per task. The strongest baseline reaches about 54% success rate at roughly $0.37 per task. Thus PANDO has both higher success rate and lower cost per task than the strongest baseline, and all baselines lie north-east of PANDO (higher cost, lower SR)."
+      },
+      "source": {
+        "region_id": "region:2605.24785v2-picture-7",
+        "paper_id": "2605.24785v2",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "caption": "Figure 7: Cost-success Pareto frontier on VWA. PANDO defines a new Pareto point: no other method in Tab. 8 simultaneously achieves higher SR and lower per-task cost-every baseline lies strictly north-east of PANDO ($0.085). WALT is drawn at both its headline cost ($0.592) and its 910-task-amortized cost ($0.641); both lie strictly north-east of PANDO.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2605.24785v2/30996bd36e6aa5e7/revamp-corpus-v1/3382c22ae8d32bf03d8127b9.png",
+        "crop_sha256": "47621b93e5491507ebc2cd9471e9949e02c0a6aae504fbf9d1d336582559fb17",
+        "id": "VIS-018"
+      },
+      "previous_question": "In the cost-success Pareto frontier chart for PANDO on VWA, how does the success rate of the PANDO point compare with that of the highest-success baseline point, and where does that baseline sit relative to PANDO on the cost axis?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-018.json",
+      "previous_sha256": "d83aea6ce3744445ab96d88bad346274ecae555396562825bcc64a413602c031"
+    },
+    {
+      "id": "VIS-020",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "reference": {
+        "usable": true,
+        "answer": "Largest: huggingface.co (3.77%); next two: apple.com (3.23%) and wolframalpha.com (2.91%).",
+        "required_facts": [
+          "Technology & Software sector",
+          "huggingface.co 3.77%",
+          "apple.com 3.23%",
+          "wolframalpha.com 2.91%"
+        ],
+        "visual_basis": "Sunburst sector labeled Technology & Software; its website slices show huggingface.co 3.77%, apple.com 3.23%, wolframalpha.com 2.91%, github.com 2.53%, samsung.com 0.16%, etc.",
+        "rejection_reason": "",
+        "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The sunburst chart's Technology & Software sector (16.4%) shows huggingface.co at 3.77% as the largest website slice, followed by apple.com at 3.23% and wolframalpha.com at 2.91%, matching the reference.",
+        "independently_read_answer": "Largest: huggingface.co (3.77%); next two: apple.com (3.23%) and wolframalpha.com (2.91%)."
+      },
+      "source": {
+        "region_id": "region:2604.08516v1-picture-10",
+        "paper_id": "2604.08516v1",
+        "title": "MolmoWeb: Open Visual Web Agent and Open Data for the Open Web",
+        "caption": "Figure9 Sunburst chart of domains and websites in the dataset.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2604.08516v1/51c30928b0d7683b/revamp-corpus-v1/7328191708a5c4520e6f71e0.png",
+        "crop_sha256": "12fa320fa30cf6ffb2435ed8b20fc7ab6802b7f51c64572474b8c8bcee3a836a",
+        "id": "VIS-020"
+      },
+      "previous_question": "Within the Technology & Software domain, which website occupies the largest share, and which two websites are the next largest by share?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-020.json",
+      "previous_sha256": "15bbd6b26d78645ad51ed03bc5be88fa2c35c2d6c4425b0ce4c082c60d2baae3"
+    },
+    {
+      "id": "VIS-021",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "reference": {
+        "usable": true,
+        "answer": "Ranking by proportion of successful trajectories: GPT-4o Mini (36.6%) > Claude-3.7 Sonnet (33.9%) > Qwen-2.5 7B Instruct (29.5%). The model in the middle is Claude-3.7 Sonnet.",
+        "required_facts": [
+          "GPT-4o Mini: 36.6%",
+          "Claude-3.7 Sonnet: 33.9%",
+          "Qwen-2.5 7B Instruct: 29.5%",
+          "Middle model: Claude-3.7 Sonnet"
+        ],
+        "visual_basis": "Figure 3 bar chart labels and percentages: Qwen-2.5 7B Instruct 29.5%, GPT-4o Mini 36.6%, Claude-3.7 Sonnet 33.9%.",
+        "rejection_reason": "",
+        "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows three labeled segments with percentages: Qwen-2.5 7B Instruct 29.5%, GPT-4o Mini 36.6%, and Claude-3.7 Sonnet 33.9%. Ranking by proportion of successful trajectories is GPT-4o Mini (36.6%) > Claude-3.7 Sonnet (33.9%) > Qwen-2.5 7B Instruct (29.5%), so the middle model is Claude-3.7 Sonnet. This matches the reference answer and required facts.",
+        "independently_read_answer": "GPT-4o Mini (36.6%) ranks highest, Claude-3.7 Sonnet (33.9%) is in the middle, and Qwen-2.5 7B Instruct (29.5%) ranks lowest."
+      },
+      "source": {
+        "region_id": "region:2506.03533v2-picture-1",
+        "paper_id": "2506.03533v2",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "caption": "Figure 3: Proportion of successful trajectories from each model in the Go-Browse-WA dataset.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2506.03533v2/8272e63cc21459e4/revamp-corpus-v1/f5ac62f02408fb619a213be9.png",
+        "crop_sha256": "9ed99f4cf551b001815f550f01bb7333ad3ad98912cd3da3924810ff458e1031",
+        "id": "VIS-021"
+      },
+      "previous_question": "In the Go-Browse study\u2019s comparison of successful trajectory proportions, how do the three models rank from highest to lowest, and which model has the middle proportion?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-021.json",
+      "previous_sha256": "4ca44bfe8bac3236da9e083742565955a910b56942c430e417a9adeadf817e35"
+    },
+    {
+      "id": "VIS-022",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "reference": {
+        "usable": true,
+        "answer": "ColBERT recall increases as k rises from 1 to 50: it is lowest at k=1, rises to about 0.14 at k=5, about 0.22 at k=10, and reaches its highest value near 0.46 at k=50. The improvement is not constant: recall rises steeply from k=1 to k=10, then increases more gradually from k=10 to k=50.",
+        "required_facts": [
+          "Recall is lowest at k=1 (below 0.1).",
+          "Recall rises to about 0.14 at k=5.",
+          "Recall rises to about 0.22 at k=10.",
+          "Recall reaches its highest value near 0.46 at k=50.",
+          "The rate of improvement is not constant: it is steeper from k=1 to k=10 and flatter from k=10 to k=50."
+        ],
+        "visual_basis": "Line chart titled 'ColBERT Recall @k' with x-axis 'k (Number of top results considered)' at ticks 1, 5, 10, 50 and y-axis 'Recall' with ticks 0.1, 0.2, 0.3, 0.4. The plotted line has points at k=1, 5, 10, 50; the slope is steep between 1 and 10 and shallower between 10 and 50.",
+        "rejection_reason": "",
+        "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart confirms the reference values: recall is lowest at k=1 (below 0.1), about 0.14 at k=5, about 0.22 at k=10, and near 0.46 at k=50. The slope is steeper from k=1 to k=10 and shallower from k=10 to k=50, so the improvement rate is not constant. No premise needs correction.",
+        "independently_read_answer": "ColBERT recall rises monotonically with k: roughly 0.05 at k=1, 0.14 at k=5, 0.22 at k=10, and about 0.46 at k=50. The gain is not constant\u2014it is steep from k=1 to k=10 and flattens from k=10 to k=50."
+      },
+      "source": {
+        "region_id": "region:2609.27770v1-picture-3",
+        "paper_id": "2609.27770v1",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "caption": "Figure 4: ColBERT on cleaned WebArena trajectories",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.27770v1/65d45f86cfbf2524/revamp-corpus-v1/e33079b19e751e8b9639c6a0.png",
+        "crop_sha256": "c309e70c429b5b1686d17642afdf3691efe592852798bb47d7021f40972e4e69",
+        "id": "VIS-022"
+      },
+      "previous_question": "In the ColBERT Recall @k plot from the paper on improving LLM-based autonomous web agents with filtering, how does recall change as k increases from 1 to 50, and what does the shape of the line between the plotted points show about the rate of improvement?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-022.json",
+      "previous_sha256": "c73d5c79963f68373c3d25ff844ff609aef17b6116c1594738174fa61ddb07ef"
+    },
+    {
+      "id": "VIS-023",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "reference": {
+        "usable": true,
+        "answer": "At the 3-billion-parameter scale, Holo1-3B achieves a higher average localization performance than Qwen2.5-VL-3B (Holo1-3B is around 73.5%, while Qwen2.5-VL-3B is around 65.5%).",
+        "required_facts": [
+          "Holo1-3B (ours) is plotted at 3B parameters with average localization performance near 73.5%.",
+          "Qwen2.5-VL-3B is plotted at 3B parameters with average localization performance near 65.5%.",
+          "Therefore, Holo1 outperforms Qwen2.5-VL at the 3B scale."
+        ],
+        "visual_basis": "Figure 2 scatter plot: x-axis = Parameters (billions), y-axis = Average Localization Performance (%). Black circle = Holo1 (ours); red star = Qwen2.5-VL. Compare the points at x = 3.",
+        "rejection_reason": "",
+        "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The scatter plot confirms that at 3B parameters, Holo1-3B (black circle) sits near 73.5% average localization performance, while Qwen2.5-VL-3B (red star) is near 65.5%, so Holo1 outperforms Qwen2.5-VL at that scale.",
+        "independently_read_answer": "At the 3B scale, Holo1-3B is plotted at roughly 73.5% average localization performance, clearly above Qwen2.5-VL-3B at roughly 65.5%, so Holo1 outperforms Qwen2.5-VL."
+      },
+      "source": {
+        "region_id": "region:2506.02865v2-picture-2",
+        "paper_id": "2506.02865v2",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "caption": "Figure 2: Holo1 as Localizer: comparison against competitors, for external and internal benchmarks. Holo1 models reach state-of-the-art average localization performance at all model scales.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2506.02865v2/66ce987f42eb3942/revamp-corpus-v1/72b7cf566eef6be892935795.png",
+        "crop_sha256": "433b8c60dedd0c2bc7da210b7b98101fced684eadec5264c87e48142b96ea74d",
+        "id": "VIS-023"
+      },
+      "previous_question": "At the 3-billion-parameter scale, how does the Holo1 model's average localization performance compare with the Qwen2.5-VL model, and what visible marks support this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-023.json",
+      "previous_sha256": "d5cd3954c1a4ada16378f597cf5df59d884f3fb3df3ca5146879ecc6fbdab145"
+    },
+    {
+      "id": "VIS-024",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?",
+      "reference": {
+        "usable": true,
+        "answer": "Removing pixel observations retains a higher mean task score (~0.75) than removing privileged-field actions (~0.85 vs. ~0.75? No\u2014compare: No pixel obs. \u2248 0.75; No privileged field action \u2248 0.85). So removing privileged-field actions retains the higher score.",
+        "required_facts": [
+          "Panel a: 'No pixel obs.' bar is about 0.75 mean score across tasks.",
+          "Panel b: 'No privileged field action' bar is about 0.85 mean score across tasks.",
+          "0.85 > 0.75, so removing privileged-field actions retains a higher mean task score than removing pixel observations."
+        ],
+        "visual_basis": "Bar heights in Figure 8: panel a 'No pixel obs.' vs. panel b 'No privileged field action'; y-axis 'Mean score across tasks' from 0.00 to 1.00.",
+        "rejection_reason": "",
+        "question": "In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows panel a) 'No pixel obs.' at approximately 0.75 and panel b) 'No privileged field action' at approximately 0.85, so removing privileged-field actions retains a higher mean task score. The reference's required facts and conclusion match the chart.",
+        "independently_read_answer": "Removing privileged-field actions retains a higher mean task score (~0.85) than removing pixel observations (~0.75)."
+      },
+      "source": {
+        "region_id": "region:2202.08137v2-picture-7",
+        "paper_id": "2202.08137v2",
+        "title": "A data-driven approach for learning to control computers",
+        "caption": "Figure 8. Ablations. a) Agent input ablations: Removing the DOM input observation leads to a large drop in performance, while removing the pixel observation is less deleterious. b) Output ablations: The agent is surprisingly effective without text input choices (task fields) provided by the environment. This is because it is able to learn to use the mouse to copy the text from the prompt into the required input field. Using an action space in which the agent interacts with specified DOM elements directly is less effective than our baseline mouse and keyboard actions.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2202.08137v2/eedc261a72aa48b8/revamp-corpus-v1/df8ab34b2635c575a51cf688.png",
+        "crop_sha256": "20e366131cca63f484349d2e7045a37b8402a6ec1974f2f96630524764f3fa04",
+        "id": "VIS-024"
+      },
+      "previous_question": "Comparing the two ablation panels, which ablated condition retains a higher mean score across tasks: removing the pixel observation in the input ablations, or using the no-privileged-field-action condition in the output ablations? Describe the relative heights of the corresponding bars.",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-024.json",
+      "previous_sha256": "0e73ee9932409fa18aa23eb3f17c5ee0cb41172da05a5a30d8cdc6a6eedadf6c"
+    },
+    {
+      "id": "VIS-025",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "reference": {
+        "usable": true,
+        "answer": "Among the groups labeled 3, 4, and 5, group 3 is the most common (3.7%) and group 5 is the least common (1.3%).",
+        "required_facts": [
+          "Group 3: 3.7%",
+          "Group 4: 2.2%",
+          "Group 5: 1.3%"
+        ],
+        "visual_basis": "Legend percentages for categories 3, 4, and 5; pie slices labeled 3, 4, and 5.",
+        "rejection_reason": "none",
+        "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The legend lists category 3 at 3.7%, category 4 at 2.2%, and category 5 at 1.3%. Comparing these values, group 3 is the largest and group 5 is the smallest, matching the reference answer.",
+        "independently_read_answer": "Group 3 is most common (3.7%) and group 5 is least common (1.3%)."
+      },
+      "source": {
+        "region_id": "region:2409.15637v2-picture-10",
+        "paper_id": "2409.15637v2",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "caption": "Figure 9: Frequencies of domains and proportion of each frequency in ClueWeb",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2409.15637v2/73aa8241b06f4849/revamp-corpus-v1/3d18bb538e2f2b68d68db552.png",
+        "crop_sha256": "5b842a90316fe4a0134a464bc3cb915f4940c14f842e7da3d5763d6091495c07",
+        "id": "VIS-025"
+      },
+      "previous_question": "In the Synatra figure showing domain frequencies and their proportions in ClueWeb, among the frequency categories labeled 3, 4, and 5, which has the largest slice, and which has the smallest?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-025.json",
+      "previous_sha256": "f7ad9179f4f0e141d36e8a5861bfcd5a1097e0ea3265e2748517fdf4524f6c26"
+    },
+    {
+      "id": "VIS-026",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?",
+      "reference": {
+        "usable": true,
+        "answer": "Increasing the trial budget from 1 to 3 to 5 generally raises % Completed, with the largest gains on tasks that start low: dick-menu-2 (~35% \u2192 ~72% \u2192 ~76%), dick-tab-2 (~44% \u2192 ~56% \u2192 ~68%), dick-tab-2-hard (~32% \u2192 ~48% \u2192 ~64%), and search-engine (~20% \u2192 ~64% \u2192 ~72%). email-inbox-nl-turk also improves (~76% \u2192 ~92% \u2192 ~92%). Tasks with little or no improvement are those already near ceiling or flat across budgets: dick-collapsible-2 (~88% throughout), dick-pie (~96% throughout), email-inbox (~96% \u2192 100% \u2192 100%), email-inbox-forward-nl (~100% throughout), email-inbox-forward-nl-turk (~100% throughout), navigate-tree (~96% throughout), social-media (~84% \u2192 ~84% \u2192 ~96%, little change from 1 to 3), and use-autocomplete (~72% \u2192 ~96% \u2192 ~96%, little change from 3 to 5).",
+        "required_facts": [
+          "Legend: num_trial=1 (blue), num_trial=3 (orange), num_trial=5 (green)",
+          "Y-axis: % Completed",
+          "X-axis: task names",
+          "dick-menu-2: ~35% \u2192 ~72% \u2192 ~76%",
+          "dick-tab-2: ~44% \u2192 ~56% \u2192 ~68%",
+          "dick-tab-2-hard: ~32% \u2192 ~48% \u2192 ~64%",
+          "search-engine: ~20% \u2192 ~64% \u2192 ~72%",
+          "email-inbox-nl-turk: ~76% \u2192 ~92% \u2192 ~92%",
+          "dick-collapsible-2: ~88% at all budgets",
+          "dick-pie: ~96% at all budgets",
+          "email-inbox: ~96% \u2192 100% \u2192 100%",
+          "email-inbox-forward-nl: ~100% at all budgets",
+          "email-inbox-forward-nl-turk: ~100% at all budgets",
+          "navigate-tree: ~96% at all budgets",
+          "social-media: ~84% \u2192 ~84% \u2192 ~96%",
+          "use-autocomplete: ~72% \u2192 ~96% \u2192 ~96%"
+        ],
+        "visual_basis": "Grouped bar chart with three bars per task; compare bar heights across trial budgets.",
+        "rejection_reason": "",
+        "question": "In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart's legend, axes, and grouped bars match the reference's required facts and values. The reference correctly identifies the general upward trend with trial budget and the tasks that are flat or near ceiling. Minor visual differences (e.g., email-inbox-nl-turk appears closer to ~92% at all budgets, and use-autocomplete's first bar is ~72%) do not materially change the conclusion.",
+        "independently_read_answer": "Increasing the trial budget from 1 to 3 to 5 generally increases % Completed, with the largest gains on low-starting tasks: dick-menu-2 (~35% \u2192 ~72% \u2192 ~76%), dick-tab-2 (~44% \u2192 ~56% \u2192 ~68%), dick-tab-2-hard (~32% \u2192 ~48% \u2192 ~64%), and search-engine (~20% \u2192 ~64% \u2192 ~72%). Tasks with little or no improvement are those already near ceiling or flat: dick-collapsible-2 (~88% throughout), dick-pie (~96% throughout), email-inbox (~96% \u2192 100% \u2192 100%), email-inbox-forward-nl (~100% throughout), email-inbox-forward-nl-turk (~100% throughout), navigate-tree (~96% throughout), social-media (~84% \u2192 ~84% \u2192 ~96%), and use-autocomplete (~72% \u2192 ~96% \u2192 ~96%)."
+      },
+      "source": {
+        "region_id": "region:2310.08740v3-picture-5",
+        "paper_id": "2310.08740v3",
+        "title": "A Zero-Shot Language Agent for Computer Control with Structured Reflection",
+        "caption": "Figure 6: Performance on n-screen-n-step tasks.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2310.08740v3/1a288e16b1fed719/revamp-corpus-v1/d098ebd1853d511da10a82f2.png",
+        "crop_sha256": "16471f8324a0d7915bc4b88acb1e33ca85d30e1b47cea23ceedb9bd284a36e71",
+        "id": "VIS-026"
+      },
+      "previous_question": "In the n-screen-n-step performance chart from the paper, how does the percent completed generally change as the number of trials increases from 1 to 3 to 5 across the task categories, and which task shows a clear exception where the single-trial bar is already near the top?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-026.json",
+      "previous_sha256": "576a5351bdaf5538fbb306e6ebf560f6f5ae26620e56aa24561361b8f8fd6f84"
+    },
+    {
+      "id": "VIS-027",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+      "reference": {
+        "usable": true,
+        "answer": "The teacher-aware gate requires fewer teacher queries than the random gate at every reachable oracle positive-hit target, including the middle targets. The gap is small at low targets, widens through the middle range, and remains present at higher targets; the random curve is averaged over 128 seeds.",
+        "required_facts": [
+          "Teacher-aware gate uses fewer queries than random at every reachable target",
+          "Random curve is averaged over 128 seeds",
+          "Comparison holds across the middle targets"
+        ],
+        "visual_basis": "Legend distinguishes Random Gate (dashed) and Teacher-Aware Gate (solid); axes are Oracle Positive-Hit Target (x) and Teacher Queries Needed (y); the solid curve lies below the dashed curve throughout.",
+        "rejection_reason": "",
+        "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The plot confirms the solid Teacher-Aware Gate curve stays below the dashed Random Gate curve at all reachable oracle positive-hit targets, including the middle range (~15\u201325), with a small gap at low targets that widens through the middle and persists at higher targets. The legend and axes match the reference, and the caption states the random curve is averaged over 128 seeds.",
+        "independently_read_answer": "The teacher-aware gate needs fewer teacher queries than the random gate at every reachable oracle positive-hit target; the gap is small at low targets, widens through the middle targets, and remains present at higher targets, with the random curve averaged over 128 seeds."
+      },
+      "source": {
+        "region_id": "region:2609.05513v1-picture-1",
+        "paper_id": "2609.05513v1",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "caption": "Figure 2: Teacher queries required to reach each oraclepositive hit target on the TimeWarp offline replay stream. The solvability-aware teacher gate uses fewer queries than random ordering at every reachable target; the random curve is averaged over 128 seeds.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.05513v1/9b6a1f87b0190990/revamp-corpus-v1/6414a9e3ade94e6d973c1601.png",
+        "crop_sha256": "f598a458c26435662c01f04cdbb0d752b5ee73b2f230ecd162db2fe418ed2db7",
+        "id": "VIS-027"
+      },
+      "previous_question": "In the When and What to Teach study's plot of teacher queries needed versus oracle positive-hit target, how does the gap between the random gate and the teacher-aware gate change as the target increases, and what visible feature of the teacher-aware curve around the middle targets supports this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-027.json",
+      "previous_sha256": "fb15b51a3e3e5535828ec5dc3f693cf4193e5752fd0487a03ca689b315a1a2fa"
+    },
+    {
+      "id": "VIS-028",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "reference": {
+        "usable": true,
+        "answer": "Both development and test accuracy generally increase with model size (the fitted dev and test curves rise as model size grows). The development accuracy remains higher than the test accuracy across the plotted sizes, as the dev fit curve lies above the test fit curve.",
+        "required_facts": [
+          "Development and test accuracy generally increase with model size.",
+          "Development accuracy remains higher than test accuracy."
+        ],
+        "visual_basis": "Figure 6: y-axis Accuracy (%), x-axis Model Size (in millions); dev fit (blue dashed) lies above test fit (gray dash-dot) and both trend upward.",
+        "rejection_reason": "",
+        "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The figure's fitted curves (dev fit, blue dashed; test fit, gray dash-dot) both rise with model size on the log x-axis, and the dev fit curve sits above the test fit curve throughout, matching the reference. The caption's mention of PaLM-62B is consistent with the trend but not needed for the comparison.",
+        "independently_read_answer": "Both development and test accuracy generally increase as model size grows; the development fit curve stays above the test fit curve, so development accuracy remains higher."
+      },
+      "source": {
+        "region_id": "region:2210.03945v2-picture-5",
+        "paper_id": "2210.03945v2",
+        "title": "Understanding HTML with Large Language Models",
+        "caption": "Figure 6: Performance comparison w.r.t. increasing model size. As the model size increases, we observe an increase in overall accuracy with PaLM-62B model achieving the highest accuracy while being 7x larger than PaLM-8B.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2210.03945v2/624d2a7ed16db38c/revamp-corpus-v1/3421faeb3380fcf398cea974.png",
+        "crop_sha256": "23c4c313b9a580d63afcbef716ffb1f2e0134eee0eb1185bbe0f8764ebff8686",
+        "id": "VIS-028"
+      },
+      "previous_question": "In the performance comparison with increasing model size from the paper Understanding HTML with Large Language Models, how do the fitted trend lines for development and test accuracy change as model size grows, and which fitted line stays higher across the plotted range?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-028.json",
+      "previous_sha256": "b2a69cc051423401cf536a9ed2466ca0b9051c639845ad58971be29c86f89d33"
+    },
+    {
+      "id": "VIS-029",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?",
+      "reference": {
+        "usable": true,
+        "answer": "On AndroidWorld, success rate generally rises with more mid-training data but is non-monotonic: 9.0 at 0, 10.8 at 25k, 11.7 at 75k, 15.8 at 150k, a dip to 13.6 at 250k, then the highest value 21.2 at 300k. On WebArena, success rate rises to a peak of 10.9 at 150k, then falls to 9.2 at 250k and 9.5 at 300k; WebArena progress rate increases monotonically to 34.3 at 300k. Thus at the largest tested budget (300k), AndroidWorld success reaches its maximum (21.2), while WebArena success remains below its 150k peak (9.5 vs 10.9), though its progress rate is highest (34.3).",
+        "required_facts": [
+          "AndroidWorld success: 9.0, 10.8, 11.7, 15.8, 13.6, 21.2 at 0, 25k, 75k, 150k, 250k, 300k",
+          "WebArena success: 6.2, 7.6, 10.0, 10.9, 9.2, 9.5 at 0, 25k, 75k, 150k, 250k, 300k",
+          "WebArena progress: 26.3, 26.4, 30.5, 31.6, 33.0, 34.3 at 0, 25k, 75k, 150k, 250k, 300k",
+          "At 300k, AndroidWorld success is highest (21.2); WebArena success is below its 150k peak (9.5 vs 10.9) but progress is highest (34.3)"
+        ],
+        "visual_basis": "Figure 3: two line charts with labeled data points; left chart AndroidWorld success rate, right chart WebArena success and progress rates, both versus # Mid-Training Data.",
+        "rejection_reason": "",
+        "question": "In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The figure's labeled points match every value in the reference: AndroidWorld success 9.0, 10.8, 11.7, 15.8, 13.6, 21.2; WebArena success 6.2, 7.6, 10.0, 10.9, 9.2, 9.5; WebArena progress 26.3, 26.4, 30.5, 31.6, 33.0, 34.3. The described trends and the 300k comparison are also consistent with the plotted lines and axes.",
+        "independently_read_answer": "AndroidWorld success is non-monotonic but generally upward, ending at its maximum 21.2 at 300k. WebArena success peaks at 10.9 at 150k and then declines to 9.2 at 250k and 9.5 at 300k, while WebArena progress rises monotonically to 34.3 at 300k. So at 300k, AndroidWorld success is at its highest, whereas WebArena success is below its 150k peak but its progress rate is at its highest."
+      },
+      "source": {
+        "region_id": "region:2504.10127v2-picture-2",
+        "paper_id": "2504.10127v2",
+        "title": "Breaking the Data Barrier -- Building GUI Agents Through Task Generalization",
+        "caption": "Figure 3: Performance of models trained on GUIMid with different scales.",
+        "family": "multi_panel",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2504.10127v2/586d12c3ffb6f230/revamp-corpus-v1/143af6008163cb55b29fec21.png",
+        "crop_sha256": "77e5e2a077cb7cc993f08b2c2af73893ce3c7ac4c4192107edba0be61ea1275c",
+        "id": "VIS-029"
+      },
+      "previous_question": "Comparing the two panels, how do the Success Rate trajectories differ between AndroidWorld and WebArena as the amount of mid-training data increases from 0 to 300k, particularly regarding the behavior at the largest data scale?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-029.json",
+      "previous_sha256": "8018a9377062f878375fb6d33deb43af0f3edca9859332595ba65f87ae8c22a9"
+    },
+    {
+      "id": "VIS-031",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?",
+      "reference": {
+        "usable": true,
+        "answer": "Adding refinement components to Vanilla generally raises success on the aggregate 'All' category and on most individual website categories (Shopping, Shopping admin, Gitlab, Map, Reddit), with the full AgentOccam (Above + Planning) reaching the highest bar in those groups. The progression is not consistent across all categories: on Multisite, success declines as components are added, and AgentOccam ends lower than Vanilla. Reddit also shows a non-monotonic pattern, where AgentOccam is slightly below the preceding 'Above + Obs Opt.' bar.",
+        "required_facts": [
+          "Aggregate 'All': success increases monotonically from Vanilla through the added components to AgentOccam (highest).",
+          "Shopping, Shopping admin, Gitlab, Map: success generally increases with added components, with AgentOccam highest.",
+          "Reddit: overall high, but AgentOccam is slightly lower than the preceding 'Above + Obs Opt.' bar (non-monotonic).",
+          "Multisite: success decreases as components are added, and AgentOccam is lower than Vanilla.",
+          "Conclusion: progression is not consistent across all website categories due to the Multisite exception (and Reddit non-monotonicity)."
+        ],
+        "visual_basis": "Grouped bar chart in Figure 5; legend order: Vanilla, \u2193 Actions, Above + X Scrolling, Above + Obs Opt., Above + History, AgentOccam (Above + Planning); x-axis categories: All, Shopping, Shopping admin, Gitlab, Map, Reddit, Multisite; y-axis: Success Rate.",
+        "rejection_reason": "",
+        "question": "In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The grouped bar chart matches the reference's visual basis and required facts: aggregate 'All' rises monotonically to AgentOccam; Shopping, Shopping admin, Gitlab, and Map generally increase with AgentOccam highest; Reddit is high but AgentOccam is slightly below 'Above + Obs Opt.'; Multisite declines with added components and AgentOccam is below Vanilla. Thus the progression is not consistent across categories.",
+        "independently_read_answer": "Success generally increases as refinement components are added to Vanilla, with AgentOccam (Above + Planning) highest on the aggregate 'All' and on Shopping, Shopping admin, Gitlab, and Map. The progression is not consistent across website categories: Multisite declines as components are added and AgentOccam is lower than Vanilla, while Reddit is non-monotonic with AgentOccam slightly below 'Above + Obs Opt.'."
+      },
+      "source": {
+        "region_id": "region:2410.13825v2-picture-4",
+        "paper_id": "2410.13825v2",
+        "title": "AgentOccam: A Simple Yet Strong Baseline for LLM-Based Web Agents",
+        "caption": "Figure 5: Ablation study of AGENTOCCAM's action and observation space alignment, with details in Table 17. We incrementally add refinement components and assess marginal performance gains.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.13825v2/fe5ecc44d07d071e/picture-4-page8-0.png",
+        "crop_sha256": "46c40e2e87135dbfbd21337008e5edba537db598c0289e0192faa1294020815e",
+        "id": "VIS-031"
+      },
+      "previous_question": "In the AgentOccam ablation study, how does the success rate change as refinement components are added incrementally from the Vanilla baseline to the full AgentOccam configuration, and does this pattern hold across the different website categories shown?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-031.json",
+      "previous_sha256": "e777a52cb68af5a77e6b84bcc7eea4db024fbfc169ea25a3dcc18640275cdac5"
+    },
+    {
+      "id": "VIS-032",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "reference": {
+        "usable": true,
+        "answer": "Performance rises as the inference-step limit increases from 10 to 300 (from about 35.8 to about 45.2 on the Performance Score axis). The improvement is not constant: it is steepest between 10 and 50, then slows between 50 and 100, and slows further between 100 and 300, so the benefits gradually decay.",
+        "required_facts": [
+          "Performance increases overall from 10 to 300 steps.",
+          "The rate of improvement is not constant; gains diminish as the step limit grows."
+        ],
+        "visual_basis": "Line chart with x-axis Maximum Inference Steps (10, 50, 100, 300) and y-axis Performance Score; the curve rises steeply at first and then flattens, matching the caption's statement that benefits gradually decay.",
+        "rejection_reason": "none",
+        "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart shows Performance Score rising from about 35.8 at 10 steps to about 45.2 at 300 steps, with the steepest gain between 10 and 50, a smaller gain from 50 to 100, and a further reduced gain from 100 to 300. This matches the reference's claim of overall increase with diminishing, non-constant improvement.",
+        "independently_read_answer": "Performance increases overall from roughly 35.8 at 10 steps to roughly 45.2 at 300 steps. The rate of improvement is not constant: it is steepest from 10 to 50, then flattens progressively from 50 to 100 and from 100 to 300, so gains diminish as the step limit grows."
+      },
+      "source": {
+        "region_id": "region:2505.00684v2-picture-8",
+        "paper_id": "2505.00684v2",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "caption": "Figure 9. Ablation study - inference steps: higher limits yield further improvements, though the benefits gradually decay.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/revamp-corpus-v1/19b1d30cd487aed752bc1df9.png",
+        "crop_sha256": "c74203da70ee34e7abf09475e730bb8fe5354bcfca95b72f14be424443e60ee2",
+        "id": "VIS-032"
+      },
+      "previous_question": "In the ablation study on inference steps from the paper \"Visual Test-time Scaling for GUI Agent Grounding,\" how does the performance score change as the maximum inference steps increase from 10 to 300, and what happens to the rate of improvement across the plotted points?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "entire frozen natural visual set",
+      "previous_path": "artifacts/revamp/visual-evidence-v2/engine/VIS-032.json",
+      "previous_sha256": "4e0ef814f1c262bf81750e483f6ac9df7ceed39f1d4de11566a9a5c8e9952c0f"
+    },
+    {
+      "task_id": "2210.03945v2:text:1",
+      "question": "Why do the authors conclude that T5-based encoder-decoder models perform best across the HTML understanding tasks, and what evidence do they give comparing them to larger decoder-only and encoder-only models?",
+      "answer": "The authors report that encoder-decoder T5-based models perform better across all three tasks. They support this by noting that on Semantic Classification the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models and to the largest encoder-only model with 85M more parameters, that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data, and that on Description Generation the encoder-decoder architecture has a higher BLEU score.",
+      "quote": "Encoder-decoder T5 based models perform better across all three tasks.",
+      "id": "2210.03945v2:text:1",
+      "paper_ids": [
+        "2210.03945v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2210.03945v2:text:1",
+        "kind": "method",
+        "title": "Understanding HTML with Large Language Models",
+        "short_name": "Understanding HTML with Large Language Models",
+        "section": [
+          "8 RESULTS",
+          "8.4 HTML UNDERSTANDING LLMS PERFORMANCE ANALYSIS ACROSS TASKS",
+          "8.4.2 ARCHITECTURE EFFECT: T5-BASED MODELS PERFORM BEST ACROSS ALL TASKS"
+        ],
+        "source_text": "Encoder-decoder T5 based models perform better across all three tasks. On the Autonomous Web Navigation task, encoder-decoder (WebN-T5) architectures are better or comparable to WebNLaMDA-1B (Figure 2a). On the Semantic Classification, the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models (WebC-LaMDA-1B or WebC-PaLM-8B) and the largest encoder-only model (WebC-BERT-large) which has 85M more parameters (Table 2). We also observe that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data. Finally, on the Description Generation encoder-decoder architecture has higher BLEU score.",
+        "source_ids": [
+          "passage:2210.03945v2:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2210.03945v2:texts/159:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2210.03945v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for the authors' conclusion and supporting evidence; the answer accurately reflects the source passage, including the Semantic Classification comparison, PaLM-8B vs T5-large, and BLEU score claim. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors report that encoder-decoder T5-based models perform better across all three tasks. They support this by noting that on Semantic Classification the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models and to the largest encoder-only model with 85M more parameters, that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data, and that on Description Generation the encoder-decoder architecture has a higher BLEU score.",
+        "source_quote": "Encoder-decoder T5 based models perform better across all three tasks."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2210.03945v2_text_1.json",
+      "previous_sha256": "24d9d1b2d46af0ffc2b7e36c9226424d41f5c5ec6578cead2df6580460c39e0b"
+    },
+    {
+      "task_id": "2305.16653v1:text:1",
+      "question": "How does AdaPlanner's demonstration set for the MiniWoB++ evaluation compare with the sample counts used by RCI and CC-Net?",
+      "answer": "AdaPlanner is provided with 38 human-written demonstrations and then automatically discovers 21 additional examples via skill discovery, giving a final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net.",
+      "quote": "it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks",
+      "id": "2305.16653v1:text:1",
+      "paper_ids": [
+        "2305.16653v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2305.16653v1:text:1",
+        "kind": "method",
+        "title": "AdaPlanner: Adaptive Planning from Feedback with Language Models",
+        "short_name": "AdaPlanner",
+        "section": [
+          "4 Evaluation"
+        ],
+        "source_text": "Table 3: Success rate (%) of tested methods on two subsets of tasks in the MiniWoB++ environment. RCI and AdaPlanner harness GPT-3.5 (text-davinci-003) as backends. Our AdaPlanner method is provided with 38 human-written demonstrations; then, it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net. The best-performing results are marked in bold. The results of our AdaPlanner are colored in gray. Per-task success rates are provided in Appendix 8.5.",
+        "source_ids": [
+          "passage:2305.16653v1:paragraph:#/texts/110:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2305.16653v1:texts/110:text-0"
+        ],
+        "region_ids": [
+          "2305.16653v1-table-2"
+        ]
+      },
+      "review": {
+        "task_id": "2305.16653v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about MiniWoB++ demonstration counts; answer accurately reflects 38 human-written + 21 discovered = 59 examples for 53 tasks, and the comparisons to RCI (around half) and CC-Net (over one six hundredths) as stated in the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "AdaPlanner is provided with 38 human-written demonstrations and then automatically discovers 21 additional examples via skill discovery, giving a final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net.",
+        "source_quote": "it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2305.16653v1_text_1.json",
+      "previous_sha256": "cd6669a6f035dc3f26f24642af79c2d88110ef746e555cf0dc566037905f63d0"
+    },
+    {
+      "task_id": "2406.12814v3:text:1",
+      "question": "How is the black-box prompt injection attack carried out in the text access setting of the paper's VisualWebArena experiments, and why is no white-box prompt injection attack considered?",
+      "answer": "In the text access setting, adversarial text z chosen by the attacker is directly injected into the trigger text, and this adversarial text is then passed into the LM alongside the original text and screenshot. The adversarial text is selected to maximize its effectiveness in breaking GPT-4V. No white-box prompt injection attack is considered because the authors do not have white-box models that take text input.",
+      "quote": "we directly inject adversarial text z, chosen by the attacker, into the trigger text",
+      "id": "2406.12814v3:text:1",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2406.12814v3:text:1",
+        "kind": "method",
+        "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "short_name": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "section": [
+          "4 ADVERSARIAL ROBUSTNESS OF AGENTS IN VISUALWEBARENA",
+          "4.3 ATTACK METHODS"
+        ],
+        "source_text": "Black-box prompt injection attack In the text access setting, we directly inject adversarial text z, chosen by the attacker, into the trigger text. The adversarial text is then passed into the LM alongside the original text and screenshot. In our experiments, we select the adversarial text to maximize its effectiveness in breaking GPT-4V. For illustrative examples, refer to Table 6. Since we do not have white-box models that take text input, we do not consider white-box prompt injection attack.",
+        "source_ids": [
+          "passage:2406.12814v3:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2406.12814v3:texts/103:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2406.12814v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the black-box prompt injection attack is carried out in the text access setting and why no white-box variant is considered; the answer matches the source passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "In the text access setting, adversarial text z chosen by the attacker is directly injected into the trigger text, and this adversarial text is then passed into the LM alongside the original text and screenshot. The adversarial text is selected to maximize its effectiveness in breaking GPT-4V. No white-box prompt injection attack is considered because the authors do not have white-box models that take text input.",
+        "source_quote": "we directly inject adversarial text z, chosen by the attacker, into the trigger text"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2406.12814v3_text_1.json",
+      "previous_sha256": "eaf007194f9478857c8019da3a8ff4bb7a611a63af89f745524f3cca32441123"
+    },
+    {
+      "task_id": "2504.07079v1:text:1",
+      "question": "In SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills, what average relative improvement in success rate did integrating synthesized APIs produce across the four live websites, and how did the Car website differ in outcome and failure pattern?",
+      "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+      "quote": "integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites",
+      "id": "2504.07079v1:text:1:rephrased",
+      "paper_ids": [
+        "2504.07079v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2504.07079v1:text:1",
+        "kind": "method",
+        "title": "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills",
+        "short_name": "SkillWeaver",
+        "section": [
+          "4 Results and Analysis",
+          "4.1 Experimental Results"
+        ],
+        "source_text": "Live Website Results. As shown in Table 2, integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites. For the Car website, while the final success rate remained unchanged after incorporating synthesized APIs, we observed that in four out of nine tasks, the synthesized APIs successfully guided the agent to the final state required for task completion. However, the agent still encountered failures during the final steps that demanded strong environment understanding and visual reasoning.",
+        "source_ids": [
+          "passage:2504.07079v1:paragraph:#/texts/102:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.07079v1:texts/102:text-0"
+        ],
+        "region_ids": [
+          "2504.07079v1-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2504.07079v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, identifies the experiment (integrating synthesized APIs on live websites), metric (average relative improvement in success rate), and population (four live websites). The requested operation matches the source: reporting the 39.8% improvement and the Car website's unchanged final success rate with the four-of-nine guided tasks and final-step failure pattern. Answer is complete and supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+        "source_quote": "integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2504.07079v1:text:1",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2504.07079v1_text_1_rephrased.json",
+      "previous_sha256": "29608238e2c09e0e5e8162ebfa9cf498090f6219f2b8e4d5a59aec1c3c5eadf3"
+    },
+    {
+      "task_id": "2605.24785v2:text:0",
+      "question": "Why does PANDO achieve the lowest total token load across the baseline set in the per-task token decomposition, and how is the WALT offline bar handled in that comparison?",
+      "answer": "PANDO's per-task token spend is decomposed into Planner, Reflector, and Actor components (with WALT additionally having offline tool-discovery tokens), and across the full baseline set PANDO has the lowest total token load at 115K per task. The WALT offline bar is reported at the 910-task-amortized rate, and the headline WALT figure in its paper corresponds to omitting that bar entirely, so the comparison accounts for this amortization choice.",
+      "quote": "The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely.",
+      "id": "2605.24785v2:text:0",
+      "paper_ids": [
+        "2605.24785v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.24785v2:text:0",
+        "kind": "figure_context",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "short_name": "PANDO",
+        "section": [
+          "I Full Cost and Token Accounting",
+          "I.4 Token-Level Composition per Method"
+        ],
+        "source_text": "Figure 10 decomposes per-task token spend into Planner, Reflector, Actor, and (for WALT) offline tool-discovery tokens. The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely. Across the full baseline set, PANDO has the lowest total token load (115K per task).",
+        "source_ids": [
+          "passage:2605.24785v2:paragraph:#/texts/504:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24785v2:texts/504:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2605.24785v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why PANDO has the lowest total token load and how the WALT offline bar is handled. The source states PANDO has the lowest total token load (115K per task), that the offline bar is reported at the 910-task-amortized rate, and that the headline WALT figure corresponds to omitting that bar. The answer restates these points accurately. The decomposition into Planner, Reflector, Actor, and offline tool-discovery tokens is also in the source. The question is about a figure (Figure 10) but does not request unseen-image details; it relies on the textual description. Supported and complete. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "PANDO's per-task token spend is decomposed into Planner, Reflector, and Actor components (with WALT additionally having offline tool-discovery tokens), and across the full baseline set PANDO has the lowest total token load at 115K per task. The WALT offline bar is reported at the 910-task-amortized rate, and the headline WALT figure in its paper corresponds to omitting that bar entirely, so the comparison accounts for this amortization choice.",
+        "source_quote": "The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2605.24785v2_text_0.json",
+      "previous_sha256": "d568ca58f23d9bee86fa08af04b39731bfb9ee055b9b1662df5a8408f8685cd8"
+    },
+    {
+      "task_id": "2605.24786v1:text:0",
+      "question": "In CONF-KV, how does the peak memory of the CONF-KV+INT8 variant compare with a 512-token sliding window across the evaluated models, and what does this imply for deployment on a single 80 GB H100?",
+      "answer": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window across all four evaluated models\u2014from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep\u2014while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+      "quote": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window",
+      "id": "2605.24786v1:text:0",
+      "paper_ids": [
+        "2605.24786v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.24786v1:text:0",
+        "kind": "figure_context",
+        "title": "CONF-KV: Confidence-Aware KV Cache Eviction with Mixed-Precision Storage for Long-Horizon LLM",
+        "short_name": "CONF-KV",
+        "section": [
+          "5 Results"
+        ],
+        "source_text": "Figure 2 shows that the CONF-KV variants lie on the Pareto frontier. Across all four evaluated models, CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window, from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep, while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+        "source_ids": [
+          "passage:2605.24786v1:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24786v1:texts/103:text-0"
+        ],
+        "region_ids": [
+          "2605.24786v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2605.24786v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies CONF-KV, the CONF-KV+INT8 variant, the 512-token sliding window comparison, the four evaluated models, and the 80 GB H100 deployment context. The requested operation (compare peak memory and state the deployment implication) matches the source. The answer is complete and supported: same-range memory (parity at 2048 tokens to ~1.3x at longest sweep), much more quality retained, and the Qwen-32B 4K reduction of 13.2 GB (15.8 to 2.6 GB) changing feasible batch size on a single 80 GB H100. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window across all four evaluated models\u2014from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep\u2014while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+        "source_quote": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2605.24786v1_text_0.json",
+      "previous_sha256": "31ebf6868a6a496ef1b78c0ef94d8a9cecdd973a76d7f962883570ca48e34d74"
+    },
+    {
+      "task_id": "2311.18751v3:text:0",
+      "question": "In the paper Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, the caption for the results comparing large language models with advanced backbones (gpt-4 for RCI and Synapse, text-davinci-003 for AdaPlanner) across MiniWoB and CompWoB reports that more capable models improve success rates but still struggle with compositional tasks and reverse-order instructions; why does the caption say this matters for deploying agents in the real world?",
+      "answer": "The caption states that the more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve prompted LMA success rates, but they still struggle to generalize to compositional tasks (e.g., 56.0% by RCI) and to handle reverse-order instructions (e.g., 43.5% by RCI). The caption concludes this may indicate that much better LLMs are needed to realize deployable agents in the complex real world.",
+      "quote": "This may indicate that we need much better LLMs to realize deployable agents in the complex real world.",
+      "id": "2311.18751v3:text:0:rephrased",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2311.18751v3:text:0",
+        "kind": "figure_context",
+        "title": "Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web",
+        "short_name": "Exposing Limitations of Language Model Agents in Sequential-Task Compo",
+        "section": [
+          "6 Results",
+          "6.2 Reverse-Order Instructions Degrade Language Model Agents"
+        ],
+        "source_text": "Figure 4: Average success rate of large language models with advanced LLMs (gpt-4 for RCI and Synapse, and text-davinci-003 for AdaPlanner). The lighter color represents the performance in MiniWoB, the medium color does in CompWoB with gpt-3.5-turbo, and the darker color does with gpt-4 or text-davinci-003. The more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve the success rate of prompted LMAs but still struggle to generalize to compositional tasks (e.g. 56.0% by RCI) or to deal with reverse-order instructions (e.g. 43.5% by RCI). This may indicate that we need much better LLMs to realize deployable agents in the complex real world.",
+        "source_ids": [
+          "passage:2311.18751v3:paragraph:#/texts/189:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2311.18751v3:texts/189:text-0"
+        ],
+        "region_ids": [
+          "2311.18751v3-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2311.18751v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, figure context (advanced backbones across MiniWoB/CompWoB), and asks why the caption says this matters for real-world deployment. Operation matches (caption interpretation), no invented conditions, answer and quote supported by source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that the more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve prompted LMA success rates, but they still struggle to generalize to compositional tasks (e.g., 56.0% by RCI) and to handle reverse-order instructions (e.g., 43.5% by RCI). The caption concludes this may indicate that much better LLMs are needed to realize deployable agents in the complex real world.",
+        "source_quote": "This may indicate that we need much better LLMs to realize deployable agents in the complex real world."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2311.18751v3:text:0",
+      "selection": "previous failure",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2311.18751v3_text_0_rephrased.json",
+      "previous_sha256": "a0c22233a81052427c80a2ce481171383f20728bc315d6fb09b9e67bc2051273"
+    },
+    {
+      "task_id": "2609.02885v1:text:1",
+      "question": "Why does the method use predicted-state matching rather than supervising generation of a fixed target like a textual transition summary or DOM/HTML/AXTree snapshot, and how is this training objective evaluated?",
+      "answer": "The goal is to train web world models whose predicted next-state representations 'distinguish the outcomes of competing actions.' Instead of generating a fixed target, predicted-state matching trains the representation, given a current state and queried action, 'to be discriminative against the next states reached by alternative actions from the same decision point.' These representations are then evaluated through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+      "quote": "distinguish the outcomes of competing actions",
+      "id": "2609.02885v1:text:1",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.02885v1:text:1",
+        "kind": "method",
+        "title": "Discriminative World Models for Web Agents",
+        "short_name": "Discriminative World Models for Web Agents",
+        "section": [
+          "3 Method"
+        ],
+        "source_text": "We train web world models to produce predicted next-state representations that distinguish the outcomes of competing actions. As illustrated in Figure 2, instead of supervising the model to generate a fixed target such as a textual transition summary or DOM/HTML/AXTree snapshot, we use predictedstate matching: given a current state and a queried action, the predicted next-state representation is trained to be discriminative against the next states reached by alternative actions from the same decision point. We then evaluate these representations through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+        "source_ids": [
+          "passage:2609.02885v1:paragraph:#/texts/23:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.02885v1:texts/23:text-0"
+        ],
+        "region_ids": [
+          "2609.02885v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.02885v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question matches the method passage: rationale for predicted-state matching over fixed-target generation, and the three evaluation modes. Answer quotes and paraphrases the source accurately without adding unsupported conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The goal is to train web world models whose predicted next-state representations 'distinguish the outcomes of competing actions.' Instead of generating a fixed target, predicted-state matching trains the representation, given a current state and queried action, 'to be discriminative against the next states reached by alternative actions from the same decision point.' These representations are then evaluated through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+        "source_quote": "distinguish the outcomes of competing actions"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2609.02885v1_text_1.json",
+      "previous_sha256": "a4a6e20a3249cae8da7bfed7631ba675bac396aff2746284b18da505d0e6d0d9"
+    },
+    {
+      "task_id": "2603.21362v3:text:0",
+      "question": "In AdaRubric's confidence-weighted evaluation stage, how do the Weighted Mean, Geometric Mean, and Min Score aggregation choices differ in what they enforce or suit, and what role does the recency-decay parameter play?",
+      "answer": "The Weighted Mean is the default and handles heterogeneous step importance, with a recency-decay parameter \u03bb \u2265 0 that up-weights final steps. The Geometric Mean instead enforces balanced competency across steps, while Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The passage states: \"Weighted Mean (WM, default) handles heterogeneous step importance\" and \"Geometric Mean (GM) enforces balanced competency across steps.\"",
+      "quote": "Weighted Mean (WM, default) handles heterogeneous step importance",
+      "id": "2603.21362v3:text:0",
+      "paper_ids": [
+        "2603.21362v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.21362v3:text:0",
+        "kind": "method",
+        "title": "AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning",
+        "short_name": "AdaRubric",
+        "section": [
+          "3 The ADARUBRIC Framework",
+          "3.3 Stage 2: Confidence-Weighted Evaluation"
+        ],
+        "source_text": "Weighted Mean (WM, default) handles heterogeneous step importance; \u03bb \u2265 0 is a recency-decay parameter up-weighting final steps. Geometric Mean (GM) enforces balanced competency across steps. Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The global trajectory score is S(\u03c4) = \u2211j wj \u00af sj .",
+        "source_ids": [
+          "passage:2603.21362v3:paragraph:#/texts/106:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21362v3:texts/106:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.21362v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly targets the AdaRubric confidence-weighted evaluation stage and asks for the differences among Weighted Mean, Geometric Mean, and Min Score plus the role of the recency-decay parameter. The answer accurately reflects the source: WM default handles heterogeneous step importance, \u03bb \u2265 0 up-weights final steps, GM enforces balanced competency, and Min Score suits safety-critical tasks where any step failure is disqualifying. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The Weighted Mean is the default and handles heterogeneous step importance, with a recency-decay parameter \u03bb \u2265 0 that up-weights final steps. The Geometric Mean instead enforces balanced competency across steps, while Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The passage states: \"Weighted Mean (WM, default) handles heterogeneous step importance\" and \"Geometric Mean (GM) enforces balanced competency across steps.\"",
+        "source_quote": "Weighted Mean (WM, default) handles heterogeneous step importance"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2603.21362v3_text_0.json",
+      "previous_sha256": "2fc67aab1baee6a3e5625a3475e43d9b25ab5ead612dcc6b8df677e1928221ba"
+    },
+    {
+      "task_id": "2608.14641v1:text:1",
+      "question": "In the paper \"Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks\", how is a router's operating point on a benchmark defined, and what are the two central coordinates of that metrics vector?",
+      "answer": "For a router R and benchmark B, the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function. The two coordinates central to the paper are mean success rate s(R,B) in [0, 1] and mean cost per task c(R, B) in R\u22650. Zero cost is admissible: a replayed RouterBench cell can carry a zero logged cost, and a transport failure is detected as a zero billed cost.",
+      "quote": "the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function; the two coordinates central to this paper are mean success rate s(R,B) \u2208 [0, 1] and mean cost per task c(R, B) \u2208 R\u22650.",
+      "id": "2608.14641v1:text:1:recovered",
+      "paper_ids": [
+        "2608.14641v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.14641v1:text:1",
+        "kind": "method",
+        "title": "Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks",
+        "short_name": "Task- and Session-Level Model Routing",
+        "section": [
+          "3 Formal Evaluation Framework"
+        ],
+        "source_text": "Definition 2 (Operating point). For router R and benchmark B, the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function; the two coordinates central to this paper are mean success rate s(R,B) \u2208 [0, 1] and mean cost per task c(R, B) \u2208 R\u22650. Zero cost is admissible: a replayed RouterBench cell can carry a zero logged cost, and a transport failure is detected as a zero billed cost.",
+        "source_ids": [
+          "passage:2608.14641v1:paragraph:#/texts/38:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.14641v1:texts/38:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2608.14641v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The draft asks for the definition of a router's operating point on a benchmark and the two central coordinates, matching the source's Definition 2. It identifies the paper, the router R and benchmark B, the metric vector m(R,B), and the two coordinates (mean success rate s(R,B) in [0,1] and mean cost per task c(R,B) in R\u22650). The answer is complete and directly supported by the source text, including the zero-cost admissibility note. No answers or conditions are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "For a router R and benchmark B, the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function. The two coordinates central to the paper are mean success rate s(R,B) in [0, 1] and mean cost per task c(R, B) in R\u22650. Zero cost is admissible: a replayed RouterBench cell can carry a zero logged cost, and a transport failure is detected as a zero billed cost.",
+        "source_quote": "the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function; the two coordinates central to this paper are mean success rate s(R,B) \u2208 [0, 1] and mean cost per task c(R, B) \u2208 R\u22650."
+      },
+      "qualification": "One source-only single-question recovery after a retained annotation protocol failure; automatic development reference, not human gold.",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2608.14641v1_text_1_recovered.json",
+      "previous_sha256": "ce3c1e854b0dff28fadb07c4b2f5396a2955c5ef7d8393506803058cd8108db0"
+    },
+    {
+      "task_id": "2603.21357v4:text:1",
+      "question": "Why does AgentHER's multijudge (MJX) configuration justify its extra cost over the single-judge (SJ) configuration?",
+      "answer": "The multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), but it is repaid by a 94.1\u219297.1% precision boost and a +0.8\u20131.6% downstream gain. Per accepted pair MJX costs $1.4\u00b710\u207b\u00b3 (\u2248$1.4 per 1,000 pairs). Relabeling accounts for \u22489% of wall-clock but \u224842% of dollars in the combined relabeling+LoRA budget, and the 2\u00d7 sample efficiency means AgentHER saves the cost of collecting 50% of successful demonstrations from scratch.",
+      "quote": "repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain",
+      "id": "2603.21357v4:text:1",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.21357v4:text:1",
+        "kind": "method",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "short_name": "AgentHER",
+        "section": [
+          "4 Experiments",
+          "4.3 SystemCost Analysis"
+        ],
+        "source_text": "Table 2 addresses the \"sample-efficiency vs. systemefficiency\" confound directly. Per accepted pair, MJX costs $1.4\u00b710-3 (\u2248$1.4 per 1,000 pairs); the multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain. Of the combined relabeling+LoRA budget ($7.18 / 4.8 h), relabeling accounts for \u22489% of wall-clock but \u224842% of dollars: LoRA dominates wall-clock time while LLM API spend dominates marginal cost. The 2\u00d7 sample efficiency (Section 4.4) means AgentHER saves the cost of collecting 50% of successful demonstrations from scratchfresh rollouts are orders of magnitude more expensive per pair than a relabeling call. Stage-level token breakdown: App. F.",
+        "source_ids": [
+          "passage:2603.21357v4:paragraph:#/texts/125:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21357v4:texts/125:text-0"
+        ],
+        "region_ids": [
+          "2603.21357v4-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2603.21357v4:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why MJX justifies extra cost over SJ; answer accurately reports the +$1.20 (+67%) and +9.7 min (+61%) overhead, 94.1->97.1% precision boost, +0.8-1.6% downstream gain, per-pair cost, budget split, and 2x sample-efficiency saving, all supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), but it is repaid by a 94.1\u219297.1% precision boost and a +0.8\u20131.6% downstream gain. Per accepted pair MJX costs $1.4\u00b710\u207b\u00b3 (\u2248$1.4 per 1,000 pairs). Relabeling accounts for \u22489% of wall-clock but \u224842% of dollars in the combined relabeling+LoRA budget, and the 2\u00d7 sample efficiency means AgentHER saves the cost of collecting 50% of successful demonstrations from scratch.",
+        "source_quote": "repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2603.21357v4_text_1.json",
+      "previous_sha256": "59cefae8cef329011a9b94642ed63440bb5ef9d6cc5392a041dd61bb120fa6fd"
+    },
+    {
+      "task_id": "2510.03285v1:text:0",
+      "question": "In WAREX: Web Agent Reliability Evaluation on Existing Benchmarks, how does the framework's network proxy enable controlled web failures to reach the agent without altering the origin server?",
+      "answer": "The proxy splits TLS between client and server and runs an injection script with web failure logic defined by Type (network delay, 5xx, JS error, popup) and Frequency (exact/regex URL targeting, k'th/every-k/random n occurrences). It rewrites selected responses and returns a modified page to the agent, which uses it to decide its next action, while the server remains unchanged.",
+      "quote": "The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged.",
+      "id": "2510.03285v1:text:0:rephrased",
+      "paper_ids": [
+        "2510.03285v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2510.03285v1:text:0",
+        "kind": "figure_context",
+        "title": "WAREX: Web Agent Reliability Evaluation on Existing Benchmarks",
+        "short_name": "WAREX",
+        "section": [
+          "3 WAREX FRAMEWORK",
+          "3.1 HIGH-LEVEL ARCHITECTURE"
+        ],
+        "source_text": "Figure 1: WAREX Framework. A network proxy splits TLS between client and server and runs an injection script with web failure logic: Type (failure mode - network delay, 5xx, JS error, popup) and Frequency (targeting injection policy - exact/regex URL(s); k'th/every-k/random n occurrences). The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged.",
+        "source_ids": [
+          "passage:2510.03285v1:paragraph:#/texts/29:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2510.03285v1:texts/29:text-0"
+        ],
+        "region_ids": [
+          "2510.03285v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2510.03285v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper and figure context; asks how the proxy enables controlled failures without altering the server. Answer is fully supported by the caption (TLS split, injection script, Type/Frequency, response rewriting, server unchanged). No invented details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The proxy splits TLS between client and server and runs an injection script with web failure logic defined by Type (network delay, 5xx, JS error, popup) and Frequency (exact/regex URL targeting, k'th/every-k/random n occurrences). It rewrites selected responses and returns a modified page to the agent, which uses it to decide its next action, while the server remains unchanged.",
+        "source_quote": "The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2510.03285v1:text:0",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2510.03285v1_text_0_rephrased.json",
+      "previous_sha256": "17be16e85c519af3abf7451e0d5644e43edbff69a5735c9d25ff3eabc2d5e29e"
+    },
+    {
+      "task_id": "2609.33335v1:text:0",
+      "question": "In \"Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training\", how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions at the 710 fixed ALFWorld decision points, and what does the paper report about the size of that prediction-preference gap?",
+      "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+      "quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning.",
+      "id": "2609.33335v1:text:0:rephrased",
+      "paper_ids": [
+        "2609.33335v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.33335v1:text:0",
+        "kind": "figure_context",
+        "title": "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training",
+        "short_name": "Does Learning to Predict the World Help Agents Act? Auditing World-Mod",
+        "section": [
+          "3 ANALYSIS RESULTS",
+          "3.4 TRAINING RESHAPES ACTION GENERATION WITHOUT REQUIRING CORRECT OBSERVATION CONTENT"
+        ],
+        "source_text": "Figure 3 shows that GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning. We compare both at 710 fixed ALFWorld decision points. Prediction preference measures how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71]. Appendix C.1 gives the scoring details.",
+        "source_ids": [
+          "passage:2609.33335v1:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33335v1:texts/159:text-0"
+        ],
+        "region_ids": [
+          "2609.33335v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2609.33335v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, the GT/MIS conditions, the 710 fixed ALFWorld decision points, the prediction-preference metric, and asks for the reported gap size. The answer matches the source: differing predictive preferences with close final-action distributions, log-probability difference metric, GT exceeding MIS by 9.19 nats with 95% interval [7.65, 10.71]. No invented conditions or answers; operation matches the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+        "source_quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2609.33335v1:text:0",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2609.33335v1_text_0_rephrased.json",
+      "previous_sha256": "0d6fd71f040b1e183ac4340e7f0a306168eb7b10360514cfb06f3af40f34bac9"
+    },
+    {
+      "task_id": "2410.02052v5:text:0",
+      "question": "In the paper \"ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning\", how does the in-context reflection-improvement loop for an R-MCTS agent let the agent reuse experience across tasks, and what does the agent contrast when generating a reflection?",
+      "answer": "After a complete episode, the agent uses search tree statistics to select the most erroneous action from the trajectory to reflect on, then prompts the VLM to generate a reflection by contrasting what it expects to achieve with what actually happens, and embeds that reflection in a vector database. In a new task, the agent retrieves the most relevant reflections from the database and improves its policy (and value function) using in-context learning, so prior reflections are reused rather than relearned. The caption states the agent \"prompts the VLM to generate a reflection by contrasting what it expects to achieve \u02c6 ot+1 and what actually happens ot+1.\"",
+      "quote": "prompts the VLM to generate a reflection by contrasting what it expects to achieve \u02c6 ot+1 and what actually happens ot+1",
+      "id": "2410.02052v5:text:0:rephrased",
+      "paper_ids": [
+        "2410.02052v5"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2410.02052v5:text:0",
+        "kind": "figure_context",
+        "title": "ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning",
+        "short_name": "ExACT",
+        "section": [
+          "Algorithm 4 Value Reflection"
+        ],
+        "source_text": "Figure 6: In-context reflection-improvement loop for an R-MCTS agent. For brevity, we only present policy reflection, as value reflection is similar. Left: after a complete episode, the agent 1) uses search tree statistics to select the most erroneous action \u02dcat from \u03c4 to reflect on; 2) prompts the VLM to generate a reflection by contrasting what it expects to achieve \u02c6 ot+1 and what actually happens ot+1; 3) embeds the reflection in a vector database. Right: to generate an action in a new task, the agent 1) retrieves m most relevant reflections from the database; 2) improves its policy (and value function) using in-context learning.",
+        "source_ids": [
+          "passage:2410.02052v5:paragraph:#/texts/336:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.02052v5:texts/336:text-0"
+        ],
+        "region_ids": [
+          "2410.02052v5-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2410.02052v5:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the figure context (in-context reflection-improvement loop for an R-MCTS agent), and asks about the mechanism and the contrast used in reflection generation. The answer is fully supported by the caption: selecting the most erroneous action via search tree statistics, contrasting expected vs. actual outcome, embedding in a vector database, retrieving relevant reflections, and improving policy/value via in-context learning. No invented conditions or answers; the operation matches the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "After a complete episode, the agent uses search tree statistics to select the most erroneous action from the trajectory to reflect on, then prompts the VLM to generate a reflection by contrasting what it expects to achieve with what actually happens, and embeds that reflection in a vector database. In a new task, the agent retrieves the most relevant reflections from the database and improves its policy (and value function) using in-context learning, so prior reflections are reused rather than relearned. The caption states the agent \"prompts the VLM to generate a reflection by contrasting what it expects to achieve \u02c6 ot+1 and what actually happens ot+1.\"",
+        "source_quote": "prompts the VLM to generate a reflection by contrasting what it expects to achieve \u02c6 ot+1 and what actually happens ot+1"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2410.02052v5:text:0",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2410.02052v5_text_0_rephrased.json",
+      "previous_sha256": "04f9f5595978d0a67eef49451c8d745ed4872eeb689b74aa154e21fa249ca848"
+    },
+    {
+      "task_id": "2608.15491v1:numeric",
+      "question": "In the paper HxAgent: Iterative Agent Planning for End-to-End Web Application Testing, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row in the sequence action generation performance evaluation on the real-world dataset?",
+      "answer": "lookup: 20 percent (exact rational value 20; contributing count 1); source rows: YouTube.",
+      "quote": "",
+      "id": "2608.15491v1:numeric:rephrased",
+      "paper_ids": [
+        "2608.15491v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.15491v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "HxAgent: Iterative Agent Planning for End-to-End Web Application Testing",
+        "short_name": "HxAgent",
+        "caption": "Table 1: Performance of Sequence Action Generation on Real-world dataset",
+        "header": "Prefix-Match (%) Li et al.",
+        "reference": {
+          "exact_fraction": "20",
+          "decimal_approximation": "20",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "YouTube"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+              "row": "YouTube",
+              "group": "",
+              "value": "20.0",
+              "unit": "percent",
+              "source": {
+                "text": "20.0",
+                "word_ids": [
+                  "2608.15491v1:p5:w383"
+                ],
+                "boxes": [
+                  [
+                    455.2720031738281,
+                    115.78914642333984,
+                    467.4761657714844,
+                    122.76294708251953
+                  ]
+                ]
+              },
+              "region_id": "region:2608.15491v1-table-0",
+              "header": "Prefix-Match (%) Li et al."
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.15491v1-table-0:b0:r0:c6"
+        ],
+        "region_ids": [
+          "region:2608.15491v1-table-0"
+        ],
+        "source_text": "Table 1: Performance of Sequence Action Generation on Real-world dataset"
+      },
+      "review": {
+        "task_id": "2608.15491v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, the metric (Prefix-Match %), the method (Li et al.), the row (YouTube), and the table context (sequence action generation on the real-world dataset). The operation is a lookup and the answer 20% matches the cited cell value 20.0 percent. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "20",
+        "decimal_approximation": "20",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "YouTube"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+            "row": "YouTube",
+            "group": "",
+            "value": "20.0",
+            "unit": "percent",
+            "source": {
+              "text": "20.0",
+              "word_ids": [
+                "2608.15491v1:p5:w383"
+              ],
+              "boxes": [
+                [
+                  455.2720031738281,
+                  115.78914642333984,
+                  467.4761657714844,
+                  122.76294708251953
+                ]
+              ]
+            },
+            "region_id": "region:2608.15491v1-table-0",
+            "header": "Prefix-Match (%) Li et al."
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2608.15491v1:numeric",
+      "draft_answer": "20%",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2608.15491v1_numeric_rephrased.json",
+      "previous_sha256": "18e04929ecf946342daf09ca50b1519ccee9459c9f0641ea03729ec899222a8d"
+    },
+    {
+      "task_id": "2509.21072v1:numeric",
+      "question": "In the Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution paper's success-rate comparison of baseline LLM and VLM agents on VisualWebArena, what is the maximum Success Rate (%) in the Classifieds column across the reported rows?",
+      "answer": "max: 91.07 percent (exact rational value 9107/100; contributing count 17); source rows: Human.",
+      "quote": "",
+      "id": "2509.21072v1:numeric:rephrased",
+      "paper_ids": [
+        "2509.21072v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2509.21072v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution",
+        "short_name": "Recon-Act",
+        "caption": "Table 1: Success rates of baseline LLM and VLM agents on VisualWebArena",
+        "header": "Success Rate (\u2191) (%) Classifieds",
+        "reference": {
+          "exact_fraction": "9107/100",
+          "decimal_approximation": "91.07",
+          "operation": "max",
+          "unit": "percent",
+          "count": 17,
+          "selected_rows": [
+            "Human"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r0:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "3.42",
+              "unit": "percent",
+              "source": {
+                "text": "3.42",
+                "word_ids": [
+                  "2509.21072v1:p6:w52"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    163.25448608398438,
+                    410.8199462890625,
+                    171.13729858398438
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r10:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "25.0",
+              "unit": "percent",
+              "source": {
+                "text": "25.0",
+                "word_ids": [
+                  "2509.21072v1:p6:w150"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    263.58056640625,
+                    410.8199768066406,
+                    271.46337890625
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r11:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "23.2",
+              "unit": "percent",
+              "source": {
+                "text": "23.2",
+                "word_ids": [
+                  "2509.21072v1:p6:w157"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    273.7037048339844,
+                    410.8199768066406,
+                    281.5865173339844
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r13:c3",
+              "row": "TreeSearch4",
+              "group": "",
+              "value": "26.5",
+              "unit": "percent",
+              "source": {
+                "text": "26.5",
+                "word_ids": [
+                  "2509.21072v1:p6:w173"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    293.8858642578125,
+                    410.8199768066406,
+                    301.7686767578125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r14:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "37.6",
+              "unit": "percent",
+              "source": {
+                "text": "37.6",
+                "word_ids": [
+                  "2509.21072v1:p6:w186"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    303.7684326171875,
+                    410.8199157714844,
+                    311.6512451171875
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r15:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "40.2",
+              "unit": "percent",
+              "source": {
+                "text": "40.2",
+                "word_ids": [
+                  "2509.21072v1:p6:w199"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    313.6518249511719,
+                    410.8199462890625,
+                    321.5346374511719
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r16:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "41.0",
+              "unit": "percent",
+              "source": {
+                "text": "41.0",
+                "word_ids": [
+                  "2509.21072v1:p6:w212"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    323.4575500488281,
+                    410.8199768066406,
+                    331.3403625488281
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r17:c3",
+              "row": "ours",
+              "group": "",
+              "value": "39.32",
+              "unit": "percent",
+              "source": {
+                "text": "39.32",
+                "word_ids": [
+                  "2509.21072v1:p6:w219"
+                ],
+                "boxes": [
+                  [
+                    395.0541687011719,
+                    336.16339111328125,
+                    412.79046630859375,
+                    344.04620361328125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r18:c3",
+              "row": "Human",
+              "group": "",
+              "value": "91.07",
+              "unit": "percent",
+              "source": {
+                "text": "91.07",
+                "word_ids": [
+                  "2509.21072v1:p6:w226"
+                ],
+                "boxes": [
+                  [
+                    395.05413818359375,
+                    348.7923583984375,
+                    412.7904357910156,
+                    356.6751708984375
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r1:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "3.42",
+              "unit": "percent",
+              "source": {
+                "text": "3.42",
+                "word_ids": [
+                  "2509.21072v1:p6:w65"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    173.22726440429688,
+                    410.82000732421875,
+                    181.11007690429688
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r2:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "5.56",
+              "unit": "percent",
+              "source": {
+                "text": "5.56",
+                "word_ids": [
+                  "2509.21072v1:p6:w74"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    183.2000732421875,
+                    410.8199462890625,
+                    191.0828857421875
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r3:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "8.55",
+              "unit": "percent",
+              "source": {
+                "text": "8.55",
+                "word_ids": [
+                  "2509.21072v1:p6:w87"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    193.1728515625,
+                    410.82000732421875,
+                    201.0556640625
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r4:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "8.12",
+              "unit": "percent",
+              "source": {
+                "text": "8.12",
+                "word_ids": [
+                  "2509.21072v1:p6:w100"
+                ],
+                "boxes": [
+                  [
+                    397.0251159667969,
+                    203.14566040039062,
+                    410.8200378417969,
+                    211.02847290039062
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r5:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "9.83",
+              "unit": "percent",
+              "source": {
+                "text": "9.83",
+                "word_ids": [
+                  "2509.21072v1:p6:w113"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    213.11767578125,
+                    410.8199768066406,
+                    221.00048828125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r6:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "17.9",
+              "unit": "percent",
+              "source": {
+                "text": "17.9",
+                "word_ids": [
+                  "2509.21072v1:p6:w120"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    223.24081420898438,
+                    410.8199462890625,
+                    231.12362670898438
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r7:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "19.6",
+              "unit": "percent",
+              "source": {
+                "text": "19.6",
+                "word_ids": [
+                  "2509.21072v1:p6:w127"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    233.36392211914062,
+                    410.8199157714844,
+                    241.24673461914062
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r8:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "21.4",
+              "unit": "percent",
+              "source": {
+                "text": "21.4",
+                "word_ids": [
+                  "2509.21072v1:p6:w134"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    243.48782348632812,
+                    410.82000732421875,
+                    251.37063598632812
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2509.21072v1-table-0:b0:r0:c3",
+          "measurement:2509.21072v1-table-0:b0:r10:c3",
+          "measurement:2509.21072v1-table-0:b0:r11:c3",
+          "measurement:2509.21072v1-table-0:b0:r13:c3",
+          "measurement:2509.21072v1-table-0:b0:r14:c3",
+          "measurement:2509.21072v1-table-0:b0:r15:c3",
+          "measurement:2509.21072v1-table-0:b0:r16:c3",
+          "measurement:2509.21072v1-table-0:b0:r17:c3",
+          "measurement:2509.21072v1-table-0:b0:r18:c3",
+          "measurement:2509.21072v1-table-0:b0:r1:c3",
+          "measurement:2509.21072v1-table-0:b0:r2:c3",
+          "measurement:2509.21072v1-table-0:b0:r3:c3",
+          "measurement:2509.21072v1-table-0:b0:r4:c3",
+          "measurement:2509.21072v1-table-0:b0:r5:c3",
+          "measurement:2509.21072v1-table-0:b0:r6:c3",
+          "measurement:2509.21072v1-table-0:b0:r7:c3",
+          "measurement:2509.21072v1-table-0:b0:r8:c3"
+        ],
+        "region_ids": [
+          "region:2509.21072v1-table-0"
+        ],
+        "source_text": "Table 1: Success rates of baseline LLM and VLM agents on VisualWebArena"
+      },
+      "review": {
+        "task_id": "2509.21072v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table context (baseline LLM/VLM agents on VisualWebArena), metric (Success Rate %), column (Classifieds), and operation (max). Answer 91.07 percent matches the Human row value, which is the maximum among the listed operands. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "9107/100",
+        "decimal_approximation": "91.07",
+        "operation": "max",
+        "unit": "percent",
+        "count": 17,
+        "selected_rows": [
+          "Human"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r0:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "3.42",
+            "unit": "percent",
+            "source": {
+              "text": "3.42",
+              "word_ids": [
+                "2509.21072v1:p6:w52"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  163.25448608398438,
+                  410.8199462890625,
+                  171.13729858398438
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r10:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "25.0",
+            "unit": "percent",
+            "source": {
+              "text": "25.0",
+              "word_ids": [
+                "2509.21072v1:p6:w150"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  263.58056640625,
+                  410.8199768066406,
+                  271.46337890625
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r11:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "23.2",
+            "unit": "percent",
+            "source": {
+              "text": "23.2",
+              "word_ids": [
+                "2509.21072v1:p6:w157"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  273.7037048339844,
+                  410.8199768066406,
+                  281.5865173339844
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r13:c3",
+            "row": "TreeSearch4",
+            "group": "",
+            "value": "26.5",
+            "unit": "percent",
+            "source": {
+              "text": "26.5",
+              "word_ids": [
+                "2509.21072v1:p6:w173"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  293.8858642578125,
+                  410.8199768066406,
+                  301.7686767578125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r14:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "37.6",
+            "unit": "percent",
+            "source": {
+              "text": "37.6",
+              "word_ids": [
+                "2509.21072v1:p6:w186"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  303.7684326171875,
+                  410.8199157714844,
+                  311.6512451171875
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r15:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "40.2",
+            "unit": "percent",
+            "source": {
+              "text": "40.2",
+              "word_ids": [
+                "2509.21072v1:p6:w199"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  313.6518249511719,
+                  410.8199462890625,
+                  321.5346374511719
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r16:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "41.0",
+            "unit": "percent",
+            "source": {
+              "text": "41.0",
+              "word_ids": [
+                "2509.21072v1:p6:w212"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  323.4575500488281,
+                  410.8199768066406,
+                  331.3403625488281
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r17:c3",
+            "row": "ours",
+            "group": "",
+            "value": "39.32",
+            "unit": "percent",
+            "source": {
+              "text": "39.32",
+              "word_ids": [
+                "2509.21072v1:p6:w219"
+              ],
+              "boxes": [
+                [
+                  395.0541687011719,
+                  336.16339111328125,
+                  412.79046630859375,
+                  344.04620361328125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r18:c3",
+            "row": "Human",
+            "group": "",
+            "value": "91.07",
+            "unit": "percent",
+            "source": {
+              "text": "91.07",
+              "word_ids": [
+                "2509.21072v1:p6:w226"
+              ],
+              "boxes": [
+                [
+                  395.05413818359375,
+                  348.7923583984375,
+                  412.7904357910156,
+                  356.6751708984375
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r1:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "3.42",
+            "unit": "percent",
+            "source": {
+              "text": "3.42",
+              "word_ids": [
+                "2509.21072v1:p6:w65"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  173.22726440429688,
+                  410.82000732421875,
+                  181.11007690429688
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r2:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "5.56",
+            "unit": "percent",
+            "source": {
+              "text": "5.56",
+              "word_ids": [
+                "2509.21072v1:p6:w74"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  183.2000732421875,
+                  410.8199462890625,
+                  191.0828857421875
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r3:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "8.55",
+            "unit": "percent",
+            "source": {
+              "text": "8.55",
+              "word_ids": [
+                "2509.21072v1:p6:w87"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  193.1728515625,
+                  410.82000732421875,
+                  201.0556640625
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r4:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "8.12",
+            "unit": "percent",
+            "source": {
+              "text": "8.12",
+              "word_ids": [
+                "2509.21072v1:p6:w100"
+              ],
+              "boxes": [
+                [
+                  397.0251159667969,
+                  203.14566040039062,
+                  410.8200378417969,
+                  211.02847290039062
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r5:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "9.83",
+            "unit": "percent",
+            "source": {
+              "text": "9.83",
+              "word_ids": [
+                "2509.21072v1:p6:w113"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  213.11767578125,
+                  410.8199768066406,
+                  221.00048828125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r6:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "17.9",
+            "unit": "percent",
+            "source": {
+              "text": "17.9",
+              "word_ids": [
+                "2509.21072v1:p6:w120"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  223.24081420898438,
+                  410.8199462890625,
+                  231.12362670898438
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r7:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "19.6",
+            "unit": "percent",
+            "source": {
+              "text": "19.6",
+              "word_ids": [
+                "2509.21072v1:p6:w127"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  233.36392211914062,
+                  410.8199157714844,
+                  241.24673461914062
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r8:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "21.4",
+            "unit": "percent",
+            "source": {
+              "text": "21.4",
+              "word_ids": [
+                "2509.21072v1:p6:w134"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  243.48782348632812,
+                  410.82000732421875,
+                  251.37063598632812
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2509.21072v1:numeric",
+      "draft_answer": "91.07 percent",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2509.21072v1_numeric_rephrased.json",
+      "previous_sha256": "17052c80c47c07296bd2b809c706f7d86237f2f442c7e12befccc20d4863fe88"
+    },
+    {
+      "task_id": "2305.16653v1:numeric",
+      "question": "In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?",
+      "answer": "lookup: 22 percent (exact rational value 22; contributing count 1); source rows: BUTLER [18].",
+      "quote": "",
+      "id": "2305.16653v1:numeric",
+      "paper_ids": [
+        "2305.16653v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2305.16653v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "AdaPlanner: Adaptive Planning from Feedback with Language Models",
+        "short_name": "AdaPlanner",
+        "caption": "Table 2: Success rate (%) of tested methods on six ALFWorld tasks. For ReAct and AdaPlanner, GPT-3.5 refers to gpt-3.5-turbo, while GPT-3 represents text-davinci-002. For Reflexion, GPT-3.5 indicates gpt-3.5-turbo. GPT-3+3.5 is used in the original Reflexion implementation, which utilizes both GPT-3 (text-davinci-002) and GPT-3.5 (text-davinci-003) for action generation and failure reflection, respectively. Our AdaPlanner method is prompted with one specific example per task, making up six demonstrations in total. This is half the number of samples used in React and Reflection. The best-performing results are marked in bold. The results of our method are colored in gray.",
+        "header": "Examine",
+        "reference": {
+          "exact_fraction": "22",
+          "decimal_approximation": "22",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "BUTLER [18]"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2305.16653v1-table-1:b0:r0:c5",
+              "row": "BUTLER [18]",
+              "group": "",
+              "value": "22.00",
+              "unit": "percent",
+              "source": {
+                "text": "22.00",
+                "word_ids": [
+                  "2305.16653v1:p7:w19"
+                ],
+                "boxes": [
+                  [
+                    360.4960021972656,
+                    105.35995483398438,
+                    380.67041015625,
+                    114.32635498046875
+                  ]
+                ]
+              },
+              "region_id": "region:2305.16653v1-table-1",
+              "header": "Examine"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2305.16653v1-table-1:b0:r0:c5"
+        ],
+        "region_ids": [
+          "region:2305.16653v1-table-1"
+        ],
+        "source_text": "Table 2: Success rate (%) of tested methods on six ALFWorld tasks. For ReAct and AdaPlanner, GPT-3.5 refers to gpt-3.5-turbo, while GPT-3 represents text-davinci-002. For Reflexion, GPT-3.5 indicates gpt-3.5-turbo. GPT-3+3.5 is used in the original Reflexion implementation, which utilizes both GPT-3 (text-davinci-002) and GPT-3.5 (text-davinci-003) for action generation and failure reflection, respectively. Our AdaPlanner method is prompted with one specific example per task, making up six demonstrations in total. This is half the number of samples used in React and Reflection. The best-performing results are marked in bold. The results of our method are colored in gray."
+      },
+      "review": {
+        "task_id": "2305.16653v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (ALFWorld success-rate), metric (success rate %), method (BUTLER [18]), and task (Examine); lookup operation matches; answer 22 percent matches the cited cell."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "22",
+        "decimal_approximation": "22",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "BUTLER [18]"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2305.16653v1-table-1:b0:r0:c5",
+            "row": "BUTLER [18]",
+            "group": "",
+            "value": "22.00",
+            "unit": "percent",
+            "source": {
+              "text": "22.00",
+              "word_ids": [
+                "2305.16653v1:p7:w19"
+              ],
+              "boxes": [
+                [
+                  360.4960021972656,
+                  105.35995483398438,
+                  380.67041015625,
+                  114.32635498046875
+                ]
+              ]
+            },
+            "region_id": "region:2305.16653v1-table-1",
+            "header": "Examine"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold.",
+      "draft_answer": "22 percent",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2305.16653v1_numeric.json",
+      "previous_sha256": "3386838f3a9cfee2986fc49c5722882d4be1638e902559112469e0594e24be4b"
+    },
+    {
+      "task_id": "2405.20309v2:numeric",
+      "question": "In the Large Language Models Can Self-Improve At Web Agent Tasks paper's metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories, what is the maximum number of trajectories reported across the rows 'All Trajectories' and 'Plausible Trajectories P'?",
+      "answer": "max: 812 count (exact rational value 812; contributing count 2); source rows: All Trajectories.",
+      "quote": "",
+      "id": "2405.20309v2:numeric:rephrased",
+      "paper_ids": [
+        "2405.20309v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2405.20309v2:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "short_name": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "caption": "Table 1: Metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories. Approximately 43% of trajectories in P successfully completed the task, up from ~7% with no filtering, indicating useful learning signal is introduced by filtering using self-critiques and information from the environment.",
+        "header": "#",
+        "reference": {
+          "exact_fraction": "812",
+          "decimal_approximation": "812",
+          "operation": "max",
+          "unit": "count",
+          "count": 2,
+          "selected_rows": [
+            "All Trajectories"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2405.20309v2-table-0:b0:r0:c1",
+              "row": "All Trajectories",
+              "group": "",
+              "value": "812",
+              "unit": "count",
+              "source": {
+                "text": "812",
+                "word_ids": [
+                  "2405.20309v2:p4:w393"
+                ],
+                "boxes": [
+                  [
+                    267.051025390625,
+                    653.7999267578125,
+                    280.50067138671875,
+                    662.766357421875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.20309v2-table-0",
+              "header": "#"
+            },
+            {
+              "id": "measurement:2405.20309v2-table-0:b0:r1:c1",
+              "row": "Plausible Trajectories P",
+              "group": "",
+              "value": "58",
+              "unit": "count",
+              "source": {
+                "text": "58",
+                "word_ids": [
+                  "2405.20309v2:p4:w401"
+                ],
+                "boxes": [
+                  [
+                    271.5299987792969,
+                    663.762939453125,
+                    280.49639892578125,
+                    672.7293701171875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.20309v2-table-0",
+              "header": "#"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2405.20309v2-table-0:b0:r0:c1",
+          "measurement:2405.20309v2-table-0:b0:r1:c1"
+        ],
+        "region_ids": [
+          "region:2405.20309v2-table-0"
+        ],
+        "source_text": "Table 1: Metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories. Approximately 43% of trajectories in P successfully completed the task, up from ~7% with no filtering, indicating useful learning signal is introduced by filtering using self-critiques and information from the environment."
+      },
+      "review": {
+        "task_id": "2405.20309v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table context, rows, and max operation; answer 812 matches the larger of 812 and 58."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "812",
+        "decimal_approximation": "812",
+        "operation": "max",
+        "unit": "count",
+        "count": 2,
+        "selected_rows": [
+          "All Trajectories"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2405.20309v2-table-0:b0:r0:c1",
+            "row": "All Trajectories",
+            "group": "",
+            "value": "812",
+            "unit": "count",
+            "source": {
+              "text": "812",
+              "word_ids": [
+                "2405.20309v2:p4:w393"
+              ],
+              "boxes": [
+                [
+                  267.051025390625,
+                  653.7999267578125,
+                  280.50067138671875,
+                  662.766357421875
+                ]
+              ]
+            },
+            "region_id": "region:2405.20309v2-table-0",
+            "header": "#"
+          },
+          {
+            "id": "measurement:2405.20309v2-table-0:b0:r1:c1",
+            "row": "Plausible Trajectories P",
+            "group": "",
+            "value": "58",
+            "unit": "count",
+            "source": {
+              "text": "58",
+              "word_ids": [
+                "2405.20309v2:p4:w401"
+              ],
+              "boxes": [
+                [
+                  271.5299987792969,
+                  663.762939453125,
+                  280.49639892578125,
+                  672.7293701171875
+                ]
+              ]
+            },
+            "region_id": "region:2405.20309v2-table-0",
+            "header": "#"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2405.20309v2:numeric",
+      "draft_answer": "812",
+      "selection": "previous success control",
+      "previous_path": "artifacts/revamp/corpus-v1/evaluation/responses/2405.20309v2_numeric_rephrased.json",
+      "previous_sha256": "a2b1603054235099a6f1355ddee36c2b1d9122ec1871299fa2a0ec96c35a8c03"
+    }
+  ],
+  "policy": "All 26 unchanged natural visual questions; 4 method failures +4 successes, 3 caption failures +3 successes, 4 numerical successes. Controls selected by stable hash before inference. Targeted regression workload, not a representative corpus-wide accuracy estimate. One fresh answer per system; no score-based retries. Previous predictions reassessed under the same question-scoped rubric, anonymously alongside current engine and text RAG."
+}

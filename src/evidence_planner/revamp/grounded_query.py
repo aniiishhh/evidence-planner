@@ -8,7 +8,7 @@ from decimal import Decimal
 from fractions import Fraction
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from evidence_planner.revamp.fast_provider import FastProvider
 from evidence_planner.revamp.scope_selection import multi_paper_hints, reporting_papers
@@ -33,6 +33,7 @@ class SourceRequest(Strict):
 
 class Scope(Strict):
     kind: Literal["numerical", "semantic", "hybrid"]
+    answer_contract: Literal["exact_operation", "explanation", "qualitative_comparison", "legacy"] = "legacy"
     paper_ids: list[str]
     regions: list[str] = Field(max_length=8)
     labels: list[Literal["passage", "table_row", "figure", "chart_series"]]
@@ -45,6 +46,12 @@ class Scope(Strict):
     multi_requests: list[SourceRequest] = Field(default_factory=list, max_length=6)
     combine: Literal["separate", "rank", "mean", "sum"] = "separate"
     combine_direction: Literal["higher", "lower"] = "higher"
+
+    @model_validator(mode='after')
+    def consistent_answer_contract(self):
+        if self.answer_contract != 'legacy' and ((self.kind == 'numerical') != (self.answer_contract == 'exact_operation')):
+            raise ValueError('Answer contract and executable kind disagree')
+        return self
 
 
 class AttributeFilter(Strict):
@@ -139,9 +146,9 @@ def call(api, schema, instruction, payload, tokens=2600, schema_override=None):
 
 
 SCOPE_PROMPT = """Nominate candidate source tables for a research evidence database. You are a scope selector, not an answerability judge. This catalog contains headers and captions only: the absence of a cell VALUE or row in this short catalog is NEVER evidence that the paper does not report it. Do not answer or infer additional user conditions. Tables can be transposed. Select relevant tables including continuations; the next stage will inspect rows and configuration fields.
-Comparisons between two numerical TABLE columns on matching source rows are numerical, even when the question asks only which categories improve or worsen. Comparisons of plotted curves without stored numerical source cells remain semantic.
+Explicit filtering/computation over two numerical TABLE columns on matching source rows is numerical. Qualitative trends and explanations remain semantic; the presence of numerical tables does not require a new database calculation.
 Regions with chart_metadata expose stored category/series relationships, not exact scalar values. If a question asks which categories improve/worsen and those categories are present in a chart panel, select that FIGURE and kind=semantic, even if the question never says chart. A table with one aggregate benchmark row cannot answer its per-category breakdown. Inspect panel/category/series metadata before choosing source type. Do not mistake benchmark-level table summaries for category-level evidence.
-kind=numerical for lookups, comparisons, exact numbers, ranks, counts and arithmetic. kind=semantic for qualitative curves, chart trends, chart comparisons such as whether the cheapest method is also fastest, architectures and explanations. Words such as lowest or increases do not require numerical execution when the request asks only for a qualitative relationship shown in a figure. kind=hybrid only when the user requests both passages and their explicitly linked measurements. paper_ids means reporting sources, not benchmark names. Empty paper_ids searches the corpus. Return source region IDs from the catalog (at most eight), For chart/figure questions nominate relevant figure regions from captions; for general methods/architectures regions may be empty. Choose labels by the evidence the INTENT needs, even if the user never names a representation: method/architecture/how-it-works explanations should use labels=["passage","figure"]; chart relationships use ["figure","chart_series"]; literal row evidence can use ["table_row"]. Use labels=[] only for genuinely broad mixed evidence discovery. Repeated result-table rows must not crowd out a requested mechanism explanation. purpose=explanation normally, prompt only for questions about literal prompts/instructions. Do not refuse at this stage: nominate plausible tables even if their metadata is insufficient to decide the answer. An unsupported or absent numerical operation will be rejected by the compiler after inspecting the actual schema."""
+kind=numerical for requested exact values, new arithmetic results, counts, threshold filtering and exhaustive database rankings. Qualitative finite comparisons already reported in prose or figures remain semantic, including higher/lower ordering without a requested numerical result. kind=semantic for qualitative curves, chart trends, chart comparisons such as whether the cheapest method is also fastest, architectures and explanations. Words such as lowest or increases do not require numerical execution when the request asks only for a qualitative relationship shown in a figure. kind=hybrid only when the user requests both passages and their explicitly linked measurements. paper_ids means reporting sources, not benchmark names. Empty paper_ids searches the corpus. Return source region IDs from the catalog (at most eight), For chart/figure questions nominate relevant figure regions from captions; for general methods/architectures regions may be empty. Choose labels by the evidence the INTENT needs, even if the user never names a representation: method/architecture/how-it-works explanations should use labels=["passage","figure"]; chart relationships use ["figure","chart_series"]; literal row evidence can use ["table_row"]. Use labels=[] only for genuinely broad mixed evidence discovery. Repeated result-table rows must not crowd out a requested mechanism explanation. purpose=explanation normally, prompt only for questions about literal prompts/instructions. Do not refuse at this stage: nominate plausible tables even if their metadata is insufficient to decide the answer. An unsupported or absent numerical operation will be rejected by the compiler after inspecting the actual schema."""
 
 
 SCOPE_PROMPT += """
@@ -149,6 +156,13 @@ Set needs_source_context=true for a numerical request whose population depends o
 
 SCOPE_PROMPT += """
 This is a bounded metadata shortlist, not the full database. matching_labels are literal search cues, not filters or proof that every matching configuration is shown. metadata_truncated marks omitted caption/header detail. Set search_more=true if plausible sources or continuations are missing; one byte-budgeted expansion is available. population_scope=whole_paper or whole_corpus declares an exhaustive population requirement; a candidate shortlist is never evidence of a global maximum or complete coverage. Choose selected_source only for a population actually defined by the user's source/experiment request, not to evade a broad question."""
+
+SCOPE_PROMPT += """
+First select answer_contract from the USER'S REQUEST, not the presence of digits or method names:
+exact_operation requests a value, a new arithmetic result, a threshold-filtered/exhaustive population, or an exact database ranking. Use kind=numerical.
+explanation requests why/how a method works, an author's stated conclusion, a caption's meaning, or implications. Use kind=semantic, labels including passage and figure. Asking WHY a method is cheapest is an explanation, not an instruction to recompute a ranking. Literal prose can report numerical comparisons; it need not be reconstructed from table cells unless new computation is requested.
+qualitative_comparison requests trends, relative behavior, plateaus, exceptions or which named series is higher, without a new numeric value/calculation. Use kind=semantic with passage, figure and chart_series as appropriate. The user need not say chart. Prefer per-task/per-setting evidence over incompatible aggregate table columns. Do not reinterpret qualitative consistency across conditions as exhaustive numerical row filtering. Exact threshold/aggregation requests must NEVER be downgraded to qualitative answers.
+Multiple baselines, models, metrics or clauses within ONE reporting study are not multiple reporting papers. Only emit multi_requests for genuinely distinct reporting papers requested by the user. Preserve benchmark, split, model/configuration, setting, population and metric when choosing sources; similarly named success metrics are not interchangeable. If evidence covers different experiments, keep those scopes separate rather than substituting one. When no reporting source is explicitly named and several studies fit, keep multiple plausible paper_ids for semantic evidence retrieval rather than guessing one; retrieval uncertainty is not an instruction to emit multi_requests. The final explanation must have source support for ALL question conditions."""
 
 COMPILE_PROMPT = """Compile a source-grounded logical program; never answer or choose a physical access route. Only aliases in this catalog may be used.
 A threshold against a literal number in the question is a one-column lookup with lower/upper bounds, NOT compare_rows. For example 'exceed 12%' uses lookup, lower='12', lower_inclusive=false, upper=''. compare_rows is ONLY for comparing two DISTINCT source columns; never repeat the same column to express a literal threshold.
@@ -414,14 +428,14 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             if not payload["source_regions"]:
                 raise ValueError("No source family fits the bounded catalog; narrow the reporting source")
             scope_schema = Scope.model_json_schema()
-            scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
+            scope_schema["required"] = [*scope_schema["required"], "answer_contract", "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
             scope_schema["$defs"]["SourceRequest"]["properties"]["paper_id"]["enum"] = list(payload["papers"])
             scope_schema["$defs"]["SourceRequest"]["properties"]["original_excerpt"] = {
                 "type": "string", "enum": [question]}
             scope_schema["$defs"]["SourceRequest"]["properties"]["focus_excerpts"]["items"] = {
                 "type": "string", "enum": literal_question_parts(question)}
             scope_schema["$defs"]["SourceRequest"]["required"] = list(scope_schema["$defs"]["SourceRequest"]["properties"])
-            if source_request:
+            if source_request or len(payload['papers']) == 1:
                 scope_schema["properties"]["multi_requests"]["maxItems"] = 0
             # Short, literal structural previews distinguish stage-row tables
             # from similarly named component columns without exposing values.

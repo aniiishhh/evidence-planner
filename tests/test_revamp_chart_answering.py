@@ -86,11 +86,12 @@ def test_bad_scalar_does_not_discard_other_valid_chart_observations(fixture):
 
 
 @pytest.mark.parametrize('repair_ok', [True, False])
-def test_visual_writer_gets_only_one_checked_wording_repair(repair_ok):
+@pytest.mark.parametrize('is_visual', [True, False])
+def test_writer_gets_only_one_checked_wording_repair(repair_ok, is_visual):
     from evidence_planner.revamp.synthesis import synthesize
 
     calls = []
-    evidence = {'id': 'v', 'kind': 'visual_observation', 'text': 'Multi-turn Action rises faster than One-turn Action.',
+    evidence = {'id': 'v', 'kind': 'visual_observation' if is_visual else 'passage', 'text': 'Multi-turn Action rises faster than One-turn Action.',
                 'source': {}, 'image_sha256': 'hash', 'panel_ids': ['p'], 'observation_kind': 'comparison'}
 
     class Writer:
@@ -111,6 +112,18 @@ def test_visual_writer_gets_only_one_checked_wording_repair(repair_ok):
     assert len(calls) == 2
     assert answer['status'] == ('grounded_candidate' if repair_ok else 'rejected_unsupported_output')
     assert '99' not in ' '.join(s['text'] for s in answer['sentences'])
+
+
+def test_native_chart_labels_are_literal_and_limited_to_the_source_crop():
+    from evidence_planner.revamp.chart_answering import native_chart_labels
+
+    records = {'a': {'data': {'page': 2, 'bbox_pdf_top_left': [10, 10, 30, 30]}},
+               'source_page:p:2': {'data': {'words': [
+                   {'id': 'inside', 'text': '51.96', 'bbox_pdf_top_left': [12, 12, 18, 18]},
+                   {'id': 'outside', 'text': '99', 'bbox_pdf_top_left': [40, 40, 50, 50]}]}}}
+    rd = SimpleNamespace(get=records.__getitem__)
+    result = native_chart_labels(None, {'paper_id': 'p', 'anchor_ids': ['a']}, rd)
+    assert result == [{'id': 'inside', 'text': '51.96', 'position': [0.25, 0.25]}]
 
 
 def test_changed_pdf_cannot_replace_a_verified_stored_chart_crop(tmp_path):
