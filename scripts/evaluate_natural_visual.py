@@ -121,4 +121,6 @@ if __name__ == '__main__':
     args = parser.parse_args()
     bench.OUT, bench.QA = OUT, QA
     bench.RESULTS = Path('docs/results/visual-evidence-v2')
+    if args.stage == 'report' and (OUT / 'question-scoped-assessment.json').exists():
+        bench.JUDGMENTS = 'judgments-question-scoped'
     {'freeze': freeze, 'evaluate': bench.evaluate, 'report': bench.report}[args.stage]()

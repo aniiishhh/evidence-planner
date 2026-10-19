@@ -28,6 +28,7 @@ OUT = Path('artifacts/revamp/visual-evidence-v1')
 QA = Path('data/revamp/corpus-v1/qa/visual-chart-v1.json')
 DESCRIPTOR = 'data/revamp/corpus-v1/searchable.json'
 RESULTS = Path('docs/results/visual-evidence-v1')
+JUDGMENTS = 'judgments'
 
 
 class Reference(BaseModel):
@@ -394,7 +395,7 @@ def report():
                'paper_id': q['source']['paper_id']}
         for variant in ('engine', 'text'):
             saved = read(OUT / variant / (q['id'] + '.json'))
-            row[variant + '_grade'] = read(OUT / 'judgments' / variant / (q['id'] + '.json'))['grade']
+            row[variant + '_grade'] = read(OUT / JUDGMENTS / variant / (q['id'] + '.json'))['grade']
             row[variant + '_seconds'] = saved['wall_ms']/1000
             costs = [c.get('usage', {}).get('cost') for c in saved['model_calls']]
             row[variant + '_cost_usd'] = sum(c for c in costs if c is not None)
@@ -459,6 +460,8 @@ def report():
             'p95_regret': float(np.percentile([a['selected_regret'] for a in audits], 95)) if audits else None},
         'rows': rows, 'audits': audits, 'manifest_sha256': sha(OUT / 'manifest.json'),
         'summary_harness_sha256': sha(__file__),
+        'assessment_policy': read(OUT / 'question-scoped-assessment.json') if (OUT / 'question-scoped-assessment.json').exists() else None,
+        'isolated_timing_replay': read(OUT / 'isolated-timing-replay.json') if (OUT / 'isolated-timing-replay.json').exists() else None,
         'harness_repair': read(OUT / 'harness-repair.json') if (OUT / 'harness-repair.json').exists() else None}
     save(RESULTS.with_suffix('.json'), result)
     lines = ['Visual/chart evidence evaluation (100-paper corpus)',
@@ -477,6 +480,10 @@ def report():
         'Caption-insufficient does not mean the answer is absent from the full source prose. Automatic judging is fallible.', '']
     if result['harness_repair']:
         lines.insert(-1, 'One instrumentation-only retry is documented in harness_repair; original attempt, judgment, vectors and timings remain archived. No score-based retry of engine failures.')
+    if result['assessment_policy']:
+        lines.insert(-1, 'Question-scoped assessment corrects unrequested numerical-detail requirements and excludes unused source/draft assertions from the final answer. Applied to both systems; initial labels retained.')
+    if result['isolated_timing_replay']:
+        lines.insert(-1, 'Physical cases overlapping the grading correction were remeasured once after inference ended; initial samples retained. No answer reruns or estimator fitting.')
     lines.extend(f"{r['id']} [{r['subcategory']}] engine={r['engine_grade']} text={r['text_grade']} image={r['expected_image_used']} | {r['question']}" for r in rows)
     RESULTS.with_suffix('.txt').write_text('\n'.join(lines) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('rows', 'audits')}), flush=True)

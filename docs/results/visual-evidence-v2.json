@@ -1,0 +1,2393 @@
+{
+  "protocol": "visual-evidence-v2",
+  "questions": 26,
+  "papers": 26,
+  "inventory": {
+    "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
+    "chart_regions": 296,
+    "chart_papers": 85,
+    "families": {
+      "multi_panel": 132,
+      "line": 51,
+      "scatter": 24,
+      "bar": 71,
+      "other": 18
+    },
+    "captioned_candidates": 257,
+    "selection": "Same 27 source targets from v1; one authored natural question and fresh image reference/check each. Rejections retained, no replacement.",
+    "parent_sha256": "c72261cf6648769e0dad1977030d203a5769ce03ec58de1ecfa37560c898624c"
+  },
+  "category": "visual_chart",
+  "qualification": "Natural-language revision of the same source targets, frozen before predictions. References reread from images, not copied from old answers; one separate same-model check. Fallible automated development references. Wording/reference changes mean scores are not a controlled same-question before/after comparison.",
+  "grade_counts": {
+    "engine": {
+      "wrong": 4,
+      "complete": 14,
+      "unanswered": 7,
+      "partial": 1
+    },
+    "text": {
+      "wrong": 8,
+      "unanswered": 8,
+      "partial": 5,
+      "complete": 5
+    }
+  },
+  "paired_scorable_questions": 26,
+  "reference_disputes": [],
+  "paired_grade_counts": {
+    "engine": {
+      "wrong": 4,
+      "complete": 14,
+      "unanswered": 7,
+      "partial": 1
+    },
+    "text": {
+      "wrong": 8,
+      "unanswered": 8,
+      "partial": 5,
+      "complete": 5
+    }
+  },
+  "diagnostic_buckets": {
+    "answer_content": 3,
+    "complete": 14,
+    "compilation": 3,
+    "answer_validation": 3,
+    "no_visual_observations": 1,
+    "chart_reading_unavailable": 1,
+    "expected_region_missing": 1
+  },
+  "subcategories": {
+    "association": {
+      "engine": {
+        "unanswered": 1,
+        "wrong": 1
+      },
+      "text": {
+        "wrong": 1,
+        "partial": 1
+      }
+    },
+    "category_comparison": {
+      "engine": {
+        "complete": 1
+      },
+      "text": {
+        "unanswered": 1
+      }
+    },
+    "panel_comparison": {
+      "engine": {
+        "wrong": 2,
+        "complete": 2,
+        "unanswered": 2
+      },
+      "text": {
+        "wrong": 3,
+        "unanswered": 2,
+        "partial": 1
+      }
+    },
+    "ranking": {
+      "engine": {
+        "unanswered": 2,
+        "complete": 4
+      },
+      "text": {
+        "partial": 1,
+        "complete": 2,
+        "unanswered": 3
+      }
+    },
+    "trend": {
+      "engine": {
+        "wrong": 1,
+        "complete": 7,
+        "unanswered": 2,
+        "partial": 1
+      },
+      "text": {
+        "unanswered": 2,
+        "partial": 2,
+        "complete": 3,
+        "wrong": 4
+      }
+    }
+  },
+  "expected_region_retrieved": 20,
+  "expected_image_sent": 19,
+  "expected_image_used": 18,
+  "median_seconds": {
+    "engine": 15.364675916498527,
+    "text": 4.102205687202513
+  },
+  "answer_cost_usd": {
+    "engine": 0.11165713692,
+    "text": 0.032590782
+  },
+  "missing_cost_calls": {
+    "engine": 0,
+    "text": 0
+  },
+  "estimator": {
+    "operations": 49,
+    "selected_routes": {
+      "P05": 38,
+      "P06": 5,
+      "P05_POST": 1,
+      "N_POST": 1,
+      "N_ORDER": 4
+    },
+    "fastest_routes": {
+      "P05": 34,
+      "P06": 9,
+      "P05_POST": 1,
+      "N_POST": 1,
+      "N_ORDER": 4
+    },
+    "exact_fastest": 45,
+    "within_20_percent": 48,
+    "output_agreement": 49,
+    "median_idle_q_error": 1.210099217703979,
+    "median_in_run_q_error": 1.5800578603640274,
+    "p95_regret": 1.0520124540156324
+  },
+  "rows": [
+    {
+      "id": "VIS-001",
+      "question": "In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2604.06240v1",
+      "engine_grade": "wrong",
+      "engine_seconds": 20.82212879229337,
+      "engine_cost_usd": 0.0034432986000000002,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 5827.623709104955,
+        "embedding_ms": 236.30679119378328,
+        "answer_context_ms": 0,
+        "planning_ms": 11.51329092681408,
+        "estimated_operator_ms": 17.11358468603257,
+        "condition_context_ms": 0.003916677087545395,
+        "operator_ms": 10.7890828512609,
+        "materialization_ms": 0.00033387914299964905,
+        "result_overhead_ms": 0.17258338630199432,
+        "chart_reading_ms": 9950.805624946952,
+        "synthesis_ms": 4781.250999774784,
+        "total_ms": 20822.0449173823
+      },
+      "text_grade": "wrong",
+      "text_seconds": 5.534374749753624,
+      "text_cost_usd": 0.00131859,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_content"
+    },
+    {
+      "id": "VIS-002",
+      "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+      "subcategory": "trend",
+      "paper_id": "2604.18131v1",
+      "engine_grade": "wrong",
+      "engine_seconds": 17.58063462516293,
+      "engine_cost_usd": 0.0017076696,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2940.609459299594,
+        "embedding_ms": 0.016083940863609314,
+        "answer_context_ms": 0,
+        "planning_ms": 9.907542262226343,
+        "estimated_operator_ms": 11.72609502482766,
+        "condition_context_ms": 0.00400003045797348,
+        "operator_ms": 7.164665963500738,
+        "materialization_ms": 0.00029103830456733704,
+        "result_overhead_ms": 0.053668394684791565,
+        "chart_reading_ms": 8433.649166952819,
+        "synthesis_ms": 6184.624209068716,
+        "total_ms": 17580.08670900017
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 4.799336498603225,
+      "text_cost_usd": 0.000997248,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_content"
+    },
+    {
+      "id": "VIS-003",
+      "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+      "subcategory": "trend",
+      "paper_id": "2401.13649v2",
+      "engine_grade": "complete",
+      "engine_seconds": 14.051502459216863,
+      "engine_cost_usd": 0.0018039546,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2457.23933307454,
+        "embedding_ms": 0.006542075425386429,
+        "answer_context_ms": 0,
+        "planning_ms": 6.336582824587822,
+        "estimated_operator_ms": 9.883129317082249,
+        "condition_context_ms": 0.00620819628238678,
+        "operator_ms": 6.221999879926443,
+        "materialization_ms": 0.00020815059542655945,
+        "result_overhead_ms": 0.032708048820495605,
+        "chart_reading_ms": 7290.4465002939105,
+        "synthesis_ms": 4286.975624971092,
+        "total_ms": 14051.242125220597
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 4.657561958767474,
+      "text_cost_usd": 0.00127743,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-004",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2410.02907v2",
+      "engine_grade": "complete",
+      "engine_seconds": 20.238645541947335,
+      "engine_cost_usd": 0.0019274346,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 3463.5769589804113,
+        "embedding_ms": 0.009333249181509018,
+        "answer_context_ms": 0,
+        "planning_ms": 9.679874870926142,
+        "estimated_operator_ms": 10.100630836202962,
+        "condition_context_ms": 0.0044996850192546844,
+        "operator_ms": 8.289082907140255,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.045250169932842255,
+        "chart_reading_ms": 4753.553958144039,
+        "synthesis_ms": 11999.531166162342,
+        "total_ms": 20238.509458955377
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 5.0536181684583426,
+      "text_cost_usd": 0.001423548,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-006",
+      "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+      "subcategory": "category_comparison",
+      "paper_id": "2505.20013v2",
+      "engine_grade": "complete",
+      "engine_seconds": 13.292169125285,
+      "engine_cost_usd": 0.0020375376,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2436.3419162109494,
+        "embedding_ms": 0.010791700333356857,
+        "answer_context_ms": 0,
+        "planning_ms": 10.418500285595655,
+        "estimated_operator_ms": 11.194998095016269,
+        "condition_context_ms": 0.005207955837249756,
+        "operator_ms": 10.658499784767628,
+        "materialization_ms": 0.0002919696271419525,
+        "result_overhead_ms": 0.0838334672152996,
+        "chart_reading_ms": 6045.360582880676,
+        "synthesis_ms": 4785.789874847978,
+        "total_ms": 13292.111124843359
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 2.9610567088238895,
+      "text_cost_usd": 0.001137927,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-008",
+      "question": "In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?",
+      "subcategory": "association",
+      "paper_id": "2310.16042v2",
+      "engine_grade": "unanswered",
+      "engine_seconds": 18.11467583430931,
+      "engine_cost_usd": 0.01165873464,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "clarification",
+      "chart_status": null,
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {},
+      "text_grade": "wrong",
+      "text_seconds": 2.927689999807626,
+      "text_cost_usd": 0.001114701,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "compilation"
+    },
+    {
+      "id": "VIS-009",
+      "question": "In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2306.07863v3",
+      "engine_grade": "unanswered",
+      "engine_seconds": 18.52363416692242,
+      "engine_cost_usd": 0.01337861112,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "clarification",
+      "chart_status": null,
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {},
+      "text_grade": "unanswered",
+      "text_seconds": 3.723263624124229,
+      "text_cost_usd": 0.001424283,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "compilation"
+    },
+    {
+      "id": "VIS-010",
+      "question": "In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?",
+      "subcategory": "trend",
+      "paper_id": "2411.02391v2",
+      "engine_grade": "unanswered",
+      "engine_seconds": 39.44892104063183,
+      "engine_cost_usd": 0.0029192906399999998,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 3412.500832695514,
+        "embedding_ms": 0.010041985660791397,
+        "answer_context_ms": 0,
+        "planning_ms": 9.928375016897917,
+        "estimated_operator_ms": 11.025254853200678,
+        "condition_context_ms": 0.005333218723535538,
+        "operator_ms": 10.145333595573902,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.045666471123695374,
+        "chart_reading_ms": 10323.187415953726,
+        "synthesis_ms": 25689.573915675282,
+        "total_ms": 39448.824249673635
+      },
+      "text_grade": "partial",
+      "text_seconds": 3.8701195404864848,
+      "text_cost_usd": 0.001275666,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_validation"
+    },
+    {
+      "id": "VIS-011",
+      "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+      "subcategory": "ranking",
+      "paper_id": "2606.10423v1",
+      "engine_grade": "unanswered",
+      "engine_seconds": 28.698405291885138,
+      "engine_cost_usd": 0.00799129044,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "clarification",
+      "chart_status": null,
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {},
+      "text_grade": "partial",
+      "text_seconds": 7.166174165904522,
+      "text_cost_usd": 0.0012054,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "compilation"
+    },
+    {
+      "id": "VIS-012",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "subcategory": "trend",
+      "paper_id": "2411.17465v1",
+      "engine_grade": "complete",
+      "engine_seconds": 13.142279374878854,
+      "engine_cost_usd": 0.0019517425199999999,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2307.5426248833537,
+        "embedding_ms": 0.007375143468379974,
+        "answer_context_ms": 0,
+        "planning_ms": 5.919875111430883,
+        "estimated_operator_ms": 9.953589377629624,
+        "condition_context_ms": 0.00125030055642128,
+        "operator_ms": 1.7494582571089268,
+        "materialization_ms": 0.00012479722499847412,
+        "result_overhead_ms": 0.012124888598918915,
+        "chart_reading_ms": 5814.60254220292,
+        "synthesis_ms": 5010.906625073403,
+        "total_ms": 13142.177582718432
+      },
+      "text_grade": "complete",
+      "text_seconds": 8.328119583893567,
+      "text_cost_usd": 0.001192905,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-013",
+      "question": "In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?",
+      "subcategory": "association",
+      "paper_id": "2401.13919v4",
+      "engine_grade": "wrong",
+      "engine_seconds": 9.994805000256747,
+      "engine_cost_usd": 0.01547000364,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "not_required",
+      "expected_region_retrieved": true,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {
+        "resolution_ms": 3078.2207921147346,
+        "embedding_ms": 0.007709022611379623,
+        "answer_context_ms": 0,
+        "planning_ms": 9.762291796505451,
+        "estimated_operator_ms": 16.298408180370306,
+        "condition_context_ms": 0.004958361387252808,
+        "operator_ms": 23.41433335095644,
+        "materialization_ms": 3.181499894708395,
+        "result_overhead_ms": 0.4838337190449238,
+        "chart_reading_ms": 0,
+        "synthesis_ms": 6876.670415978879,
+        "total_ms": 9994.523125234991
+      },
+      "text_grade": "partial",
+      "text_seconds": 4.6503779157064855,
+      "text_cost_usd": 0.001315944,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "no_visual_observations"
+    },
+    {
+      "id": "VIS-014",
+      "question": "In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2511.19663v1",
+      "engine_grade": "wrong",
+      "engine_seconds": 19.985216208267957,
+      "engine_cost_usd": 0.00346039764,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 6953.893416561186,
+        "embedding_ms": 0.01191580668091774,
+        "answer_context_ms": 0,
+        "planning_ms": 9.841457940638065,
+        "estimated_operator_ms": 11.758454974732548,
+        "condition_context_ms": 0.007667113095521927,
+        "operator_ms": 13.648665975779295,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.1293751411139965,
+        "chart_reading_ms": 8231.90737515688,
+        "synthesis_ms": 4770.308332983404,
+        "total_ms": 19984.00383396074
+      },
+      "text_grade": "wrong",
+      "text_seconds": 4.471628166735172,
+      "text_cost_usd": 0.001518804,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_content"
+    },
+    {
+      "id": "VIS-017",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "subcategory": "trend",
+      "paper_id": "2507.04103v4",
+      "engine_grade": "complete",
+      "engine_seconds": 16.297646707855165,
+      "engine_cost_usd": 0.00234922464,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2354.056333191693,
+        "embedding_ms": 0.008832663297653198,
+        "answer_context_ms": 0,
+        "planning_ms": 8.325832895934582,
+        "estimated_operator_ms": 9.96943136635118,
+        "condition_context_ms": 0.007375143468379974,
+        "operator_ms": 8.854750078171492,
+        "materialization_ms": 0.00020815059542655945,
+        "result_overhead_ms": 0.043457839637994766,
+        "chart_reading_ms": 6906.45350003615,
+        "synthesis_ms": 7016.614083666354,
+        "total_ms": 16297.460332978517
+      },
+      "text_grade": "wrong",
+      "text_seconds": 2.4981063324958086,
+      "text_cost_usd": 0.001157478,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-018",
+      "question": "On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?",
+      "subcategory": "ranking",
+      "paper_id": "2605.24785v2",
+      "engine_grade": "complete",
+      "engine_seconds": 7.634679208975285,
+      "engine_cost_usd": 0.00565918248,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "not_required",
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {
+        "resolution_ms": 7626.65779190138,
+        "embedding_ms": 0,
+        "answer_context_ms": 0,
+        "planning_ms": 2.8297086246311665,
+        "estimated_operator_ms": 4.700348624467894,
+        "condition_context_ms": 0.0027921050786972046,
+        "operator_ms": 2.3416243493556976,
+        "materialization_ms": 2.1606660448014736,
+        "result_overhead_ms": 0.14533475041389465,
+        "chart_reading_ms": 0,
+        "synthesis_ms": 0.059250276535749435,
+        "total_ms": 7634.535499848425
+      },
+      "text_grade": "complete",
+      "text_seconds": 5.801756792701781,
+      "text_cost_usd": 0.001395471,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-020",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "subcategory": "ranking",
+      "paper_id": "2604.08516v1",
+      "engine_grade": "unanswered",
+      "engine_seconds": 12.62321687489748,
+      "engine_cost_usd": 0.0014827596,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "unavailable",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": false,
+      "timing": {
+        "resolution_ms": 2600.3663749434054,
+        "embedding_ms": 0.013041775673627853,
+        "answer_context_ms": 0,
+        "planning_ms": 9.560625068843365,
+        "estimated_operator_ms": 9.787168597344044,
+        "condition_context_ms": 0.00600004568696022,
+        "operator_ms": 9.779749903827906,
+        "materialization_ms": 0.00020815059542655945,
+        "result_overhead_ms": 0.039000995457172394,
+        "chart_reading_ms": 5029.377415776253,
+        "synthesis_ms": 4969.557750038803,
+        "total_ms": 12623.145957943052
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 3.0960524580441415,
+      "text_cost_usd": 0.001104705,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "chart_reading_unavailable"
+    },
+    {
+      "id": "VIS-021",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "subcategory": "ranking",
+      "paper_id": "2506.03533v2",
+      "engine_grade": "complete",
+      "engine_seconds": 10.455207291990519,
+      "engine_cost_usd": 0.0016212336,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2857.5659161433578,
+        "embedding_ms": 0.003958120942115784,
+        "answer_context_ms": 0,
+        "planning_ms": 1.3234163634479046,
+        "estimated_operator_ms": 9.96943136635118,
+        "condition_context_ms": 0.0015003606677055359,
+        "operator_ms": 1.3501672074198723,
+        "materialization_ms": 0.00012479722499847412,
+        "result_overhead_ms": 0.014666002243757248,
+        "chart_reading_ms": 4212.827167008072,
+        "synthesis_ms": 3380.685208365321,
+        "total_ms": 10455.059458035976
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 2.455663375556469,
+      "text_cost_usd": 0.001229067,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-022",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "subcategory": "trend",
+      "paper_id": "2609.27770v1",
+      "engine_grade": "unanswered",
+      "engine_seconds": 14.277731583919376,
+      "engine_cost_usd": 0.0019025916000000001,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2503.595291171223,
+        "embedding_ms": 0.012291129678487778,
+        "answer_context_ms": 0,
+        "planning_ms": 6.184000056236982,
+        "estimated_operator_ms": 9.970018225378752,
+        "condition_context_ms": 0.004583969712257385,
+        "operator_ms": 6.873624864965677,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.03174971789121628,
+        "chart_reading_ms": 4372.602334246039,
+        "synthesis_ms": 7385.385625064373,
+        "total_ms": 14277.6356250979
+      },
+      "text_grade": "wrong",
+      "text_seconds": 4.334291833918542,
+      "text_cost_usd": 0.001173354,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_validation"
+    },
+    {
+      "id": "VIS-023",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "subcategory": "ranking",
+      "paper_id": "2506.02865v2",
+      "engine_grade": "complete",
+      "engine_seconds": 7.126151790842414,
+      "engine_cost_usd": 0.00409478496,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "not_required",
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {
+        "resolution_ms": 7118.840207811445,
+        "embedding_ms": 0,
+        "answer_context_ms": 0,
+        "planning_ms": 1.8902500160038471,
+        "estimated_operator_ms": 6.907133539837962,
+        "condition_context_ms": 0.009458046406507492,
+        "operator_ms": 2.5625419802963734,
+        "materialization_ms": 2.0334580913186073,
+        "result_overhead_ms": 0.11204183101654053,
+        "chart_reading_ms": 0,
+        "synthesis_ms": 0.07679220288991928,
+        "total_ms": 7125.978874973953
+      },
+      "text_grade": "complete",
+      "text_seconds": 3.3054467090405524,
+      "text_cost_usd": 0.001309917,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-024",
+      "question": "In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2202.08137v2",
+      "engine_grade": "unanswered",
+      "engine_seconds": 15.143977500032634,
+      "engine_cost_usd": 0.00351699264,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2007.3727499693632,
+        "embedding_ms": 271.3269591331482,
+        "answer_context_ms": 0,
+        "planning_ms": 10.24504192173481,
+        "estimated_operator_ms": 12.328334649907745,
+        "condition_context_ms": 0.004332978278398514,
+        "operator_ms": 7.778333034366369,
+        "materialization_ms": 0.0002919696271419525,
+        "result_overhead_ms": 0.06291596218943596,
+        "chart_reading_ms": 7475.230500102043,
+        "synthesis_ms": 5367.988583166152,
+        "total_ms": 15143.879000097513
+      },
+      "text_grade": "wrong",
+      "text_seconds": 3.11546116694808,
+      "text_cost_usd": 0.001307418,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "answer_validation"
+    },
+    {
+      "id": "VIS-025",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "subcategory": "ranking",
+      "paper_id": "2409.15637v2",
+      "engine_grade": "complete",
+      "engine_seconds": 10.670887166634202,
+      "engine_cost_usd": 0.0012418266,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2554.5178749598563,
+        "embedding_ms": 0.015958212316036224,
+        "answer_context_ms": 0,
+        "planning_ms": 11.288875248283148,
+        "estimated_operator_ms": 10.080770839798653,
+        "condition_context_ms": 0.002834014594554901,
+        "operator_ms": 9.286416228860617,
+        "materialization_ms": 0.00016577541828155518,
+        "result_overhead_ms": 0.02154335379600525,
+        "chart_reading_ms": 3054.832165595144,
+        "synthesis_ms": 5037.142041604966,
+        "total_ms": 10670.711666811258
+      },
+      "text_grade": "unanswered",
+      "text_seconds": 2.9137163744308054,
+      "text_cost_usd": 0.001119699,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-026",
+      "question": "In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?",
+      "subcategory": "trend",
+      "paper_id": "2310.08740v3",
+      "engine_grade": "partial",
+      "engine_seconds": 8.09226333303377,
+      "engine_cost_usd": 0.0033606669599999996,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "not_required",
+      "expected_region_retrieved": false,
+      "expected_image_sent": false,
+      "expected_image_used": false,
+      "timing": {
+        "resolution_ms": 8064.796874765307,
+        "embedding_ms": 0,
+        "answer_context_ms": 0,
+        "planning_ms": 2.3560826666653156,
+        "estimated_operator_ms": 20.490728514446793,
+        "condition_context_ms": 0.0015003606677055359,
+        "operator_ms": 17.240917310118675,
+        "materialization_ms": 6.699957884848118,
+        "result_overhead_ms": 0.5604587495326996,
+        "chart_reading_ms": 0,
+        "synthesis_ms": 0.2823341637849808,
+        "total_ms": 8092.207749839872
+      },
+      "text_grade": "wrong",
+      "text_seconds": 5.635459624696523,
+      "text_cost_usd": 0.00119658,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "expected_region_missing"
+    },
+    {
+      "id": "VIS-027",
+      "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+      "subcategory": "trend",
+      "paper_id": "2609.05513v1",
+      "engine_grade": "complete",
+      "engine_seconds": 12.51363766612485,
+      "engine_cost_usd": 0.0023478546,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2192.5385831855237,
+        "embedding_ms": 0.006583984941244125,
+        "answer_context_ms": 0,
+        "planning_ms": 5.569790955632925,
+        "estimated_operator_ms": 11.096098234886998,
+        "condition_context_ms": 0.004999805241823196,
+        "operator_ms": 7.3026251047849655,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.0638328492641449,
+        "chart_reading_ms": 6029.218417126685,
+        "synthesis_ms": 4274.791166186333,
+        "total_ms": 12512.703458312899
+      },
+      "text_grade": "complete",
+      "text_seconds": 3.036237958353013,
+      "text_cost_usd": 0.001349313,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-028",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "subcategory": "trend",
+      "paper_id": "2210.03945v2",
+      "engine_grade": "complete",
+      "engine_seconds": 21.731757749803364,
+      "engine_cost_usd": 0.0025502736,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2462.9063331522048,
+        "embedding_ms": 0.013916287571191788,
+        "answer_context_ms": 0,
+        "planning_ms": 10.440791957080364,
+        "estimated_operator_ms": 16.820746208823998,
+        "condition_context_ms": 0.004999805241823196,
+        "operator_ms": 14.820749871432781,
+        "materialization_ms": 0.000250060111284256,
+        "result_overhead_ms": 0.09791646152734756,
+        "chart_reading_ms": 7125.62962481752,
+        "synthesis_ms": 12113.675000146031,
+        "total_ms": 21731.629666872323
+      },
+      "text_grade": "wrong",
+      "text_seconds": 5.180728916544467,
+      "text_cost_usd": 0.001220394,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-029",
+      "question": "In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?",
+      "subcategory": "panel_comparison",
+      "paper_id": "2504.10127v2",
+      "engine_grade": "complete",
+      "engine_seconds": 24.220597583334893,
+      "engine_cost_usd": 0.0069306678,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 6276.046874932945,
+        "embedding_ms": 0.012875068932771683,
+        "answer_context_ms": 17.14762533083558,
+        "planning_ms": 14.815582893788815,
+        "estimated_operator_ms": 19.296238080317483,
+        "condition_context_ms": 0.0021667219698429108,
+        "operator_ms": 19.777209032326937,
+        "materialization_ms": 0.0005830079317092896,
+        "result_overhead_ms": 0.13420870527625084,
+        "chart_reading_ms": 7900.856082793325,
+        "synthesis_ms": 9985.760250128806,
+        "total_ms": 24220.375541131943
+      },
+      "text_grade": "partial",
+      "text_seconds": 2.580375833902508,
+      "text_cost_usd": 0.001435602,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-031",
+      "question": "In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?",
+      "subcategory": "trend",
+      "paper_id": "2410.13825v2",
+      "engine_grade": "complete",
+      "engine_seconds": 19.848637250252068,
+      "engine_cost_usd": 0.0039594156,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 3622.886166907847,
+        "embedding_ms": 0.015124678611755371,
+        "answer_context_ms": 0,
+        "planning_ms": 16.06520777568221,
+        "estimated_operator_ms": 19.464202460113682,
+        "condition_context_ms": 0.0072503462433815,
+        "operator_ms": 20.711250137537718,
+        "materialization_ms": 0.00037532299757003784,
+        "result_overhead_ms": 0.26329047977924347,
+        "chart_reading_ms": 10963.54924980551,
+        "synthesis_ms": 5220.420208759606,
+        "total_ms": 19848.49016694352
+      },
+      "text_grade": "partial",
+      "text_seconds": 3.158352958969772,
+      "text_cost_usd": 0.001091475,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    },
+    {
+      "id": "VIS-032",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "subcategory": "trend",
+      "paper_id": "2505.00684v2",
+      "engine_grade": "complete",
+      "engine_seconds": 15.58537433296442,
+      "engine_cost_usd": 0.0028896966,
+      "engine_calls_missing_cost": 0,
+      "engine_status": "ok",
+      "chart_status": "ok",
+      "expected_region_retrieved": true,
+      "expected_image_sent": true,
+      "expected_image_used": true,
+      "timing": {
+        "resolution_ms": 2620.936832856387,
+        "embedding_ms": 0.013124663382768631,
+        "answer_context_ms": 0,
+        "planning_ms": 8.433500304818153,
+        "estimated_operator_ms": 10.028939953561949,
+        "condition_context_ms": 0.003125052899122238,
+        "operator_ms": 3.1775832176208496,
+        "materialization_ms": 0.00033387914299964905,
+        "result_overhead_ms": 0.03937399014830589,
+        "chart_reading_ms": 4597.54520887509,
+        "synthesis_ms": 8350.045750383288,
+        "total_ms": 15584.821625147015
+      },
+      "text_grade": "complete",
+      "text_seconds": 5.059911709278822,
+      "text_cost_usd": 0.001297863,
+      "text_calls_missing_cost": 0,
+      "diagnostic_bucket": "complete"
+    }
+  ],
+  "audits": [
+    {
+      "id": "VIS-001:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 23.70920847170055,
+        "P06": 24.636000161990523
+      },
+      "samples_ms": {
+        "P05": [
+          22.51924993470311,
+          24.899167008697987
+        ],
+        "P06": [
+          22.89833314716816,
+          26.373667176812887
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 17.11358468603257,
+        "P06": 33.53845443840029
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.3854028192615346,
+      "in_run_q_error": 1.5611735544457594
+    },
+    {
+      "id": "VIS-002:1",
+      "selected": "P06",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 44.080021092668176,
+        "P06": 12.61254190467298
+      },
+      "samples_ms": {
+        "P05": [
+          52.229834254831076,
+          35.930207930505276
+        ],
+        "P06": [
+          12.22599996253848,
+          12.99908384680748
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 134.90519220931264,
+        "P06": 32.58979228839892
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 2.5839194457958006,
+      "in_run_q_error": 1.5214304456406087
+    },
+    {
+      "id": "VIS-002:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 6.306416355073452,
+        "P06": 64.31216630153358
+      },
+      "samples_ms": {
+        "P05": [
+          6.463582627475262,
+          6.149250082671642
+        ],
+        "P06": [
+          66.71633291989565,
+          61.90799968317151
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 11.72609502482766,
+        "P06": 184.47635798590142
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.8593911921774922,
+      "in_run_q_error": 1.624422155294168
+    },
+    {
+      "id": "VIS-003:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 18.005687277764082,
+        "P06": 25.170583045110106
+      },
+      "samples_ms": {
+        "P05": [
+          18.999540712684393,
+          17.01183384284377
+        ],
+        "P06": [
+          25.634208228439093,
+          24.70695786178112
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 21.42103585813446,
+        "P06": 26.767022524004652
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1896816560058845,
+      "in_run_q_error": 2.0029793613100635
+    },
+    {
+      "id": "VIS-003:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 10.892645921558142,
+        "P06": 59.471104526892304
+      },
+      "samples_ms": {
+        "P05": [
+          10.220875032246113,
+          11.56441681087017
+        ],
+        "P06": [
+          59.18858386576176,
+          59.75362518802285
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.883129317082249,
+        "P06": 189.28889755212222
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1021454411945233,
+      "in_run_q_error": 1.5800578603640274
+    },
+    {
+      "id": "VIS-004:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 18.075166270136833,
+        "P06": 32.55708399228752
+      },
+      "samples_ms": {
+        "P05": [
+          19.1598329693079,
+          16.990499570965767
+        ],
+        "P06": [
+          33.93220901489258,
+          31.181958969682455
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 18.99120012541432,
+        "P06": 28.814995222925987
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0506791385255982,
+      "in_run_q_error": 1.6023134763820561
+    },
+    {
+      "id": "VIS-004:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 12.434437405318022,
+        "P06": 60.315791983157396
+      },
+      "samples_ms": {
+        "P05": [
+          11.621207930147648,
+          13.247666880488396
+        ],
+        "P06": [
+          62.71816696971655,
+          57.913416996598244
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 10.100630836202962,
+        "P06": 186.07502216108756
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.2310555258341058,
+      "in_run_q_error": 1.211893944778046
+    },
+    {
+      "id": "VIS-006:1",
+      "selected": "P05",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 15.316770412027836,
+        "P06": 14.737187651917338
+      },
+      "samples_ms": {
+        "P05": [
+          18.28383281826973,
+          12.349708005785942
+        ],
+        "P06": [
+          24.82529217377305,
+          4.649083130061626
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 19.46267191437557,
+        "P06": 27.418026788393103
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0393279079970927,
+      "idle_q_error": 1.2706772636019974,
+      "in_run_q_error": 1.8679824839165298
+    },
+    {
+      "id": "VIS-006:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 9.910187683999538,
+        "P06": 56.75683310255408
+      },
+      "samples_ms": {
+        "P05": [
+          12.879250105470419,
+          6.941125262528658
+        ],
+        "P06": [
+          50.31650001183152,
+          63.197166193276644
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 11.194998095016269,
+        "P06": 184.18526678538038
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1296454166141694,
+      "in_run_q_error": 1.042110086135761
+    },
+    {
+      "id": "VIS-008:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 24.564625462517142,
+        "P06": 31.104791443794966
+      },
+      "samples_ms": {
+        "P05": [
+          24.581458885222673,
+          24.54779203981161
+        ],
+        "P06": [
+          32.14999986812472,
+          30.059583019465208
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 28.531133446093616,
+        "P06": 29.911178140967785
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.161472357460891,
+      "in_run_q_error": 1.1738708402908835
+    },
+    {
+      "id": "VIS-008:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 11.08460407704115,
+        "P06": 44.71904132515192
+      },
+      "samples_ms": {
+        "P05": [
+          12.032333295792341,
+          10.136874858289957
+        ],
+        "P06": [
+          45.79445766285062,
+          43.64362498745322
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 13.106541031079624,
+        "P06": 25.23363637095303
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1824094879695692,
+      "in_run_q_error": 1.2037094870720308
+    },
+    {
+      "id": "VIS-009:1",
+      "selected": "P05",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 36.412125220522285,
+        "P06": 34.335875418037176
+      },
+      "samples_ms": {
+        "P05": [
+          37.15004213154316,
+          35.67420830950141
+        ],
+        "P06": [
+          30.582958832383156,
+          38.088792003691196
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 29.48686193649557,
+        "P06": 30.11017138253918
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0604688180279924,
+      "idle_q_error": 1.2348592840751016,
+      "in_run_q_error": 3.239652921748034
+    },
+    {
+      "id": "VIS-010:1",
+      "selected": "P06",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 38.21712522767484,
+        "P06": 17.547479132190347
+      },
+      "samples_ms": {
+        "P05": [
+          40.007000323385,
+          36.42725013196468
+        ],
+        "P06": [
+          17.21316622570157,
+          17.881792038679123
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 134.90519220931264,
+        "P06": 32.58979228839892
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.8572349932939303,
+      "in_run_q_error": 1.3958972728726915
+    },
+    {
+      "id": "VIS-010:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 11.635478818789124,
+        "P06": 62.86914576776326
+      },
+      "samples_ms": {
+        "P05": [
+          10.678582824766636,
+          12.592374812811613
+        ],
+        "P06": [
+          58.980874717235565,
+          66.75741681829095
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 11.025254853200678,
+        "P06": 189.84902317790034
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0553478331080297,
+      "in_run_q_error": 1.0818353701473662
+    },
+    {
+      "id": "VIS-011:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 21.582124987617135,
+        "P06": 28.726249933242798
+      },
+      "samples_ms": {
+        "P05": [
+          21.814250387251377,
+          21.349999587982893
+        ],
+        "P06": [
+          26.49454213678837,
+          30.957957729697227
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 20.153951689453095,
+        "P06": 26.406179703790983
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0708631895208633,
+      "in_run_q_error": 2.4947699306370206
+    },
+    {
+      "id": "VIS-012:1",
+      "selected": "P06",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 33.89768744818866,
+        "P06": 19.210770959034562
+      },
+      "samples_ms": {
+        "P05": [
+          32.52224996685982,
+          35.27312492951751
+        ],
+        "P06": [
+          19.275750033557415,
+          19.14579188451171
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 134.90519220931264,
+        "P06": 32.58979228839892
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.6964333372093214,
+      "in_run_q_error": 3.200959505801237
+    },
+    {
+      "id": "VIS-012:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 10.29337546788156,
+        "P06": 66.90297950990498
+      },
+      "samples_ms": {
+        "P05": [
+          12.583791743963957,
+          8.002959191799164
+        ],
+        "P06": [
+          68.91808426007628,
+          64.88787475973368
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.953589377629624,
+        "P06": 188.60230473107552
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0341370411577953,
+      "in_run_q_error": 5.6499656583594415
+    },
+    {
+      "id": "VIS-013:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 19.11045820452273,
+        "P06": 33.3191875834018
+      },
+      "samples_ms": {
+        "P05": [
+          16.54929155483842,
+          21.67162485420704
+        ],
+        "P06": [
+          29.097999911755323,
+          37.540375255048275
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 21.05344158798875,
+        "P06": 23.712922510071134
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.101671208647744,
+      "in_run_q_error": 2.4605908747953946
+    },
+    {
+      "id": "VIS-013:2",
+      "selected": "P05_POST",
+      "fastest": "P05_POST",
+      "median_ms": {
+        "P05_POST": 20.454541547223926,
+        "P05_SCAN": 3398.8826458808035,
+        "P06_POST": 30.96789587289095,
+        "P06_SCAN": 2491.7925419285893
+      },
+      "samples_ms": {
+        "P05_POST": [
+          31.739375088363886,
+          9.169708006083965
+        ],
+        "P05_SCAN": [
+          2835.443874821067,
+          3962.32141694054
+        ],
+        "P06_POST": [
+          33.5551667958498,
+          28.3806249499321
+        ],
+        "P06_SCAN": [
+          2488.561541773379,
+          2495.0235420838
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05_POST": 16.298408180370306,
+        "P05_SCAN": 3438.1359109592204,
+        "P06_POST": 23.63011272071772,
+        "P06_SCAN": 2635.529722184726
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.2550024101040271,
+      "in_run_q_error": 1.661491518989218
+    },
+    {
+      "id": "VIS-014:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 10.93460456468165,
+        "P06": 17.303166445344687
+      },
+      "samples_ms": {
+        "P05": [
+          5.1826247945427895,
+          16.68658433482051
+        ],
+        "P06": [
+          7.5249578803777695,
+          27.081375010311604
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 21.055721982837674,
+        "P06": 25.367716437983567
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.9256043378877041,
+      "in_run_q_error": 3.262677461907555
+    },
+    {
+      "id": "VIS-014:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 13.382145902141929,
+        "P06": 66.12016703002155
+      },
+      "samples_ms": {
+        "P05": [
+          13.332958798855543,
+          13.431333005428314
+        ],
+        "P06": [
+          66.41149986535311,
+          65.82883419468999
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 11.758454974732548,
+        "P06": 176.95091181055608
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1380870982538513,
+      "in_run_q_error": 1.1717773471610347
+    },
+    {
+      "id": "VIS-017:1",
+      "selected": "P05",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 19.661604426801205,
+        "P06": 17.145312391221523
+      },
+      "samples_ms": {
+        "P05": [
+          20.765916910022497,
+          18.557291943579912
+        ],
+        "P06": [
+          22.50270778313279,
+          11.787916999310255
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 19.269249719338315,
+        "P06": 24.55071600259953
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.1467626823100658,
+      "idle_q_error": 1.020361701320894,
+      "in_run_q_error": 1.9969615194804966
+    },
+    {
+      "id": "VIS-017:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 11.388270882889628,
+        "P06": 64.50041686184704
+      },
+      "samples_ms": {
+        "P05": [
+          11.51441689580679,
+          11.262124869972467
+        ],
+        "P06": [
+          62.850709073245525,
+          66.15012465044856
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.96943136635118,
+        "P06": 188.5843454362926
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1423190013953368,
+      "in_run_q_error": 1.1203602180110526
+    },
+    {
+      "id": "VIS-018:1",
+      "selected": "N_POST",
+      "fastest": "N_POST",
+      "median_ms": {
+        "N_SCAN": 2494.425958255306,
+        "N_POST": 2.4344585835933685,
+        "N_ORDER": 3.0995626002550125
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2495.4354586079717,
+          2493.41645790264
+        ],
+        "N_POST": [
+          2.9364172369241714,
+          1.9324999302625656
+        ],
+        "N_ORDER": [
+          4.140083212405443,
+          2.059041988104582
+        ]
+      },
+      "idle_predicted_ms": {
+        "N_SCAN": 2585.995027356084,
+        "N_POST": 3.8923978330596607,
+        "N_ORDER": 4.29394377426004
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.5988761769421065,
+      "in_run_q_error": 1.8447751534961168
+    },
+    {
+      "id": "VIS-018:2",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "median_ms": {
+        "N_SCAN": 2519.8914995417,
+        "N_POST": 4.911333788186312,
+        "N_ORDER": 2.9298337176442146
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2499.510040972382,
+          2540.272958111018
+        ],
+        "N_POST": [
+          7.19487527385354,
+          2.627792302519083
+        ],
+        "N_ORDER": [
+          3.5543343983590603,
+          2.305333036929369
+        ]
+      },
+      "idle_predicted_ms": {
+        "N_SCAN": 2582.457288503593,
+        "N_POST": 5.7471226706763145,
+        "N_ORDER": 5.275806453840194
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.800718730919071,
+      "in_run_q_error": 3.1408686180353773
+    },
+    {
+      "id": "VIS-020:1",
+      "selected": "P05",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 14.007707824930549,
+        "P06": 6.313750287517905
+      },
+      "samples_ms": {
+        "P05": [
+          23.18049967288971,
+          4.834915976971388
+        ],
+        "P06": [
+          5.804917309433222,
+          6.822583265602589
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 20.813583535466602,
+        "P06": 26.725391243568772
+      },
+      "signature_agreement": true,
+      "selected_regret": 2.2186033952947692,
+      "idle_q_error": 1.4858664811970974,
+      "in_run_q_error": 1.9983786518201152
+    },
+    {
+      "id": "VIS-020:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 1.3793539255857468,
+        "P06": 35.426021087914705
+      },
+      "samples_ms": {
+        "P05": [
+          1.3478328473865986,
+          1.410875003784895
+        ],
+        "P06": [
+          35.92204209417105,
+          34.93000008165836
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.787168597344044,
+        "P06": 188.77772719328004
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 7.095473044155722,
+      "in_run_q_error": 1.0032481766529584
+    },
+    {
+      "id": "VIS-021:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 17.06552063114941,
+        "P06": 21.61841676570475
+      },
+      "samples_ms": {
+        "P05": [
+          12.001958210021257,
+          22.129083052277565
+        ],
+        "P06": [
+          15.832625329494476,
+          27.404208201915026
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 20.027141975645105,
+        "P06": 29.98242574880877
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1735441542339995,
+      "in_run_q_error": 1.0106089717091293
+    },
+    {
+      "id": "VIS-021:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 10.276041692122817,
+        "P06": 66.47070799954236
+      },
+      "samples_ms": {
+        "P05": [
+          11.213583406060934,
+          9.3384999781847
+        ],
+        "P06": [
+          66.42304128035903,
+          66.51837471872568
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.96943136635118,
+        "P06": 188.65789029315468
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0307550465522544,
+      "in_run_q_error": 7.3038374192010025
+    },
+    {
+      "id": "VIS-022:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 15.159542206674814,
+        "P06": 16.029061749577522
+      },
+      "samples_ms": {
+        "P05": [
+          20.50175005570054,
+          9.817334357649088
+        ],
+        "P06": [
+          25.464665610343218,
+          6.593457888811827
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 18.344550165047647,
+        "P06": 27.53959587353033
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.210099217703979,
+      "in_run_q_error": 3.338875456340103
+    },
+    {
+      "id": "VIS-022:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 10.250895516946912,
+        "P06": 61.799541814252734
+      },
+      "samples_ms": {
+        "P05": [
+          10.900457855314016,
+          9.601333178579807
+        ],
+        "P06": [
+          61.24662468209863,
+          62.35245894640684
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 9.970018225378752,
+        "P06": 188.29215240581252
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.02817219439511,
+      "in_run_q_error": 1.4437532795141086
+    },
+    {
+      "id": "VIS-023:1",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "median_ms": {
+        "N_SCAN": 2633.2109165377915,
+        "N_POST": 5.376354092732072,
+        "N_ORDER": 3.4409796353429556
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2627.709458116442,
+          2638.712374959141
+        ],
+        "N_POST": [
+          5.4159583523869514,
+          5.336749833077192
+        ],
+        "N_ORDER": [
+          3.7721670232713223,
+          3.109792247414589
+        ]
+      },
+      "idle_predicted_ms": {
+        "N_SCAN": 2608.1783757060844,
+        "N_POST": 7.3557480293999555,
+        "N_ORDER": 6.907133539837962
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 2.007316018058776,
+      "in_run_q_error": 1.4670926220892972
+    },
+    {
+      "id": "VIS-024:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 2.1712500602006912,
+        "P06": 62.077604001387954
+      },
+      "samples_ms": {
+        "P05": [
+          2.45012529194355,
+          1.8923748284578323
+        ],
+        "P06": [
+          62.07316601648927,
+          62.08204198628664
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 12.328334649907745,
+        "P06": 125.84714793991273
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 5.6779893186362065,
+      "in_run_q_error": 1.5721826491851958
+    },
+    {
+      "id": "VIS-025:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 3.4882291220128536,
+        "P06": 8.949437411502004
+      },
+      "samples_ms": {
+        "P05": [
+          3.8658329285681248,
+          3.1106253154575825
+        ],
+        "P06": [
+          8.947041817009449,
+          8.951833005994558
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 19.232190811492423,
+        "P06": 25.1918038698894
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 5.513454001666796,
+      "in_run_q_error": 1.9357367129106213
+    },
+    {
+      "id": "VIS-025:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 6.602624896913767,
+        "P06": 53.54741704650223
+      },
+      "samples_ms": {
+        "P05": [
+          1.3959580101072788,
+          11.809291783720255
+        ],
+        "P06": [
+          35.55579204112291,
+          71.53904205188155
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 10.080770839798653,
+        "P06": 190.45925005967797
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.52678230206757,
+      "in_run_q_error": 1.0830076360170064
+    },
+    {
+      "id": "VIS-026:1",
+      "selected": "P06",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 37.26797900162637,
+        "P06": 18.07564590126276
+      },
+      "samples_ms": {
+        "P05": [
+          38.054291158914566,
+          36.48166684433818
+        ],
+        "P06": [
+          18.153791781514883,
+          17.997500021010637
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 134.90519220931264,
+        "P06": 32.58979228839892
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.802966957110075,
+      "in_run_q_error": 1.4304071246334087
+    },
+    {
+      "id": "VIS-026:2",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "median_ms": {
+        "N_SCAN": 2613.9236874878407,
+        "N_POST": 16.92302036099136,
+        "N_ORDER": 16.526709077879786
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          1251.5630000270903,
+          3976.284374948591
+        ],
+        "N_POST": [
+          22.10154104977846,
+          11.744499672204256
+        ],
+        "N_ORDER": [
+          16.86258427798748,
+          16.190833877772093
+        ]
+      },
+      "idle_predicted_ms": {
+        "N_SCAN": 2955.760882525702,
+        "N_POST": 23.214490073672252,
+        "N_ORDER": 18.10528971375349
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0955169373669533,
+      "in_run_q_error": 1.0494723031537523
+    },
+    {
+      "id": "VIS-026:3",
+      "selected": "N_ORDER",
+      "fastest": "N_ORDER",
+      "median_ms": {
+        "N_SCAN": 2675.8721044752747,
+        "N_POST": 13.906187377870083,
+        "N_ORDER": 12.882082955911756
+      },
+      "samples_ms": {
+        "N_SCAN": [
+          2674.9111670069396,
+          2676.8330419436097
+        ],
+        "N_POST": [
+          13.632874935865402,
+          14.179499819874763
+        ],
+        "N_ORDER": [
+          18.20683293044567,
+          7.55733298137784
+        ]
+      },
+      "idle_predicted_ms": {
+        "N_SCAN": 2960.514964020894,
+        "N_POST": 17.26628365698967,
+        "N_ORDER": 15.576584061515778
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.2091665699425946,
+      "in_run_q_error": 2.3057954149744093
+    },
+    {
+      "id": "VIS-027:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 17.054771073162556,
+        "P06": 23.793104104697704
+      },
+      "samples_ms": {
+        "P05": [
+          16.780416946858168,
+          17.329125199466944
+        ],
+        "P06": [
+          23.060208186507225,
+          24.526000022888184
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 19.83652202060071,
+        "P06": 31.165240663376316
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1631069063023383,
+      "in_run_q_error": 1.5406804817995554
+    },
+    {
+      "id": "VIS-027:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 8.651812560856342,
+        "P06": 67.30243749916553
+      },
+      "samples_ms": {
+        "P05": [
+          9.88570787012577,
+          7.417917251586914
+        ],
+        "P06": [
+          71.47725019603968,
+          63.12762480229139
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 11.096098234886998,
+        "P06": 184.25591597138578
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.2825171785493148,
+      "in_run_q_error": 1.5062492246954697
+    },
+    {
+      "id": "VIS-028:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 19.882604014128447,
+        "P06": 23.408937733620405
+      },
+      "samples_ms": {
+        "P05": [
+          21.06570778414607,
+          18.699500244110823
+        ],
+        "P06": [
+          22.849959321320057,
+          23.967916145920753
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 29.389061243581384,
+        "P06": 30.776260414375713
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.4781293849989525,
+      "in_run_q_error": 1.5817579950647676
+    },
+    {
+      "id": "VIS-028:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 11.031499831005931,
+        "P06": 28.602770529687405
+      },
+      "samples_ms": {
+        "P05": [
+          11.221374850720167,
+          10.841624811291695
+        ],
+        "P06": [
+          28.90091622248292,
+          28.30462483689189
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 16.820746208823998,
+        "P06": 50.5882411179869
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.5247923189507189,
+      "in_run_q_error": 1.127477744739948
+    },
+    {
+      "id": "VIS-029:1",
+      "selected": "P06",
+      "fastest": "P06",
+      "median_ms": {
+        "P05": 34.04825064353645,
+        "P06": 17.050979426130652
+      },
+      "samples_ms": {
+        "P05": [
+          34.190334379673004,
+          33.90616690739989
+        ],
+        "P06": [
+          16.957334242761135,
+          17.14462460950017
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 134.90519220931264,
+        "P06": 32.58979228839892
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.9113149734058685,
+      "in_run_q_error": 1.403512504224088
+    },
+    {
+      "id": "VIS-029:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 17.513707978650928,
+        "P06": 25.44185402803123
+      },
+      "samples_ms": {
+        "P05": [
+          20.76870808377862,
+          14.258707873523235
+        ],
+        "P06": [
+          24.843416176736355,
+          26.040291879326105
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 17.77877541155173,
+        "P06": 34.256204885220946
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0151348551217092,
+      "in_run_q_error": 1.0520659623039237
+    },
+    {
+      "id": "VIS-029:3",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 11.329020606353879,
+        "P06": 14.473145827651024
+      },
+      "samples_ms": {
+        "P05": [
+          11.715083383023739,
+          10.942957829684019
+        ],
+        "P06": [
+          16.37145783752203,
+          12.574833817780018
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 10.520069040726625,
+        "P06": 17.89532709070325
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.076896032002788,
+      "in_run_q_error": 1.9856064819816939
+    },
+    {
+      "id": "VIS-031:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 26.51868760585785,
+        "P06": 35.85862508043647
+      },
+      "samples_ms": {
+        "P05": [
+          24.930750019848347,
+          28.10662519186735
+        ],
+        "P06": [
+          36.70179191976786,
+          35.01545824110508
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 28.41874188245156,
+        "P06": 25.970723872505683
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0716496345835003,
+      "in_run_q_error": 2.5458086658961663
+    },
+    {
+      "id": "VIS-031:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 21.78850001655519,
+        "P06": 37.672625156119466
+      },
+      "samples_ms": {
+        "P05": [
+          20.5382090061903,
+          23.03879102692008
+        ],
+        "P06": [
+          40.615583304315805,
+          34.729667007923126
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 19.464202460113682,
+        "P06": 33.49298381832945
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.1194139632078166,
+      "in_run_q_error": 1.077614969495751
+    },
+    {
+      "id": "VIS-032:1",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 24.177604587748647,
+        "P06": 33.96666678600013
+      },
+      "samples_ms": {
+        "P05": [
+          26.8760840408504,
+          21.479125134646893
+        ],
+        "P06": [
+          36.13608377054334,
+          31.79724980145693
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 22.058174634602054,
+        "P06": 32.4904700935429
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.0960836509935823,
+      "in_run_q_error": 2.431331578541266
+    },
+    {
+      "id": "VIS-032:2",
+      "selected": "P05",
+      "fastest": "P05",
+      "median_ms": {
+        "P05": 13.763999566435814,
+        "P06": 63.141999300569296
+      },
+      "samples_ms": {
+        "P05": [
+          14.94554104283452,
+          12.582458090037107
+        ],
+        "P06": [
+          65.06583280861378,
+          61.218165792524815
+        ]
+      },
+      "idle_predicted_ms": {
+        "P05": 10.028939953561949,
+        "P06": 187.90029539438493
+      },
+      "signature_agreement": true,
+      "selected_regret": 1.0,
+      "idle_q_error": 1.3724281559335985,
+      "in_run_q_error": 3.117200055151795
+    }
+  ],
+  "manifest_sha256": "49030d1901d4c1963be83ba0795cfe87e0092cca075f8317cba51cadd99edae2",
+  "summary_harness_sha256": "7cc5fe71c5fabb4b7c6f639d1041a10491e016d350c9a01ba4b33e298508588b",
+  "assessment_policy": {
+    "questions_sha256": "a922e01bc432ae42be90351b3c53a4974e3fbb53cfb4d372ef302f0a40bf27b3",
+    "script_sha256": "2062fdc39bbc257ff620c63831989fe80d9f6efe32bce3930f6610b957faebd1",
+    "policy": "Assess ONLY what the natural-language QUESTION asks. References may contain supplemental numeric anchors; those are NOT mandatory answer details unless the question explicitly requests values. A qualitative trend or a model ranking can be COMPLETE without percentages, endpoint coordinates, all intermediate values, or numerical gap sizes. Numeric settings mentioned in the question do not request every measured score. Do not add requirements from reference.required_facts. The final engine answer is ONLY answer.sentences[*].text; answer.sources are supporting evidence, never extra user-visible assertions. A rejected answer without sentences is unanswered, not wrong because an unused source/draft contains an incorrect assertion. A passage-only answer is answer.answer. Do not excuse actual reversed rankings, incorrect trends, mismatched benchmark scopes or unsupported claims. If the question is ambiguous across benchmarks and the reference assumes one unstated scope, flag reference_problem rather than imposing that hidden scope.",
+    "original_judgments": "artifacts/revamp/visual-evidence-v2/judgments",
+    "note": "One assessment correction applied to BOTH variants. No answer, question, reference, engine or estimator changes. Initial labels retained."
+  },
+  "isolated_timing_replay": {
+    "script_sha256": "9592ff1602915c7cf09e7f3dbd2af877a33712bb95bc27c83d361cb8ed65d187",
+    "cases": [
+      "VIS-017",
+      "VIS-018",
+      "VIS-020",
+      "VIS-021",
+      "VIS-022"
+    ],
+    "overlap_start": 1792426817.1032333,
+    "overlap_end": 1792426866.71743,
+    "reason": "Assessment correction overlapped these initial physical timings. Replay only those cases after all inference finished. Original samples retained; no answers rerun and no estimator fitting."
+  },
+  "harness_repair": null
+}

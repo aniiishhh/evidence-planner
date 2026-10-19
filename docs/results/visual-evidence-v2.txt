@@ -1,0 +1,44 @@
+Visual/chart evidence evaluation (100-paper corpus)
+26 frozen questions across 26 papers; automated image-checked references.
+Complete answers on 26 paired scorable questions: engine 14, text-only RAG 5.
+Grades: {"engine": {"wrong": 4, "complete": 14, "unanswered": 7, "partial": 1}, "text": {"wrong": 8, "unanswered": 8, "partial": 5, "complete": 5}}
+Subcategories: {"association": {"engine": {"unanswered": 1, "wrong": 1}, "text": {"wrong": 1, "partial": 1}}, "category_comparison": {"engine": {"complete": 1}, "text": {"unanswered": 1}}, "panel_comparison": {"engine": {"wrong": 2, "complete": 2, "unanswered": 2}, "text": {"wrong": 3, "unanswered": 2, "partial": 1}}, "ranking": {"engine": {"unanswered": 2, "complete": 4}, "text": {"partial": 1, "complete": 2, "unanswered": 3}}, "trend": {"engine": {"wrong": 1, "complete": 7, "unanswered": 2, "partial": 1}, "text": {"unanswered": 2, "partial": 2, "complete": 3, "wrong": 4}}}
+Paired scorable: 26; exclude disputed references from BOTH systems: []. Paired grades: {'engine': {'wrong': 4, 'complete': 14, 'unanswered': 7, 'partial': 1}, 'text': {'wrong': 8, 'unanswered': 8, 'partial': 5, 'complete': 5}}.
+Diagnostic buckets (not independent causal proof): {'answer_content': 3, 'complete': 14, 'compilation': 3, 'answer_validation': 3, 'no_visual_observations': 1, 'chart_reading_unavailable': 1, 'expected_region_missing': 1}
+Expected chart retrieved: 20/26; image sent: 19/26; image yielded visual observations: 18/26.
+Median seconds: {'engine': 15.364675916498527, 'text': 4.102205687202513}; answer-only costs USD: {'engine': 0.11165713692, 'text': 0.032590782}.
+Estimator: {"operations": 49, "selected_routes": {"P05": 38, "P06": 5, "P05_POST": 1, "N_POST": 1, "N_ORDER": 4}, "fastest_routes": {"P05": 34, "P06": 9, "P05_POST": 1, "N_POST": 1, "N_ORDER": 4}, "exact_fastest": 45, "within_20_percent": 48, "output_agreement": 49, "median_idle_q_error": 1.210099217703979, "median_in_run_q_error": 1.5800578603640274, "p95_regret": 1.0520124540156324}
+Routes: P05 = metadata filter then FAISS subset; P06 = global FAISS then filter; N_ORDER = ordered decimal covering index.
+Costs cover the retained answer attempts only; exclude the archived instrumentation failure, annotation, checking, judging, offline ingestion and embeddings. Missing costs reported in JSON.
+Physical route costs exclude all LLM/VLM calls. Timing audit uses two reversed-order post-idle samples per route.
+Chart QA is a deliberately curated semantic workload: route variety is measured, never forced.
+Caption-insufficient does not mean the answer is absent from the full source prose. Automatic judging is fallible.
+Question-scoped assessment corrects unrequested numerical-detail requirements and excludes unused source/draft assertions from the final answer. Applied to both systems; initial labels retained.
+Physical cases overlapping the grading correction were remeasured once after inference ended; initial samples retained. No answer reruns or estimator fitting.
+
+VIS-001 [panel_comparison] engine=wrong text=wrong image=True | In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?
+VIS-002 [trend] engine=wrong text=unanswered image=True | In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?
+VIS-003 [trend] engine=complete text=unanswered image=True | In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?
+VIS-004 [panel_comparison] engine=complete text=unanswered image=True | In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?
+VIS-006 [category_comparison] engine=complete text=unanswered image=True | In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?
+VIS-008 [association] engine=unanswered text=wrong image=False | In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?
+VIS-009 [panel_comparison] engine=unanswered text=unanswered image=False | In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?
+VIS-010 [trend] engine=unanswered text=partial image=True | In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?
+VIS-011 [ranking] engine=unanswered text=partial image=False | In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?
+VIS-012 [trend] engine=complete text=complete image=True | For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?
+VIS-013 [association] engine=wrong text=partial image=False | In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?
+VIS-014 [panel_comparison] engine=wrong text=wrong image=True | In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?
+VIS-017 [trend] engine=complete text=wrong image=True | In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?
+VIS-018 [ranking] engine=complete text=complete image=False | On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?
+VIS-020 [ranking] engine=unanswered text=unanswered image=False | In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?
+VIS-021 [ranking] engine=complete text=unanswered image=True | In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?
+VIS-022 [trend] engine=unanswered text=wrong image=True | In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?
+VIS-023 [ranking] engine=complete text=complete image=False | In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?
+VIS-024 [panel_comparison] engine=unanswered text=wrong image=True | In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?
+VIS-025 [ranking] engine=complete text=unanswered image=True | In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?
+VIS-026 [trend] engine=partial text=wrong image=False | In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?
+VIS-027 [trend] engine=complete text=complete image=True | In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?
+VIS-028 [trend] engine=complete text=wrong image=True | In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?
+VIS-029 [panel_comparison] engine=complete text=partial image=True | In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?
+VIS-031 [trend] engine=complete text=partial image=True | In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?
+VIS-032 [trend] engine=complete text=complete image=True | In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?
