@@ -196,7 +196,9 @@ def summarize(qs, manifest):
         if q['id']=='2406.14596v6:numeric':
             full_grade='complete'  # Verified, separate reference erratum; raw files remain unchanged.
         rows.append({'id': q['id'], 'kind': q['kind'], 'text_grade': grade['grade'], 'full_grade': full_grade,
-                     'text_seconds': text['wall_ms']/1000, 'full_seconds': full['wall_ms']/1000,
+                     'text_seconds': text['wall_ms']/1000 if text['wall_ms'] is not None else None,
+                     'full_seconds': full['wall_ms']/1000,
+                     'text_status': text['response']['status'],
                      'response_sha256': sha(OUT/'responses'/name), 'judgment_sha256': sha(OUT/'judgments'/name),
                      'text_calls': text['model_calls'], 'full_calls': full['model_calls']})
     groups = {}
@@ -206,10 +208,13 @@ def summarize(qs, manifest):
         for variant in ('full', 'text'):
             counts = Counter(r[variant+'_grade'] for r in selected)
             calls = [c for r in selected for c in r[variant+'_calls']]
+            times = [r[variant+'_seconds'] for r in selected if r[variant+'_seconds'] is not None]
             groups[name][variant] = {'questions': len(selected), 'grades': dict(counts),
                 'strict_successes': counts['complete']+counts['correct_refusal'],
-                'median_seconds': median(r[variant+'_seconds'] for r in selected),
-                'p95_seconds': float(np.percentile([r[variant+'_seconds'] for r in selected],95)),
+                'median_seconds': median(times),
+                'p95_seconds': float(np.percentile(times,95)),
+                'timed_questions': len(times),
+                'run_failures': sum(r.get('text_status')=='run_error' for r in selected) if variant=='text' else 0,
                 'reported_answering_cost_usd': sum(c.get('usage', {}).get('cost', 0) or 0 for c in calls),
                 'calls_without_reported_cost': sum(c.get('usage', {}).get('cost') is None for c in calls),
                 'answering_calls': len(calls)}

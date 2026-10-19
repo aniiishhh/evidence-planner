@@ -3,6 +3,8 @@
 from pathlib import Path
 from statistics import median
 
+import numpy as np
+
 from evidence_planner.revamp.source_adapter import read
 
 ROOT = Path('artifacts/revamp/estimator-refresh-v1')
@@ -40,6 +42,12 @@ def main():
         f"Median post-idle full planning time: {median(p['planning_ms'] for c in idle_checks for p in c['routes']):.3f} ms.",
         'This held-out post-idle set covers scoped numerical/semantic operations. It is not an independent post-idle accuracy claim for every hybrid route.',
         'The saved original QA timing factor was 4.59x, whereas the old estimator scored 1.26x on the fresh warm replay. Timing state matters; these are not interchangeable before/after measurements.', ''])
+    lines.append('POST-IDLE PREDICTION ERRORS INCLUDING UNCHOSEN ALTERNATIVES')
+    for route in sorted({p['id'] for c in idle_checks for p in c['routes']}):
+        alternatives = [p for c in idle_checks for p in c['routes'] if p['id']==route]
+        factors = [max(p['predicted_ms']/p['observed_ms'], p['observed_ms']/p['predicted_ms']) for p in alternatives]
+        lines.append(f"{route}: {len(alternatives)} eligible alternatives; median factor {median(factors):.2f}x; p95 {np.percentile(factors,95):.2f}x; within 2x {rate(sum(x<=2 for x in factors),len(factors))}.")
+    lines.append('')
     for key, title in [('qa_heldout', 'HELD-OUT QA OPERATIONS (independent of training/tuning)'),
                        ('qa_all', 'ALL QA OPERATIONS (includes training/tuning; descriptive)'),
                        ('all_heldout', 'ALL HELD-OUT OPERATIONS (QA plus curated scope probes)')]:
@@ -91,6 +99,8 @@ def main():
             'Fresh baseline answers are compared with preserved full-engine answers; this is not a simultaneous controlled latency experiment.',
             'Automatic development judgments, not human gold; partial answers are not counted as complete. Verified reference erratum applied separately to both scoring inputs.',
             'Costs exclude embeddings, ingestion, offline annotation and judging. Text-only RAG is not a full-PDF multimodal baseline.'])
+        lines.append('Reported costs cover the completed run only; interrupted harness attempts are not included. An output-directory setup error was fixed before any baseline predictions were saved.')
+        lines.append('Two baseline run failures are retained as unsuccessful: malformed JSON and a rejected model/provider identity. One call cost is unavailable; no replacement answers were generated.')
     demonstration = read(ROOT/'demonstration-runtime.json')
     lines.extend(['', 'FRESH CURATED DEMONSTRATION EXECUTIONS', f"Routes: {demonstration['routes']}",
                   demonstration['qualification']])

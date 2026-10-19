@@ -1,0 +1,152 @@
+ESTIMATOR IMPROVEMENT RESULTS
+
+Selected model: extra_trees_log plus route-specific execution-after-pause calibration
+Partitions (physical operations): {'train': 458, 'tune': 101, 'test': 57}
+Splits group explicitly paper-scoped operations together. Global-scope calibration still searches the same corpus; this is not unseen-corpus generalization.
+Models fit training timings only; tuning selects the model family.
+Prediction target: local database execution + evidence materialization + result assembly.
+LLM/network, query compilation, embedding and planning time are excluded from that prediction.
+
+QA COVERAGE
+Saved questions: 257; executable: 247; no program: 10.
+Original QA steps: 397.
+Excluded measured operations: 15.
+Eligible alternatives were measured twice in randomized order. All successful routes must match source IDs, values and populations.
+Saved non-multisource QA signatures were also compared, excluding presentation-only labels/citations.
+
+PRODUCTION-RELEVANT POST-IDLE VALIDATION
+The first hot-loop model failed a separate 26-case idle diagnostic: median prediction error 6.94x. That failure is retained.
+State correction fits 27 TRAIN-only observations (three per eligible route). The remaining 37 held-out QA operations exclude the initial diagnostic.
+One second idle before each measured alternative represents inference/network gaps. This pause is outside all cost timers.
+Before state correction: median factor 7.15x; p95 9.95x; within 2x 0/37 (0.0%); exact fastest 33/37 (89.2%).
+After state correction: median factor 1.17x; p95 1.98x; within 2x 35/37 (94.6%); exact fastest 34/37 (91.9%); within 20% of fastest 34/37 (91.9%).
+Post-idle selected routes: {'P05': 29, 'N_ORDER': 3, 'N_POST': 5}
+Median post-idle full planning time: 9.813 ms.
+This held-out post-idle set covers scoped numerical/semantic operations. It is not an independent post-idle accuracy claim for every hybrid route.
+The saved original QA timing factor was 4.59x, whereas the old estimator scored 1.26x on the fresh warm replay. Timing state matters; these are not interchangeable before/after measurements.
+
+POST-IDLE PREDICTION ERRORS INCLUDING UNCHOSEN ALTERNATIVES
+N_ORDER: 8 eligible alternatives; median factor 1.19x; p95 1.70x; within 2x 8/8 (100.0%).
+N_POST: 8 eligible alternatives; median factor 1.26x; p95 3.90x; within 2x 7/8 (87.5%).
+N_SCAN: 8 eligible alternatives; median factor 1.26x; p95 2.26x; within 2x 6/8 (75.0%).
+P05: 29 eligible alternatives; median factor 1.15x; p95 1.65x; within 2x 28/29 (96.6%).
+P06: 29 eligible alternatives; median factor 2.28x; p95 4.22x; within 2x 12/29 (41.4%).
+
+HELD-OUT QA OPERATIONS (independent of training/tuning)
+before: 57 operations; median prediction factor 1.26x; p95 2.72x; median absolute error 0.286 ms.
+  Within 2x: 52/57 (91.2%); exact fastest: 51/57 (89.5%); within 20% of fastest: 52/57 (91.2%).
+  Execution total 117.46 ms; fastest-possible total 81.70 ms; median regret 1.00x; p95 regret 1.60x.
+  Selected routes: {'N_ORDER': 12, 'P05': 41, 'N_POST': 3, 'P06_POST': 1}
+after: 57 operations; median prediction factor 1.09x; p95 1.63x; median absolute error 0.137 ms.
+  Within 2x: 56/57 (98.2%); exact fastest: 53/57 (93.0%); within 20% of fastest: 54/57 (94.7%).
+  Execution total 82.61 ms; fastest-possible total 81.70 ms; median regret 1.00x; p95 regret 1.07x.
+  Selected routes: {'N_ORDER': 15, 'P05': 41, 'P05_POST': 1}
+
+ALL QA OPERATIONS (includes training/tuning; descriptive)
+before: 397 operations; median prediction factor 1.26x; p95 2.38x; median absolute error 0.374 ms.
+  Within 2x: 364/397 (91.7%); exact fastest: 369/397 (92.9%); within 20% of fastest: 376/397 (94.7%).
+  Execution total 737.55 ms; fastest-possible total 660.76 ms; median regret 1.00x; p95 regret 1.21x.
+  Selected routes: {'P05': 313, 'N_ORDER': 66, 'N_POST': 12, 'P06_POST': 2, 'P06': 4}
+after: 397 operations; median prediction factor 1.07x; p95 1.34x; median absolute error 0.090 ms.
+  Within 2x: 396/397 (99.7%); exact fastest: 384/397 (96.7%); within 20% of fastest: 391/397 (98.5%).
+  Execution total 663.07 ms; fastest-possible total 660.76 ms; median regret 1.00x; p95 regret 1.00x.
+  Selected routes: {'P05': 313, 'N_ORDER': 59, 'N_POST': 19, 'P05_POST': 2, 'P06': 4}
+
+ALL HELD-OUT OPERATIONS (QA plus curated scope probes)
+before: 57 operations; median prediction factor 1.26x; p95 2.72x; median absolute error 0.286 ms.
+  Within 2x: 52/57 (91.2%); exact fastest: 51/57 (89.5%); within 20% of fastest: 52/57 (91.2%).
+  Execution total 117.46 ms; fastest-possible total 81.70 ms; median regret 1.00x; p95 regret 1.60x.
+  Selected routes: {'N_ORDER': 12, 'P05': 41, 'N_POST': 3, 'P06_POST': 1}
+after: 57 operations; median prediction factor 1.09x; p95 1.63x; median absolute error 0.137 ms.
+  Within 2x: 56/57 (98.2%); exact fastest: 53/57 (93.0%); within 20% of fastest: 54/57 (94.7%).
+  Execution total 82.61 ms; fastest-possible total 81.70 ms; median regret 1.00x; p95 regret 1.07x.
+  Selected routes: {'N_ORDER': 15, 'P05': 41, 'P05_POST': 1}
+
+HELD-OUT PREDICTION ERRORS FOR EVERY ELIGIBLE ROUTE, INCLUDING UNCHOSEN ALTERNATIVES
+N_ORDER: 15 eligible cases; median factor 1.58x -> 1.32x; after p95 2.00x; within 2x 14/15 (93.3%).
+N_POST: 15 eligible cases; median factor 1.29x -> 1.22x; after p95 1.61x; within 2x 15/15 (100.0%).
+N_SCAN: 15 eligible cases; median factor 1.24x -> 1.27x; after p95 1.36x; within 2x 15/15 (100.0%).
+P05: 41 eligible cases; median factor 1.22x -> 1.07x; after p95 1.16x; within 2x 41/41 (100.0%).
+P05_POST: 1 eligible cases; median factor 1.52x -> 1.06x; after p95 1.06x; within 2x 1/1 (100.0%).
+P05_SCAN: 1 eligible cases; median factor 3.11x -> 1.65x; after p95 1.65x; within 2x 1/1 (100.0%).
+P06: 41 eligible cases; median factor 2.75x -> 1.07x; after p95 1.47x; within 2x 40/41 (97.6%).
+P06_POST: 1 eligible cases; median factor 53.27x -> 1.15x; after p95 1.15x; within 2x 1/1 (100.0%).
+P06_SCAN: 1 eligible cases; median factor 1.65x -> 1.35x; after p95 1.35x; within 2x 1/1 (100.0%).
+
+QUESTION-LEVEL SUMS OVER THE FULL EXECUTABLE QA SET
+before: 247 questions; median prediction factor 1.16x; p95 2.60x; within 2x 219/247 (88.7%); within 20% of oracle execution 227/247 (91.9%).
+after: 247 questions; median prediction factor 1.06x; p95 1.39x; within 2x 247/247 (100.0%); within 20% of oracle execution 241/247 (97.6%).
+
+CURATED ROUTE DEMONSTRATION (selected after timing; not held-out evidence)
+Route distribution: {'N_POST': 5, 'N_ORDER': 5, 'P05': 5, 'P06': 5, 'P05_POST': 5, 'P06_POST': 5}
+Up to five competitive examples per selected route. The estimator chooses normally; no route overrides or artificial delays.
+Curated retrieval probes use existing document vectors to isolate physical operators; this is not an end-to-end natural-language accuracy test.
+The original QA workload remains naturally dominated by scoped retrieval; the demonstration is deliberately different.
+
+DEPLOYMENT AND OVERHEAD
+Hot-model runtime loaded and 57 held-out choices checked before state calibration.
+Median hot-state full planning time 0.708 ms; p95 0.949 ms.
+Latest active state-aware model: artifacts/revamp/native-cost-models/c8a4b0cc669104c00fda629c35f3827af4462920295c7a240dadd3a6f6c5437e.json
+Planning can exceed execution time for very small operations; accurate route costs do not guarantee end-to-end speedup.
+
+ACCURACY PRESERVATION
+Only cost features/prediction changed. Parsing, source data, embeddings, compiler and answer synthesizer were not changed.
+Equivalent physical results were checked; the existing answer-quality scores are preserved, not claimed as a fresh full-engine QA rerun.
+
+LIMITS
+Warm local reused handles, two randomized samples per eligible route; not a cold-storage or distributed benchmark.
+Full-workload numbers include training and tuning. Paper-held-out numbers above are the generalization estimate.
+Scan routes remain eligible baselines; they need not win on this indexed workload.
+
+TEXT-ONLY RAG COMPARISON
+new / full: strict success 198/231 (85.7%); outcomes {'complete': 198, 'unanswered': 13, 'wrong': 9, 'partial': 11}; median 7.27 s; p95 17.29 s; reported answering cost $0.7060.
+new / text: strict success 166/231 (71.9%); outcomes {'complete': 166, 'unanswered': 54, 'partial': 5, 'wrong': 6}; median 3.38 s; p95 9.03 s; reported answering cost $0.0349.
+pilot / full: strict success 20/26 (76.9%); outcomes {'complete': 19, 'wrong': 2, 'partial': 2, 'unanswered': 2, 'correct_refusal': 1}; median 9.35 s; p95 19.00 s; reported answering cost $0.1156.
+pilot / text: strict success 7/26 (26.9%); outcomes {'unanswered': 12, 'wrong': 3, 'partial': 4, 'complete': 6, 'correct_refusal': 1}; median 2.68 s; p95 6.11 s; reported answering cost $0.0220.
+all / full: strict success 218/257 (84.8%); outcomes {'complete': 217, 'unanswered': 15, 'wrong': 11, 'partial': 13, 'correct_refusal': 1}; median 7.47 s; p95 17.73 s; reported answering cost $0.8216.
+all / text: strict success 173/257 (67.3%); outcomes {'complete': 172, 'unanswered': 66, 'partial': 9, 'wrong': 9, 'correct_refusal': 1}; median 3.22 s; p95 8.85 s; reported answering cost $0.0570.
+figure_context: full 72/76 (94.7%); text 75/76 (98.7%)
+method: full 72/90 (80.0%); text 84/90 (93.3%)
+multi_source: full 1/5 (20.0%); text 0/5 (0.0%)
+numerical: full 53/60 (88.3%); text 7/60 (11.7%)
+pilot_control: full 20/26 (76.9%); text 7/26 (26.9%)
+Same questions/corpus/DeepSeek provider. Text baseline gets global prose-only lexical/vector retrieval, 20 spans/28000 characters and one answering call.
+Fresh baseline answers are compared with preserved full-engine answers; this is not a simultaneous controlled latency experiment.
+Automatic development judgments, not human gold; partial answers are not counted as complete. Verified reference erratum applied separately to both scoring inputs.
+Costs exclude embeddings, ingestion, offline annotation and judging. Text-only RAG is not a full-PDF multimodal baseline.
+Reported costs cover the completed run only; interrupted harness attempts are not included. An output-directory setup error was fixed before any baseline predictions were saved.
+Two baseline run failures are retained as unsuccessful: malformed JSON and a rejected model/provider identity. One call cost is unavailable; no replacement answers were generated.
+
+FRESH CURATED DEMONSTRATION EXECUTIONS
+Routes: {'N_POST': 5, 'N_ORDER': 5, 'P05': 5, 'P06': 5, 'P05_POST': 5, 'P06_POST': 5}
+Physical demonstration uses precompiled source-scoped operations. Display questions are descriptive; end-to-end NL compilation is covered by the saved original QA, not rerun for these probes.
+N_POST: predicted 1.230 ms; observed 1.606 ms; In X-Tree, what is the unweighted mean for map (67) across the reported configurations?
+N_POST: predicted 0.834 ms; observed 0.934 ms; In Fara-7B, what is the number of reported values for Success Rate across the reported configurations?
+N_POST: predicted 0.834 ms; observed 0.681 ms; In Fara-7B, what is the unweighted mean for Success Rate across the reported configurations?
+N_POST: predicted 0.740 ms; observed 0.796 ms; In Towards Enterprise-Ready Computer Using Generalist Agent, what is the number of reported values for Scenario Goal Completion (%) Normal across the reported configurations?
+N_POST: predicted 0.740 ms; observed 0.647 ms; In Towards Enterprise-Ready Computer Using Generalist Agent, what is the unweighted mean for Scenario Goal Completion (%) Normal across the reported configurations?
+N_ORDER: predicted 0.971 ms; observed 1.049 ms; In WALT, what is the number of reported values for CMS across the reported configurations?
+N_ORDER: predicted 0.744 ms; observed 0.590 ms; In WALT, what is the maximum for CMS across the reported configurations?
+N_ORDER: predicted 0.874 ms; observed 0.888 ms; In X-Tree, what is the maximum for map (67) across the reported configurations?
+N_ORDER: predicted 0.615 ms; observed 0.348 ms; In Fara-7B, what is the maximum for Success Rate across the reported configurations?
+N_ORDER: predicted 0.606 ms; observed 0.552 ms; In Towards Enterprise-Ready Computer Using Generalist Agent, what is the maximum for Scenario Goal Completion (%) Normal across the reported configurations?
+P05: predicted 1.989 ms; observed 2.134 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET.
+P05: predicted 1.747 ms; observed 1.396 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET.
+P05: predicted 1.904 ms; observed 1.457 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET.
+P05: predicted 1.575 ms; observed 1.146 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET.
+P05: predicted 1.514 ms; observed 0.990 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET.
+P06: predicted 5.169 ms; observed 5.195 ms; Find evidence about agent planning, tool use and evaluation across the research papers.
+P06: predicted 4.238 ms; observed 4.120 ms; Find evidence about agent planning, tool use and evaluation across the research papers.
+P06: predicted 4.413 ms; observed 4.813 ms; Find evidence about agent planning, tool use and evaluation across the research papers.
+P06: predicted 6.010 ms; observed 4.320 ms; Find evidence about agent planning, tool use and evaluation across the research papers.
+P06: predicted 4.592 ms; observed 4.026 ms; Find evidence about agent planning, tool use and evaluation across the research papers.
+P05_POST: predicted 2.519 ms; observed 3.281 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET and return the linked numerical measurements.
+P05_POST: predicted 2.449 ms; observed 2.271 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET and return the linked numerical measurements.
+P05_POST: predicted 3.206 ms; observed 2.858 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET and return the linked numerical measurements.
+P05_POST: predicted 2.018 ms; observed 1.171 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET and return the linked numerical measurements.
+P05_POST: predicted 1.678 ms; observed 1.085 ms; Find evidence about agent planning, tool use and evaluation in DOM-Q-NET and return the linked numerical measurements.
+P06_POST: predicted 7.161 ms; observed 4.892 ms; Find evidence about agent planning, tool use and evaluation across the research papers and return the linked numerical measurements.
+P06_POST: predicted 5.368 ms; observed 4.457 ms; Find evidence about agent planning, tool use and evaluation across the research papers and return the linked numerical measurements.
+P06_POST: predicted 10.096 ms; observed 8.667 ms; Find evidence about agent planning, tool use and evaluation across the research papers and return the linked numerical measurements.
+P06_POST: predicted 5.178 ms; observed 4.270 ms; Find evidence about agent planning, tool use and evaluation across the research papers and return the linked numerical measurements.
+P06_POST: predicted 4.552 ms; observed 3.660 ms; Find evidence about agent planning, tool use and evaluation across the research papers and return the linked numerical measurements.

@@ -8,7 +8,7 @@
 
 Use bounded measurements and focused tests; no ingestion rerun, answer-driven tuning, routing overrides or edits to frozen evaluation artifacts. Save a compact JSON report and a readable text report. Commit changes.
 
-Status: estimator and route demonstration complete; text-only comparison running.
+Status: complete. Detailed text results: `results/estimator-refresh-v1.txt`.
 
 - Recovered all 397 saved execution steps from 247/257 QA questions; ten questions had no executable program.
 - Measured 631 operations; 15 deliberately constructed operations were refused for incomplete source extraction. Successful alternatives preserve the same results.
@@ -16,3 +16,4 @@ Status: estimator and route demonstration complete; text-only comparison running
 - A post-idle audit exposed a 6.94x error. Added train-only route calibration for gaps between operations; remaining held-out error is 1.17x median, 35/37 within 2x, 34/37 exact fastest.
 - Curated physical demonstration: six routes, five examples each. It uses precompiled queries/document vectors and is labeled separately from natural-language QA.
 - Production uses the state-aware fitted model. Frozen QA answers/references and ingestion are unchanged.
+- Text-only RAG assessment completed on all 257 questions: 173/257 strict successes versus 218/257 preserved engine successes. Two baseline run failures are retained. Text RAG is stronger on method/caption explanation; the structured engine's advantage is numerical evidence.
