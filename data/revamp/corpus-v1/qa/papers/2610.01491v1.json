@@ -1,0 +1,866 @@
+{
+  "paper_id": "2610.01491v1",
+  "bindings": {
+    "tasks": "07f0aac468d69de34a82c1ff8b13115e885b64945be8dae53a074797f665b577",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2610.01491v1:numeric",
+      "question": "In the table of primary failure modes for 102 failed GPT 5.5 trajectories at 25 steps with Guide Text and MASM, what is the maximum Share value reported across all listed failure-mode rows and the Total row, in percent?",
+      "answer": "100 percent",
+      "quote": "100%",
+      "id": "2610.01491v1:numeric",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2610.01491v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories",
+        "short_name": "Auditing Web Agent Evaluation on WebArena-Lite",
+        "caption": "Table 6: Primary failure modes for 102 failed GPT 5.5 trajectories at 25 steps with Guide Text and MASM.",
+        "header": "Share",
+        "reference": {
+          "exact_fraction": "100",
+          "decimal_approximation": "100",
+          "operation": "max",
+          "unit": "percent",
+          "count": 14,
+          "selected_rows": [
+            "Total"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r0:c2",
+              "row": "Scroll oscillation",
+              "group": "",
+              "value": "31.4",
+              "unit": "percent",
+              "source": {
+                "text": "31.4%",
+                "word_ids": [
+                  "2610.01491v1:p8:w26"
+                ],
+                "boxes": [
+                  [
+                    347.2891845703125,
+                    114.91011810302734,
+                    365.3025207519531,
+                    121.88391876220703
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r10:c2",
+              "row": "Navigation loop",
+              "group": "",
+              "value": "2.0",
+              "unit": "percent",
+              "source": {
+                "text": "2.0%",
+                "word_ids": [
+                  "2610.01491v1:p8:w74"
+                ],
+                "boxes": [
+                  [
+                    350.77606201171875,
+                    194.61087036132812,
+                    365.302490234375,
+                    201.5846710205078
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r11:c2",
+              "row": "Other execution error",
+              "group": "",
+              "value": "1.0",
+              "unit": "percent",
+              "source": {
+                "text": "1.0%",
+                "word_ids": [
+                  "2610.01491v1:p8:w79"
+                ],
+                "boxes": [
+                  [
+                    350.7760009765625,
+                    202.58084106445312,
+                    365.30242919921875,
+                    209.5546417236328
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r12:c2",
+              "row": "Remaining defined modes",
+              "group": "",
+              "value": "1.0",
+              "unit": "percent",
+              "source": {
+                "text": "1.0%",
+                "word_ids": [
+                  "2610.01491v1:p8:w84"
+                ],
+                "boxes": [
+                  [
+                    350.7760925292969,
+                    210.55081176757812,
+                    365.3025207519531,
+                    217.5246124267578
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r13:c2",
+              "row": "Total",
+              "group": "",
+              "value": "100",
+              "unit": "percent",
+              "source": {
+                "text": "100%",
+                "word_ids": [
+                  "2610.01491v1:p8:w87"
+                ],
+                "boxes": [
+                  [
+                    349.0325927734375,
+                    223.72714233398438,
+                    365.302490234375,
+                    230.70094299316406
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r1:c2",
+              "row": "Exploration unfinished",
+              "group": "",
+              "value": "12.7",
+              "unit": "percent",
+              "source": {
+                "text": "12.7%",
+                "word_ids": [
+                  "2610.01491v1:p8:w30"
+                ],
+                "boxes": [
+                  [
+                    347.2891845703125,
+                    122.88008880615234,
+                    365.3025207519531,
+                    129.85389709472656
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r2:c2",
+              "row": "Premature answer",
+              "group": "",
+              "value": "12.7",
+              "unit": "percent",
+              "source": {
+                "text": "12.7%",
+                "word_ids": [
+                  "2610.01491v1:p8:w34"
+                ],
+                "boxes": [
+                  [
+                    347.2891845703125,
+                    130.85006713867188,
+                    365.3025207519531,
+                    137.82386779785156
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r3:c2",
+              "row": "Invalid action format",
+              "group": "",
+              "value": "8.8",
+              "unit": "percent",
+              "source": {
+                "text": "8.8%",
+                "word_ids": [
+                  "2610.01491v1:p8:w39"
+                ],
+                "boxes": [
+                  [
+                    350.77606201171875,
+                    138.82003784179688,
+                    365.302490234375,
+                    145.79383850097656
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r4:c2",
+              "row": "Incomplete form or edit",
+              "group": "",
+              "value": "7.8",
+              "unit": "percent",
+              "source": {
+                "text": "7.8%",
+                "word_ids": [
+                  "2610.01491v1:p8:w45"
+                ],
+                "boxes": [
+                  [
+                    350.7760314941406,
+                    146.79000854492188,
+                    365.3024597167969,
+                    153.76380920410156
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r5:c2",
+              "row": "Exact action repetition",
+              "group": "",
+              "value": "6.9",
+              "unit": "percent",
+              "source": {
+                "text": "6.9%",
+                "word_ids": [
+                  "2610.01491v1:p8:w50"
+                ],
+                "boxes": [
+                  [
+                    350.77606201171875,
+                    154.76101684570312,
+                    365.302490234375,
+                    161.7348175048828
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r6:c2",
+              "row": "Wrong value or entity",
+              "group": "",
+              "value": "5.9",
+              "unit": "percent",
+              "source": {
+                "text": "5.9%",
+                "word_ids": [
+                  "2610.01491v1:p8:w56"
+                ],
+                "boxes": [
+                  [
+                    350.77606201171875,
+                    162.73098754882812,
+                    365.302490234375,
+                    169.7047882080078
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r7:c2",
+              "row": "Click without state change",
+              "group": "",
+              "value": "3.9",
+              "unit": "percent",
+              "source": {
+                "text": "3.9%",
+                "word_ids": [
+                  "2610.01491v1:p8:w62"
+                ],
+                "boxes": [
+                  [
+                    350.7760925292969,
+                    170.70095825195312,
+                    365.3025207519531,
+                    177.6747589111328
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r8:c2",
+              "row": "Search repetition",
+              "group": "",
+              "value": "2.9",
+              "unit": "percent",
+              "source": {
+                "text": "2.9%",
+                "word_ids": [
+                  "2610.01491v1:p8:w66"
+                ],
+                "boxes": [
+                  [
+                    350.7760314941406,
+                    178.67092895507812,
+                    365.3024597167969,
+                    185.6447296142578
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            },
+            {
+              "id": "measurement:2610.01491v1-table-5:b0:r9:c2",
+              "row": "Unsupported guess",
+              "group": "",
+              "value": "2.9",
+              "unit": "percent",
+              "source": {
+                "text": "2.9%",
+                "word_ids": [
+                  "2610.01491v1:p8:w70"
+                ],
+                "boxes": [
+                  [
+                    350.7760314941406,
+                    186.64089965820312,
+                    365.3024597167969,
+                    193.6147003173828
+                  ]
+                ]
+              },
+              "region_id": "region:2610.01491v1-table-5",
+              "header": "Share"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2610.01491v1-table-5:b0:r0:c2",
+          "measurement:2610.01491v1-table-5:b0:r10:c2",
+          "measurement:2610.01491v1-table-5:b0:r11:c2",
+          "measurement:2610.01491v1-table-5:b0:r12:c2",
+          "measurement:2610.01491v1-table-5:b0:r13:c2",
+          "measurement:2610.01491v1-table-5:b0:r1:c2",
+          "measurement:2610.01491v1-table-5:b0:r2:c2",
+          "measurement:2610.01491v1-table-5:b0:r3:c2",
+          "measurement:2610.01491v1-table-5:b0:r4:c2",
+          "measurement:2610.01491v1-table-5:b0:r5:c2",
+          "measurement:2610.01491v1-table-5:b0:r6:c2",
+          "measurement:2610.01491v1-table-5:b0:r7:c2",
+          "measurement:2610.01491v1-table-5:b0:r8:c2",
+          "measurement:2610.01491v1-table-5:b0:r9:c2"
+        ],
+        "region_ids": [
+          "region:2610.01491v1-table-5"
+        ],
+        "source_text": "Table 6: Primary failure modes for 102 failed GPT 5.5 trajectories at 25 steps with Guide Text and MASM."
+      },
+      "review": {
+        "task_id": "2610.01491v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the table (primary failure modes for 102 failed GPT 5.5 trajectories at 25 steps with Guide Text and MASM), the metric (Share), and the population (all listed failure-mode rows plus Total). The operation is max, and the answer 100 percent is supported by the Total row value of 100%. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "100",
+        "decimal_approximation": "100",
+        "operation": "max",
+        "unit": "percent",
+        "count": 14,
+        "selected_rows": [
+          "Total"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r0:c2",
+            "row": "Scroll oscillation",
+            "group": "",
+            "value": "31.4",
+            "unit": "percent",
+            "source": {
+              "text": "31.4%",
+              "word_ids": [
+                "2610.01491v1:p8:w26"
+              ],
+              "boxes": [
+                [
+                  347.2891845703125,
+                  114.91011810302734,
+                  365.3025207519531,
+                  121.88391876220703
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r10:c2",
+            "row": "Navigation loop",
+            "group": "",
+            "value": "2.0",
+            "unit": "percent",
+            "source": {
+              "text": "2.0%",
+              "word_ids": [
+                "2610.01491v1:p8:w74"
+              ],
+              "boxes": [
+                [
+                  350.77606201171875,
+                  194.61087036132812,
+                  365.302490234375,
+                  201.5846710205078
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r11:c2",
+            "row": "Other execution error",
+            "group": "",
+            "value": "1.0",
+            "unit": "percent",
+            "source": {
+              "text": "1.0%",
+              "word_ids": [
+                "2610.01491v1:p8:w79"
+              ],
+              "boxes": [
+                [
+                  350.7760009765625,
+                  202.58084106445312,
+                  365.30242919921875,
+                  209.5546417236328
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r12:c2",
+            "row": "Remaining defined modes",
+            "group": "",
+            "value": "1.0",
+            "unit": "percent",
+            "source": {
+              "text": "1.0%",
+              "word_ids": [
+                "2610.01491v1:p8:w84"
+              ],
+              "boxes": [
+                [
+                  350.7760925292969,
+                  210.55081176757812,
+                  365.3025207519531,
+                  217.5246124267578
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r13:c2",
+            "row": "Total",
+            "group": "",
+            "value": "100",
+            "unit": "percent",
+            "source": {
+              "text": "100%",
+              "word_ids": [
+                "2610.01491v1:p8:w87"
+              ],
+              "boxes": [
+                [
+                  349.0325927734375,
+                  223.72714233398438,
+                  365.302490234375,
+                  230.70094299316406
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r1:c2",
+            "row": "Exploration unfinished",
+            "group": "",
+            "value": "12.7",
+            "unit": "percent",
+            "source": {
+              "text": "12.7%",
+              "word_ids": [
+                "2610.01491v1:p8:w30"
+              ],
+              "boxes": [
+                [
+                  347.2891845703125,
+                  122.88008880615234,
+                  365.3025207519531,
+                  129.85389709472656
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r2:c2",
+            "row": "Premature answer",
+            "group": "",
+            "value": "12.7",
+            "unit": "percent",
+            "source": {
+              "text": "12.7%",
+              "word_ids": [
+                "2610.01491v1:p8:w34"
+              ],
+              "boxes": [
+                [
+                  347.2891845703125,
+                  130.85006713867188,
+                  365.3025207519531,
+                  137.82386779785156
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r3:c2",
+            "row": "Invalid action format",
+            "group": "",
+            "value": "8.8",
+            "unit": "percent",
+            "source": {
+              "text": "8.8%",
+              "word_ids": [
+                "2610.01491v1:p8:w39"
+              ],
+              "boxes": [
+                [
+                  350.77606201171875,
+                  138.82003784179688,
+                  365.302490234375,
+                  145.79383850097656
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r4:c2",
+            "row": "Incomplete form or edit",
+            "group": "",
+            "value": "7.8",
+            "unit": "percent",
+            "source": {
+              "text": "7.8%",
+              "word_ids": [
+                "2610.01491v1:p8:w45"
+              ],
+              "boxes": [
+                [
+                  350.7760314941406,
+                  146.79000854492188,
+                  365.3024597167969,
+                  153.76380920410156
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r5:c2",
+            "row": "Exact action repetition",
+            "group": "",
+            "value": "6.9",
+            "unit": "percent",
+            "source": {
+              "text": "6.9%",
+              "word_ids": [
+                "2610.01491v1:p8:w50"
+              ],
+              "boxes": [
+                [
+                  350.77606201171875,
+                  154.76101684570312,
+                  365.302490234375,
+                  161.7348175048828
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r6:c2",
+            "row": "Wrong value or entity",
+            "group": "",
+            "value": "5.9",
+            "unit": "percent",
+            "source": {
+              "text": "5.9%",
+              "word_ids": [
+                "2610.01491v1:p8:w56"
+              ],
+              "boxes": [
+                [
+                  350.77606201171875,
+                  162.73098754882812,
+                  365.302490234375,
+                  169.7047882080078
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r7:c2",
+            "row": "Click without state change",
+            "group": "",
+            "value": "3.9",
+            "unit": "percent",
+            "source": {
+              "text": "3.9%",
+              "word_ids": [
+                "2610.01491v1:p8:w62"
+              ],
+              "boxes": [
+                [
+                  350.7760925292969,
+                  170.70095825195312,
+                  365.3025207519531,
+                  177.6747589111328
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r8:c2",
+            "row": "Search repetition",
+            "group": "",
+            "value": "2.9",
+            "unit": "percent",
+            "source": {
+              "text": "2.9%",
+              "word_ids": [
+                "2610.01491v1:p8:w66"
+              ],
+              "boxes": [
+                [
+                  350.7760314941406,
+                  178.67092895507812,
+                  365.3024597167969,
+                  185.6447296142578
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          },
+          {
+            "id": "measurement:2610.01491v1-table-5:b0:r9:c2",
+            "row": "Unsupported guess",
+            "group": "",
+            "value": "2.9",
+            "unit": "percent",
+            "source": {
+              "text": "2.9%",
+              "word_ids": [
+                "2610.01491v1:p8:w70"
+              ],
+              "boxes": [
+                [
+                  350.7760314941406,
+                  186.64089965820312,
+                  365.3024597167969,
+                  193.6147003173828
+                ]
+              ]
+            },
+            "region_id": "region:2610.01491v1-table-5",
+            "header": "Share"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.01491v1:text:0",
+      "question": "How does MASM improve the evaluator score for the untrained Qwen3.5 9B model under the same 25-step budget, and what mechanism produces this gain rather than model weights?",
+      "answer": "MASM raises the evaluator score from 23 of 165 tasks (13.90%) to 31 (18.80%), a gain of eight tasks (4.85 percentage points). The gain comes from changing the prompt and state representation rather than model weights: the action analysis asks whether the intended page transition occurred, and the memory update carries verified facts, obstacles, and next steps into the following action.",
+      "quote": "MASM raises the evaluator score from 23 of 165 tasks (13.90%) to 31 (18.80%) under the same 25 step budget.",
+      "id": "2610.01491v1:text:0",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2610.01491v1:text:0",
+        "kind": "method",
+        "title": "Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories",
+        "short_name": "Auditing Web Agent Evaluation on WebArena-Lite",
+        "section": [
+          "5 Results and Analysis",
+          "5.2 Effects of MASM"
+        ],
+        "source_text": "For the untrained Qwen3.5 9B model, MASM raises the evaluator score from 23 of 165 tasks (13.90%) to 31 (18.80%) under the same 25 step budget. This gain of eight tasks (4.85 percentage points) comes from changing the prompt and state representation rather than model weights. The action analysis asks whether the intended page transition occurred, and the memory update carries verified facts, obstacles, and next steps into the following action.",
+        "source_ids": [
+          "passage:2610.01491v1:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.01491v1:texts/100:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2610.01491v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly asks about MASM's effect on the untrained Qwen3.5 9B model under the same 25-step budget and the mechanism. The answer matches the source: 23/165 (13.90%) to 31 (18.80%), gain of eight tasks (4.85 pp), from prompt and state representation changes, with action analysis and memory update details. Complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "MASM raises the evaluator score from 23 of 165 tasks (13.90%) to 31 (18.80%), a gain of eight tasks (4.85 percentage points). The gain comes from changing the prompt and state representation rather than model weights: the action analysis asks whether the intended page transition occurred, and the memory update carries verified facts, obstacles, and next steps into the following action.",
+        "source_quote": "MASM raises the evaluator score from 23 of 165 tasks (13.90%) to 31 (18.80%) under the same 25 step budget."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.01491v1:text:1",
+      "question": "Why is MASM's memory record not sufficient on its own, and how should it be used according to the review protocol?",
+      "answer": "Memory is a model-generated state summary, not a verifier, so failed runs sometimes claim high completion despite a missing click, unsaved form, or absent final answer. MASM is therefore most useful when its structured record is checked against environment evidence, as in the review protocol.",
+      "quote": "Memory is a model generated state summary, not a verifier.",
+      "id": "2610.01491v1:text:1",
+      "paper_ids": [
+        "2610.01491v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2610.01491v1:text:1",
+        "kind": "method",
+        "title": "Auditing Web Agent Evaluation on WebArena-Lite: Human Review of Outcomes and Trajectories",
+        "short_name": "Auditing Web Agent Evaluation on WebArena-Lite",
+        "section": [
+          "5 Results and Analysis",
+          "5.2 Effects of MASM"
+        ],
+        "source_text": "The same records also expose a limitation. Memory is a model generated state summary, not a verifier. Failed runs sometimes claim high completion despite a missing click, unsaved form, or absent final answer. MASM is therefore most useful when its structured record is checked against environment evidence, as in our review protocol.",
+        "source_ids": [
+          "passage:2610.01491v1:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.01491v1:texts/101:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2610.01491v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why MASM's memory is insufficient and how it should be used. The answer correctly states memory is a model-generated state summary, not a verifier, and should be checked against environment evidence per the review protocol. Fully supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Memory is a model-generated state summary, not a verifier, so failed runs sometimes claim high completion despite a missing click, unsaved form, or absent final answer. MASM is therefore most useful when its structured record is checked against environment evidence, as in the review protocol.",
+        "source_quote": "Memory is a model generated state summary, not a verifier."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4315.514916088432,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3230,
+        "completion_tokens": 428,
+        "total_tokens": 3658,
+        "cost": 0.000663558,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000663558,
+          "upstream_inference_prompt_cost": 0.00047481,
+          "upstream_inference_completions_cost": 0.000188748
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3761.406249832362,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3510,
+        "completion_tokens": 323,
+        "total_tokens": 3833,
+        "cost": 0.000658413,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000658413,
+          "upstream_inference_prompt_cost": 0.00051597,
+          "upstream_inference_completions_cost": 0.000142443
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

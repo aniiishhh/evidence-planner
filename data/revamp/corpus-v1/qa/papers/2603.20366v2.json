@@ -1,0 +1,346 @@
+{
+  "paper_id": "2603.20366v2",
+  "bindings": {
+    "tasks": "3cdd55b2fd3f19b3ee1e6a5371b644c157e2546899561cf1bd13f5562e7d783f",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.20366v2:numeric",
+      "question": "In WebNavigator's query-level Selector analysis, how many of the reported selector models (GPT-4o, Claude-Sonnet-4, and Gemini-2.5-Pro) have a reported Selector Acc. value?",
+      "answer": "3",
+      "quote": "Table 3: Query-level Selector analysis.",
+      "id": "2603.20366v2:numeric",
+      "paper_ids": [
+        "2603.20366v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2603.20366v2:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "WebNavigator: Global Web Navigation via Interaction Graph Retrieval",
+        "short_name": "WebNavigator",
+        "caption": "Table 3: Query-level Selector analysis.",
+        "header": "Selector Acc.",
+        "reference": {
+          "exact_fraction": "3",
+          "decimal_approximation": "3",
+          "operation": "count",
+          "unit": null,
+          "count": 3,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2603.20366v2-table-2:b0:r0:c3",
+              "row": "GPT-4o",
+              "group": "",
+              "value": "75.82",
+              "unit": "percent",
+              "source": {
+                "text": "75.82%",
+                "word_ids": [
+                  "2603.20366v2:p8:w36"
+                ],
+                "boxes": [
+                  [
+                    451.36895751953125,
+                    108.84453582763672,
+                    475.9407653808594,
+                    116.81463623046875
+                  ]
+                ]
+              },
+              "region_id": "region:2603.20366v2-table-2",
+              "header": "Selector Acc."
+            },
+            {
+              "id": "measurement:2603.20366v2-table-2:b0:r1:c3",
+              "row": "Claude-Sonnet-4",
+              "group": "",
+              "value": "96.72",
+              "unit": "percent",
+              "source": {
+                "text": "96.72%",
+                "word_ids": [
+                  "2603.20366v2:p8:w40"
+                ],
+                "boxes": [
+                  [
+                    451.3689880371094,
+                    118.30956268310547,
+                    475.9407958984375,
+                    126.2796630859375
+                  ]
+                ]
+              },
+              "region_id": "region:2603.20366v2-table-2",
+              "header": "Selector Acc."
+            },
+            {
+              "id": "measurement:2603.20366v2-table-2:b0:r2:c3",
+              "row": "Gemini-2.5-Pro",
+              "group": "",
+              "value": "92.00",
+              "unit": "percent",
+              "source": {
+                "text": "92.00%",
+                "word_ids": [
+                  "2603.20366v2:p8:w44"
+                ],
+                "boxes": [
+                  [
+                    451.3689880371094,
+                    127.77355194091797,
+                    475.9407958984375,
+                    135.74365234375
+                  ]
+                ]
+              },
+              "region_id": "region:2603.20366v2-table-2",
+              "header": "Selector Acc."
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2603.20366v2-table-2:b0:r0:c3",
+          "measurement:2603.20366v2-table-2:b0:r1:c3",
+          "measurement:2603.20366v2-table-2:b0:r2:c3"
+        ],
+        "region_ids": [
+          "region:2603.20366v2-table-2"
+        ],
+        "source_text": "Table 3: Query-level Selector analysis."
+      },
+      "review": {
+        "task_id": "2603.20366v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (WebNavigator), the experiment (query-level Selector analysis, Table 3), the metric (Selector Acc.), and the population (the three listed selector models). The operation is a count, and the answer 3 is supported: all three models (GPT-4o, Claude-Sonnet-4, Gemini-2.5-Pro) have reported Selector Acc. values. No answers or conditions are invented, and the answer is complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3",
+        "decimal_approximation": "3",
+        "operation": "count",
+        "unit": null,
+        "count": 3,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2603.20366v2-table-2:b0:r0:c3",
+            "row": "GPT-4o",
+            "group": "",
+            "value": "75.82",
+            "unit": "percent",
+            "source": {
+              "text": "75.82%",
+              "word_ids": [
+                "2603.20366v2:p8:w36"
+              ],
+              "boxes": [
+                [
+                  451.36895751953125,
+                  108.84453582763672,
+                  475.9407653808594,
+                  116.81463623046875
+                ]
+              ]
+            },
+            "region_id": "region:2603.20366v2-table-2",
+            "header": "Selector Acc."
+          },
+          {
+            "id": "measurement:2603.20366v2-table-2:b0:r1:c3",
+            "row": "Claude-Sonnet-4",
+            "group": "",
+            "value": "96.72",
+            "unit": "percent",
+            "source": {
+              "text": "96.72%",
+              "word_ids": [
+                "2603.20366v2:p8:w40"
+              ],
+              "boxes": [
+                [
+                  451.3689880371094,
+                  118.30956268310547,
+                  475.9407958984375,
+                  126.2796630859375
+                ]
+              ]
+            },
+            "region_id": "region:2603.20366v2-table-2",
+            "header": "Selector Acc."
+          },
+          {
+            "id": "measurement:2603.20366v2-table-2:b0:r2:c3",
+            "row": "Gemini-2.5-Pro",
+            "group": "",
+            "value": "92.00",
+            "unit": "percent",
+            "source": {
+              "text": "92.00%",
+              "word_ids": [
+                "2603.20366v2:p8:w44"
+              ],
+              "boxes": [
+                [
+                  451.3689880371094,
+                  127.77355194091797,
+                  475.9407958984375,
+                  135.74365234375
+                ]
+              ]
+            },
+            "region_id": "region:2603.20366v2-table-2",
+            "header": "Selector Acc."
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.20366v2:text:0",
+      "question": "In the WebNavigator ablation study on the Reddit domain in WebArena, what is the purpose of the default configuration and the Selector and Retriever comparison groups described in the caption?",
+      "answer": "The caption describes an ablation study on depth, top-k, selector model, and retriever, stating that \"Unless otherwise specified, the default configuration uses depth=3, top-k=30, Gemini2.5-Flash as the selector, and Jina-embedding-v4 as the retriever.\" It then explains that \"The Selector group compares GPT-4o, Gemini-2.5-Flash, and Qwen3-VL-8B\" and \"The Retriever group compares Jina-embedding-v4, Jina-embedding-v4 (dense), and Jina-clip-v2,\" with the asterisk denoting dense embedding mode.",
+      "quote": "Unless otherwise specified, the default configuration uses depth=3, top-k=30, Gemini2.5-Flash as the selector, and Jina-embedding-v4 as the retriever.",
+      "id": "2603.20366v2:text:0",
+      "paper_ids": [
+        "2603.20366v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2603.20366v2:text:0",
+        "kind": "figure_context",
+        "title": "WebNavigator: Global Web Navigation via Interaction Graph Retrieval",
+        "short_name": "WebNavigator",
+        "section": [
+          "4 Experiment",
+          "4.1 Necessity of the Selector"
+        ],
+        "source_text": "Figure 3: Ablation study on depth, top-k, selector model, and retriever on the Reddit domain in WebArena. Unless otherwise specified, the default configuration uses depth=3, top-k=30, Gemini2.5-Flash as the selector, and Jina-embedding-v4 as the retriever. The Selector group compares GPT-4o, Gemini-2.5-Flash, and Qwen3-VL-8B. The Retriever group compares Jina-embedding-v4, Jina-embedding-v4 (dense), and Jina-clip-v2. \u2217 denotes dense embedding mode.",
+        "source_ids": [
+          "passage:2603.20366v2:paragraph:#/texts/190:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.20366v2:texts/190:text-0"
+        ],
+        "region_ids": [
+          "2603.20366v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2603.20366v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the purpose/content of the caption, which is fully supported by the source text. It identifies the paper, the experiment (ablation on Reddit domain in WebArena), and the groups. The answer quotes the caption accurately and does not invent unseen-image details. The operation (explain caption content) matches the source. The answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption describes an ablation study on depth, top-k, selector model, and retriever, stating that \"Unless otherwise specified, the default configuration uses depth=3, top-k=30, Gemini2.5-Flash as the selector, and Jina-embedding-v4 as the retriever.\" It then explains that \"The Selector group compares GPT-4o, Gemini-2.5-Flash, and Qwen3-VL-8B\" and \"The Retriever group compares Jina-embedding-v4, Jina-embedding-v4 (dense), and Jina-clip-v2,\" with the asterisk denoting dense embedding mode.",
+        "source_quote": "Unless otherwise specified, the default configuration uses depth=3, top-k=30, Gemini2.5-Flash as the selector, and Jina-embedding-v4 as the retriever."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.20366v2:text:1",
+      "question": "How does WebNavigator's Interaction Graph construction algorithm use structural hashing and adaptive structural differencing to make exploration more efficient?",
+      "answer": "Structural hashing gives deterministic node identification by hashing the DOM trees and the URL, which the paper says \"supports core mechanisms that optimize exploration.\" The algorithm then uses adaptive structural differencing to \"optimize exploration efficiency by computing set differences between parent and child structural representations, focusing only on newly emerged elements,\" so only new elements are considered rather than re-examining the whole structure.",
+      "quote": "optimize exploration efficiency by computing set differences between parent and child structural representations, focusing only on newly emerged elements",
+      "id": "2603.20366v2:text:1",
+      "paper_ids": [
+        "2603.20366v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.20366v2:text:1",
+        "kind": "method",
+        "title": "WebNavigator: Global Web Navigation via Interaction Graph Retrieval",
+        "short_name": "WebNavigator",
+        "section": [
+          "C AlgorithmDetails"
+        ],
+        "source_text": "Algorithm 1 presents the complete procedure for constructing the Interaction Graph G. Structural hashing provides deterministic node identification by hashing of the DOM trees and the URL. This primitive supports core mechanisms that optimize exploration. The algorithm employs adaptive structural differencing (Lines 11-15) to optimize exploration efficiency by computing set differences between parent and child structural representations, focusing only on newly emerged elements. To handle non-URL-accessible nodes, the algorithm features an interleaved navigation mechanism (Lines 8-9) that leverages ShortestPath on the partially constructed graph G.",
+        "source_ids": [
+          "passage:2603.20366v2:paragraph:#/texts/332:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.20366v2:texts/332:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.20366v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how structural hashing and adaptive structural differencing improve exploration efficiency, which is directly supported by the source text. The answer accurately paraphrases and quotes the relevant passages. The paper, method, and mechanism are clearly identified. No answers or conditions are invented, and the answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Structural hashing gives deterministic node identification by hashing the DOM trees and the URL, which the paper says \"supports core mechanisms that optimize exploration.\" The algorithm then uses adaptive structural differencing to \"optimize exploration efficiency by computing set differences between parent and child structural representations, focusing only on newly emerged elements,\" so only new elements are considered rather than re-examining the whole structure.",
+        "source_quote": "optimize exploration efficiency by computing set differences between parent and child structural representations, focusing only on newly emerged elements"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4934.196208138019,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1431,
+        "completion_tokens": 531,
+        "total_tokens": 1962,
+        "cost": 0.000444528,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000444528,
+          "upstream_inference_prompt_cost": 0.000210357,
+          "upstream_inference_completions_cost": 0.000234171
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4037.201083265245,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1815,
+        "completion_tokens": 360,
+        "total_tokens": 2175,
+        "cost": 0.000425565,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000425565,
+          "upstream_inference_prompt_cost": 0.000266805,
+          "upstream_inference_completions_cost": 0.00015876
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

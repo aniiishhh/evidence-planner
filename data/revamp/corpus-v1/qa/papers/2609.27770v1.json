@@ -1,0 +1,152 @@
+{
+  "paper_id": "2609.27770v1",
+  "bindings": {
+    "tasks": "a881f7eaf394ef32fcfb69fec756f1e438793c10d32df6f4ae87e40718d68365",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.27770v1:text:0",
+      "question": "According to the caption for the Task 36 example, why does filtering the accessibility tree to keep only the top-50% of elements help the model succeed where the original LLaMA-2-70B fails?",
+      "answer": "The caption explains that reducing the tree to the top-50% of elements (from 1594 to 658 characters) lets the model focus on the relevant parts of the context, which is why the filtered-tree model succeeds on the task while the original LLaMA-2-70B fails. As the caption states, \"Filtering the accessibility tree to keep just the top-50% items allows the model to focus on the relevant parts of the context.\"",
+      "quote": "Filtering the accessibility tree to keep just the top-50% items allows the model to focus on the relevant parts of the context.",
+      "id": "2609.27770v1:text:0",
+      "paper_ids": [
+        "2609.27770v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.27770v1:text:0",
+        "kind": "figure_context",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "short_name": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "section": [
+          "6 Conclusion and FutureWork"
+        ],
+        "source_text": "Figure 7: Task 36 screenshot (left), raw accessibility tree with 1594 characters (center), and filtered accessibility tree to keep 50% of elements, resulting in 658 characters (right). Filtering the accessibility tree to keep just the top-50% items allows the model to focus on the relevant parts of the context. The original LLaMA-2-70B fails on this task, while the model with the filtered tree succeeds.",
+        "source_ids": [
+          "passage:2609.27770v1:paragraph:#/texts/106:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.27770v1:texts/106:text-0"
+        ],
+        "region_ids": [
+          "2609.27770v1-picture-6"
+        ]
+      },
+      "review": {
+        "task_id": "2609.27770v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the Task 36 caption, the filtering operation (top-50%), and the comparison between original LLaMA-2-70B and the filtered-tree model. The answer is directly supported by the caption quote and adds only the character counts present in the source. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption explains that reducing the tree to the top-50% of elements (from 1594 to 658 characters) lets the model focus on the relevant parts of the context, which is why the filtered-tree model succeeds on the task while the original LLaMA-2-70B fails. As the caption states, \"Filtering the accessibility tree to keep just the top-50% items allows the model to focus on the relevant parts of the context.\"",
+        "source_quote": "Filtering the accessibility tree to keep just the top-50% items allows the model to focus on the relevant parts of the context."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.27770v1:text:1",
+      "question": "How did the authors train the DeBERTa and T5 retrievers for selecting the next element, given that WebArena lacks groundtruth labels?",
+      "answer": "Because WebArena has no groundtruth labels, the authors fine-tuned the retrievers on Mind2Web training data, which provides HTML and groundtruth next-element IDs. They preprocessed Mind2Web HTML elements like the WebArena accessibility tree inputs, labeled the groundtruth element as 1 and all others as 0, and\u2014due to severe class imbalance (only one positive per page)\u2014oversampled the positive class to a 50-50 balance during training. The model was trained by minimizing the binary cross entropy loss.",
+      "quote": "we oversampled the positive class to balance it as 50-50 0 and 1 labels during training time",
+      "id": "2609.27770v1:text:1",
+      "paper_ids": [
+        "2609.27770v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.27770v1:text:1",
+        "kind": "method",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "short_name": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "section": [
+          "4 Methods",
+          "4.1 Finetuning DeBERTa and T5 as retrievers"
+        ],
+        "source_text": "As the WebArena data does not contain groundtruth labels, we fine-tuned them on the Mind2Web (Deng et al., 2023) training data. Mind2Web contains HTML data and corresponding groundtruth element IDs that represent the next element in the human trajectory for accomplishing the task. We preprocessed the Mind2Web HTML elements similarly to the WebArena accessibility tree inputs. For each element, we labeled it as 1 if it is the groundtruth element, and 0 otherwise. Due to the significant class imbalance (only 1 element per page is labeled as 1), we oversampled the positive class to balance it as 50-50 0 and 1 labels during training time. We train the model by minimizing the binary cross entropy loss.",
+        "source_ids": [
+          "passage:2609.27770v1:paragraph:#/texts/63:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.27770v1:texts/63:text-0",
+          "anchor:2609.27770v1:texts/63:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.27770v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the retrievers (DeBERTa and T5), the task (next-element selection), and the constraint (WebArena lacks groundtruth labels). The answer accurately reflects the source: fine-tuning on Mind2Web, labeling groundtruth as 1 and others as 0, oversampling positives to 50-50, and minimizing binary cross entropy loss. No unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because WebArena has no groundtruth labels, the authors fine-tuned the retrievers on Mind2Web training data, which provides HTML and groundtruth next-element IDs. They preprocessed Mind2Web HTML elements like the WebArena accessibility tree inputs, labeled the groundtruth element as 1 and all others as 0, and\u2014due to severe class imbalance (only one positive per page)\u2014oversampled the positive class to a 50-50 balance during training. The model was trained by minimizing the binary cross entropy loss.",
+        "source_quote": "we oversampled the positive class to balance it as 50-50 0 and 1 labels during training time"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4939.199332613498,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 419,
+        "total_tokens": 1214,
+        "cost": 0.000301644,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000301644,
+          "upstream_inference_prompt_cost": 0.000116865,
+          "upstream_inference_completions_cost": 0.000184779
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2587.1002497151494,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 226,
+        "total_tokens": 1302,
+        "cost": 0.000257838,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000257838,
+          "upstream_inference_prompt_cost": 0.000158172,
+          "upstream_inference_completions_cost": 9.9666e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,729 @@
+{
+  "paper_id": "2506.01952v2",
+  "bindings": {
+    "tasks": "c35a73e37b4ab3dda23fe939ff142740beebf140f269b7b8fd5cb81d43114bc4",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2506.01952v2:numeric",
+      "question": "In WebChoreArena's overall and per-website accuracy table (Table 1), what is the maximum Cross accuracy value reported across the listed rows, in percent?",
+      "answer": "57.1 percent",
+      "quote": "",
+      "id": "2506.01952v2:numeric",
+      "paper_ids": [
+        "2506.01952v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2506.01952v2:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "WebChoreArena: Evaluating Web Browsing Agents on Realistic Tedious Web Tasks",
+        "short_name": "WebChoreArena",
+        "caption": "Table 1: Overall and per-website accuracy (%). We observe that current agents significantly struggle with our WebChoreArena. Even with the most recent GPT-5-based AI agents, performance remains below 50%, indicating substantial room for improvement.",
+        "header": "Cross",
+        "reference": {
+          "exact_fraction": "571/10",
+          "decimal_approximation": "57.1",
+          "operation": "max",
+          "unit": "percent",
+          "count": 11,
+          "selected_rows": [
+            "- Human"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r0:c5",
+              "row": "- Human",
+              "group": "",
+              "value": "57.1",
+              "unit": "percent",
+              "source": {
+                "text": "57.1",
+                "word_ids": [
+                  "2506.01952v2:p8:w56"
+                ],
+                "boxes": [
+                  [
+                    439.9106140136719,
+                    143.79470825195312,
+                    455.601806640625,
+                    152.7611083984375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r10:c5",
+              "row": "BrowserGym GPT-5",
+              "group": "",
+              "value": "35.4",
+              "unit": "percent",
+              "source": {
+                "text": "35.4",
+                "word_ids": [
+                  "2506.01952v2:p8:w140"
+                ],
+                "boxes": [
+                  [
+                    439.9085998535156,
+                    248.82174682617188,
+                    455.59979248046875,
+                    257.78814697265625
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r1:c5",
+              "row": "AgentOccam GPT-4o",
+              "group": "",
+              "value": "0.0",
+              "unit": "percent",
+              "source": {
+                "text": "0.0",
+                "word_ids": [
+                  "2506.01952v2:p8:w64"
+                ],
+                "boxes": [
+                  [
+                    442.1502990722656,
+                    154.15573120117188,
+                    453.3582763671875,
+                    163.12213134765625
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r2:c5",
+              "row": "AgentOccam Claude 3.7 Sonnet",
+              "group": "",
+              "value": "7.7",
+              "unit": "percent",
+              "source": {
+                "text": "7.7",
+                "word_ids": [
+                  "2506.01952v2:p8:w73"
+                ],
+                "boxes": [
+                  [
+                    442.1502685546875,
+                    164.11874389648438,
+                    453.3582763671875,
+                    173.08514404296875
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r3:c5",
+              "row": "AgentOccam Gemini 2.5 Pro",
+              "group": "",
+              "value": "12.3",
+              "unit": "percent",
+              "source": {
+                "text": "12.3",
+                "word_ids": [
+                  "2506.01952v2:p8:w82"
+                ],
+                "boxes": [
+                  [
+                    439.9086608886719,
+                    174.08071899414062,
+                    455.599853515625,
+                    183.047119140625
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r4:c5",
+              "row": "AgentOccam Claude Sonnet 4",
+              "group": "",
+              "value": "3.1",
+              "unit": "percent",
+              "source": {
+                "text": "3.1",
+                "word_ids": [
+                  "2506.01952v2:p8:w91"
+                ],
+                "boxes": [
+                  [
+                    442.1502685546875,
+                    184.04373168945312,
+                    453.3582763671875,
+                    193.0101318359375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r5:c5",
+              "row": "AgentOccam GPT-5",
+              "group": "",
+              "value": "21.5",
+              "unit": "percent",
+              "source": {
+                "text": "21.5",
+                "word_ids": [
+                  "2506.01952v2:p8:w98"
+                ],
+                "boxes": [
+                  [
+                    439.9085998535156,
+                    194.00570678710938,
+                    455.59979248046875,
+                    202.97210693359375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r6:c5",
+              "row": "BrowserGym GPT-4o",
+              "group": "",
+              "value": "0.0",
+              "unit": "percent",
+              "source": {
+                "text": "0.0",
+                "word_ids": [
+                  "2506.01952v2:p8:w106"
+                ],
+                "boxes": [
+                  [
+                    442.1502380371094,
+                    208.97073364257812,
+                    453.35821533203125,
+                    217.9371337890625
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r7:c5",
+              "row": "BrowserGym Claude 3.7 Sonnet",
+              "group": "",
+              "value": "30.8",
+              "unit": "percent",
+              "source": {
+                "text": "30.8",
+                "word_ids": [
+                  "2506.01952v2:p8:w115"
+                ],
+                "boxes": [
+                  [
+                    439.9086608886719,
+                    218.93374633789062,
+                    455.599853515625,
+                    227.900146484375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r8:c5",
+              "row": "BrowserGym Gemini 2.5 Pro",
+              "group": "",
+              "value": "35.4",
+              "unit": "percent",
+              "source": {
+                "text": "35.4",
+                "word_ids": [
+                  "2506.01952v2:p8:w124"
+                ],
+                "boxes": [
+                  [
+                    439.9086608886719,
+                    228.89572143554688,
+                    455.599853515625,
+                    237.86212158203125
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            },
+            {
+              "id": "measurement:2506.01952v2-table-0:b0:r9:c5",
+              "row": "BrowserGym Claude Sonnet 4",
+              "group": "",
+              "value": "38.5",
+              "unit": "percent",
+              "source": {
+                "text": "38.5",
+                "word_ids": [
+                  "2506.01952v2:p8:w133"
+                ],
+                "boxes": [
+                  [
+                    439.9086608886719,
+                    238.85873413085938,
+                    455.599853515625,
+                    247.82513427734375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.01952v2-table-0",
+              "header": "Cross"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2506.01952v2-table-0:b0:r0:c5",
+          "measurement:2506.01952v2-table-0:b0:r10:c5",
+          "measurement:2506.01952v2-table-0:b0:r1:c5",
+          "measurement:2506.01952v2-table-0:b0:r2:c5",
+          "measurement:2506.01952v2-table-0:b0:r3:c5",
+          "measurement:2506.01952v2-table-0:b0:r4:c5",
+          "measurement:2506.01952v2-table-0:b0:r5:c5",
+          "measurement:2506.01952v2-table-0:b0:r6:c5",
+          "measurement:2506.01952v2-table-0:b0:r7:c5",
+          "measurement:2506.01952v2-table-0:b0:r8:c5",
+          "measurement:2506.01952v2-table-0:b0:r9:c5"
+        ],
+        "region_ids": [
+          "region:2506.01952v2-table-0"
+        ],
+        "source_text": "Table 1: Overall and per-website accuracy (%). We observe that current agents significantly struggle with our WebChoreArena. Even with the most recent GPT-5-based AI agents, performance remains below 50%, indicating substantial room for improvement."
+      },
+      "review": {
+        "task_id": "2506.01952v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 1, the Cross column, and the listed rows; asks for the maximum accuracy in percent. The maximum among the listed values is 57.1 (Human), matching the reference. No hidden IDs or invented conditions."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "571/10",
+        "decimal_approximation": "57.1",
+        "operation": "max",
+        "unit": "percent",
+        "count": 11,
+        "selected_rows": [
+          "- Human"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r0:c5",
+            "row": "- Human",
+            "group": "",
+            "value": "57.1",
+            "unit": "percent",
+            "source": {
+              "text": "57.1",
+              "word_ids": [
+                "2506.01952v2:p8:w56"
+              ],
+              "boxes": [
+                [
+                  439.9106140136719,
+                  143.79470825195312,
+                  455.601806640625,
+                  152.7611083984375
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r10:c5",
+            "row": "BrowserGym GPT-5",
+            "group": "",
+            "value": "35.4",
+            "unit": "percent",
+            "source": {
+              "text": "35.4",
+              "word_ids": [
+                "2506.01952v2:p8:w140"
+              ],
+              "boxes": [
+                [
+                  439.9085998535156,
+                  248.82174682617188,
+                  455.59979248046875,
+                  257.78814697265625
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r1:c5",
+            "row": "AgentOccam GPT-4o",
+            "group": "",
+            "value": "0.0",
+            "unit": "percent",
+            "source": {
+              "text": "0.0",
+              "word_ids": [
+                "2506.01952v2:p8:w64"
+              ],
+              "boxes": [
+                [
+                  442.1502990722656,
+                  154.15573120117188,
+                  453.3582763671875,
+                  163.12213134765625
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r2:c5",
+            "row": "AgentOccam Claude 3.7 Sonnet",
+            "group": "",
+            "value": "7.7",
+            "unit": "percent",
+            "source": {
+              "text": "7.7",
+              "word_ids": [
+                "2506.01952v2:p8:w73"
+              ],
+              "boxes": [
+                [
+                  442.1502685546875,
+                  164.11874389648438,
+                  453.3582763671875,
+                  173.08514404296875
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r3:c5",
+            "row": "AgentOccam Gemini 2.5 Pro",
+            "group": "",
+            "value": "12.3",
+            "unit": "percent",
+            "source": {
+              "text": "12.3",
+              "word_ids": [
+                "2506.01952v2:p8:w82"
+              ],
+              "boxes": [
+                [
+                  439.9086608886719,
+                  174.08071899414062,
+                  455.599853515625,
+                  183.047119140625
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r4:c5",
+            "row": "AgentOccam Claude Sonnet 4",
+            "group": "",
+            "value": "3.1",
+            "unit": "percent",
+            "source": {
+              "text": "3.1",
+              "word_ids": [
+                "2506.01952v2:p8:w91"
+              ],
+              "boxes": [
+                [
+                  442.1502685546875,
+                  184.04373168945312,
+                  453.3582763671875,
+                  193.0101318359375
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r5:c5",
+            "row": "AgentOccam GPT-5",
+            "group": "",
+            "value": "21.5",
+            "unit": "percent",
+            "source": {
+              "text": "21.5",
+              "word_ids": [
+                "2506.01952v2:p8:w98"
+              ],
+              "boxes": [
+                [
+                  439.9085998535156,
+                  194.00570678710938,
+                  455.59979248046875,
+                  202.97210693359375
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r6:c5",
+            "row": "BrowserGym GPT-4o",
+            "group": "",
+            "value": "0.0",
+            "unit": "percent",
+            "source": {
+              "text": "0.0",
+              "word_ids": [
+                "2506.01952v2:p8:w106"
+              ],
+              "boxes": [
+                [
+                  442.1502380371094,
+                  208.97073364257812,
+                  453.35821533203125,
+                  217.9371337890625
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r7:c5",
+            "row": "BrowserGym Claude 3.7 Sonnet",
+            "group": "",
+            "value": "30.8",
+            "unit": "percent",
+            "source": {
+              "text": "30.8",
+              "word_ids": [
+                "2506.01952v2:p8:w115"
+              ],
+              "boxes": [
+                [
+                  439.9086608886719,
+                  218.93374633789062,
+                  455.599853515625,
+                  227.900146484375
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r8:c5",
+            "row": "BrowserGym Gemini 2.5 Pro",
+            "group": "",
+            "value": "35.4",
+            "unit": "percent",
+            "source": {
+              "text": "35.4",
+              "word_ids": [
+                "2506.01952v2:p8:w124"
+              ],
+              "boxes": [
+                [
+                  439.9086608886719,
+                  228.89572143554688,
+                  455.599853515625,
+                  237.86212158203125
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          },
+          {
+            "id": "measurement:2506.01952v2-table-0:b0:r9:c5",
+            "row": "BrowserGym Claude Sonnet 4",
+            "group": "",
+            "value": "38.5",
+            "unit": "percent",
+            "source": {
+              "text": "38.5",
+              "word_ids": [
+                "2506.01952v2:p8:w133"
+              ],
+              "boxes": [
+                [
+                  439.9086608886719,
+                  238.85873413085938,
+                  455.599853515625,
+                  247.82513427734375
+                ]
+              ]
+            },
+            "region_id": "region:2506.01952v2-table-0",
+            "header": "Cross"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.01952v2:text:0",
+      "question": "According to the Figure 3 caption, how do the four WebChoreArena task types differ in what they demand of an agent, and what does the caption say the 'Others' category involves?",
+      "answer": "The caption distinguishes the task types by the capability each stresses: Massive Memory tasks \"require accurately memorizing a large amount of information from the given page\"; Calculation tasks \"involve performing arithmetic operations\"; Long-Term Memory tasks \"require the agent to retain relevant information across many steps and interactions\"; and the Others category covers tasks that \"require special or domain-specific operations.\"",
+      "quote": "Others involve tasks that require special or domain-specific operations.",
+      "id": "2506.01952v2:text:0",
+      "paper_ids": [
+        "2506.01952v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.01952v2:text:0",
+        "kind": "figure_context",
+        "title": "WebChoreArena: Evaluating Web Browsing Agents on Realistic Tedious Web Tasks",
+        "short_name": "WebChoreArena",
+        "section": [
+          "3 WebChoreArena Benchmark",
+          "3.4 Dataset Construction Pipeline"
+        ],
+        "source_text": "Figure 3: Examples in each task type in WebChoreArena. (i) Massive Memory tasks require accurately memorizing a large amount of information from the given page. (ii) Calculation tasks involve performing arithmetic operations. (iii) Long-TermMemory tasks require the agent to retain relevant information across many steps and interactions. (iv) Others involve tasks that require special or domain-specific operations.",
+        "source_ids": [
+          "passage:2506.01952v2:paragraph:#/texts/111:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.01952v2:texts/111:text-0"
+        ],
+        "region_ids": [
+          "2506.01952v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2506.01952v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks only about what the Figure 3 caption states for the four task types, including 'Others'. The answer paraphrases/quotes the caption accurately and does not assert unseen image details."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption distinguishes the task types by the capability each stresses: Massive Memory tasks \"require accurately memorizing a large amount of information from the given page\"; Calculation tasks \"involve performing arithmetic operations\"; Long-Term Memory tasks \"require the agent to retain relevant information across many steps and interactions\"; and the Others category covers tasks that \"require special or domain-specific operations.\"",
+        "source_quote": "Others involve tasks that require special or domain-specific operations."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.01952v2:text:1",
+      "question": "Why does WebChoreArena treat Long-Term Memory as a distinct task category, and what kind of agent capability does it test?",
+      "answer": "Long-Term Memory tasks are separated out because they require memory and reasoning spanning multiple web pages rather than a single page. The example given is an agent that must first retrieve pricing rules from one page and then apply them while interacting with an order page. Such tasks test the agent's ability to recall and correctly use earlier information after multiple navigational steps.",
+      "quote": "These tasks evaluate the agent's capacity to recall and correctly use earlier information after multiple navigational steps.",
+      "id": "2506.01952v2:text:1",
+      "paper_ids": [
+        "2506.01952v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2506.01952v2:text:1",
+        "kind": "method",
+        "title": "WebChoreArena: Evaluating Web Browsing Agents on Realistic Tedious Web Tasks",
+        "short_name": "WebChoreArena",
+        "section": [
+          "3 WebChoreArena Benchmark",
+          "3.3 Statistics of theWebChoreArena"
+        ],
+        "source_text": "Long-TermMemory: Tasks that necessitate long-termmemory and reasoning across multiple web pages. For instance, in the top-right of Figure 3, the agent must first retrieve pricing rules from one page and then apply them while interacting with an order page. These tasks evaluate the agent's capacity to recall and correctly use earlier information after multiple navigational steps.",
+        "source_ids": [
+          "passage:2506.01952v2:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.01952v2:texts/100:text-0"
+        ],
+        "region_ids": [
+          "2506.01952v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2506.01952v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The source text defines Long-Term Memory tasks as requiring long-term memory and reasoning across multiple web pages, gives the pricing-rules/order-page example, and states the capability tested. The draft's 'why distinct' framing is a mild inference but is consistent with the source's definition and example; answer is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Long-Term Memory tasks are separated out because they require memory and reasoning spanning multiple web pages rather than a single page. The example given is an agent that must first retrieve pricing rules from one page and then apply them while interacting with an order page. Such tasks test the agent's ability to recall and correctly use earlier information after multiple navigational steps.",
+        "source_quote": "These tasks evaluate the agent's capacity to recall and correctly use earlier information after multiple navigational steps."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4608.170167077333,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2819,
+        "completion_tokens": 406,
+        "total_tokens": 3225,
+        "cost": 0.000593439,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000593439,
+          "upstream_inference_prompt_cost": 0.000414393,
+          "upstream_inference_completions_cost": 0.000179046
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3664.7976669482887,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3078,
+        "completion_tokens": 266,
+        "total_tokens": 3344,
+        "cost": 0.000569772,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000569772,
+          "upstream_inference_prompt_cost": 0.000452466,
+          "upstream_inference_completions_cost": 0.000117306
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

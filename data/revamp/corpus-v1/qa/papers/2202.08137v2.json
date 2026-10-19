@@ -1,0 +1,351 @@
+{
+  "paper_id": "2202.08137v2",
+  "bindings": {
+    "tasks": "50b78d53923fccedf658017b6344ae5b1620e40b30d3facb78e42ef3fe596edd",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2202.08137v2:numeric",
+      "question": "In the CC-Net paper's per-task comparison table, what is the minimum value of the 'Aggregated SotA (BC & RL)' column across the reported rows for count-shape, count-sides, and guess-number?",
+      "answer": "0.20",
+      "quote": "",
+      "id": "2202.08137v2:numeric",
+      "paper_ids": [
+        "2202.08137v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2202.08137v2:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "A data-driven approach for learning to control computers",
+        "short_name": "A data-driven approach for learning to control computers",
+        "caption": "Table 3: Per-task mean scores for human participants, our agent (CC-Net) and scores gathered from external studies (Shi et al., 2017; Liu et al., 2018; Gur et al., 2018; Jia et al., 2019). Some scores from these studies were only available in figure format and were therefore estimated as accurately as possible. The final two columns give the best externally reported score for each task using either BC & RL, or BC, RL and augmentations.",
+        "header": "Aggregated SotA (BC & RL)",
+        "reference": {
+          "exact_fraction": "1/5",
+          "decimal_approximation": "0.2",
+          "operation": "min",
+          "unit": "count",
+          "count": 3,
+          "selected_rows": [
+            "guess-number"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2202.08137v2-table-2:b0:r38:c10",
+              "row": "count-shape",
+              "group": "",
+              "value": "0.59",
+              "unit": "count",
+              "source": {
+                "text": "0.59",
+                "word_ids": [
+                  "2202.08137v2:p14:w601"
+                ],
+                "boxes": [
+                  [
+                    465.625,
+                    436.4896545410156,
+                    476.0858154296875,
+                    442.4672546386719
+                  ]
+                ]
+              },
+              "region_id": "region:2202.08137v2-table-2",
+              "header": "Aggregated SotA (BC & RL)"
+            },
+            {
+              "id": "measurement:2202.08137v2-table-2:b0:r39:c10",
+              "row": "count-sides",
+              "group": "",
+              "value": "0.30",
+              "unit": "count",
+              "source": {
+                "text": "0.30",
+                "word_ids": [
+                  "2202.08137v2:p14:w613"
+                ],
+                "boxes": [
+                  [
+                    465.625,
+                    443.4636535644531,
+                    476.0858154296875,
+                    449.4412536621094
+                  ]
+                ]
+              },
+              "region_id": "region:2202.08137v2-table-2",
+              "header": "Aggregated SotA (BC & RL)"
+            },
+            {
+              "id": "measurement:2202.08137v2-table-2:b0:r68:c10",
+              "row": "guess-number",
+              "group": "",
+              "value": "0.20",
+              "unit": "count",
+              "source": {
+                "text": "0.20",
+                "word_ids": [
+                  "2202.08137v2:p14:w961"
+                ],
+                "boxes": [
+                  [
+                    465.625,
+                    645.7056884765625,
+                    476.0858154296875,
+                    651.6832885742188
+                  ]
+                ]
+              },
+              "region_id": "region:2202.08137v2-table-2",
+              "header": "Aggregated SotA (BC & RL)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2202.08137v2-table-2:b0:r38:c10",
+          "measurement:2202.08137v2-table-2:b0:r39:c10",
+          "measurement:2202.08137v2-table-2:b0:r68:c10"
+        ],
+        "region_ids": [
+          "region:2202.08137v2-table-2"
+        ],
+        "source_text": "Table 3: Per-task mean scores for human participants, our agent (CC-Net) and scores gathered from external studies (Shi et al., 2017; Liu et al., 2018; Gur et al., 2018; Jia et al., 2019). Some scores from these studies were only available in figure format and were therefore estimated as accurately as possible. The final two columns give the best externally reported score for each task using either BC & RL, or BC, RL and augmentations."
+      },
+      "review": {
+        "task_id": "2202.08137v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper, the 'Aggregated SotA (BC & RL)' column, the three rows, and asks for the minimum; values 0.59, 0.30, 0.20 give min 0.20. Operation matches and answer is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "1/5",
+        "decimal_approximation": "0.2",
+        "operation": "min",
+        "unit": "count",
+        "count": 3,
+        "selected_rows": [
+          "guess-number"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2202.08137v2-table-2:b0:r38:c10",
+            "row": "count-shape",
+            "group": "",
+            "value": "0.59",
+            "unit": "count",
+            "source": {
+              "text": "0.59",
+              "word_ids": [
+                "2202.08137v2:p14:w601"
+              ],
+              "boxes": [
+                [
+                  465.625,
+                  436.4896545410156,
+                  476.0858154296875,
+                  442.4672546386719
+                ]
+              ]
+            },
+            "region_id": "region:2202.08137v2-table-2",
+            "header": "Aggregated SotA (BC & RL)"
+          },
+          {
+            "id": "measurement:2202.08137v2-table-2:b0:r39:c10",
+            "row": "count-sides",
+            "group": "",
+            "value": "0.30",
+            "unit": "count",
+            "source": {
+              "text": "0.30",
+              "word_ids": [
+                "2202.08137v2:p14:w613"
+              ],
+              "boxes": [
+                [
+                  465.625,
+                  443.4636535644531,
+                  476.0858154296875,
+                  449.4412536621094
+                ]
+              ]
+            },
+            "region_id": "region:2202.08137v2-table-2",
+            "header": "Aggregated SotA (BC & RL)"
+          },
+          {
+            "id": "measurement:2202.08137v2-table-2:b0:r68:c10",
+            "row": "guess-number",
+            "group": "",
+            "value": "0.20",
+            "unit": "count",
+            "source": {
+              "text": "0.20",
+              "word_ids": [
+                "2202.08137v2:p14:w961"
+              ],
+              "boxes": [
+                [
+                  465.625,
+                  645.7056884765625,
+                  476.0858154296875,
+                  651.6832885742188
+                ]
+              ]
+            },
+            "region_id": "region:2202.08137v2-table-2",
+            "header": "Aggregated SotA (BC & RL)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2202.08137v2:text:0",
+      "question": "According to the Figure 4 caption comparing CC-Net and human performance on MiniWob++, how does the caption characterize the overall pattern of performance differences across tasks, and what does it say about the tasks shown in the scatter-plot? Use the caption's own wording.",
+      "answer": "The caption states that for the large majority of tasks performance differences are minimal because both humans and agents solve them nearly perfectly, while on a small number of tasks humans outperform the agent and vice versa. It also says the scatter-plot shows performance scores for all 104 tasks except three outliers, described as the polar extremes of the bar plot where one of the human or agent scores is below 0.7.",
+      "quote": "For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly",
+      "id": "2202.08137v2:text:0",
+      "paper_ids": [
+        "2202.08137v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2202.08137v2:text:0",
+        "kind": "figure_context",
+        "title": "A data-driven approach for learning to control computers",
+        "short_name": "A data-driven approach for learning to control computers",
+        "section": [
+          "3. Results",
+          "3.1. Human-Level Performance on MiniWob++"
+        ],
+        "source_text": "Figure 4. Per-task comparison of CC-Net and human performance. a) On a small number of tasks humans (green) perform better than our agent (blue), and vice versa. For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly (see Appendix Fig. 10 for all tasks). b) Depicted in the scatter-plot on the right are performance scores for all 104 tasks save for three outliers (the polar extremes of the bar plot where one of human or agent scores are < 0.7).",
+        "source_ids": [
+          "passage:2202.08137v2:paragraph:#/texts/172:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2202.08137v2:texts/172:text-0"
+        ],
+        "region_ids": [
+          "2202.08137v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2202.08137v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks for the caption's characterization of overall differences and the scatter-plot description; answer faithfully paraphrases the caption (minimal differences, nearly perfect, small number where humans/agent differ, 104 tasks minus three outliers with scores <0.7). No unseen-image details invented."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that for the large majority of tasks performance differences are minimal because both humans and agents solve them nearly perfectly, while on a small number of tasks humans outperform the agent and vice versa. It also says the scatter-plot shows performance scores for all 104 tasks except three outliers, described as the polar extremes of the bar plot where one of the human or agent scores is below 0.7.",
+        "source_quote": "For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2202.08137v2:text:1",
+      "question": "In the CC-Net agent architecture section, why did the authors use a dual-layer LSTM rather than a single-layer LSTM or feedforward architecture, and what caveat do they give about that choice?",
+      "answer": "The authors say earlier tuning showed a dual-layer LSTM improved performance relative to a single-layer LSTM or a feedforward architecture, though they did not run LSTM ablations in the final configuration. They caveat that the gain may be due to the increased parameter count of the dual-layer LSTM, since they did not control for parameter count during tuning, and they note memory is especially useful for some tasks such as those with moving elements.",
+      "quote": "earlier tuning showed that a dual-layer LSTM improved performance relative to a single-layer LSTM or to a feedforward architecture",
+      "id": "2202.08137v2:text:1",
+      "paper_ids": [
+        "2202.08137v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2202.08137v2:text:1",
+        "kind": "method",
+        "title": "A data-driven approach for learning to control computers",
+        "short_name": "A data-driven approach for learning to control computers",
+        "section": [
+          "2. Methods",
+          "2.3. Agent Architecture"
+        ],
+        "source_text": "We have not run LSTM ablations in the final configuration, but earlier tuning showed that a dual-layer LSTM improved performance relative to a single-layer LSTM or to a feedforward architecture. It may be that this is due to the increased parameter count associated with the dual layer LSTM, as we did not control for this in our tuning. We note that there are some tasks for which memory is especially useful, such as those with moving elements.",
+        "source_ids": [
+          "passage:2202.08137v2:paragraph:#/texts/135:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2202.08137v2:texts/135:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2202.08137v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why dual-layer LSTM was used and the caveat; answer matches source: earlier tuning showed improvement, no final ablations, possible parameter-count confound, memory useful for moving-element tasks. Supported and complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors say earlier tuning showed a dual-layer LSTM improved performance relative to a single-layer LSTM or a feedforward architecture, though they did not run LSTM ablations in the final configuration. They caveat that the gain may be due to the increased parameter count of the dual-layer LSTM, since they did not control for parameter count during tuning, and they note memory is especially useful for some tasks such as those with moving elements.",
+        "source_quote": "earlier tuning showed that a dual-layer LSTM improved performance relative to a single-layer LSTM or to a feedforward architecture"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4991.101332940161,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1613,
+        "completion_tokens": 489,
+        "total_tokens": 2102,
+        "cost": 0.00045276,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00045276,
+          "upstream_inference_prompt_cost": 0.000237111,
+          "upstream_inference_completions_cost": 0.000215649
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3584.8102499730885,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1953,
+        "completion_tokens": 279,
+        "total_tokens": 2232,
+        "cost": 0.00041013,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00041013,
+          "upstream_inference_prompt_cost": 0.000287091,
+          "upstream_inference_completions_cost": 0.000123039
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

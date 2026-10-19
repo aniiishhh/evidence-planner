@@ -1,0 +1,345 @@
+{
+  "paper_id": "2410.00689v2",
+  "bindings": {
+    "tasks": "1f4adc06e97ef51ad6cf37d36ea2fdd4cb3b820d6fc85690c48b39aa51d7a419",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2410.00689v2:numeric",
+      "question": "In the Multimodal Auto Validation For Self-Refinement in Web Agents paper's Huggingface results, what is the unweighted mean of the reported percentages for the Task Log (text), Screenshots (vision), and Screenshot + Final Response (multimodal) rows?",
+      "answer": "72.9633333333 percent",
+      "quote": "",
+      "id": "2410.00689v2:numeric",
+      "paper_ids": [
+        "2410.00689v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2410.00689v2:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "short_name": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "caption": "",
+        "header": "Huggingface",
+        "reference": {
+          "exact_fraction": "21889/300",
+          "decimal_approximation": "72.9633333333",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 3,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2410.00689v2-table-3:b1:r0:c6",
+              "row": "Task Log (text)",
+              "group": "",
+              "value": "70.00",
+              "unit": "percent",
+              "source": {
+                "text": "70.00%",
+                "word_ids": [
+                  "2410.00689v2:p7:w223"
+                ],
+                "boxes": [
+                  [
+                    400.4054260253906,
+                    278.39776611328125,
+                    420.1734619140625,
+                    284.8096923828125
+                  ]
+                ]
+              },
+              "region_id": "region:2410.00689v2-table-3",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2410.00689v2-table-3:b1:r1:c6",
+              "row": "Screenshots (vision)",
+              "group": "",
+              "value": "63.18",
+              "unit": "percent",
+              "source": {
+                "text": "63.18%",
+                "word_ids": [
+                  "2410.00689v2:p7:w233"
+                ],
+                "boxes": [
+                  [
+                    400.40234375,
+                    286.8231506347656,
+                    420.1703796386719,
+                    293.2350769042969
+                  ]
+                ]
+              },
+              "region_id": "region:2410.00689v2-table-3",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2410.00689v2-table-3:b1:r2:c6",
+              "row": "Screenshot + Final Response (multimodal)",
+              "group": "",
+              "value": "85.71",
+              "unit": "percent",
+              "source": {
+                "text": "85.71%",
+                "word_ids": [
+                  "2410.00689v2:p7:w246"
+                ],
+                "boxes": [
+                  [
+                    399.8668518066406,
+                    295.18994140625,
+                    420.7056884765625,
+                    301.6018981933594
+                  ]
+                ]
+              },
+              "region_id": "region:2410.00689v2-table-3",
+              "header": "Huggingface"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2410.00689v2-table-3:b1:r0:c6",
+          "measurement:2410.00689v2-table-3:b1:r1:c6",
+          "measurement:2410.00689v2-table-3:b1:r2:c6"
+        ],
+        "region_ids": [
+          "region:2410.00689v2-table-3"
+        ],
+        "source_text": ""
+      },
+      "review": {
+        "task_id": "2410.00689v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (Huggingface), rows, metric (unweighted mean of percentages), and operation (mean). Values 70.00, 63.18, 85.71 average to 72.9633 percent, matching the reference. No hidden IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "21889/300",
+        "decimal_approximation": "72.9633333333",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 3,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2410.00689v2-table-3:b1:r0:c6",
+            "row": "Task Log (text)",
+            "group": "",
+            "value": "70.00",
+            "unit": "percent",
+            "source": {
+              "text": "70.00%",
+              "word_ids": [
+                "2410.00689v2:p7:w223"
+              ],
+              "boxes": [
+                [
+                  400.4054260253906,
+                  278.39776611328125,
+                  420.1734619140625,
+                  284.8096923828125
+                ]
+              ]
+            },
+            "region_id": "region:2410.00689v2-table-3",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2410.00689v2-table-3:b1:r1:c6",
+            "row": "Screenshots (vision)",
+            "group": "",
+            "value": "63.18",
+            "unit": "percent",
+            "source": {
+              "text": "63.18%",
+              "word_ids": [
+                "2410.00689v2:p7:w233"
+              ],
+              "boxes": [
+                [
+                  400.40234375,
+                  286.8231506347656,
+                  420.1703796386719,
+                  293.2350769042969
+                ]
+              ]
+            },
+            "region_id": "region:2410.00689v2-table-3",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2410.00689v2-table-3:b1:r2:c6",
+            "row": "Screenshot + Final Response (multimodal)",
+            "group": "",
+            "value": "85.71",
+            "unit": "percent",
+            "source": {
+              "text": "85.71%",
+              "word_ids": [
+                "2410.00689v2:p7:w246"
+              ],
+              "boxes": [
+                [
+                  399.8668518066406,
+                  295.18994140625,
+                  420.7056884765625,
+                  301.6018981933594
+                ]
+              ]
+            },
+            "region_id": "region:2410.00689v2-table-3",
+            "header": "Huggingface"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2410.00689v2:text:0",
+      "question": "Why does the paper's validation method use (V)LLMs and investigate text, vision, multimodality, and hierarchical task summarization for the validator?",
+      "answer": "The method builds a domain-agnostic web validator that can act as a reward signal, drawing on LLM-as-a-judge and self-critique ideas by using (V)LLMs for validation. Because \"the (V)LLMs are highly sensitive to their context windows,\" the authors investigate text, vision, multimodality, and hierarchical task summarization as validator input formats.",
+      "quote": "the (V)LLMs are highly sensitive to their context windows",
+      "id": "2410.00689v2:text:0",
+      "paper_ids": [
+        "2410.00689v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2410.00689v2:text:0",
+        "kind": "method",
+        "title": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "short_name": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "section": [
+          "3 Self-Refinement ForWeb-Navigation",
+          "3.2 ValidationMethods"
+        ],
+        "source_text": "In this section, we describe our method for building a domain-agnostic web validator, which can act as a reward signal. Building on the concepts of LLM-as-a-judge [Zheng et al., 2024] and selfcritique mechanisms, we utilize (V)LLMs for validation. Moreover, given that the (V)LLMs are highly sensitive to their context windows, we investigate the use of text, vision, multimodality, and hierarchical task summarization for an LLM-based validator.",
+        "source_ids": [
+          "passage:2410.00689v2:paragraph:#/texts/35:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.00689v2:texts/35:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2410.00689v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why (V)LLMs are used and why multiple input formats are investigated; answer is fully grounded in the passage (reward signal, LLM-as-a-judge/self-critique, context-window sensitivity). Quote is present in source. No invented content."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The method builds a domain-agnostic web validator that can act as a reward signal, drawing on LLM-as-a-judge and self-critique ideas by using (V)LLMs for validation. Because \"the (V)LLMs are highly sensitive to their context windows,\" the authors investigate text, vision, multimodality, and hierarchical task summarization as validator input formats.",
+        "source_quote": "the (V)LLMs are highly sensitive to their context windows"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2410.00689v2:text:1",
+      "question": "How does the paper justify investigating multiple validation input formats rather than assuming one best practice?",
+      "answer": "The authors note conflicting prior evidence: multimodal observations were reported to give the best planner performance, while DOM observations are hard for LLM planners to interpret because of their size and verbosity. Since \"the best practice for validation remains unclear,\" they investigate text, vision, multimodality, and hierarchical task summarization for an LLM-based validator.",
+      "quote": "the best practice for validation remains unclear",
+      "id": "2410.00689v2:text:1",
+      "paper_ids": [
+        "2410.00689v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2410.00689v2:text:1",
+        "kind": "method",
+        "title": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "short_name": "Multimodal Auto Validation For Self-Refinement in Web Agents",
+        "section": [
+          "3 Self-Refinement ForWeb-Navigation",
+          "3.2 ValidationMethods"
+        ],
+        "source_text": "Prior work has suggested that providing multimodal observations leads to the best performance in LLM-based planners [Koh et al., 2024, He et al., 2024]. Other research has pointed out that DOM observations are difficult for an LLM-based planner to interpret due to their size and verbosity, often containing irrelevant information for the task at hand. While different methods of prompting planner agents have been tested, the best practice for validation remains unclear. To address this, we investigate the use of text, vision, multimodality, and hierarchical task summarization for an LLM-based validator.",
+        "source_ids": [
+          "passage:2410.00689v2:paragraph:#/texts/36:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.00689v2:texts/36:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2410.00689v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for justification of investigating multiple formats; answer accurately reflects the passage's conflicting prior evidence (multimodal best for planners vs. DOM verbosity) and the stated unclear best practice. Quote is verbatim. No unsupported claims."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors note conflicting prior evidence: multimodal observations were reported to give the best planner performance, while DOM observations are hard for LLM planners to interpret because of their size and verbosity. Since \"the best practice for validation remains unclear,\" they investigate text, vision, multimodality, and hierarchical task summarization for an LLM-based validator.",
+        "source_quote": "the best practice for validation remains unclear"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4553.867958020419,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1431,
+        "completion_tokens": 409,
+        "total_tokens": 1840,
+        "cost": 0.000390726,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000390726,
+          "upstream_inference_prompt_cost": 0.000210357,
+          "upstream_inference_completions_cost": 0.000180369
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2819.462707731873,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1692,
+        "completion_tokens": 283,
+        "total_tokens": 1975,
+        "cost": 0.000373527,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000373527,
+          "upstream_inference_prompt_cost": 0.000248724,
+          "upstream_inference_completions_cost": 0.000124803
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

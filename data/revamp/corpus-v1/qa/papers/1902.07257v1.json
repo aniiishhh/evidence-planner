@@ -1,0 +1,151 @@
+{
+  "paper_id": "1902.07257v1",
+  "bindings": {
+    "tasks": "fc8394b89ab449fa8d8e59e449e21c97673de9fff3cba17b51a28b0f1735ae9d",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "1902.07257v1:text:0",
+      "question": "In the DOM-Q-NET paper's figure showing a successful search-engine trajectory, how is the action at each timestep decomposed, and what does the DOM(x) notation represent in that caption?",
+      "answer": "The action at each timestep is a tuple of three actions for three distinct categories: A_i = (a_dom, a_token, a_mode). DOM(x) represents the index of the corresponding element x in the web page.",
+      "quote": "Ai = (adom, atoken, amode) is a tuple of actions for the three distinct categories of actions at timestep i. DOM(x) represents the index of the corresponding element x in the web page.",
+      "id": "1902.07257v1:text:0",
+      "paper_ids": [
+        "1902.07257v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "1902.07257v1:text:0",
+        "kind": "figure_context",
+        "title": "DOM-Q-NET: Grounded RL on Structured Language",
+        "short_name": "DOM-Q-NET",
+        "section": [
+          "3 NEURAL DOM Q NETWORK",
+          "3.1 ACTION SPACE FOR WEB NAVIGATION"
+        ],
+        "source_text": "Figure 2: A successful trajectory executed by our model for search-engine. Si is the state, and Ai = (adom, atoken, amode) is a tuple of actions for the three distinct categories of actions at timestep i. DOM(x) represents the index of the corresponding element x in the web page.",
+        "source_ids": [
+          "passage:1902.07257v1:paragraph:#/texts/112:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:1902.07257v1:texts/112:text-0"
+        ],
+        "region_ids": [
+          "1902.07257v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "1902.07257v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the DOM-Q-NET paper, the figure caption about a successful search-engine trajectory, and asks for the action decomposition and DOM(x) meaning. The answer matches the caption exactly. No unseen-image details are requested or asserted beyond the caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The action at each timestep is a tuple of three actions for three distinct categories: A_i = (a_dom, a_token, a_mode). DOM(x) represents the index of the corresponding element x in the web page.",
+        "source_quote": "Ai = (adom, atoken, amode) is a tuple of actions for the three distinct categories of actions at timestep i. DOM(x) represents the index of the corresponding element x in the web page."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "1902.07257v1:text:1",
+      "question": "In the DOM-Q-NET multitask learning algorithm with a shared replay buffer, how are transitions from multiple tasks combined and used to update the shared network, and what happens when an episode for a task terminates?",
+      "answer": "For each task k in the set K, the algorithm samples an action from the behavioral policy, executes it, observes the reward and next state, and stores the transition (s_t, a_t, r_t, s_{t+1}) in the shared replay buffer R. It then samples a minibatch B from R and performs one optimization step with respect to the shared parameters \u03b8. If an episode for task k has terminated, the environment for k is reset and a new initial state is sampled.",
+      "quote": "Store the transition (s(k) t , a(k) t , r(k) t , s(k) t+1 ) in R 10: Sample a minibatch B from R, and perform one step optimization w.r.t \u03b8 11: if episode for k terminated then 12: reset k and sample s(k) 0",
+      "id": "1902.07257v1:text:1",
+      "paper_ids": [
+        "1902.07257v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "1902.07257v1:text:1",
+        "kind": "method",
+        "title": "DOM-Q-NET: Grounded RL on Structured Language",
+        "short_name": "DOM-Q-NET",
+        "section": [
+          "Algorithm 1 Multitask Learning with Shared Replay Buffer"
+        ],
+        "source_text": "1: Given: \u00b7 an off-policy RL algorithmA, \u25b7 e.g. DQN, DDPG, NAF, SDQN \u00b7 a set of environments for multiple tasks K, \u25b7 e.g. click-checkboxes, social-media 2: Initialize the shared replay buffer R 3: Initialize A by initializing the shared network parameters \u03b8 4: Initialize each environment and sample s(k) 0 5: for i = 1 toM do 6: for each k \u2208 K do 7: Sample an action a(k) t using behavioral policy fromA: a(k) t \u2190 \u03c0(s(k) t ) 8: Execute the action a(k) t \u2192 k and observe a reward r(k) t a new state s(k) t+1 9: Store the transition (s(k) t , a(k) t , r(k) t , s(k) t+1 ) in R 10: Sample a minibatch B from R, and perform one step optimization w.r.t \u03b8 11: if episode for k terminated then 12: reset k and sample s(k) 0",
+        "source_ids": [
+          "passage:1902.07257v1:paragraph:#/texts/602:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:1902.07257v1:texts/602:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "1902.07257v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the DOM-Q-NET multitask learning algorithm with shared replay buffer and asks how transitions are combined/used and what happens on episode termination. The answer accurately paraphrases the algorithm: storing transitions in shared buffer R, sampling minibatch B, optimizing shared parameters theta, and resetting/sampling initial state on termination. Supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "For each task k in the set K, the algorithm samples an action from the behavioral policy, executes it, observes the reward and next state, and stores the transition (s_t, a_t, r_t, s_{t+1}) in the shared replay buffer R. It then samples a minibatch B from R and performs one optimization step with respect to the shared parameters \u03b8. If an episode for task k has terminated, the environment for k is reset and a new initial state is sampled.",
+        "source_quote": "Store the transition (s(k) t , a(k) t , r(k) t , s(k) t+1 ) in R 10: Sample a minibatch B from R, and perform one step optimization w.r.t \u03b8 11: if episode for k terminated then 12: reset k and sample s(k) 0"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3980.007582809776,
+      "replayed": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 858,
+        "completion_tokens": 437,
+        "total_tokens": 1295,
+        "cost": 0.000318843,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000318843,
+          "upstream_inference_prompt_cost": 0.000126126,
+          "upstream_inference_completions_cost": 0.000192717
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2947.8852921165526,
+      "replayed": true,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1160,
+        "completion_tokens": 207,
+        "total_tokens": 1367,
+        "cost": 0.000261807,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000261807,
+          "upstream_inference_prompt_cost": 0.00017052,
+          "upstream_inference_completions_cost": 9.1287e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,396 @@
+{
+  "paper_id": "2311.18751v3",
+  "bindings": {
+    "tasks": "d71ffea2767f14d8fb0df988324f6a49b86a3df484e2a2975b77cfa99e622c2c",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2311.18751v3:numeric",
+      "question": "In the paper's Table 13 results for the '# of Letters' column with header '11', what is the unweighted mean value across the four reported rows: Flan-PaLM-8B (Prompted), Flan-PaLM-62B (Prompted), Flan-U-PaLM-540B (Prompted), and Flan-T5-XXL (11B; Finetuned)?",
+      "answer": "0.05 count (1/20)",
+      "quote": "",
+      "id": "2311.18751v3:numeric",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2311.18751v3:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web",
+        "short_name": "Exposing Limitations of Language Model Agents in Sequential-Task Compo",
+        "caption": "Table 17 shows that finetuned LLM (Flan-T5-XXL) almost always outperforms prompted LLM (Flan-UPaLM-540B) on average (76% v.s. 44% in an exact match) and also in both in-distribution (2-8 letters) and out-of-distribution (9-12 letters) settings. This implies that finetuned LLMs may generally outperform prompted LLMs in compositional tasks, which can also lead to the better performance of finetuned LMAs than prompted LMAs in sequential web automation tasks, as shown in the main text.",
+        "header": "11",
+        "reference": {
+          "exact_fraction": "1/20",
+          "decimal_approximation": "0.05",
+          "operation": "mean",
+          "unit": "count",
+          "count": 4,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2311.18751v3-table-13:b0:r0:c10",
+              "row": "Flan-PaLM-8B (Prompted)",
+              "group": "# of Letters",
+              "value": "0.00",
+              "unit": "count",
+              "source": {
+                "text": "0.00",
+                "word_ids": [
+                  "2311.18751v3:p33:w316"
+                ],
+                "boxes": [
+                  [
+                    464.748046875,
+                    361.4436950683594,
+                    479.8273620605469,
+                    369.6927795410156
+                  ]
+                ]
+              },
+              "region_id": "region:2311.18751v3-table-13",
+              "header": "11"
+            },
+            {
+              "id": "measurement:2311.18751v3-table-13:b0:r1:c10",
+              "row": "Flan-PaLM-62B (Prompted)",
+              "group": "# of Letters",
+              "value": "0.00",
+              "unit": "count",
+              "source": {
+                "text": "0.00",
+                "word_ids": [
+                  "2311.18751v3:p33:w330"
+                ],
+                "boxes": [
+                  [
+                    464.748046875,
+                    371.52593994140625,
+                    479.8273620605469,
+                    379.7750244140625
+                  ]
+                ]
+              },
+              "region_id": "region:2311.18751v3-table-13",
+              "header": "11"
+            },
+            {
+              "id": "measurement:2311.18751v3-table-13:b0:r2:c10",
+              "row": "Flan-U-PaLM-540B (Prompted)",
+              "group": "# of Letters",
+              "value": "0.00",
+              "unit": "count",
+              "source": {
+                "text": "0.00",
+                "word_ids": [
+                  "2311.18751v3:p33:w344"
+                ],
+                "boxes": [
+                  [
+                    464.748046875,
+                    381.6082458496094,
+                    479.8273620605469,
+                    389.8573303222656
+                  ]
+                ]
+              },
+              "region_id": "region:2311.18751v3-table-13",
+              "header": "11"
+            },
+            {
+              "id": "measurement:2311.18751v3-table-13:b0:r3:c10",
+              "row": "Flan-T5-XXL (11B; Finetuned)",
+              "group": "# of Letters",
+              "value": "0.20",
+              "unit": "count",
+              "source": {
+                "text": "0.20",
+                "word_ids": [
+                  "2311.18751v3:p33:w359"
+                ],
+                "boxes": [
+                  [
+                    462.4673156738281,
+                    396.2700500488281,
+                    479.8316345214844,
+                    404.5191345214844
+                  ]
+                ]
+              },
+              "region_id": "region:2311.18751v3-table-13",
+              "header": "11"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2311.18751v3-table-13:b0:r0:c10",
+          "measurement:2311.18751v3-table-13:b0:r1:c10",
+          "measurement:2311.18751v3-table-13:b0:r2:c10",
+          "measurement:2311.18751v3-table-13:b0:r3:c10"
+        ],
+        "region_ids": [
+          "region:2311.18751v3-table-13"
+        ],
+        "source_text": "Table 17 shows that finetuned LLM (Flan-T5-XXL) almost always outperforms prompted LLM (Flan-UPaLM-540B) on average (76% v.s. 44% in an exact match) and also in both in-distribution (2-8 letters) and out-of-distribution (9-12 letters) settings. This implies that finetuned LLMs may generally outperform prompted LLMs in compositional tasks, which can also lead to the better performance of finetuned LMAs than prompted LMAs in sequential web automation tasks, as shown in the main text."
+      },
+      "review": {
+        "task_id": "2311.18751v3:numeric",
+        "unambiguous": false,
+        "source_supported": false,
+        "explanation": "The draft asks for the mean of four values in Table 13, but the offered source_text is a caption for Table 17, not Table 13. The caption discusses Flan-T5-XXL vs Flan-UPaLM-540B averages (76% vs 44%) and does not support the Table 13 rows/values used. The question also references a column header '11' and '# of Letters' that are not established by the provided source text, and the caption's population/metric (exact match on letter-count settings) differs from the draft's unweighted mean of four table cells. The arithmetic (0.00+0.00+0.00+0.20)/4 = 0.05 is correct, but the scope and source linkage are unsupported/ambiguous."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "1/20",
+        "decimal_approximation": "0.05",
+        "operation": "mean",
+        "unit": "count",
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2311.18751v3-table-13:b0:r0:c10",
+            "row": "Flan-PaLM-8B (Prompted)",
+            "group": "# of Letters",
+            "value": "0.00",
+            "unit": "count",
+            "source": {
+              "text": "0.00",
+              "word_ids": [
+                "2311.18751v3:p33:w316"
+              ],
+              "boxes": [
+                [
+                  464.748046875,
+                  361.4436950683594,
+                  479.8273620605469,
+                  369.6927795410156
+                ]
+              ]
+            },
+            "region_id": "region:2311.18751v3-table-13",
+            "header": "11"
+          },
+          {
+            "id": "measurement:2311.18751v3-table-13:b0:r1:c10",
+            "row": "Flan-PaLM-62B (Prompted)",
+            "group": "# of Letters",
+            "value": "0.00",
+            "unit": "count",
+            "source": {
+              "text": "0.00",
+              "word_ids": [
+                "2311.18751v3:p33:w330"
+              ],
+              "boxes": [
+                [
+                  464.748046875,
+                  371.52593994140625,
+                  479.8273620605469,
+                  379.7750244140625
+                ]
+              ]
+            },
+            "region_id": "region:2311.18751v3-table-13",
+            "header": "11"
+          },
+          {
+            "id": "measurement:2311.18751v3-table-13:b0:r2:c10",
+            "row": "Flan-U-PaLM-540B (Prompted)",
+            "group": "# of Letters",
+            "value": "0.00",
+            "unit": "count",
+            "source": {
+              "text": "0.00",
+              "word_ids": [
+                "2311.18751v3:p33:w344"
+              ],
+              "boxes": [
+                [
+                  464.748046875,
+                  381.6082458496094,
+                  479.8273620605469,
+                  389.8573303222656
+                ]
+              ]
+            },
+            "region_id": "region:2311.18751v3-table-13",
+            "header": "11"
+          },
+          {
+            "id": "measurement:2311.18751v3-table-13:b0:r3:c10",
+            "row": "Flan-T5-XXL (11B; Finetuned)",
+            "group": "# of Letters",
+            "value": "0.20",
+            "unit": "count",
+            "source": {
+              "text": "0.20",
+              "word_ids": [
+                "2311.18751v3:p33:w359"
+              ],
+              "boxes": [
+                [
+                  462.4673156738281,
+                  396.2700500488281,
+                  479.8316345214844,
+                  404.5191345214844
+                ]
+              ]
+            },
+            "region_id": "region:2311.18751v3-table-13",
+            "header": "11"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2311.18751v3:text:0",
+      "question": "According to the Figure 4 caption, why do more capable backbone LLMs not make prompted LMAs deployable in complex real-world settings, despite improving their success rates?",
+      "answer": "The caption states that the more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve prompted LMA success rates, but they still struggle to generalize to compositional tasks (e.g., 56.0% by RCI) and to handle reverse-order instructions (e.g., 43.5% by RCI). The caption concludes this may indicate that much better LLMs are needed to realize deployable agents in the complex real world.",
+      "quote": "This may indicate that we need much better LLMs to realize deployable agents in the complex real world.",
+      "id": "2311.18751v3:text:0",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2311.18751v3:text:0",
+        "kind": "figure_context",
+        "title": "Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web",
+        "short_name": "Exposing Limitations of Language Model Agents in Sequential-Task Compo",
+        "section": [
+          "6 Results",
+          "6.2 Reverse-Order Instructions Degrade Language Model Agents"
+        ],
+        "source_text": "Figure 4: Average success rate of large language models with advanced LLMs (gpt-4 for RCI and Synapse, and text-davinci-003 for AdaPlanner). The lighter color represents the performance in MiniWoB, the medium color does in CompWoB with gpt-3.5-turbo, and the darker color does with gpt-4 or text-davinci-003. The more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve the success rate of prompted LMAs but still struggle to generalize to compositional tasks (e.g. 56.0% by RCI) or to deal with reverse-order instructions (e.g. 43.5% by RCI). This may indicate that we need much better LLMs to realize deployable agents in the complex real world.",
+        "source_ids": [
+          "passage:2311.18751v3:paragraph:#/texts/189:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2311.18751v3:texts/189:text-0"
+        ],
+        "region_ids": [
+          "2311.18751v3-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2311.18751v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies Figure 4's caption and asks for the caption's stated reason. The answer accurately reflects the caption: capable models improve success but still struggle with compositional tasks (56.0% RCI) and reverse-order instructions (43.5% RCI), indicating much better LLMs are needed. No unseen image details are invented; all claims come from the caption text."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that the more capable models (gpt-4 as a generalist and text-davinci-003 as a coder) can improve prompted LMA success rates, but they still struggle to generalize to compositional tasks (e.g., 56.0% by RCI) and to handle reverse-order instructions (e.g., 43.5% by RCI). The caption concludes this may indicate that much better LLMs are needed to realize deployable agents in the complex real world.",
+        "source_quote": "This may indicate that we need much better LLMs to realize deployable agents in the complex real world."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2311.18751v3:text:1",
+      "question": "According to the Figure 2 caption, how do transferred LMAs and prompted LMAs compare in handling compositional tasks, and what does this contrast suggest about their vulnerability to unknown task compositionality?",
+      "answer": "The caption reports that transferred LMAs, especially HTML-T5++, achieve the best generalization in compositional tasks, suppressing performance degradation from 95.2% to 61.5%, whereas prompted LMAs drop significantly, with even the best RCI using combined task prompts reaching only 28.7% success (from 90.6% in base tasks). The caption interprets this as showing that, in contrast to base-task performance, prompted LMAs are more vulnerable to unknown task compositionality while transferred LMAs can deal with it better than expected.",
+      "quote": "prompted LMAs are more vulnerable to, and transferred LMAs can deal with unknown task compositionality better than expected.",
+      "id": "2311.18751v3:text:1",
+      "paper_ids": [
+        "2311.18751v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2311.18751v3:text:1",
+        "kind": "figure_context",
+        "title": "Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web",
+        "short_name": "Exposing Limitations of Language Model Agents in Sequential-Task Compo",
+        "section": [
+          "5 Designing CompWoB Controlling Task Complexity and Compositionality",
+          "5.4 Comparison to Other Web Automation Benchmarks"
+        ],
+        "source_text": "Figure 2: Average success rate of LMAs in 50 CompWoB tasks. The light color represents the performance in the original MiniWoB, and the dark color for CompWoB. We use gpt-3.5-turbo as the backbone LLM for prompted LMAs (RCI (Kim et al., 2023), AdaPlanner (Sun et al., 2023), Synapse (Zheng et al., 2023)), and transferred LMAs with 3-billion parameters. Transferred LMA, especially HTML-T5++, achieves the best generalization in compositional tasks, suppressing the performance degradation (from 95.2% to 61.5%). On the contrary, prompted LMAs drop their performance significantly; even the best RCI that uses combined task prompts in the composition just achieves 28.7% success (from 90.6% in base tasks). This indicates, in contrast to the base task performances, prompted LMAs are more vulnerable to, and transferred LMAs can deal with unknown task compositionality better than expected.",
+        "source_ids": [
+          "passage:2311.18751v3:paragraph:#/texts/102:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2311.18751v3:texts/102:text-0"
+        ],
+        "region_ids": [
+          "2311.18751v3-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2311.18751v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the Figure 2 caption and asks for the comparison and interpretation. The answer matches the caption: transferred LMAs (especially HTML-T5++) suppress degradation from 95.2% to 61.5%, prompted LMAs drop sharply with best RCI at 28.7% from 90.6%, and the caption concludes prompted LMAs are more vulnerable while transferred LMAs handle unknown compositionality better than expected. No unsupported image details are added."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption reports that transferred LMAs, especially HTML-T5++, achieve the best generalization in compositional tasks, suppressing performance degradation from 95.2% to 61.5%, whereas prompted LMAs drop significantly, with even the best RCI using combined task prompts reaching only 28.7% success (from 90.6% in base tasks). The caption interprets this as showing that, in contrast to base-task performance, prompted LMAs are more vulnerable to unknown task compositionality while transferred LMAs can deal with it better than expected.",
+        "source_quote": "prompted LMAs are more vulnerable to, and transferred LMAs can deal with unknown task compositionality better than expected."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7187.864208128303,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2086,
+        "completion_tokens": 548,
+        "total_tokens": 2634,
+        "cost": 0.00054831,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00054831,
+          "upstream_inference_prompt_cost": 0.000306642,
+          "upstream_inference_completions_cost": 0.000241668
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 6460.5657500214875,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2486,
+        "completion_tokens": 456,
+        "total_tokens": 2942,
+        "cost": 0.000566538,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000566538,
+          "upstream_inference_prompt_cost": 0.000365442,
+          "upstream_inference_completions_cost": 0.000201096
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,150 @@
+{
+  "paper_id": "2603.29020v1",
+  "bindings": {
+    "tasks": "7287c697c78eb603958df4c12bd9e13e29673b08bd2d85c744d05e240127acb0",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.29020v1:text:0",
+      "question": "In the Emergence WebVoyager evaluation pipeline, what does the optional annotation web tool provide to streamline manual annotation, and how can its output be stored?",
+      "answer": "The tool lets annotators review the agent's execution trace, outputs, and the questions for annotation in a simple interface; it can be hosted in the cloud with tasks distributed across geography, and its output can be stored locally or to any configured Google Cloud Platform (GCP) bucket.",
+      "quote": "The tool is designed to streamline the manual annotation process by allowing annotators to review the agent's execution trace, outputs, and answer the questions for annotation in a simple interface.",
+      "id": "2603.29020v1:text:0",
+      "paper_ids": [
+        "2603.29020v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.29020v1:text:0",
+        "kind": "method",
+        "title": "Emergence WebVoyager: Toward Consistent and Transparent Evaluation of (Web) Agents in The Wild",
+        "short_name": "Emergence WebVoyager",
+        "section": [
+          "5 EVALUATING OPENAI OPERATOR ON EMERGENCE WEBVOYAGER"
+        ],
+        "source_text": "Step 3: Manual Annotation - The annotation web tool provided with the dataset can be optionally used to complete the evaluation. The tool is designed to streamline the manual annotation process by allowing annotators to review the agent's execution trace, outputs, and answer the questions for annotation in a simple interface. The tool can be hosted in the cloud and annotation tasks distributed to annotators across geography. The annotation output can be stored locally or to any configured Google Cloud Platform (GCP) bucket (see Figure 2 in the appendix for a screenshot of the annotation web tool).",
+        "source_ids": [
+          "passage:2603.29020v1:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.29020v1:texts/100:text-0"
+        ],
+        "region_ids": [
+          "2603.29020v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2603.29020v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the Emergence WebVoyager evaluation pipeline and asks about the optional annotation web tool's function and output storage. The requested operation (describe what the tool provides and how output can be stored) matches the source text. The answer is complete and supported: it covers reviewing execution trace, outputs, and questions in a simple interface, cloud hosting with geographic distribution, and storage locally or to a configured GCP bucket. No answers or conditions are invented. The quote supports the core function, though the storage detail comes from the same passage and is accurately reflected in the answer."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The tool lets annotators review the agent's execution trace, outputs, and the questions for annotation in a simple interface; it can be hosted in the cloud with tasks distributed across geography, and its output can be stored locally or to any configured Google Cloud Platform (GCP) bucket.",
+        "source_quote": "The tool is designed to streamline the manual annotation process by allowing annotators to review the agent's execution trace, outputs, and answer the questions for annotation in a simple interface."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.29020v1:text:1",
+      "question": "In the Emergence WebVoyager evaluation of OpenAI Operator, how did task success and completion time vary across websites, and what does this indicate about consistency?",
+      "answer": "Operator's success varied widely by domain, reaching up to 100% on some sites such as www.apple.com but dropping to as low as 35% on others such as www.booking.com, and completion times ranged from 29 seconds to 1,370 seconds (about 24 minutes), indicating highly inconsistent performance across websites.",
+      "quote": "Our evaluation shows that Operator's performance varied widely across domains-achieving up to 100% task success on some websites (e.g., www.apple.com), while dropping to as low as 35% on others (e.g., www.booking.com; see Figure 1a for detailed performance across domains).",
+      "id": "2603.29020v1:text:1",
+      "paper_ids": [
+        "2603.29020v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.29020v1:text:1",
+        "kind": "method",
+        "title": "Emergence WebVoyager: Toward Consistent and Transparent Evaluation of (Web) Agents in The Wild",
+        "short_name": "Emergence WebVoyager",
+        "section": [
+          "5 EVALUATING OPENAI OPERATOR ON EMERGENCE WEBVOYAGER"
+        ],
+        "source_text": "Our evaluation shows that Operator's performance varied widely across domains-achieving up to 100% task success on some websites (e.g., www.apple.com), while dropping to as low as 35% on others (e.g., www.booking.com; see Figure 1a for detailed performance across domains). In addition, task completion times also varied substantially, ranging from as little as 29 seconds to as long as 1,370 seconds (approximately 24 minutes). A notable pattern consistent with prior findings",
+        "source_ids": [
+          "passage:2603.29020v1:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.29020v1:texts/101:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.29020v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the Emergence WebVoyager evaluation of OpenAI Operator and asks how task success and completion time varied across websites and what this indicates about consistency. The requested operation matches the source text. The answer accurately reports the numerical scope: up to 100% on some sites (e.g., www.apple.com), as low as 35% on others (e.g., www.booking.com), and completion times from 29 seconds to 1,370 seconds (about 24 minutes). The inference of highly inconsistent performance is directly supported by the source's statement that performance varied widely. No answers or conditions are invented, and the quote supports the success-rate portion; the timing figures are from the same passage and correctly scoped."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Operator's success varied widely by domain, reaching up to 100% on some sites such as www.apple.com but dropping to as low as 35% on others such as www.booking.com, and completion times ranged from 29 seconds to 1,370 seconds (about 24 minutes), indicating highly inconsistent performance across websites.",
+        "source_quote": "Our evaluation shows that Operator's performance varied widely across domains-achieving up to 100% task success on some websites (e.g., www.apple.com), while dropping to as low as 35% on others (e.g., www.booking.com; see Figure 1a for detailed performance across domains)."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4313.442875165492,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 762,
+        "completion_tokens": 377,
+        "total_tokens": 1139,
+        "cost": 0.000278271,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000278271,
+          "upstream_inference_prompt_cost": 0.000112014,
+          "upstream_inference_completions_cost": 0.000166257
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3596.2044172920287,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 996,
+        "completion_tokens": 351,
+        "total_tokens": 1347,
+        "cost": 0.000301203,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000301203,
+          "upstream_inference_prompt_cost": 0.000146412,
+          "upstream_inference_completions_cost": 0.000154791
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

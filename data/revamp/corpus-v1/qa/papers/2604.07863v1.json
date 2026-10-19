@@ -1,0 +1,148 @@
+{
+  "paper_id": "2604.07863v1",
+  "bindings": {
+    "tasks": "7d0c89fb33b666f63c227350835c9567c10a1571426a0948e3d56ae6b68c50ac",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.07863v1:text:0",
+      "question": "According to the caption for the figure on performance and efficiency across trajectory lengths, how does ACGM's retrieval quality and latency behave as the history length grows, and what does the caption say about learned modality-specific decay rates? Use at least one verbatim quote.",
+      "answer": "The caption states that ACGM maintains high retrieval quality (nDCG@10 >79%) up to T=100, with the gap over baselines widening as history grows, and that it has sub-linear O(log T) latency (14.7ms at T=100) versus linear scaling for dense retrieval methods. It also reports learned modality-specific decay rates (\u03c6v=0.47, \u03c6k=0.23, \u03c6x=0.11) that capture heterogeneous temporal dynamics and outperform uniform decay by 8.7 Prec@10 points. As the caption puts it, ACGM \"maintains high retrieval quality (nDCG@10 >79%) up to T=100, with the gap over baselines widening as history grows.\"",
+      "quote": "maintains high retrieval quality (nDCG@10 >79%) up to \ud835\udc47=100, with the gap over baselines widening as history grows",
+      "id": "2604.07863v1:text:0",
+      "paper_ids": [
+        "2604.07863v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.07863v1:text:0",
+        "kind": "figure_context",
+        "title": "Task-Adaptive Retrieval over Agentic Multi-Modal Web Histories via Learned Graph Memory",
+        "short_name": "Task-Adaptive Retrieval over Agentic Multi-Modal Web Histories via Lea",
+        "section": [
+          "5 Conclusion"
+        ],
+        "source_text": "Figure 3: Performance and efficiency across trajectory lengths. (a) ACGM maintains high retrieval quality (nDCG@10 >79%) up to \ud835\udc47=100, with the gap over baselines widening as history grows. (b) Sub-linear \ud835\udc42(log\ud835\udc47 ) latency (14.7ms at \ud835\udc47=100) vs. linear scaling for dense retrieval methods. (c) Learned modality-specific decay rates (\ud835\udf06\ud835\udc63=0.47, \ud835\udf06\ud835\udc58=0.23, \ud835\udf06\ud835\udc65=0.11) capture heterogeneous temporal dynamics, outperforming uniform decay by 8.7 Prec@10 points.",
+        "source_ids": [
+          "passage:2604.07863v1:paragraph:#/texts/283:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.07863v1:texts/283:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.07863v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The draft correctly identifies the figure caption on performance/efficiency across trajectory lengths and asks for its reported quality, latency, and decay-rate statements. The answer is fully supported by the source text: nDCG@10 >79% up to T=100, widening gap, O(log T) latency 14.7ms at T=100, and decay rates \u03c6v=0.47, \u03c6k=0.23, \u03c6x=0.11 with 8.7 Prec@10 improvement. The verbatim quote matches the source. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that ACGM maintains high retrieval quality (nDCG@10 >79%) up to T=100, with the gap over baselines widening as history grows, and that it has sub-linear O(log T) latency (14.7ms at T=100) versus linear scaling for dense retrieval methods. It also reports learned modality-specific decay rates (\u03c6v=0.47, \u03c6k=0.23, \u03c6x=0.11) that capture heterogeneous temporal dynamics and outperform uniform decay by 8.7 Prec@10 points. As the caption puts it, ACGM \"maintains high retrieval quality (nDCG@10 >79%) up to T=100, with the gap over baselines widening as history grows.\"",
+        "source_quote": "maintains high retrieval quality (nDCG@10 >79%) up to \ud835\udc47=100, with the gap over baselines widening as history grows"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.07863v1:text:1",
+      "question": "In the ACGM methodology, how is the retrieval problem for multi-modal web navigation formalized in terms of the agent's accumulated history and current observation, and what does the paper say this task-adaptive approach departs from? Use at least one verbatim quote.",
+      "answer": "The paper formalizes retrieval by defining, at each timestep t, an accumulated history H_t = {o_1, ..., o_t} where each observation o_i = (v_i, x_i, k_i) contains visual (screenshot), textual (HTML), and knowledge graph modalities; given the current observation o_t, the retrieval task is then defined. The paper says this task-adaptive approach departs from static similarity metrics, stating that retrieval for interactive systems \"requires learning task-adaptive relevance, departing from static similarity metrics.\"",
+      "quote": "requires learning task-adaptive relevance, departing from static similarity metrics",
+      "id": "2604.07863v1:text:1",
+      "paper_ids": [
+        "2604.07863v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.07863v1:text:1",
+        "kind": "method",
+        "title": "Task-Adaptive Retrieval over Agentic Multi-Modal Web Histories via Learned Graph Memory",
+        "short_name": "Task-Adaptive Retrieval over Agentic Multi-Modal Web Histories via Lea",
+        "section": [
+          "3 Methodology"
+        ],
+        "source_text": "Our work demonstrates that retrieval for interactive systems requires learning task-adaptive relevance, departing from static similarity metrics. By optimizing retrieval directly for downstream performance, ACGM discovers modality-specific and task-specific patterns that fixed thresholds cannot capture, advancing multi-modal retrieval for sequential decision-making contexts. We formalize the retrieval problem for multi-modal web navigation. At each timestep \ud835\udc61 , the agent has accumulated a history H\ud835\udc61 = {\ud835\udc5c1, . . . , \ud835\udc5c\ud835\udc61 } where each observation \ud835\udc5c\ud835\udc56 = (\ud835\udc63\ud835\udc56 , \ud835\udc65\ud835\udc56 , \ud835\udc58\ud835\udc56 ) contains visual (screenshot), textual (HTML), and knowledge graph modalities. Given current observation \ud835\udc5c\ud835\udc61 , the retrieval task is:",
+        "source_ids": [
+          "passage:2604.07863v1:paragraph:#/texts/36:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.07863v1:texts/36:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.07863v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The draft accurately reflects the methodology passage: history H_t = {o_1,...,o_t}, observations o_i = (v_i, x_i, k_i) with visual, textual, and knowledge graph modalities, and current observation o_t. It also correctly captures the departure from static similarity metrics with a verbatim quote. The answer is complete and supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper formalizes retrieval by defining, at each timestep t, an accumulated history H_t = {o_1, ..., o_t} where each observation o_i = (v_i, x_i, k_i) contains visual (screenshot), textual (HTML), and knowledge graph modalities; given the current observation o_t, the retrieval task is then defined. The paper says this task-adaptive approach departs from static similarity metrics, stating that retrieval for interactive systems \"requires learning task-adaptive relevance, departing from static similarity metrics.\"",
+        "source_quote": "requires learning task-adaptive relevance, departing from static similarity metrics"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4693.169542122632,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 930,
+        "completion_tokens": 507,
+        "total_tokens": 1437,
+        "cost": 0.000360297,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000360297,
+          "upstream_inference_prompt_cost": 0.00013671,
+          "upstream_inference_completions_cost": 0.000223587
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2664.765332825482,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1310,
+        "completion_tokens": 278,
+        "total_tokens": 1588,
+        "cost": 0.000315168,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000315168,
+          "upstream_inference_prompt_cost": 0.00019257,
+          "upstream_inference_completions_cost": 0.000122598
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

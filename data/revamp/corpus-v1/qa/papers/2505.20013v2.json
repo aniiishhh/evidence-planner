@@ -1,0 +1,256 @@
+{
+  "paper_id": "2505.20013v2",
+  "bindings": {
+    "tasks": "969eff4b7790ef8bc0fd87cb3f0601ef71d438aaf8d19632779b96d838dbf9ba",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2505.20013v2:numeric",
+      "question": "In WebCoT's table of generated token number and price (in USD) from using GPT-4O-MINI, what is the PRICE $ reported for the REFLECTION row?",
+      "answer": "26.15 USD",
+      "quote": "26.15",
+      "id": "2505.20013v2:numeric",
+      "paper_ids": [
+        "2505.20013v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2505.20013v2:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "short_name": "WebCoT",
+        "caption": "Table 5: Generated token number and price (in USD) from using GPT-4O-MINI inWebCoT.",
+        "header": "PRICE $",
+        "reference": {
+          "exact_fraction": "523/20",
+          "decimal_approximation": "26.15",
+          "operation": "lookup",
+          "unit": "USD",
+          "count": 1,
+          "selected_rows": [
+            "REFLECTION"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2505.20013v2-table-4:b0:r0:c2",
+              "row": "REFLECTION",
+              "group": "",
+              "value": "26.15",
+              "unit": "USD",
+              "source": {
+                "text": "26.15",
+                "word_ids": [
+                  "2505.20013v2:p12:w363"
+                ],
+                "boxes": [
+                  [
+                    474.2829284667969,
+                    95.39065551757812,
+                    498.82843017578125,
+                    106.29975891113281
+                  ]
+                ]
+              },
+              "region_id": "region:2505.20013v2-table-4",
+              "header": "PRICE $"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2505.20013v2-table-4:b0:r0:c2"
+        ],
+        "region_ids": [
+          "region:2505.20013v2-table-4"
+        ],
+        "source_text": "Table 5: Generated token number and price (in USD) from using GPT-4O-MINI inWebCoT."
+      },
+      "review": {
+        "task_id": "2505.20013v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the table (generated token number and price from GPT-4O-MINI), the metric (PRICE $), and the row (REFLECTION). The requested lookup matches the operation, and the answer 26.15 USD is supported by the cited cell. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "523/20",
+        "decimal_approximation": "26.15",
+        "operation": "lookup",
+        "unit": "USD",
+        "count": 1,
+        "selected_rows": [
+          "REFLECTION"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2505.20013v2-table-4:b0:r0:c2",
+            "row": "REFLECTION",
+            "group": "",
+            "value": "26.15",
+            "unit": "USD",
+            "source": {
+              "text": "26.15",
+              "word_ids": [
+                "2505.20013v2:p12:w363"
+              ],
+              "boxes": [
+                [
+                  474.2829284667969,
+                  95.39065551757812,
+                  498.82843017578125,
+                  106.29975891113281
+                ]
+              ]
+            },
+            "region_id": "region:2505.20013v2-table-4",
+            "header": "PRICE $"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.20013v2:text:0",
+      "question": "According to the WebCoT overview figure caption, how do the Reflection & Lookahead, Branching, and Rollback components each turn agent behavior into a reconstructed chain-of-thought?",
+      "answer": "The caption describes three distinct mechanisms. In Reflection & Lookahead, intermediate failures are identified and removed, and then verbalized lookahead planning rationales (hLt) are used as a reconstructed chain-of-thought to perform reflection. In Branching, the process of sampling and scoring alternative actions is verbalized as a chain-of-thought (hBt). In Rollback, trajectories that require returning to a previous successful state are deliberately constructed, and the rationale for rollback is distilled as hRt. Thus each component converts a specific reasoning behavior\u2014reflection/lookahead, branching, or rollback\u2014into an explicit chain-of-thought rationale.",
+      "quote": "In Branching, the process of sampling and scoring alternative actions is verbalized as a chain-of-thought (hBt ).",
+      "id": "2505.20013v2:text:0",
+      "paper_ids": [
+        "2505.20013v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2505.20013v2:text:0",
+        "kind": "figure_context",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "short_name": "WebCoT",
+        "section": [
+          "Trajectory Sampling using Agent Reasoning Algorithm"
+        ],
+        "source_text": "Figure 2: Overview of the components in WEBCOT. In Reflection & Lookahead, intermediate failures are identified and removed. Verbalized lookahead planning rationales (hLt ) are then used as a reconstructed chain-of-thought to perform reflection. In Branching, the process of sampling and scoring alternative actions is verbalized as a chain-of-thought (hBt ). In Rollback, trajectories that require returning to a previous successful state are deliberately constructed, and the rationale for rollback is distilled as hRt .",
+        "source_ids": [
+          "passage:2505.20013v2:paragraph:#/texts/112:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.20013v2:texts/112:text-0"
+        ],
+        "region_ids": [
+          "2505.20013v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2505.20013v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the figure caption's description of the three components, which is fully supported by the provided caption text. The answer accurately paraphrases the caption for Reflection & Lookahead, Branching, and Rollback. No unseen-image details are asserted beyond the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption describes three distinct mechanisms. In Reflection & Lookahead, intermediate failures are identified and removed, and then verbalized lookahead planning rationales (hLt) are used as a reconstructed chain-of-thought to perform reflection. In Branching, the process of sampling and scoring alternative actions is verbalized as a chain-of-thought (hBt). In Rollback, trajectories that require returning to a previous successful state are deliberately constructed, and the rationale for rollback is distilled as hRt. Thus each component converts a specific reasoning behavior\u2014reflection/lookahead, branching, or rollback\u2014into an explicit chain-of-thought rationale.",
+        "source_quote": "In Branching, the process of sampling and scoring alternative actions is verbalized as a chain-of-thought (hBt )."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.20013v2:text:1",
+      "question": "In WebCoT's preliminary optimization setup, what role does the backbone agent foundation model M play, and what does it observe when making decisions?",
+      "answer": "WebCoT adopts a self-improvement optimization framework as in OpenWebVoyager, introducing the backbone agent foundation model M with its policy function \u03c0M. M is used to sample actions based on a given input query q, and those actions are subsequently used to collect web navigation trajectories. As the core of the Cognitive Kernel, M enables interactions with the web environment. To inform its decisions, the agent observes the past m steps of interaction, represented as webpage accessibility trees.",
+      "quote": "To inform its decisions, the agent observes the past m steps of interaction, represented as webpage accessibility trees.",
+      "id": "2505.20013v2:text:1",
+      "paper_ids": [
+        "2505.20013v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2505.20013v2:text:1",
+        "kind": "method",
+        "title": "WebCoT: Enhancing Web Agent Reasoning by Reconstructing Chain-of-Thought in Reflection, Branching, and Rollback",
+        "short_name": "WebCoT",
+        "section": [
+          "3 Preliminary",
+          "3.2 Optimization"
+        ],
+        "source_text": "We adopt a self-improvement optimization framework as in OpenWebVoyager (He et al., 2024b). We introduce the backbone agent foundation model, denoted as M, along with its corresponding policy function, \u03c0M. The model M is used to sample actions based on a given input query q, which are subsequently utilized to collect web navigation trajectories. As the core of the Cognitive Kernel, M enables interactions with the web environment. To inform its decisions, the agent observes the past m steps of interaction, represented as webpage accessibility trees.",
+        "source_ids": [
+          "passage:2505.20013v2:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.20013v2:texts/100:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2505.20013v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly targets the preliminary optimization setup and asks about M's role and observations. The answer is directly supported by the source passage: M samples actions from query q, collects trajectories, serves as the Cognitive Kernel, and observes past m steps as webpage accessibility trees. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "WebCoT adopts a self-improvement optimization framework as in OpenWebVoyager, introducing the backbone agent foundation model M with its policy function \u03c0M. M is used to sample actions based on a given input query q, and those actions are subsequently used to collect web navigation trajectories. As the core of the Cognitive Kernel, M enables interactions with the web environment. To inform its decisions, the agent observes the past m steps of interaction, represented as webpage accessibility trees.",
+        "source_quote": "To inform its decisions, the agent observes the past m steps of interaction, represented as webpage accessibility trees."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5707.08274981007,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1137,
+        "completion_tokens": 511,
+        "total_tokens": 1648,
+        "cost": 0.00039249,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00039249,
+          "upstream_inference_prompt_cost": 0.000167139,
+          "upstream_inference_completions_cost": 0.000225351
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2836.0887090675533,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1507,
+        "completion_tokens": 286,
+        "total_tokens": 1793,
+        "cost": 0.000347655,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000347655,
+          "upstream_inference_prompt_cost": 0.000221529,
+          "upstream_inference_completions_cost": 0.000126126
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

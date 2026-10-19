@@ -1,0 +1,153 @@
+{
+  "paper_id": "2609.05513v1",
+  "bindings": {
+    "tasks": "79fd7c391eddf14b4816931685bf8a7b1a182443b69b71926da0244d7aac02ff",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.05513v1:text:0",
+      "question": "In the Score-Guided Online Teaching framework, why does the method first apply a solvability-aware teacher gate before trimming the matched trajectory pair with score-guided turn selection?",
+      "answer": "The gate is used to decide whether a student failure actually warrants a teacher query, so teacher interventions are only allocated to failures that are worth teaching; only after that decision does the method trim the resulting matched trajectory pair using the student log-probability before a trajectory-level preference optimization update.",
+      "quote": "The framework first utilizes a solvability-aware teacher gate to decide whether a student failure warrants a teacher query.",
+      "id": "2609.05513v1:text:0",
+      "paper_ids": [
+        "2609.05513v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.05513v1:text:0",
+        "kind": "figure_context",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "short_name": "When and What to Teach",
+        "section": [
+          "3 Method",
+          "3.3 Solvability-Aware Teacher Query Gating"
+        ],
+        "source_text": "Figure 1: Overview of Score-Guided Online Teaching with Budgeted Trajectory Trimming. The framework first utilizes a solvability-aware teacher gate to decide whether a student failure warrants a teacher query. It then applies a score-guided turn selection mechanism to trim the resulting matched trajectory pair using the student log-probability before performing a trajectory-level preference optimization update.",
+        "source_ids": [
+          "passage:2609.05513v1:paragraph:#/texts/38:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.05513v1:texts/38:text-0"
+        ],
+        "region_ids": [
+          "2609.05513v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2609.05513v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the framework and the two mechanisms (solvability-aware teacher gate, score-guided turn selection) and asks for the ordering rationale, which the caption supports: the gate decides whether a failure warrants a teacher query, then the matched pair is trimmed by student log-probability before preference optimization. No answers or conditions are invented; the answer is complete and supported by the quoted caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The gate is used to decide whether a student failure actually warrants a teacher query, so teacher interventions are only allocated to failures that are worth teaching; only after that decision does the method trim the resulting matched trajectory pair using the student log-probability before a trajectory-level preference optimization update.",
+        "source_quote": "The framework first utilizes a solvability-aware teacher gate to decide whether a student failure warrants a teacher query."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.05513v1:text:1",
+      "question": "In the online task stream formulation of When and What to Teach, what happens when the student policy fails an episode, and under what condition does the teacher's trajectory form a usable training pair?",
+      "answer": "If the student episode fails, the system must decide whether to allocate a teacher intervention; the teacher policy, when invoked, executes independently on the same task. If the teacher succeeds, the teacher trajectory and the student trajectory form a matched positive-negative trajectory pair that can be used to update the student.",
+      "quote": "If the teacher succeeds, (\u03c4 T t , \u03c4 S t ) forms a matched positive-negative trajectory pair that can be used to update the student.",
+      "id": "2609.05513v1:text:1",
+      "paper_ids": [
+        "2609.05513v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.05513v1:text:1",
+        "kind": "method",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "short_name": "When and What to Teach",
+        "section": [
+          "3 Method",
+          "3.1 ProblemFormulation"
+        ],
+        "source_text": "We consider a fixed-order online task stream {xt}Tt=1 (Shalev-Shwartz, 2025), where each task xt corresponds to a web navigation goal. The student policy \u03c0\u03b8 processes tasks sequentially in a first-pass manner: at episode t, the student executes independently and produces trajectory \u03c4 S t = (s1, a1, . . . , sL, aL), where si denotes the page state and ai the student action. If the episode succeeds, the system records the result and continues. If it fails, the systemmust decide whether to allocate a teacher intervention. The teacher policy \u03c0T (e.g., GPT-4o (Hurst et al., 2024)), when invoked, executes independently on the same task and produces teacher trajectory \u03c4 T t . If the teacher succeeds, (\u03c4 T t , \u03c4 S t ) forms a matched positive-negative trajectory pair that can be used to update the student. Let Rt \u2208 {0, 1} denote whether \u03c0\u03b8 succeeds on task xt at its first attempt. Our objective is to maximize online first-pass success under a teacher-query budget Algorithm 1 One online step at task xt.",
+        "source_ids": [
+          "passage:2609.05513v1:paragraph:#/texts/29:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.05513v1:texts/29:text-0",
+          "anchor:2609.05513v1:texts/29:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.05513v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper's online task stream formulation and asks about the failure-handling procedure and the condition for a usable training pair. The source states that on failure the system must decide whether to allocate a teacher intervention, the teacher executes independently, and if the teacher succeeds the pair forms a matched positive-negative trajectory pair usable for updating the student. The answer matches the source without adding unsupported conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "If the student episode fails, the system must decide whether to allocate a teacher intervention; the teacher policy, when invoked, executes independently on the same task. If the teacher succeeds, the teacher trajectory and the student trajectory form a matched positive-negative trajectory pair that can be used to update the student.",
+        "source_quote": "If the teacher succeeds, (\u03c4 T t , \u03c4 S t ) forms a matched positive-negative trajectory pair that can be used to update the student."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5028.179000131786,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 887,
+        "completion_tokens": 324,
+        "total_tokens": 1211,
+        "cost": 0.000273273,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000273273,
+          "upstream_inference_prompt_cost": 0.000130389,
+          "upstream_inference_completions_cost": 0.000142884
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2608.569832984358,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1079,
+        "completion_tokens": 237,
+        "total_tokens": 1316,
+        "cost": 0.00026313,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00026313,
+          "upstream_inference_prompt_cost": 0.000158613,
+          "upstream_inference_completions_cost": 0.000104517
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

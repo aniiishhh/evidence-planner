@@ -99,7 +99,8 @@ def calibrate():
 
 def evaluate():
     EVAL.mkdir(parents=True, exist_ok=True)
-    source = read(QA / 'references.json')
+    reference_path = QA / ('references-revised.json' if (QA / 'references-revised.json').exists() else 'references.json')
+    source = read(reference_path)
     descriptor = read(BASE / 'searchable.json')
     if source['generation_id'] != descriptor['generation_id']:
         raise ValueError('QA and runtime source generations differ')
@@ -109,7 +110,7 @@ def evaluate():
     study = calibrate()
     questions = [q for q in source['questions'] if q['reference_valid']] + pilot_controls()
     binding = {'generation_id': descriptor['generation_id'], 'questions': digest(questions),
-        'reference_sha256': sha(QA / 'references.json'), 'model': MODEL, 'provider': PROVIDER,
+        'reference_sha256': sha(reference_path), 'reference_path': str(reference_path), 'model': MODEL, 'provider': PROVIDER,
         'code': {str(p): sha(p) for p in sorted(Path('src/evidence_planner/revamp').glob('*.py'))},
         'planner_study_sha256': sha(OUT / 'planner-study/report.json')}
     manifest = {'bindings': binding, 'questions': [{'id': q['id'], 'question': q['question']} for q in questions],
@@ -217,6 +218,7 @@ def summarize(records, manifest, source, study):
         'question_coverage': {'new_papers': source['papers'], 'draft_questions': source['question_count'],
             'invalid_references_retained': len(manifest['skipped_invalid_references']),
             'annotation_statuses': source['paper_statuses']}, 'results': groups,
+        'reference_revision': source.get('revision'),
         'estimator': [s['test_summary'] for s in study],
         'qualification': 'One expanded-corpus development assessment with fallible automatic judging; invalid references and unassessed predictions are explicit. No independent-human accuracy or new paired-RAG comparison is claimed. Inference costs exclude ingestion, embeddings, QA annotation and judging; missing usage cost is unavailable, not proven free.',
         'records': records}

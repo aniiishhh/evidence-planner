@@ -1,0 +1,579 @@
+{
+  "paper_id": "2609.34321v1",
+  "bindings": {
+    "tasks": "501f65776eead521640eada45ef890a31345b47c02758d18d049ad2d79f598e1",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.34321v1:numeric",
+      "question": "In the study of SOLO's dependence on auxiliary models on the Qwen3-VL-8B agent, where the judge, proposer, and verifier are all replaced by the same alternative model, how many configurations are reported for the Success (%) metric in the VisualWebArena WebArena group, counting the frozen agent with no auxiliaries and each alternative model?",
+      "answer": "5",
+      "quote": "",
+      "id": "2609.34321v1:numeric",
+      "paper_ids": [
+        "2609.34321v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.34321v1:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "One Rollout Is All You Get: Fully Test-Time Adaptation for GUI Agents",
+        "short_name": "One Rollout Is All You Get",
+        "caption": "Table 4: Dependence on the auxiliary models. SOLO on the Qwen3-VL-8B agent with the judge, the proposer and the verifier all replaced by the same alternative model. Success rate (%), mean \u00b1 std over three runs, and the judge's precision, the share of the episodes it admitted that the benchmark evaluator scores as successes, averaged over the runs.",
+        "header": "Success (%)",
+        "reference": {
+          "exact_fraction": "5",
+          "decimal_approximation": "5",
+          "operation": "count",
+          "unit": null,
+          "count": 5,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2609.34321v1-table-3:b0:r0:c3",
+              "row": "Frozen agent (no auxiliaries)",
+              "group": "VisualWebArena WebArena",
+              "value": "20.1",
+              "unit": "percent",
+              "source": {
+                "text": "20.1 \u00b1 0.8",
+                "word_ids": [
+                  "2609.34321v1:p7:w198",
+                  "2609.34321v1:p7:w199",
+                  "2609.34321v1:p7:w200"
+                ],
+                "boxes": [
+                  [
+                    392.19927978515625,
+                    307.5469665527344,
+                    407.8905029296875,
+                    316.51336669921875
+                  ],
+                  [
+                    410.1321105957031,
+                    307.2232666015625,
+                    417.2962646484375,
+                    316.1896667480469
+                  ],
+                  [
+                    419.5378723144531,
+                    307.5469665527344,
+                    430.745849609375,
+                    316.51336669921875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.34321v1-table-3",
+              "header": "Success (%)"
+            },
+            {
+              "id": "measurement:2609.34321v1-table-3:b0:r1:c3",
+              "row": "gpt-5-mini",
+              "group": "VisualWebArena WebArena",
+              "value": "24.9",
+              "unit": "percent",
+              "source": {
+                "text": "24.9 \u00b1 0.9",
+                "word_ids": [
+                  "2609.34321v1:p7:w207",
+                  "2609.34321v1:p7:w208",
+                  "2609.34321v1:p7:w209"
+                ],
+                "boxes": [
+                  [
+                    392.1990051269531,
+                    322.5119934082031,
+                    407.89019775390625,
+                    331.4783935546875
+                  ],
+                  [
+                    410.1318054199219,
+                    322.18829345703125,
+                    417.29595947265625,
+                    331.1546936035156
+                  ],
+                  [
+                    419.5375671386719,
+                    322.5119934082031,
+                    430.74554443359375,
+                    331.4783935546875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.34321v1-table-3",
+              "header": "Success (%)"
+            },
+            {
+              "id": "measurement:2609.34321v1-table-3:b0:r2:c3",
+              "row": "gpt-5",
+              "group": "VisualWebArena WebArena",
+              "value": "23.0",
+              "unit": "percent",
+              "source": {
+                "text": "23.0 \u00b1 0.7",
+                "word_ids": [
+                  "2609.34321v1:p7:w216",
+                  "2609.34321v1:p7:w217",
+                  "2609.34321v1:p7:w218"
+                ],
+                "boxes": [
+                  [
+                    392.19927978515625,
+                    332.4739990234375,
+                    407.8905029296875,
+                    341.4403991699219
+                  ],
+                  [
+                    410.1321105957031,
+                    332.1502990722656,
+                    417.2962646484375,
+                    341.11669921875
+                  ],
+                  [
+                    419.5378723144531,
+                    332.4739990234375,
+                    430.745849609375,
+                    341.4403991699219
+                  ]
+                ]
+              },
+              "region_id": "region:2609.34321v1-table-3",
+              "header": "Success (%)"
+            },
+            {
+              "id": "measurement:2609.34321v1-table-3:b0:r3:c3",
+              "row": "gpt-5-nano",
+              "group": "VisualWebArena WebArena",
+              "value": "23.9",
+              "unit": "percent",
+              "source": {
+                "text": "23.9 \u00b1 1.7",
+                "word_ids": [
+                  "2609.34321v1:p7:w225",
+                  "2609.34321v1:p7:w226",
+                  "2609.34321v1:p7:w227"
+                ],
+                "boxes": [
+                  [
+                    392.19921875,
+                    342.43701171875,
+                    407.89044189453125,
+                    351.4034118652344
+                  ],
+                  [
+                    410.1320495605469,
+                    342.1133117675781,
+                    417.29620361328125,
+                    351.0797119140625
+                  ],
+                  [
+                    419.5378112792969,
+                    342.43701171875,
+                    430.74578857421875,
+                    351.4034118652344
+                  ]
+                ]
+              },
+              "region_id": "region:2609.34321v1-table-3",
+              "header": "Success (%)"
+            },
+            {
+              "id": "measurement:2609.34321v1-table-3:b0:r4:c3",
+              "row": "the agent\u2019s own model (Qwen3-VL-8B)",
+              "group": "VisualWebArena WebArena",
+              "value": "24.2",
+              "unit": "percent",
+              "source": {
+                "text": "24.2 \u00b1 1.0",
+                "word_ids": [
+                  "2609.34321v1:p7:w238",
+                  "2609.34321v1:p7:w239",
+                  "2609.34321v1:p7:w240"
+                ],
+                "boxes": [
+                  [
+                    392.19921875,
+                    352.3990173339844,
+                    407.89044189453125,
+                    361.36541748046875
+                  ],
+                  [
+                    410.1320495605469,
+                    352.0753173828125,
+                    417.29620361328125,
+                    361.0417175292969
+                  ],
+                  [
+                    419.5378112792969,
+                    352.3990173339844,
+                    430.74578857421875,
+                    361.36541748046875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.34321v1-table-3",
+              "header": "Success (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.34321v1-table-3:b0:r0:c3",
+          "measurement:2609.34321v1-table-3:b0:r1:c3",
+          "measurement:2609.34321v1-table-3:b0:r2:c3",
+          "measurement:2609.34321v1-table-3:b0:r3:c3",
+          "measurement:2609.34321v1-table-3:b0:r4:c3"
+        ],
+        "region_ids": [
+          "region:2609.34321v1-table-3"
+        ],
+        "source_text": "Table 4: Dependence on the auxiliary models. SOLO on the Qwen3-VL-8B agent with the judge, the proposer and the verifier all replaced by the same alternative model. Success rate (%), mean \u00b1 std over three runs, and the judge's precision, the share of the episodes it admitted that the benchmark evaluator scores as successes, averaged over the runs."
+      },
+      "review": {
+        "task_id": "2609.34321v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (SOLO), the experiment (auxiliary-model dependence on Qwen3-VL-8B), the metric (Success %), the population (VisualWebArena WebArena group), and the operation (count configurations including frozen agent and each alternative model). The five source rows match the five counted configurations, and the answer 5 is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "5",
+        "decimal_approximation": "5",
+        "operation": "count",
+        "unit": null,
+        "count": 5,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2609.34321v1-table-3:b0:r0:c3",
+            "row": "Frozen agent (no auxiliaries)",
+            "group": "VisualWebArena WebArena",
+            "value": "20.1",
+            "unit": "percent",
+            "source": {
+              "text": "20.1 \u00b1 0.8",
+              "word_ids": [
+                "2609.34321v1:p7:w198",
+                "2609.34321v1:p7:w199",
+                "2609.34321v1:p7:w200"
+              ],
+              "boxes": [
+                [
+                  392.19927978515625,
+                  307.5469665527344,
+                  407.8905029296875,
+                  316.51336669921875
+                ],
+                [
+                  410.1321105957031,
+                  307.2232666015625,
+                  417.2962646484375,
+                  316.1896667480469
+                ],
+                [
+                  419.5378723144531,
+                  307.5469665527344,
+                  430.745849609375,
+                  316.51336669921875
+                ]
+              ]
+            },
+            "region_id": "region:2609.34321v1-table-3",
+            "header": "Success (%)"
+          },
+          {
+            "id": "measurement:2609.34321v1-table-3:b0:r1:c3",
+            "row": "gpt-5-mini",
+            "group": "VisualWebArena WebArena",
+            "value": "24.9",
+            "unit": "percent",
+            "source": {
+              "text": "24.9 \u00b1 0.9",
+              "word_ids": [
+                "2609.34321v1:p7:w207",
+                "2609.34321v1:p7:w208",
+                "2609.34321v1:p7:w209"
+              ],
+              "boxes": [
+                [
+                  392.1990051269531,
+                  322.5119934082031,
+                  407.89019775390625,
+                  331.4783935546875
+                ],
+                [
+                  410.1318054199219,
+                  322.18829345703125,
+                  417.29595947265625,
+                  331.1546936035156
+                ],
+                [
+                  419.5375671386719,
+                  322.5119934082031,
+                  430.74554443359375,
+                  331.4783935546875
+                ]
+              ]
+            },
+            "region_id": "region:2609.34321v1-table-3",
+            "header": "Success (%)"
+          },
+          {
+            "id": "measurement:2609.34321v1-table-3:b0:r2:c3",
+            "row": "gpt-5",
+            "group": "VisualWebArena WebArena",
+            "value": "23.0",
+            "unit": "percent",
+            "source": {
+              "text": "23.0 \u00b1 0.7",
+              "word_ids": [
+                "2609.34321v1:p7:w216",
+                "2609.34321v1:p7:w217",
+                "2609.34321v1:p7:w218"
+              ],
+              "boxes": [
+                [
+                  392.19927978515625,
+                  332.4739990234375,
+                  407.8905029296875,
+                  341.4403991699219
+                ],
+                [
+                  410.1321105957031,
+                  332.1502990722656,
+                  417.2962646484375,
+                  341.11669921875
+                ],
+                [
+                  419.5378723144531,
+                  332.4739990234375,
+                  430.745849609375,
+                  341.4403991699219
+                ]
+              ]
+            },
+            "region_id": "region:2609.34321v1-table-3",
+            "header": "Success (%)"
+          },
+          {
+            "id": "measurement:2609.34321v1-table-3:b0:r3:c3",
+            "row": "gpt-5-nano",
+            "group": "VisualWebArena WebArena",
+            "value": "23.9",
+            "unit": "percent",
+            "source": {
+              "text": "23.9 \u00b1 1.7",
+              "word_ids": [
+                "2609.34321v1:p7:w225",
+                "2609.34321v1:p7:w226",
+                "2609.34321v1:p7:w227"
+              ],
+              "boxes": [
+                [
+                  392.19921875,
+                  342.43701171875,
+                  407.89044189453125,
+                  351.4034118652344
+                ],
+                [
+                  410.1320495605469,
+                  342.1133117675781,
+                  417.29620361328125,
+                  351.0797119140625
+                ],
+                [
+                  419.5378112792969,
+                  342.43701171875,
+                  430.74578857421875,
+                  351.4034118652344
+                ]
+              ]
+            },
+            "region_id": "region:2609.34321v1-table-3",
+            "header": "Success (%)"
+          },
+          {
+            "id": "measurement:2609.34321v1-table-3:b0:r4:c3",
+            "row": "the agent\u2019s own model (Qwen3-VL-8B)",
+            "group": "VisualWebArena WebArena",
+            "value": "24.2",
+            "unit": "percent",
+            "source": {
+              "text": "24.2 \u00b1 1.0",
+              "word_ids": [
+                "2609.34321v1:p7:w238",
+                "2609.34321v1:p7:w239",
+                "2609.34321v1:p7:w240"
+              ],
+              "boxes": [
+                [
+                  392.19921875,
+                  352.3990173339844,
+                  407.89044189453125,
+                  361.36541748046875
+                ],
+                [
+                  410.1320495605469,
+                  352.0753173828125,
+                  417.29620361328125,
+                  361.0417175292969
+                ],
+                [
+                  419.5378112792969,
+                  352.3990173339844,
+                  430.74578857421875,
+                  361.36541748046875
+                ]
+              ]
+            },
+            "region_id": "region:2609.34321v1-table-3",
+            "header": "Success (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.34321v1:text:0",
+      "question": "How does SOLO turn a single judged attempt per task occurrence into training signal for the LoRA adapter, and what happens differently when the judge rules the attempt a failure rather than a success? Use the figure description to explain the flow.",
+      "answer": "Each task occurrence gets only one attempt, and a judge decides from the instruction, screens and actions whether it was completed. A judged success enters a sliding window as a full episode; for a judged failure, a proposer-verifier pair relabels a completed prefix, which enters the same window. While the window holds a judged success, one top-K self-distillation step updates the LoRA adapter. Thus failures are not discarded but converted into relabeled prefix episodes that share the same window, and adapter updates occur only while a judged success is present.",
+      "quote": "for a judged failure, a proposerverifier pair relabels a completed prefix, which enters the same window",
+      "id": "2609.34321v1:text:0",
+      "paper_ids": [
+        "2609.34321v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.34321v1:text:0",
+        "kind": "figure_context",
+        "title": "One Rollout Is All You Get: Fully Test-Time Adaptation for GUI Agents",
+        "short_name": "One Rollout Is All You Get",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: Fully test-time adaptation for GUI agents, and SOLO. Top: each task occurrence gets one attempt, and a judge decides from the instruction, screens and actions whether it was completed. Bottom: a judged success enters a sliding window as a full episode; for a judged failure, a proposerverifier pair relabels a completed prefix, which enters the same window. While the window holds a judged success, one top-K self-distillation step updates the LoRA adapter.",
+        "source_ids": [
+          "passage:2609.34321v1:paragraph:#/texts/22:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.34321v1:texts/22:text-0"
+        ],
+        "region_ids": [
+          "2609.34321v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2609.34321v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the figure-described flow and the success/failure difference, which the caption supports. The answer restates the caption accurately, including the proposer-verifier relabeling and the top-K self-distillation update while the window holds a judged success. No unseen-image details are invented beyond the caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Each task occurrence gets only one attempt, and a judge decides from the instruction, screens and actions whether it was completed. A judged success enters a sliding window as a full episode; for a judged failure, a proposer-verifier pair relabels a completed prefix, which enters the same window. While the window holds a judged success, one top-K self-distillation step updates the LoRA adapter. Thus failures are not discarded but converted into relabeled prefix episodes that share the same window, and adapter updates occur only while a judged success is present.",
+        "source_quote": "for a judged failure, a proposerverifier pair relabels a completed prefix, which enters the same window"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.34321v1:text:1",
+      "question": "Why does the top-K self-distillation gradient in SOLO move probability mass from outside the support onto the support tokens, and when does it vanish? Explain using the pre-update support mass.",
+      "answer": "At the pre-update point, with St the mass of the support, the gradient component on a support token is -p\u0304\u03b8(v)(1 - St)/St and the component on any other token is p\u0304\u03b8(v), so the gradient moves exactly the tail mass 1 - St from outside the support onto it, in proportion to the current probabilities. It vanishes where the support already holds all the mass. The targets come from the same forward pass with gradients stopped.",
+      "quote": "the gradient moves exactly the tail mass 1 - St from outside the support onto it, in proportion to the current probabilities, and vanishes where the support already holds all the mass",
+      "id": "2609.34321v1:text:1",
+      "paper_ids": [
+        "2609.34321v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.34321v1:text:1",
+        "kind": "method",
+        "title": "One Rollout Is All You Get: Fully Test-Time Adaptation for GUI Agents",
+        "short_name": "One Rollout Is All You Get",
+        "section": [
+          "B METHOD DETAILS"
+        ],
+        "source_text": "Objective and gradient. For a position t with logits zt, the gradient of Eq. 1 is \u2202LK/\u2202zt = p\u03b8(\u00b7 | \u03be<t) - \u02dc qt, where \u02dc qt equals qt on the support VK(t) and zero off it. At the pre-update point, with St = \u2211v\u2208VK(t) p\u00af \u03b8(v | \u03be<t) the mass of the support, the component on a support token v is -p\u00af \u03b8(v)(1 - St)/St and the component on any other token is p\u00af \u03b8(v), so the gradient moves exactly the tail mass 1 - St from outside the support onto it, in proportion to the current probabilities, and vanishes where the support already holds all the mass. The targets come from the same forward pass with gradients stopped. The supervised positions are all response tokens of every step of the episode, reasoning and action alike. Each step is conditioned on the instruction, the screenshots seen so far and the earlier responses, exactly as it was served, and a VisualWebArena task's input images precede the screenshots. The loss is summed over an episode's supervised positions and divided by their number, then averaged over the episodes in the window, and one optimizer step follows. A relabeled prefix is trained with the same scope under its own instruction.",
+        "source_ids": [
+          "passage:2609.34321v1:paragraph:#/texts/258:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.34321v1:texts/258:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.34321v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why the gradient moves tail mass onto the support and when it vanishes, using pre-update support mass. The answer matches the source: support-token component -p\u0304\u03b8(v)(1\u2212St)/St, off-support component p\u0304\u03b8(v), moving tail mass 1\u2212St, vanishing when support holds all mass. The added note about stopped-gradient targets is also in the source and does not contradict the requested explanation."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "At the pre-update point, with St the mass of the support, the gradient component on a support token is -p\u0304\u03b8(v)(1 - St)/St and the component on any other token is p\u0304\u03b8(v), so the gradient moves exactly the tail mass 1 - St from outside the support onto it, in proportion to the current probabilities. It vanishes where the support already holds all the mass. The targets come from the same forward pass with gradients stopped.",
+        "source_quote": "the gradient moves exactly the tail mass 1 - St from outside the support onto it, in proportion to the current probabilities, and vanishes where the support already holds all the mass"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7577.901291195303,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2667,
+        "completion_tokens": 551,
+        "total_tokens": 3218,
+        "cost": 0.00063504,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00063504,
+          "upstream_inference_prompt_cost": 0.000392049,
+          "upstream_inference_completions_cost": 0.000242991
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3486.07995826751,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3080,
+        "completion_tokens": 350,
+        "total_tokens": 3430,
+        "cost": 0.00060711,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00060711,
+          "upstream_inference_prompt_cost": 0.00045276,
+          "upstream_inference_completions_cost": 0.00015435
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

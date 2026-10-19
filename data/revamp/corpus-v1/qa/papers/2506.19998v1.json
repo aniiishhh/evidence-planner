@@ -1,0 +1,151 @@
+{
+  "paper_id": "2506.19998v1",
+  "bindings": {
+    "tasks": "193cecc1ca51ebdb106c26a56b6a1f82704e514de0f1e297bc948762e2bfaf6c",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2506.19998v1:text:0",
+      "question": "According to the Figure 1 caption, why does conventional agent development face scalability issues, and how does the Doc2Agent approach address this gap?",
+      "answer": "The caption states that conventional agent development \"relies on high-quality APIs and manual integration, leading to scalability issues,\" whereas Doc2Agent \"automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.\"",
+      "quote": "relies on high-quality APIs and manual integration, leading to scalability issues",
+      "id": "2506.19998v1:text:0",
+      "paper_ids": [
+        "2506.19998v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.19998v1:text:0",
+        "kind": "figure_context",
+        "title": "Doc2Agent: Scalable Generation of Tool-Using Agents from API Documentation",
+        "short_name": "Doc2Agent",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Bridging the Gap Between Real-World APIs and AI Agents (Top) Conventional agent development relies on high-quality APIs and manual integration, leading to scalability issues. (Bottom) Our approach automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.",
+        "source_ids": [
+          "passage:2506.19998v1:paragraph:#/texts/10:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.19998v1:texts/10:text-0"
+        ],
+        "region_ids": [
+          "2506.19998v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2506.19998v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question is grounded in the Figure 1 caption, clearly asks for the stated cause of scalability issues and how Doc2Agent addresses the gap, and the answer quotes the caption directly. No unseen-image details are invented; only caption text is used."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that conventional agent development \"relies on high-quality APIs and manual integration, leading to scalability issues,\" whereas Doc2Agent \"automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.\"",
+        "source_quote": "relies on high-quality APIs and manual integration, leading to scalability issues"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.19998v1:text:1",
+      "question": "In Doc2Agent's Direct Tool Generation method, how are simple, well-structured API documentation converted into usable Python functions, and what benefits does this encapsulation provide?",
+      "answer": "LLMs extract essential API details into standardized JSON, which is then transformed into Python functions wrapping the API calls with basic input validation and default value autofill; this encapsulation simplifies API interaction, reduces redundancy, and streamlines agent development.",
+      "quote": "convert essential API details into standardized JSON format",
+      "id": "2506.19998v1:text:1",
+      "paper_ids": [
+        "2506.19998v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2506.19998v1:text:1",
+        "kind": "method",
+        "title": "Doc2Agent: Scalable Generation of Tool-Using Agents from API Documentation",
+        "short_name": "Doc2Agent",
+        "section": [
+          "2 Doc2Agent Pipeline",
+          "2.1 Tool Generation"
+        ],
+        "source_text": "Direct Tool Generation When API documentation is simple and well structured, we leverage LLMs' structured information extraction capabilities (Dagdelen et al., 2024; GPTs, 2024) to convert essential API details into standardized JSON format (Appendix F). These JSON files are then transformed into Python functions that wrap the API calls, incorporating basic input validation and default value autofill. This encapsulation simplifies API interaction, reduces redundancy, and streamlines agent development.",
+        "source_ids": [
+          "passage:2506.19998v1:paragraph:#/texts/125:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.19998v1:texts/125:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2506.19998v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question targets the Direct Tool Generation method, asks how simple structured documentation is converted into Python functions and the benefits, and the answer accurately reflects the source: LLM extraction to JSON, transformation into Python functions with input validation and default autofill, and the stated benefits. No unsupported conditions or answers are added."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "LLMs extract essential API details into standardized JSON, which is then transformed into Python functions wrapping the API calls with basic input validation and default value autofill; this encapsulation simplifies API interaction, reduces redundancy, and streamlines agent development.",
+        "source_quote": "convert essential API details into standardized JSON format"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3467.587042134255,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 662,
+        "completion_tokens": 270,
+        "total_tokens": 932,
+        "cost": 0.000216384,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000216384,
+          "upstream_inference_prompt_cost": 9.7314e-05,
+          "upstream_inference_completions_cost": 0.00011907
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2497.336834203452,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 792,
+        "completion_tokens": 198,
+        "total_tokens": 990,
+        "cost": 0.000203742,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000203742,
+          "upstream_inference_prompt_cost": 0.000116424,
+          "upstream_inference_completions_cost": 8.7318e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

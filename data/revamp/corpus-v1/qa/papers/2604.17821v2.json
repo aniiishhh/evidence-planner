@@ -1,0 +1,490 @@
+{
+  "paper_id": "2604.17821v2",
+  "bindings": {
+    "tasks": "25611de50495f826b69b6f1fd6b32326a09757c36653e3c2b7eca42aa2c3d2a9",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.17821v2:numeric",
+      "question": "In the WebVoyager comparison using the Qwen-Max backbone reported in the WebUncertainty paper, what is the maximum Avg. Time (s) among the six listed methods (WebVoyager-rep, Browser Use, Agent-E, WebPilot, AgentOccam, and WebUncertainty)?",
+      "answer": "803.7 seconds",
+      "quote": "",
+      "id": "2604.17821v2:numeric",
+      "paper_ids": [
+        "2604.17821v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2604.17821v2:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "WebUncertainty: Dual-Level Uncertainty Driven Planning and Reasoning For Autonomous Web Agent",
+        "short_name": "WebUncertainty",
+        "caption": "Table 3: SR and Average Inference Time comparison on WebVoyager using the Qwen-Max backbone.",
+        "header": "Avg. Time (s)",
+        "reference": {
+          "exact_fraction": "8037/10",
+          "decimal_approximation": "803.7",
+          "operation": "max",
+          "unit": "seconds",
+          "count": 6,
+          "selected_rows": [
+            "WebPilot"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r0:c2",
+              "row": "WebVoyager-rep",
+              "group": "",
+              "value": "204.9",
+              "unit": "seconds",
+              "source": {
+                "text": "204.9",
+                "word_ids": [
+                  "2604.17821v2:p8:w439"
+                ],
+                "boxes": [
+                  [
+                    472.9889221191406,
+                    463.7062072753906,
+                    498.497314453125,
+                    475.04327392578125
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            },
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r1:c2",
+              "row": "Browser Use",
+              "group": "",
+              "value": "264.6",
+              "unit": "seconds",
+              "source": {
+                "text": "264.6",
+                "word_ids": [
+                  "2604.17821v2:p8:w443"
+                ],
+                "boxes": [
+                  [
+                    472.9889221191406,
+                    477.7867736816406,
+                    498.497314453125,
+                    489.12384033203125
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            },
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r2:c2",
+              "row": "Agent-E",
+              "group": "",
+              "value": "224.7",
+              "unit": "seconds",
+              "source": {
+                "text": "224.7",
+                "word_ids": [
+                  "2604.17821v2:p8:w446"
+                ],
+                "boxes": [
+                  [
+                    472.9889831542969,
+                    491.8683166503906,
+                    498.49737548828125,
+                    503.20538330078125
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            },
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r3:c2",
+              "row": "WebPilot",
+              "group": "",
+              "value": "803.7",
+              "unit": "seconds",
+              "source": {
+                "text": "803.7",
+                "word_ids": [
+                  "2604.17821v2:p8:w449"
+                ],
+                "boxes": [
+                  [
+                    472.9889221191406,
+                    505.9488525390625,
+                    498.497314453125,
+                    517.285888671875
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            },
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r4:c2",
+              "row": "AgentOccam",
+              "group": "",
+              "value": "306.5",
+              "unit": "seconds",
+              "source": {
+                "text": "306.5",
+                "word_ids": [
+                  "2604.17821v2:p8:w452"
+                ],
+                "boxes": [
+                  [
+                    472.9889221191406,
+                    520.0294189453125,
+                    498.497314453125,
+                    531.366455078125
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            },
+            {
+              "id": "measurement:2604.17821v2-table-2:b0:r5:c2",
+              "row": "WebUncertainty",
+              "group": "",
+              "value": "351.4",
+              "unit": "seconds",
+              "source": {
+                "text": "351.4",
+                "word_ids": [
+                  "2604.17821v2:p8:w455"
+                ],
+                "boxes": [
+                  [
+                    472.9888610839844,
+                    534.0064086914062,
+                    498.49725341796875,
+                    545.3434448242188
+                  ]
+                ]
+              },
+              "region_id": "region:2604.17821v2-table-2",
+              "header": "Avg. Time (s)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2604.17821v2-table-2:b0:r0:c2",
+          "measurement:2604.17821v2-table-2:b0:r1:c2",
+          "measurement:2604.17821v2-table-2:b0:r2:c2",
+          "measurement:2604.17821v2-table-2:b0:r3:c2",
+          "measurement:2604.17821v2-table-2:b0:r4:c2",
+          "measurement:2604.17821v2-table-2:b0:r5:c2"
+        ],
+        "region_ids": [
+          "region:2604.17821v2-table-2"
+        ],
+        "source_text": "Table 3: SR and Average Inference Time comparison on WebVoyager using the Qwen-Max backbone."
+      },
+      "review": {
+        "task_id": "2604.17821v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies paper (WebUncertainty), experiment (WebVoyager with Qwen-Max backbone), metric (Avg. Time in seconds), and population (six listed methods). Operation is max, matching the task. Answer 803.7 seconds is the maximum among the six values (204.9, 264.6, 224.7, 803.7, 306.5, 351.4). No invented conditions. Note: caption references Table 3 while source_ids point to table-2 region, but the caption text and values are consistent and the question does not rely on hidden IDs. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "8037/10",
+        "decimal_approximation": "803.7",
+        "operation": "max",
+        "unit": "seconds",
+        "count": 6,
+        "selected_rows": [
+          "WebPilot"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r0:c2",
+            "row": "WebVoyager-rep",
+            "group": "",
+            "value": "204.9",
+            "unit": "seconds",
+            "source": {
+              "text": "204.9",
+              "word_ids": [
+                "2604.17821v2:p8:w439"
+              ],
+              "boxes": [
+                [
+                  472.9889221191406,
+                  463.7062072753906,
+                  498.497314453125,
+                  475.04327392578125
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          },
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r1:c2",
+            "row": "Browser Use",
+            "group": "",
+            "value": "264.6",
+            "unit": "seconds",
+            "source": {
+              "text": "264.6",
+              "word_ids": [
+                "2604.17821v2:p8:w443"
+              ],
+              "boxes": [
+                [
+                  472.9889221191406,
+                  477.7867736816406,
+                  498.497314453125,
+                  489.12384033203125
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          },
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r2:c2",
+            "row": "Agent-E",
+            "group": "",
+            "value": "224.7",
+            "unit": "seconds",
+            "source": {
+              "text": "224.7",
+              "word_ids": [
+                "2604.17821v2:p8:w446"
+              ],
+              "boxes": [
+                [
+                  472.9889831542969,
+                  491.8683166503906,
+                  498.49737548828125,
+                  503.20538330078125
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          },
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r3:c2",
+            "row": "WebPilot",
+            "group": "",
+            "value": "803.7",
+            "unit": "seconds",
+            "source": {
+              "text": "803.7",
+              "word_ids": [
+                "2604.17821v2:p8:w449"
+              ],
+              "boxes": [
+                [
+                  472.9889221191406,
+                  505.9488525390625,
+                  498.497314453125,
+                  517.285888671875
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          },
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r4:c2",
+            "row": "AgentOccam",
+            "group": "",
+            "value": "306.5",
+            "unit": "seconds",
+            "source": {
+              "text": "306.5",
+              "word_ids": [
+                "2604.17821v2:p8:w452"
+              ],
+              "boxes": [
+                [
+                  472.9889221191406,
+                  520.0294189453125,
+                  498.497314453125,
+                  531.366455078125
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          },
+          {
+            "id": "measurement:2604.17821v2-table-2:b0:r5:c2",
+            "row": "WebUncertainty",
+            "group": "",
+            "value": "351.4",
+            "unit": "seconds",
+            "source": {
+              "text": "351.4",
+              "word_ids": [
+                "2604.17821v2:p8:w455"
+              ],
+              "boxes": [
+                [
+                  472.9888610839844,
+                  534.0064086914062,
+                  498.49725341796875,
+                  545.3434448242188
+                ]
+              ]
+            },
+            "region_id": "region:2604.17821v2-table-2",
+            "header": "Avg. Time (s)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.17821v2:text:0",
+      "question": "How does the WebUncertainty framework's two-stage design address dual-level uncertainty in web agents, and what roles do the Analysis, Planning, Reasoning, and Evaluation Agents play?",
+      "answer": "WebUncertainty is a hierarchical framework with two core components. First, a Task Uncertainty-Driven Adaptive Planning Mechanism: an Analysis Agent evaluates task uncertainty based on the environment and task progress, and a Planning Agent then adaptively switches planning modes so subgoals align with the evolving webpage state. Second, an Action Uncertainty-Driven MCTS Reasoning Mechanism: a Reasoning Agent integrates the ConActU strategy to quantify both AU and EU, and an Evaluation Agent assesses action scores to mitigate hallucinations and guide robust execution.",
+      "quote": "A Planning Agent then adaptively switches planning modes to ensure that subgoals align with the evolving webpage state.",
+      "id": "2604.17821v2:text:0",
+      "paper_ids": [
+        "2604.17821v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.17821v2:text:0",
+        "kind": "method",
+        "title": "WebUncertainty: Dual-Level Uncertainty Driven Planning and Reasoning For Autonomous Web Agent",
+        "short_name": "WebUncertainty",
+        "section": [
+          "3 Methodology"
+        ],
+        "source_text": "As illustrated in Figure 2, we propose WebUncertainty, a hierarchical framework that tackles duallevel uncertainty for web agents. The framework consists of two core components: (1) A Task Uncertainty-Driven Adaptive Planning Mechanism (Section 3.1). In this stage, an Analysis Agent evaluates task uncertainty based on the environment and task progress. A Planning Agent then adaptively switches planning modes to ensure that subgoals align with the evolving webpage state. (2) An Action Uncertainty-Driven MCTS Reasoning Mechanism (Section 3.2). A Reasoning Agent integrates the ConActU strategy to quantify both AU and EU. An Evaluation Agent then assesses action scores to mitigate hallucinations and guide robust execution.",
+        "source_ids": [
+          "passage:2604.17821v2:paragraph:#/texts/27:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.17821v2:texts/27:text-0"
+        ],
+        "region_ids": [
+          "2604.17821v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2604.17821v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about the two-stage design and agent roles, matching the methodology passage. Answer is fully supported by the source text: Analysis Agent evaluates task uncertainty, Planning Agent switches planning modes, Reasoning Agent integrates ConActU to quantify AU and EU, Evaluation Agent assesses action scores. No answers or conditions invented. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "WebUncertainty is a hierarchical framework with two core components. First, a Task Uncertainty-Driven Adaptive Planning Mechanism: an Analysis Agent evaluates task uncertainty based on the environment and task progress, and a Planning Agent then adaptively switches planning modes so subgoals align with the evolving webpage state. Second, an Action Uncertainty-Driven MCTS Reasoning Mechanism: a Reasoning Agent integrates the ConActU strategy to quantify both AU and EU, and an Evaluation Agent assesses action scores to mitigate hallucinations and guide robust execution.",
+        "source_quote": "A Planning Agent then adaptively switches planning modes to ensure that subgoals align with the evolving webpage state."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.17821v2:text:1",
+      "question": "How does the WebUncertainty paper formally model the web navigation task, and what does each atomic action consist of?",
+      "answer": "The web navigation task is modeled as a Partially Observable Markov Decision Process (POMDP). Given a global instruction I and a webpage observation Ot, the agent operates hierarchically to generate an atomic action at = (e, o, v) at each step, where e is the interactive element, o is the operation type (e.g., click or type), and v is the optional value. The objective is to generate an optimal action sequence that maximizes the success probability of instruction I.",
+      "quote": "we model the web navigation task as a Partially Observable Markov Decision Process (POMDP)",
+      "id": "2604.17821v2:text:1",
+      "paper_ids": [
+        "2604.17821v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.17821v2:text:1",
+        "kind": "method",
+        "title": "WebUncertainty: Dual-Level Uncertainty Driven Planning and Reasoning For Autonomous Web Agent",
+        "short_name": "WebUncertainty",
+        "section": [
+          "3 Methodology"
+        ],
+        "source_text": "Formally, we model the web navigation task as a Partially Observable Markov Decision Process (POMDP). Given a global instruction I and a webpage observation Ot, the agent operates hierarchically to generate an atomic action at = (e, o, v) at each step. Here, e denotes the interactive element, o specifies the operation type (e.g., click or type), and v represents the optional value. The objective is to generate an optimal action sequence that maximizes the success probability of the instruction I.",
+        "source_ids": [
+          "passage:2604.17821v2:paragraph:#/texts/28:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.17821v2:texts/28:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.17821v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks how the task is formally modeled and what an atomic action consists of, matching the POMDP passage. Answer correctly states POMDP, atomic action at=(e,o,v) with e interactive element, o operation type, v optional value, and objective of maximizing success probability. Fully supported. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The web navigation task is modeled as a Partially Observable Markov Decision Process (POMDP). Given a global instruction I and a webpage observation Ot, the agent operates hierarchically to generate an atomic action at = (e, o, v) at each step, where e is the interactive element, o is the operation type (e.g., click or type), and v is the optional value. The objective is to generate an optimal action sequence that maximizes the success probability of instruction I.",
+        "source_quote": "we model the web navigation task as a Partially Observable Markov Decision Process (POMDP)"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5427.075375337154,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1964,
+        "completion_tokens": 490,
+        "total_tokens": 2454,
+        "cost": 0.000504798,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000504798,
+          "upstream_inference_prompt_cost": 0.000288708,
+          "upstream_inference_completions_cost": 0.00021609
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4237.00683331117,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2308,
+        "completion_tokens": 377,
+        "total_tokens": 2685,
+        "cost": 0.000505533,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000505533,
+          "upstream_inference_prompt_cost": 0.000339276,
+          "upstream_inference_completions_cost": 0.000166257
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

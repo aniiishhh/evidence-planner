@@ -1,0 +1,153 @@
+{
+  "paper_id": "2602.15384v1",
+  "bindings": {
+    "tasks": "844af09cc22deda57772f76250c78023d2179b42237668da9ad629368f6196e6",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2602.15384v1:text:0",
+      "question": "In the WAC framework overview, how does the closed-loop refinement of candidate actions work when no proposed action reaches the confidence threshold?",
+      "answer": "Each candidate action is simulated by a world model to predict potential state changes, and a judge model assigns confidence scores to those simulations. If no action exceeds the predefined threshold, feedback derived from the low-scoring simulations is used to refine the action proposals in a closed loop; once a high-confidence action is identified, it is executed in the environment and the process repeats until termination.",
+      "quote": "If no action exceeds a predefined threshold, feedback derived from low-scoring simulations is used to refine action proposals in a closed loop.",
+      "id": "2602.15384v1:text:0",
+      "paper_ids": [
+        "2602.15384v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2602.15384v1:text:0",
+        "kind": "figure_context",
+        "title": "World-Model-Augmented Web Agents with Action Correction",
+        "short_name": "World-Model-Augmented Web Agents with Action Correction",
+        "section": [
+          "3.3. Action Generation"
+        ],
+        "source_text": "Figure 2. Overview of WAC. Given the current observation and task, the agent first decides whether world-model assistance is needed for action generation. Candidate actions are then proposed and lightly filtered. Each candidate is simulated by a world model to predict potential state changes, which are evaluated by a judge model to assign confidence scores. If no action exceeds a predefined threshold, feedback derived from low-scoring simulations is used to refine action proposals in a closed loop. Once a high-confidence action is identified, it is executed in the environment, and the process repeats until termination.",
+        "source_ids": [
+          "passage:2602.15384v1:paragraph:#/texts/63:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2602.15384v1:texts/63:text-0"
+        ],
+        "region_ids": [
+          "2602.15384v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2602.15384v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly references the WAC framework overview figure and asks about the closed-loop refinement mechanism when no action exceeds the confidence threshold. The answer accurately reflects the source text: candidates are simulated by a world model, a judge model assigns confidence scores, and if none exceeds the threshold, feedback from low-scoring simulations refines proposals in a closed loop until a high-confidence action is executed. The quote is verbatim and supports the core claim. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Each candidate action is simulated by a world model to predict potential state changes, and a judge model assigns confidence scores to those simulations. If no action exceeds the predefined threshold, feedback derived from the low-scoring simulations is used to refine the action proposals in a closed loop; once a high-confidence action is identified, it is executed in the environment and the process repeats until termination.",
+        "source_quote": "If no action exceeds a predefined threshold, feedback derived from low-scoring simulations is used to refine action proposals in a closed loop."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2602.15384v1:text:1",
+      "question": "How does the WAC framework's decomposition of decision-making differ from prior ReAct-style agents, and what two stages make up WAC?",
+      "answer": "Unlike prior ReAct-style agents that rely on a single model to both reason and act, WAC decomposes decision-making into complementary stages with specialized model roles. WAC consists of two sequential stages: Action Generation and Action Deduction.",
+      "quote": "Unlike prior ReActstyle (Yao et al., 2023) agents that rely on a single model to both reason and act, WAC decomposes decision-making into complementary stages with specialized model roles.",
+      "id": "2602.15384v1:text:1",
+      "paper_ids": [
+        "2602.15384v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2602.15384v1:text:1",
+        "kind": "method",
+        "title": "World-Model-Augmented Web Agents with Action Correction",
+        "short_name": "World-Model-Augmented Web Agents with Action Correction",
+        "section": [
+          "3. WAC",
+          "3.2. Framework Overview"
+        ],
+        "source_text": "We present WAC, a multi-agent web agent framework designed to support collaborative action generation and riskaware pre-execution action refinement. Unlike prior ReActstyle (Yao et al., 2023) agents that rely on a single model to both reason and act, WAC decomposes decision-making into complementary stages with specialized model roles. As illustrated in Figure 2, WAC consists of two sequential stages: Action Generation and Action Deduction.",
+        "source_ids": [
+          "passage:2602.15384v1:paragraph:#/texts/53:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2602.15384v1:texts/53:text-0"
+        ],
+        "region_ids": [
+          "2602.15384v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2602.15384v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how WAC's decomposition differs from prior ReAct-style agents and what two stages constitute WAC. The answer correctly states that ReAct-style agents use a single model for reasoning and acting, while WAC decomposes decision-making into complementary stages with specialized model roles, consisting of Action Generation and Action Deduction. This is directly supported by the source text. The quote is verbatim (with minor spacing normalization) and supports the comparison. No invented details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Unlike prior ReAct-style agents that rely on a single model to both reason and act, WAC decomposes decision-making into complementary stages with specialized model roles. WAC consists of two sequential stages: Action Generation and Action Deduction.",
+        "source_quote": "Unlike prior ReActstyle (Yao et al., 2023) agents that rely on a single model to both reason and act, WAC decomposes decision-making into complementary stages with specialized model roles."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3228.17699983716,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 729,
+        "completion_tokens": 328,
+        "total_tokens": 1057,
+        "cost": 0.000251811,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000251811,
+          "upstream_inference_prompt_cost": 0.000107163,
+          "upstream_inference_completions_cost": 0.000144648
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3167.7535828202963,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 918,
+        "completion_tokens": 273,
+        "total_tokens": 1191,
+        "cost": 0.000255339,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000255339,
+          "upstream_inference_prompt_cost": 0.000134946,
+          "upstream_inference_completions_cost": 0.000120393
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

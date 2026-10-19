@@ -1,0 +1,258 @@
+{
+  "paper_id": "2608.00335v1",
+  "bindings": {
+    "tasks": "e2746ba1163d69afb31952ef20f4f99ae8ff1115f2e560ee15764b265b25c884",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2608.00335v1:numeric",
+      "question": "In the RMSWeb ablation of the RL recipe reporting task success rate in percent, what Online-Mind2Web success rate does the full recipe achieve?",
+      "answer": "66.44%",
+      "quote": "66.44",
+      "id": "2608.00335v1:numeric",
+      "paper_ids": [
+        "2608.00335v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.00335v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "RMSWeb: Reflection, Failure-Mode Mining, and Salvage-DS for Web Agent Reinforcement Learning",
+        "short_name": "RMSWeb",
+        "caption": "Table 2: Ablation of the RL recipe (task success rate, %).",
+        "header": "Online-Mind2Web",
+        "reference": {
+          "exact_fraction": "1661/25",
+          "decimal_approximation": "66.44",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "Ours (full recipe)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.00335v1-table-1:b0:r0:c3",
+              "row": "Ours (full recipe)",
+              "group": "",
+              "value": "66.44",
+              "unit": "percent",
+              "source": {
+                "text": "66.44",
+                "word_ids": [
+                  "2608.00335v1:p7:w13"
+                ],
+                "boxes": [
+                  [
+                    413.6245422363281,
+                    70.07684326171875,
+                    436.0403747558594,
+                    84.61227416992188
+                  ]
+                ]
+              },
+              "region_id": "region:2608.00335v1-table-1",
+              "header": "Online-Mind2Web"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.00335v1-table-1:b0:r0:c3"
+        ],
+        "region_ids": [
+          "region:2608.00335v1-table-1"
+        ],
+        "source_text": "Table 2: Ablation of the RL recipe (task success rate, %)."
+      },
+      "review": {
+        "task_id": "2608.00335v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the RMSWeb RL-recipe ablation, the Online-Mind2Web column, the task success rate metric in percent, and the full-recipe row; the requested lookup matches the operation, and 66.44% is supported by the cited cell. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "1661/25",
+        "decimal_approximation": "66.44",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "Ours (full recipe)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.00335v1-table-1:b0:r0:c3",
+            "row": "Ours (full recipe)",
+            "group": "",
+            "value": "66.44",
+            "unit": "percent",
+            "source": {
+              "text": "66.44",
+              "word_ids": [
+                "2608.00335v1:p7:w13"
+              ],
+              "boxes": [
+                [
+                  413.6245422363281,
+                  70.07684326171875,
+                  436.0403747558594,
+                  84.61227416992188
+                ]
+              ]
+            },
+            "region_id": "region:2608.00335v1-table-1",
+            "header": "Online-Mind2Web"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.00335v1:text:0",
+      "question": "How does the reflection handler in RMSWeb use the current-round trajectory and the previous-round guide to produce guidance for the next round, and what happens to that guidance when SFT records are constructed?",
+      "answer": "The reflection handler R(\u03c4N, \u03c1N-1) takes the current-round trajectory \u03c4N, rendered as a per-step summary of URL, thinking, goal, and executed-action count, together with the previous-round guide \u03c1N-1 when one is available. From these it distills a compact guidance \u03c1N that is injected into every browser state of the next round, and that guidance is discarded when SFT records are constructed.",
+      "quote": "it distills a compact guidance \u03c1N that is injected into every browser state of the next round and discarded when constructing SFT records.",
+      "id": "2608.00335v1:text:0",
+      "paper_ids": [
+        "2608.00335v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.00335v1:text:0",
+        "kind": "figure_context",
+        "title": "RMSWeb: Reflection, Failure-Mode Mining, and Salvage-DS for Web Agent Reinforcement Learning",
+        "short_name": "RMSWeb",
+        "section": [
+          "Reflection prompt"
+        ],
+        "source_text": "Figure 7 shows the prompt used by the reflection handler R(\u03c4N, \u03c1N-1) of the reflective-collection subsection. Given the current-round trajectory \u03c4N (rendered as a per-step summary of URL, thinking, goal, and executed-action count) and, when available, the previous-round guide \u03c1N-1, it distills a compact guidance \u03c1N that is injected into every browser state of the next round and discarded when constructing SFT records.",
+        "source_ids": [
+          "passage:2608.00335v1:paragraph:#/texts/254:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.00335v1:texts/254:text-0"
+        ],
+        "region_ids": [
+          "2608.00335v1-picture-6"
+        ]
+      },
+      "review": {
+        "task_id": "2608.00335v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the reflection handler's inputs and outputs and the fate of the guidance during SFT construction, all directly stated in the source passage. The answer is complete and supported; no unseen-image details are asserted."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The reflection handler R(\u03c4N, \u03c1N-1) takes the current-round trajectory \u03c4N, rendered as a per-step summary of URL, thinking, goal, and executed-action count, together with the previous-round guide \u03c1N-1 when one is available. From these it distills a compact guidance \u03c1N that is injected into every browser state of the next round, and that guidance is discarded when SFT records are constructed.",
+        "source_quote": "it distills a compact guidance \u03c1N that is injected into every browser state of the next round and discarded when constructing SFT records."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.00335v1:text:1",
+      "question": "Why does Salvage-DS use a polarized action-semantic reward instead of exact matching or generic text similarity, and how is this reward combined with dynamic sampling and the salvage anchor?",
+      "answer": "Because web actions are structured, exact matching can erase meaningful near-misses, while generic text similarity can reward a wrong element, value, or URL; the polarized action-semantic reward is therefore tailored to web interaction, with action-specific rules given in the appendix. Salvage-DS combines this reward with contrast-and-competence-gated dynamic sampling, which rejects uninformative or untrustworthy groups from relative RL, and an action-only salvage anchor for retained rejected groups, forming a joint objective.",
+      "quote": "exact matching can erase meaningful near-misses, while generic text similarity can reward a wrong element, value, or URL",
+      "id": "2608.00335v1:text:1",
+      "paper_ids": [
+        "2608.00335v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.00335v1:text:1",
+        "kind": "method",
+        "title": "RMSWeb: Reflection, Failure-Mode Mining, and Salvage-DS for Web Agent Reinforcement Learning",
+        "short_name": "RMSWeb",
+        "section": [
+          "The Salvage-DS RL Algorithm"
+        ],
+        "source_text": "Training is offline: at each mined state, the policy samples actions and is scored against a verified target without livebrowser execution. Online outcome-based RL is left to future work. Because web actions are structured, exact matching can erase meaningful near-misses, while generic text similarity can reward a wrong element, value, or URL. We therefore use a polarized action-semantic reward tailored to web interaction; the appendix gives the action-specific rules. Salvage-DS combines this reward with contrast-and-competence-gated dynamic sampling, which rejects uninformative or untrustworthy groups from relative RL, and an action-only salvage anchor for retained rejected groups. The complete objective below gives the joint objective. Figure 4 maps each component to the pathology it repairs; Figure 5 shows the complete training flow.",
+        "source_ids": [
+          "passage:2608.00335v1:paragraph:#/texts/78:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.00335v1:texts/78:text-0"
+        ],
+        "region_ids": [
+          "2608.00335v1-picture-3",
+          "2608.00335v1-picture-4"
+        ]
+      },
+      "review": {
+        "task_id": "2608.00335v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why the polarized action-semantic reward is used and how it is combined with dynamic sampling and the salvage anchor. The answer accurately reflects the passage: exact matching erases near-misses, generic similarity can reward wrong elements/values/URLs, and the reward is combined with contrast-and-competence-gated dynamic sampling and an action-only salvage anchor for retained rejected groups. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because web actions are structured, exact matching can erase meaningful near-misses, while generic text similarity can reward a wrong element, value, or URL; the polarized action-semantic reward is therefore tailored to web interaction, with action-specific rules given in the appendix. Salvage-DS combines this reward with contrast-and-competence-gated dynamic sampling, which rejects uninformative or untrustworthy groups from relative RL, and an action-only salvage anchor for retained rejected groups, forming a joint objective.",
+        "source_quote": "exact matching can erase meaningful near-misses, while generic text similarity can reward a wrong element, value, or URL"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5533.319250214845,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1185,
+        "completion_tokens": 474,
+        "total_tokens": 1659,
+        "cost": 0.000383229,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000383229,
+          "upstream_inference_prompt_cost": 0.000174195,
+          "upstream_inference_completions_cost": 0.000209034
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3551.787666976452,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1534,
+        "completion_tokens": 306,
+        "total_tokens": 1840,
+        "cost": 0.000360444,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000360444,
+          "upstream_inference_prompt_cost": 0.000225498,
+          "upstream_inference_completions_cost": 0.000134946
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

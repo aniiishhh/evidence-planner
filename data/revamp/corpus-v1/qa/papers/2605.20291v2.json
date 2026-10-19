@@ -1,0 +1,345 @@
+{
+  "paper_id": "2605.20291v2",
+  "bindings": {
+    "tasks": "e6caf9b3527361959c10cad8b0dda8726bd90efa4af1dea97afbcfb0b25f8d1c",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2605.20291v2:numeric",
+      "question": "In the AITW transfer experiment for WEASEL, how many of the reported configurations in the AITW Acc. (%) column are listed (Qwen2.5-VL-3B-Instruct, Random selection, and WEASEL greedy selection)?",
+      "answer": "3",
+      "quote": "",
+      "id": "2605.20291v2:numeric",
+      "paper_ids": [
+        "2605.20291v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2605.20291v2:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "Weasel: Out-of-Domain Generalization for Web Agents via Importance-Diversity Data Selection",
+        "short_name": "Weasel",
+        "caption": "Table 8. Transfer of WEASEL to a multimodal GUI-agent setting on Android in the Wild (AITW). We evaluate on a held-out 500example test subset.",
+        "header": "AITW Acc. (%)",
+        "reference": {
+          "exact_fraction": "3",
+          "decimal_approximation": "3",
+          "operation": "count",
+          "unit": null,
+          "count": 3,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2605.20291v2-table-7:b0:r0:c1",
+              "row": "Qwen2.5-VL-3B-Instruct",
+              "group": "",
+              "value": "4.4",
+              "unit": "percent",
+              "source": {
+                "text": "4.4",
+                "word_ids": [
+                  "2605.20291v2:p8:w482"
+                ],
+                "boxes": [
+                  [
+                    471.9079284667969,
+                    283.4159851074219,
+                    483.11590576171875,
+                    292.38238525390625
+                  ]
+                ]
+              },
+              "region_id": "region:2605.20291v2-table-7",
+              "header": "AITW Acc. (%)"
+            },
+            {
+              "id": "measurement:2605.20291v2-table-7:b0:r1:c1",
+              "row": "Random selection",
+              "group": "",
+              "value": "5.8",
+              "unit": "percent",
+              "source": {
+                "text": "5.8",
+                "word_ids": [
+                  "2605.20291v2:p8:w485"
+                ],
+                "boxes": [
+                  [
+                    471.90789794921875,
+                    293.3789978027344,
+                    483.11590576171875,
+                    302.34539794921875
+                  ]
+                ]
+              },
+              "region_id": "region:2605.20291v2-table-7",
+              "header": "AITW Acc. (%)"
+            },
+            {
+              "id": "measurement:2605.20291v2-table-7:b0:r2:c1",
+              "row": "WEASEL greedy selection",
+              "group": "",
+              "value": "6.6",
+              "unit": "percent",
+              "source": {
+                "text": "6.6",
+                "word_ids": [
+                  "2605.20291v2:p8:w489"
+                ],
+                "boxes": [
+                  [
+                    471.90765380859375,
+                    303.2591247558594,
+                    483.11566162109375,
+                    312.22552490234375
+                  ]
+                ]
+              },
+              "region_id": "region:2605.20291v2-table-7",
+              "header": "AITW Acc. (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2605.20291v2-table-7:b0:r0:c1",
+          "measurement:2605.20291v2-table-7:b0:r1:c1",
+          "measurement:2605.20291v2-table-7:b0:r2:c1"
+        ],
+        "region_ids": [
+          "region:2605.20291v2-table-7"
+        ],
+        "source_text": "Table 8. Transfer of WEASEL to a multimodal GUI-agent setting on Android in the Wild (AITW). We evaluate on a held-out 500example test subset."
+      },
+      "review": {
+        "task_id": "2605.20291v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the AITW transfer experiment, the AITW Acc. (%) column, and the three listed configurations, and asks for a count. The answer 3 matches the three reported rows (Qwen2.5-VL-3B-Instruct, Random selection, WEASEL greedy selection). No hidden IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3",
+        "decimal_approximation": "3",
+        "operation": "count",
+        "unit": null,
+        "count": 3,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2605.20291v2-table-7:b0:r0:c1",
+            "row": "Qwen2.5-VL-3B-Instruct",
+            "group": "",
+            "value": "4.4",
+            "unit": "percent",
+            "source": {
+              "text": "4.4",
+              "word_ids": [
+                "2605.20291v2:p8:w482"
+              ],
+              "boxes": [
+                [
+                  471.9079284667969,
+                  283.4159851074219,
+                  483.11590576171875,
+                  292.38238525390625
+                ]
+              ]
+            },
+            "region_id": "region:2605.20291v2-table-7",
+            "header": "AITW Acc. (%)"
+          },
+          {
+            "id": "measurement:2605.20291v2-table-7:b0:r1:c1",
+            "row": "Random selection",
+            "group": "",
+            "value": "5.8",
+            "unit": "percent",
+            "source": {
+              "text": "5.8",
+              "word_ids": [
+                "2605.20291v2:p8:w485"
+              ],
+              "boxes": [
+                [
+                  471.90789794921875,
+                  293.3789978027344,
+                  483.11590576171875,
+                  302.34539794921875
+                ]
+              ]
+            },
+            "region_id": "region:2605.20291v2-table-7",
+            "header": "AITW Acc. (%)"
+          },
+          {
+            "id": "measurement:2605.20291v2-table-7:b0:r2:c1",
+            "row": "WEASEL greedy selection",
+            "group": "",
+            "value": "6.6",
+            "unit": "percent",
+            "source": {
+              "text": "6.6",
+              "word_ids": [
+                "2605.20291v2:p8:w489"
+              ],
+              "boxes": [
+                [
+                  471.90765380859375,
+                  303.2591247558594,
+                  483.11566162109375,
+                  312.22552490234375
+                ]
+              ]
+            },
+            "region_id": "region:2605.20291v2-table-7",
+            "header": "AITW Acc. (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.20291v2:text:0",
+      "question": "How does Target-centered Pruning reduce the state representation, and what role does the gold target node play in that reduction?",
+      "answer": "It keeps only the AXTree elements lying within a fixed-size window w centered on the target index k*_t, producing the pruned state s\u0303_t; the gold target node v_{t,k*_t} is the center of that window, so pruning is anchored on the gold action's target rather than on the whole tree.",
+      "quote": "we retain only the AXTree elements within a fixed window of size w centered at the target index k\u2217 t , producing the pruned state \u02dc st.",
+      "id": "2605.20291v2:text:0",
+      "paper_ids": [
+        "2605.20291v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.20291v2:text:0",
+        "kind": "figure_context",
+        "title": "Weasel: Out-of-Domain Generalization for Web Agents via Importance-Diversity Data Selection",
+        "short_name": "Weasel",
+        "section": [
+          "2.3. The Greedy Algorithm"
+        ],
+        "source_text": "Figure 4. An illustration of Target-centered Pruning. Given a state st in the form of AXTree and gold action at, we retain only the AXTree elements within a fixed window of size w centered at the target index k\u2217 t , producing the pruned state \u02dc st. The k-th node in the linearized AXTree at step t is denoted vt,k (e.g., vt,1, vt,2), and vt,k\u2217 t is the gold target node.",
+        "source_ids": [
+          "passage:2605.20291v2:paragraph:#/texts/66:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.20291v2:texts/66:text-0"
+        ],
+        "region_ids": [
+          "2605.20291v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2605.20291v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the mechanism of Target-centered Pruning and the role of the gold target node, which is fully described in the caption. The answer correctly states that only AXTree elements within a fixed window w centered at target index k*_t are retained, producing pruned state s\u0303_t, and that the gold target node v_{t,k*_t} is the center. The quote supports the core claim. No unseen-image details are asserted beyond the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "It keeps only the AXTree elements lying within a fixed-size window w centered on the target index k*_t, producing the pruned state s\u0303_t; the gold target node v_{t,k*_t} is the center of that window, so pruning is anchored on the gold action's target rather than on the whole tree.",
+        "source_quote": "we retain only the AXTree elements within a fixed window of size w centered at the target index k\u2217 t , producing the pruned state \u02dc st."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.20291v2:text:1",
+      "question": "Why does WEASEL select only a fixed-budget subset of steps rather than using all steps in each trajectory, and how is that subset obtained?",
+      "answer": "Because raw web trajectories contain many redundant steps and noisy, overly long demonstrations, WEASEL builds a compact supervision set by choosing a fixed-budget subset J of steps with |J| = T0 much smaller than T; this subset J*(\u03c4) is obtained via a goal-conditioned importance-diversity objective solved with a greedy algorithm.",
+      "quote": "Since raw web trajectories include many redundant steps and noisy, overly long demonstrations, WEASEL constructs a compact supervision set by selecting a fixedbudget subset of steps",
+      "id": "2605.20291v2:text:1",
+      "paper_ids": [
+        "2605.20291v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2605.20291v2:text:1",
+        "kind": "method",
+        "title": "Weasel: Out-of-Domain Generalization for Web Agents via Importance-Diversity Data Selection",
+        "short_name": "Weasel",
+        "section": [
+          "Algorithm 1 WEASEL subset selection (greedy)"
+        ],
+        "source_text": "Goal. Since raw web trajectories include many redundant steps and noisy, overly long demonstrations, WEASEL constructs a compact supervision set by selecting a fixedbudget subset of steps J \u2286 {0, . . . , T - 1} with |J| = T0 \u226a T. This yields the curated dataset \u02dcD = \u22c3\u03c4\u2208D {(g, ht, st, at, rt)}t\u2208J \u2217 (\u03c4), where J \u2217 (\u03c4) is obtained by our goal-conditioned importance-diversity objective (\u00a72.2) and solved using a greedy algorithm (\u00a72.3).",
+        "source_ids": [
+          "passage:2605.20291v2:paragraph:#/texts/37:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.20291v2:texts/37:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2605.20291v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why WEASEL selects a fixed-budget subset of steps and how it is obtained. The answer correctly cites redundant steps and noisy, overly long demonstrations, the fixed-budget subset J with |J| = T0 << T, and the goal-conditioned importance-diversity objective solved greedily. The quote supports the rationale and selection mechanism. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because raw web trajectories contain many redundant steps and noisy, overly long demonstrations, WEASEL builds a compact supervision set by choosing a fixed-budget subset J of steps with |J| = T0 much smaller than T; this subset J*(\u03c4) is obtained via a goal-conditioned importance-diversity objective solved with a greedy algorithm.",
+        "source_quote": "Since raw web trajectories include many redundant steps and noisy, overly long demonstrations, WEASEL constructs a compact supervision set by selecting a fixedbudget subset of steps"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4998.49108280614,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1535,
+        "completion_tokens": 437,
+        "total_tokens": 1972,
+        "cost": 0.000418362,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000418362,
+          "upstream_inference_prompt_cost": 0.000225645,
+          "upstream_inference_completions_cost": 0.000192717
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3272.35108288005,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1830,
+        "completion_tokens": 360,
+        "total_tokens": 2190,
+        "cost": 0.00042777,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00042777,
+          "upstream_inference_prompt_cost": 0.00026901,
+          "upstream_inference_completions_cost": 0.00015876
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

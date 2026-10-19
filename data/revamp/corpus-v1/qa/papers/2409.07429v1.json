@@ -1,0 +1,300 @@
+{
+  "paper_id": "2409.07429v1",
+  "bindings": {
+    "tasks": "80924ebb21f24278873c7f159b451ce76400ba1429abf4ab010b4815115752c2",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2409.07429v1:numeric",
+      "question": "In the Agent Workflow Memory (AWM) study's WebArena experiment using gpt-4, how many induction configurations (rule-based and lm-based) are reported for the number of steps (# Steps) in the AWM success-rate table?",
+      "answer": "2",
+      "quote": "",
+      "id": "2409.07429v1:numeric",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2409.07429v1:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "Agent Workflow Memory",
+        "short_name": "Agent Workflow Memory",
+        "caption": "Table 5: AWM success rate on WebArena using gpt-4, with rule- and lm-based induction.",
+        "header": "# Steps",
+        "reference": {
+          "exact_fraction": "2",
+          "decimal_approximation": "2",
+          "operation": "count",
+          "unit": null,
+          "count": 2,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2409.07429v1-table-4:b0:r0:c2",
+              "row": "AWMrule",
+              "group": "",
+              "value": "6.3",
+              "unit": "steps",
+              "source": {
+                "text": "6.3",
+                "word_ids": [
+                  "2409.07429v1:p8:w481"
+                ],
+                "boxes": [
+                  [
+                    475.4549865722656,
+                    644.1399536132812,
+                    486.6629638671875,
+                    653.1063842773438
+                  ]
+                ]
+              },
+              "region_id": "region:2409.07429v1-table-4",
+              "header": "# Steps"
+            },
+            {
+              "id": "measurement:2409.07429v1-table-4:b0:r1:c2",
+              "row": "AWMlm",
+              "group": "",
+              "value": "5.9",
+              "unit": "steps",
+              "source": {
+                "text": "5.9",
+                "word_ids": [
+                  "2409.07429v1:p8:w484"
+                ],
+                "boxes": [
+                  [
+                    475.4549865722656,
+                    654.0211181640625,
+                    486.6629638671875,
+                    662.987548828125
+                  ]
+                ]
+              },
+              "region_id": "region:2409.07429v1-table-4",
+              "header": "# Steps"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2409.07429v1-table-4:b0:r0:c2",
+          "measurement:2409.07429v1-table-4:b0:r1:c2"
+        ],
+        "region_ids": [
+          "region:2409.07429v1-table-4"
+        ],
+        "source_text": "Table 5: AWM success rate on WebArena using gpt-4, with rule- and lm-based induction."
+      },
+      "review": {
+        "task_id": "2409.07429v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the AWM WebArena gpt-4 experiment, the # Steps metric, and the two induction configurations (rule-based and lm-based). The count of 2 matches the two reported rows. Minor caption/table-number mismatch (caption says Table 5, sources are table-4) does not affect the requested count, which is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "2",
+        "decimal_approximation": "2",
+        "operation": "count",
+        "unit": null,
+        "count": 2,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2409.07429v1-table-4:b0:r0:c2",
+            "row": "AWMrule",
+            "group": "",
+            "value": "6.3",
+            "unit": "steps",
+            "source": {
+              "text": "6.3",
+              "word_ids": [
+                "2409.07429v1:p8:w481"
+              ],
+              "boxes": [
+                [
+                  475.4549865722656,
+                  644.1399536132812,
+                  486.6629638671875,
+                  653.1063842773438
+                ]
+              ]
+            },
+            "region_id": "region:2409.07429v1-table-4",
+            "header": "# Steps"
+          },
+          {
+            "id": "measurement:2409.07429v1-table-4:b0:r1:c2",
+            "row": "AWMlm",
+            "group": "",
+            "value": "5.9",
+            "unit": "steps",
+            "source": {
+              "text": "5.9",
+              "word_ids": [
+                "2409.07429v1:p8:w484"
+              ],
+              "boxes": [
+                [
+                  475.4549865722656,
+                  654.0211181640625,
+                  486.6629638671875,
+                  662.987548828125
+                ]
+              ]
+            },
+            "region_id": "region:2409.07429v1-table-4",
+            "header": "# Steps"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2409.07429v1:text:0",
+      "question": "In Agent Workflow Memory's workflow representation, what three components make up each step of a workflow, and how does the example illustrate the reasoning and action parts?",
+      "answer": "Each workflow step consists of (1) a natural-language description of the current environment state, (2) the agent's reasoning process for deciding the next action based on observations, and (3) an action expressed as an executable program over the environment. The example shows the state as \"Order {id} is shown\", the reasoning as \"Order {id} is found, I will now terminate the task.\", and the action as stop(), which realizes termination.",
+      "quote": "an action represented as an executable program over the environment, i.e., stop() that realizes termination.",
+      "id": "2409.07429v1:text:0",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2409.07429v1:text:0",
+        "kind": "figure_context",
+        "title": "Agent Workflow Memory",
+        "short_name": "Agent Workflow Memory",
+        "section": [
+          "2 AGENT WORKFLOW MEMORY",
+          "2.2 WORKFLOW REPRESENTATION"
+        ],
+        "source_text": "Figure 2, Step 3. (1) A description of the current environment state in NL, such as \"Order {id} is shown\"; (2) The reasoning process elaborated by the agent to decide which action to generate based on observations, such as \"Order {id} is found, I will now terminate the task.\"; and (3) an action represented as an executable program over the environment, i.e., stop() that realizes termination.",
+        "source_ids": [
+          "passage:2409.07429v1:paragraph:#/texts/97:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2409.07429v1:texts/97:text-0"
+        ],
+        "region_ids": [
+          "2409.07429v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2409.07429v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the three components of a workflow step and the example illustration. The answer correctly lists state description, reasoning, and executable action, and uses the example values from the source text. No unseen-image details are asserted beyond the provided text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Each workflow step consists of (1) a natural-language description of the current environment state, (2) the agent's reasoning process for deciding the next action based on observations, and (3) an action expressed as an executable program over the environment. The example shows the state as \"Order {id} is shown\", the reasoning as \"Order {id} is found, I will now terminate the task.\", and the action as stop(), which realizes termination.",
+        "source_quote": "an action represented as an executable program over the environment, i.e., stop() that realizes termination."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2409.07429v1:text:1",
+      "question": "Why does Agent Workflow Memory induce workflows at finer granularities and abstract out example-specific contexts, rather than using concrete task instructions?",
+      "answer": "Because task instructions specify concrete, less-repetitive tasks, AWM instead induces workflows at finer granularities\u2014such as the sub-task \"search for a product on Amazon\" that frequently re-appears across multiple similar instructions\u2014and abstracts out example-specific values (e.g., \"dry cat food\") to enhance workflow generality.",
+      "quote": "we deliberately prompt models to induce workflows at finer granularities",
+      "id": "2409.07429v1:text:1",
+      "paper_ids": [
+        "2409.07429v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2409.07429v1:text:1",
+        "kind": "method",
+        "title": "Agent Workflow Memory",
+        "short_name": "Agent Workflow Memory",
+        "section": [
+          "2 AGENT WORKFLOW MEMORY",
+          "2.3 INDUCING AND USING WORKFLOWS"
+        ],
+        "source_text": "Different from task instructions that specify concrete, less-repetitive tasks, e.g., \"Buy dry cat food on Amazon and deliver to my address\", we deliberately prompt models to induce workflows at finer granularities, i.e., a sub-task \"search for a product on Amazon\" that frequently re-appears as part of multiple similar instructions. Meanwhile, instead of giving example-specific values (e.g., \"dry cat food\"), we enhance workflow generality by abstracting out example-specific contexts, i.e., replacing",
+        "source_ids": [
+          "passage:2409.07429v1:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2409.07429v1:texts/101:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2409.07429v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why AWM induces finer-grained workflows and abstracts example-specific contexts. The answer is directly supported by the source text, including the sub-task example and the abstraction of example-specific values to enhance generality."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because task instructions specify concrete, less-repetitive tasks, AWM instead induces workflows at finer granularities\u2014such as the sub-task \"search for a product on Amazon\" that frequently re-appears across multiple similar instructions\u2014and abstracts out example-specific values (e.g., \"dry cat food\") to enhance workflow generality.",
+        "source_quote": "we deliberately prompt models to induce workflows at finer granularities"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5896.185332909226,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1226,
+        "completion_tokens": 422,
+        "total_tokens": 1648,
+        "cost": 0.000366324,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000366324,
+          "upstream_inference_prompt_cost": 0.000180222,
+          "upstream_inference_completions_cost": 0.000186102
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3864.663833286613,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1505,
+        "completion_tokens": 282,
+        "total_tokens": 1787,
+        "cost": 0.000345597,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000345597,
+          "upstream_inference_prompt_cost": 0.000221235,
+          "upstream_inference_completions_cost": 0.000124362
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

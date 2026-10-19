@@ -1,0 +1,444 @@
+{
+  "paper_id": "2601.07262v3",
+  "bindings": {
+    "tasks": "06363c4e24cc37906dff9b166d8623393dc2eadee7c679efbf2e2bf275c39b8d",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2601.07262v3:numeric",
+      "question": "In ColorBrowserAgent's Adaptive Knowledge Base, what is the maximum number of crystallized tips reported for any single domain, measured in count of tips?",
+      "answer": "18",
+      "quote": "",
+      "id": "2601.07262v3:numeric",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2601.07262v3:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "ColorBrowserAgent: Complex Long-Horizon Browser Agent with Adaptive Knowledge Evolution",
+        "short_name": "ColorBrowserAgent",
+        "caption": "Table 4: Count of crystallized tips per domain in the Adaptive Knowledge Base.",
+        "header": "Number of Tips",
+        "reference": {
+          "exact_fraction": "18",
+          "decimal_approximation": "18",
+          "operation": "max",
+          "unit": "count",
+          "count": 5,
+          "selected_rows": [
+            "Shopping Admin"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2601.07262v3-table-3:b0:r0:c1",
+              "row": "GitLab",
+              "group": "",
+              "value": "13",
+              "unit": "count",
+              "source": {
+                "text": "13",
+                "word_ids": [
+                  "2601.07262v3:p11:w5"
+                ],
+                "boxes": [
+                  [
+                    217.95382690429688,
+                    95.39065551757812,
+                    228.8629150390625,
+                    106.29975891113281
+                  ]
+                ]
+              },
+              "region_id": "region:2601.07262v3-table-3",
+              "header": "Number of Tips"
+            },
+            {
+              "id": "measurement:2601.07262v3-table-3:b0:r1:c1",
+              "row": "Map",
+              "group": "",
+              "value": "7",
+              "unit": "count",
+              "source": {
+                "text": "7",
+                "word_ids": [
+                  "2601.07262v3:p11:w7"
+                ],
+                "boxes": [
+                  [
+                    220.6811065673828,
+                    108.93966674804688,
+                    226.13565063476562,
+                    119.84877014160156
+                  ]
+                ]
+              },
+              "region_id": "region:2601.07262v3-table-3",
+              "header": "Number of Tips"
+            },
+            {
+              "id": "measurement:2601.07262v3-table-3:b0:r2:c1",
+              "row": "Reddit",
+              "group": "",
+              "value": "5",
+              "unit": "count",
+              "source": {
+                "text": "5",
+                "word_ids": [
+                  "2601.07262v3:p11:w9"
+                ],
+                "boxes": [
+                  [
+                    220.68109130859375,
+                    122.48867797851562,
+                    226.13563537597656,
+                    133.3977813720703
+                  ]
+                ]
+              },
+              "region_id": "region:2601.07262v3-table-3",
+              "header": "Number of Tips"
+            },
+            {
+              "id": "measurement:2601.07262v3-table-3:b0:r3:c1",
+              "row": "Shopping",
+              "group": "",
+              "value": "9",
+              "unit": "count",
+              "source": {
+                "text": "9",
+                "word_ids": [
+                  "2601.07262v3:p11:w11"
+                ],
+                "boxes": [
+                  [
+                    220.68109130859375,
+                    136.03768920898438,
+                    226.13563537597656,
+                    146.94679260253906
+                  ]
+                ]
+              },
+              "region_id": "region:2601.07262v3-table-3",
+              "header": "Number of Tips"
+            },
+            {
+              "id": "measurement:2601.07262v3-table-3:b0:r4:c1",
+              "row": "Shopping Admin",
+              "group": "",
+              "value": "18",
+              "unit": "count",
+              "source": {
+                "text": "18",
+                "word_ids": [
+                  "2601.07262v3:p11:w14"
+                ],
+                "boxes": [
+                  [
+                    217.95379638671875,
+                    149.58670043945312,
+                    228.86288452148438,
+                    160.4958038330078
+                  ]
+                ]
+              },
+              "region_id": "region:2601.07262v3-table-3",
+              "header": "Number of Tips"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2601.07262v3-table-3:b0:r0:c1",
+          "measurement:2601.07262v3-table-3:b0:r1:c1",
+          "measurement:2601.07262v3-table-3:b0:r2:c1",
+          "measurement:2601.07262v3-table-3:b0:r3:c1",
+          "measurement:2601.07262v3-table-3:b0:r4:c1"
+        ],
+        "region_ids": [
+          "region:2601.07262v3-table-3"
+        ],
+        "source_text": "Table 4: Count of crystallized tips per domain in the Adaptive Knowledge Base."
+      },
+      "review": {
+        "task_id": "2601.07262v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper (ColorBrowserAgent), metric (crystallized tips per domain), population (Adaptive Knowledge Base domains), and operation (max). Values 13,7,5,9,18 give max 18 (Shopping Admin). Answer complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "18",
+        "decimal_approximation": "18",
+        "operation": "max",
+        "unit": "count",
+        "count": 5,
+        "selected_rows": [
+          "Shopping Admin"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2601.07262v3-table-3:b0:r0:c1",
+            "row": "GitLab",
+            "group": "",
+            "value": "13",
+            "unit": "count",
+            "source": {
+              "text": "13",
+              "word_ids": [
+                "2601.07262v3:p11:w5"
+              ],
+              "boxes": [
+                [
+                  217.95382690429688,
+                  95.39065551757812,
+                  228.8629150390625,
+                  106.29975891113281
+                ]
+              ]
+            },
+            "region_id": "region:2601.07262v3-table-3",
+            "header": "Number of Tips"
+          },
+          {
+            "id": "measurement:2601.07262v3-table-3:b0:r1:c1",
+            "row": "Map",
+            "group": "",
+            "value": "7",
+            "unit": "count",
+            "source": {
+              "text": "7",
+              "word_ids": [
+                "2601.07262v3:p11:w7"
+              ],
+              "boxes": [
+                [
+                  220.6811065673828,
+                  108.93966674804688,
+                  226.13565063476562,
+                  119.84877014160156
+                ]
+              ]
+            },
+            "region_id": "region:2601.07262v3-table-3",
+            "header": "Number of Tips"
+          },
+          {
+            "id": "measurement:2601.07262v3-table-3:b0:r2:c1",
+            "row": "Reddit",
+            "group": "",
+            "value": "5",
+            "unit": "count",
+            "source": {
+              "text": "5",
+              "word_ids": [
+                "2601.07262v3:p11:w9"
+              ],
+              "boxes": [
+                [
+                  220.68109130859375,
+                  122.48867797851562,
+                  226.13563537597656,
+                  133.3977813720703
+                ]
+              ]
+            },
+            "region_id": "region:2601.07262v3-table-3",
+            "header": "Number of Tips"
+          },
+          {
+            "id": "measurement:2601.07262v3-table-3:b0:r3:c1",
+            "row": "Shopping",
+            "group": "",
+            "value": "9",
+            "unit": "count",
+            "source": {
+              "text": "9",
+              "word_ids": [
+                "2601.07262v3:p11:w11"
+              ],
+              "boxes": [
+                [
+                  220.68109130859375,
+                  136.03768920898438,
+                  226.13563537597656,
+                  146.94679260253906
+                ]
+              ]
+            },
+            "region_id": "region:2601.07262v3-table-3",
+            "header": "Number of Tips"
+          },
+          {
+            "id": "measurement:2601.07262v3-table-3:b0:r4:c1",
+            "row": "Shopping Admin",
+            "group": "",
+            "value": "18",
+            "unit": "count",
+            "source": {
+              "text": "18",
+              "word_ids": [
+                "2601.07262v3:p11:w14"
+              ],
+              "boxes": [
+                [
+                  217.95379638671875,
+                  149.58670043945312,
+                  228.86288452148438,
+                  160.4958038330078
+                ]
+              ]
+            },
+            "region_id": "region:2601.07262v3-table-3",
+            "header": "Number of Tips"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2601.07262v3:text:0",
+      "question": "How does ColorBrowserAgent's framework coordinate offline and online processing, and what role does the Summarizer play in the online loop?",
+      "answer": "ColorBrowserAgent operates through two synergistic loops. The Offline Knowledge Adaptation Loop has the Adaptor crystallize expert feedback into an Adaptive Knowledge Base, while the Online Execution Loop has the Summarizer maintain a compressed belief state and the Operator execute actions based on aligned intent. Thus the Summarizer's role is to keep a compressed belief state during online execution.",
+      "quote": "the Summarizer maintains a compressed belief state",
+      "id": "2601.07262v3:text:0",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2601.07262v3:text:0",
+        "kind": "figure_context",
+        "title": "ColorBrowserAgent: Complex Long-Horizon Browser Agent with Adaptive Knowledge Evolution",
+        "short_name": "ColorBrowserAgent",
+        "section": [
+          "3 Methodology",
+          "3.1 Preliminary"
+        ],
+        "source_text": "Figure 2: The framework of ColorBrowserAgent. It operates via two synergistic loops: (1) The Offline Knowledge Adaptation Loop, where the Adaptor crystallizes expert feedback into an Adaptive Knowledge Base; and (2) The Online Execution Loop, where the Summarizer maintains a compressed belief state and the Operator executes actions based on aligned intent.",
+        "source_ids": [
+          "passage:2601.07262v3:paragraph:#/texts/80:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2601.07262v3:texts/80:text-0"
+        ],
+        "region_ids": [
+          "2601.07262v3-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2601.07262v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about framework coordination and Summarizer role, matching the caption. Answer restates caption content accurately; no invented conditions. Supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "ColorBrowserAgent operates through two synergistic loops. The Offline Knowledge Adaptation Loop has the Adaptor crystallize expert feedback into an Adaptive Knowledge Base, while the Online Execution Loop has the Summarizer maintain a compressed belief state and the Operator execute actions based on aligned intent. Thus the Summarizer's role is to keep a compressed belief state during online execution.",
+        "source_quote": "the Summarizer maintains a compressed belief state"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2601.07262v3:text:1",
+      "question": "In the ColorBrowserAgent algorithm, how does the Adaptive Knowledge Base get populated during the offline phase, and how is that knowledge used during online execution?",
+      "answer": "During the offline Knowledge Adaptation Loop, the base agent runs on each training task and is monitored with a failure trigger; when a failure is detected, the human expert analyzes it and extracts site-level logic \u03c4, which is added to the Adaptive Knowledge Base K. During online execution, at each step the Adaptor retrieves relevant knowledge kt from K given the observation, the Summarizer updates the belief state aligned with that knowledge, and the Operator selects an action using the observation, belief state, and retrieved knowledge.",
+      "quote": "Expert H analyzes failure and extracts site-level logic",
+      "id": "2601.07262v3:text:1",
+      "paper_ids": [
+        "2601.07262v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2601.07262v3:text:1",
+        "kind": "method",
+        "title": "ColorBrowserAgent: Complex Long-Horizon Browser Agent with Adaptive Knowledge Evolution",
+        "short_name": "ColorBrowserAgent",
+        "section": [
+          "G Algorithms"
+        ],
+        "source_text": "gtest, Environment E, Human Expert H Ensure: Adaptive Knowledge Base K, Interaction Trajectory h 1: Phase 1: Offline Knowledge Adaptation Loop 2: Initialize K\u2190 \u2205 3: for all task g \u2208 Ttrain do 4: Run base agent on g, monitor with ftrigger 5: if failure detected then 6: Expert H analyzes failure and extracts site-level logic \u03c4 7: K\u2190K\u222a {\u03c4} {Inject into AKB} 8: end if 9: end for 10: Phase 2: Online Execution Loop (Inference) 11: Initialize history h0 \u2190 \u2205, belief state m0 \u2190 \u2205 12: Target goal g \u2190 gtest 13: for t = 0 to Tmax do 14: ot \u2190 E.observe() {Obtain observation} 15: // Adaptor: Retrieve Knowledge 16: kt \u2190Retrieve(K, ot) 17: // Summarizer: Update Belief State 18: mt \u2190 Summarize(mt-1, ot, kt) {Align with knowledge} 19: // Operator: Execute Action 20: at \u2190 Policy(ot,mt, kt) 21: E.step(at) 22: ht+1 \u2190 ht \u222a {ot, at} 23: if at is stop then 24: return ht+1 25: end if 26: end for",
+        "source_ids": [
+          "passage:2601.07262v3:paragraph:#/texts/300:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2601.07262v3:texts/300:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2601.07262v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question matches algorithm: offline population via failure-triggered expert extraction into K, online retrieval/Summarizer/Operator use. Answer faithfully reflects algorithm steps without invention. Supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "During the offline Knowledge Adaptation Loop, the base agent runs on each training task and is monitored with a failure trigger; when a failure is detected, the human expert analyzes it and extracts site-level logic \u03c4, which is added to the Adaptive Knowledge Base K. During online execution, at each step the Adaptor retrieves relevant knowledge kt from K given the observation, the Summarizer updates the belief state aligned with that knowledge, and the Operator selects an action using the observation, belief state, and retrieved knowledge.",
+        "source_quote": "Expert H analyzes failure and extracts site-level logic"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5483.94316714257,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1916,
+        "completion_tokens": 399,
+        "total_tokens": 2315,
+        "cost": 0.000457611,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000457611,
+          "upstream_inference_prompt_cost": 0.000281652,
+          "upstream_inference_completions_cost": 0.000175959
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3219.815957825631,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2171,
+        "completion_tokens": 238,
+        "total_tokens": 2409,
+        "cost": 0.000424095,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000424095,
+          "upstream_inference_prompt_cost": 0.000319137,
+          "upstream_inference_completions_cost": 0.000104958
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

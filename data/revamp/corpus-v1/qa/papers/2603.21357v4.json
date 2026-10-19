@@ -1,0 +1,259 @@
+{
+  "paper_id": "2603.21357v4",
+  "bindings": {
+    "tasks": "b115dcec8d2c501a313fbf7d848ad18b0bf5602ba3259396b65e1f9d133ca892",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.21357v4:numeric",
+      "question": "In AgentHER's human evaluation of relabeling precision, what percentage of accepted SJ pairs were judged valid?",
+      "answer": "92.3%",
+      "quote": "",
+      "id": "2603.21357v4:numeric",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2603.21357v4:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "short_name": "AgentHER",
+        "caption": "Table 5: Human evaluation of relabeling precision on both benchmarks. 200 sampled pairs per benchmark; three NLP-PhD annotators blind to scores; majority vote. Filtered = pairs rejected by the confidence filter; their human validity is reported to gauge the false-rejection rate.",
+        "header": "Valid (%)",
+        "reference": {
+          "exact_fraction": "923/10",
+          "decimal_approximation": "92.3",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "SJ accepted"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2603.21357v4-table-4:b0:r0:c4",
+              "row": "SJ accepted",
+              "group": "WebArena ToolBench",
+              "value": "92.3",
+              "unit": "percent",
+              "source": {
+                "text": "92.3",
+                "word_ids": [
+                  "2603.21357v4:p7:w410"
+                ],
+                "boxes": [
+                  [
+                    482.7193603515625,
+                    642.1539306640625,
+                    498.41058349609375,
+                    651.120361328125
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21357v4-table-4",
+              "header": "Valid (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2603.21357v4-table-4:b0:r0:c4"
+        ],
+        "region_ids": [
+          "region:2603.21357v4-table-4"
+        ],
+        "source_text": "Table 5: Human evaluation of relabeling precision on both benchmarks. 200 sampled pairs per benchmark; three NLP-PhD annotators blind to scores; majority vote. Filtered = pairs rejected by the confidence filter; their human validity is reported to gauge the false-rejection rate."
+      },
+      "review": {
+        "task_id": "2603.21357v4:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies AgentHER, human evaluation of relabeling precision, accepted SJ pairs, and the Valid (%) metric; lookup matches the 92.3% value. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "923/10",
+        "decimal_approximation": "92.3",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "SJ accepted"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2603.21357v4-table-4:b0:r0:c4",
+            "row": "SJ accepted",
+            "group": "WebArena ToolBench",
+            "value": "92.3",
+            "unit": "percent",
+            "source": {
+              "text": "92.3",
+              "word_ids": [
+                "2603.21357v4:p7:w410"
+              ],
+              "boxes": [
+                [
+                  482.7193603515625,
+                  642.1539306640625,
+                  498.41058349609375,
+                  651.120361328125
+                ]
+              ]
+            },
+            "region_id": "region:2603.21357v4-table-4",
+            "header": "Valid (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.21357v4:text:0",
+      "question": "How does AgentHER's data efficiency and scaling behavior differ from SFT-Success according to the reported results?",
+      "answer": "AgentHER-SJ reaches full-SFTSuccess performance with only 50% of successful demos, giving 2\u00d7 data efficiency, and AgentHER-MJ-X exceeds it at every data point. Panel (b) confirms log-linear scaling with failure volume, whereas SFT-Success \"cannot leverage additional failures.\" The optimal threshold \u03b8*=0.5 is consistent across both variants, making it a robust hyperparameter.",
+      "quote": "cannot leverage additional failures",
+      "id": "2603.21357v4:text:0",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2603.21357v4:text:0",
+        "kind": "figure_context",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "short_name": "AgentHER",
+        "section": [
+          "4 Experiments",
+          "4.4 Data Efficiency and Scaling"
+        ],
+        "source_text": "Figure 3(a) shows AgentHER-SJ reaches full-SFTSuccess performance with only 50% of successful demos (2\u00d7 data efficiency); AgentHER-MJ-X exceeds it at every data point. Panel (b) confirms log-linear scaling with failure volume-unlike SFT-Success which cannot leverage additional failures. Panel (c) shows the optimal threshold \u03b8\u2217=0.5 is consistent across both variants, making it a robust hyperparameter.",
+        "source_ids": [
+          "passage:2603.21357v4:paragraph:#/texts/127:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21357v4:texts/127:text-0"
+        ],
+        "region_ids": [
+          "2603.21357v4-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2603.21357v4:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks for the data-efficiency/scaling contrast with SFT-Success; answer is fully supported by the source text (50% demos, 2x efficiency, MJ-X exceeding at every point, log-linear scaling with failure volume, SFT-Success cannot leverage failures, theta*=0.5 consistent). No invented details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "AgentHER-SJ reaches full-SFTSuccess performance with only 50% of successful demos, giving 2\u00d7 data efficiency, and AgentHER-MJ-X exceeds it at every data point. Panel (b) confirms log-linear scaling with failure volume, whereas SFT-Success \"cannot leverage additional failures.\" The optimal threshold \u03b8*=0.5 is consistent across both variants, making it a robust hyperparameter.",
+        "source_quote": "cannot leverage additional failures"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.21357v4:text:1",
+      "question": "Why does AgentHER's multijudge (MJX) configuration justify its extra cost over the single-judge (SJ) configuration?",
+      "answer": "The multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), but it is repaid by a 94.1\u219297.1% precision boost and a +0.8\u20131.6% downstream gain. Per accepted pair MJX costs $1.4\u00b710\u207b\u00b3 (\u2248$1.4 per 1,000 pairs). Relabeling accounts for \u22489% of wall-clock but \u224842% of dollars in the combined relabeling+LoRA budget, and the 2\u00d7 sample efficiency means AgentHER saves the cost of collecting 50% of successful demonstrations from scratch.",
+      "quote": "repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain",
+      "id": "2603.21357v4:text:1",
+      "paper_ids": [
+        "2603.21357v4"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.21357v4:text:1",
+        "kind": "method",
+        "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling",
+        "short_name": "AgentHER",
+        "section": [
+          "4 Experiments",
+          "4.3 SystemCost Analysis"
+        ],
+        "source_text": "Table 2 addresses the \"sample-efficiency vs. systemefficiency\" confound directly. Per accepted pair, MJX costs $1.4\u00b710-3 (\u2248$1.4 per 1,000 pairs); the multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain. Of the combined relabeling+LoRA budget ($7.18 / 4.8 h), relabeling accounts for \u22489% of wall-clock but \u224842% of dollars: LoRA dominates wall-clock time while LLM API spend dominates marginal cost. The 2\u00d7 sample efficiency (Section 4.4) means AgentHER saves the cost of collecting 50% of successful demonstrations from scratchfresh rollouts are orders of magnitude more expensive per pair than a relabeling call. Stage-level token breakdown: App. F.",
+        "source_ids": [
+          "passage:2603.21357v4:paragraph:#/texts/125:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21357v4:texts/125:text-0"
+        ],
+        "region_ids": [
+          "2603.21357v4-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2603.21357v4:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why MJX justifies extra cost over SJ; answer accurately reports the +$1.20 (+67%) and +9.7 min (+61%) overhead, 94.1->97.1% precision boost, +0.8-1.6% downstream gain, per-pair cost, budget split, and 2x sample-efficiency saving, all supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The multijudge overhead over SJ is +$1.20 (+67%) and +9.7 min (+61%), but it is repaid by a 94.1\u219297.1% precision boost and a +0.8\u20131.6% downstream gain. Per accepted pair MJX costs $1.4\u00b710\u207b\u00b3 (\u2248$1.4 per 1,000 pairs). Relabeling accounts for \u22489% of wall-clock but \u224842% of dollars in the combined relabeling+LoRA budget, and the 2\u00d7 sample efficiency means AgentHER saves the cost of collecting 50% of successful demonstrations from scratch.",
+        "source_quote": "repaid by a 94.1\u219297.1% precision boost and a +0.8-1.6% downstream gain"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5581.404708325863,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1299,
+        "completion_tokens": 458,
+        "total_tokens": 1757,
+        "cost": 0.000392931,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000392931,
+          "upstream_inference_prompt_cost": 0.000190953,
+          "upstream_inference_completions_cost": 0.000201978
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3105.017999652773,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1629,
+        "completion_tokens": 304,
+        "total_tokens": 1933,
+        "cost": 0.000373527,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000373527,
+          "upstream_inference_prompt_cost": 0.000239463,
+          "upstream_inference_completions_cost": 0.000134064
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

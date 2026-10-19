@@ -1,0 +1,680 @@
+{
+  "paper_id": "2405.00516v1",
+  "bindings": {
+    "tasks": "3437f725910081f0bef14457456196bda79f50c8e1f87743850e86301dc2e172",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2405.00516v1:numeric",
+      "question": "In the Navigating WebAI paper's Table 1, which reports the Average Accuracy (in percent) of the different models, fine-tuned T5, and combinations with CC-Net, what is the maximum Average Accuracy among the ten listed model configurations?",
+      "answer": "43.58 percent",
+      "quote": "43.58%",
+      "id": "2405.00516v1:numeric",
+      "paper_ids": [
+        "2405.00516v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2405.00516v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning",
+        "short_name": "Navigating WebAI",
+        "caption": "Table 1: Average Accuracy of the Different Models, FineTuned T5 and Combined with CC-Net.",
+        "header": "Average Accuracy",
+        "reference": {
+          "exact_fraction": "2179/50",
+          "decimal_approximation": "43.58",
+          "operation": "max",
+          "unit": "percent",
+          "count": 10,
+          "selected_rows": [
+            "T5-Large Hierarchical No-History"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r0:c1",
+              "row": "T5-Base Hierarchical",
+              "group": "",
+              "value": "39.77",
+              "unit": "percent",
+              "source": {
+                "text": "39.77%",
+                "word_ids": [
+                  "2405.00516v1:p8:w141"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    514.0459594726562,
+                    239.95179748535156,
+                    521.019775390625
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r1:c1",
+              "row": "T5-Base Hierarchical No-History",
+              "group": "",
+              "value": "38.02",
+              "unit": "percent",
+              "source": {
+                "text": "38.02%",
+                "word_ids": [
+                  "2405.00516v1:p8:w145"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    522.4149780273438,
+                    239.95179748535156,
+                    529.3887939453125
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r2:c1",
+              "row": "T5-Large Hierarchical",
+              "group": "",
+              "value": "43.49",
+              "unit": "percent",
+              "source": {
+                "text": "43.49%",
+                "word_ids": [
+                  "2405.00516v1:p8:w148"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    530.782958984375,
+                    239.95179748535156,
+                    537.7567749023438
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r3:c1",
+              "row": "T5-Large Hierarchical No-History",
+              "group": "",
+              "value": "43.58",
+              "unit": "percent",
+              "source": {
+                "text": "43.58%",
+                "word_ids": [
+                  "2405.00516v1:p8:w152"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    539.1519775390625,
+                    239.95179748535156,
+                    546.1257934570312
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r4:c1",
+              "row": "WebNT5-Base",
+              "group": "",
+              "value": "37.94",
+              "unit": "percent",
+              "source": {
+                "text": "37.94%",
+                "word_ids": [
+                  "2405.00516v1:p8:w154"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    547.5209350585938,
+                    239.95179748535156,
+                    554.4947509765625
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r5:c1",
+              "row": "WebNT5-Base No-History",
+              "group": "",
+              "value": "35.99",
+              "unit": "percent",
+              "source": {
+                "text": "35.99%",
+                "word_ids": [
+                  "2405.00516v1:p8:w157"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    555.8889770507812,
+                    239.95179748535156,
+                    562.86279296875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r6:c1",
+              "row": "WebNT5-Base Ordered Refs",
+              "group": "",
+              "value": "35.25",
+              "unit": "percent",
+              "source": {
+                "text": "35.25%",
+                "word_ids": [
+                  "2405.00516v1:p8:w161"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    564.2579956054688,
+                    239.95179748535156,
+                    571.2318115234375
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r7:c1",
+              "row": "WebNT5-Base Randomized Refs Test",
+              "group": "",
+              "value": "24.19",
+              "unit": "percent",
+              "source": {
+                "text": "24.19%",
+                "word_ids": [
+                  "2405.00516v1:p8:w166"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    572.6259765625,
+                    239.95179748535156,
+                    579.5997924804688
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r8:c1",
+              "row": "CC-NeT5 Hierarchical (SL)",
+              "group": "",
+              "value": "36.69",
+              "unit": "percent",
+              "source": {
+                "text": "36.69%",
+                "word_ids": [
+                  "2405.00516v1:p8:w170"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    580.9949340820312,
+                    239.95179748535156,
+                    587.96875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r9:c1",
+              "row": "CC-NeT5 Hierarchical (SL+RL)",
+              "group": "",
+              "value": "33.86",
+              "unit": "percent",
+              "source": {
+                "text": "33.86%",
+                "word_ids": [
+                  "2405.00516v1:p8:w174"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    589.3639526367188,
+                    239.95179748535156,
+                    596.3377685546875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2405.00516v1-table-0:b0:r0:c1",
+          "measurement:2405.00516v1-table-0:b0:r1:c1",
+          "measurement:2405.00516v1-table-0:b0:r2:c1",
+          "measurement:2405.00516v1-table-0:b0:r3:c1",
+          "measurement:2405.00516v1-table-0:b0:r4:c1",
+          "measurement:2405.00516v1-table-0:b0:r5:c1",
+          "measurement:2405.00516v1-table-0:b0:r6:c1",
+          "measurement:2405.00516v1-table-0:b0:r7:c1",
+          "measurement:2405.00516v1-table-0:b0:r8:c1",
+          "measurement:2405.00516v1-table-0:b0:r9:c1"
+        ],
+        "region_ids": [
+          "region:2405.00516v1-table-0"
+        ],
+        "source_text": "Table 1: Average Accuracy of the Different Models, FineTuned T5 and Combined with CC-Net."
+      },
+      "review": {
+        "task_id": "2405.00516v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 1, Average Accuracy metric, ten model configurations, and asks for the maximum; answer 43.58 percent matches the T5-Large Hierarchical No-History row and is the max of the listed values."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "2179/50",
+        "decimal_approximation": "43.58",
+        "operation": "max",
+        "unit": "percent",
+        "count": 10,
+        "selected_rows": [
+          "T5-Large Hierarchical No-History"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r0:c1",
+            "row": "T5-Base Hierarchical",
+            "group": "",
+            "value": "39.77",
+            "unit": "percent",
+            "source": {
+              "text": "39.77%",
+              "word_ids": [
+                "2405.00516v1:p8:w141"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  514.0459594726562,
+                  239.95179748535156,
+                  521.019775390625
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r1:c1",
+            "row": "T5-Base Hierarchical No-History",
+            "group": "",
+            "value": "38.02",
+            "unit": "percent",
+            "source": {
+              "text": "38.02%",
+              "word_ids": [
+                "2405.00516v1:p8:w145"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  522.4149780273438,
+                  239.95179748535156,
+                  529.3887939453125
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r2:c1",
+            "row": "T5-Large Hierarchical",
+            "group": "",
+            "value": "43.49",
+            "unit": "percent",
+            "source": {
+              "text": "43.49%",
+              "word_ids": [
+                "2405.00516v1:p8:w148"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  530.782958984375,
+                  239.95179748535156,
+                  537.7567749023438
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r3:c1",
+            "row": "T5-Large Hierarchical No-History",
+            "group": "",
+            "value": "43.58",
+            "unit": "percent",
+            "source": {
+              "text": "43.58%",
+              "word_ids": [
+                "2405.00516v1:p8:w152"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  539.1519775390625,
+                  239.95179748535156,
+                  546.1257934570312
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r4:c1",
+            "row": "WebNT5-Base",
+            "group": "",
+            "value": "37.94",
+            "unit": "percent",
+            "source": {
+              "text": "37.94%",
+              "word_ids": [
+                "2405.00516v1:p8:w154"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  547.5209350585938,
+                  239.95179748535156,
+                  554.4947509765625
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r5:c1",
+            "row": "WebNT5-Base No-History",
+            "group": "",
+            "value": "35.99",
+            "unit": "percent",
+            "source": {
+              "text": "35.99%",
+              "word_ids": [
+                "2405.00516v1:p8:w157"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  555.8889770507812,
+                  239.95179748535156,
+                  562.86279296875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r6:c1",
+            "row": "WebNT5-Base Ordered Refs",
+            "group": "",
+            "value": "35.25",
+            "unit": "percent",
+            "source": {
+              "text": "35.25%",
+              "word_ids": [
+                "2405.00516v1:p8:w161"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  564.2579956054688,
+                  239.95179748535156,
+                  571.2318115234375
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r7:c1",
+            "row": "WebNT5-Base Randomized Refs Test",
+            "group": "",
+            "value": "24.19",
+            "unit": "percent",
+            "source": {
+              "text": "24.19%",
+              "word_ids": [
+                "2405.00516v1:p8:w166"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  572.6259765625,
+                  239.95179748535156,
+                  579.5997924804688
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r8:c1",
+            "row": "CC-NeT5 Hierarchical (SL)",
+            "group": "",
+            "value": "36.69",
+            "unit": "percent",
+            "source": {
+              "text": "36.69%",
+              "word_ids": [
+                "2405.00516v1:p8:w170"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  580.9949340820312,
+                  239.95179748535156,
+                  587.96875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r9:c1",
+            "row": "CC-NeT5 Hierarchical (SL+RL)",
+            "group": "",
+            "value": "33.86",
+            "unit": "percent",
+            "source": {
+              "text": "33.86%",
+              "word_ids": [
+                "2405.00516v1:p8:w174"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  589.3639526367188,
+                  239.95179748535156,
+                  596.3377685546875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2405.00516v1:text:0",
+      "question": "According to the caption for the figure on the distribution of ordered reference numbers in recorded actions, why does the paper argue that prior work's focus on learning these distributions amounts to overfitting?",
+      "answer": "The caption states that the distribution of target elements is concentrated among several locations that can be linked to salient elements in the DOM and displayed on the page, and the authors claim that previous works focused on learning these distributions by overfitting. In other words, because the target locations are concentrated and tied to salient page/DOM elements, prior approaches that learned these distributions were effectively fitting to that concentrated, salient-element structure rather than generalizing.",
+      "quote": "We can observe that the distribution of the target elements is concentrated among several locations, which can be linked to the salient elements in the DOM and displayed on the page. One of our claims is that previous works focused on learning these distributions by overfitting.",
+      "id": "2405.00516v1:text:0",
+      "paper_ids": [
+        "2405.00516v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2405.00516v1:text:0",
+        "kind": "figure_context",
+        "title": "Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning",
+        "short_name": "Navigating WebAI",
+        "section": [
+          "3 METHODS",
+          "3.2 Models"
+        ],
+        "source_text": "Figure 6: Distribution of Ordered Reference Numbers in the Recorded Actions. We can observe that the distribution of the target elements is concentrated among several locations, which can be linked to the salient elements in the DOM and displayed on the page. One of our claims is that previous works focused on learning these distributions by overfitting.",
+        "source_ids": [
+          "passage:2405.00516v1:paragraph:#/texts/80:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2405.00516v1:texts/80:text-0"
+        ],
+        "region_ids": [
+          "2405.00516v1-picture-4"
+        ]
+      },
+      "review": {
+        "task_id": "2405.00516v1:text:0",
+        "unambiguous": false,
+        "source_supported": false,
+        "explanation": "The question asks 'why' prior work's focus amounts to overfitting, but the caption only asserts the claim without explaining a causal reason; the draft answer invents an interpretation ('effectively fitting to concentrated salient-element structure rather than generalizing') not stated in the source. Also relies on unseen figure details."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that the distribution of target elements is concentrated among several locations that can be linked to salient elements in the DOM and displayed on the page, and the authors claim that previous works focused on learning these distributions by overfitting. In other words, because the target locations are concentrated and tied to salient page/DOM elements, prior approaches that learned these distributions were effectively fitting to that concentrated, salient-element structure rather than generalizing.",
+        "source_quote": "We can observe that the distribution of the target elements is concentrated among several locations, which can be linked to the salient elements in the DOM and displayed on the page. One of our claims is that previous works focused on learning these distributions by overfitting."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2405.00516v1:text:1",
+      "question": "How does the Navigating WebAI method train its model, and how is its accuracy evaluated?",
+      "answer": "The model's accuracy is measured in an online environment over the Miniwob benchmark. During training, the method alternates between offline (SL) and online (RL) phases, using recorded Miniwob episodes for the first offline phase and successful episodes from online RL phases for subsequent offline ones.",
+      "quote": "The model' s accuracy is measured in an online environment over the Miniwob benchmark. During training, we alternate between offline (SL) and online (RL) phases [1], using recorded Miniwob episodes for the first offline phase and successful episodes from online RL phases for subsequent offline ones [27].",
+      "id": "2405.00516v1:text:1",
+      "paper_ids": [
+        "2405.00516v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2405.00516v1:text:1",
+        "kind": "method",
+        "title": "Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning",
+        "short_name": "Navigating WebAI",
+        "section": [
+          "3 METHODS",
+          "3.2 Models"
+        ],
+        "source_text": "The model' s accuracy is measured in an online environment over the Miniwob benchmark. During training, we alternate between offline (SL) and online (RL) phases [1], using recorded Miniwob episodes for the first offline phase and successful episodes from online RL phases for subsequent offline ones [27].",
+        "source_ids": [
+          "passage:2405.00516v1:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2405.00516v1:texts/103:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2405.00516v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question matches the method passage: training alternates offline SL and online RL phases with recorded/successful Miniwob episodes, and accuracy is measured online over Miniwob. Answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The model's accuracy is measured in an online environment over the Miniwob benchmark. During training, the method alternates between offline (SL) and online (RL) phases, using recorded Miniwob episodes for the first offline phase and successful episodes from online RL phases for subsequent offline ones.",
+        "source_quote": "The model' s accuracy is measured in an online environment over the Miniwob benchmark. During training, we alternate between offline (SL) and online (RL) phases [1], using recorded Miniwob episodes for the first offline phase and successful episodes from online RL phases for subsequent offline ones [27]."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5919.049791991711,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2569,
+        "completion_tokens": 494,
+        "total_tokens": 3063,
+        "cost": 0.000595497,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000595497,
+          "upstream_inference_prompt_cost": 0.000377643,
+          "upstream_inference_completions_cost": 0.000217854
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3349.9700827524066,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2915,
+        "completion_tokens": 267,
+        "total_tokens": 3182,
+        "cost": 0.000546252,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000546252,
+          "upstream_inference_prompt_cost": 0.000428505,
+          "upstream_inference_completions_cost": 0.000117747
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

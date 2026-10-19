@@ -1,0 +1,255 @@
+{
+  "paper_id": "2506.03533v2",
+  "bindings": {
+    "tasks": "0b6dbb1f716db96f33fd56517320f11836c955cde2cb59917baa53e12dad5fb3",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2506.03533v2:numeric",
+      "question": "In Go-Browse's WebArena success-rate results, what Overall (%) success rate is reported for the Closed Models configuration GPT-4O-MINI?",
+      "answer": "19.3 percent",
+      "quote": "19.3",
+      "id": "2506.03533v2:numeric",
+      "paper_ids": [
+        "2506.03533v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2506.03533v2:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "short_name": "Go-Browse",
+        "caption": "Table 3: Success rates on WebArena tasks. Bold indicates the best result in each category.",
+        "header": "Overall (%)",
+        "reference": {
+          "exact_fraction": "193/10",
+          "decimal_approximation": "19.3",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "Closed Models. GPT-4O-MINI"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2506.03533v2-table-2:b0:r0:c1",
+              "row": "Closed Models. GPT-4O-MINI",
+              "group": "",
+              "value": "19.3",
+              "unit": "percent",
+              "source": {
+                "text": "19.3",
+                "word_ids": [
+                  "2506.03533v2:p7:w39"
+                ],
+                "boxes": [
+                  [
+                    248.89739990234375,
+                    126.39704132080078,
+                    262.1990661621094,
+                    133.9980010986328
+                  ]
+                ]
+              },
+              "region_id": "region:2506.03533v2-table-2",
+              "header": "Overall (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2506.03533v2-table-2:b0:r0:c1"
+        ],
+        "region_ids": [
+          "region:2506.03533v2-table-2"
+        ],
+        "source_text": "Table 3: Success rates on WebArena tasks. Bold indicates the best result in each category."
+      },
+      "review": {
+        "task_id": "2506.03533v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (Go-Browse), the experiment (WebArena success rates), the metric (Overall %), and the population (Closed Models GPT-4O-MINI). The requested operation is a lookup, matching the reference. The answer 19.3 percent is supported by the source text and measurement. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "193/10",
+        "decimal_approximation": "19.3",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "Closed Models. GPT-4O-MINI"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2506.03533v2-table-2:b0:r0:c1",
+            "row": "Closed Models. GPT-4O-MINI",
+            "group": "",
+            "value": "19.3",
+            "unit": "percent",
+            "source": {
+              "text": "19.3",
+              "word_ids": [
+                "2506.03533v2:p7:w39"
+              ],
+              "boxes": [
+                [
+                  248.89739990234375,
+                  126.39704132080078,
+                  262.1990661621094,
+                  133.9980010986328
+                ]
+              ]
+            },
+            "region_id": "region:2506.03533v2-table-2",
+            "header": "Overall (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.03533v2:text:0",
+      "question": "How does Go-Browse's two-loop structure organize web agent data collection for a website, and why is the inner loop's task proposal described as grounded in interaction?",
+      "answer": "Go-Browse uses an outer loop that maintains an exploration frontier of discovered but not yet fully explored webpages, and an inner loop that explores each frontier webpage by proposing tasks grounded in interaction, checking their feasibility, and sampling trajectories while discovering new webpages by solving feasible tasks. The grounding in interaction matters because tasks are proposed for a specific webpage through interaction with it, then filtered for feasibility before trajectories are sampled, so exploration both yields training data and expands the frontier.",
+      "quote": "maintains an exploration frontier of discovered but not yet fully explored webpages",
+      "id": "2506.03533v2:text:0",
+      "paper_ids": [
+        "2506.03533v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.03533v2:text:0",
+        "kind": "figure_context",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "short_name": "Go-Browse",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: Overview of the GO-BROWSE algorithm for web agent data collection for a website. GO-BROWSE's outer-loop (left) maintains an exploration frontier of discovered but not yet fully explored webpages. GO-BROWSE's inner loop (right) explores each webpage in the frontier by (1) Proposing tasks for that webpage that are grounded in interaction; (2) Checking the feasibility of those tasks; and (3) Sampling trajectories and discovering new webpages by solving feasible tasks.",
+        "source_ids": [
+          "passage:2506.03533v2:paragraph:#/texts/14:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.03533v2:texts/14:text-0"
+        ],
+        "region_ids": [
+          "2506.03533v2-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2506.03533v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the two-loop structure and the grounding of task proposal, both described in the caption. The answer accurately restates the outer/inner loop roles and the three inner-loop steps. The explanation of 'grounded in interaction' is a reasonable paraphrase of 'grounded in interaction' and 'proposing tasks for that webpage that are grounded in interaction'\u2014it does not invent new conditions. The quote supports the outer-loop description. Complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Go-Browse uses an outer loop that maintains an exploration frontier of discovered but not yet fully explored webpages, and an inner loop that explores each frontier webpage by proposing tasks grounded in interaction, checking their feasibility, and sampling trajectories while discovering new webpages by solving feasible tasks. The grounding in interaction matters because tasks are proposed for a specific webpage through interaction with it, then filtered for feasibility before trajectories are sampled, so exploration both yields training data and expands the frontier.",
+        "source_quote": "maintains an exploration frontier of discovered but not yet fully explored webpages"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.03533v2:text:1",
+      "question": "In Go-Browse's interaction-first exploration algorithm, how are trajectories and labels accumulated across websites and iterations?",
+      "answer": "For each website W in the set of websites, the algorithm runs N iterations; each iteration initializes a state s0 from the website, sets exploration instructions g, samples a trajectory \u03c4 with the agent, labels it with the labeler to get D\u03c4, and adds D\u03c4 to the dataset D. Thus D starts empty and grows by unioning each labeled trajectory across all iterations and websites.",
+      "quote": "D \u2190 D \u222a D\u03c4",
+      "id": "2506.03533v2:text:1",
+      "paper_ids": [
+        "2506.03533v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2506.03533v2:text:1",
+        "kind": "method",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "short_name": "Go-Browse",
+        "section": [
+          "Algorithm 1 Interaction-first Exploration"
+        ],
+        "source_text": "1: A\u2190Agent() 2: L\u2190Labeler() 3: D\u2190 \u2205 4: 5: for website W \u2208W do 6: for 1 . . . N iterations do 7: s0 \u2190 InitialState(W) 8: g \u2190 Exploration instructions. 9: \u03c4 \u2190 SampleTrajectory(A, s0, g) D\u03c4 \u2190 L(\u03c4 ) D \u2190 D \u222a D\u03c4 end for",
+        "source_ids": [
+          "passage:2506.03533v2:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.03533v2:texts/103:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2506.03533v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how trajectories and labels are accumulated across websites and iterations in Algorithm 1. The answer correctly describes the nested loops, initialization of s0, exploration instructions g, trajectory sampling, labeling, and union into D. The quote 'D \u2190 D \u222a D\u03c4' supports the accumulation. No invented details beyond the algorithm text. Complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "For each website W in the set of websites, the algorithm runs N iterations; each iteration initializes a state s0 from the website, sets exploration instructions g, samples a trajectory \u03c4 with the agent, labels it with the labeler to get D\u03c4, and adds D\u03c4 to the dataset D. Thus D starts empty and grows by unioning each labeled trajectory across all iterations and websites.",
+        "source_quote": "D \u2190 D \u222a D\u03c4"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4377.391416113824,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1102,
+        "completion_tokens": 418,
+        "total_tokens": 1520,
+        "cost": 0.000346332,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000346332,
+          "upstream_inference_prompt_cost": 0.000161994,
+          "upstream_inference_completions_cost": 0.000184338
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3512.4596669338644,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1381,
+        "completion_tokens": 356,
+        "total_tokens": 1737,
+        "cost": 0.000360003,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000360003,
+          "upstream_inference_prompt_cost": 0.000203007,
+          "upstream_inference_completions_cost": 0.000156996
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,399 @@
+{
+  "paper_id": "2506.06698v1",
+  "bindings": {
+    "tasks": "488e1598a7801b71395e695908f3edcfa9f74aabc2155212ad2c0fea9b55fbd9",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2506.06698v1:numeric",
+      "question": "In the Contextual Experience Replay paper's comparison of ReAct baseline and CER across three settings, what is the minimum reported value of the change in success rate (\u2206SR, in percent) among the four listed configurations (ReAct (BrowserGym), CERoffline, CERonline, CERhybrid)?",
+      "answer": "0 percent",
+      "quote": "",
+      "id": "2506.06698v1:numeric",
+      "paper_ids": [
+        "2506.06698v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2506.06698v1:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "short_name": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "caption": "Table 3: Token efficiency and performance comparison between ReAct baseline and CER in three different settings. Since output tokens do not change much, we only count input tokens here.",
+        "header": "\u2206SR (%)",
+        "reference": {
+          "exact_fraction": "0",
+          "decimal_approximation": "0",
+          "operation": "min",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [
+            "ReAct (BrowserGym)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2506.06698v1-table-2:b0:r0:c4",
+              "row": "ReAct (BrowserGym)",
+              "group": "",
+              "value": "0",
+              "unit": "percent",
+              "source": {
+                "text": "0%",
+                "word_ids": [
+                  "2506.06698v1:p8:w42"
+                ],
+                "boxes": [
+                  [
+                    442.2199401855469,
+                    136.17367553710938,
+                    456.76177978515625,
+                    147.08277893066406
+                  ]
+                ]
+              },
+              "region_id": "region:2506.06698v1-table-2",
+              "header": "\u2206SR (%)"
+            },
+            {
+              "id": "measurement:2506.06698v1-table-2:b0:r1:c4",
+              "row": "CERoffline",
+              "group": "",
+              "value": "37.8",
+              "unit": "percent",
+              "source": {
+                "text": "37.8%",
+                "word_ids": [
+                  "2506.06698v1:p8:w47"
+                ],
+                "boxes": [
+                  [
+                    435.4043884277344,
+                    153.78768920898438,
+                    463.5826110839844,
+                    164.69679260253906
+                  ]
+                ]
+              },
+              "region_id": "region:2506.06698v1-table-2",
+              "header": "\u2206SR (%)"
+            },
+            {
+              "id": "measurement:2506.06698v1-table-2:b0:r2:c4",
+              "row": "CERonline",
+              "group": "",
+              "value": "36.7",
+              "unit": "percent",
+              "source": {
+                "text": "36.7%",
+                "word_ids": [
+                  "2506.06698v1:p8:w52"
+                ],
+                "boxes": [
+                  [
+                    435.4044189453125,
+                    171.40170288085938,
+                    463.5826416015625,
+                    182.31080627441406
+                  ]
+                ]
+              },
+              "region_id": "region:2506.06698v1-table-2",
+              "header": "\u2206SR (%)"
+            },
+            {
+              "id": "measurement:2506.06698v1-table-2:b0:r3:c4",
+              "row": "CERhybrid",
+              "group": "",
+              "value": "52.5",
+              "unit": "percent",
+              "source": {
+                "text": "52.5%",
+                "word_ids": [
+                  "2506.06698v1:p8:w57"
+                ],
+                "boxes": [
+                  [
+                    434.49200439453125,
+                    188.91612243652344,
+                    464.4920349121094,
+                    199.82521057128906
+                  ]
+                ]
+              },
+              "region_id": "region:2506.06698v1-table-2",
+              "header": "\u2206SR (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2506.06698v1-table-2:b0:r0:c4",
+          "measurement:2506.06698v1-table-2:b0:r1:c4",
+          "measurement:2506.06698v1-table-2:b0:r2:c4",
+          "measurement:2506.06698v1-table-2:b0:r3:c4"
+        ],
+        "region_ids": [
+          "region:2506.06698v1-table-2"
+        ],
+        "source_text": "Table 3: Token efficiency and performance comparison between ReAct baseline and CER in three different settings. Since output tokens do not change much, we only count input tokens here."
+      },
+      "review": {
+        "task_id": "2506.06698v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper, the comparison (ReAct baseline vs CER across three settings), the metric (\u0394SR in percent), and the four configurations. The requested operation is min, and the minimum among the four values (0, 37.8, 36.7, 52.5) is 0 percent, matching the reference. The caption mentions Table 3 while the measurements are from table-2, but the question does not rely on the caption's table number and the values are correctly scoped to the four listed rows. No answers or conditions are invented, and the answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "0",
+        "decimal_approximation": "0",
+        "operation": "min",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [
+          "ReAct (BrowserGym)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2506.06698v1-table-2:b0:r0:c4",
+            "row": "ReAct (BrowserGym)",
+            "group": "",
+            "value": "0",
+            "unit": "percent",
+            "source": {
+              "text": "0%",
+              "word_ids": [
+                "2506.06698v1:p8:w42"
+              ],
+              "boxes": [
+                [
+                  442.2199401855469,
+                  136.17367553710938,
+                  456.76177978515625,
+                  147.08277893066406
+                ]
+              ]
+            },
+            "region_id": "region:2506.06698v1-table-2",
+            "header": "\u2206SR (%)"
+          },
+          {
+            "id": "measurement:2506.06698v1-table-2:b0:r1:c4",
+            "row": "CERoffline",
+            "group": "",
+            "value": "37.8",
+            "unit": "percent",
+            "source": {
+              "text": "37.8%",
+              "word_ids": [
+                "2506.06698v1:p8:w47"
+              ],
+              "boxes": [
+                [
+                  435.4043884277344,
+                  153.78768920898438,
+                  463.5826110839844,
+                  164.69679260253906
+                ]
+              ]
+            },
+            "region_id": "region:2506.06698v1-table-2",
+            "header": "\u2206SR (%)"
+          },
+          {
+            "id": "measurement:2506.06698v1-table-2:b0:r2:c4",
+            "row": "CERonline",
+            "group": "",
+            "value": "36.7",
+            "unit": "percent",
+            "source": {
+              "text": "36.7%",
+              "word_ids": [
+                "2506.06698v1:p8:w52"
+              ],
+              "boxes": [
+                [
+                  435.4044189453125,
+                  171.40170288085938,
+                  463.5826416015625,
+                  182.31080627441406
+                ]
+              ]
+            },
+            "region_id": "region:2506.06698v1-table-2",
+            "header": "\u2206SR (%)"
+          },
+          {
+            "id": "measurement:2506.06698v1-table-2:b0:r3:c4",
+            "row": "CERhybrid",
+            "group": "",
+            "value": "52.5",
+            "unit": "percent",
+            "source": {
+              "text": "52.5%",
+              "word_ids": [
+                "2506.06698v1:p8:w57"
+              ],
+              "boxes": [
+                [
+                  434.49200439453125,
+                  188.91612243652344,
+                  464.4920349121094,
+                  199.82521057128906
+                ]
+              ]
+            },
+            "region_id": "region:2506.06698v1-table-2",
+            "header": "\u2206SR (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.06698v1:text:0",
+      "question": "How does the Contextual Experience Replay overview figure distinguish the online, offline, and hybrid settings in terms of which stages are used and how they loop?",
+      "answer": "The figure distinguishes the settings by their stage flow: in the online setting it starts from stage C and loops between stage C and B for each task, solving task i, learning experiences from it, and solving task i+1 with previous experiences; in the offline setting stage A is needed to get offline trajectories, then it goes from stage B to C and finally stays in stage C, learning experiences from offline trajectories and solving all tasks; in the hybrid setting it begins from stage A and loops between B and C, conducting both offline and online learning.",
+      "quote": "In the hybrid setting, it will begin from stage A and loop between B and C, conducting both offline and online learning.",
+      "id": "2506.06698v1:text:0",
+      "paper_ids": [
+        "2506.06698v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.06698v1:text:0",
+        "kind": "figure_context",
+        "title": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "short_name": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Overview of Contextual Experience Replay including offline and online settings. (1) In the online setting, it will start from stage C and loop between stage C and B for each task, i.e. solve task i, learn experiences from it and solve task i + 1 with previous experiences, and so on. (2) In the offline setting, stage A is needed to get offline trajectories, then it goes from stage B to C and finally stays in stage C, i.e., learns experiences from offline trajectories and solves all tasks. (3) In the hybrid setting, it will begin from stage A and loop between B and C, conducting both offline and online learning.",
+        "source_ids": [
+          "passage:2506.06698v1:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.06698v1:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2506.06698v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2506.06698v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the overview figure distinguishes the three settings in terms of stage usage and looping. The answer is fully supported by the provided caption text, which describes the online, offline, and hybrid stage flows. The quote is a verbatim excerpt from the caption. No unseen-image details are invented; the answer relies only on the caption text. The question identifies the figure and the three settings clearly."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The figure distinguishes the settings by their stage flow: in the online setting it starts from stage C and loops between stage C and B for each task, solving task i, learning experiences from it, and solving task i+1 with previous experiences; in the offline setting stage A is needed to get offline trajectories, then it goes from stage B to C and finally stays in stage C, learning experiences from offline trajectories and solving all tasks; in the hybrid setting it begins from stage A and loops between B and C, conducting both offline and online learning.",
+        "source_quote": "In the hybrid setting, it will begin from stage A and loop between B and C, conducting both offline and online learning."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.06698v1:text:1",
+      "question": "Why does combining CER with a trajectory sampling and reranking method improve performance over CER with ReAct, and what relative success rate increase was observed?",
+      "answer": "CER with the sampling method improves CER w/ ReAct by a relative success rate increase of 39.5%. The paper attributes this to two reasons: such performant methods generally have better precision from start to end, so the experiences distilled from them are of higher quality, and high-quality experiences make performant methods more robust through the learned experiences and provide environment-specific knowledge to help better decision-making.",
+      "quote": "CER with sampling method improves CER w/ ReAct performance by a relative success rate increase of 39.5%.",
+      "id": "2506.06698v1:text:1",
+      "paper_ids": [
+        "2506.06698v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2506.06698v1:text:1",
+        "kind": "method",
+        "title": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "short_name": "Contextual Experience Replay for Self-Improvement of Language Agents",
+        "section": [
+          "5 Analysis",
+          "5.5 Synergy with performant methods"
+        ],
+        "source_text": "We also analyze the compatibility of CER with other performant methods. Tree search (Koh et al., 2024b) is a computing-intensive method with more explorations and backtracking to search for better action to take. However, due to the high costs and the long time it takes, we chose another comparable method of it: trajectory sampling and reranking. We sampled 3 times for each task with max steps of 20 and prompted a language model with the trajectories to give a score and select the trajectory with the highest score as the final one. The procedure of applying CER to such method is similar to what we do with baseline agent. We conduct experiments in an online setting on the Forums split of WEBARENA. The results are in Table 6. CER with sampling method improves CER w/ ReAct performance by a relative success rate increase of 39.5%. This is because, firstly, such performant methods generally have better precision from start to end, so the experiences distilled from them are of higher quality. Additionally, high-quality experiences make performant methods more robust through the learned experiences and provide environment-specific knowledge to help better decision-making.",
+        "source_ids": [
+          "passage:2506.06698v1:paragraph:#/texts/144:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.06698v1:texts/144:text-0"
+        ],
+        "region_ids": [
+          "2506.06698v1-table-5"
+        ]
+      },
+      "review": {
+        "task_id": "2506.06698v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why combining CER with trajectory sampling and reranking improves performance over CER with ReAct and what relative success rate increase was observed. The answer correctly reports 39.5% and the two attributed reasons, all directly supported by the source text. The quote is verbatim. The question identifies the method, the comparison, and the metric clearly. No answers or conditions are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "CER with the sampling method improves CER w/ ReAct by a relative success rate increase of 39.5%. The paper attributes this to two reasons: such performant methods generally have better precision from start to end, so the experiences distilled from them are of higher quality, and high-quality experiences make performant methods more robust through the learned experiences and provide environment-specific knowledge to help better decision-making.",
+        "source_quote": "CER with sampling method improves CER w/ ReAct performance by a relative success rate increase of 39.5%."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5477.9290412552655,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1823,
+        "completion_tokens": 485,
+        "total_tokens": 2308,
+        "cost": 0.000481866,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000481866,
+          "upstream_inference_prompt_cost": 0.000267981,
+          "upstream_inference_completions_cost": 0.000213885
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3494.2966252565384,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2164,
+        "completion_tokens": 399,
+        "total_tokens": 2563,
+        "cost": 0.000494067,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000494067,
+          "upstream_inference_prompt_cost": 0.000318108,
+          "upstream_inference_completions_cost": 0.000175959
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

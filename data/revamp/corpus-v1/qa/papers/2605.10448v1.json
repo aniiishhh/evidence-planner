@@ -1,0 +1,150 @@
+{
+  "paper_id": "2605.10448v1",
+  "bindings": {
+    "tasks": "d75ac6bfe98846f67b8c16063b7725792a4450c4fcd68be7b6803fb025c12922",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2605.10448v1:text:0",
+      "question": "How does the reporting layer described in the overview figure address the outcome-evidence gap without altering the benchmark run, and what does it report based on the original saved artifacts?",
+      "answer": "The layer leaves the benchmark run unchanged, then states the claim and needed evidence, rechecks the benchmark's saved artifacts, and reports what the original artifacts support: evidence labels, benchmark conflicts, and evidence-supported bounds. This addresses the gap where a benchmark can report success from surface artifacts even when those artifacts do not verify the intended state change.",
+      "quote": "Our layer leaves the benchmark run unchanged, then states the claim and needed evidence, rechecks the benchmark's saved artifacts, and reports what the original artifacts support: evidence labels, benchmark conflicts, and evidence-supported bounds.",
+      "id": "2605.10448v1:text:0",
+      "paper_ids": [
+        "2605.10448v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.10448v1:text:0",
+        "kind": "figure_context",
+        "title": "Can Agent Benchmarks Support Their Scores? Evidence-Supported Bounds for Interactive-Agent Evaluation",
+        "short_name": "Can Agent Benchmarks Support Their Scores? Evidence-Supported Bounds f",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Overview of the outcome-evidence gap and our reporting layer. A benchmark can report success from surface artifacts even when those artifacts do not verify the intended state change. Our layer leaves the benchmark run unchanged, then states the claim and needed evidence, rechecks the benchmark's saved artifacts, and reports what the original artifacts support: evidence labels, benchmark conflicts, and evidence-supported bounds.",
+        "source_ids": [
+          "passage:2605.10448v1:paragraph:#/texts/31:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.10448v1:texts/31:text-0"
+        ],
+        "region_ids": [
+          "2605.10448v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2605.10448v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly references the overview figure and reporting layer, asks for the mechanism and reported outputs, and the answer is fully supported by the caption text. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The layer leaves the benchmark run unchanged, then states the claim and needed evidence, rechecks the benchmark's saved artifacts, and reports what the original artifacts support: evidence labels, benchmark conflicts, and evidence-supported bounds. This addresses the gap where a benchmark can report success from surface artifacts even when those artifacts do not verify the intended state change.",
+        "source_quote": "Our layer leaves the benchmark run unchanged, then states the claim and needed evidence, rechecks the benchmark's saved artifacts, and reports what the original artifacts support: evidence labels, benchmark conflicts, and evidence-supported bounds."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.10448v1:text:1",
+      "question": "How does the method's evidence view relate to the released evaluator's native pass/fail label, and what does the layer deliberately leave unchanged?",
+      "answer": "The method keeps the released evaluator's pass/fail label as the native view, then adds an evidence view asking whether stored artifacts decide the same outcome claim. The layer is post-run but fixed before evidence scoring and does not change the task, agent, environment, native evaluator, or native score.",
+      "quote": "It keeps the released evaluator's pass/fail label as the native view, then adds an evidence view asking whether stored artifacts decide the same outcome claim.",
+      "id": "2605.10448v1:text:1",
+      "paper_ids": [
+        "2605.10448v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2605.10448v1:text:1",
+        "kind": "method",
+        "title": "Can Agent Benchmarks Support Their Scores? Evidence-Supported Bounds for Interactive-Agent Evaluation",
+        "short_name": "Can Agent Benchmarks Support Their Scores? Evidence-Supported Bounds f",
+        "section": [
+          "3 Method"
+        ],
+        "source_text": "The method turns completed runs into an evidence-supported report. It keeps the released evaluator's pass/fail label as the native view, then adds an evidence view asking whether stored artifacts decide the same outcome claim. The layer is post-run but fixed before evidence scoring: it does not change the task, agent, environment, native evaluator, or native score.",
+        "source_ids": [
+          "passage:2605.10448v1:paragraph:#/texts/49:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.10448v1:texts/49:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2605.10448v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies the method's evidence view and native label relationship, and asks what is left unchanged. Answer matches the method passage exactly, including the post-run/fixed-before-scoring condition and the list of unchanged components."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The method keeps the released evaluator's pass/fail label as the native view, then adds an evidence view asking whether stored artifacts decide the same outcome claim. The layer is post-run but fixed before evidence scoring and does not change the task, agent, environment, native evaluator, or native score.",
+        "source_quote": "It keeps the released evaluator's pass/fail label as the native view, then adds an evidence view asking whether stored artifacts decide the same outcome claim."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3198.940542060882,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 675,
+        "completion_tokens": 350,
+        "total_tokens": 1025,
+        "cost": 0.000253575,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000253575,
+          "upstream_inference_prompt_cost": 9.9225e-05,
+          "upstream_inference_completions_cost": 0.00015435
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1827.3157910443842,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 886,
+        "completion_tokens": 160,
+        "total_tokens": 1046,
+        "cost": 0.000200802,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000200802,
+          "upstream_inference_prompt_cost": 0.000130242,
+          "upstream_inference_completions_cost": 7.056e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,254 @@
+{
+  "paper_id": "2603.20340v3",
+  "bindings": {
+    "tasks": "6fcde3328ac07bd719e643a1021a1bd9034d8bbb05abc7d2110adfbf5157fefa",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.20340v3:numeric",
+      "question": "In ContractSkill's main results on MiniWoB main_20 (10 instances per task), what success rate (Succ. (%)) does the No-Skill configuration achieve for Qwen-MiniWoB?",
+      "answer": "56.5%",
+      "quote": "56.5",
+      "id": "2603.20340v3:numeric",
+      "paper_ids": [
+        "2603.20340v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2603.20340v3:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "ContractSkill: Repairable Contract-Based Skills for Multimodal Web Agents",
+        "short_name": "ContractSkill",
+        "caption": "Table 4: Main results on MiniWoB main_20 with 10 instances per task.",
+        "header": "Succ. (%)",
+        "reference": {
+          "exact_fraction": "113/2",
+          "decimal_approximation": "56.5",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "No-Skill"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2603.20340v3-table-4:b1:r0:c1",
+              "row": "No-Skill",
+              "group": "Qwen-MiniWoB",
+              "value": "56.5",
+              "unit": "percent",
+              "source": {
+                "text": "56.5",
+                "word_ids": [
+                  "2603.20340v3:p6:w561"
+                ],
+                "boxes": [
+                  [
+                    420.65771484375,
+                    398.2818603515625,
+                    433.5293884277344,
+                    406.251953125
+                  ]
+                ]
+              },
+              "region_id": "region:2603.20340v3-table-4",
+              "header": "Succ. (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2603.20340v3-table-4:b1:r0:c1"
+        ],
+        "region_ids": [
+          "region:2603.20340v3-table-4"
+        ],
+        "source_text": "Table 4: Main results on MiniWoB main_20 with 10 instances per task."
+      },
+      "review": {
+        "task_id": "2603.20340v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (main results on MiniWoB main_20, 10 instances per task), metric (Succ. %), row (No-Skill), and group (Qwen-MiniWoB); lookup operation matches; answer 56.5% is supported by the cited cell."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "113/2",
+        "decimal_approximation": "56.5",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "No-Skill"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2603.20340v3-table-4:b1:r0:c1",
+            "row": "No-Skill",
+            "group": "Qwen-MiniWoB",
+            "value": "56.5",
+            "unit": "percent",
+            "source": {
+              "text": "56.5",
+              "word_ids": [
+                "2603.20340v3:p6:w561"
+              ],
+              "boxes": [
+                [
+                  420.65771484375,
+                  398.2818603515625,
+                  433.5293884277344,
+                  406.251953125
+                ]
+              ]
+            },
+            "region_id": "region:2603.20340v3-table-4",
+            "header": "Succ. (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.20340v3:text:0",
+      "question": "According to the analysis of Figure 4's residual failure structure in VisualWebArena, how does ContractSkill's failure profile differ from No-Skill's, and what does manual inspection suggest about the nature of the remaining failures?",
+      "answer": "Relative to No-Skill, ContractSkill concentrates fewer failures in broad late-stage profiles (especially step-6+ outcomes and loop-timeout-heavy mixes) and instead exposes more failures as localized selector or assertion errors. Manual inspection suggests that self-generated skills become more checkable and locally diagnosable, so residual failures surface as specific, localized errors rather than diffuse late-stage breakdowns.",
+      "quote": "ContractSkill leaves fewer failures concentrated in broad late-stage profiles, especially step-6+ outcomes and loop-timeoutheavy mixes, and exposes more failures as localized selector or assertion errors.",
+      "id": "2603.20340v3:text:0",
+      "paper_ids": [
+        "2603.20340v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2603.20340v3:text:0",
+        "kind": "figure_context",
+        "title": "ContractSkill: Repairable Contract-Based Skills for Multimodal Web Agents",
+        "short_name": "ContractSkill",
+        "section": [
+          "7 Analysis and Ablation",
+          "7.2 Template-Level MiniWoB Patterns"
+        ],
+        "source_text": "Figure 4 summarizes the residual failure structure across both source models in VisualWebArena. Panel (a) shows verifier error codes and Panel (b) shows the first failing step bucket. Relative to No-Skill, ContractSkill leaves fewer failures concentrated in broad late-stage profiles, especially step-6+ outcomes and loop-timeoutheavy mixes, and exposes more failures as localized selector or assertion errors. Manual inspection suggests that self-generated",
+        "source_ids": [
+          "passage:2603.20340v3:paragraph:#/texts/270:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.20340v3:texts/270:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.20340v3:text:0",
+        "unambiguous": true,
+        "source_supported": false,
+        "explanation": "The first part (fewer late-stage failures, more localized selector/assertion errors) is supported, but the answer's claim about what manual inspection suggests ('skills become more checkable and locally diagnosable...') is invented\u2014the source text is truncated at 'self-generated' and does not state this conclusion."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "Relative to No-Skill, ContractSkill concentrates fewer failures in broad late-stage profiles (especially step-6+ outcomes and loop-timeout-heavy mixes) and instead exposes more failures as localized selector or assertion errors. Manual inspection suggests that self-generated skills become more checkable and locally diagnosable, so residual failures surface as specific, localized errors rather than diffuse late-stage breakdowns.",
+        "source_quote": "ContractSkill leaves fewer failures concentrated in broad late-stage profiles, especially step-6+ outcomes and loop-timeoutheavy mixes, and exposes more failures as localized selector or assertion errors."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.20340v3:text:1",
+      "question": "Why does ContractSkill argue that the key bottleneck in web skills is object-centered rather than pipeline-centered, and what problem does this create once execution fails?",
+      "answer": "The authors argue the bottleneck is not only skill generation quality but that web skills remain implicit and thus cannot be checked or locally repaired: draft skills are loose textual objects that omit explicit preconditions, blur step boundaries, leave success evidence underspecified, and provide no principled recovery policy when the page state diverges. Consequently, once execution fails, the agent typically rewrites the whole skill or abandons it altogether rather than repairing it locally.",
+      "quote": "The key bottleneck is not only skill generation quality, but the fact that web skills remain implicit and therefore cannot be checked or locally repaired.",
+      "id": "2603.20340v3:text:1",
+      "paper_ids": [
+        "2603.20340v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.20340v3:text:1",
+        "kind": "method",
+        "title": "ContractSkill: Repairable Contract-Based Skills for Multimodal Web Agents",
+        "short_name": "ContractSkill",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Our diagnosis is object-centered rather than pipeline-centered. The key bottleneck is not only skill generation quality, but the fact that web skills remain implicit and therefore cannot be checked or locally repaired. Most draft skills are loose textual objects: they omit explicit preconditions, blur step boundaries, leave success evidence underspecified, and provide no principled recovery policy when the page state diverges. Once execution fails, the agent typically rewrites the whole skill or abandons it altogether.",
+        "source_ids": [
+          "passage:2603.20340v3:paragraph:#/texts/10:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.20340v3:texts/10:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.20340v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Accurately reflects the passage: bottleneck is implicit, uncheckable, unrepairable skills; draft skills omit preconditions, blur boundaries, underspecify success evidence, lack recovery policy; on failure agents rewrite or abandon the whole skill. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors argue the bottleneck is not only skill generation quality but that web skills remain implicit and thus cannot be checked or locally repaired: draft skills are loose textual objects that omit explicit preconditions, blur step boundaries, leave success evidence underspecified, and provide no principled recovery policy when the page state diverges. Consequently, once execution fails, the agent typically rewrites the whole skill or abandons it altogether rather than repairing it locally.",
+        "source_quote": "The key bottleneck is not only skill generation quality, but the fact that web skills remain implicit and therefore cannot be checked or locally repaired."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5972.267166245729,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1048,
+        "completion_tokens": 475,
+        "total_tokens": 1523,
+        "cost": 0.000363531,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000363531,
+          "upstream_inference_prompt_cost": 0.000154056,
+          "upstream_inference_completions_cost": 0.000209475
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3002.5405418127775,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1375,
+        "completion_tokens": 297,
+        "total_tokens": 1672,
+        "cost": 0.000333102,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000333102,
+          "upstream_inference_prompt_cost": 0.000202125,
+          "upstream_inference_completions_cost": 0.000130977
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -80,3 +80,36 @@ def test_region_count_cannot_be_satisfied_by_a_different_source(tmp_path):
         publication.assemble({'status': 'staged', 'new_regions': 1,
             'outputs': [{'region_id': 'wrong-region'}],
             'packs': [{'path': str(pack), 'sha256': publication.sha(pack)}]})
+
+
+def test_wording_pass_cannot_promote_an_unsupported_reference():
+    from evidence_planner.revamp.corpus_qa_revision import repairable
+    item = {'reference_valid': False, 'review': {'unambiguous': True, 'source_supported': False}}
+    assert repairable(item) is False
+    item['review']['source_supported'] = True
+    assert repairable(item) is True
+    item['reference_valid'] = True
+    assert repairable(item) is False
+
+
+def test_revision_preserves_numeric_oracle_and_rejects_table_number_questions():
+    from evidence_planner.revamp.corpus_qa_revision import checked_revision
+    original = {'id': 'p:numeric', 'reference_valid': False, 'task': {
+        'kind': 'numerical', 'title': 'Research Paper', 'reference': qa.numerical_reference('max', facts())}}
+    draft = qa.Draft(task_id='p:numeric', question='In Research Paper, which reported row has the maximum success percentage?',
+                     answer='B and C, 0.2 percent.', quote='')
+    review = {'unambiguous': True, 'source_supported': True}
+    fixed = checked_revision(original, draft, review)
+    assert fixed['reference_valid'] and fixed['reference'] == original['task']['reference']
+    assert fixed['original_id'] == 'p:numeric'
+    assert original['reference_valid'] is False
+    draft.question = 'In Research Paper Table 1, what is the maximum success percentage?'
+    assert checked_revision(original, draft, review)['reference_valid'] is False
+
+
+def test_published_numerical_answer_uses_the_independent_reference_not_draft():
+    from evidence_planner.revamp.corpus_qa_revision import reference_answer
+    question = {'answer': 'A model guessed 900.', 'reference': qa.numerical_reference('sum', facts())}
+    answer = reference_answer(question)
+    assert '900' not in answer
+    assert '0.5 percent' in answer and 'exact rational value 1/2' in answer

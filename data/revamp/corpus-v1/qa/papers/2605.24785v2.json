@@ -1,0 +1,391 @@
+{
+  "paper_id": "2605.24785v2",
+  "bindings": {
+    "tasks": "de48e7a21aeb5c19c4b053394b26d9a8fc13b507f4648d9d894b173ec3adfab3",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2605.24785v2:numeric",
+      "question": "In PANDO's stream-wise token economics on VWA, how many task-range rows are reported in the #Tasks column?",
+      "answer": "4",
+      "quote": "",
+      "id": "2605.24785v2:numeric",
+      "paper_ids": [
+        "2605.24785v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2605.24785v2:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "short_name": "PANDO",
+        "caption": "Table 4: Stream-wise token economics for PANDO on VWA. Later tasks are cheaper because more subgoals match stable routines and more prompt tokens are served from cache.",
+        "header": "#Tasks",
+        "reference": {
+          "exact_fraction": "4",
+          "decimal_approximation": "4",
+          "operation": "count",
+          "unit": null,
+          "count": 4,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2605.24785v2-table-3:b0:r0:c1",
+              "row": "1\u2013100",
+              "group": "",
+              "value": "100",
+              "unit": "count",
+              "source": {
+                "text": "100",
+                "word_ids": [
+                  "2605.24785v2:p9:w14"
+                ],
+                "boxes": [
+                  [
+                    234.74095153808594,
+                    89.1771469116211,
+                    245.20162963867188,
+                    96.15094757080078
+                  ]
+                ]
+              },
+              "region_id": "region:2605.24785v2-table-3",
+              "header": "#Tasks"
+            },
+            {
+              "id": "measurement:2605.24785v2-table-3:b0:r1:c1",
+              "row": "101\u2013300",
+              "group": "",
+              "value": "200",
+              "unit": "count",
+              "source": {
+                "text": "200",
+                "word_ids": [
+                  "2605.24785v2:p9:w21"
+                ],
+                "boxes": [
+                  [
+                    234.74093627929688,
+                    97.1471176147461,
+                    245.2016143798828,
+                    104.12091827392578
+                  ]
+                ]
+              },
+              "region_id": "region:2605.24785v2-table-3",
+              "header": "#Tasks"
+            },
+            {
+              "id": "measurement:2605.24785v2-table-3:b0:r2:c1",
+              "row": "301\u2013600",
+              "group": "",
+              "value": "300",
+              "unit": "count",
+              "source": {
+                "text": "300",
+                "word_ids": [
+                  "2605.24785v2:p9:w28"
+                ],
+                "boxes": [
+                  [
+                    234.74093627929688,
+                    105.1170883178711,
+                    245.2016143798828,
+                    112.09088897705078
+                  ]
+                ]
+              },
+              "region_id": "region:2605.24785v2-table-3",
+              "header": "#Tasks"
+            },
+            {
+              "id": "measurement:2605.24785v2-table-3:b0:r3:c1",
+              "row": "601\u2013910",
+              "group": "",
+              "value": "310",
+              "unit": "count",
+              "source": {
+                "text": "310",
+                "word_ids": [
+                  "2605.24785v2:p9:w35"
+                ],
+                "boxes": [
+                  [
+                    234.74093627929688,
+                    113.0870590209961,
+                    245.2016143798828,
+                    120.06085968017578
+                  ]
+                ]
+              },
+              "region_id": "region:2605.24785v2-table-3",
+              "header": "#Tasks"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2605.24785v2-table-3:b0:r0:c1",
+          "measurement:2605.24785v2-table-3:b0:r1:c1",
+          "measurement:2605.24785v2-table-3:b0:r2:c1",
+          "measurement:2605.24785v2-table-3:b0:r3:c1"
+        ],
+        "region_ids": [
+          "region:2605.24785v2-table-3"
+        ],
+        "source_text": "Table 4: Stream-wise token economics for PANDO on VWA. Later tasks are cheaper because more subgoals match stable routines and more prompt tokens are served from cache."
+      },
+      "review": {
+        "task_id": "2605.24785v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the number of task-range rows in the #Tasks column of the stream-wise token economics table for PANDO on VWA. The source table has four rows (1\u2013100, 101\u2013300, 301\u2013600, 601\u2013910), so the count of 4 is supported. The paper, experiment (VWA), and metric (row count) are identified. However, the caption text provided is for 'Table 4' while the source_ids reference 'table-3'; this mismatch is a minor labeling inconsistency but the operation and answer are still supported by the four rows. No answer or condition is invented. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "4",
+        "decimal_approximation": "4",
+        "operation": "count",
+        "unit": null,
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2605.24785v2-table-3:b0:r0:c1",
+            "row": "1\u2013100",
+            "group": "",
+            "value": "100",
+            "unit": "count",
+            "source": {
+              "text": "100",
+              "word_ids": [
+                "2605.24785v2:p9:w14"
+              ],
+              "boxes": [
+                [
+                  234.74095153808594,
+                  89.1771469116211,
+                  245.20162963867188,
+                  96.15094757080078
+                ]
+              ]
+            },
+            "region_id": "region:2605.24785v2-table-3",
+            "header": "#Tasks"
+          },
+          {
+            "id": "measurement:2605.24785v2-table-3:b0:r1:c1",
+            "row": "101\u2013300",
+            "group": "",
+            "value": "200",
+            "unit": "count",
+            "source": {
+              "text": "200",
+              "word_ids": [
+                "2605.24785v2:p9:w21"
+              ],
+              "boxes": [
+                [
+                  234.74093627929688,
+                  97.1471176147461,
+                  245.2016143798828,
+                  104.12091827392578
+                ]
+              ]
+            },
+            "region_id": "region:2605.24785v2-table-3",
+            "header": "#Tasks"
+          },
+          {
+            "id": "measurement:2605.24785v2-table-3:b0:r2:c1",
+            "row": "301\u2013600",
+            "group": "",
+            "value": "300",
+            "unit": "count",
+            "source": {
+              "text": "300",
+              "word_ids": [
+                "2605.24785v2:p9:w28"
+              ],
+              "boxes": [
+                [
+                  234.74093627929688,
+                  105.1170883178711,
+                  245.2016143798828,
+                  112.09088897705078
+                ]
+              ]
+            },
+            "region_id": "region:2605.24785v2-table-3",
+            "header": "#Tasks"
+          },
+          {
+            "id": "measurement:2605.24785v2-table-3:b0:r3:c1",
+            "row": "601\u2013910",
+            "group": "",
+            "value": "310",
+            "unit": "count",
+            "source": {
+              "text": "310",
+              "word_ids": [
+                "2605.24785v2:p9:w35"
+              ],
+              "boxes": [
+                [
+                  234.74093627929688,
+                  113.0870590209961,
+                  245.2016143798828,
+                  120.06085968017578
+                ]
+              ]
+            },
+            "region_id": "region:2605.24785v2-table-3",
+            "header": "#Tasks"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.24785v2:text:0",
+      "question": "Why does PANDO achieve the lowest total token load across the baseline set in the per-task token decomposition, and how is the WALT offline bar handled in that comparison?",
+      "answer": "PANDO's per-task token spend is decomposed into Planner, Reflector, and Actor components (with WALT additionally having offline tool-discovery tokens), and across the full baseline set PANDO has the lowest total token load at 115K per task. The WALT offline bar is reported at the 910-task-amortized rate, and the headline WALT figure in its paper corresponds to omitting that bar entirely, so the comparison accounts for this amortization choice.",
+      "quote": "The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely.",
+      "id": "2605.24785v2:text:0",
+      "paper_ids": [
+        "2605.24785v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.24785v2:text:0",
+        "kind": "figure_context",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "short_name": "PANDO",
+        "section": [
+          "I Full Cost and Token Accounting",
+          "I.4 Token-Level Composition per Method"
+        ],
+        "source_text": "Figure 10 decomposes per-task token spend into Planner, Reflector, Actor, and (for WALT) offline tool-discovery tokens. The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely. Across the full baseline set, PANDO has the lowest total token load (115K per task).",
+        "source_ids": [
+          "passage:2605.24785v2:paragraph:#/texts/504:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24785v2:texts/504:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2605.24785v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why PANDO has the lowest total token load and how the WALT offline bar is handled. The source states PANDO has the lowest total token load (115K per task), that the offline bar is reported at the 910-task-amortized rate, and that the headline WALT figure corresponds to omitting that bar. The answer restates these points accurately. The decomposition into Planner, Reflector, Actor, and offline tool-discovery tokens is also in the source. The question is about a figure (Figure 10) but does not request unseen-image details; it relies on the textual description. Supported and complete. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "PANDO's per-task token spend is decomposed into Planner, Reflector, and Actor components (with WALT additionally having offline tool-discovery tokens), and across the full baseline set PANDO has the lowest total token load at 115K per task. The WALT offline bar is reported at the 910-task-amortized rate, and the headline WALT figure in its paper corresponds to omitting that bar entirely, so the comparison accounts for this amortization choice.",
+        "source_quote": "The offline bar is reported at the 910-task-amortized rate; the headline WALT figure reported in its paper corresponds to omitting that bar entirely."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.24785v2:text:1",
+      "question": "How do rules and routines differ in PANDO, and what role does the Reflector play in routines?",
+      "answer": "A rule is a pair of a predicate over the recent trajectory window and redirection text inserted into the Actor prompt, whereas a routine is a program-as-action skill mapping parameters to a sequence of actions with pre-/post-conditions checked by the Reflector. In VWA, common routines include price filtering, category search, attribute sorting, and selecting the first visible result after a sort.",
+      "quote": "A routine f \u2208 Ft is a program-as-action skill f : \u0398f \u2192 (a1, . . . , akf ) with pre-/post-conditions checked by the Reflector.",
+      "id": "2605.24785v2:text:1",
+      "paper_ids": [
+        "2605.24785v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2605.24785v2:text:1",
+        "kind": "method",
+        "title": "PANDO: Efficient Multimodal AI Agents via Online Skill Distillation",
+        "short_name": "PANDO",
+        "section": [
+          "A Additional PANDOMethod Details"
+        ],
+        "source_text": "Rules and routines. A rule r \u2208 Rt is a pair (\u03d5r, \u03b4r) where \u03d5r is a predicate over the recent trajectory window and \u03b4r is the redirection text inserted into the Actor prompt. A routine f \u2208 Ft is a program-as-action skill f : \u0398f \u2192 (a1, . . . , akf ) with pre-/post-conditions checked by the Reflector. In VWA, common routines include price filtering, category search, attribute sorting, and selecting the first visible result after a sort.",
+        "source_ids": [
+          "passage:2605.24785v2:paragraph:#/texts/196:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24785v2:texts/196:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2605.24785v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how rules and routines differ and the Reflector's role. The source defines a rule as a pair (predicate over recent trajectory window, redirection text inserted into Actor prompt) and a routine as a program-as-action skill with pre-/post-conditions checked by the Reflector. The answer matches this and includes the VWA examples. The Reflector's role (checking pre-/post-conditions) is directly supported. Complete and supported. Approve."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "A rule is a pair of a predicate over the recent trajectory window and redirection text inserted into the Actor prompt, whereas a routine is a program-as-action skill mapping parameters to a sequence of actions with pre-/post-conditions checked by the Reflector. In VWA, common routines include price filtering, category search, attribute sorting, and selecting the first visible result after a sort.",
+        "source_quote": "A routine f \u2208 Ft is a program-as-action skill f : \u0398f \u2192 (a1, . . . , akf ) with pre-/post-conditions checked by the Reflector."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4941.163667012006,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1592,
+        "completion_tokens": 449,
+        "total_tokens": 2041,
+        "cost": 0.000432033,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000432033,
+          "upstream_inference_prompt_cost": 0.000234024,
+          "upstream_inference_completions_cost": 0.000198009
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4623.895874712616,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1903,
+        "completion_tokens": 479,
+        "total_tokens": 2382,
+        "cost": 0.00049098,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00049098,
+          "upstream_inference_prompt_cost": 0.000279741,
+          "upstream_inference_completions_cost": 0.000211239
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,439 @@
+{
+  "paper_id": "2609.12404v1",
+  "bindings": {
+    "tasks": "17e4fdf61630ada18c00b83f2a6ec1a662558c54cbf1b6fb26df68e1a17d97d2",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.12404v1:numeric",
+      "question": "In VRL-Bench, for the WebShop (N = 100) GPT-5.4 nano configuration, what is the unweighted mean SR@6 (in percent) across the five reported rows (No memory, REFLEXION, DC-CU*, ACE*, and VEX2)?",
+      "answer": "49 percent",
+      "quote": "",
+      "id": "2609.12404v1:numeric",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.12404v1:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets",
+        "short_name": "VRL-Bench",
+        "caption": "(a) SR@6 (%), higher is better",
+        "header": "WebShop (N = 100) GPT-5.4 nano",
+        "reference": {
+          "exact_fraction": "49",
+          "decimal_approximation": "49",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2609.12404v1-table-5:b0:r0:c5",
+              "row": "No memory",
+              "group": "",
+              "value": "39.0",
+              "unit": "percent",
+              "source": {
+                "text": "39.0",
+                "word_ids": [
+                  "2609.12404v1:p21:w36"
+                ],
+                "boxes": [
+                  [
+                    420.909423828125,
+                    138.73703002929688,
+                    436.60064697265625,
+                    147.70343017578125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.12404v1-table-5",
+              "header": "WebShop (N = 100) GPT-5.4 nano"
+            },
+            {
+              "id": "measurement:2609.12404v1-table-5:b0:r1:c5",
+              "row": "REFLEXION",
+              "group": "",
+              "value": "55.0",
+              "unit": "percent",
+              "source": {
+                "text": "55.0",
+                "word_ids": [
+                  "2609.12404v1:p21:w43"
+                ],
+                "boxes": [
+                  [
+                    420.9110107421875,
+                    148.99801635742188,
+                    436.60223388671875,
+                    157.96441650390625
+                  ]
+                ]
+              },
+              "region_id": "region:2609.12404v1-table-5",
+              "header": "WebShop (N = 100) GPT-5.4 nano"
+            },
+            {
+              "id": "measurement:2609.12404v1-table-5:b0:r2:c5",
+              "row": "DC-CU \u2217",
+              "group": "",
+              "value": "45.0",
+              "unit": "percent",
+              "source": {
+                "text": "45.0",
+                "word_ids": [
+                  "2609.12404v1:p21:w51"
+                ],
+                "boxes": [
+                  [
+                    420.9119873046875,
+                    160.25601196289062,
+                    436.60321044921875,
+                    169.222412109375
+                  ]
+                ]
+              },
+              "region_id": "region:2609.12404v1-table-5",
+              "header": "WebShop (N = 100) GPT-5.4 nano"
+            },
+            {
+              "id": "measurement:2609.12404v1-table-5:b0:r3:c5",
+              "row": "ACE\u2217",
+              "group": "",
+              "value": "50.0",
+              "unit": "percent",
+              "source": {
+                "text": "50.0",
+                "word_ids": [
+                  "2609.12404v1:p21:w58"
+                ],
+                "boxes": [
+                  [
+                    420.9119873046875,
+                    170.51803588867188,
+                    436.60321044921875,
+                    179.48443603515625
+                  ]
+                ]
+              },
+              "region_id": "region:2609.12404v1-table-5",
+              "header": "WebShop (N = 100) GPT-5.4 nano"
+            },
+            {
+              "id": "measurement:2609.12404v1-table-5:b0:r4:c5",
+              "row": "VEX2",
+              "group": "",
+              "value": "56.0",
+              "unit": "percent",
+              "source": {
+                "text": "56.0",
+                "word_ids": [
+                  "2609.12404v1:p21:w68"
+                ],
+                "boxes": [
+                  [
+                    420.9119873046875,
+                    192.71603393554688,
+                    436.60321044921875,
+                    201.68243408203125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.12404v1-table-5",
+              "header": "WebShop (N = 100) GPT-5.4 nano"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.12404v1-table-5:b0:r0:c5",
+          "measurement:2609.12404v1-table-5:b0:r1:c5",
+          "measurement:2609.12404v1-table-5:b0:r2:c5",
+          "measurement:2609.12404v1-table-5:b0:r3:c5",
+          "measurement:2609.12404v1-table-5:b0:r4:c5"
+        ],
+        "region_ids": [
+          "region:2609.12404v1-table-5"
+        ],
+        "source_text": "(a) SR@6 (%), higher is better"
+      },
+      "review": {
+        "task_id": "2609.12404v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table column (WebShop N=100, GPT-5.4 nano), metric SR@6 (%), and the five rows; operation is unweighted mean. Values 39,55,45,50,56 sum to 245, /5 = 49. Scope and wording match the caption and header."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "49",
+        "decimal_approximation": "49",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2609.12404v1-table-5:b0:r0:c5",
+            "row": "No memory",
+            "group": "",
+            "value": "39.0",
+            "unit": "percent",
+            "source": {
+              "text": "39.0",
+              "word_ids": [
+                "2609.12404v1:p21:w36"
+              ],
+              "boxes": [
+                [
+                  420.909423828125,
+                  138.73703002929688,
+                  436.60064697265625,
+                  147.70343017578125
+                ]
+              ]
+            },
+            "region_id": "region:2609.12404v1-table-5",
+            "header": "WebShop (N = 100) GPT-5.4 nano"
+          },
+          {
+            "id": "measurement:2609.12404v1-table-5:b0:r1:c5",
+            "row": "REFLEXION",
+            "group": "",
+            "value": "55.0",
+            "unit": "percent",
+            "source": {
+              "text": "55.0",
+              "word_ids": [
+                "2609.12404v1:p21:w43"
+              ],
+              "boxes": [
+                [
+                  420.9110107421875,
+                  148.99801635742188,
+                  436.60223388671875,
+                  157.96441650390625
+                ]
+              ]
+            },
+            "region_id": "region:2609.12404v1-table-5",
+            "header": "WebShop (N = 100) GPT-5.4 nano"
+          },
+          {
+            "id": "measurement:2609.12404v1-table-5:b0:r2:c5",
+            "row": "DC-CU \u2217",
+            "group": "",
+            "value": "45.0",
+            "unit": "percent",
+            "source": {
+              "text": "45.0",
+              "word_ids": [
+                "2609.12404v1:p21:w51"
+              ],
+              "boxes": [
+                [
+                  420.9119873046875,
+                  160.25601196289062,
+                  436.60321044921875,
+                  169.222412109375
+                ]
+              ]
+            },
+            "region_id": "region:2609.12404v1-table-5",
+            "header": "WebShop (N = 100) GPT-5.4 nano"
+          },
+          {
+            "id": "measurement:2609.12404v1-table-5:b0:r3:c5",
+            "row": "ACE\u2217",
+            "group": "",
+            "value": "50.0",
+            "unit": "percent",
+            "source": {
+              "text": "50.0",
+              "word_ids": [
+                "2609.12404v1:p21:w58"
+              ],
+              "boxes": [
+                [
+                  420.9119873046875,
+                  170.51803588867188,
+                  436.60321044921875,
+                  179.48443603515625
+                ]
+              ]
+            },
+            "region_id": "region:2609.12404v1-table-5",
+            "header": "WebShop (N = 100) GPT-5.4 nano"
+          },
+          {
+            "id": "measurement:2609.12404v1-table-5:b0:r4:c5",
+            "row": "VEX2",
+            "group": "",
+            "value": "56.0",
+            "unit": "percent",
+            "source": {
+              "text": "56.0",
+              "word_ids": [
+                "2609.12404v1:p21:w68"
+              ],
+              "boxes": [
+                [
+                  420.9119873046875,
+                  192.71603393554688,
+                  436.60321044921875,
+                  201.68243408203125
+                ]
+              ]
+            },
+            "region_id": "region:2609.12404v1-table-5",
+            "header": "WebShop (N = 100) GPT-5.4 nano"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.12404v1:text:0",
+      "question": "How does the reflection-replay gate in Figure 3 separate writing reflection memory from using it, and what does the no-memory endpoint represent?",
+      "answer": "The gate separates writing from using memory by letting failures update reflection memory while, before each later trial, exposing that memory with probability 1 - \u03b5 or withholding it with probability \u03b5, without clearing it. This isolates the effect of replaying stored reflections from the act of writing them, since actor and writer configurations, shared T1, and trial limits stay fixed. The no-memory endpoint supplies no reflection to the Actor, representing the condition where stored reflections are never used.",
+      "quote": "a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it",
+      "id": "2609.12404v1:text:0",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.12404v1:text:0",
+        "kind": "figure_context",
+        "title": "VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets",
+        "short_name": "VRL-Bench",
+        "section": [
+          "4 Replay Exposure Changes the Value of Reflection"
+        ],
+        "source_text": "Figure 3: Controlling reflection replay separates writing memory from using it. In the interior conditions, failures update reflection memory; before each later trial, a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it. Actor and writer configurations, shared T1, and trial limits stay fixed. Endpoints reuse full-replay and no-memory runs; the no-memory endpoint supplies no reflection to the Actor.",
+        "source_ids": [
+          "passage:2609.12404v1:paragraph:#/texts/123:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.12404v1:texts/123:text-0"
+        ],
+        "region_ids": [
+          "2609.12404v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2609.12404v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about the Figure 3 caption's described mechanism and no-memory endpoint. Answer restates caption content (gate exposes with prob 1-\u03b5, withholds with \u03b5, without clearing; endpoints reuse full-replay and no-memory; no-memory supplies no reflection to Actor). No unseen-image details invented; interpretation that this isolates replay from writing is consistent with the caption's stated purpose."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The gate separates writing from using memory by letting failures update reflection memory while, before each later trial, exposing that memory with probability 1 - \u03b5 or withholding it with probability \u03b5, without clearing it. This isolates the effect of replaying stored reflections from the act of writing them, since actor and writer configurations, shared T1, and trial limits stay fixed. The no-memory endpoint supplies no reflection to the Actor, representing the condition where stored reflections are never used.",
+        "source_quote": "a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.12404v1:text:1",
+      "question": "Why do LATS and Agent-Pro remain outside the VRL-Bench comparison matrix while Dynamic Cheatsheet and ACE are adapted into it?",
+      "answer": "VRL-Bench aligns methods under a common finite trial budget while preserving each method's defining update. Dynamic Cheatsheet and ACE are adapted to learn from failed attempts within the current task, so they fit the matrix. LATS and Agent-Pro remain outside because their defining mechanisms use additional branch outcomes, search, verification, or development games, which the common finite-trial evaluation does not preserve.",
+      "quote": "LATS and Agent-Pro remain outside the matrix because their defining mechanisms use additional branch outcomes, search, verification, or development games.",
+      "id": "2609.12404v1:text:1",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.12404v1:text:1",
+        "kind": "method",
+        "title": "VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets",
+        "short_name": "VRL-Bench",
+        "section": [
+          "B ExistingMethods Under a Common Finite-Trial Evaluation"
+        ],
+        "source_text": "Existing methods evaluate textual memory, search, and policy evolution with different experience lifetimes and task-feedback opportunities. VRL-BENCH aligns the finite trial budget while preserving each method's defining update. We examine REFLEXION, two recent textual-update methods, and two influential search or policy-evolution methods whose papers report a REFLEXION-labeled comparison (Shinn et al., 2023; Suzgun et al., 2026; Zhang et al., 2026; Zhou et al., 2024; Zhang et al., 2024). REFLEXION enters directly. We adapt Dynamic Cheatsheet and ACE to learn from failed attempts within the current task. LATS and Agent-Pro remain outside the matrix because their defining mechanisms use additional branch outcomes, search, verification, or development games. Table 3 summarizes these choices.",
+        "source_ids": [
+          "passage:2609.12404v1:paragraph:#/texts/338:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.12404v1:texts/338:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.12404v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why LATS/Agent-Pro are excluded while DC and ACE are adapted. Answer matches passage: DC and ACE adapted to learn from failed attempts within current task; LATS and Agent-Pro excluded because defining mechanisms use additional branch outcomes, search, verification, or development games. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "VRL-Bench aligns methods under a common finite trial budget while preserving each method's defining update. Dynamic Cheatsheet and ACE are adapted to learn from failed attempts within the current task, so they fit the matrix. LATS and Agent-Pro remain outside because their defining mechanisms use additional branch outcomes, search, verification, or development games, which the common finite-trial evaluation does not preserve.",
+        "source_quote": "LATS and Agent-Pro remain outside the matrix because their defining mechanisms use additional branch outcomes, search, verification, or development games."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5071.67583424598,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1857,
+        "completion_tokens": 463,
+        "total_tokens": 2320,
+        "cost": 0.000477162,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000477162,
+          "upstream_inference_prompt_cost": 0.000272979,
+          "upstream_inference_completions_cost": 0.000204183
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3096.5908328071237,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2189,
+        "completion_tokens": 323,
+        "total_tokens": 2512,
+        "cost": 0.000464226,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000464226,
+          "upstream_inference_prompt_cost": 0.000321783,
+          "upstream_inference_completions_cost": 0.000142443
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

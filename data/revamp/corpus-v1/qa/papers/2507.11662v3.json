@@ -1,0 +1,253 @@
+{
+  "paper_id": "2507.11662v3",
+  "bindings": {
+    "tasks": "f26a5e816ea2ba73b77a44eade72ce4f1bab3da03684e9ffb22e91e617547cdc",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2507.11662v3:numeric",
+      "question": "In the VisualWebArena task success rate table for gemini-2.5-flash before and after environment refinements, what success rate (in percent) did the Base Agent achieve on the Classifieds task before refinements?",
+      "answer": "46%",
+      "quote": "",
+      "id": "2507.11662v3:numeric",
+      "paper_ids": [
+        "2507.11662v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2507.11662v3:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification",
+        "short_name": "Let's Think in Two Steps",
+        "caption": "Table 24: Task success rates (%) on VisualWebArena using gemini-2.5-flash as the base model, before and after environment refinements.",
+        "header": "Classifieds",
+        "reference": {
+          "exact_fraction": "46",
+          "decimal_approximation": "46",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "Base Agent - Before Refinements"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2507.11662v3-table-23:b0:r0:c2",
+              "row": "Base Agent - Before Refinements",
+              "group": "",
+              "value": "46",
+              "unit": "percent",
+              "source": {
+                "text": "46",
+                "word_ids": [
+                  "2507.11662v3:p42:w288"
+                ],
+                "boxes": [
+                  [
+                    339.9800720214844,
+                    457.0699768066406,
+                    348.94647216796875,
+                    466.036376953125
+                  ]
+                ]
+              },
+              "region_id": "region:2507.11662v3-table-23",
+              "header": "Classifieds"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2507.11662v3-table-23:b0:r0:c2"
+        ],
+        "region_ids": [
+          "region:2507.11662v3-table-23"
+        ],
+        "source_text": "Table 24: Task success rates (%) on VisualWebArena using gemini-2.5-flash as the base model, before and after environment refinements."
+      },
+      "review": {
+        "task_id": "2507.11662v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the table (VisualWebArena success rates, gemini-2.5-flash, before/after refinements), the metric (success rate %), the population (Base Agent, Classifieds, before refinements), and the operation (lookup). Answer 46% matches the cited cell. Note: caption says 'Table 24' while the source id references table-23, but the question text itself is unambiguous and the value is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "46",
+        "decimal_approximation": "46",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "Base Agent - Before Refinements"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2507.11662v3-table-23:b0:r0:c2",
+            "row": "Base Agent - Before Refinements",
+            "group": "",
+            "value": "46",
+            "unit": "percent",
+            "source": {
+              "text": "46",
+              "word_ids": [
+                "2507.11662v3:p42:w288"
+              ],
+              "boxes": [
+                [
+                  339.9800720214844,
+                  457.0699768066406,
+                  348.94647216796875,
+                  466.036376953125
+                ]
+              ]
+            },
+            "region_id": "region:2507.11662v3-table-23",
+            "header": "Classifieds"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2507.11662v3:text:0",
+      "question": "Why does the figure's bottom panel illustrate ungrounded reasoning by the MLLM verifier, and how does this relate to the permissive oracle shown in the top panel? Use the caption's description of the verifier's behavior.",
+      "answer": "The bottom panel shows an MLLM verifier that \"agrees with the oracle, validating the trajectory even though, by construction, there is no evidence supporting the agent's answer,\" and it produces \"ungrounded reasoning (red) to justify its incorrect judgment.\" This connects to the top panel because the agent there \"immediately returns a location in the first step of navigation, despite the trajectory containing no information to justify the response,\" yet the permissive oracle marks it a success since the location matches its requirements. Thus the verifier's agreement with the oracle is ungrounded: it validates a trajectory that lacks supporting evidence, mirroring the oracle's permissiveness.",
+      "quote": "agrees with the oracle, validating the trajectory even though, by construction, there is no evidence supporting the agent's answer",
+      "id": "2507.11662v3:text:0",
+      "paper_ids": [
+        "2507.11662v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2507.11662v3:text:0",
+        "kind": "figure_context",
+        "title": "Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification",
+        "short_name": "Let's Think in Two Steps",
+        "section": [
+          "MLLM Verifier (no SGV)"
+        ],
+        "source_text": "Figure 10: Extreme example of agreement bias and permissive oracle. The dashed box highlights the target item and is not provided at runtime. Top: The agent immediately returns a location in the first step of navigation, despite the trajectory containing no information to justify the response. In this example, the location matches the oracle's requirements and the trajectory is marked as a success. Bottom: An MLLM verifier agrees with the oracle, validating the trajectory even though, by construction, there is no evidence supporting the agent's answer, producing ungrounded reasoning (red) to justify its incorrect judgment.",
+        "source_ids": [
+          "passage:2507.11662v3:paragraph:#/texts/887:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2507.11662v3:texts/887:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2507.11662v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks for the caption's explanation of the bottom panel's ungrounded reasoning and its relation to the permissive oracle in the top panel. The answer quotes the caption accurately and does not invent unseen-image details beyond what the caption states. Supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The bottom panel shows an MLLM verifier that \"agrees with the oracle, validating the trajectory even though, by construction, there is no evidence supporting the agent's answer,\" and it produces \"ungrounded reasoning (red) to justify its incorrect judgment.\" This connects to the top panel because the agent there \"immediately returns a location in the first step of navigation, despite the trajectory containing no information to justify the response,\" yet the permissive oracle marks it a success since the location matches its requirements. Thus the verifier's agreement with the oracle is ungrounded: it validates a trajectory that lacks supporting evidence, mirroring the oracle's permissiveness.",
+        "source_quote": "agrees with the oracle, validating the trajectory even though, by construction, there is no evidence supporting the agent's answer"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2507.11662v3:text:1",
+      "question": "In the VisualWebArena verifier system prompt, what information is provided to the verifier and what is its stated job, and how does the prompt distinguish SGV variants from non-SGV variants?",
+      "answer": "The verifier is told it is \"an intelligent agent tasked with supervising an assistant navigating a web browser to accomplish a web-based task,\" and its job is \"to evaluate the assistant's work, and provide feedback so it can progress towards the objective.\" The information provided includes the objective, the execution trace (\"a sequence of webpage screenshots paired with the assistant's actions\"), and general web knowledge. The prompt distinguishes SGV variants by noting that the general web knowledge section is \"<<Only included for SGV variants>>,\" so non-SGV verifiers do not receive it.",
+      "quote": "Only included for SGV variants",
+      "id": "2507.11662v3:text:1",
+      "paper_ids": [
+        "2507.11662v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2507.11662v3:text:1",
+        "kind": "method",
+        "title": "Let's Think in Two Steps: Mitigating Agreement Bias in MLLMs with Self-Grounded Verification",
+        "short_name": "Let's Think in Two Steps",
+        "section": [
+          "Verifier System Prompt - VisualWebArena"
+        ],
+        "source_text": "You are an intelligent agent tasked with supervising an assistant navigating a web browser to accomplish a web-based task. Your job is to evaluate the assistant's work, and provide feedback so it can progress towards the objective. ## Here's the information you'll have: ### The objective: This is the task the assistant is trying to complete. {image_info_prompt_part} ### The execution trace: This is a sequence of webpage screenshots paired with the assistant's actions, detailing the web navigation so far. ### General web knowledge: This is a general description of how tasks like this are typically accomplished on the web. <<Only included for SGV variants>> ## Assistant's capabilities: To effectively analyze the assistant's work, consider the actions it can perform. These actions fall into the following categories: ### Page Operation Actions: ```click [id]```: Click on an element with a specific id on the webpage. ```type [id] [content] [enter_after]```: Type the content into the field with id. If ` enter_after` is 0, the \"Enter\" key is not pressed after typing; otherwise, the \"Enter\" key is automatically pressed.",
+        "source_ids": [
+          "passage:2507.11662v3:paragraph:#/texts/312:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2507.11662v3:texts/312:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2507.11662v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks what information the verifier receives, its stated job, and how SGV vs non-SGV variants differ. All elements are directly supported by the prompt text, including the '<<Only included for SGV variants>>' note for general web knowledge. Complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The verifier is told it is \"an intelligent agent tasked with supervising an assistant navigating a web browser to accomplish a web-based task,\" and its job is \"to evaluate the assistant's work, and provide feedback so it can progress towards the objective.\" The information provided includes the objective, the execution trace (\"a sequence of webpage screenshots paired with the assistant's actions\"), and general web knowledge. The prompt distinguishes SGV variants by noting that the general web knowledge section is \"<<Only included for SGV variants>>,\" so non-SGV verifiers do not receive it.",
+        "source_quote": "Only included for SGV variants"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6873.560165986419,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1276,
+        "completion_tokens": 551,
+        "total_tokens": 1827,
+        "cost": 0.000430563,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000430563,
+          "upstream_inference_prompt_cost": 0.000187572,
+          "upstream_inference_completions_cost": 0.000242991
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3341.481165960431,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1678,
+        "completion_tokens": 322,
+        "total_tokens": 2000,
+        "cost": 0.000388668,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000388668,
+          "upstream_inference_prompt_cost": 0.000246666,
+          "upstream_inference_completions_cost": 0.000142002
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

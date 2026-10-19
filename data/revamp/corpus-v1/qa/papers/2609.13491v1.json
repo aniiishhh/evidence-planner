@@ -1,0 +1,443 @@
+{
+  "paper_id": "2609.13491v1",
+  "bindings": {
+    "tasks": "74519b39f05f21cfc8d8d42ecaa0de43247bf01c98a251080122697a65a6dcc7",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.13491v1:numeric",
+      "question": "In the evaluation of 45 tasks over five runs, which agent configuration achieved the highest mean task success rate, and what was that success rate in percent?",
+      "answer": "Agent-E, at 85.3 percent.",
+      "quote": "85.3\u00b12.5",
+      "id": "2609.13491v1:numeric",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.13491v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Token Efficient Task Execution via Application Behavior Modeling for Web Agents",
+        "short_name": "Token Efficient Task Execution via Application Behavior Modeling for W",
+        "caption": "TABLE IV: Mean task success rate, total token use, and token use per task for each agent for the 45 evaluation tasks over five runs.",
+        "header": "Success Rate %",
+        "reference": {
+          "exact_fraction": "853/10",
+          "decimal_approximation": "85.3",
+          "operation": "max",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [
+            "Agent-E"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2609.13491v1-table-3:b0:r0:c1",
+              "row": "OdoBot",
+              "group": "",
+              "value": "76.4",
+              "unit": "percent",
+              "source": {
+                "text": "76.4\u00b12.0",
+                "word_ids": [
+                  "2609.13491v1:p9:w256"
+                ],
+                "boxes": [
+                  [
+                    123.48600006103516,
+                    484.79681396484375,
+                    161.76229858398438,
+                    494.8885192871094
+                  ]
+                ]
+              },
+              "region_id": "region:2609.13491v1-table-3",
+              "header": "Success Rate %"
+            },
+            {
+              "id": "measurement:2609.13491v1-table-3:b0:r1:c1",
+              "row": "Agent-E",
+              "group": "",
+              "value": "85.3",
+              "unit": "percent",
+              "source": {
+                "text": "85.3\u00b12.5",
+                "word_ids": [
+                  "2609.13491v1:p9:w262"
+                ],
+                "boxes": [
+                  [
+                    123.48600006103516,
+                    499.54180908203125,
+                    161.76229858398438,
+                    509.6335144042969
+                  ]
+                ]
+              },
+              "region_id": "region:2609.13491v1-table-3",
+              "header": "Success Rate %"
+            },
+            {
+              "id": "measurement:2609.13491v1-table-3:b0:r2:c1",
+              "row": "WebVoyager [1920x1080]",
+              "group": "",
+              "value": "72.9",
+              "unit": "percent",
+              "source": {
+                "text": "72.9\u00b11.0",
+                "word_ids": [
+                  "2609.13491v1:p9:w269"
+                ],
+                "boxes": [
+                  [
+                    123.48600006103516,
+                    520.2637329101562,
+                    161.76229858398438,
+                    530.35546875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.13491v1-table-3",
+              "header": "Success Rate %"
+            },
+            {
+              "id": "measurement:2609.13491v1-table-3:b0:r3:c1",
+              "row": "WebVoyager [1280x720]",
+              "group": "",
+              "value": "67.6",
+              "unit": "percent",
+              "source": {
+                "text": "67.6\u00b13.4",
+                "word_ids": [
+                  "2609.13491v1:p9:w276"
+                ],
+                "boxes": [
+                  [
+                    123.48600006103516,
+                    546.9638061523438,
+                    161.76229858398438,
+                    557.0555419921875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.13491v1-table-3",
+              "header": "Success Rate %"
+            },
+            {
+              "id": "measurement:2609.13491v1-table-3:b0:r4:c1",
+              "row": "WebVoyager [854x480]",
+              "group": "",
+              "value": "34.7",
+              "unit": "percent",
+              "source": {
+                "text": "34.7\u00b12.0",
+                "word_ids": [
+                  "2609.13491v1:p9:w283"
+                ],
+                "boxes": [
+                  [
+                    123.48600006103516,
+                    573.6637573242188,
+                    161.76229858398438,
+                    583.7554931640625
+                  ]
+                ]
+              },
+              "region_id": "region:2609.13491v1-table-3",
+              "header": "Success Rate %"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.13491v1-table-3:b0:r0:c1",
+          "measurement:2609.13491v1-table-3:b0:r1:c1",
+          "measurement:2609.13491v1-table-3:b0:r2:c1",
+          "measurement:2609.13491v1-table-3:b0:r3:c1",
+          "measurement:2609.13491v1-table-3:b0:r4:c1"
+        ],
+        "region_ids": [
+          "region:2609.13491v1-table-3"
+        ],
+        "source_text": "TABLE IV: Mean task success rate, total token use, and token use per task for each agent for the 45 evaluation tasks over five runs."
+      },
+      "review": {
+        "task_id": "2609.13491v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the paper's evaluation (45 tasks, five runs), the metric (mean task success rate), and the population (agent configurations in Table IV). The operation is max over the success-rate column, and the answer Agent-E at 85.3 percent matches the maximum operand. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "853/10",
+        "decimal_approximation": "85.3",
+        "operation": "max",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [
+          "Agent-E"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2609.13491v1-table-3:b0:r0:c1",
+            "row": "OdoBot",
+            "group": "",
+            "value": "76.4",
+            "unit": "percent",
+            "source": {
+              "text": "76.4\u00b12.0",
+              "word_ids": [
+                "2609.13491v1:p9:w256"
+              ],
+              "boxes": [
+                [
+                  123.48600006103516,
+                  484.79681396484375,
+                  161.76229858398438,
+                  494.8885192871094
+                ]
+              ]
+            },
+            "region_id": "region:2609.13491v1-table-3",
+            "header": "Success Rate %"
+          },
+          {
+            "id": "measurement:2609.13491v1-table-3:b0:r1:c1",
+            "row": "Agent-E",
+            "group": "",
+            "value": "85.3",
+            "unit": "percent",
+            "source": {
+              "text": "85.3\u00b12.5",
+              "word_ids": [
+                "2609.13491v1:p9:w262"
+              ],
+              "boxes": [
+                [
+                  123.48600006103516,
+                  499.54180908203125,
+                  161.76229858398438,
+                  509.6335144042969
+                ]
+              ]
+            },
+            "region_id": "region:2609.13491v1-table-3",
+            "header": "Success Rate %"
+          },
+          {
+            "id": "measurement:2609.13491v1-table-3:b0:r2:c1",
+            "row": "WebVoyager [1920x1080]",
+            "group": "",
+            "value": "72.9",
+            "unit": "percent",
+            "source": {
+              "text": "72.9\u00b11.0",
+              "word_ids": [
+                "2609.13491v1:p9:w269"
+              ],
+              "boxes": [
+                [
+                  123.48600006103516,
+                  520.2637329101562,
+                  161.76229858398438,
+                  530.35546875
+                ]
+              ]
+            },
+            "region_id": "region:2609.13491v1-table-3",
+            "header": "Success Rate %"
+          },
+          {
+            "id": "measurement:2609.13491v1-table-3:b0:r3:c1",
+            "row": "WebVoyager [1280x720]",
+            "group": "",
+            "value": "67.6",
+            "unit": "percent",
+            "source": {
+              "text": "67.6\u00b13.4",
+              "word_ids": [
+                "2609.13491v1:p9:w276"
+              ],
+              "boxes": [
+                [
+                  123.48600006103516,
+                  546.9638061523438,
+                  161.76229858398438,
+                  557.0555419921875
+                ]
+              ]
+            },
+            "region_id": "region:2609.13491v1-table-3",
+            "header": "Success Rate %"
+          },
+          {
+            "id": "measurement:2609.13491v1-table-3:b0:r4:c1",
+            "row": "WebVoyager [854x480]",
+            "group": "",
+            "value": "34.7",
+            "unit": "percent",
+            "source": {
+              "text": "34.7\u00b12.0",
+              "word_ids": [
+                "2609.13491v1:p9:w283"
+              ],
+              "boxes": [
+                [
+                  123.48600006103516,
+                  573.6637573242188,
+                  161.76229858398438,
+                  583.7554931640625
+                ]
+              ]
+            },
+            "region_id": "region:2609.13491v1-table-3",
+            "header": "Success Rate %"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.13491v1:text:0",
+      "question": "How does the constructed graph represent the shared login process across the two analyzed trajectories, and how do the trajectories diverge afterward? Use a supporting quote.",
+      "answer": "Both trajectories share the same login sequence: the first two pink nodes are data entry events for username and password, the turquoise node is the login button click, followed by the API call event submitting credentials to the back end; the application location then changes to the dashboard (green) and DOM effects (blue) load dashboard elements. The trajectories diverge only at the final action, where the user either clicks a course card or clicks an item in a navigation bar. The source states: \"The first two nodes (in pink) correspond to two data entry events, as the user enters their username and password.\"",
+      "quote": "The first two nodes (in pink) correspond to two data entry events, as the user enters their username and password.",
+      "id": "2609.13491v1:text:0",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.13491v1:text:0",
+        "kind": "figure_context",
+        "title": "Token Efficient Task Execution via Application Behavior Modeling for Web Agents",
+        "short_name": "Token Efficient Task Execution via Application Behavior Modeling for W",
+        "section": [
+          "B. Graph Model Construction"
+        ],
+        "source_text": "Figure 1 shows the graph constructed by analyzing two trajectories (a6aa9079 and 85409a14). In one trajectory, the user logged in with their username and password and selected a course card from the dashboard of the application. In the other trajectory, the user logged in with a username and password and clicked on the groups link in the navigation bar. The first two nodes (in pink) correspond to two data entry events, as the user enters their username and password. The turquoise node corresponds to the login button click, followed by the API call application event, submitting the login credentials to the back end. In response, the application location changes to the dashboard (in green), and a set of DOM effects occur (blue) as the dashboard elements are loaded. Finally, the user chooses to click on a course card (in turquoise) or a click on an item in a navigation bar.",
+        "source_ids": [
+          "passage:2609.13491v1:paragraph:#/texts/61:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.13491v1:texts/61:text-0"
+        ],
+        "region_ids": [
+          "2609.13491v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2609.13491v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the figure's graph representation of the shared login and divergence, which is fully described in the source text. The answer accurately restates the pink data-entry nodes, turquoise login click, API call, green location change, blue DOM effects, and final divergence (course card vs. navigation bar item). The quote supports the login data-entry portion. No unseen-image details are asserted beyond the provided caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Both trajectories share the same login sequence: the first two pink nodes are data entry events for username and password, the turquoise node is the login button click, followed by the API call event submitting credentials to the back end; the application location then changes to the dashboard (green) and DOM effects (blue) load dashboard elements. The trajectories diverge only at the final action, where the user either clicks a course card or clicks an item in a navigation bar. The source states: \"The first two nodes (in pink) correspond to two data entry events, as the user enters their username and password.\"",
+        "source_quote": "The first two nodes (in pink) correspond to two data entry events, as the user enters their username and password."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.13491v1:text:1",
+      "question": "How were the 45 task instances used for model construction selected and processed, and what resources did this construction consume? Use a supporting quote.",
+      "answer": "One task instance was selected from each of the 45 task templates for model construction using OdoBot; the model construction and annotation of the 45 trajectories consumed approximately 10.3 million tokens and was completed with OpenAI's 'gpt-5.4-mini-2026-03-17' model. Recordings started from a clean environment loaded from the database snapshot (not reset between recordings), each beginning at the Canvas login screen and terminating at task completion. The source states: \"The model construction and annotation for 45 trajectories consumed approximately 10.3 million tokens\".",
+      "quote": "The model construction and annotation for 45 trajectories consumed approximately 10.3 million tokens",
+      "id": "2609.13491v1:text:1",
+      "paper_ids": [
+        "2609.13491v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.13491v1:text:1",
+        "kind": "method",
+        "title": "Token Efficient Task Execution via Application Behavior Modeling for Web Agents",
+        "short_name": "Token Efficient Task Execution via Application Behavior Modeling for W",
+        "section": [
+          "VI. THE STUDY"
+        ],
+        "source_text": "45 task instances, one from each of the 45 task templates, were selected for model construction using OdoBot. The model construction and annotation for 45 trajectories consumed approximately 10.3 million tokens and was completed with OpenAI's 'gpt-5.4-mini-2026-03-17' model. Trajectory recordings started from a clean environment loaded from the database snapshot but the environment is not reset between each recording. Each trajectory begins from the Canvas login screen, proceeds until task completion, and terminates.",
+        "source_ids": [
+          "passage:2609.13491v1:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.13491v1:texts/100:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.13491v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the 45 task instances were selected/processed and what resources were consumed. The answer correctly states one instance per template, OdoBot construction, ~10.3 million tokens, the specified model, clean environment from database snapshot without reset, and Canvas login start through task completion. The quote supports the token consumption claim. All details are present in the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "One task instance was selected from each of the 45 task templates for model construction using OdoBot; the model construction and annotation of the 45 trajectories consumed approximately 10.3 million tokens and was completed with OpenAI's 'gpt-5.4-mini-2026-03-17' model. Recordings started from a clean environment loaded from the database snapshot (not reset between recordings), each beginning at the Canvas login screen and terminating at task completion. The source states: \"The model construction and annotation for 45 trajectories consumed approximately 10.3 million tokens\".",
+        "source_quote": "The model construction and annotation for 45 trajectories consumed approximately 10.3 million tokens"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5581.482124980539,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1896,
+        "completion_tokens": 512,
+        "total_tokens": 2408,
+        "cost": 0.000504504,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000504504,
+          "upstream_inference_prompt_cost": 0.000278712,
+          "upstream_inference_completions_cost": 0.000225792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3203.153416980058,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2263,
+        "completion_tokens": 338,
+        "total_tokens": 2601,
+        "cost": 0.000481719,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000481719,
+          "upstream_inference_prompt_cost": 0.000332661,
+          "upstream_inference_completions_cost": 0.000149058
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

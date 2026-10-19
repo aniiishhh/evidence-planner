@@ -1,0 +1,660 @@
+{
+  "paper_id": "2601.22701v1",
+  "bindings": {
+    "tasks": "4207dd978247cc26271a73c7e6b2bb180acd03e1d0d4cc12abac184e56ff7353",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2601.22701v1:numeric",
+      "question": "In the Best-of-Q paper's WebVoyager performance and efficiency comparison, what is the maximum reported Avg. Steps for Success (in steps) among the six listed Qwen2.5-VL-7B and Qwen2.5-VL-72B rows?",
+      "answer": "12 steps",
+      "quote": "",
+      "id": "2601.22701v1:numeric",
+      "paper_ids": [
+        "2601.22701v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2601.22701v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Best-of-Q: Improving VLM agents with Q-function Action Ranking at Inference",
+        "short_name": "Best-of-Q",
+        "caption": "Table 2. WebVoyager Performance and Efficiency Comparison",
+        "header": "Avg. Steps for Success (\u2193)",
+        "reference": {
+          "exact_fraction": "12",
+          "decimal_approximation": "12",
+          "operation": "max",
+          "unit": "steps",
+          "count": 6,
+          "selected_rows": [
+            "Qwen2.5-VL-72B"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r0:c3",
+              "row": "Qwen2.5-VL-7B",
+              "group": "Open-Source Models",
+              "value": "10.9",
+              "unit": "steps",
+              "source": {
+                "text": "10.9 \u00b1 0.4",
+                "word_ids": [
+                  "2601.22701v1:p5:w64",
+                  "2601.22701v1:p5:w65",
+                  "2601.22701v1:p5:w66"
+                ],
+                "boxes": [
+                  [
+                    459.7829895019531,
+                    160.6125030517578,
+                    477.217529296875,
+                    170.57510375976562
+                  ],
+                  [
+                    479.70819091796875,
+                    160.25282287597656,
+                    487.4591064453125,
+                    170.21542358398438
+                  ],
+                  [
+                    489.94976806640625,
+                    160.6125030517578,
+                    502.40301513671875,
+                    170.57510375976562
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            },
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r1:c3",
+              "row": "Qwen2.5-VL-7B",
+              "group": "Open-Source Models",
+              "value": "11.9",
+              "unit": "steps",
+              "source": {
+                "text": "11.9 \u00b1 0.4",
+                "word_ids": [
+                  "2601.22701v1:p5:w74",
+                  "2601.22701v1:p5:w75",
+                  "2601.22701v1:p5:w76"
+                ],
+                "boxes": [
+                  [
+                    459.7829895019531,
+                    172.5674591064453,
+                    477.217529296875,
+                    182.53005981445312
+                  ],
+                  [
+                    479.70819091796875,
+                    172.20777893066406,
+                    487.4591064453125,
+                    182.17037963867188
+                  ],
+                  [
+                    489.94976806640625,
+                    172.5674591064453,
+                    502.40301513671875,
+                    182.53005981445312
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            },
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r2:c3",
+              "row": "Qwen2.5-VL-7B",
+              "group": "Open-Source Models",
+              "value": "10.3",
+              "unit": "steps",
+              "source": {
+                "text": "10.3 \u00b1 0.3",
+                "word_ids": [
+                  "2601.22701v1:p5:w84",
+                  "2601.22701v1:p5:w85",
+                  "2601.22701v1:p5:w86"
+                ],
+                "boxes": [
+                  [
+                    459.7829895019531,
+                    184.4315185546875,
+                    477.217529296875,
+                    194.3941192626953
+                  ],
+                  [
+                    479.70819091796875,
+                    184.1627960205078,
+                    487.4591064453125,
+                    194.12539672851562
+                  ],
+                  [
+                    489.94976806640625,
+                    184.4315185546875,
+                    502.40301513671875,
+                    194.3941192626953
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            },
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r3:c3",
+              "row": "Qwen2.5-VL-72B",
+              "group": "Open-Source Models",
+              "value": "9.4",
+              "unit": "steps",
+              "source": {
+                "text": "9.4 \u00b1 0.2",
+                "word_ids": [
+                  "2601.22701v1:p5:w92",
+                  "2601.22701v1:p5:w93",
+                  "2601.22701v1:p5:w94"
+                ],
+                "boxes": [
+                  [
+                    462.27398681640625,
+                    196.87648010253906,
+                    474.72723388671875,
+                    206.83908081054688
+                  ],
+                  [
+                    477.2178955078125,
+                    196.5167999267578,
+                    484.96881103515625,
+                    206.47940063476562
+                  ],
+                  [
+                    487.45947265625,
+                    196.87648010253906,
+                    499.9127197265625,
+                    206.83908081054688
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            },
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r4:c3",
+              "row": "Qwen2.5-VL-72B",
+              "group": "Open-Source Models",
+              "value": "12.0",
+              "unit": "steps",
+              "source": {
+                "text": "12.0 \u00b1 0.3",
+                "word_ids": [
+                  "2601.22701v1:p5:w102",
+                  "2601.22701v1:p5:w103",
+                  "2601.22701v1:p5:w104"
+                ],
+                "boxes": [
+                  [
+                    459.7829895019531,
+                    208.8314971923828,
+                    477.217529296875,
+                    218.79409790039062
+                  ],
+                  [
+                    479.70819091796875,
+                    208.47181701660156,
+                    487.4591064453125,
+                    218.43441772460938
+                  ],
+                  [
+                    489.94976806640625,
+                    208.8314971923828,
+                    502.40301513671875,
+                    218.79409790039062
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            },
+            {
+              "id": "measurement:2601.22701v1-table-1:b1:r5:c3",
+              "row": "Qwen2.5-VL-72B",
+              "group": "Open-Source Models",
+              "value": "8.8",
+              "unit": "steps",
+              "source": {
+                "text": "8.8 \u00b1 0.2",
+                "word_ids": [
+                  "2601.22701v1:p5:w111",
+                  "2601.22701v1:p5:w112",
+                  "2601.22701v1:p5:w113"
+                ],
+                "boxes": [
+                  [
+                    462.27398681640625,
+                    220.69549560546875,
+                    474.72723388671875,
+                    230.65809631347656
+                  ],
+                  [
+                    477.2178955078125,
+                    220.42677307128906,
+                    484.96881103515625,
+                    230.38937377929688
+                  ],
+                  [
+                    487.45947265625,
+                    220.69549560546875,
+                    499.9127197265625,
+                    230.65809631347656
+                  ]
+                ]
+              },
+              "region_id": "region:2601.22701v1-table-1",
+              "header": "Avg. Steps for Success (\u2193)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2601.22701v1-table-1:b1:r0:c3",
+          "measurement:2601.22701v1-table-1:b1:r1:c3",
+          "measurement:2601.22701v1-table-1:b1:r2:c3",
+          "measurement:2601.22701v1-table-1:b1:r3:c3",
+          "measurement:2601.22701v1-table-1:b1:r4:c3",
+          "measurement:2601.22701v1-table-1:b1:r5:c3"
+        ],
+        "region_ids": [
+          "region:2601.22701v1-table-1"
+        ],
+        "source_text": "Table 2. WebVoyager Performance and Efficiency Comparison"
+      },
+      "review": {
+        "task_id": "2601.22701v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper, table (WebVoyager performance/efficiency comparison), metric (Avg. Steps for Success), and population (six Qwen2.5-VL-7B/72B rows). Operation is max; the maximum among the six values (10.9, 11.9, 10.3, 9.4, 12.0, 8.8) is 12.0 steps, so '12 steps' is supported. No hidden IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "12",
+        "decimal_approximation": "12",
+        "operation": "max",
+        "unit": "steps",
+        "count": 6,
+        "selected_rows": [
+          "Qwen2.5-VL-72B"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r0:c3",
+            "row": "Qwen2.5-VL-7B",
+            "group": "Open-Source Models",
+            "value": "10.9",
+            "unit": "steps",
+            "source": {
+              "text": "10.9 \u00b1 0.4",
+              "word_ids": [
+                "2601.22701v1:p5:w64",
+                "2601.22701v1:p5:w65",
+                "2601.22701v1:p5:w66"
+              ],
+              "boxes": [
+                [
+                  459.7829895019531,
+                  160.6125030517578,
+                  477.217529296875,
+                  170.57510375976562
+                ],
+                [
+                  479.70819091796875,
+                  160.25282287597656,
+                  487.4591064453125,
+                  170.21542358398438
+                ],
+                [
+                  489.94976806640625,
+                  160.6125030517578,
+                  502.40301513671875,
+                  170.57510375976562
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          },
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r1:c3",
+            "row": "Qwen2.5-VL-7B",
+            "group": "Open-Source Models",
+            "value": "11.9",
+            "unit": "steps",
+            "source": {
+              "text": "11.9 \u00b1 0.4",
+              "word_ids": [
+                "2601.22701v1:p5:w74",
+                "2601.22701v1:p5:w75",
+                "2601.22701v1:p5:w76"
+              ],
+              "boxes": [
+                [
+                  459.7829895019531,
+                  172.5674591064453,
+                  477.217529296875,
+                  182.53005981445312
+                ],
+                [
+                  479.70819091796875,
+                  172.20777893066406,
+                  487.4591064453125,
+                  182.17037963867188
+                ],
+                [
+                  489.94976806640625,
+                  172.5674591064453,
+                  502.40301513671875,
+                  182.53005981445312
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          },
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r2:c3",
+            "row": "Qwen2.5-VL-7B",
+            "group": "Open-Source Models",
+            "value": "10.3",
+            "unit": "steps",
+            "source": {
+              "text": "10.3 \u00b1 0.3",
+              "word_ids": [
+                "2601.22701v1:p5:w84",
+                "2601.22701v1:p5:w85",
+                "2601.22701v1:p5:w86"
+              ],
+              "boxes": [
+                [
+                  459.7829895019531,
+                  184.4315185546875,
+                  477.217529296875,
+                  194.3941192626953
+                ],
+                [
+                  479.70819091796875,
+                  184.1627960205078,
+                  487.4591064453125,
+                  194.12539672851562
+                ],
+                [
+                  489.94976806640625,
+                  184.4315185546875,
+                  502.40301513671875,
+                  194.3941192626953
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          },
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r3:c3",
+            "row": "Qwen2.5-VL-72B",
+            "group": "Open-Source Models",
+            "value": "9.4",
+            "unit": "steps",
+            "source": {
+              "text": "9.4 \u00b1 0.2",
+              "word_ids": [
+                "2601.22701v1:p5:w92",
+                "2601.22701v1:p5:w93",
+                "2601.22701v1:p5:w94"
+              ],
+              "boxes": [
+                [
+                  462.27398681640625,
+                  196.87648010253906,
+                  474.72723388671875,
+                  206.83908081054688
+                ],
+                [
+                  477.2178955078125,
+                  196.5167999267578,
+                  484.96881103515625,
+                  206.47940063476562
+                ],
+                [
+                  487.45947265625,
+                  196.87648010253906,
+                  499.9127197265625,
+                  206.83908081054688
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          },
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r4:c3",
+            "row": "Qwen2.5-VL-72B",
+            "group": "Open-Source Models",
+            "value": "12.0",
+            "unit": "steps",
+            "source": {
+              "text": "12.0 \u00b1 0.3",
+              "word_ids": [
+                "2601.22701v1:p5:w102",
+                "2601.22701v1:p5:w103",
+                "2601.22701v1:p5:w104"
+              ],
+              "boxes": [
+                [
+                  459.7829895019531,
+                  208.8314971923828,
+                  477.217529296875,
+                  218.79409790039062
+                ],
+                [
+                  479.70819091796875,
+                  208.47181701660156,
+                  487.4591064453125,
+                  218.43441772460938
+                ],
+                [
+                  489.94976806640625,
+                  208.8314971923828,
+                  502.40301513671875,
+                  218.79409790039062
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          },
+          {
+            "id": "measurement:2601.22701v1-table-1:b1:r5:c3",
+            "row": "Qwen2.5-VL-72B",
+            "group": "Open-Source Models",
+            "value": "8.8",
+            "unit": "steps",
+            "source": {
+              "text": "8.8 \u00b1 0.2",
+              "word_ids": [
+                "2601.22701v1:p5:w111",
+                "2601.22701v1:p5:w112",
+                "2601.22701v1:p5:w113"
+              ],
+              "boxes": [
+                [
+                  462.27398681640625,
+                  220.69549560546875,
+                  474.72723388671875,
+                  230.65809631347656
+                ],
+                [
+                  477.2178955078125,
+                  220.42677307128906,
+                  484.96881103515625,
+                  230.38937377929688
+                ],
+                [
+                  487.45947265625,
+                  220.69549560546875,
+                  499.9127197265625,
+                  230.65809631347656
+                ]
+              ]
+            },
+            "region_id": "region:2601.22701v1-table-1",
+            "header": "Avg. Steps for Success (\u2193)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2601.22701v1:text:0",
+      "question": "In the Best-of-Q reliability and variance analysis, why does the paper caution against interpreting the error bars in the task-level variance figure as benchmark-level uncertainty, and what do those bars actually represent?",
+      "answer": "The paper explains that the error bars in the variance charts are not benchmark-level uncertainty but an aggregated task-level variance. Specifically, it states that the variance \"represents an aggregated variance across tasks (a 'mean of variances' for individual tasks), not the standard error of the entire benchmark,\" which is instead reported separately (e.g., in the performance table). Thus the figure conveys how variable individual tasks are, not the precision of the overall benchmark estimate.",
+      "quote": "represents an aggregated variance across tasks (a \"mean of variances\" for individual tasks), not the standard error of the entire benchmark",
+      "id": "2601.22701v1:text:0",
+      "paper_ids": [
+        "2601.22701v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2601.22701v1:text:0",
+        "kind": "figure_context",
+        "title": "Best-of-Q: Improving VLM agents with Q-function Action Ranking at Inference",
+        "short_name": "Best-of-Q",
+        "section": [
+          "F. Reliability and Variance Analysis"
+        ],
+        "source_text": "Figure 9 plots the aggregated task-level variance for the 7B and 72B models. It is important to note that the variance (error bars) in these charts represents an aggregated variance across tasks (a \"mean of variances\" for individual tasks), not the standard error of the entire benchmark, which is reported in Table 2 for example. The data reveals two key insights:",
+        "source_ids": [
+          "passage:2601.22701v1:paragraph:#/texts/373:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2601.22701v1:texts/373:text-0"
+        ],
+        "region_ids": [
+          "2601.22701v1-picture-11",
+          "2601.22701v1-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2601.22701v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about the reliability/variance analysis caution and what the error bars represent. The answer matches the source: aggregated task-level variance ('mean of variances'), not standard error of the benchmark, which is reported elsewhere (e.g., Table 2). No unseen-image details are asserted; the figure reference is only contextual."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper explains that the error bars in the variance charts are not benchmark-level uncertainty but an aggregated task-level variance. Specifically, it states that the variance \"represents an aggregated variance across tasks (a 'mean of variances' for individual tasks), not the standard error of the entire benchmark,\" which is instead reported separately (e.g., in the performance table). Thus the figure conveys how variable individual tasks are, not the precision of the overall benchmark estimate.",
+        "source_quote": "represents an aggregated variance across tasks (a \"mean of variances\" for individual tasks), not the standard error of the entire benchmark"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2601.22701v1:text:1",
+      "question": "How does the Best-of-Q agent's architectural design achieve policy improvement without fine-tuning the large VLM, and what principle underlies this choice?",
+      "answer": "The design is \"predicated on the principle of decoupling perception from value estimation.\" A large pre-trained VLM supplies perceptual capabilities, while fine-grained decision-making is offloaded to a lightweight, specialized Q-function. This separation yields significant policy improvement without the prohibitive cost of fine-tuning the multi-billion-parameter VLM.",
+      "quote": "decoupling perception from value estimation",
+      "id": "2601.22701v1:text:1",
+      "paper_ids": [
+        "2601.22701v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2601.22701v1:text:1",
+        "kind": "method",
+        "title": "Best-of-Q: Improving VLM agents with Q-function Action Ranking at Inference",
+        "short_name": "Best-of-Q",
+        "section": [
+          "A. More details on the Best-of-Q Agent",
+          "A.3. Architectural Design"
+        ],
+        "source_text": "Our architecture is predicated on the principle of decoupling perception from value estimation. We leverage a large, pre-trained Vision-Language Model (VLM) for its powerful perceptual capabilities while offloading fine-grained decisionmaking to a lightweight, specialized Q-function. This design achieves significant policy improvement without the prohibitive cost of fine-tuning the multi-billion-parameter VLM.",
+        "source_ids": [
+          "passage:2601.22701v1:paragraph:#/texts/276:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2601.22701v1:texts/276:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2601.22701v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the Best-of-Q architectural design section and asks how policy improvement is achieved without fine-tuning the VLM and the underlying principle. The answer accurately reflects the source: decoupling perception from value estimation, large VLM for perception, lightweight Q-function for decision-making, avoiding fine-tuning cost."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The design is \"predicated on the principle of decoupling perception from value estimation.\" A large pre-trained VLM supplies perceptual capabilities, while fine-grained decision-making is offloaded to a lightweight, specialized Q-function. This separation yields significant policy improvement without the prohibitive cost of fine-tuning the multi-billion-parameter VLM.",
+        "source_quote": "decoupling perception from value estimation"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4608.095834031701,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2621,
+        "completion_tokens": 444,
+        "total_tokens": 3065,
+        "cost": 0.000581091,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000581091,
+          "upstream_inference_prompt_cost": 0.000385287,
+          "upstream_inference_completions_cost": 0.000195804
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3756.533374544233,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2914,
+        "completion_tokens": 345,
+        "total_tokens": 3259,
+        "cost": 0.000580503,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000580503,
+          "upstream_inference_prompt_cost": 0.000428358,
+          "upstream_inference_completions_cost": 0.000152145
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,350 @@
+{
+  "paper_id": "2307.12856v4",
+  "bindings": {
+    "tasks": "728b0017a6d228853385e14ad1446e94acd95d13dbc722a8d06e565d6743e32d",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2307.12856v4:numeric",
+      "question": "In the WebAgent paper's Table 1, among the reported rows for the L = 2048 setting (Flan-T5-Base, Long-T5-Base, and Long-T5-Base), what is the minimum value in percent?",
+      "answer": "34 percent",
+      "quote": "",
+      "id": "2307.12856v4:numeric",
+      "paper_ids": [
+        "2307.12856v4"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2307.12856v4:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+        "short_name": "A Real-World WebAgent with Planning, Long Context Understanding, and P",
+        "caption": "",
+        "header": "L = 2048",
+        "reference": {
+          "exact_fraction": "34",
+          "decimal_approximation": "34",
+          "operation": "min",
+          "unit": "percent",
+          "count": 3,
+          "selected_rows": [
+            "Flan-T5-Base"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2307.12856v4-table-1:b0:r0:c2",
+              "row": "Flan-T5-Base",
+              "group": "",
+              "value": "34.0",
+              "unit": "percent",
+              "source": {
+                "text": "34.0%",
+                "word_ids": [
+                  "2307.12856v4:p7:w19"
+                ],
+                "boxes": [
+                  [
+                    248.33456420898438,
+                    114.74800872802734,
+                    267.6733703613281,
+                    122.23495483398438
+                  ]
+                ]
+              },
+              "region_id": "region:2307.12856v4-table-1",
+              "header": "L = 2048"
+            },
+            {
+              "id": "measurement:2307.12856v4-table-1:b0:r1:c2",
+              "row": "Long-T5-Base",
+              "group": "",
+              "value": "43.4",
+              "unit": "percent",
+              "source": {
+                "text": "43.4%",
+                "word_ids": [
+                  "2307.12856v4:p7:w23"
+                ],
+                "boxes": [
+                  [
+                    248.33456420898438,
+                    123.0671615600586,
+                    267.6733703613281,
+                    130.55410766601562
+                  ]
+                ]
+              },
+              "region_id": "region:2307.12856v4-table-1",
+              "header": "L = 2048"
+            },
+            {
+              "id": "measurement:2307.12856v4-table-1:b0:r2:c2",
+              "row": "Long-T5-Base",
+              "group": "",
+              "value": "53.1",
+              "unit": "percent",
+              "source": {
+                "text": "53.1%",
+                "word_ids": [
+                  "2307.12856v4:p7:w29"
+                ],
+                "boxes": [
+                  [
+                    248.33499145507812,
+                    131.31704711914062,
+                    267.6736145019531,
+                    138.87234497070312
+                  ]
+                ]
+              },
+              "region_id": "region:2307.12856v4-table-1",
+              "header": "L = 2048"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2307.12856v4-table-1:b0:r0:c2",
+          "measurement:2307.12856v4-table-1:b0:r1:c2",
+          "measurement:2307.12856v4-table-1:b0:r2:c2"
+        ],
+        "region_ids": [
+          "region:2307.12856v4-table-1"
+        ],
+        "source_text": ""
+      },
+      "review": {
+        "task_id": "2307.12856v4:numeric",
+        "unambiguous": false,
+        "source_supported": true,
+        "explanation": "The question identifies the paper, Table 1, the L = 2048 setting, the three rows, and the metric (percent), and the min operation matches the reference (34). However, the row list is ambiguous: it names 'Long-T5-Base' twice, while the reference rows are Flan-T5-Base, Long-T5-Base, and a second Long-T5-Base row (likely a different configuration). The duplicate row label makes the population unclear, so the draft is ambiguous even though the answer is supported."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "34",
+        "decimal_approximation": "34",
+        "operation": "min",
+        "unit": "percent",
+        "count": 3,
+        "selected_rows": [
+          "Flan-T5-Base"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2307.12856v4-table-1:b0:r0:c2",
+            "row": "Flan-T5-Base",
+            "group": "",
+            "value": "34.0",
+            "unit": "percent",
+            "source": {
+              "text": "34.0%",
+              "word_ids": [
+                "2307.12856v4:p7:w19"
+              ],
+              "boxes": [
+                [
+                  248.33456420898438,
+                  114.74800872802734,
+                  267.6733703613281,
+                  122.23495483398438
+                ]
+              ]
+            },
+            "region_id": "region:2307.12856v4-table-1",
+            "header": "L = 2048"
+          },
+          {
+            "id": "measurement:2307.12856v4-table-1:b0:r1:c2",
+            "row": "Long-T5-Base",
+            "group": "",
+            "value": "43.4",
+            "unit": "percent",
+            "source": {
+              "text": "43.4%",
+              "word_ids": [
+                "2307.12856v4:p7:w23"
+              ],
+              "boxes": [
+                [
+                  248.33456420898438,
+                  123.0671615600586,
+                  267.6733703613281,
+                  130.55410766601562
+                ]
+              ]
+            },
+            "region_id": "region:2307.12856v4-table-1",
+            "header": "L = 2048"
+          },
+          {
+            "id": "measurement:2307.12856v4-table-1:b0:r2:c2",
+            "row": "Long-T5-Base",
+            "group": "",
+            "value": "53.1",
+            "unit": "percent",
+            "source": {
+              "text": "53.1%",
+              "word_ids": [
+                "2307.12856v4:p7:w29"
+              ],
+              "boxes": [
+                [
+                  248.33499145507812,
+                  131.31704711914062,
+                  267.6736145019531,
+                  138.87234497070312
+                ]
+              ]
+            },
+            "region_id": "region:2307.12856v4-table-1",
+            "header": "L = 2048"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2307.12856v4:text:0",
+      "question": "In the real-estate example flow, how do HTML-T5 and Flan-U-PaLM divide the work to turn a user instruction into an executable program?",
+      "answer": "HTML-T5 handles the planning and grounding stage: it \"iteratively predicts a decomposed sub-instruction and task-relevant snippet (orange) in a closed-loop manner, conditioning on the HTML documents, instruction (yellow), and history of past predictions (green).\" Flan-U-PaLM then handles program synthesis: it \"is prompted with sub-instruction and snippet (orange) to decode python programs (blue).\" So HTML-T5 decomposes and grounds the instruction to relevant HTML, and Flan-U-PaLM converts that grounded sub-instruction and snippet into Python code.",
+      "quote": "iteratively predicts a decomposed sub-instruction and task-relevant snippet (orange) in a closed-loop manner",
+      "id": "2307.12856v4:text:0",
+      "paper_ids": [
+        "2307.12856v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2307.12856v4:text:0",
+        "kind": "figure_context",
+        "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+        "short_name": "A Real-World WebAgent with Planning, Long Context Understanding, and P",
+        "section": [
+          "D WEBAGENT EXAMPLE FLOW IN REAL-ESTATE WEBSITE"
+        ],
+        "source_text": "Figure 6: An example flow with planning, summarization, and grounded program synthesis in the real estate website. HTML-T5 iteratively predicts a decomposed sub-instruction and task-relevant snippet (orange) in a closed-loop manner, conditioning on the HTML documents, instruction (yellow), and history of past predictions (green). Flan-U-PaLM is prompted with sub-instruction and snippet (orange) to decode python programs (blue).",
+        "source_ids": [
+          "passage:2307.12856v4:paragraph:#/texts/285:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2307.12856v4:texts/285:text-0"
+        ],
+        "region_ids": [
+          "2307.12856v4-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2307.12856v4:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the division of work between HTML-T5 and Flan-U-PaLM in the real-estate example flow, which matches the figure caption. The answer is fully supported by the caption text: HTML-T5 predicts sub-instructions and snippets in a closed loop, and Flan-U-PaLM decodes Python programs from the sub-instruction and snippet. No unseen image details are invented; the answer relies only on the provided caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "HTML-T5 handles the planning and grounding stage: it \"iteratively predicts a decomposed sub-instruction and task-relevant snippet (orange) in a closed-loop manner, conditioning on the HTML documents, instruction (yellow), and history of past predictions (green).\" Flan-U-PaLM then handles program synthesis: it \"is prompted with sub-instruction and snippet (orange) to decode python programs (blue).\" So HTML-T5 decomposes and grounds the instruction to relevant HTML, and Flan-U-PaLM converts that grounded sub-instruction and snippet into Python code.",
+        "source_quote": "iteratively predicts a decomposed sub-instruction and task-relevant snippet (orange) in a closed-loop manner"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2307.12856v4:text:1",
+      "question": "Why does HTML-T5 use longer span lengths such as 8 or 64 rather than the commonly used span length of 3 for HTML documents?",
+      "answer": "The paper argues that short spans of length 3 often capture less meaningful HTML chunks such as \"</, id=, or \">\", where \"the signal-to-noise ratio can be significantly lower than natural language text.\" Longer spans can instead contain more semantically meaningful chunks like \"<form class=\" or type=\"submit\">\". Empirically, the authors find that \"setting \u00b5 \u2208 {8, 64} yields the optimal mixture for HTML documents.\"",
+      "quote": "the signal-to-noise ratio can be significantly lower than natural language text",
+      "id": "2307.12856v4:text:1",
+      "paper_ids": [
+        "2307.12856v4"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2307.12856v4:text:1",
+        "kind": "method",
+        "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+        "short_name": "A Real-World WebAgent with Planning, Long Context Understanding, and P",
+        "section": [
+          "3 WEBAGENT",
+          "3.1 HTML-T5"
+        ],
+        "source_text": "et al., 2020; Tay et al., 2022; Ainslie et al., 2023). While a span length of \u00b5 = 3 is commonly used, such short spans often mask less meaningful chunks in HTML documents, such as </, id=, or \"> (Figure 4), where the signal-to-noise ratio can be significantly lower than natural language text. In contrast, longer spans can contain more semantically meaningful chunks, such as <form class=\" or type=\"submit\">. Our empirical findings indicate that setting \u00b5 \u2208 {8, 64} yields the optimal mixture for HTML documents (Section 4.2).",
+        "source_ids": [
+          "passage:2307.12856v4:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2307.12856v4:texts/101:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2307.12856v4:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why HTML-T5 uses longer span lengths (8 or 64) instead of 3 for HTML documents, matching the method passage. The answer accurately reflects the source: short spans capture less meaningful chunks with lower signal-to-noise, longer spans capture more semantically meaningful chunks, and \u00b5 \u2208 {8, 64} yields the optimal mixture. No conditions or answers are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper argues that short spans of length 3 often capture less meaningful HTML chunks such as \"</, id=, or \">\", where \"the signal-to-noise ratio can be significantly lower than natural language text.\" Longer spans can instead contain more semantically meaningful chunks like \"<form class=\" or type=\"submit\">\". Empirically, the authors find that \"setting \u00b5 \u2208 {8, 64} yields the optimal mixture for HTML documents.\"",
+        "source_quote": "the signal-to-noise ratio can be significantly lower than natural language text"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4847.069791983813,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1462,
+        "completion_tokens": 487,
+        "total_tokens": 1949,
+        "cost": 0.000429681,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000429681,
+          "upstream_inference_prompt_cost": 0.000214914,
+          "upstream_inference_completions_cost": 0.000214767
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3260.535500012338,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1808,
+        "completion_tokens": 395,
+        "total_tokens": 2203,
+        "cost": 0.000439971,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000439971,
+          "upstream_inference_prompt_cost": 0.000265776,
+          "upstream_inference_completions_cost": 0.000174195
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}
