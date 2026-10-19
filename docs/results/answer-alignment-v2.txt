@@ -1,0 +1,110 @@
+Answer alignment: one frozen pass
+All 26 unchanged natural visual questions; 4 method failures +4 successes, 3 caption failures +3 successes, 4 numerical successes. Controls selected by stable hash before inference. Targeted regression workload, not a representative corpus-wide accuracy estimate. One fresh answer per system; no score-based retries. Previous predictions reassessed under the same question-scoped rubric, anonymously alongside current engine and text RAG.
+Automatic, blinded joint assessment; fallible development labels, not human gold.
+The chart slice is the full unchanged 26-question set; other categories are targeted regression checks.
+{
+  "figure_context": {
+    "previous": {
+      "unanswered": 3,
+      "complete": 3
+    },
+    "current": {
+      "complete": 6
+    },
+    "text": {
+      "complete": 6
+    }
+  },
+  "method": {
+    "previous": {
+      "unanswered": 3,
+      "wrong": 1,
+      "complete": 4
+    },
+    "current": {
+      "unanswered": 3,
+      "complete": 5
+    },
+    "text": {
+      "complete": 8
+    }
+  },
+  "numerical": {
+    "previous": {
+      "complete": 4
+    },
+    "current": {
+      "complete": 4
+    },
+    "text": {
+      "unanswered": 4
+    }
+  },
+  "visual_chart": {
+    "previous": {
+      "partial": 1,
+      "wrong": 4,
+      "complete": 14,
+      "unanswered": 7
+    },
+    "current": {
+      "unanswered": 10,
+      "complete": 11,
+      "wrong": 3,
+      "partial": 2
+    },
+    "text": {
+      "unanswered": 20,
+      "partial": 4,
+      "complete": 2
+    }
+  }
+}
+Routes: {'P05': 53, 'N_ORDER': 4}
+Recovered: ['VIS-009', 'VIS-020', '2504.07079v1:text:1:rephrased', '2605.24785v2:text:0', '2605.24786v1:text:0', '2311.18751v3:text:0:rephrased']
+Regressions: ['VIS-006', 'VIS-028', 'VIS-029', 'VIS-031', 'VIS-032']
+
+VIS-001 visual_chart {'text': 'unanswered', 'current': 'unanswered', 'previous': 'partial'} | In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?
+VIS-002 visual_chart {'text': 'unanswered', 'previous': 'wrong', 'current': 'unanswered'} | In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?
+VIS-003 visual_chart {'previous': 'complete', 'text': 'unanswered', 'current': 'complete'} | In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?
+VIS-004 visual_chart {'previous': 'complete', 'text': 'unanswered', 'current': 'complete'} | In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?
+VIS-006 visual_chart {'current': 'unanswered', 'text': 'unanswered', 'previous': 'complete'} | In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?
+VIS-008 visual_chart {'text': 'unanswered', 'current': 'unanswered', 'previous': 'unanswered'} | In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?
+VIS-009 visual_chart {'previous': 'unanswered', 'text': 'unanswered', 'current': 'complete'} | In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?
+VIS-010 visual_chart {'previous': 'unanswered', 'text': 'unanswered', 'current': 'unanswered'} | In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?
+VIS-011 visual_chart {'text': 'unanswered', 'current': 'unanswered', 'previous': 'unanswered'} | In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?
+VIS-012 visual_chart {'previous': 'complete', 'current': 'complete', 'text': 'unanswered'} | For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?
+VIS-013 visual_chart {'current': 'unanswered', 'text': 'partial', 'previous': 'wrong'} | In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?
+VIS-014 visual_chart {'previous': 'wrong', 'text': 'unanswered', 'current': 'wrong'} | In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?
+VIS-017 visual_chart {'text': 'unanswered', 'previous': 'complete', 'current': 'complete'} | In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?
+VIS-018 visual_chart {'current': 'complete', 'text': 'partial', 'previous': 'complete'} | On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?
+VIS-020 visual_chart {'current': 'complete', 'previous': 'unanswered', 'text': 'unanswered'} | In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?
+VIS-021 visual_chart {'text': 'unanswered', 'previous': 'complete', 'current': 'complete'} | In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?
+VIS-022 visual_chart {'current': 'unanswered', 'text': 'unanswered', 'previous': 'unanswered'} | In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?
+VIS-023 visual_chart {'previous': 'complete', 'text': 'unanswered', 'current': 'complete'} | In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?
+VIS-024 visual_chart {'text': 'unanswered', 'current': 'wrong', 'previous': 'unanswered'} | In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?
+VIS-025 visual_chart {'text': 'unanswered', 'previous': 'complete', 'current': 'complete'} | In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?
+VIS-026 visual_chart {'previous': 'wrong', 'text': 'partial', 'current': 'unanswered'} | In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?
+VIS-027 visual_chart {'previous': 'complete', 'current': 'complete', 'text': 'complete'} | In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?
+VIS-028 visual_chart {'current': 'partial', 'previous': 'complete', 'text': 'unanswered'} | In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?
+VIS-029 visual_chart {'previous': 'complete', 'text': 'partial', 'current': 'unanswered'} | In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?
+VIS-031 visual_chart {'text': 'unanswered', 'current': 'wrong', 'previous': 'complete'} | In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?
+VIS-032 visual_chart {'current': 'partial', 'previous': 'complete', 'text': 'complete'} | In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?
+2210.03945v2:text:1 method {'previous': 'unanswered', 'text': 'complete', 'current': 'unanswered'} | Why do the authors conclude that T5-based encoder-decoder models perform best across the HTML understanding tasks, and what evidence do they give comparing them to larger decoder-only and encoder-only models?
+2305.16653v1:text:1 method {'previous': 'unanswered', 'current': 'unanswered', 'text': 'complete'} | How does AdaPlanner's demonstration set for the MiniWoB++ evaluation compare with the sample counts used by RCI and CC-Net?
+2406.12814v3:text:1 method {'previous': 'wrong', 'text': 'complete', 'current': 'unanswered'} | How is the black-box prompt injection attack carried out in the text access setting of the paper's VisualWebArena experiments, and why is no white-box prompt injection attack considered?
+2504.07079v1:text:1:rephrased method {'current': 'complete', 'previous': 'unanswered', 'text': 'complete'} | In SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills, what average relative improvement in success rate did integrating synthesized APIs produce across the four live websites, and how did the Car website differ in outcome and failure pattern?
+2605.24785v2:text:0 figure_context {'current': 'complete', 'previous': 'unanswered', 'text': 'complete'} | Why does PANDO achieve the lowest total token load across the baseline set in the per-task token decomposition, and how is the WALT offline bar handled in that comparison?
+2605.24786v1:text:0 figure_context {'current': 'complete', 'previous': 'unanswered', 'text': 'complete'} | In CONF-KV, how does the peak memory of the CONF-KV+INT8 variant compare with a 512-token sliding window across the evaluated models, and what does this imply for deployment on a single 80 GB H100?
+2311.18751v3:text:0:rephrased figure_context {'previous': 'unanswered', 'current': 'complete', 'text': 'complete'} | In the paper Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, the caption for the results comparing large language models with advanced backbones (gpt-4 for RCI and Synapse, text-davinci-003 for AdaPlanner) across MiniWoB and CompWoB reports that more capable models improve success rates but still struggle with compositional tasks and reverse-order instructions; why does the caption say this matters for deploying agents in the real world?
+2609.02885v1:text:1 method {'previous': 'complete', 'text': 'complete', 'current': 'complete'} | Why does the method use predicted-state matching rather than supervising generation of a fixed target like a textual transition summary or DOM/HTML/AXTree snapshot, and how is this training objective evaluated?
+2603.21362v3:text:0 method {'text': 'complete', 'previous': 'complete', 'current': 'complete'} | In AdaRubric's confidence-weighted evaluation stage, how do the Weighted Mean, Geometric Mean, and Min Score aggregation choices differ in what they enforce or suit, and what role does the recency-decay parameter play?
+2608.14641v1:text:1:recovered method {'text': 'complete', 'previous': 'complete', 'current': 'complete'} | In the paper "Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks", how is a router's operating point on a benchmark defined, and what are the two central coordinates of that metrics vector?
+2603.21357v4:text:1 method {'previous': 'complete', 'current': 'complete', 'text': 'complete'} | Why does AgentHER's multijudge (MJX) configuration justify its extra cost over the single-judge (SJ) configuration?
+2510.03285v1:text:0:rephrased figure_context {'text': 'complete', 'previous': 'complete', 'current': 'complete'} | In WAREX: Web Agent Reliability Evaluation on Existing Benchmarks, how does the framework's network proxy enable controlled web failures to reach the agent without altering the origin server?
+2609.33335v1:text:0:rephrased figure_context {'text': 'complete', 'current': 'complete', 'previous': 'complete'} | In "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training", how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions at the 710 fixed ALFWorld decision points, and what does the paper report about the size of that prediction-preference gap?
+2410.02052v5:text:0:rephrased figure_context {'previous': 'complete', 'text': 'complete', 'current': 'complete'} | In the paper "ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning", how does the in-context reflection-improvement loop for an R-MCTS agent let the agent reuse experience across tasks, and what does the agent contrast when generating a reflection?
+2608.15491v1:numeric:rephrased numerical {'text': 'unanswered', 'current': 'complete', 'previous': 'complete'} | In the paper HxAgent: Iterative Agent Planning for End-to-End Web Application Testing, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row in the sequence action generation performance evaluation on the real-world dataset?
+2509.21072v1:numeric:rephrased numerical {'current': 'complete', 'text': 'unanswered', 'previous': 'complete'} | In the Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution paper's success-rate comparison of baseline LLM and VLM agents on VisualWebArena, what is the maximum Success Rate (%) in the Classifieds column across the reported rows?
+2305.16653v1:numeric numerical {'text': 'unanswered', 'previous': 'complete', 'current': 'complete'} | In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?
+2405.20309v2:numeric:rephrased numerical {'current': 'complete', 'previous': 'complete', 'text': 'unanswered'} | In the Large Language Models Can Self-Improve At Web Agent Tasks paper's metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories, what is the maximum number of trajectories reported across the rows 'All Trajectories' and 'Plausible Trajectories P'?
