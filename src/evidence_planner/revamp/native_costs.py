@@ -18,6 +18,10 @@ from evidence_planner.revamp.source_adapter import digest, sha
 
 ROUTES = ("N_SCAN", "N_POST", "N_ORDER", "P05", "P06", "P05_POST", "P05_SCAN", "P06_POST", "P06_SCAN")
 FEATURES = (*ROUTES, "scanned", "posted", "covered", "subset_dimensions", "vector_dimensions", "witnesses", "attribute_probes", "attribute_build_rows", "entity_mib", "source_mib", "proof_records", "proof_mib", "metadata_rows", "search_passes", "join_regions", "join_rows", "materialized_mib", "aggregate_rows", "comparison_rows", "projection_rows")
+FEATURES = (*FEATURES, 'selection_count', 'source_count', 'selected_rows', 'requested_hits',
+            'eligible_vectors', 'eligible_fraction', 'region_filters', 'paper_filters',
+            'text_column', 'row_predicates', 'op_lookup', 'op_extrema', 'op_aggregate',
+            'op_distinct', 'op_paired', 'op_compare')
 
 
 def identity(api):
@@ -63,6 +67,18 @@ def work(api, q, plan, *, profile=None):
     out = dict.fromkeys(FEATURES, 0.0)
     out[plan] = 1.0
     if isinstance(q, Step):
+        out['selection_count'] = len(q.selections)
+        out['source_count'] = len({api.native.columns[api.native.aliases[s.column]]['region_id'] for s in q.selections})
+        out['selected_rows'] = sum(len(s.rows) if s.rows else api.native.columns[api.native.aliases[s.column]]['count'] for s in q.selections)
+        out['requested_hits'] = q.limit
+        out['text_column'] = sum(api.native.columns[api.native.aliases[s.column]]['datatype'] != 'number' for s in q.selections)
+        out['row_predicates'] = len(q.row_predicates) + len(q.source_memberships)
+        for name, operations in {
+            'lookup': {'lookup'}, 'extrema': {'min', 'max', 'top_k'},
+            'aggregate': {'sum', 'mean', 'count'}, 'distinct': {'distinct', 'count_distinct'},
+            'paired': {'difference', 'percentage_point_change', 'relative_change', 'ratio'}, 'compare': {'compare'},
+        }.items():
+            out['op_' + name] = float(q.operation in operations)
         for s in q.selections:
             conditions = predicates(q, s)
             g = api.native.columns[api.native.aliases[s.column]]
@@ -109,6 +125,8 @@ def work(api, q, plan, *, profile=None):
         profile = profile or retrieval_profile(api, q, api.eligible_vectors(q))
         subset, hits = profile['eligible'], profile['hits']
         fraction = subset / max(1, n)
+        out.update(requested_hits=q.limit, eligible_vectors=subset, eligible_fraction=fraction,
+                   region_filters=len(q.region_ids), paper_filters=len(q.paper_ids))
         # Expected global prefix size before metadata filtering. Exact FAISS may
         # rescan the Flat index while doubling its prefix; ties can add more work.
         prefix = min(n, max(2 * q.limit, q.limit + 1))

@@ -21,6 +21,9 @@ dependencies = [
 [project.optional-dependencies]
 extraction = ["docling>=2.55,<3"]
 charts = ["transformers>=4.50,<5", "torch>=2.6", "pillow>=11", "sentencepiece>=0.2"]
+estimator = [
+    "scikit-learn>=1.7,<2",
+]
 
 [dependency-groups]
 dev = ["pytest>=8.4,<10", "ruff>=0.12"]

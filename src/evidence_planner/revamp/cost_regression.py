@@ -6,6 +6,17 @@ from scipy.optimize import nnls
 
 def predict(model, features):
     x = np.asarray(features, dtype=float)
+    if model.get('model_family') == 'extra_trees_log':
+        # Portable numerical arrays, not pickle; sklearn is needed only to train.
+        x = x.astype(np.float32)
+        values = []
+        for tree in model['trees']:
+            node = 0
+            while tree['left'][node] != -1:
+                node = (tree['left'][node] if x[tree['feature'][node]] <= tree['threshold'][node]
+                        else tree['right'][node])
+            values.append(tree['value'][node])
+        return float(np.exp(np.clip(np.mean(values), -13, 20)))
     if model.get('model_family') == 'log_ridge':
         n = model['route_features']
         x = np.r_[x[:n], np.log1p(np.maximum(0, x[n:]))] / np.asarray(model['scales'])
