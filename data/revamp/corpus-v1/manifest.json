@@ -1,6 +1,6 @@
 {
   "protocol": "revamp-corpus-ingestion-v1",
-  "status": "prepared",
+  "status": "partial",
   "base": {
     "descriptor_path": "data/revamp/composite-units-v2/searchable.json",
     "descriptor": {
@@ -638,5 +638,43 @@
   "source_errors": [],
   "target_papers": 100,
   "retained_base_papers": 15,
-  "new_regions": 1494
+  "new_regions": 1494,
+  "outputs": [
+    {
+      "region_id": "1902.07257v1-table-0",
+      "paper_id": "1902.07257v1",
+      "path": "artifacts/revamp/corpus-v1/normalized/1902.07257v1-table-0.json",
+      "sha256": "105d3a87f664d2f78d3c51699e22bb42d91010f361dea746512bbf9512433859",
+      "status": "quarantined",
+      "accepted": 0,
+      "requests": 2
+    },
+    {
+      "region_id": "1902.07257v1-table-1",
+      "paper_id": "1902.07257v1",
+      "path": "artifacts/revamp/corpus-v1/normalized/1902.07257v1-table-1.json",
+      "sha256": "402911db4a89df9f9807133f79e21c9ff67654d79516bfffe7a31ca1d3de5638",
+      "status": "partial",
+      "accepted": 9,
+      "requests": 2
+    },
+    {
+      "region_id": "1902.07257v1-table-2",
+      "paper_id": "1902.07257v1",
+      "path": "artifacts/revamp/corpus-v1/normalized/1902.07257v1-table-2.json",
+      "sha256": "c0168d6bd7e96d06314e2a5210d83800c5edf6421e8fa14312676ec209dc9274",
+      "status": "source_checked_candidate",
+      "accepted": 4,
+      "requests": 1
+    },
+    {
+      "region_id": "1902.07257v1-table-3",
+      "paper_id": "1902.07257v1",
+      "path": "artifacts/revamp/corpus-v1/normalized/1902.07257v1-table-3.json",
+      "sha256": "c45331647d099786c2a292b409b1b9cf126450f9cfebd527c5fc6494a8febb39",
+      "status": "partial",
+      "accepted": 7,
+      "requests": 2
+    }
+  ]
 }
