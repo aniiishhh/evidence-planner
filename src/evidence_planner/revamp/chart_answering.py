@@ -19,6 +19,38 @@ VISION_MODEL = MODEL
 VISION_REVIEW_MODEL = MODEL
 MAX_IMAGES = 2
 MAX_IMAGE_BYTES = 6_000_000
+LABEL_REF = re.compile(r"\[\[(L\d+)\]\]")
+
+
+def label_aliases(figure):
+    """Separate source entity/settings labels from visually estimated quantities."""
+    labels = []
+    for kind in ("panels", "series"):
+        labels.extend({"text": x["label"], "role": kind, "panel_id": x.get("panel_id", x.get("id"))}
+                      for x in figure.get(kind, []) if x.get("label"))
+    for axis in figure.get("axes", []):
+        if axis.get("side") in {"x", "bottom"}:
+            labels.extend({"text": t["text"], "role": "horizontal_setting_label",
+                           "axis": axis.get("label", ""), "panel_id": axis.get("panel_id")}
+                          for t in axis.get("ticks", []) if t.get("text")
+                          and (not numeric_tokens(t["text"]) or t.get("word_ids")))
+    return {f"L{i}": value for i, value in enumerate(labels)}
+
+
+def render_observation(text, chart):
+    aliases = chart.get("label_aliases", {})
+    refs = LABEL_REF.findall(text)
+    if set(refs) - aliases.keys():
+        raise ValueError("Visual observation cites an unknown label")
+    residual = LABEL_REF.sub("", text)
+    # Backward-compatible literal entity names are checked as complete strings,
+    # rather than allowing every occurrence of a number found anywhere in a label.
+    names = [s.get("label", "") for s in [*chart["panels"], *chart["series"]]]
+    for name in sorted((n for n in names if n), key=len, reverse=True):
+        residual = re.sub(r"(?<!\w)" + re.escape(name) + r"(?!\w)", "", residual)
+    if numeric_tokens(residual):
+        raise ValueError("Visual observations cannot introduce numerical values")
+    return LABEL_REF.sub(lambda m: aliases[m[1]]["text"], text)
 
 
 class Observation(BaseModel):
@@ -134,6 +166,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                            "category_labels": [tick["text"] for axis in figure.get("axes", [])
                                if axis.get("side") in {"x", "bottom"} for tick in axis.get("ticks", [])
                                if any(c.isalpha() for c in tick.get("text", ""))]}
+            charts[rid]["label_aliases"] = label_aliases(figure)
             images.append({"region_id": rid, "raw": raw, "sha256": hashlib.sha256(raw).hexdigest(),
                            "source": api.source(region, rd), "render": render})
             total_bytes += len(raw)
@@ -184,6 +217,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
             for key, task in comparisons.items()}}
     schema["required"] = list(dict.fromkeys([*schema["required"], "category_checks"]))
     base = schema["$defs"]["Observation"]
+    base["properties"]["text"]["pattern"] = r"^(?:[^0-9]|\[\[L[0-9]+\]\])*$"
     schema["$defs"]["Observation"] = {"anyOf": [dict(base, properties=base["properties"] | {
         "region_id": {"type": "string", "enum": [rid]},
         "panel_ids": {"type": "array", "minItems": 1, "maxItems": 4,
@@ -201,7 +235,11 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
              "Do not summarize before inspecting each entry. Use indistinguishable for a near tie you cannot resolve; never force a direction. "
              "Metadata is a hint and may be incomplete or wrong; use the image to resolve it. Context is not proof of a visual trend. "
              "Attach each observation to its offered region and panel IDs (use multiple panels for cross-panel comparisons). "
-             "Do NOT output numerical readings, tick values, estimates, arithmetic or exact coordinates. Numeric model names printed in metadata are allowed. "
+             "Use [[L...]] references from each chart's label_aliases to mention model names or horizontal settings containing digits. "
+             "For example use '[[L0]] is higher than [[L1]]', NOT numeric characters in prose. Code restores the literal labels. "
+             "Horizontal setting labels identify positions/conditions, never measured vertical values. "
+             "Do NOT output measured numbers, numerical gaps, vertical tick values, estimates, arithmetic or exact coordinates, even when printed. "
+             "Describe sizes and gaps in words; inspect growth, plateaus and exceptions, not just first/last points. "
              "An exact unlabelled coordinate cannot be recovered: give a limitation without guessing its value. Say when unreadable. "
              "Use concise complete statements covering each requested part; observations=[], unreadable_regions=[...] if nothing is legible."},
             {"role": "user", "content": [{"type": "text", "text": json.dumps(payload)}, *image_content(images)]},
@@ -210,20 +248,21 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
         if set(reading.unreadable_regions) - charts.keys():
             raise ValueError("Unrecognized unreadable chart")
         image_map = {image["region_id"]: image for image in images}
-        added = []
+        added, rejected = [], []
         for index, observation in enumerate(reading.observations):
             if observation.region_id not in charts or observation.region_id in reading.unreadable_regions:
                 raise ValueError("Observation has no readable source image")
             chart = charts[observation.region_id]
             if set(observation.panel_ids) - {p["id"] for p in chart["panels"]}:
                 raise ValueError("Observation cites an unknown source panel")
-            names = " ".join([*(s.get("label", "") for s in [*chart["panels"], *chart["series"]]),
-                              *chart["category_labels"]])
-            if numeric_tokens(observation.text) - numeric_tokens(names):
-                raise ValueError("Visual observations cannot introduce numerical values")
+            try:
+                text = render_observation(observation.text, chart)
+            except ValueError as error:
+                rejected.append({"region_id": observation.region_id, "reason": str(error)})
+                continue
             image = image_map[observation.region_id]
             added.append({"id": "visual:" + image["sha256"] + ":" + str(index), "kind": "visual_observation",
-                "text": "Visual reading (qualitative, not a verbatim paper quote): " + observation.text,
+                "text": "Visual reading (qualitative, not a verbatim paper quote): " + text,
                 "source": image["source"], "panel_ids": observation.panel_ids,
                 "observation_kind": observation.kind, "image_sha256": image["sha256"],
                 "model": VISION_MODEL})
@@ -255,8 +294,15 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                     "panel_ids": [task["panel_id"]], "observation_kind": "comparison", "image_sha256": image["sha256"],
                     "model": VISION_MODEL})
         result["evidence"].extend(added)
+        info["rejected_observations"] = rejected
+        if rejected and not added:
+            info.update(status="unavailable", reason="No valid qualitative observations",
+                        detail=rejected[0]["reason"])
+            images = []
+        else:
+            info.update(status="ok")
         info.update(category_checks=reading.category_checks, unresolved_categories=unresolved)
-        info.update(status="ok", observations=len(added), unreadable_regions=reading.unreadable_regions,
+        info.update(observations=len(added), unreadable_regions=reading.unreadable_regions,
                     provider_replayed=raw.get("replayed", False),
                     request_sha256=hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest())
     except (ValueError, RuntimeError, KeyError, IndexError, httpx.HTTPError) as error:
@@ -289,6 +335,8 @@ def qualify_chart_answer(answer, info):
     if info.get("unresolved_categories"):
         caveats.append("Some category bars could not be separated reliably: "
                        + "; ".join(info["unresolved_categories"]) + ".")
+    if info.get("rejected_observations"):
+        caveats.append("Some proposed chart observations failed validation and were excluded.")
     if info.get("omitted_regions"):
         caveats.append("The image budget omitted some candidate charts; visual coverage is incomplete.")
     if caveats:

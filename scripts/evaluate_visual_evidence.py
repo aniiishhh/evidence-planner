@@ -27,6 +27,7 @@ from evidence_planner.text_indexing import atomic_json
 OUT = Path('artifacts/revamp/visual-evidence-v1')
 QA = Path('data/revamp/corpus-v1/qa/visual-chart-v1.json')
 DESCRIPTOR = 'data/revamp/corpus-v1/searchable.json'
+RESULTS = Path('docs/results/visual-evidence-v1')
 
 
 class Reference(BaseModel):
@@ -433,7 +434,7 @@ def report():
         row['diagnostic_bucket'] = reason
         failures[reason] += 1
     inv = read(OUT / 'inventory.json')
-    result = {'protocol': 'visual-evidence-v1', 'questions': len(rows), 'papers': len({r['paper_id'] for r in rows}),
+    result = {'protocol': read(QA)['protocol'], 'questions': len(rows), 'papers': len({r['paper_id'] for r in rows}),
         'inventory': {k: v for k, v in inv.items() if k != 'candidates'},
         'category': 'visual_chart', 'qualification': read(QA)['qualification'],
         'grade_counts': {v: dict(Counter(r[v+'_grade'] for r in rows)) for v in ('engine', 'text')},
@@ -459,7 +460,7 @@ def report():
         'rows': rows, 'audits': audits, 'manifest_sha256': sha(OUT / 'manifest.json'),
         'summary_harness_sha256': sha(__file__),
         'harness_repair': read(OUT / 'harness-repair.json') if (OUT / 'harness-repair.json').exists() else None}
-    save(Path('docs/results/visual-evidence-v1.json'), result)
+    save(RESULTS.with_suffix('.json'), result)
     lines = ['Visual/chart evidence evaluation (100-paper corpus)',
         f"{len(rows)} frozen questions across {result['papers']} papers; automated image-checked references.",
         f"Complete answers on {len(scorable)} paired scorable questions: engine {sum(r['engine_grade']=='complete' for r in scorable)}, text-only RAG {sum(r['text_grade']=='complete' for r in scorable)}.",
@@ -477,7 +478,7 @@ def report():
     if result['harness_repair']:
         lines.insert(-1, 'One instrumentation-only retry is documented in harness_repair; original attempt, judgment, vectors and timings remain archived. No score-based retry of engine failures.')
     lines.extend(f"{r['id']} [{r['subcategory']}] engine={r['engine_grade']} text={r['text_grade']} image={r['expected_image_used']} | {r['question']}" for r in rows)
-    Path('docs/results/visual-evidence-v1.txt').write_text('\n'.join(lines) + '\n')
+    RESULTS.with_suffix('.txt').write_text('\n'.join(lines) + '\n')
     print(json.dumps({k: v for k, v in result.items() if k not in ('rows', 'audits')}), flush=True)
 
 

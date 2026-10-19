@@ -60,6 +60,59 @@ def test_source_images_are_attached_and_only_qualitative_evidence_is_added(fixtu
     assert packet(result)['S1']['image_sha256']==images[0]['sha256']
 
 
+def test_numeric_entity_and_setting_labels_are_resolved_without_allowing_measured_values(fixture):
+    from evidence_planner.revamp.chart_answering import label_aliases, render_observation
+
+    figure = {'panels': [], 'series': [{'label': 'Qwen-7B', 'panel_id': 'p0'}], 'axes': [
+        {'side': 'x', 'label': 'Training size', 'ticks': [{'text': '64', 'word_ids': ['source-word']}]},
+        {'side': 'left', 'label': 'Score', 'ticks': [{'text': '87.6', 'word_ids': ['score-tick']}]}]}
+    aliases = label_aliases(figure)
+    assert [v['text'] for v in aliases.values()] == ['Qwen-7B', '64']
+    chart = dict(figure, label_aliases=aliases)
+    assert render_observation('[[L0]] has its largest advantage at setting [[L1]].', chart) == 'Qwen-7B has its largest advantage at setting 64.'
+    with pytest.raises(ValueError, match='numerical values'):
+        render_observation('Qwen-7B scores 7.', chart)
+    with pytest.raises(ValueError, match='unknown label'):
+        render_observation('[[L99]] is higher.', chart)
+
+
+def test_bad_scalar_does_not_discard_other_valid_chart_observations(fixture):
+    api, query, result = fixture
+    response = {'observations': [observation(), observation(text='The score is 87.6.')], 'unreadable_regions': []}
+    info, images = read_chart_context(api, query.question, query, result, provider_factory=provider(response, []))
+    assert info['status'] == 'ok' and images and len(result['evidence']) == 1
+    assert len(info['rejected_observations']) == 1
+    assert '87.6' not in result['evidence'][0]['text']
+
+
+@pytest.mark.parametrize('repair_ok', [True, False])
+def test_visual_writer_gets_only_one_checked_wording_repair(repair_ok):
+    from evidence_planner.revamp.synthesis import synthesize
+
+    calls = []
+    evidence = {'id': 'v', 'kind': 'visual_observation', 'text': 'Multi-turn Action rises faster than One-turn Action.',
+                'source': {}, 'image_sha256': 'hash', 'panel_ids': ['p'], 'observation_kind': 'comparison'}
+
+    class Writer:
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, messages, **kwargs):
+            calls.append(messages)
+            payload = json.loads(messages[1]['content'])
+            span = next(iter(payload['support_spans']['S1']))
+            good = repair_ok and len(calls) == 2
+            text = evidence['text'] if good else 'Multi-turn Action scores 99.'
+            return {'response': {'choices': [{'message': {'content': json.dumps({'sentences': [
+                {'text': text, 'supports': [{'source': 'S1', 'span': span}]}], 'limitations': []})}}]},
+                'replayed': False}
+
+    answer = synthesize('How do the methods compare?', {'evidence': [evidence], 'measurements': []},
+                        'generation', provider_factory=Writer)
+    assert len(calls) == 2
+    assert answer['status'] == ('grounded_candidate' if repair_ok else 'rejected_unsupported_output')
+    assert '99' not in ' '.join(s['text'] for s in answer['sentences'])
+
+
 def test_changed_pdf_cannot_replace_a_verified_stored_chart_crop(tmp_path):
     from evidence_planner.revamp.chart_answering import sharper_source_crop
 
