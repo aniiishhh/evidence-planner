@@ -71,6 +71,8 @@ def sharper_source_crop(api, rid, original):
             if rect.is_empty or rect.is_infinite or not page.rect.contains(rect):
                 raise ValueError("Invalid chart source geometry")
             dpi = min(288, 2200 * 72 / rect.width)
+            if dpi <= transform.get("dpi", 144):
+                return original, {"method": "verified_stored_crop", "reason": "no_resolution_gain"}
             pixmap = page.get_pixmap(clip=rect, dpi=round(dpi), alpha=False)
             rendered = pixmap.tobytes("png")
         if len(rendered) > MAX_IMAGE_BYTES // MAX_IMAGES:

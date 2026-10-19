@@ -13,7 +13,12 @@ from evidence_planner.revamp.compilation_contract import (
     expand_population,
     prune_redundant_steps,
 )
-from evidence_planner.revamp.grounded_query import Program, RowPredicate, Selection, compile_question
+from evidence_planner.revamp.grounded_query import (
+    Program,
+    RowPredicate,
+    Selection,
+    compile_question,
+)
 from evidence_planner.revamp.row_predicates import apply
 from evidence_planner.revamp.scope_selection import multi_paper_hints
 
@@ -51,6 +56,25 @@ def test_mean_count_normalization_preserves_population_and_missingness(api):
     assert program.steps == [mean, missing, subset]
 
 
+def test_normalization_cannot_erase_a_source_membership_condition(api):
+    from evidence_planner.revamp.grounded_query import SourceMembership
+
+    mean = step(operation="mean")
+    count = step(operation="count", source_memberships=[SourceMembership(
+        target_column="c0", source_column="c0", source_rows=["r0"])])
+    program = Program(steps=[mean, count], unresolved=[])
+    prune_redundant_steps(program, api.native)
+    assert program.steps == [mean, count]
+
+
+def test_normalization_rejects_unknown_rows_before_they_can_be_pruned(api):
+    pair = step(operation="difference", selections=[Selection(column="c0", rows=["r1"]),
+                                                    Selection(column="c0", rows=["r0"])])
+    invalid = step(selections=[Selection(column="c0", rows=["not-a-row"])])
+    with pytest.raises(ValueError, match="source row"):
+        prune_redundant_steps(Program(steps=[pair, invalid], unresolved=[]), api.native)
+
+
 def test_operand_lookup_normalization_does_not_drop_other_rows_or_bounds(api):
     pair = step(operation="difference", selections=[Selection(column="c0", rows=["r1"]),
                                                     Selection(column="c0", rows=["r0"])])
@@ -82,6 +106,7 @@ def test_separate_results_preserve_reporting_papers_without_adding_benchmark():
     papers = {p: {"short_name": p} for p in ("Alpha", "Beta", "Arena")}
     assert multi_paper_hints("Give separate results: Alpha's cost and Beta's improvement on Arena.",
                              papers, ["Alpha"]) == ["Alpha", "Beta"]
+
 
 
 def test_parallel_translators_share_only_original_input_and_close_clients(api):

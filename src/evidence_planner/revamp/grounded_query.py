@@ -503,7 +503,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
         wire["list_memberships"] = offerings(catalog, wire["columns"])
         from evidence_planner.revamp.compilation_contract import continuation_columns
 
-        wire["continuation_column_families"] = continuation_columns(wire)
+        wire["continuation_column_families"] = continuation_columns(wire, catalog)
         wire["required_attribute_ids"] = scope.attribute_ids
         offered_attributes = {a["id"]: a for a in wire.get("attributes", [])}
         if set(scope.attribute_ids) - offered_attributes.keys():
@@ -565,9 +565,11 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
 
             for step in value.steps:
                 bind_conditions(step)
-                expand_population(step, wire)
+                expand_population(step, wire, catalog)
                 apply(step, catalog)
             prune_redundant_steps(value, catalog)
+            if not value.steps:
+                raise ValueError("No supported source operation after normalization")
             for step in value.steps:
                 _, spans = apply_memberships(step, catalog, wire["list_memberships"])
                 supports.update({s["id"]: s for s in spans})

@@ -60,6 +60,32 @@ def test_source_images_are_attached_and_only_qualitative_evidence_is_added(fixtu
     assert packet(result)['S1']['image_sha256']==images[0]['sha256']
 
 
+def test_changed_pdf_cannot_replace_a_verified_stored_chart_crop(tmp_path):
+    from evidence_planner.revamp.chart_answering import sharper_source_crop
+
+    path = tmp_path / "data/papers/source.pdf"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"changed PDF bytes")
+    records = {
+        "region:r": {"paper_id": "p", "anchor_ids": ["a"]},
+        "a": {"data": {"transform": {"pixel_size": [950, 240], "dpi": 144}}},
+        "paper:p": {"data": {"pdf_path": "data/papers/source.pdf", "pdf_sha256": "not-the-file-hash"}},
+    }
+    api = SimpleNamespace(root=tmp_path, store=SimpleNamespace(get=records.__getitem__))
+    raw, info = sharper_source_crop(api, "region:r", b"verified original")
+    assert raw == b"verified original"
+    assert info == {"method": "verified_stored_crop", "rerender_error": "ValueError"}
+
+
+def test_legible_stored_crop_does_not_open_or_read_source_pdf():
+    from evidence_planner.revamp.chart_answering import sharper_source_crop
+
+    records = {"r": {"anchor_ids": ["a"]},
+               "a": {"data": {"transform": {"pixel_size": [1900, 800], "dpi": 288}}}}
+    api = SimpleNamespace(store=SimpleNamespace(get=records.__getitem__))
+    assert sharper_source_crop(api, "r", b"verified") == (b"verified", {"method": "verified_stored_crop"})
+
+
 @pytest.mark.parametrize('changes', [dict(region_id='foreign'),dict(panel_ids=['foreign']),dict(text='The exact reward is 87.6.')])
 def test_wrong_image_panel_or_invented_scalar_is_rejected(fixture, changes):
     api, query, result=fixture

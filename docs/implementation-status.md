@@ -4,7 +4,15 @@ Updated October 18, 2026. **The revamped pilot runs; general reliable paper answ
 
 **Current production query-model policy:** DeepSeek v4.1 Flash through the existing OpenRouter route now handles chart reading, answer writing and review, as well as query compilation. Existing validation stages remain in place. Ingestion models and embeddings are unchanged. Earlier Gemma/Qwen chart results below are historical; the separate quick DeepSeek-only experiment is saved under `artifacts/revamp/deepseek-chart-quick-v1/` and does not establish a new production-wide accuracy or latency score.
 
-## Latest scoped update: finish checklist part 6
+## Latest scoped update: compiler accuracy and latency follow-up
+
+Executable conditions replace ignored prose filters; NOT IN excludes literal source categories with unknowns preserved. Independent translations run concurrently on separate clients. Lossless normalization removes redundant mean counts, operand lookups and source-list proof lookups without equating different memberships, missingness, bounds or populations. Full source-family requests follow explicit continuation links, matching native columns. Small source charts can re-render from pinned PDFs at higher resolution. The physical estimator and canonical data generation are unchanged.
+
+One selected 15-question run produced **10 complete, 3 partial, 2 unanswered**. Of 13 previously assessed questions, complete answers rose from 4 to 8, with all four complete controls preserved; both new wordings passed. Machine-only ranking, grouped means/counts, 104-record continuation counting and WALT's two-metric change now work. Median numerical-case latency fell from 8.72 s to 5.25 s, but the entire matched set improved only from 8.42 s to 8.05 s; chart and cross-paper requests remain slow. Three serial-versus-parallel controls include a slower repair-heavy result, so no universal concurrency speedup is claimed.
+
+A subsequent per-paper excerpt restriction did not help and was rolled back. Cross-paper decomposition, SteP task-list answering, near-equal bars, missing unit declarations and earlier-stage capability ownership remain open. The 90% target is not established; this follow-up does not replace the original whole-pilot score. 125 focused tests and lint passed. [Detailed retained results](results/compiler-followup-v1.json). No source-value edits, QA-ID routing, model swaps or safety-check removal. Work stopped before UI/package part 7.
+
+## Earlier scoped update: finish checklist part 6
 
 One frozen paired assessment is complete; stopped before part 7. Full production pipeline: **17/26 strict pilot successes** (15 complete answers and 2 correct refusals), **4 partial, 1 wrong, 4 unanswered**. Passage-only DeepSeek baseline: **7/26**. Four fresh prompts add 2/4 strict successes for each system. Across all 30, full pipeline is **19/30 (63.3%)**, baseline **9/30 (30.0%)**. Median latency: **7.43 s versus 2.07 s**. Partial answers remain outside the strict numerator; roughly 90% answer quality is not established.
 

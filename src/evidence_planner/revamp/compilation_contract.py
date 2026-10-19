@@ -14,7 +14,7 @@ def bind_conditions(step):
             known.add(condition.model_dump_json())
 
 
-def continuation_columns(wire):
+def continuation_columns(wire, catalog=None):
     """Only explicit source continuation links establish a column family."""
     parents = {c["region"]: c.get("continuation_of") for c in wire["columns"]}
 
@@ -30,13 +30,15 @@ def continuation_columns(wire):
 
     families = {}
     for column in wire["columns"]:
+        native = catalog.columns[catalog.aliases[column["id"]]] if catalog is not None else column
         identity = (column["paper"], root(column["region"]), column["header"], column["metric"],
-                    column["unit"], column["datatype"], column.get("section", ""))
+                    column["unit"], column["datatype"], column.get("section", ""),
+                    native.get("block"), native.get("column"))
         families.setdefault(identity, []).append(column["id"])
     return [aliases for aliases in families.values() if len(aliases) > 1]
 
 
-def expand_population(step, wire):
+def expand_population(step, wire, catalog=None):
     if step.population != "source_family":
         return
     if step.operation in {"difference", "percentage_point_change", "relative_change", "ratio", "compare"}:
@@ -46,7 +48,7 @@ def expand_population(step, wire):
     from evidence_planner.revamp.grounded_query import Selection
 
     selected = {s.column for s in step.selections}
-    for aliases in continuation_columns(wire):
+    for aliases in continuation_columns(wire, catalog):
         seeds = [s for s in step.selections if s.column in aliases]
         if not seeds:
             continue
@@ -66,6 +68,14 @@ def prune_redundant_steps(program, catalog):
     No values, question IDs, answers or model labels enter these rules.
     """
     def members(step):
+        for selection in step.selections:
+            if selection.column not in catalog.aliases:
+                raise ValueError("Unknown source column during normalization")
+            group = catalog.columns[catalog.aliases[selection.column]]
+            if len(selection.rows) != len(set(selection.rows)):
+                raise ValueError("Duplicate source-row selection")
+            if any(catalog.row_aliases.get(row) not in group["rows"] for row in selection.rows):
+                raise ValueError("Unknown or foreign source row during normalization")
         return {(catalog.aliases[s.column], catalog.row_aliases[row],
                  tuple(sorted((p.attribute_id, p.state) for p in predicates(step, s))))
                 for s in step.selections for row in
@@ -82,12 +92,14 @@ def prune_redundant_steps(program, catalog):
             if other is step:
                 continue
             if (step.operation == "count" and other.operation == "mean"
+                    and not step.source_memberships and not other.source_memberships
                     and step.count_mode == other.count_mode == "numeric"
                     and step.group_by == other.group_by and step.lower == other.lower
                     and step.upper == other.upper and step.lower_inclusive == other.lower_inclusive
                     and step.upper_inclusive == other.upper_inclusive and population == members(other)):
                 redundant = True  # Mean includes its exact contributing_count.
             if (step.operation == "lookup" and plain(step) and len(population) <= step.limit
+                    and not step.source_memberships and not other.source_memberships
                     and other.operation in {"difference", "percentage_point_change", "relative_change", "ratio"}
                     and plain(other) and population <= members(other)):
                 redundant = True  # Paired output already names both operands.
@@ -96,7 +108,7 @@ def prune_redundant_steps(program, catalog):
                 # accompany the numerical membership operation.
                 covered = {(catalog.aliases[m.source_column], catalog.row_aliases[r])
                            for m in other.source_memberships for r in m.source_rows}
-                if (covered and not step.attribute_filters and not step.row_predicates
+                if (covered and not step.source_memberships and not step.attribute_filters and not step.row_predicates
                         and all(not s.attribute_filters for s in step.selections)
                         and len(population) <= step.limit
                         and all((col, row) in covered for col, row, _ in population)):

@@ -1,0 +1,351 @@
+{
+  "date": "2026-10-18",
+  "scope": "Bounded compiler accuracy/latency follow-up; not a new whole-pilot score",
+  "implementation_commit": "20442f3",
+  "checkpoint_commit": "6439611",
+  "changes": [
+    "New model-facing conditions are executable source-field predicates, including NOT IN exclusions; prose-only conditions cannot pass compilation.",
+    "Primary and independent numerical translations run concurrently on separate clients, with unchanged original input and serial validation/one bounded repair.",
+    "Lossless normalizer removes counts already carried by means, complete operand lookups already returned by arithmetic, and redundant literal-list proof lookups. Different memberships, bounds, missingness and row populations are retained.",
+    "Source-family populations expand only through explicit continuation links and matching paper/header/metric/unit/section/native block and column identity.",
+    "Bounded multi-paper hints recognize separate-results wording; literal focus choices eliminate generated non-literal strings but do not guarantee correct source assignment.",
+    "Small chart crops re-render from the SHA-pinned source PDF at up to288dpi, with source geometry and new image hash. Original crops/database records stay intact."
+  ],
+  "results": {
+    "questions": 15,
+    "ratings": {
+      "complete": 10,
+      "partial": 3,
+      "unanswered": 2
+    },
+    "matched_previous_questions": 13,
+    "matched_previous_ratings": {
+      "wrong": 1,
+      "complete": 4,
+      "unanswered": 6,
+      "partial": 2
+    },
+    "matched_current_ratings": {
+      "complete": 8,
+      "partial": 3,
+      "unanswered": 2
+    },
+    "previously_complete_controls_preserved": true,
+    "main_route_counts": {
+      "N_ORDER": 10,
+      "N_POST": 2,
+      "P05": 7
+    }
+  },
+  "timing": {
+    "matched13_previous_median_seconds": 8.418912332970649,
+    "matched13_current_median_seconds": 8.046400708146393,
+    "numerical8_previous_median_seconds": 8.715516770957038,
+    "numerical8_current_median_seconds": 5.2507672710344195,
+    "serial_parallel_controls": [
+      {
+        "id": "RDEV-004",
+        "serial_compilation_seconds": 8.522237583063543,
+        "parallel_compilation_seconds": 9.378949041943997,
+        "serial_calls": 4,
+        "parallel_calls": 5
+      },
+      {
+        "id": "RDEV-006",
+        "serial_compilation_seconds": 6.450163417030126,
+        "parallel_compilation_seconds": 5.038821875117719,
+        "serial_calls": 3,
+        "parallel_calls": 3
+      },
+      {
+        "id": "RDEV-007",
+        "serial_compilation_seconds": 8.201098249759525,
+        "parallel_compilation_seconds": 3.889944958034903,
+        "serial_calls": 4,
+        "parallel_calls": 3
+      }
+    ],
+    "qualification": "Warm small samples with fresh model responses. Network and repair-call counts vary; the before/after medians do not isolate concurrency. Two serial/parallel controls are faster and one slower. Chart and cross-paper cases remain slow."
+  },
+  "source_gaps": {
+    "unit": "WebVoyager57.1 still lacks an explicit percentage declaration in the stored table evidence; no guessed unit was inserted.",
+    "ownership": "AgentOccam earlier-stage planning ownership remains unknown; no reporting-method property inherited by baselines.",
+    "chart": "BAGEL Agenda remains unresolved even at higher render resolution. No chart values/categories patched manually."
+  },
+  "rejected_experiment": {
+    "description": "A subsequent per-paper literal-clause enum attempted to eliminate wrong-source excerpts.",
+    "result": "FRESH-02 lost the previously recovered SteP result; both source requests chose the whole multi-source question. FRESH-04 still failed support validation.",
+    "action": "Rolled back the experiment. Both failed outputs are retained; not pooled into the first15-question results.",
+    "artifacts": "artifacts/revamp/compiler-followup-v1/scope-followup"
+  },
+  "verification": {
+    "focused_tests_passed": 125,
+    "ruff": "passed",
+    "original_part6_report_unchanged": true,
+    "production_source_generation_unchanged": true,
+    "manual_value_corrections": false,
+    "final_hardening": "After model runs, added only normalization guards for foreign/duplicate rows and unresolved membership predicates plus native block/column continuation identity. Verified offline; no further model rerun."
+  },
+  "qualification": [
+    "Coding-agent assessment against exposed development references, not independent human gold.",
+    "This selected follow-up is not90-percent whole-pilot accuracy. Original26-question results are preserved.",
+    "No answer-ID routing, route quotas, source-value patches or model/check removal.",
+    "Runtime cost-model identity excludes compiler/chart adapter changes; fitted per-route estimator remains applicable."
+  ],
+  "cases": [
+    {
+      "id": "RDEV-004",
+      "rating": "complete",
+      "finding": "Correct machine-only top3; executable NOT IN Human produces14.41,11.70,8.75.",
+      "previous_rating": "wrong",
+      "seconds": 9.388824915979058,
+      "model_calls": 5,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "GPT-4 [CoT=\u2713; UA Hint=\u2717] \u2014 SR: 14.41 percent. GPT-4 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 11.70 percent. GPT-3.5 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 8.75 percent.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-004.json",
+      "sha256": "31b86c66e6199962c963fb22379d2e6cf5d2d552fcdde89f53cf4d7c0eeeabd9"
+    },
+    {
+      "id": "RDEV-006",
+      "rating": "complete",
+      "finding": "Multimodal15.05 and16.37 only, excluding human.",
+      "previous_rating": "complete",
+      "seconds": 5.0468208328820765,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Multimodal GPT-4V [LLM Backbone=GPT-4V; Visual Backbone=-; Inputs=Image + Caps + Acc. Tree] \u2014 Success Rate (\u2191) Overall: 15.05 percent. Multimodal (SoM) GPT-4V [LLM Backbone=GPT-4V; Visual Backbone=-; Inputs=Image + Caps + SoM] \u2014 Success Rate (\u2191) Overall: 16.37 percent.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-006.json",
+      "sha256": "647aec47f768dee5ed737c05a04a5339c32be2cb41d50e7b2f8b80d05a76b471"
+    },
+    {
+      "id": "RDEV-007",
+      "rating": "complete",
+      "finding": "Four-stage cost447.37 USD.",
+      "previous_rating": "complete",
+      "seconds": 3.893637042026967,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Total \u00b7 Cost: 447.37 USD.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-007.json",
+      "sha256": "e7220123bb066150342e02e1c87a8dc12fd53961837961131585ec680ac443df"
+    },
+    {
+      "id": "RDEV-008",
+      "rating": "complete",
+      "finding": "Grouped means35.65(n2),53.95(n2),61.25(n6).",
+      "previous_rating": "unanswered",
+      "seconds": 4.5648347907699645,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Mean \u00b7 SR (%) \u2191 \u2014 gemini-2.5-flash: 53.95 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-4.1: 35.65 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-5-mini: 61.25 percent. Contributing values: 6.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-008.json",
+      "sha256": "440f69b4b9901349ff2d485371aeab46dc19fd69e56be41b55154d053ad0902d"
+    },
+    {
+      "id": "RDEV-009",
+      "rating": "complete",
+      "finding": "0 missing out of104 examined task records across both verified continuation regions.",
+      "previous_rating": "unanswered",
+      "seconds": 5.454713709186763,
+      "model_calls": 3,
+      "routes": [
+        "N_POST"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Missing-value count \u00b7 CC-Net / CC-Net: 0 count.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-009.json",
+      "sha256": "d08d80971b5e92a6f9ef5df87d50ecc6a4aa53be4d9f594ab64bd1fc048850fb"
+    },
+    {
+      "id": "RDEV-013",
+      "rating": "partial",
+      "finding": "Sharper PDF crop used; Agenda/near ties remain unresolved. Three supported decreases do not establish complete category coverage.",
+      "previous_rating": "partial",
+      "seconds": 10.730583833064884,
+      "model_calls": 4,
+      "routes": [
+        "P05"
+      ],
+      "answer_status": "partial_evidence",
+      "answer": "In the ToolQA panel, the chart readings indicate that Zero-Shot is higher than + BAGEL for GSM8K, Yelp, and AirBnB, while + BAGEL is higher for the Average category. For Agenda and Scirex, the bars are indistinguishable within the extraction margin, and the Scirex and GSM8K comparisons are also reported as unreadable in some readings.",
+      "limitations": [
+        "Some category bars could not be separated reliably: ToolQA: Agenda; ToolQA: GSM8K; ToolQA: Scirex."
+      ],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-013.json",
+      "sha256": "34584291970832f1905b25710023df29ed1333bb776b1177dfa5218f83776c77"
+    },
+    {
+      "id": "RDEV-014",
+      "rating": "complete",
+      "finding": "Increasing four observed values and logarithmic sample-size axis.",
+      "previous_rating": "complete",
+      "seconds": 8.046400708146393,
+      "model_calls": 4,
+      "routes": [
+        "P05"
+      ],
+      "answer_status": "grounded_candidate",
+      "answer": "As the training sample size increases, AutoWebWorld's overall success rate on WebVoyager monotonically improves from 3.92% \u2192 17.59% \u2192 19.09% \u2192 27.42%. The x-axis of Figure 4 is labeled 'Sample Size (Log Scale)', so sample size is plotted on a logarithmic scale.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-014.json",
+      "sha256": "859ca5e280c73962892169fff4452be1b67095bc03b06860d587d611373340dc"
+    },
+    {
+      "id": "RDEV-019",
+      "rating": "partial",
+      "finding": "Final configuration43.1 returned; five earlier planning ownerships remain unknown.",
+      "previous_rating": "partial",
+      "seconds": 5.687679458875209,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "AGENTOCCAM GPT-4-Turbo \u2014 SR (%) (#812): 43.1 percent.",
+      "limitations": [
+        "Capability applicability is unknown for 5 other configurations; this result covers source-supported members only."
+      ],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-019.json",
+      "sha256": "0888460d85ae7fbffff49acd003318a94a607a2d672612e241dae87e3f75667a"
+    },
+    {
+      "id": "RDEV-020",
+      "rating": "complete",
+      "finding": "57.5 to61.5(+4pp),8.9 to6.5(-2.4steps), correct switches/backbone.",
+      "previous_rating": "unanswered",
+      "seconds": 10.7824337920174,
+      "model_calls": 4,
+      "routes": [
+        "N_ORDER",
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Percentage-point change \u00b7 SR (%) \u2191: 4 percentage_points. Target: gpt-5-mini (61.5 percent); baseline: gpt-5-mini (57.5 percent). Difference \u00b7 avg #steps (\u2193): -2.4 steps. Target: gpt-5-mini (6.5 steps); baseline: gpt-5-mini (8.9 steps).",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-020.json",
+      "sha256": "36d5b45dfa518114f667bb39414e60ec5f86fb4b093ee2122ef8c1bce80c6399"
+    },
+    {
+      "id": "RDEV-021",
+      "rating": "unanswered",
+      "finding": "Scope chose semantic retrieval instead of typed numerical lookup; generated answer failed numerical support checks and was withheld.",
+      "previous_rating": "unanswered",
+      "seconds": 9.283596916124225,
+      "model_calls": 3,
+      "routes": [
+        "P05",
+        "P05"
+      ],
+      "answer_status": "rejected_unsupported_output",
+      "answer": "",
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-021.json",
+      "sha256": "8f97e546e11e115dda6429ee9d6fd295a68191c36633494a0547dc021b8bdb7f"
+    },
+    {
+      "id": "RDEV-025",
+      "rating": "complete",
+      "finding": "All five known sizes and unknown-size count preserved.",
+      "previous_rating": "complete",
+      "seconds": 4.420375541783869,
+      "model_calls": 3,
+      "routes": [
+        "N_POST"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Distinct values \u00b7 Size: 5 count. Known values: 18B, 2B, 7B, 8B, 9.6B. Unresolved source values: 1.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/RDEV-025.json",
+      "sha256": "bf8aed2270b2780befd9a97011172d2dd261cc451d7b8e71b97aac8e596c52d4"
+    },
+    {
+      "id": "FRESH-02",
+      "rating": "partial",
+      "finding": "SteP10pp returned; AutoWebWorld received wrong source-focused clause and result was withheld.",
+      "previous_rating": "unanswered",
+      "seconds": 10.157373999711126,
+      "model_calls": 6,
+      "routes": [
+        "N_ORDER",
+        "P05"
+      ],
+      "answer_status": "partial_evidence",
+      "answer": "SteP: Percentage-point change \u00b7 SteP suc\u2191: 10 percentage_points. Target: Mean all WebArena intents (0.33 ratio); baseline: Mean all WebArena intents (0.23 ratio). AutoWebWorld: The requested result was not established by the retrieved evidence. This does not establish that the paper never reports it; no proxy or zero was substituted.",
+      "limitations": [
+        "Some requested source operations could not execute; any follow-up provides context only, not the missing numerical result."
+      ],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/FRESH-02.json",
+      "sha256": "25dec3c58e124a7ebfaf338389a9967b865cee91ec0d2e9076518412651a79b7"
+    },
+    {
+      "id": "FRESH-04",
+      "rating": "unanswered",
+      "finding": "Semantic decomposition allowed irrelevant evidence; unsupported numerical token in synthesis was rejected. No usable per-source refusal returned.",
+      "previous_rating": "unanswered",
+      "seconds": 14.57517912518233,
+      "model_calls": 6,
+      "routes": [
+        "P05",
+        "P05"
+      ],
+      "answer_status": "rejected_unsupported_output",
+      "answer": "",
+      "limitations": [
+        "The generated wording failed source checks; inspect the original evidence instead."
+      ],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/FRESH-04.json",
+      "sha256": "d0c765f3c73889658de94dac6e98351a004ec80a3d07f02e451545bd06d5ffb8"
+    },
+    {
+      "id": "NEW-01",
+      "rating": "complete",
+      "finding": "New exclude-human wording returns the correct three machine configurations.",
+      "previous_rating": null,
+      "seconds": 5.168030582834035,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "GPT-4 [CoT=\u2713; UA Hint=\u2717] \u2014 SR: 14.41 percent. GPT-4 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 11.70 percent. GPT-3.5 [CoT=\u2713; UA Hint=\u2713] \u2014 SR: 8.75 percent.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/NEW-01.json",
+      "sha256": "292768e80be722252f69e0d54dff4d709a35c9fe5acf79d17aaa85a048d9369b"
+    },
+    {
+      "id": "NEW-02",
+      "rating": "complete",
+      "finding": "New grouped-average wording returns all three means and contributing counts.",
+      "previous_rating": null,
+      "seconds": 5.505321457982063,
+      "model_calls": 3,
+      "routes": [
+        "N_ORDER"
+      ],
+      "answer_status": "executed_facts",
+      "answer": "Mean \u00b7 SR (%) \u2191 \u2014 gemini-2.5-flash: 53.95 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-4.1: 35.65 percent. Contributing values: 2. Mean \u00b7 SR (%) \u2191 \u2014 gpt-5-mini: 61.25 percent. Contributing values: 6.",
+      "limitations": [],
+      "artifact": "artifacts/revamp/compiler-followup-v1/responses/NEW-02.json",
+      "sha256": "148d06d7f31dd7a3d4fb45d0312b081fef1e3c1638905211299bba8feedf45e4"
+    }
+  ]
+}
