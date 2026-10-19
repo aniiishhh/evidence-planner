@@ -1,0 +1,394 @@
+{
+  "paper_id": "2609.02885v1",
+  "bindings": {
+    "tasks": "026ea9dcefd406a86b6b8cee51099a23e16ffb65c93a03c6216bd55a670bc5b3",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.02885v1:numeric",
+      "question": "In the Discriminative World Models for Web Agents paper's study of the format-reward weight \u03bbfmt, what is the unweighted mean predicted-state matching accuracy (in percent) across the four reported \u03bbfmt settings of 0.2, 0.4, 0.6, and 1.0?",
+      "answer": "79.475%",
+      "quote": "",
+      "id": "2609.02885v1:numeric",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.02885v1:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Discriminative World Models for Web Agents",
+        "short_name": "Discriminative World Models for Web Agents",
+        "caption": "Table 5: Effect of the format-reward weight \u03bbfmt on predicted-state matching accuracy.",
+        "header": "Predicted-state matching accuracy",
+        "reference": {
+          "exact_fraction": "3179/40",
+          "decimal_approximation": "79.475",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2609.02885v1-table-4:b0:r0:c1",
+              "row": "0.2",
+              "group": "",
+              "value": "79.0",
+              "unit": "percent",
+              "source": {
+                "text": "79.0%",
+                "word_ids": [
+                  "2609.02885v1:p15:w468"
+                ],
+                "boxes": [
+                  [
+                    489.430419921875,
+                    441.52301025390625,
+                    512.5906372070312,
+                    450.4894104003906
+                  ]
+                ]
+              },
+              "region_id": "region:2609.02885v1-table-4",
+              "header": "Predicted-state matching accuracy"
+            },
+            {
+              "id": "measurement:2609.02885v1-table-4:b0:r1:c1",
+              "row": "0.4",
+              "group": "",
+              "value": "80.8",
+              "unit": "percent",
+              "source": {
+                "text": "80.8%",
+                "word_ids": [
+                  "2609.02885v1:p15:w470"
+                ],
+                "boxes": [
+                  [
+                    489.430419921875,
+                    450.9880065917969,
+                    512.5906372070312,
+                    459.95440673828125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.02885v1-table-4",
+              "header": "Predicted-state matching accuracy"
+            },
+            {
+              "id": "measurement:2609.02885v1-table-4:b0:r2:c1",
+              "row": "0.6",
+              "group": "",
+              "value": "78.9",
+              "unit": "percent",
+              "source": {
+                "text": "78.9%",
+                "word_ids": [
+                  "2609.02885v1:p15:w472"
+                ],
+                "boxes": [
+                  [
+                    489.430419921875,
+                    460.4519958496094,
+                    512.5906372070312,
+                    469.41839599609375
+                  ]
+                ]
+              },
+              "region_id": "region:2609.02885v1-table-4",
+              "header": "Predicted-state matching accuracy"
+            },
+            {
+              "id": "measurement:2609.02885v1-table-4:b0:r3:c1",
+              "row": "1.0",
+              "group": "",
+              "value": "79.2",
+              "unit": "percent",
+              "source": {
+                "text": "79.2%",
+                "word_ids": [
+                  "2609.02885v1:p15:w474"
+                ],
+                "boxes": [
+                  [
+                    489.430419921875,
+                    469.9169921875,
+                    512.5906372070312,
+                    478.8833923339844
+                  ]
+                ]
+              },
+              "region_id": "region:2609.02885v1-table-4",
+              "header": "Predicted-state matching accuracy"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.02885v1-table-4:b0:r0:c1",
+          "measurement:2609.02885v1-table-4:b0:r1:c1",
+          "measurement:2609.02885v1-table-4:b0:r2:c1",
+          "measurement:2609.02885v1-table-4:b0:r3:c1"
+        ],
+        "region_ids": [
+          "region:2609.02885v1-table-4"
+        ],
+        "source_text": "Table 5: Effect of the format-reward weight \u03bbfmt on predicted-state matching accuracy."
+      },
+      "review": {
+        "task_id": "2609.02885v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies the paper, the \u03bbfmt study, the metric (predicted-state matching accuracy), the four settings, and the unweighted mean operation; answer 79.475% matches (79.0+80.8+78.9+79.2)/4. Note the caption says 'Table 5' while source_ids reference table-4, but the question does not rely on a hidden table ID and the values are consistent with the caption's described study."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3179/40",
+        "decimal_approximation": "79.475",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2609.02885v1-table-4:b0:r0:c1",
+            "row": "0.2",
+            "group": "",
+            "value": "79.0",
+            "unit": "percent",
+            "source": {
+              "text": "79.0%",
+              "word_ids": [
+                "2609.02885v1:p15:w468"
+              ],
+              "boxes": [
+                [
+                  489.430419921875,
+                  441.52301025390625,
+                  512.5906372070312,
+                  450.4894104003906
+                ]
+              ]
+            },
+            "region_id": "region:2609.02885v1-table-4",
+            "header": "Predicted-state matching accuracy"
+          },
+          {
+            "id": "measurement:2609.02885v1-table-4:b0:r1:c1",
+            "row": "0.4",
+            "group": "",
+            "value": "80.8",
+            "unit": "percent",
+            "source": {
+              "text": "80.8%",
+              "word_ids": [
+                "2609.02885v1:p15:w470"
+              ],
+              "boxes": [
+                [
+                  489.430419921875,
+                  450.9880065917969,
+                  512.5906372070312,
+                  459.95440673828125
+                ]
+              ]
+            },
+            "region_id": "region:2609.02885v1-table-4",
+            "header": "Predicted-state matching accuracy"
+          },
+          {
+            "id": "measurement:2609.02885v1-table-4:b0:r2:c1",
+            "row": "0.6",
+            "group": "",
+            "value": "78.9",
+            "unit": "percent",
+            "source": {
+              "text": "78.9%",
+              "word_ids": [
+                "2609.02885v1:p15:w472"
+              ],
+              "boxes": [
+                [
+                  489.430419921875,
+                  460.4519958496094,
+                  512.5906372070312,
+                  469.41839599609375
+                ]
+              ]
+            },
+            "region_id": "region:2609.02885v1-table-4",
+            "header": "Predicted-state matching accuracy"
+          },
+          {
+            "id": "measurement:2609.02885v1-table-4:b0:r3:c1",
+            "row": "1.0",
+            "group": "",
+            "value": "79.2",
+            "unit": "percent",
+            "source": {
+              "text": "79.2%",
+              "word_ids": [
+                "2609.02885v1:p15:w474"
+              ],
+              "boxes": [
+                [
+                  489.430419921875,
+                  469.9169921875,
+                  512.5906372070312,
+                  478.8833923339844
+                ]
+              ]
+            },
+            "region_id": "region:2609.02885v1-table-4",
+            "header": "Predicted-state matching accuracy"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.02885v1:text:0",
+      "question": "In the qualitative WebArena Reddit example, how does the predicted-state-matching world model's output differ from the textual-summary method WebDreamer and the full structured-state method WebWorld, and why does this matter for identifying the queried action's effect?",
+      "answer": "The predicted-state-matching world model identifies the specific state change produced by the queried action, whereas WebDreamer 'instead describes the outcome of a different action' and WebWorld 'emits a long AXTree-style representation that largely repeats page structure unchanged by the queried action.' This matters because only the predicted-state representation isolates the change actually caused by the queried action, rather than describing a different action's outcome or reproducing unchanged page structure.",
+      "quote": "instead describes the outcome of a different action",
+      "id": "2609.02885v1:text:0",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.02885v1:text:0",
+        "kind": "figure_context",
+        "title": "Discriminative World Models for Web Agents",
+        "short_name": "Discriminative World Models for Web Agents",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Qualitative example of predicted next-state representations at a single decision point in the WebArena Reddit environment. Given the current state and queried action, our predicted-state-matching world model identifies the specific state change produced by the action. A textual-summary method, WebDreamer (Gu et al., 2025), instead describes the outcome of a different action, while a full structured-state method, WebWorld (Xiao et al., 2026), emits a long AXTree-style representation that largely repeats page structure unchanged by the queried action. The browser pane is rendered from the recorded accessibility tree.",
+        "source_ids": [
+          "passage:2609.02885v1:paragraph:#/texts/10:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.02885v1:texts/10:text-0"
+        ],
+        "region_ids": [
+          "2609.02885v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2609.02885v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for a comparison grounded in the caption text; the answer's claims (specific state change vs. different action vs. unchanged page structure) are directly supported by the caption. The 'why it matters' portion is a reasonable restatement of the caption's contrast, not an invented condition. No unseen-image details are asserted beyond what the caption states."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The predicted-state-matching world model identifies the specific state change produced by the queried action, whereas WebDreamer 'instead describes the outcome of a different action' and WebWorld 'emits a long AXTree-style representation that largely repeats page structure unchanged by the queried action.' This matters because only the predicted-state representation isolates the change actually caused by the queried action, rather than describing a different action's outcome or reproducing unchanged page structure.",
+        "source_quote": "instead describes the outcome of a different action"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.02885v1:text:1",
+      "question": "Why does the method use predicted-state matching rather than supervising generation of a fixed target like a textual transition summary or DOM/HTML/AXTree snapshot, and how is this training objective evaluated?",
+      "answer": "The goal is to train web world models whose predicted next-state representations 'distinguish the outcomes of competing actions.' Instead of generating a fixed target, predicted-state matching trains the representation, given a current state and queried action, 'to be discriminative against the next states reached by alternative actions from the same decision point.' These representations are then evaluated through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+      "quote": "distinguish the outcomes of competing actions",
+      "id": "2609.02885v1:text:1",
+      "paper_ids": [
+        "2609.02885v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.02885v1:text:1",
+        "kind": "method",
+        "title": "Discriminative World Models for Web Agents",
+        "short_name": "Discriminative World Models for Web Agents",
+        "section": [
+          "3 Method"
+        ],
+        "source_text": "We train web world models to produce predicted next-state representations that distinguish the outcomes of competing actions. As illustrated in Figure 2, instead of supervising the model to generate a fixed target such as a textual transition summary or DOM/HTML/AXTree snapshot, we use predictedstate matching: given a current state and a queried action, the predicted next-state representation is trained to be discriminative against the next states reached by alternative actions from the same decision point. We then evaluate these representations through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+        "source_ids": [
+          "passage:2609.02885v1:paragraph:#/texts/23:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.02885v1:texts/23:text-0"
+        ],
+        "region_ids": [
+          "2609.02885v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.02885v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question matches the method passage: rationale for predicted-state matching over fixed-target generation, and the three evaluation modes. Answer quotes and paraphrases the source accurately without adding unsupported conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The goal is to train web world models whose predicted next-state representations 'distinguish the outcomes of competing actions.' Instead of generating a fixed target, predicted-state matching trains the representation, given a current state and queried action, 'to be discriminative against the next states reached by alternative actions from the same decision point.' These representations are then evaluated through predicted-state matching, PRM-style action ranking, and end-to-end agent execution.",
+        "source_quote": "distinguish the outcomes of competing actions"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5452.891750261188,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1618,
+        "completion_tokens": 479,
+        "total_tokens": 2097,
+        "cost": 0.000449085,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000449085,
+          "upstream_inference_prompt_cost": 0.000237846,
+          "upstream_inference_completions_cost": 0.000211239
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2864.643875043839,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1953,
+        "completion_tokens": 325,
+        "total_tokens": 2278,
+        "cost": 0.000430416,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000430416,
+          "upstream_inference_prompt_cost": 0.000287091,
+          "upstream_inference_completions_cost": 0.000143325
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

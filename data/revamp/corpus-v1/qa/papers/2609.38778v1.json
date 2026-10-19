@@ -1,0 +1,152 @@
+{
+  "paper_id": "2609.38778v1",
+  "bindings": {
+    "tasks": "10cdc38d7d3351409458aa0564c902a0625130b6619ffc256bb54bf1d212f423",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.38778v1:text:0",
+      "question": "In the click-tab-2 evaluation cell shown in the figure, why does an observation-similarity criterion fail to distinguish the three pre-target states, and how does the action-conditioned criterion separate them?",
+      "answer": "The three panels are the states reachable before the target link is visible, and they differ only by a highlight and a paragraph of filler, so an observation-similarity criterion merges them. However, their responses to the same three clicks differ, so the action-conditioned criterion (equation 4) separates them. The caption notes that \"only (c) holds the link\" and that \"their responses to the same three clicks differ and (4) separates them.\"",
+      "quote": "They differ by a highlight and a paragraph of filler, so an observation-similarity criterion merges them, while their responses to the same three clicks differ and (4) separates them.",
+      "id": "2609.38778v1:text:0",
+      "paper_ids": [
+        "2609.38778v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.38778v1:text:0",
+        "kind": "figure_context",
+        "title": "Action Conditioned Bisimulation For GUI Agent Memory",
+        "short_name": "Action Conditioned Bisimulation For GUI Agent Memory",
+        "section": [
+          "2. METHOD",
+          "2.3. The partition is a fixed point"
+        ],
+        "source_text": "Fig. 2. One evaluation cell of click-tab-2 (goal \"Switch between the tabs to find and click on the link gravida.\"). The panels are the three states reachable before the target is visible; only (c) holds the link. They differ by a highlight and a paragraph of filler, so an observation-similarity criterion merges them, while their responses to the same three clicks differ and (4) separates them. Below, the element clicked at each step. ReAct alternates Tab #2 and Tab #1 for all eight steps. APSG emits the same five actions, then overrides at step 6 (bold), once the block holds enough recorded failures of click(18) for (8) to prefer click(22).",
+        "source_ids": [
+          "passage:2609.38778v1:paragraph:#/texts/36:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.38778v1:texts/36:text-0"
+        ],
+        "region_ids": [
+          "2609.38778v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.38778v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the figure, the click-tab-2 evaluation cell, and the comparison between observation-similarity and action-conditioned criteria. The answer is fully supported by the caption: the three pre-target states differ only by a highlight and filler paragraph, so observation similarity merges them, while their responses to the same three clicks differ and equation (4) separates them. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The three panels are the states reachable before the target link is visible, and they differ only by a highlight and a paragraph of filler, so an observation-similarity criterion merges them. However, their responses to the same three clicks differ, so the action-conditioned criterion (equation 4) separates them. The caption notes that \"only (c) holds the link\" and that \"their responses to the same three clicks differ and (4) separates them.\"",
+        "source_quote": "They differ by a highlight and a paragraph of filler, so an observation-similarity criterion merges them, while their responses to the same three clicks differ and (4) separates them."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.38778v1:text:1",
+      "question": "In the empirical transition graph of the method, how are raw GUI actions converted into action templates that can be shared across episodes, and what happens if a template cannot be resolved against the current page?",
+      "answer": "A template replaces the transient parts of an action with descriptors that survive the episode: an element id is replaced by the element's accessibility role and label, and a goal-supplied label is replaced by the slot it filled, so that clicking different names in different episodes yields one template. The template resolves backwards against the current page and fails closed unless each descriptor matches exactly one element.",
+      "quote": "A template replaces the transient parts of an action with descriptors that survive the episode, an element id by the element's accessibility role and label and a goal-supplied label by the slot it filled, so that clicking Donetta in one episode and Chery in the next yields one template.",
+      "id": "2609.38778v1:text:1",
+      "paper_ids": [
+        "2609.38778v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.38778v1:text:1",
+        "kind": "method",
+        "title": "Action Conditioned Bisimulation For GUI Agent Memory",
+        "short_name": "Action Conditioned Bisimulation For GUI Agent Memory",
+        "section": [
+          "2. METHOD",
+          "2.1. The empirical transition graph"
+        ],
+        "source_text": "A frozen agent interacting with a GUI produces transitions (s, a, s\u2032 ), in which s indexes an observation signature \u03c3(o) and a an action template \u03c4(a | o). A template replaces the transient parts of an action with descriptors that survive the episode, an element id by the element's accessibility role and label and a goal-supplied label by the slot it filled, so that clicking Donetta in one episode and Chery in the next yields one template. It resolves backwards against the current page, failing closed unless each descriptor matches one element. The trajectories o0, a0, o1, . . . of every episode of a task then accumulate into the transition multiset",
+        "source_ids": [
+          "passage:2609.38778v1:paragraph:#/texts/17:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.38778v1:texts/17:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.38778v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly asks about the method's conversion of raw GUI actions into action templates and the failure behavior when a template cannot be resolved. The answer accurately reflects the source: transient parts are replaced by accessibility role/label and goal-supplied label by the slot it filled, and the template fails closed unless each descriptor matches exactly one element. No unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "A template replaces the transient parts of an action with descriptors that survive the episode: an element id is replaced by the element's accessibility role and label, and a goal-supplied label is replaced by the slot it filled, so that clicking different names in different episodes yields one template. The template resolves backwards against the current page and fails closed unless each descriptor matches exactly one element.",
+        "source_quote": "A template replaces the transient parts of an action with descriptors that survive the episode, an element id by the element's accessibility role and label and a goal-supplied label by the slot it filled, so that clicking Donetta in one episode and Chery in the next yields one template."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4250.894540920854,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 827,
+        "completion_tokens": 436,
+        "total_tokens": 1263,
+        "cost": 0.000313845,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000313845,
+          "upstream_inference_prompt_cost": 0.000121569,
+          "upstream_inference_completions_cost": 0.000192276
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1937.7206661738455,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1120,
+        "completion_tokens": 232,
+        "total_tokens": 1352,
+        "cost": 0.000266952,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000266952,
+          "upstream_inference_prompt_cost": 0.00016464,
+          "upstream_inference_completions_cost": 0.000102312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

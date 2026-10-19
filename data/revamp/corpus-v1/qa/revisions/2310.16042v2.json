@@ -1,0 +1,217 @@
+{
+  "paper_id": "2310.16042v2",
+  "bindings": {
+    "originals": "d6ebab1d98fa34ac46f9677e33a0b40f88abcd2783d332435df68fa26c84448c",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2310.16042v2:numeric",
+      "question": "In the paper WebWISE: Web Interface Control and Sequential Exploration with Large Language Models, what is the unweighted mean of the reported RCI values for the count-shape and guess-number tasks in the comparison of WebWISE and RCI, expressed in count units?",
+      "answer": "0.3",
+      "quote": "",
+      "id": "2310.16042v2:numeric:rephrased",
+      "paper_ids": [
+        "2310.16042v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2310.16042v2:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "WebWISE: Web Interface Control and Sequential Exploration with Large Language Models",
+        "short_name": "WebWISE",
+        "caption": "Table 4: Comparison of WebWISE and RCI. The last column lists the k value for RCI if available.",
+        "header": "RCI",
+        "reference": {
+          "exact_fraction": "3/10",
+          "decimal_approximation": "0.3",
+          "operation": "mean",
+          "unit": "count",
+          "count": 2,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2310.16042v2-table-4:b0:r27:c2",
+              "row": "count-shape",
+              "group": "",
+              "value": "0.40",
+              "unit": "count",
+              "source": {
+                "text": "0.40",
+                "word_ids": [
+                  "2310.16042v2:p23:w116"
+                ],
+                "boxes": [
+                  [
+                    322.97943115234375,
+                    353.17388916015625,
+                    338.5827331542969,
+                    362.090087890625
+                  ]
+                ]
+              },
+              "region_id": "region:2310.16042v2-table-4",
+              "header": "RCI"
+            },
+            {
+              "id": "measurement:2310.16042v2-table-4:b0:r36:c2",
+              "row": "guess-number",
+              "group": "",
+              "value": "0.20",
+              "unit": "count",
+              "source": {
+                "text": "0.20",
+                "word_ids": [
+                  "2310.16042v2:p23:w152"
+                ],
+                "boxes": [
+                  [
+                    322.97955322265625,
+                    442.41729736328125,
+                    338.5828552246094,
+                    451.3334655761719
+                  ]
+                ]
+              },
+              "region_id": "region:2310.16042v2-table-4",
+              "header": "RCI"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2310.16042v2-table-4:b0:r27:c2",
+          "measurement:2310.16042v2-table-4:b0:r36:c2"
+        ],
+        "region_ids": [
+          "region:2310.16042v2-table-4"
+        ],
+        "source_text": "Table 4: Comparison of WebWISE and RCI. The last column lists the k value for RCI if available."
+      },
+      "review": {
+        "task_id": "2310.16042v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the RCI column and the count-shape and guess-number rows in the WebWISE vs RCI comparison table, and asks for the unweighted mean of the two reported values (0.40 and 0.20), which is 0.30. The operation (mean), metric (RCI values), and population (the two specified tasks) are clear, and the answer 0.3 matches the computed mean. No conditions are invented and the answer is supported by the cited table values."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3/10",
+        "decimal_approximation": "0.3",
+        "operation": "mean",
+        "unit": "count",
+        "count": 2,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2310.16042v2-table-4:b0:r27:c2",
+            "row": "count-shape",
+            "group": "",
+            "value": "0.40",
+            "unit": "count",
+            "source": {
+              "text": "0.40",
+              "word_ids": [
+                "2310.16042v2:p23:w116"
+              ],
+              "boxes": [
+                [
+                  322.97943115234375,
+                  353.17388916015625,
+                  338.5827331542969,
+                  362.090087890625
+                ]
+              ]
+            },
+            "region_id": "region:2310.16042v2-table-4",
+            "header": "RCI"
+          },
+          {
+            "id": "measurement:2310.16042v2-table-4:b0:r36:c2",
+            "row": "guess-number",
+            "group": "",
+            "value": "0.20",
+            "unit": "count",
+            "source": {
+              "text": "0.20",
+              "word_ids": [
+                "2310.16042v2:p23:w152"
+              ],
+              "boxes": [
+                [
+                  322.97955322265625,
+                  442.41729736328125,
+                  338.5828552246094,
+                  451.3334655761719
+                ]
+              ]
+            },
+            "region_id": "region:2310.16042v2-table-4",
+            "header": "RCI"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2310.16042v2:numeric"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 1946.8537499196827,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1982,
+        "completion_tokens": 95,
+        "total_tokens": 2077,
+        "cost": 0.00029674596,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00029674596,
+          "upstream_inference_prompt_cost": 0.00025485096,
+          "upstream_inference_completions_cost": 4.1895e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1617.6246660761535,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 779,
+        "completion_tokens": 152,
+        "total_tokens": 931,
+        "cost": 0.000181545,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000181545,
+          "upstream_inference_prompt_cost": 0.000114513,
+          "upstream_inference_completions_cost": 6.7032e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

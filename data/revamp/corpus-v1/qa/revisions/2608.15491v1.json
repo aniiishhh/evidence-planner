@@ -1,0 +1,174 @@
+{
+  "paper_id": "2608.15491v1",
+  "bindings": {
+    "originals": "29b48f38161c2bc1b655577ca14210507ed709c98c6aee31c6d7586cae8a654b",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2608.15491v1:numeric",
+      "question": "In the paper HxAgent: Iterative Agent Planning for End-to-End Web Application Testing, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row in the sequence action generation performance evaluation on the real-world dataset?",
+      "answer": "20%",
+      "quote": "",
+      "id": "2608.15491v1:numeric:rephrased",
+      "paper_ids": [
+        "2608.15491v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.15491v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "HxAgent: Iterative Agent Planning for End-to-End Web Application Testing",
+        "short_name": "HxAgent",
+        "caption": "Table 1: Performance of Sequence Action Generation on Real-world dataset",
+        "header": "Prefix-Match (%) Li et al.",
+        "reference": {
+          "exact_fraction": "20",
+          "decimal_approximation": "20",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "YouTube"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+              "row": "YouTube",
+              "group": "",
+              "value": "20.0",
+              "unit": "percent",
+              "source": {
+                "text": "20.0",
+                "word_ids": [
+                  "2608.15491v1:p5:w383"
+                ],
+                "boxes": [
+                  [
+                    455.2720031738281,
+                    115.78914642333984,
+                    467.4761657714844,
+                    122.76294708251953
+                  ]
+                ]
+              },
+              "region_id": "region:2608.15491v1-table-0",
+              "header": "Prefix-Match (%) Li et al."
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.15491v1-table-0:b0:r0:c6"
+        ],
+        "region_ids": [
+          "region:2608.15491v1-table-0"
+        ],
+        "source_text": "Table 1: Performance of Sequence Action Generation on Real-world dataset"
+      },
+      "review": {
+        "task_id": "2608.15491v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, the metric (Prefix-Match %), the method (Li et al.), the row (YouTube), and the table context (sequence action generation on the real-world dataset). The operation is a lookup and the answer 20% matches the cited cell value 20.0 percent. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "20",
+        "decimal_approximation": "20",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "YouTube"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.15491v1-table-0:b0:r0:c6",
+            "row": "YouTube",
+            "group": "",
+            "value": "20.0",
+            "unit": "percent",
+            "source": {
+              "text": "20.0",
+              "word_ids": [
+                "2608.15491v1:p5:w383"
+              ],
+              "boxes": [
+                [
+                  455.2720031738281,
+                  115.78914642333984,
+                  467.4761657714844,
+                  122.76294708251953
+                ]
+              ]
+            },
+            "region_id": "region:2608.15491v1-table-0",
+            "header": "Prefix-Match (%) Li et al."
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2608.15491v1:numeric"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 1215.9439157694578,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1442,
+        "completion_tokens": 87,
+        "total_tokens": 1529,
+        "cost": 0.00021383796,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00021383796,
+          "upstream_inference_prompt_cost": 0.00017547096,
+          "upstream_inference_completions_cost": 3.8367e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1805.5451670661569,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 591,
+        "completion_tokens": 113,
+        "total_tokens": 704,
+        "cost": 0.00013671,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00013671,
+          "upstream_inference_prompt_cost": 8.6877e-05,
+          "upstream_inference_completions_cost": 4.9833e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

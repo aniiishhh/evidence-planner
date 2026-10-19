@@ -1,0 +1,150 @@
+{
+  "paper_id": "2411.13451v1",
+  "bindings": {
+    "tasks": "c61fee928b0c901e60afb726f8e282dec222f06f0eefc68962abf35bf96bbcf7",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2411.13451v1:text:0",
+      "question": "How does AdaptAgent adapt web agents differently for proprietary versus open-weights multimodal LLMs, and why does the open-weights path add a meta-learning step?",
+      "answer": "For proprietary MLLM-based agents, AdaptAgent simply supplies the multimodal human demonstration as in-context examples. For open-weights MLLM-based agents, it first learns a better prior via meta-learning and then uses few-shot human demonstrations, which enables faster adaptation.",
+      "quote": "For web agents based on openweights MLLMs, we first learn a better prior using meta-learning and then use few-shot human demonstrations for faster adaptation.",
+      "id": "2411.13451v1:text:0",
+      "paper_ids": [
+        "2411.13451v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2411.13451v1:text:0",
+        "kind": "figure_context",
+        "title": "AdaptAgent: Adapting Multimodal Web Agents with Few-Shot Learning from Human Demonstrations",
+        "short_name": "AdaptAgent",
+        "section": [
+          "2 RelatedWork"
+        ],
+        "source_text": "Figure 1: AdaptAgent for few-shot adaptation of web agents that are based on proprietary and open-weights multimodal LLMs. Left: For proprietary MLLM-based web agents, we include the multimodal human demonstration as in-context examples. Right: For web agents based on openweights MLLMs, we first learn a better prior using meta-learning and then use few-shot human demonstrations for faster adaptation.",
+        "source_ids": [
+          "passage:2411.13451v1:paragraph:#/texts/22:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2411.13451v1:texts/22:text-0"
+        ],
+        "region_ids": [
+          "2411.13451v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2411.13451v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The draft correctly identifies the paper (AdaptAgent), the figure context, and the two paths (proprietary vs open-weights MLLMs). The question asks for the difference in adaptation and the reason for the meta-learning step, both of which are directly supported by the caption. The answer is complete and matches the source. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "For proprietary MLLM-based agents, AdaptAgent simply supplies the multimodal human demonstration as in-context examples. For open-weights MLLM-based agents, it first learns a better prior via meta-learning and then uses few-shot human demonstrations, which enables faster adaptation.",
+        "source_quote": "For web agents based on openweights MLLMs, we first learn a better prior using meta-learning and then use few-shot human demonstrations for faster adaptation."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2411.13451v1:text:1",
+      "question": "What relative improvement over state-of-the-art approaches does AdaptAgent report in its results, and what three aspects does the paper then investigate further?",
+      "answer": "AdaptAgent reports a relative increase of 28.32% to 65.75% over SoTA approaches (corresponding to 3.36% to 5.11%). The paper then further investigates the advantage of multimodal in-context demonstrations over text-only demonstrations, the role of different data selection strategies during meta-learning, and the role of the number of in-context demonstrations used.",
+      "quote": "ranging from 3.36% to 5.11%, which corresponds to 28.32% to 65.75% relative increase over the SoTA approaches.",
+      "id": "2411.13451v1:text:1",
+      "paper_ids": [
+        "2411.13451v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2411.13451v1:text:1",
+        "kind": "method",
+        "title": "AdaptAgent: Adapting Multimodal Web Agents with Few-Shot Learning from Human Demonstrations",
+        "short_name": "AdaptAgent",
+        "section": [
+          "5 Results"
+        ],
+        "source_text": "ranging from 3.36% to 5.11%, which corresponds to 28.32% to 65.75% relative increase over the SoTA approaches. 2 In the following sections, we further investigate the advantage of multimodal in-context demonstrations compared to text-only demonstrations, the role of different data selection strategies during meta-learning, and the role of the number of in-context demonstrations used.",
+        "source_ids": [
+          "passage:2411.13451v1:paragraph:#/texts/100:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2411.13451v1:texts/100:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2411.13451v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The draft correctly identifies the paper, the results section, and asks for the reported relative improvement and the three follow-up investigations. The answer matches the source text: 28.32% to 65.75% relative increase (corresponding to 3.36% to 5.11%), and the three aspects (multimodal vs text-only demonstrations, data selection strategies during meta-learning, number of in-context demonstrations). The wording is supported and complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "AdaptAgent reports a relative increase of 28.32% to 65.75% over SoTA approaches (corresponding to 3.36% to 5.11%). The paper then further investigates the advantage of multimodal in-context demonstrations over text-only demonstrations, the role of different data selection strategies during meta-learning, and the role of the number of in-context demonstrations used.",
+        "source_quote": "ranging from 3.36% to 5.11%, which corresponds to 28.32% to 65.75% relative increase over the SoTA approaches."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5444.081541150808,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 344,
+        "total_tokens": 1013,
+        "cost": 0.000250047,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000250047,
+          "upstream_inference_prompt_cost": 9.8343e-05,
+          "upstream_inference_completions_cost": 0.000151704
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2513.515666127205,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 874,
+        "completion_tokens": 246,
+        "total_tokens": 1120,
+        "cost": 0.000236964,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000236964,
+          "upstream_inference_prompt_cost": 0.000128478,
+          "upstream_inference_completions_cost": 0.000108486
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

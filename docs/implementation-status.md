@@ -1,6 +1,6 @@
 # Implementation checkpoint
 
-Updated October 18, 2026. **The revamped pilot runs; general reliable paper answering remains unfinished.** Active branch: `revamp/evidence-ingestion-pilot`. [Current report](final-report.md), [demo](demo.md), [restore guide](replay-and-rebuild.md).
+Updated October 19, 2026. **The verified corpus now contains 100 real papers.** The automated 85-paper expansion is published and active; all original pilot records are preserved. There are 231 frozen automatic development questions across the added papers, plus 26 pilot controls. Expanded QA and estimator evaluation are running; no expanded-corpus accuracy score is established yet. UI work is deferred. See [corpus rollout](corpus-rollout.md) and [publication verification](results/corpus-publication-v1.json). Active branch: `revamp/evidence-ingestion-pilot`. The earlier pilot findings below remain historical evidence, not a 100-paper result.
 
 **Current production query-model policy:** DeepSeek v4.1 Flash through the existing OpenRouter route now handles chart reading, answer writing and review, as well as query compilation. Existing validation stages remain in place. Ingestion models and embeddings are unchanged. Earlier Gemma/Qwen chart results below are historical; the separate quick DeepSeek-only experiment is saved under `artifacts/revamp/deepseek-chart-quick-v1/` and does not establish a new production-wide accuracy or latency score.
 

@@ -1,4 +1,6 @@
-# Evidence Planner: current pilot report
+# Evidence Planner: pilot report and corpus rollout
+
+**October 19, 2026:** the active corpus is now a verified 100-paper RocksDB/FAISS generation, preserving the pilot records. A frozen assessment of 231 new automatic development questions plus 26 pilot controls is running. The 15-paper scores below remain historical and must not be presented as expanded-corpus accuracy. Current counts, extraction limits and rollout status are in [corpus rollout](corpus-rollout.md).
 
 Updated October 18, 2026. The active revamp is a **15-paper evidence database**, with RocksDB records/indexes, real FAISS embeddings, a cost-based physical planner and a natural-language dashboard. The original [proposal](../Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf) supplies the database goal. The 100-paper collection remains historical; a broad reliable research assistant is not yet achieved.
 

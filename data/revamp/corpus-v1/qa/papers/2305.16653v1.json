@@ -1,0 +1,258 @@
+{
+  "paper_id": "2305.16653v1",
+  "bindings": {
+    "tasks": "0496011e3a00891d8bedf94c63daf8af742d50a927a19065d71f1713eaf84392",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2305.16653v1:numeric",
+      "question": "In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?",
+      "answer": "22 percent",
+      "quote": "",
+      "id": "2305.16653v1:numeric",
+      "paper_ids": [
+        "2305.16653v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2305.16653v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "AdaPlanner: Adaptive Planning from Feedback with Language Models",
+        "short_name": "AdaPlanner",
+        "caption": "Table 2: Success rate (%) of tested methods on six ALFWorld tasks. For ReAct and AdaPlanner, GPT-3.5 refers to gpt-3.5-turbo, while GPT-3 represents text-davinci-002. For Reflexion, GPT-3.5 indicates gpt-3.5-turbo. GPT-3+3.5 is used in the original Reflexion implementation, which utilizes both GPT-3 (text-davinci-002) and GPT-3.5 (text-davinci-003) for action generation and failure reflection, respectively. Our AdaPlanner method is prompted with one specific example per task, making up six demonstrations in total. This is half the number of samples used in React and Reflection. The best-performing results are marked in bold. The results of our method are colored in gray.",
+        "header": "Examine",
+        "reference": {
+          "exact_fraction": "22",
+          "decimal_approximation": "22",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "BUTLER [18]"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2305.16653v1-table-1:b0:r0:c5",
+              "row": "BUTLER [18]",
+              "group": "",
+              "value": "22.00",
+              "unit": "percent",
+              "source": {
+                "text": "22.00",
+                "word_ids": [
+                  "2305.16653v1:p7:w19"
+                ],
+                "boxes": [
+                  [
+                    360.4960021972656,
+                    105.35995483398438,
+                    380.67041015625,
+                    114.32635498046875
+                  ]
+                ]
+              },
+              "region_id": "region:2305.16653v1-table-1",
+              "header": "Examine"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2305.16653v1-table-1:b0:r0:c5"
+        ],
+        "region_ids": [
+          "region:2305.16653v1-table-1"
+        ],
+        "source_text": "Table 2: Success rate (%) of tested methods on six ALFWorld tasks. For ReAct and AdaPlanner, GPT-3.5 refers to gpt-3.5-turbo, while GPT-3 represents text-davinci-002. For Reflexion, GPT-3.5 indicates gpt-3.5-turbo. GPT-3+3.5 is used in the original Reflexion implementation, which utilizes both GPT-3 (text-davinci-002) and GPT-3.5 (text-davinci-003) for action generation and failure reflection, respectively. Our AdaPlanner method is prompted with one specific example per task, making up six demonstrations in total. This is half the number of samples used in React and Reflection. The best-performing results are marked in bold. The results of our method are colored in gray."
+      },
+      "review": {
+        "task_id": "2305.16653v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (ALFWorld success-rate), metric (success rate %), method (BUTLER [18]), and task (Examine); lookup operation matches; answer 22 percent matches the cited cell."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "22",
+        "decimal_approximation": "22",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "BUTLER [18]"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2305.16653v1-table-1:b0:r0:c5",
+            "row": "BUTLER [18]",
+            "group": "",
+            "value": "22.00",
+            "unit": "percent",
+            "source": {
+              "text": "22.00",
+              "word_ids": [
+                "2305.16653v1:p7:w19"
+              ],
+              "boxes": [
+                [
+                  360.4960021972656,
+                  105.35995483398438,
+                  380.67041015625,
+                  114.32635498046875
+                ]
+              ]
+            },
+            "region_id": "region:2305.16653v1-table-1",
+            "header": "Examine"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2305.16653v1:text:0",
+      "question": "In the ALFWorld example illustrating AdaPlanner's adaptive closed-loop planning through code, why does the initial plan need to be revised, and how does the out-of-plan feedback change the agent's behavior?",
+      "answer": "The initial plan can produce misaligned observations that trigger out-of-plan feedback and refinement. In the example, the agent cannot clean the lettuce unless it is at a sinkbasin, so the out-of-plan feedback leads AdaPlanner to generate a revised plan in which the agent moves to a sinkbasin before cleaning the lettuce, and AdaPlanner then resumes from step 3 within the same episode.",
+      "quote": "the agent cannot clean the lettuce if it is not currently located at a sinkbasin",
+      "id": "2305.16653v1:text:0",
+      "paper_ids": [
+        "2305.16653v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2305.16653v1:text:0",
+        "kind": "figure_context",
+        "title": "AdaPlanner: Adaptive Planning from Feedback with Language Models",
+        "short_name": "AdaPlanner",
+        "section": [
+          "3 AdaPlanner",
+          "3.1 Plan Generation via Code-Based LLMPrompting"
+        ],
+        "source_text": "Figure 2: An illustrative example from ALFWorld to show the proposed adaptive closed-loop planning through code. The task is to put some clean lettuce on the diningtable. The in-plan feedback in (a) is a sentence like On the countertop 2, you see a knife 1, a lettuce 1, a saltshaker 2, and a soapbottle 1. This feedback is managed by the ask_LLM() action. The execution of the initial plan might yield misaligned observations, triggering an outof-plan feedback and refinement process. For instance, the agent cannot clean the lettuce if it is not currently located at a sinkbasin. The out-of-plan feedback in (b) assists AdaPlanner in generating a revised plan (c) so that the agent will move to a sinkbasin before cleaning the lettuce. AdaPlanner then determines to resume from step 3 within the same episode. The task can be successfully completed using the refined plan.",
+        "source_ids": [
+          "passage:2305.16653v1:paragraph:#/texts/59:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2305.16653v1:texts/59:text-0"
+        ],
+        "region_ids": [
+          "2305.16653v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2305.16653v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about the ALFWorld example in Figure 2; the answer's claims (misaligned observations trigger out-of-plan feedback; cannot clean lettuce unless at sinkbasin; revised plan moves to sinkbasin before cleaning; resumes from step 3) are all directly supported by the caption. No unseen-image details invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The initial plan can produce misaligned observations that trigger out-of-plan feedback and refinement. In the example, the agent cannot clean the lettuce unless it is at a sinkbasin, so the out-of-plan feedback leads AdaPlanner to generate a revised plan in which the agent moves to a sinkbasin before cleaning the lettuce, and AdaPlanner then resumes from step 3 within the same episode.",
+        "source_quote": "the agent cannot clean the lettuce if it is not currently located at a sinkbasin"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2305.16653v1:text:1",
+      "question": "How does AdaPlanner's demonstration set for the MiniWoB++ evaluation compare with the sample counts used by RCI and CC-Net?",
+      "answer": "AdaPlanner is provided with 38 human-written demonstrations and then automatically discovers 21 additional examples via skill discovery, giving a final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net.",
+      "quote": "it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks",
+      "id": "2305.16653v1:text:1",
+      "paper_ids": [
+        "2305.16653v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2305.16653v1:text:1",
+        "kind": "method",
+        "title": "AdaPlanner: Adaptive Planning from Feedback with Language Models",
+        "short_name": "AdaPlanner",
+        "section": [
+          "4 Evaluation"
+        ],
+        "source_text": "Table 3: Success rate (%) of tested methods on two subsets of tasks in the MiniWoB++ environment. RCI and AdaPlanner harness GPT-3.5 (text-davinci-003) as backends. Our AdaPlanner method is provided with 38 human-written demonstrations; then, it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net. The best-performing results are marked in bold. The results of our AdaPlanner are colored in gray. Per-task success rates are provided in Appendix 8.5.",
+        "source_ids": [
+          "passage:2305.16653v1:paragraph:#/texts/110:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2305.16653v1:texts/110:text-0"
+        ],
+        "region_ids": [
+          "2305.16653v1-table-2"
+        ]
+      },
+      "review": {
+        "task_id": "2305.16653v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about MiniWoB++ demonstration counts; answer accurately reflects 38 human-written + 21 discovered = 59 examples for 53 tasks, and the comparisons to RCI (around half) and CC-Net (over one six hundredths) as stated in the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "AdaPlanner is provided with 38 human-written demonstrations and then automatically discovers 21 additional examples via skill discovery, giving a final set of 59 examples for 53 tasks. This is around half the number of samples used in RCI and over one six hundredths of the number of samples used in CC-Net.",
+        "source_quote": "it automatically discovers 21 additional examples via skill discovery, which makes up the final set of 59 examples for 53 tasks"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6086.728665977716,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1546,
+        "completion_tokens": 423,
+        "total_tokens": 1969,
+        "cost": 0.000413805,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000413805,
+          "upstream_inference_prompt_cost": 0.000227262,
+          "upstream_inference_completions_cost": 0.000186543
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3262.4230831861496,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1819,
+        "completion_tokens": 281,
+        "total_tokens": 2100,
+        "cost": 0.000391314,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000391314,
+          "upstream_inference_prompt_cost": 0.000267393,
+          "upstream_inference_completions_cost": 0.000123921
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

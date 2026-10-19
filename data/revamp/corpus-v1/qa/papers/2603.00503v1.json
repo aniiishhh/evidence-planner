@@ -1,0 +1,153 @@
+{
+  "paper_id": "2603.00503v1",
+  "bindings": {
+    "tasks": "0baa186056587fef2a488893f0b74f46ec06226f9377613068d2f130106ab781",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.00503v1:text:0",
+      "question": "According to the overview caption, how does the M$^2$ framework's dual-memory design (In-Mem and Ex-Mem) improve on the baseline agent's use of raw context, and why does the baseline's raw context hurt performance?",
+      "answer": "The baseline agent uses raw context with redundant visual history and verbose interaction text, which creates high computational overhead and introduces noise that may impair decision-making. M$^2$ instead uses two mechanisms: In-Mem, which prompts the agent to self-summarize historical steps into a concise context, and Ex-Mem, which retrieves actionable insights from historically successful trajectories based on query similarity. Together this dual-memory approach provides explicit guidance for the current execution step, significantly reducing errors and yielding tangible performance gains.",
+      "quote": "This dual-memory approach provides explicit guidance for the current execution step, significantly reducing errors and yielding tangible performance gains.",
+      "id": "2603.00503v1:text:0",
+      "paper_ids": [
+        "2603.00503v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2603.00503v1:text:0",
+        "kind": "figure_context",
+        "title": "M$^2$: Dual-Memory Augmentation for Long-Horizon Web Agents via Trajectory Summarization and Insight Retrieval",
+        "short_name": "M$^2$",
+        "section": [
+          "1. Introduction"
+        ],
+        "source_text": "Figure 2. Overview of the proposed framework. (a) The baseline agent operates with raw context containing redundant visual history and verbose interaction text. This creates high computational overhead and introduces noise that may impair decision-making. Our method M2 incorporates two key mechanisms: In-Mem and Ex-Mem. (b) The In-Memmodule prompts the agent to self-summarize historical steps into a concise context. Simultaneously, (c) the Ex-Memmodule retrieves actionable insights from historically successful trajectories based on query similarity. (d) This dual-memory approach provides explicit guidance for the current execution step, significantly reducing errors and yielding tangible performance gains.",
+        "source_ids": [
+          "passage:2603.00503v1:paragraph:#/texts/14:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.00503v1:texts/14:text-0"
+        ],
+        "region_ids": [
+          "2603.00503v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2603.00503v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question is grounded in the figure caption, clearly identifies the M^2 framework and its In-Mem/Ex-Mem mechanisms, and asks for both the baseline's raw-context drawbacks and how the dual-memory design improves on it. The answer is fully supported by the caption text: redundant visual history and verbose interaction text cause high computational overhead and noise; In-Mem self-summarizes history; Ex-Mem retrieves actionable insights from successful trajectories by query similarity; together they provide explicit guidance, reduce errors, and yield performance gains. No invented conditions or answers; the quote supports the concluding claim. Caption-only details are used, so no unseen-image specifics are asserted."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The baseline agent uses raw context with redundant visual history and verbose interaction text, which creates high computational overhead and introduces noise that may impair decision-making. M$^2$ instead uses two mechanisms: In-Mem, which prompts the agent to self-summarize historical steps into a concise context, and Ex-Mem, which retrieves actionable insights from historically successful trajectories based on query similarity. Together this dual-memory approach provides explicit guidance for the current execution step, significantly reducing errors and yielding tangible performance gains.",
+        "source_quote": "This dual-memory approach provides explicit guidance for the current execution step, significantly reducing errors and yielding tangible performance gains."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.00503v1:text:1",
+      "question": "In the M$^2$ paper's formalization of context, what does the vanilla context of a web navigation agent consist of, and how is each step represented?",
+      "answer": "The vanilla context consists of the system prompt Psys, the user query Q, and the complete history of previous steps. Each step is represented as a tuple St = (Tt, At), where Tt is the generated thought (reasoning) and At is the executed action.",
+      "quote": "This context typically consists of the system prompt Psys, the user query Q, and the complete history of previous steps.",
+      "id": "2603.00503v1:text:1",
+      "paper_ids": [
+        "2603.00503v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.00503v1:text:1",
+        "kind": "method",
+        "title": "M$^2$: Dual-Memory Augmentation for Long-Horizon Web Agents via Trajectory Summarization and Insight Retrieval",
+        "short_name": "M$^2$",
+        "section": [
+          "2. Method: Dual-Memory Augmentation",
+          "2.1. Overview",
+          "2.1.1. FORMALIZATION OF CONTEXT"
+        ],
+        "source_text": "We define a web navigation task as a sequence of steps t \u2208 {1, 2, . . . , n}, where n denotes the final step of completion. In a conventional setting, at any given step t, the agent operates within a context Ct. This context typically consists of the system prompt Psys, the user query Q, and the complete history of previous steps. Each step can be represented as a tuple St = (Tt,At), Tt is the generated thought (reasoning), and At is the executed action. Thus, the vanilla context used in mainstream works is:",
+        "source_ids": [
+          "passage:2603.00503v1:paragraph:#/texts/116:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.00503v1:texts/116:text-0",
+          "anchor:2603.00503v1:texts/116:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.00503v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly refers to the M^2 paper's formalization of context and asks what the vanilla context consists of and how each step is represented. The answer matches the source: system prompt Psys, user query Q, complete history of previous steps; each step as St=(Tt,At) with Tt the generated thought/reasoning and At the executed action. The quote directly supports the context composition, and the step representation is explicitly stated in the source. No unsupported additions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The vanilla context consists of the system prompt Psys, the user query Q, and the complete history of previous steps. Each step is represented as a tuple St = (Tt, At), where Tt is the generated thought (reasoning) and At is the executed action.",
+        "source_quote": "This context typically consists of the system prompt Psys, the user query Q, and the complete history of previous steps."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3603.1551249325275,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 830,
+        "completion_tokens": 375,
+        "total_tokens": 1205,
+        "cost": 0.000287385,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000287385,
+          "upstream_inference_prompt_cost": 0.00012201,
+          "upstream_inference_completions_cost": 0.000165375
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4186.298625078052,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 324,
+        "total_tokens": 1390,
+        "cost": 0.000299586,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000299586,
+          "upstream_inference_prompt_cost": 0.000156702,
+          "upstream_inference_completions_cost": 0.000142884
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

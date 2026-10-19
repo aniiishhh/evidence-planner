@@ -1,0 +1,303 @@
+{
+  "paper_id": "2604.06240v1",
+  "bindings": {
+    "tasks": "1439090ba8343fcdbb8896ce1f1f485694691ff2a09288ecdca02b936a42a851",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.06240v1:numeric",
+      "question": "In the partition of AgentRewardBench's 1302 human-annotated trajectories by relation to the step budget and human-annotated success, what is the maximum Success Rate (in percent) among the reported rows \"Over-budget (truncated)\" and \"Terminated (agent stopped)\"?",
+      "answer": "52.4 percent",
+      "quote": "",
+      "id": "2604.06240v1:numeric",
+      "paper_ids": [
+        "2604.06240v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2604.06240v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "short_name": "The Art of Building Verifiers for Computer Use Agents",
+        "caption": "Table 16: Partitions AgentRewardBench's 1302 human annotated trajectories based on its relation to the step budget and human-annotated success",
+        "header": "Success Rate",
+        "reference": {
+          "exact_fraction": "262/5",
+          "decimal_approximation": "52.4",
+          "operation": "max",
+          "unit": "percent",
+          "count": 2,
+          "selected_rows": [
+            "Terminated (agent stopped)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2604.06240v1-table-15:b0:r0:c4",
+              "row": "Over-budget (truncated)",
+              "group": "",
+              "value": "6.2",
+              "unit": "percent",
+              "source": {
+                "text": "6.2%",
+                "word_ids": [
+                  "2604.06240v1:p31:w402"
+                ],
+                "boxes": [
+                  [
+                    435.1904296875,
+                    647.810302734375,
+                    456.01226806640625,
+                    657.77294921875
+                  ]
+                ]
+              },
+              "region_id": "region:2604.06240v1-table-15",
+              "header": "Success Rate"
+            },
+            {
+              "id": "measurement:2604.06240v1-table-15:b0:r1:c4",
+              "row": "Terminated (agent stopped)",
+              "group": "",
+              "value": "52.4",
+              "unit": "percent",
+              "source": {
+                "text": "52.4%",
+                "word_ids": [
+                  "2604.06240v1:p31:w409"
+                ],
+                "boxes": [
+                  [
+                    430.2090759277344,
+                    658.769287109375,
+                    456.01220703125,
+                    668.73193359375
+                  ]
+                ]
+              },
+              "region_id": "region:2604.06240v1-table-15",
+              "header": "Success Rate"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2604.06240v1-table-15:b0:r0:c4",
+          "measurement:2604.06240v1-table-15:b0:r1:c4"
+        ],
+        "region_ids": [
+          "region:2604.06240v1-table-15"
+        ],
+        "source_text": "Table 16: Partitions AgentRewardBench's 1302 human annotated trajectories based on its relation to the step budget and human-annotated success"
+      },
+      "review": {
+        "task_id": "2604.06240v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies the table (AgentRewardBench 1302 trajectories partitioned by step budget and success), the metric (Success Rate in percent), and the two rows. Max of 6.2 and 52.4 is 52.4 percent, matching the reference. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "262/5",
+        "decimal_approximation": "52.4",
+        "operation": "max",
+        "unit": "percent",
+        "count": 2,
+        "selected_rows": [
+          "Terminated (agent stopped)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2604.06240v1-table-15:b0:r0:c4",
+            "row": "Over-budget (truncated)",
+            "group": "",
+            "value": "6.2",
+            "unit": "percent",
+            "source": {
+              "text": "6.2%",
+              "word_ids": [
+                "2604.06240v1:p31:w402"
+              ],
+              "boxes": [
+                [
+                  435.1904296875,
+                  647.810302734375,
+                  456.01226806640625,
+                  657.77294921875
+                ]
+              ]
+            },
+            "region_id": "region:2604.06240v1-table-15",
+            "header": "Success Rate"
+          },
+          {
+            "id": "measurement:2604.06240v1-table-15:b0:r1:c4",
+            "row": "Terminated (agent stopped)",
+            "group": "",
+            "value": "52.4",
+            "unit": "percent",
+            "source": {
+              "text": "52.4%",
+              "word_ids": [
+                "2604.06240v1:p31:w409"
+              ],
+              "boxes": [
+                [
+                  430.2090759277344,
+                  658.769287109375,
+                  456.01220703125,
+                  668.73193359375
+                ]
+              ]
+            },
+            "region_id": "region:2604.06240v1-table-15",
+            "header": "Success Rate"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.06240v1:text:0",
+      "question": "Why does the example in the visual evidence taxonomy illustrate an unsolicited side effect, and how does the agent's action differ from what the task asked for?",
+      "answer": "The example shows a side effect that was not anticipated when the rubric was generated: the task asked the agent to compare shipping options and delivery times for a coolant sensor between Amazon and AutoZone, but the agent instead added the product to the cart rather than simply answering the question. The caption states the task is \"Compare shipping options and delivery times for the TK Evolution APU coolant sensor between Amazon and AutoZone\" and that \"the agent added the product to the cart instead of just answering the question,\" so the cart addition is an unrequested action beyond the comparison the task required.",
+      "quote": "the agent added the product to the cart instead of just answering the question",
+      "id": "2604.06240v1:text:0",
+      "paper_ids": [
+        "2604.06240v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.06240v1:text:0",
+        "kind": "figure_context",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "short_name": "The Art of Building Verifiers for Computer Use Agents",
+        "section": [
+          "A Universal Verifier Details",
+          "A.5 Visual Evidence Taxonomy"
+        ],
+        "source_text": "Figure 7: An example of an unsolicited side effect that was not anticipated when the rubric was generated. The task is \"Compare shipping options and delivery times for the TK Evolution APU coolant sensor between Amazon and AutoZone-make sure to check the actual product pages for the most up-to-date shipping costs and delivery estimates.\", and the agent added the product to the cart instead of just answering the question.",
+        "source_ids": [
+          "passage:2604.06240v1:paragraph:#/texts/236:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.06240v1:texts/236:text-0"
+        ],
+        "region_ids": [
+          "2604.06240v1-picture-6"
+        ]
+      },
+      "review": {
+        "task_id": "2604.06240v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why the example illustrates an unsolicited side effect and how the action differs from the task. Answer is fully grounded in the caption text: unanticipated side effect, task to compare shipping options, agent added product to cart instead of answering. No unseen-image details invented; only caption content used."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The example shows a side effect that was not anticipated when the rubric was generated: the task asked the agent to compare shipping options and delivery times for a coolant sensor between Amazon and AutoZone, but the agent instead added the product to the cart rather than simply answering the question. The caption states the task is \"Compare shipping options and delivery times for the TK Evolution APU coolant sensor between Amazon and AutoZone\" and that \"the agent added the product to the cart instead of just answering the question,\" so the cart addition is an unrequested action beyond the comparison the task required.",
+        "source_quote": "the agent added the product to the cart instead of just answering the question"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.06240v1:text:1",
+      "question": "How does the Universal Verifier's definition of a verifier differ from a simple binary success function, and what does each component of its richer output represent?",
+      "answer": "The verifier is defined as a function mapping a goal and trajectory to a structured scoring response, and rather than the simplest case of binary success the design argues the response should be richer: a tuple of a process score, an outcome score, and a diagnostic report. The process score captures the quality of the agent's execution, the outcome score reflects whether the goal was ultimately satisfied, and the diagnostic report classifies and localizes failures within the trajectory.",
+      "quote": "The process score captures the quality of the agent's execution, while the outcome score reflects whether the goal g was ultimately satisfied.",
+      "id": "2604.06240v1:text:1",
+      "paper_ids": [
+        "2604.06240v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.06240v1:text:1",
+        "kind": "method",
+        "title": "The Art of Building Verifiers for Computer Use Agents",
+        "short_name": "The Art of Building Verifiers for Computer Use Agents",
+        "section": [
+          "Algorithm 1 Universal Verifier"
+        ],
+        "source_text": "We define a verifier as a function V : (g, \u03c4) \u2192 R that maps a goal and trajectory to a structured scoring response r \u2208 R. In the simplest case R = {0, 1} (binary success), but we argue and our design reflects-that R should be richer: a tuple (rproc, rout, d) comprising a process score rproc \u2208 [0, 1], an outcome score rout \u2208 {0, 1}, and a diagnostic report d that classifies and localizes failures within \u03c4. The process score captures the quality of the agent's execution, while the outcome score reflects whether the goal g was ultimately satisfied.",
+        "source_ids": [
+          "passage:2604.06240v1:paragraph:#/texts/109:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.06240v1:texts/109:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.06240v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks how the verifier definition differs from binary success and what each component represents. Answer accurately reflects the source: tuple of process score, outcome score, diagnostic report, with correct meanings for each. Supported and complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The verifier is defined as a function mapping a goal and trajectory to a structured scoring response, and rather than the simplest case of binary success the design argues the response should be richer: a tuple of a process score, an outcome score, and a diagnostic report. The process score captures the quality of the agent's execution, the outcome score reflects whether the goal was ultimately satisfied, and the diagnostic report classifies and localizes failures within the trajectory.",
+        "source_quote": "The process score captures the quality of the agent's execution, while the outcome score reflects whether the goal g was ultimately satisfied."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 8103.803707752377,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1312,
+        "completion_tokens": 501,
+        "total_tokens": 1813,
+        "cost": 0.000413805,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000413805,
+          "upstream_inference_prompt_cost": 0.000192864,
+          "upstream_inference_completions_cost": 0.000220941
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2350.45583313331,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1664,
+        "completion_tokens": 282,
+        "total_tokens": 1946,
+        "cost": 0.00036897,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00036897,
+          "upstream_inference_prompt_cost": 0.000244608,
+          "upstream_inference_completions_cost": 0.000124362
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

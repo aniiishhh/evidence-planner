@@ -1,0 +1,395 @@
+{
+  "paper_id": "2604.20148v1",
+  "bindings": {
+    "tasks": "31e9a108f2e720cc6f8db179c94fbe01c5e25a11219cbf48f36d632b0f55e3b2",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.20148v1:numeric",
+      "question": "In Meta-Tool's component contribution analysis on WebArena, what is the minimum reported percentage contribution among the rows Few-Shot Examples, Documentation, Hypernetwork Adapt., and Combined Effect?",
+      "answer": "0 percent",
+      "quote": "",
+      "id": "2604.20148v1:numeric",
+      "paper_ids": [
+        "2604.20148v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2604.20148v1:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models",
+        "short_name": "Meta-Tool",
+        "caption": "Table 8: Component Contribution Analysis",
+        "header": "WebArena",
+        "reference": {
+          "exact_fraction": "0",
+          "decimal_approximation": "0",
+          "operation": "min",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [
+            "Hypernetwork Adapt."
+          ],
+          "operands": [
+            {
+              "id": "measurement:2604.20148v1-table-7:b0:r0:c3",
+              "row": "Few-Shot Examples",
+              "group": "",
+              "value": "+6.0",
+              "unit": "percent",
+              "source": {
+                "text": "+6.0%",
+                "word_ids": [
+                  "2604.20148v1:p15:w10"
+                ],
+                "boxes": [
+                  [
+                    330.9422912597656,
+                    95.39065551757812,
+                    359.8186950683594,
+                    106.29975891113281
+                  ]
+                ]
+              },
+              "region_id": "region:2604.20148v1-table-7",
+              "header": "WebArena"
+            },
+            {
+              "id": "measurement:2604.20148v1-table-7:b0:r1:c3",
+              "row": "Documentation",
+              "group": "",
+              "value": "+4.0",
+              "unit": "percent",
+              "source": {
+                "text": "+4.0%",
+                "word_ids": [
+                  "2604.20148v1:p15:w16"
+                ],
+                "boxes": [
+                  [
+                    330.9422607421875,
+                    108.93966674804688,
+                    359.81866455078125,
+                    119.84877014160156
+                  ]
+                ]
+              },
+              "region_id": "region:2604.20148v1-table-7",
+              "header": "WebArena"
+            },
+            {
+              "id": "measurement:2604.20148v1-table-7:b0:r2:c3",
+              "row": "Hypernetwork Adapt.",
+              "group": "",
+              "value": "+0.0",
+              "unit": "percent",
+              "source": {
+                "text": "+0.0%",
+                "word_ids": [
+                  "2604.20148v1:p15:w23"
+                ],
+                "boxes": [
+                  [
+                    330.9422607421875,
+                    122.48867797851562,
+                    359.81866455078125,
+                    133.3977813720703
+                  ]
+                ]
+              },
+              "region_id": "region:2604.20148v1-table-7",
+              "header": "WebArena"
+            },
+            {
+              "id": "measurement:2604.20148v1-table-7:b0:r3:c3",
+              "row": "Combined Effect",
+              "group": "",
+              "value": "+32.0",
+              "unit": "percent",
+              "source": {
+                "text": "+32.0%",
+                "word_ids": [
+                  "2604.20148v1:p15:w30"
+                ],
+                "boxes": [
+                  [
+                    328.21502685546875,
+                    141.73764038085938,
+                    362.5459899902344,
+                    152.64674377441406
+                  ]
+                ]
+              },
+              "region_id": "region:2604.20148v1-table-7",
+              "header": "WebArena"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2604.20148v1-table-7:b0:r0:c3",
+          "measurement:2604.20148v1-table-7:b0:r1:c3",
+          "measurement:2604.20148v1-table-7:b0:r2:c3",
+          "measurement:2604.20148v1-table-7:b0:r3:c3"
+        ],
+        "region_ids": [
+          "region:2604.20148v1-table-7"
+        ],
+        "source_text": "Table 8: Component Contribution Analysis"
+      },
+      "review": {
+        "task_id": "2604.20148v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (Meta-Tool), the experiment/table (component contribution analysis on WebArena), the metric (percentage contribution), and the population (the four listed rows). The min operation matches, and the minimum of +6.0, +4.0, +0.0, +32.0 is 0 percent. No answers or conditions are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "0",
+        "decimal_approximation": "0",
+        "operation": "min",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [
+          "Hypernetwork Adapt."
+        ],
+        "operands": [
+          {
+            "id": "measurement:2604.20148v1-table-7:b0:r0:c3",
+            "row": "Few-Shot Examples",
+            "group": "",
+            "value": "+6.0",
+            "unit": "percent",
+            "source": {
+              "text": "+6.0%",
+              "word_ids": [
+                "2604.20148v1:p15:w10"
+              ],
+              "boxes": [
+                [
+                  330.9422912597656,
+                  95.39065551757812,
+                  359.8186950683594,
+                  106.29975891113281
+                ]
+              ]
+            },
+            "region_id": "region:2604.20148v1-table-7",
+            "header": "WebArena"
+          },
+          {
+            "id": "measurement:2604.20148v1-table-7:b0:r1:c3",
+            "row": "Documentation",
+            "group": "",
+            "value": "+4.0",
+            "unit": "percent",
+            "source": {
+              "text": "+4.0%",
+              "word_ids": [
+                "2604.20148v1:p15:w16"
+              ],
+              "boxes": [
+                [
+                  330.9422607421875,
+                  108.93966674804688,
+                  359.81866455078125,
+                  119.84877014160156
+                ]
+              ]
+            },
+            "region_id": "region:2604.20148v1-table-7",
+            "header": "WebArena"
+          },
+          {
+            "id": "measurement:2604.20148v1-table-7:b0:r2:c3",
+            "row": "Hypernetwork Adapt.",
+            "group": "",
+            "value": "+0.0",
+            "unit": "percent",
+            "source": {
+              "text": "+0.0%",
+              "word_ids": [
+                "2604.20148v1:p15:w23"
+              ],
+              "boxes": [
+                [
+                  330.9422607421875,
+                  122.48867797851562,
+                  359.81866455078125,
+                  133.3977813720703
+                ]
+              ]
+            },
+            "region_id": "region:2604.20148v1-table-7",
+            "header": "WebArena"
+          },
+          {
+            "id": "measurement:2604.20148v1-table-7:b0:r3:c3",
+            "row": "Combined Effect",
+            "group": "",
+            "value": "+32.0",
+            "unit": "percent",
+            "source": {
+              "text": "+32.0%",
+              "word_ids": [
+                "2604.20148v1:p15:w30"
+              ],
+              "boxes": [
+                [
+                  328.21502685546875,
+                  141.73764038085938,
+                  362.5459899902344,
+                  152.64674377441406
+                ]
+              ]
+            },
+            "region_id": "region:2604.20148v1-table-7",
+            "header": "WebArena"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.20148v1:text:0",
+      "question": "How does Meta-Tool's system prompt structure constrain the assistant's output format, and what components are placed in the system message?",
+      "answer": "The system message contains the documentation and few-shot examples, and the user message ends with an explicit instruction to \"Output ONLY the exact code/command/API call needed, nothing else,\" which constrains the assistant to emit only the tool invocation rather than explanation.",
+      "quote": "Output ONLY the exact code/command/API call",
+      "id": "2604.20148v1:text:0",
+      "paper_ids": [
+        "2604.20148v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.20148v1:text:0",
+        "kind": "method",
+        "title": "Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models",
+        "short_name": "Meta-Tool",
+        "section": [
+          "C.1 System Prompt Structure"
+        ],
+        "source_text": "<|begin _ of _ text|><|start _ header _ id|>system<| \u21aa\u2192 end _ header _ id|> {DOCUMENTATION} Examples: {FEW _ SHOT _ EXAMPLES} <|eot _ id|><|start _ header _ id|>user<|end _ header _ id \u21aa\u2192 |} {USER _QUERY} Output ONLY the exact code/command/API call \u21aa\u2192 needed, nothing else. <|eot _ id|><|start _ header _ id|>assistant<| \u21aa\u2192 end _ header _ id|>",
+        "source_ids": [
+          "passage:2604.20148v1:paragraph:#/texts/221:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.20148v1:texts/221:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.20148v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the system prompt structure and output constraint, both directly present in the source text. The answer correctly states the system message contains documentation and few-shot examples and that the user instruction constrains output to only the tool invocation. The quote supports the output constraint. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The system message contains the documentation and few-shot examples, and the user message ends with an explicit instruction to \"Output ONLY the exact code/command/API call needed, nothing else,\" which constrains the assistant to emit only the tool invocation rather than explanation.",
+        "source_quote": "Output ONLY the exact code/command/API call"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.20148v1:text:1",
+      "question": "Why does Meta-Tool's Prototype Aggregator use cross-attention with the documentation vector as the query rather than simply averaging support embeddings?",
+      "answer": "It uses cross-attention so the documentation vector queries the support examples, capturing interaction dynamics between the task documentation and the support set; the aggregator \"computes a prototype vector vproto via crossattention, where the query is the documentation vector and keys/values are the support examples,\" yielding a prototype conditioned on the documentation rather than a plain average.",
+      "quote": "computes a prototype vector vproto via crossattention, where the query is the documentation vector and keys/values are the support examples",
+      "id": "2604.20148v1:text:1",
+      "paper_ids": [
+        "2604.20148v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.20148v1:text:1",
+        "kind": "method",
+        "title": "Meta-Tool: Efficient Few-Shot Tool Adaptation for Small Language Models",
+        "short_name": "Meta-Tool",
+        "section": [
+          "G.1 Factorized Hypernetwork Architecture Details",
+          "G.1.1 Documentation and Prototype Encoding"
+        ],
+        "source_text": "We utilize a lightweight Sentence-Transformer (MiniLM-L6-v2) as the Documentation Encoder to produce dense embeddings vdoc. To capture interaction dynamics, we employ a Prototype Aggregator that attends over the support set. Given support examples encoded as vsupport, the aggregator computes a prototype vector vproto via crossattention, where the query is the documentation vector and keys/values are the support examples.",
+        "source_ids": [
+          "passage:2604.20148v1:paragraph:#/texts/282:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.20148v1:texts/282:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.20148v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why cross-attention is used rather than averaging. The source states the aggregator computes a prototype via cross-attention with the documentation vector as query and support examples as keys/values to capture interaction dynamics. The answer is supported, though the 'rather than simply averaging' contrast is an inference; the core claim (conditioned on documentation, capturing interaction dynamics) is directly supported. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "It uses cross-attention so the documentation vector queries the support examples, capturing interaction dynamics between the task documentation and the support set; the aggregator \"computes a prototype vector vproto via crossattention, where the query is the documentation vector and keys/values are the support examples,\" yielding a prototype conditioned on the documentation rather than a plain average.",
+        "source_quote": "computes a prototype vector vproto via crossattention, where the query is the documentation vector and keys/values are the support examples"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7233.296083752066,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1573,
+        "completion_tokens": 378,
+        "total_tokens": 1951,
+        "cost": 0.000397929,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000397929,
+          "upstream_inference_prompt_cost": 0.000231231,
+          "upstream_inference_completions_cost": 0.000166698
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2824.1738751530647,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1803,
+        "completion_tokens": 337,
+        "total_tokens": 2140,
+        "cost": 0.000413658,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000413658,
+          "upstream_inference_prompt_cost": 0.000265041,
+          "upstream_inference_completions_cost": 0.000148617
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

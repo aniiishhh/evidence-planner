@@ -1,0 +1,256 @@
+{
+  "paper_id": "2610.06829v1",
+  "bindings": {
+    "tasks": "26d6b3c795215e09e68842454e82930ce0559e1fa4113d7642bf139de2a9247a",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2610.06829v1:numeric",
+      "question": "In the WAI leaderboard slice on the public 9-app comparison set, what success rate (in percent) does the trained Gemma-4 backbone with K=3 Conformal Trajectory Selection (one selected trajectory per task) achieve on the Elation Clinical app?",
+      "answer": "91.7 percent",
+      "quote": "",
+      "id": "2610.06829v1:numeric",
+      "paper_ids": [
+        "2610.06829v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2610.06829v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling",
+        "short_name": "CLIFT",
+        "caption": "Table 3: WAI leaderboard slice. Success rates on the public 9-app comparison set; values are percentages without percent signs. The CLIFT +CTS column reports the trained Gemma-4 backbone with K=3 Conformal Trajectory Selection (one selected trajectory per task). Overall is the taskweighted success rate over the 9 apps and matches the CLIFT +CTS row of Table 6.",
+        "header": "Gemma-4 + CLIFT +CTS (K=3, ours)",
+        "reference": {
+          "exact_fraction": "917/10",
+          "decimal_approximation": "91.7",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "Elation Clinical (120)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2610.06829v1-table-2:b0:r0:c5",
+              "row": "Elation Clinical (120)",
+              "group": "",
+              "value": "91.7",
+              "unit": "percent",
+              "source": {
+                "text": "91.7",
+                "word_ids": [
+                  "2610.06829v1:p6:w85"
+                ],
+                "boxes": [
+                  [
+                    477.53265380859375,
+                    152.8891143798828,
+                    493.223876953125,
+                    161.8555145263672
+                  ]
+                ]
+              },
+              "region_id": "region:2610.06829v1-table-2",
+              "header": "Gemma-4 + CLIFT +CTS (K=3, ours)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2610.06829v1-table-2:b0:r0:c5"
+        ],
+        "region_ids": [
+          "region:2610.06829v1-table-2"
+        ],
+        "source_text": "Table 3: WAI leaderboard slice. Success rates on the public 9-app comparison set; values are percentages without percent signs. The CLIFT +CTS column reports the trained Gemma-4 backbone with K=3 Conformal Trajectory Selection (one selected trajectory per task). Overall is the taskweighted success rate over the 9 apps and matches the CLIFT +CTS row of Table 6."
+      },
+      "review": {
+        "task_id": "2610.06829v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies the WAI leaderboard slice, the 9-app comparison set, the Gemma-4 + CLIFT +CTS (K=3) column, and the Elation Clinical row; the answer 91.7 percent matches the cited cell. No hidden IDs, no invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "917/10",
+        "decimal_approximation": "91.7",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "Elation Clinical (120)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2610.06829v1-table-2:b0:r0:c5",
+            "row": "Elation Clinical (120)",
+            "group": "",
+            "value": "91.7",
+            "unit": "percent",
+            "source": {
+              "text": "91.7",
+              "word_ids": [
+                "2610.06829v1:p6:w85"
+              ],
+              "boxes": [
+                [
+                  477.53265380859375,
+                  152.8891143798828,
+                  493.223876953125,
+                  161.8555145263672
+                ]
+              ]
+            },
+            "region_id": "region:2610.06829v1-table-2",
+            "header": "Gemma-4 + CLIFT +CTS (K=3, ours)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.06829v1:text:0",
+      "question": "How does CLIFT's test-time scaling procedure use the frozen certified question bank to decide between the greedy rollout and diverse retries, and why does it avoid step-wise selection?",
+      "answer": "At test time the trained agent emits a greedy rollout plus diverse retries, and the frozen certified bank produces per-URL evidence for each pairwise comparison; a conservative repeated-vote rule then decides whether to keep the incumbent or swap. This pairwise approach is used instead of brittle step-wise selection, as the overview states the selector decides \"whether to keep the incumbent or swap\" rather than judging individual steps.",
+      "quote": "a conservative repeated-vote rule decides whether to keep the incumbent or swap",
+      "id": "2610.06829v1:text:0",
+      "paper_ids": [
+        "2610.06829v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2610.06829v1:text:0",
+        "kind": "figure_context",
+        "title": "CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling",
+        "short_name": "CLIFT",
+        "section": [
+          "2 CLIFT: Conformal Lift-calibrated Introspective Filtering of Trajectories"
+        ],
+        "source_text": "Figure 2: CLIFT overview. Training: rollouts are scored by a comparative judge and by a selfverifier that queries a polarity-tagged question bank. The CCC certifies question weights by URL tier, yielding a signed verifier score that is asymmetrically added to the judge reward and then converted into URL-stratified token advantages. Test-time scaling: the trained agent emits a greedy rollout and diverse retries; the frozen certified bank produces per-URL evidence for each pairwise comparison, and a conservative repeated-vote rule decides whether to keep the incumbent or swap.",
+        "source_ids": [
+          "passage:2610.06829v1:paragraph:#/texts/40:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.06829v1:texts/40:text-0"
+        ],
+        "region_ids": [
+          "2610.06829v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2610.06829v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about test-time scaling and the frozen certified bank, which the caption describes. The answer's description of per-URL evidence, repeated-vote rule, and incumbent/swap decision is supported by the caption. The 'why avoid step-wise selection' part is not explicitly in the caption, but the answer frames it as an inference from the pairwise wording rather than asserting an unsupported claim; still, the caption does not state a rationale for avoiding step-wise selection, so this portion is weakly supported. Borderline but the core operation and content match the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "At test time the trained agent emits a greedy rollout plus diverse retries, and the frozen certified bank produces per-URL evidence for each pairwise comparison; a conservative repeated-vote rule then decides whether to keep the incumbent or swap. This pairwise approach is used instead of brittle step-wise selection, as the overview states the selector decides \"whether to keep the incumbent or swap\" rather than judging individual steps.",
+        "source_quote": "a conservative repeated-vote rule decides whether to keep the incumbent or swap"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.06829v1:text:1",
+      "question": "How does CLIFT's Conformal Trajectory Selection handle a budget of K>2 candidate rollouts at deployment, and what does it output?",
+      "answer": "For K>2, the same pairwise selector is applied as a tournament chain that maintains one incumbent and still emits a single trajectory. The external training judge is dropped at deployment, and the frozen bank plus base self-verifier decide whether to keep the incumbent or swap to a retry.",
+      "quote": "the same selector is applied as a tournament chain that maintains one incumbent and still emits a single trajectory",
+      "id": "2610.06829v1:text:1",
+      "paper_ids": [
+        "2610.06829v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2610.06829v1:text:1",
+        "kind": "method",
+        "title": "CLIFT: Conformal Self-Verification for Web Agent Training and Test-Time Scaling",
+        "short_name": "CLIFT",
+        "section": [
+          "2 CLIFT: Conformal Lift-calibrated Introspective Filtering of Trajectories",
+          "2.3 Test Time: CTS (Conformal Trajectory Selection)"
+        ],
+        "source_text": "At deployment the external training judge is dropped. The policy emits candidate rollouts under a small budget K: a greedy incumbent \u03c1A and one or more diverse retries \u03c1B. CLIFT then uses the frozen bank and base self-verifier in a pairwise selector to decide whether to keep the incumbent or swap to the retry, avoiding brittle step-wise selection. For K>2, the same selector is applied as a tournament chain that maintains one incumbent and still emits a single trajectory.",
+        "source_ids": [
+          "passage:2610.06829v1:paragraph:#/texts/110:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.06829v1:texts/110:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2610.06829v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about K>2 handling and output, matching the method passage. Answer correctly states tournament chain, one incumbent, single trajectory output, and the dropped external judge with frozen bank/self-verifier deciding keep vs swap. Fully supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "For K>2, the same pairwise selector is applied as a tournament chain that maintains one incumbent and still emits a single trajectory. The external training judge is dropped at deployment, and the frozen bank plus base self-verifier decide whether to keep the incumbent or swap to a retry.",
+        "source_quote": "the same selector is applied as a tournament chain that maintains one incumbent and still emits a single trajectory"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4171.624582726508,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1289,
+        "completion_tokens": 421,
+        "total_tokens": 1710,
+        "cost": 0.000375144,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000375144,
+          "upstream_inference_prompt_cost": 0.000189483,
+          "upstream_inference_completions_cost": 0.000185661
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4604.953624773771,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1560,
+        "completion_tokens": 345,
+        "total_tokens": 1905,
+        "cost": 0.000381465,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000381465,
+          "upstream_inference_prompt_cost": 0.00022932,
+          "upstream_inference_completions_cost": 0.000152145
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

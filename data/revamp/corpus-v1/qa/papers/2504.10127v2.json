@@ -1,0 +1,149 @@
+{
+  "paper_id": "2504.10127v2",
+  "bindings": {
+    "tasks": "6ed212f1f5df22fd98ae3689bba6a8c9d545ee3fac333c0f09a634c753baf900",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2504.10127v2:text:0",
+      "question": "In the case comparison of the model with and without mid-training on the same GUI task, how does the mid-trained model differ in its handling of error states, and what does the non-mid-trained model do instead?",
+      "answer": "The model with mid-training successfully reflects on errors and generates correct actions from error states, whereas the model without mid-training fails to recover from such states.",
+      "quote": "The model with middle training (bottom) successfully reflects on errors and generates correct actions from error states, while the model without mid-training (top) fails to recover from such states.",
+      "id": "2504.10127v2:text:0",
+      "paper_ids": [
+        "2504.10127v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2504.10127v2:text:0",
+        "kind": "figure_context",
+        "title": "Breaking the Data Barrier -- Building GUI Agents Through Task Generalization",
+        "short_name": "Breaking the Data Barrier -- Building GUI Agents Through Task Generali",
+        "section": [
+          "4 Experiments",
+          "4.1 Experimental Setup"
+        ],
+        "source_text": "Figure 2: A case illustrating the performance of the Model w/o Mid-Training and the Model w/ Mid-Training under the same task. The middle text shows the model's thought process and the action taken, while the screenshots on the left and right represent the screen states before and after the action, respectively. The model with middle training (bottom) successfully reflects on errors and generates correct actions from error states, while the model without mid-training (top) fails to recover from such states.",
+        "source_ids": [
+          "passage:2504.10127v2:paragraph:#/texts/158:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.10127v2:texts/158:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2504.10127v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies the figure case comparison (model with vs. without mid-training on the same GUI task) and asks for the behavioral difference in handling error states. The answer matches the caption exactly: mid-trained model reflects on errors and generates correct actions from error states; non-mid-trained model fails to recover. No invented conditions or answers; supported by the source caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The model with mid-training successfully reflects on errors and generates correct actions from error states, whereas the model without mid-training fails to recover from such states.",
+        "source_quote": "The model with middle training (bottom) successfully reflects on errors and generates correct actions from error states, while the model without mid-training (top) fails to recover from such states."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2504.10127v2:text:1",
+      "question": "How does the GUI agent's policy model convert a task instruction into screenshot manipulations, and why is a coordinate-based action space used?",
+      "answer": "The policy model has two components: a planner model that first generates a high-level action description following a planning-rich thought (formatted as \"Task instruction <thought> <high-level action>\"), and a grounding model that then maps that high-level action into screenshot manipulations. The coordinate-based action space is used to ensure cross-platform compatibility and realistic human-like interactions.",
+      "quote": "Then the grounding model maps the high-level action into screenshot manipulations.",
+      "id": "2504.10127v2:text:1",
+      "paper_ids": [
+        "2504.10127v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2504.10127v2:text:1",
+        "kind": "method",
+        "title": "Breaking the Data Barrier -- Building GUI Agents Through Task Generalization",
+        "short_name": "Breaking the Data Barrier -- Building GUI Agents Through Task Generali",
+        "section": [
+          "2 Vision-basedGUI Agent Framework"
+        ],
+        "source_text": "The action space. Our GUI agent employs a coordinate-based action space to ensure crossplatform compatibility and realistic human-like interactions. The policy model generating actions consists of two components: a planner model and a grounding model. The planner model first generates high-level action description following a planning-rich thought, i.e. \"Task instruction <thought> <high-level action>\". Then the grounding model maps the high-level action into screenshot manipulations.",
+        "source_ids": [
+          "passage:2504.10127v2:paragraph:#/texts/101:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.10127v2:texts/101:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2504.10127v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks how the policy model converts a task instruction into screenshot manipulations and why a coordinate-based action space is used. The answer correctly describes the two components (planner generating high-level action after planning-rich thought in the format 'Task instruction <thought> <high-level action>', grounding mapping to screenshot manipulations) and the rationale (cross-platform compatibility and realistic human-like interactions). Fully supported by the source text; no invented details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The policy model has two components: a planner model that first generates a high-level action description following a planning-rich thought (formatted as \"Task instruction <thought> <high-level action>\"), and a grounding model that then maps that high-level action into screenshot manipulations. The coordinate-based action space is used to ensure cross-platform compatibility and realistic human-like interactions.",
+        "source_quote": "Then the grounding model maps the high-level action into screenshot manipulations."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3821.9459168612957,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 693,
+        "completion_tokens": 305,
+        "total_tokens": 998,
+        "cost": 0.000236376,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000236376,
+          "upstream_inference_prompt_cost": 0.000101871,
+          "upstream_inference_completions_cost": 0.000134505
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2382.2770002298057,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 859,
+        "completion_tokens": 241,
+        "total_tokens": 1100,
+        "cost": 0.000232554,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000232554,
+          "upstream_inference_prompt_cost": 0.000126273,
+          "upstream_inference_completions_cost": 0.000106281
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

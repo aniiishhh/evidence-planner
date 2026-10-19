@@ -1,0 +1,257 @@
+{
+  "paper_id": "2503.01861v3",
+  "bindings": {
+    "tasks": "b7b3cbaa2b7860ebe0b19a0e2f369d14de358e13d861972257d7b5f4e9d95686",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2503.01861v3:numeric",
+      "question": "In the CUGA evaluation on the AppWorld benchmark, what is the Scenario Goal Completion (%) under the Normal setting for the 'All' row?",
+      "answer": "62.5%",
+      "quote": "62.5",
+      "id": "2503.01861v3:numeric",
+      "paper_ids": [
+        "2503.01861v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2503.01861v3:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "short_name": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "caption": "Table 3: CUGA performance on the AppWorld benchmark across increasing levels of API complexity, showing strong task and scenario completion rates and adaptive interaction strategies under both normal and challenge settings.",
+        "header": "Scenario Goal Completion (%) Normal",
+        "reference": {
+          "exact_fraction": "125/2",
+          "decimal_approximation": "62.5",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "All"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2503.01861v3-table-2:b0:r0:c3",
+              "row": "All",
+              "group": "",
+              "value": "62.5",
+              "unit": "percent",
+              "source": {
+                "text": "62.5",
+                "word_ids": [
+                  "2503.01861v3:p11:w307"
+                ],
+                "boxes": [
+                  [
+                    290.1709289550781,
+                    455.4556884765625,
+                    309.4472961425781,
+                    466.3647766113281
+                  ]
+                ]
+              },
+              "region_id": "region:2503.01861v3-table-2",
+              "header": "Scenario Goal Completion (%) Normal"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2503.01861v3-table-2:b0:r0:c3"
+        ],
+        "region_ids": [
+          "region:2503.01861v3-table-2"
+        ],
+        "source_text": "Table 3: CUGA performance on the AppWorld benchmark across increasing levels of API complexity, showing strong task and scenario completion rates and adaptive interaction strategies under both normal and challenge settings."
+      },
+      "review": {
+        "task_id": "2503.01861v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, benchmark, metric (Scenario Goal Completion %), setting (Normal), and row (All); lookup operation matches; answer 62.5% supported by source value."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "125/2",
+        "decimal_approximation": "62.5",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "All"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2503.01861v3-table-2:b0:r0:c3",
+            "row": "All",
+            "group": "",
+            "value": "62.5",
+            "unit": "percent",
+            "source": {
+              "text": "62.5",
+              "word_ids": [
+                "2503.01861v3:p11:w307"
+              ],
+              "boxes": [
+                [
+                  290.1709289550781,
+                  455.4556884765625,
+                  309.4472961425781,
+                  466.3647766113281
+                ]
+              ]
+            },
+            "region_id": "region:2503.01861v3-table-2",
+            "header": "Scenario Goal Completion (%) Normal"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2503.01861v3:text:0",
+      "question": "Why does the paper's Figure 7 discussion note that increasing the sample size sometimes slightly reduced measured performance, and how does the authors' iterative refinement process still support an overall improvement trend?",
+      "answer": "The authors explain that the occasional dip reflects the approximation of their sampling strategy: smaller samples may not fully capture benchmark complexity, so a larger, more representative sample can shift results slightly downward. Each architecture iteration was evaluated twice\u2014first on the previously used sample to confirm fixes for observed failures, then on a larger sample to test generalizability. Despite these minor fluctuations, the authors state the graph shows a clear and consistent upward trend in task completion rate, which they attribute to continuous analysis and targeted enhancements in their iterative refinement process.",
+      "quote": "increasing the sample size has resulted in a slight reduction in performance",
+      "id": "2503.01861v3:text:0",
+      "paper_ids": [
+        "2503.01861v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2503.01861v3:text:0",
+        "kind": "figure_context",
+        "title": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "short_name": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "section": [
+          "4 Results"
+        ],
+        "source_text": "Figure 7 illustrates the overall performance improvement achieved through the iterative evolution of our architecture. Each iteration involved two evaluations: first, a validation on the previously used sample to confirm the impact of enhancements aimed at addressing observed failures, and second, a test on a larger, more representative sample to assess generalizability. The description of the samples we used is detailed in Table 2. It is worth noting that, in some instances, increasing the sample size has resulted in a slight reduction in performance. This phenomenon reflects the inherent approximation of our sampling strategy, where smaller samples may not fully capture the complexity of the benchmark. Despite these minor fluctuations, the graph demonstrates a clear and consistent trend of improvement in task completion rate over time. This upward trajectory highlights the effectiveness of our iterative refinement process, emphasizing the value of continuous analysis and targeted enhancements in developing a robust and high-performing agentic system.",
+        "source_ids": [
+          "passage:2503.01861v3:paragraph:#/texts/81:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2503.01861v3:texts/81:text-0",
+          "anchor:2503.01861v3:texts/81:text-1"
+        ],
+        "region_ids": [
+          "2503.01861v3-picture-7",
+          "2503.01861v3-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2503.01861v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question and answer are grounded in the provided passage; explanation of sampling approximation and two-stage evaluation is directly supported; no invented conditions."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The authors explain that the occasional dip reflects the approximation of their sampling strategy: smaller samples may not fully capture benchmark complexity, so a larger, more representative sample can shift results slightly downward. Each architecture iteration was evaluated twice\u2014first on the previously used sample to confirm fixes for observed failures, then on a larger sample to test generalizability. Despite these minor fluctuations, the authors state the graph shows a clear and consistent upward trend in task completion rate, which they attribute to continuous analysis and targeted enhancements in their iterative refinement process.",
+        "source_quote": "increasing the sample size has resulted in a slight reduction in performance"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2503.01861v3:text:1",
+      "question": "What development philosophy underlies the CUGA approach, and how is that philosophy applied in practice according to the methodology section?",
+      "answer": "The approach is grounded in a philosophy of iterative evolution and rapid learning. The authors started with a simple agent architecture intentionally designed as a starting point, then committed to refining it based on empirical results and failure analysis. This evolutionary strategy lets them adapt quickly to real-world complexity and continually improve performance.",
+      "quote": "grounded in a philosophy of iterative evolution and rapid learning",
+      "id": "2503.01861v3:text:1",
+      "paper_ids": [
+        "2503.01861v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2503.01861v3:text:1",
+        "kind": "method",
+        "title": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "short_name": "Towards Enterprise-Ready Computer Using Generalist Agent",
+        "section": [
+          "2 Methodology and Tools"
+        ],
+        "source_text": "Our approach to developing an enterprise-ready computer using generalist agent (CUGA) is grounded in a philosophy of iterative evolution and rapid learning. We began with a simple agent architecture, intentionally designed to be a starting point, and committed to refining it based on empirical results and failure analysis. This evolutionary strategy enables us to adapt quickly to the complexities of real-world scenarios and continually improve our performance.",
+        "source_ids": [
+          "passage:2503.01861v3:paragraph:#/texts/17:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2503.01861v3:texts/17:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2503.01861v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about development philosophy and its application; answer accurately reflects the methodology passage without adding unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The approach is grounded in a philosophy of iterative evolution and rapid learning. The authors started with a simple agent architecture intentionally designed as a starting point, then committed to refining it based on empirical results and failure analysis. This evolutionary strategy lets them adapt quickly to real-world complexity and continually improve performance.",
+        "source_quote": "grounded in a philosophy of iterative evolution and rapid learning"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6106.1266250908375,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1181,
+        "completion_tokens": 407,
+        "total_tokens": 1588,
+        "cost": 0.000353094,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000353094,
+          "upstream_inference_prompt_cost": 0.000173607,
+          "upstream_inference_completions_cost": 0.000179487
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1852.2740420885384,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1441,
+        "completion_tokens": 201,
+        "total_tokens": 1642,
+        "cost": 0.000300468,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000300468,
+          "upstream_inference_prompt_cost": 0.000211827,
+          "upstream_inference_completions_cost": 8.8641e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

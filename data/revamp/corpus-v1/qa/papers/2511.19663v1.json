@@ -1,0 +1,255 @@
+{
+  "paper_id": "2511.19663v1",
+  "bindings": {
+    "tasks": "3d8f80c23700b9d2856a17d96045e03ea9c9f50daae45aa98eca8f3ccebc6961",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2511.19663v1:numeric",
+      "question": "In the Fara-7B paper's cost comparison table, what is the reported cost in USD for the Orchestrator configuration under the o3 column?",
+      "answer": "0.58 USD",
+      "quote": "$0.58",
+      "id": "2511.19663v1:numeric",
+      "paper_ids": [
+        "2511.19663v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2511.19663v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "short_name": "Fara-7B",
+        "caption": "",
+        "header": "o3",
+        "reference": {
+          "exact_fraction": "29/50",
+          "decimal_approximation": "0.58",
+          "operation": "lookup",
+          "unit": "USD",
+          "count": 1,
+          "selected_rows": [
+            "Orchestrator"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2511.19663v1-table-4:b1:r0:c2",
+              "row": "Orchestrator",
+              "group": "",
+              "value": "0.58",
+              "unit": "USD",
+              "source": {
+                "text": "$0.58",
+                "word_ids": [
+                  "2511.19663v1:p10:w42"
+                ],
+                "boxes": [
+                  [
+                    435.7915344238281,
+                    82.36874389648438,
+                    455.9659423828125,
+                    91.33514404296875
+                  ]
+                ]
+              },
+              "region_id": "region:2511.19663v1-table-4",
+              "header": "o3"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2511.19663v1-table-4:b1:r0:c2"
+        ],
+        "region_ids": [
+          "region:2511.19663v1-table-4"
+        ],
+        "source_text": ""
+      },
+      "review": {
+        "task_id": "2511.19663v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the cost comparison table, the Orchestrator row, and the o3 column; the requested lookup matches the reference value 0.58 USD."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "29/50",
+        "decimal_approximation": "0.58",
+        "operation": "lookup",
+        "unit": "USD",
+        "count": 1,
+        "selected_rows": [
+          "Orchestrator"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2511.19663v1-table-4:b1:r0:c2",
+            "row": "Orchestrator",
+            "group": "",
+            "value": "0.58",
+            "unit": "USD",
+            "source": {
+              "text": "$0.58",
+              "word_ids": [
+                "2511.19663v1:p10:w42"
+              ],
+              "boxes": [
+                [
+                  435.7915344238281,
+                  82.36874389648438,
+                  455.9659423828125,
+                  91.33514404296875
+                ]
+              ]
+            },
+            "region_id": "region:2511.19663v1-table-4",
+            "header": "o3"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2511.19663v1:text:0",
+      "question": "According to the Fara-7B model flow figure caption, how does Fara operate on the computer, and why does it sometimes stop mid-task?",
+      "answer": "Fara is a native computer-use agent that \"operates directly on pixel input and outputs atomic actions such as clicking, typing or scrolling.\" It can take multiple steps to accomplish a task, and it is \"trained to stop and hand back control when it reaches critical points,\" so it pauses at critical junctures rather than always running to completion.",
+      "quote": "trained to stop and hand back control when it reaches critical points",
+      "id": "2511.19663v1:text:0",
+      "paper_ids": [
+        "2511.19663v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2511.19663v1:text:0",
+        "kind": "figure_context",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "short_name": "Fara-7B",
+        "section": [
+          "\"Book me a hotel room in NYC for Nov 24-28\""
+        ],
+        "source_text": "Figure 5: Fara-7B model flow: Fara is a native CUA model. It operates directly on pixel input and outputs atomic actions such as clicking, typing or scrolling. Fara can take multiple steps to accomplish a task and is trained to stop and hand back control when it reaches critical points.",
+        "source_ids": [
+          "passage:2511.19663v1:paragraph:#/texts/353:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2511.19663v1:texts/353:text-0"
+        ],
+        "region_ids": [
+          "2511.19663v1-picture-13"
+        ]
+      },
+      "review": {
+        "task_id": "2511.19663v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question is grounded in the provided Figure 5 caption text, and the answer only restates caption content about pixel input, atomic actions, and stopping at critical points; no unseen-image details are added."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Fara is a native computer-use agent that \"operates directly on pixel input and outputs atomic actions such as clicking, typing or scrolling.\" It can take multiple steps to accomplish a task, and it is \"trained to stop and hand back control when it reaches critical points,\" so it pauses at critical junctures rather than always running to completion.",
+        "source_quote": "trained to stop and hand back control when it reaches critical points"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2511.19663v1:text:1",
+      "question": "Why does FaraGen avoid manual annotation when building computer-use agent training data, and what does it rely on instead?",
+      "answer": "High-quality interaction data is a key bottleneck because collecting it with human annotators is very expensive and hard to scale, since a single CUA task can involve dozens of steps, most of which might require human annotation and explanation. FaraGen therefore \"avoids manual annotation and instead relies on scalable synthetic data sourced from real websites and custom task prompts,\" organized into a pipeline beginning with Task Proposal.",
+      "quote": "avoids manual annotation and instead relies on scalable synthetic data sourced from real websites and custom task prompts",
+      "id": "2511.19663v1:text:1",
+      "paper_ids": [
+        "2511.19663v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2511.19663v1:text:1",
+        "kind": "method",
+        "title": "Fara-7B: An Efficient Agentic Model for Computer Use",
+        "short_name": "Fara-7B",
+        "section": [
+          "2 FaraGen- A Synthetic Data Engine for CUA"
+        ],
+        "source_text": "Unlike LLMs which enjoy an abundance of web data for training, a key bottleneck in building CUA models is a lack of high-quality interaction data demonstrating how users complete tasks on a computer. Collecting such data with human annotators is very expensive and hard to scale as a single CUA task can involve dozens of steps, most of which might require human annotation and explanation. FaraGen avoids manual annotation and instead relies on scalable synthetic data sourced from real websites and custom task prompts. The pipeline involves three main stages: Task Proposal to generate realistic tasks that distributionally match",
+        "source_ids": [
+          "passage:2511.19663v1:paragraph:#/texts/150:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2511.19663v1:texts/150:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2511.19663v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why FaraGen avoids manual annotation and what it relies on instead; the answer is fully supported by the provided passage, including the bottleneck rationale and the synthetic-data alternative."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "High-quality interaction data is a key bottleneck because collecting it with human annotators is very expensive and hard to scale, since a single CUA task can involve dozens of steps, most of which might require human annotation and explanation. FaraGen therefore \"avoids manual annotation and instead relies on scalable synthetic data sourced from real websites and custom task prompts,\" organized into a pipeline beginning with Task Proposal.",
+        "source_quote": "avoids manual annotation and instead relies on scalable synthetic data sourced from real websites and custom task prompts"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4576.909166760743,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1027,
+        "completion_tokens": 403,
+        "total_tokens": 1430,
+        "cost": 0.000328692,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000328692,
+          "upstream_inference_prompt_cost": 0.000150969,
+          "upstream_inference_completions_cost": 0.000177723
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2145.1297500170767,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1281,
+        "completion_tokens": 227,
+        "total_tokens": 1508,
+        "cost": 0.000288414,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000288414,
+          "upstream_inference_prompt_cost": 0.000188307,
+          "upstream_inference_completions_cost": 0.000100107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,111 @@
+{
+  "paper_id": "2606.17645v1",
+  "bindings": {
+    "originals": "83710edc1a4d9c45a0dd0649b1dd6a3049413c52a706a9c57ec9c5f67511526a",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2606.17645v1:text:0",
+      "question": "In the paper \"Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns\", why does the cross-domain example comparing Shopify, GitLab, and Postmill motivate SKILLMIGRATOR, given that these sites differ in layout and vocabulary?",
+      "answer": "Although the three sites come from very different domains and use different page layouts, field vocabularies, and submit-button labels, the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. The caption states that same-colour fields are paraphrases of the same abstract slot across all three sites, and that SKILLMIGRATOR stores one TIP-intent, operation template, slot schema, and induction-time tree skeleton and reuses it on all three pages, replacing many policy LLM steps with a single skill call. This shared abstract structure is what motivates cross-domain skill reuse.",
+      "quote": "the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button",
+      "id": "2606.17645v1:text:0:rephrased",
+      "paper_ids": [
+        "2606.17645v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2606.17645v1:text:0",
+        "kind": "figure_context",
+        "title": "Beyond Domains: Reusing Web Skills via Transferable Interaction Patterns",
+        "short_name": "Beyond Domains",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Cross-domain skill reuse motivates SKILLMIGRATOR. Three websites drawn from very different domains-Shopify (e-commerce), GitLab (developer tools), and Postmill (online forum)- use different page layouts, field vocabularies, and submit-button labels. Yet the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. Same-colour fields (title-like, body-like, submit) are paraphrases of the same abstract slot across all three sites. SKILLMIGRATOR stores one TIP-intent \u03b9, operation template \u03c3, slot schema \u03a6, and the induction-time tree skeleton \u03c4-and reuses it on all three pages, replacing many policy LLM steps with a single skill call.",
+        "source_ids": [
+          "passage:2606.17645v1:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2606.17645v1:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2606.17645v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2606.17645v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, identifies the figure context (Shopify/GitLab/Postmill comparison), and asks why it motivates SKILLMIGRATOR. The answer is fully supported by the caption: differing layouts/vocabularies but same programmatic pattern, same-colour paraphrases, and reuse of TIP-intent/template/schema/skeleton replacing many policy LLM steps. No invented conditions or answers; operation matches the figure_context task."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Although the three sites come from very different domains and use different page layouts, field vocabularies, and submit-button labels, the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button. The caption states that same-colour fields are paraphrases of the same abstract slot across all three sites, and that SKILLMIGRATOR stores one TIP-intent, operation template, slot schema, and induction-time tree skeleton and reuses it on all three pages, replacing many policy LLM steps with a single skill call. This shared abstract structure is what motivates cross-domain skill reuse.",
+        "source_quote": "the three subtasks reduce to the same programmatic pattern: fill a few labelled inputs, then click a single submit button"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2606.17645v1:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2450.5399581976235,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1495,
+        "completion_tokens": 242,
+        "total_tokens": 1737,
+        "cost": 0.00028998396,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00028998396,
+          "upstream_inference_prompt_cost": 0.00018326196,
+          "upstream_inference_completions_cost": 0.000106722
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2085.412458050996,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 701,
+        "completion_tokens": 140,
+        "total_tokens": 841,
+        "cost": 0.000164787,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000164787,
+          "upstream_inference_prompt_cost": 0.000103047,
+          "upstream_inference_completions_cost": 6.174e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

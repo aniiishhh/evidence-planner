@@ -1,0 +1,111 @@
+{
+  "paper_id": "2604.13318v2",
+  "bindings": {
+    "originals": "b1ba7f6e66ec97949a4fb1f1b6f5d647a1d7ce1479eb5f53a6a80f5b7434f807",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2604.13318v2:text:0",
+      "question": "In the guided-mode case study of WebXSkill: Skill Learning for Autonomous Web Agents, where the agent edits an order's shipping address in the CMS admin panel, how does the agent respond when the skill's guidance fails to cover the State/Province dropdown field, and what does this demonstrate about the agent's relationship to the skill?",
+      "answer": "The agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields, and it then independently re-opens the edit form and selects \"New York\" from the dropdown. This demonstrates skill adaptation, described as \"the ability to go beyond the skill's\" guidance, i.e., the agent adapts when the skill does not cover all required fields rather than being limited to the skill's steps.",
+      "quote": "the agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation",
+      "id": "2604.13318v2:text:0:rephrased",
+      "paper_ids": [
+        "2604.13318v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.13318v2:text:0",
+        "kind": "figure_context",
+        "title": "WebXSkill: Skill Learning for Autonomous Web Agents",
+        "short_name": "WebXSkill",
+        "section": [
+          "B Case Study",
+          "B.2 GuidedMode"
+        ],
+        "source_text": "Figure 6 shows the agent modifying an order's shipping address in the CMS admin panel using guided mode (earlier navigation steps via the open _ orders _grid _ from _ any_ admin _page skill are omitted for brevity). In Step 6, the agent activates the skill edit _ shipping_ address _ for _ order, which provides 5-step guidance for editing the address form. Following the guidance, the agent fills in the street, city, and zip code fields (Step 8) and saves the form (Step 9). In the omitted final steps, the agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields. The agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation: the ability to go beyond the skill's Figure 6: Guided mode case study: the agent modifies an order's shipping address by activating the skill for step-by-step guidance, while independently adapting when the skill does not cover all required fields.",
+        "source_ids": [
+          "passage:2604.13318v2:paragraph:#/texts/404:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.13318v2:texts/404:text-0",
+          "anchor:2604.13318v2:texts/404:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.13318v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper (WebXSkill), the guided-mode case study, the population (agent editing an order's shipping address in the CMS admin panel), and the operation (how the agent responds to the uncovered State/Province dropdown and what it demonstrates). The answer is supported by the source text: the agent discovers the field was not updated, independently re-opens the edit form, selects \"New York,\" and this demonstrates skill adaptation. The quote is accurate. No invented conditions or answers."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The agent discovers that the State/Province field was not updated because the skill guidance did not cover dropdown fields, and it then independently re-opens the edit form and selects \"New York\" from the dropdown. This demonstrates skill adaptation, described as \"the ability to go beyond the skill's\" guidance, i.e., the agent adapts when the skill does not cover all required fields rather than being limited to the skill's steps.",
+        "source_quote": "the agent independently re-opens the edit form and selects \"New York\" from the State/Province dropdown, demonstrating skill adaptation"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2604.13318v2:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2450.4956249147654,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1558,
+        "completion_tokens": 219,
+        "total_tokens": 1777,
+        "cost": 0.00028910196,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00028910196,
+          "upstream_inference_prompt_cost": 0.00019252296,
+          "upstream_inference_completions_cost": 9.6579e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1713.0001671612263,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 727,
+        "completion_tokens": 144,
+        "total_tokens": 871,
+        "cost": 0.000170373,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000170373,
+          "upstream_inference_prompt_cost": 0.000106869,
+          "upstream_inference_completions_cost": 6.3504e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

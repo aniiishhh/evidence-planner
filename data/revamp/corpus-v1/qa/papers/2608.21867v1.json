@@ -1,0 +1,394 @@
+{
+  "paper_id": "2608.21867v1",
+  "bindings": {
+    "tasks": "eda049f09322b58af6d957366ef068c14569f622d3117c78eb16764c1585af6c",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2608.21867v1:numeric",
+      "question": "In MemGuard's memory health statistics on Qwen-3.5-Plus, what is the unweighted mean of the Arch. percentages reported for the Terminal-Bench 2.0, SWE-Bench Verified, WebArena, and Mind2Web rows?",
+      "answer": "19.15 percent",
+      "quote": "",
+      "id": "2608.21867v1:numeric",
+      "paper_ids": [
+        "2608.21867v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.21867v1:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance",
+        "short_name": "MemGuard",
+        "caption": "Table 22: Memory health statistics on Qwen-3.5-Plus. Act. is the final active-memory count; the remaining columns are percentages of induced candidate memories.",
+        "header": "Arch.",
+        "reference": {
+          "exact_fraction": "383/20",
+          "decimal_approximation": "19.15",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2608.21867v1-table-23:b0:r0:c4",
+              "row": "Terminal-Bench 2.0",
+              "group": "",
+              "value": "14.1",
+              "unit": "percent",
+              "source": {
+                "text": "14.1",
+                "word_ids": [
+                  "2608.21867v1:p28:w35"
+                ],
+                "boxes": [
+                  [
+                    223.68789672851562,
+                    148.55001831054688,
+                    239.3791046142578,
+                    157.51641845703125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.21867v1-table-23",
+              "header": "Arch."
+            },
+            {
+              "id": "measurement:2608.21867v1-table-23:b0:r1:c4",
+              "row": "SWE-Bench Verified",
+              "group": "",
+              "value": "16.8",
+              "unit": "percent",
+              "source": {
+                "text": "16.8",
+                "word_ids": [
+                  "2608.21867v1:p28:w43"
+                ],
+                "boxes": [
+                  [
+                    223.68789672851562,
+                    158.51199340820312,
+                    239.3791046142578,
+                    167.4783935546875
+                  ]
+                ]
+              },
+              "region_id": "region:2608.21867v1-table-23",
+              "header": "Arch."
+            },
+            {
+              "id": "measurement:2608.21867v1-table-23:b0:r2:c4",
+              "row": "WebArena",
+              "group": "",
+              "value": "21.5",
+              "unit": "percent",
+              "source": {
+                "text": "21.5",
+                "word_ids": [
+                  "2608.21867v1:p28:w50"
+                ],
+                "boxes": [
+                  [
+                    223.68789672851562,
+                    168.47500610351562,
+                    239.3791046142578,
+                    177.44140625
+                  ]
+                ]
+              },
+              "region_id": "region:2608.21867v1-table-23",
+              "header": "Arch."
+            },
+            {
+              "id": "measurement:2608.21867v1-table-23:b0:r3:c4",
+              "row": "Mind2Web",
+              "group": "",
+              "value": "24.2",
+              "unit": "percent",
+              "source": {
+                "text": "24.2",
+                "word_ids": [
+                  "2608.21867v1:p28:w57"
+                ],
+                "boxes": [
+                  [
+                    223.68789672851562,
+                    178.43801879882812,
+                    239.3791046142578,
+                    187.4044189453125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.21867v1-table-23",
+              "header": "Arch."
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.21867v1-table-23:b0:r0:c4",
+          "measurement:2608.21867v1-table-23:b0:r1:c4",
+          "measurement:2608.21867v1-table-23:b0:r2:c4",
+          "measurement:2608.21867v1-table-23:b0:r3:c4"
+        ],
+        "region_ids": [
+          "region:2608.21867v1-table-23"
+        ],
+        "source_text": "Table 22: Memory health statistics on Qwen-3.5-Plus. Act. is the final active-memory count; the remaining columns are percentages of induced candidate memories."
+      },
+      "review": {
+        "task_id": "2608.21867v1:numeric",
+        "unambiguous": true,
+        "source_supported": false,
+        "explanation": "The question clearly identifies the paper, table context (memory health statistics on Qwen-3.5-Plus), metric (unweighted mean of Arch. percentages), and the four rows, and the mean operation matches. However, the source_text provided is the caption of Table 22, while the operands come from region table-23 (a different table). The caption says the remaining columns are percentages of induced candidate memories, but the draft does not establish that the Arch. column in Table 23 is the same metric/population as described in the Table 22 caption. The scope/wording is therefore not supported by the offered source text; the question conflates Table 22's caption with Table 23's values."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "383/20",
+        "decimal_approximation": "19.15",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2608.21867v1-table-23:b0:r0:c4",
+            "row": "Terminal-Bench 2.0",
+            "group": "",
+            "value": "14.1",
+            "unit": "percent",
+            "source": {
+              "text": "14.1",
+              "word_ids": [
+                "2608.21867v1:p28:w35"
+              ],
+              "boxes": [
+                [
+                  223.68789672851562,
+                  148.55001831054688,
+                  239.3791046142578,
+                  157.51641845703125
+                ]
+              ]
+            },
+            "region_id": "region:2608.21867v1-table-23",
+            "header": "Arch."
+          },
+          {
+            "id": "measurement:2608.21867v1-table-23:b0:r1:c4",
+            "row": "SWE-Bench Verified",
+            "group": "",
+            "value": "16.8",
+            "unit": "percent",
+            "source": {
+              "text": "16.8",
+              "word_ids": [
+                "2608.21867v1:p28:w43"
+              ],
+              "boxes": [
+                [
+                  223.68789672851562,
+                  158.51199340820312,
+                  239.3791046142578,
+                  167.4783935546875
+                ]
+              ]
+            },
+            "region_id": "region:2608.21867v1-table-23",
+            "header": "Arch."
+          },
+          {
+            "id": "measurement:2608.21867v1-table-23:b0:r2:c4",
+            "row": "WebArena",
+            "group": "",
+            "value": "21.5",
+            "unit": "percent",
+            "source": {
+              "text": "21.5",
+              "word_ids": [
+                "2608.21867v1:p28:w50"
+              ],
+              "boxes": [
+                [
+                  223.68789672851562,
+                  168.47500610351562,
+                  239.3791046142578,
+                  177.44140625
+                ]
+              ]
+            },
+            "region_id": "region:2608.21867v1-table-23",
+            "header": "Arch."
+          },
+          {
+            "id": "measurement:2608.21867v1-table-23:b0:r3:c4",
+            "row": "Mind2Web",
+            "group": "",
+            "value": "24.2",
+            "unit": "percent",
+            "source": {
+              "text": "24.2",
+              "word_ids": [
+                "2608.21867v1:p28:w57"
+              ],
+              "boxes": [
+                [
+                  223.68789672851562,
+                  178.43801879882812,
+                  239.3791046142578,
+                  187.4044189453125
+                ]
+              ]
+            },
+            "region_id": "region:2608.21867v1-table-23",
+            "header": "Arch."
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.21867v1:text:0",
+      "question": "Why do the governance action rates in the left panel of the MemGuard memory-governance diagnostics figure on Qwen-3.5-Plus not necessarily sum to 100%?",
+      "answer": "Because the governance action rates are non-mutually-exclusive over induced candidate memories: a single candidate can trigger multiple actions or none of these actions, so the bars need not sum to 100%.",
+      "quote": "a candidate can trigger multiple actions or none of these actions, so the bars need not sum to 100%",
+      "id": "2608.21867v1:text:0",
+      "paper_ids": [
+        "2608.21867v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.21867v1:text:0",
+        "kind": "figure_context",
+        "title": "MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance",
+        "short_name": "MemGuard",
+        "section": [
+          "E Robustness and Governance Analyses",
+          "E.3 Failure-Memory Risk Analysis"
+        ],
+        "source_text": "Figure 6: Memory-governance diagnostics on Qwen-3.5-Plus. Left: non-mutually-exclusive governance action rates over induced candidate memories; a candidate can trigger multiple actions or none of these actions, so the bars need not sum to 100%. Right: active-memory type composition after governance. The figure visualizes Tables 22 and 23.",
+        "source_ids": [
+          "passage:2608.21867v1:paragraph:#/texts/673:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.21867v1:texts/673:text-0"
+        ],
+        "region_ids": [
+          "2608.21867v1-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2608.21867v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the left panel of the figure and why the governance action rates need not sum to 100%. The source text explicitly states the rates are non-mutually-exclusive over induced candidate memories and that a candidate can trigger multiple actions or none, so the bars need not sum to 100%. The answer is complete and directly supported; no unseen-image details are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because the governance action rates are non-mutually-exclusive over induced candidate memories: a single candidate can trigger multiple actions or none of these actions, so the bars need not sum to 100%.",
+        "source_quote": "a candidate can trigger multiple actions or none of these actions, so the bars need not sum to 100%"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.21867v1:text:1",
+      "question": "How does MemGuard use a verifier and governance module to turn a completed agent trajectory into an updated memory bank?",
+      "answer": "After the agent finishes, MemGuard records the trajectory, final answer or patch, and execution status; a verifier then scores the trajectory, a memory induction module extracts candidate experiences, and the governance module decides whether to discard, activate, merge, replace, summarize, or archive these candidates, yielding the updated memory bank.",
+      "quote": "A verifier scores the trajectory, and a memory induction module extracts candidate experiences.",
+      "id": "2608.21867v1:text:1",
+      "paper_ids": [
+        "2608.21867v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.21867v1:text:1",
+        "kind": "method",
+        "title": "MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance",
+        "short_name": "MemGuard",
+        "section": [
+          "3 Method",
+          "3.1 Overview"
+        ],
+        "source_text": "MemGuard is a long-term experience memory system for LLM agents. Given a task stream X = {x1, . . . , xT}, the agent at step t can access the current task, the base tool environment, and the previous memory bankMt-1, but not future tasks or human-labeled feedback. MemGuard retrieves a small set of reliable memories fromMt-1, renders them as a compact memory block, and injects the block into the agent context. After the agent finishes, MemGuard records the trajectory \u03c4t, final answer or patch yt, and execution status et. A verifier scores the trajectory, and a memory induction module extracts candidate experiences. The governance module then decides whether to discard, activate, merge, replace, summarize, or archive these candidates, yieldingMt.",
+        "source_ids": [
+          "passage:2608.21867v1:paragraph:#/texts/78:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.21867v1:texts/78:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2608.21867v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the verifier and governance module turn a completed trajectory into an updated memory bank. The source text describes recording the trajectory, final answer/patch, and execution status; a verifier scoring the trajectory; a memory induction module extracting candidates; and the governance module deciding among discard/activate/merge/replace/summarize/archive to yield the updated bank. The answer matches the requested operation and is fully supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "After the agent finishes, MemGuard records the trajectory, final answer or patch, and execution status; a verifier then scores the trajectory, a memory induction module extracts candidate experiences, and the governance module decides whether to discard, activate, merge, replace, summarize, or archive these candidates, yielding the updated memory bank.",
+        "source_quote": "A verifier scores the trajectory, and a memory induction module extracts candidate experiences."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5186.769540887326,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1651,
+        "completion_tokens": 385,
+        "total_tokens": 2036,
+        "cost": 0.000412482,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000412482,
+          "upstream_inference_prompt_cost": 0.000242697,
+          "upstream_inference_completions_cost": 0.000169785
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2947.792291175574,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1888,
+        "completion_tokens": 423,
+        "total_tokens": 2311,
+        "cost": 0.000464079,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000464079,
+          "upstream_inference_prompt_cost": 0.000277536,
+          "upstream_inference_completions_cost": 0.000186543
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

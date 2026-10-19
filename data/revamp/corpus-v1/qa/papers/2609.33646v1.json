@@ -1,0 +1,258 @@
+{
+  "paper_id": "2609.33646v1",
+  "bindings": {
+    "tasks": "2070e1e2e36d596400e256029535d0b6fdcd3056bc5227f352c19f1869631000",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.33646v1:numeric",
+      "question": "In the Probe to Act paper's controlled robustness experiment on VWA where interactable DOM records and their SoM marks are randomly removed while pixels and true interactivity are preserved, what is the task success rate (in percent) of the standard DOM+SoM Baseline agent when 10% of random DOM elements are removed?",
+      "answer": "22.4%",
+      "quote": "",
+      "id": "2609.33646v1:numeric",
+      "paper_ids": [
+        "2609.33646v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.33646v1:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Probe to Act: Elevating Browser-Use Agent via Active Visual Probing",
+        "short_name": "Probe to Act",
+        "caption": "Table 6: Controlled robustness to randomized missing evidence on VWA. Interactable DOM records and their SoM marks are randomly removed while pixels and true interactivity are preserved; complete prior history turns are randomly removed while the current screenshot, DOM, and browser state are preserved. \"Baseline\" denotes the standard DOM+SoM agent. All entries are task success rates (%) except \"Gain,\" which compares full P2A with the corresponding primitive ablation.",
+        "header": "Baseline",
+        "reference": {
+          "exact_fraction": "112/5",
+          "decimal_approximation": "22.4",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "10%"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2609.33646v1-table-5:b0:r0:c1",
+              "row": "10%",
+              "group": "Random DOM Element Removed",
+              "value": "22.4",
+              "unit": "percent",
+              "source": {
+                "text": "22.4",
+                "word_ids": [
+                  "2609.33646v1:p9:w81"
+                ],
+                "boxes": [
+                  [
+                    141.98680114746094,
+                    228.02017211914062,
+                    154.19093322753906,
+                    234.9939727783203
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33646v1-table-5",
+              "header": "Baseline"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.33646v1-table-5:b0:r0:c1"
+        ],
+        "region_ids": [
+          "region:2609.33646v1-table-5"
+        ],
+        "source_text": "Table 6: Controlled robustness to randomized missing evidence on VWA. Interactable DOM records and their SoM marks are randomly removed while pixels and true interactivity are preserved; complete prior history turns are randomly removed while the current screenshot, DOM, and browser state are preserved. \"Baseline\" denotes the standard DOM+SoM agent. All entries are task success rates (%) except \"Gain,\" which compares full P2A with the corresponding primitive ablation."
+      },
+      "review": {
+        "task_id": "2609.33646v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, experiment (controlled robustness on VWA with random DOM removal), metric (task success rate %), population (standard DOM+SoM Baseline), and condition (10% removed). Answer 22.4% matches the cited cell."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "112/5",
+        "decimal_approximation": "22.4",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "10%"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2609.33646v1-table-5:b0:r0:c1",
+            "row": "10%",
+            "group": "Random DOM Element Removed",
+            "value": "22.4",
+            "unit": "percent",
+            "source": {
+              "text": "22.4",
+              "word_ids": [
+                "2609.33646v1:p9:w81"
+              ],
+              "boxes": [
+                [
+                  141.98680114746094,
+                  228.02017211914062,
+                  154.19093322753906,
+                  234.9939727783203
+                ]
+              ]
+            },
+            "region_id": "region:2609.33646v1-table-5",
+            "header": "Baseline"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.33646v1:text:0",
+      "question": "According to the Probe to Act overview figure, how does the agent's Reason-Probe-Operate loop avoid prematurely changing browser state, and how is the information it gathers carried forward across steps?",
+      "answer": "The loop is state-preserving: at each step the agent observes the screenshot and DOM, then reasons, selects a probing primitive, and applies it to the current observation, repeating until it is ready to emit a state-changing browser operation. The verified rows it distills are kept in a sparse evidence memory that persists across steps, so probing does not alter browser state but its findings carry forward.",
+      "quote": "repeating until ready to emit a state-changing browser operation",
+      "id": "2609.33646v1:text:0",
+      "paper_ids": [
+        "2609.33646v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.33646v1:text:0",
+        "kind": "figure_context",
+        "title": "Probe to Act: Elevating Browser-Use Agent via Active Visual Probing",
+        "short_name": "Probe to Act",
+        "section": [
+          "3 Method",
+          "3.2 The Probe-to-Act Loop"
+        ],
+        "source_text": "Figure 2: Overview of Probe to Act. At each step the agent observes the screenshot vt and DOM dt, then enters a state-preserving Reason-Probe-Operate loop: it reasons, selects a probing primitive, and applies it to the current observation, repeating until ready to emit a state-changing browser operation at. Verified rows are distilled into a sparse evidence memory Mt that persists across steps.",
+        "source_ids": [
+          "passage:2609.33646v1:paragraph:#/texts/34:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33646v1:texts/34:text-0"
+        ],
+        "region_ids": [
+          "2609.33646v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.33646v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question targets the Figure 2 overview caption. Answer accurately restates the state-preserving Reason-Probe-Operate loop and sparse evidence memory persisting across steps; no unseen-image details invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The loop is state-preserving: at each step the agent observes the screenshot and DOM, then reasons, selects a probing primitive, and applies it to the current observation, repeating until it is ready to emit a state-changing browser operation. The verified rows it distills are kept in a sparse evidence memory that persists across steps, so probing does not alter browser state but its findings carry forward.",
+        "source_quote": "repeating until ready to emit a state-changing browser operation"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.33646v1:text:1",
+      "question": "How does the Probe to Act paper's agent action space distinguish its proposed probing primitives from ordinary browser actions, and why is that distinction important for the agent's behavior?",
+      "answer": "The action space is strictly split into two categories: standard state-changing Browser Operations (such as page navigation, tab management, and element interaction) and the proposed state-preserving Probing Primitives. This separation lets the agent gather information through probing without altering the page, reserving state-changing operations for when it actually intends to act.",
+      "quote": "The action space is strictly divided into two categories: standard state-changing Browser Operations",
+      "id": "2609.33646v1:text:1",
+      "paper_ids": [
+        "2609.33646v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.33646v1:text:1",
+        "kind": "method",
+        "title": "Probe to Act: Elevating Browser-Use Agent via Active Visual Probing",
+        "short_name": "Probe to Act",
+        "section": [
+          "C Agent Action Space & SystemPrompts"
+        ],
+        "source_text": "In this section, we detail the complete action space and the system prompts used by our multimodal browser-use agent. Table 9 provides a comprehensive definition of all executable actions. The action space is strictly divided into two categories: standard state-changing Browser Operations (e.g., page navigation, tab management, and element interaction) and our proposed state-preserving Probing Primitives.",
+        "source_ids": [
+          "passage:2609.33646v1:paragraph:#/texts/213:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33646v1:texts/213:text-0"
+        ],
+        "region_ids": [
+          "2609.33646v1-table-8"
+        ]
+      },
+      "review": {
+        "task_id": "2609.33646v1:text:1",
+        "unambiguous": true,
+        "source_supported": false,
+        "explanation": "The source only states the action space is divided into state-changing Browser Operations and state-preserving Probing Primitives. The claim that this separation 'lets the agent gather information through probing without altering the page, reserving state-changing operations for when it actually intends to act' is an added rationale not present in the cited passage, so the answer is not fully supported."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The action space is strictly split into two categories: standard state-changing Browser Operations (such as page navigation, tab management, and element interaction) and the proposed state-preserving Probing Primitives. This separation lets the agent gather information through probing without altering the page, reserving state-changing operations for when it actually intends to act.",
+        "source_quote": "The action space is strictly divided into two categories: standard state-changing Browser Operations"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5254.608917050064,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1200,
+        "completion_tokens": 438,
+        "total_tokens": 1638,
+        "cost": 0.000369558,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000369558,
+          "upstream_inference_prompt_cost": 0.0001764,
+          "upstream_inference_completions_cost": 0.000193158
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3084.916166961193,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1488,
+        "completion_tokens": 276,
+        "total_tokens": 1764,
+        "cost": 0.000340452,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000340452,
+          "upstream_inference_prompt_cost": 0.000218736,
+          "upstream_inference_completions_cost": 0.000121716
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

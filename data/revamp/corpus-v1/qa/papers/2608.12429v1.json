@@ -1,0 +1,447 @@
+{
+  "paper_id": "2608.12429v1",
+  "bindings": {
+    "tasks": "786f9ac091cbdf32e320574c7499999ed1344ebdf427f0af8b7494598aa30b63",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2608.12429v1:numeric",
+      "question": "In the WebVoyager task success rate (SR, %) results for Qwen3-VL-8B-Instruct reported in the SynWeaver paper, what is the maximum SR value in the BBC News (BBC) column across the reported rows (Qwen, +NNetNav, +OS-Genesis, +SynthAgent, +Ours)?",
+      "answer": "40.48 percent",
+      "quote": "",
+      "id": "2608.12429v1:numeric",
+      "paper_ids": [
+        "2608.12429v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2608.12429v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents",
+        "short_name": "SynWeaver",
+        "caption": "Table 3: Qwen3-VL-8B-Instruct task success rate (SR, %) on WebVoyager. The abbreviations in the header are BBC = BBC News and WA = Wolfram Alpha. Bold numbers denote the best result in each column.",
+        "header": "BBC",
+        "reference": {
+          "exact_fraction": "1012/25",
+          "decimal_approximation": "40.48",
+          "operation": "max",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [
+            "+Ours"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2608.12429v1-table-2:b0:r0:c5",
+              "row": "Qwen",
+              "group": "",
+              "value": "19.05",
+              "unit": "percent",
+              "source": {
+                "text": "19.05",
+                "word_ids": [
+                  "2608.12429v1:p7:w112"
+                ],
+                "boxes": [
+                  [
+                    295.255126953125,
+                    254.8688201904297,
+                    317.251708984375,
+                    264.64508056640625
+                  ]
+                ]
+              },
+              "region_id": "region:2608.12429v1-table-2",
+              "header": "BBC"
+            },
+            {
+              "id": "measurement:2608.12429v1-table-2:b0:r1:c5",
+              "row": "+NNetNav",
+              "group": "",
+              "value": "28.57",
+              "unit": "percent",
+              "source": {
+                "text": "28.57",
+                "word_ids": [
+                  "2608.12429v1:p7:w123"
+                ],
+                "boxes": [
+                  [
+                    295.255126953125,
+                    265.731689453125,
+                    317.251708984375,
+                    275.5079345703125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.12429v1-table-2",
+              "header": "BBC"
+            },
+            {
+              "id": "measurement:2608.12429v1-table-2:b0:r2:c5",
+              "row": "+OS-Genesis",
+              "group": "",
+              "value": "21.43",
+              "unit": "percent",
+              "source": {
+                "text": "21.43",
+                "word_ids": [
+                  "2608.12429v1:p7:w134"
+                ],
+                "boxes": [
+                  [
+                    295.255126953125,
+                    276.59344482421875,
+                    317.251708984375,
+                    286.36968994140625
+                  ]
+                ]
+              },
+              "region_id": "region:2608.12429v1-table-2",
+              "header": "BBC"
+            },
+            {
+              "id": "measurement:2608.12429v1-table-2:b0:r3:c5",
+              "row": "+SynthAgent",
+              "group": "",
+              "value": "35.71",
+              "unit": "percent",
+              "source": {
+                "text": "35.71",
+                "word_ids": [
+                  "2608.12429v1:p7:w145"
+                ],
+                "boxes": [
+                  [
+                    295.255126953125,
+                    287.456298828125,
+                    317.251708984375,
+                    297.2325439453125
+                  ]
+                ]
+              },
+              "region_id": "region:2608.12429v1-table-2",
+              "header": "BBC"
+            },
+            {
+              "id": "measurement:2608.12429v1-table-2:b0:r4:c5",
+              "row": "+Ours",
+              "group": "",
+              "value": "40.48",
+              "unit": "percent",
+              "source": {
+                "text": "40.48",
+                "word_ids": [
+                  "2608.12429v1:p7:w156"
+                ],
+                "boxes": [
+                  [
+                    295.25714111328125,
+                    298.2299499511719,
+                    317.25372314453125,
+                    308.0061950683594
+                  ]
+                ]
+              },
+              "region_id": "region:2608.12429v1-table-2",
+              "header": "BBC"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2608.12429v1-table-2:b0:r0:c5",
+          "measurement:2608.12429v1-table-2:b0:r1:c5",
+          "measurement:2608.12429v1-table-2:b0:r2:c5",
+          "measurement:2608.12429v1-table-2:b0:r3:c5",
+          "measurement:2608.12429v1-table-2:b0:r4:c5"
+        ],
+        "region_ids": [
+          "region:2608.12429v1-table-2"
+        ],
+        "source_text": "Table 3: Qwen3-VL-8B-Instruct task success rate (SR, %) on WebVoyager. The abbreviations in the header are BBC = BBC News and WA = Wolfram Alpha. Bold numbers denote the best result in each column."
+      },
+      "review": {
+        "task_id": "2608.12429v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies paper (SynWeaver), experiment (WebVoyager SR for Qwen3-VL-8B-Instruct), metric (SR %), population (BBC column rows), and operation (max). Answer 40.48 percent matches the +Ours row and is the maximum among the listed values (19.05, 28.57, 21.43, 35.71, 40.48). No invented conditions; complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "1012/25",
+        "decimal_approximation": "40.48",
+        "operation": "max",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [
+          "+Ours"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2608.12429v1-table-2:b0:r0:c5",
+            "row": "Qwen",
+            "group": "",
+            "value": "19.05",
+            "unit": "percent",
+            "source": {
+              "text": "19.05",
+              "word_ids": [
+                "2608.12429v1:p7:w112"
+              ],
+              "boxes": [
+                [
+                  295.255126953125,
+                  254.8688201904297,
+                  317.251708984375,
+                  264.64508056640625
+                ]
+              ]
+            },
+            "region_id": "region:2608.12429v1-table-2",
+            "header": "BBC"
+          },
+          {
+            "id": "measurement:2608.12429v1-table-2:b0:r1:c5",
+            "row": "+NNetNav",
+            "group": "",
+            "value": "28.57",
+            "unit": "percent",
+            "source": {
+              "text": "28.57",
+              "word_ids": [
+                "2608.12429v1:p7:w123"
+              ],
+              "boxes": [
+                [
+                  295.255126953125,
+                  265.731689453125,
+                  317.251708984375,
+                  275.5079345703125
+                ]
+              ]
+            },
+            "region_id": "region:2608.12429v1-table-2",
+            "header": "BBC"
+          },
+          {
+            "id": "measurement:2608.12429v1-table-2:b0:r2:c5",
+            "row": "+OS-Genesis",
+            "group": "",
+            "value": "21.43",
+            "unit": "percent",
+            "source": {
+              "text": "21.43",
+              "word_ids": [
+                "2608.12429v1:p7:w134"
+              ],
+              "boxes": [
+                [
+                  295.255126953125,
+                  276.59344482421875,
+                  317.251708984375,
+                  286.36968994140625
+                ]
+              ]
+            },
+            "region_id": "region:2608.12429v1-table-2",
+            "header": "BBC"
+          },
+          {
+            "id": "measurement:2608.12429v1-table-2:b0:r3:c5",
+            "row": "+SynthAgent",
+            "group": "",
+            "value": "35.71",
+            "unit": "percent",
+            "source": {
+              "text": "35.71",
+              "word_ids": [
+                "2608.12429v1:p7:w145"
+              ],
+              "boxes": [
+                [
+                  295.255126953125,
+                  287.456298828125,
+                  317.251708984375,
+                  297.2325439453125
+                ]
+              ]
+            },
+            "region_id": "region:2608.12429v1-table-2",
+            "header": "BBC"
+          },
+          {
+            "id": "measurement:2608.12429v1-table-2:b0:r4:c5",
+            "row": "+Ours",
+            "group": "",
+            "value": "40.48",
+            "unit": "percent",
+            "source": {
+              "text": "40.48",
+              "word_ids": [
+                "2608.12429v1:p7:w156"
+              ],
+              "boxes": [
+                [
+                  295.25714111328125,
+                  298.2299499511719,
+                  317.25372314453125,
+                  308.0061950683594
+                ]
+              ]
+            },
+            "region_id": "region:2608.12429v1-table-2",
+            "header": "BBC"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.12429v1:text:0",
+      "question": "In the SynWeaver analysis of website-prior impact on task quality, why do the authors argue that website-prior proposals provide better training supervision than a general-purpose model, and what caveat do they raise about the Figure 3 comparison?",
+      "answer": "The authors argue that website-prior proposals and their trajectories provide more effective training supervision, citing that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70. They also note a caveat about the Figure 3 comparison: \"We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.\"",
+      "quote": "We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.",
+      "id": "2608.12429v1:text:0",
+      "paper_ids": [
+        "2608.12429v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.12429v1:text:0",
+        "kind": "figure_context",
+        "title": "SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents",
+        "short_name": "SynWeaver",
+        "section": [
+          "5 Analysis",
+          "5.3 Impact of Website-Prior on Task Quality"
+        ],
+        "source_text": "Figure 3 shows that the UI-aware proposer achieves higher task success rates with fewer optimizations across all WebArena websites. We do not control for task difficulty, so simpler tasks may naturally score better on both metrics. Nevertheless, Table 4 shows that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70, indicating that website-prior proposals and their trajectories provide more effective training supervision.",
+        "source_ids": [
+          "passage:2608.12429v1:paragraph:#/texts/173:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.12429v1:texts/173:text-0"
+        ],
+        "region_ids": [
+          "2608.12429v1-picture-2",
+          "2608.12429v1-table-3"
+        ]
+      },
+      "review": {
+        "task_id": "2608.12429v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for the authors' argument and caveat from the given passage. Answer correctly cites the -WP SR drop 19.91 to 17.70 and the caveat about not controlling for task difficulty. Quote is verbatim from source. No invented details; supported."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The authors argue that website-prior proposals and their trajectories provide more effective training supervision, citing that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70. They also note a caveat about the Figure 3 comparison: \"We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.\"",
+        "source_quote": "We do not control for task difficulty, so simpler tasks may naturally score better on both metrics."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2608.12429v1:text:1",
+      "question": "Why does SynWeaver synthesize tasks and trajectories collaboratively rather than refining them separately as prior work like SynthAgent does?",
+      "answer": "SynWeaver treats task and trajectory refinement jointly because decoupling them is problematic: optimizing only the task can make the description align to the collected trace, producing procedure-heavy phrasing instead of a natural user request, while optimizing only the trajectory against a fixed task can discard partially useful traces once they no longer fit the specification, reducing data efficiency. Collaborative synthesis keeps intent alignment and executability maintained throughout data collection.",
+      "quote": "if one only optimizes the task, the task description may gradually align to the collected trace, yielding procedure-heavy phrasing instead of a natural user request",
+      "id": "2608.12429v1:text:1",
+      "paper_ids": [
+        "2608.12429v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2608.12429v1:text:1",
+        "kind": "method",
+        "title": "SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents",
+        "short_name": "SynWeaver",
+        "section": [
+          "3 Method",
+          "3.3 Task-Trajectory Collaborative Synthesis"
+        ],
+        "source_text": "Prior work such as SynthAgent (Wang et al., 2025b) largely treats task refinement and trajectory refinement as separate optimization problems. This decoupling can be problematic: if one only optimizes the task, the task description may gradually align to the collected trace, yielding procedure-heavy phrasing instead of a natural user request; if one only optimizes the trajectory against a fixed task, partially useful traces may be discarded once they no longer fit the specification, reducing data efficiency. We therefore synthesize tasks and trajectories collaboratively so that intent alignment and executability are maintained throughout data collection.",
+        "source_ids": [
+          "passage:2608.12429v1:paragraph:#/texts/105:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.12429v1:texts/105:text-0",
+          "anchor:2608.12429v1:texts/105:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2608.12429v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why SynWeaver synthesizes tasks and trajectories collaboratively rather than separately. Answer accurately reflects the passage's two failure modes of decoupling and the benefit of maintaining intent alignment and executability. Quote is verbatim. Supported and complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "SynWeaver treats task and trajectory refinement jointly because decoupling them is problematic: optimizing only the task can make the description align to the collected trace, producing procedure-heavy phrasing instead of a natural user request, while optimizing only the trajectory against a fixed task can discard partially useful traces once they no longer fit the specification, reducing data efficiency. Collaborative synthesis keeps intent alignment and executability maintained throughout data collection.",
+        "source_quote": "if one only optimizes the task, the task description may gradually align to the collected trace, yielding procedure-heavy phrasing instead of a natural user request"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7555.295000318438,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1849,
+        "completion_tokens": 485,
+        "total_tokens": 2334,
+        "cost": 0.000485688,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000485688,
+          "upstream_inference_prompt_cost": 0.000271803,
+          "upstream_inference_completions_cost": 0.000213885
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2396.780999843031,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2188,
+        "completion_tokens": 314,
+        "total_tokens": 2502,
+        "cost": 0.00046011,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00046011,
+          "upstream_inference_prompt_cost": 0.000321636,
+          "upstream_inference_completions_cost": 0.000138474
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,113 @@
+{
+  "paper_id": "2608.12429v1",
+  "bindings": {
+    "originals": "55a16ca3b49af0100c5114ab52b4c65111db140c9ec99d9999960fd94aad8aea",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2608.12429v1:text:0",
+      "question": "In SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents, why do the authors argue that website-prior proposals provide more effective training supervision than a general-purpose model, and what caveat do they raise about the comparison of the UI-aware proposer's task success rates and optimization counts across WebArena websites?",
+      "answer": "The authors argue that website-prior proposals and their trajectories provide more effective training supervision, citing that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70. They also note a caveat about the comparison of the UI-aware proposer's task success rates and optimization counts: \"We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.\"",
+      "quote": "We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.",
+      "id": "2608.12429v1:text:0:rephrased",
+      "paper_ids": [
+        "2608.12429v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2608.12429v1:text:0",
+        "kind": "figure_context",
+        "title": "SynWeaver: Website-Prior Task and Trajectory Co-Synthesis for Web Agents",
+        "short_name": "SynWeaver",
+        "section": [
+          "5 Analysis",
+          "5.3 Impact of Website-Prior on Task Quality"
+        ],
+        "source_text": "Figure 3 shows that the UI-aware proposer achieves higher task success rates with fewer optimizations across all WebArena websites. We do not control for task difficulty, so simpler tasks may naturally score better on both metrics. Nevertheless, Table 4 shows that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70, indicating that website-prior proposals and their trajectories provide more effective training supervision.",
+        "source_ids": [
+          "passage:2608.12429v1:paragraph:#/texts/173:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2608.12429v1:texts/173:text-0"
+        ],
+        "region_ids": [
+          "2608.12429v1-picture-2",
+          "2608.12429v1-table-3"
+        ]
+      },
+      "review": {
+        "task_id": "2608.12429v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, asks for the authors' argument and caveat, and the answer is fully supported by the source text (SR drop 19.91\u219217.70 and the task-difficulty caveat). No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors argue that website-prior proposals and their trajectories provide more effective training supervision, citing that replacing the website-prior proposer with a general-purpose model (-WP) reduces downstream SR from 19.91 to 17.70. They also note a caveat about the comparison of the UI-aware proposer's task success rates and optimization counts: \"We do not control for task difficulty, so simpler tasks may naturally score better on both metrics.\"",
+        "source_quote": "We do not control for task difficulty, so simpler tasks may naturally score better on both metrics."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2608.12429v1:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2316.4137075655162,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1304,
+        "completion_tokens": 218,
+        "total_tokens": 1522,
+        "cost": 0.00025132296,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00025132296,
+          "upstream_inference_prompt_cost": 0.00015518496,
+          "upstream_inference_completions_cost": 9.6138e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1309.737749863416,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 627,
+        "completion_tokens": 93,
+        "total_tokens": 720,
+        "cost": 0.000133182,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000133182,
+          "upstream_inference_prompt_cost": 9.2169e-05,
+          "upstream_inference_completions_cost": 4.1013e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

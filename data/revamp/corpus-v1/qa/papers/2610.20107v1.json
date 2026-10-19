@@ -1,0 +1,774 @@
+{
+  "paper_id": "2610.20107v1",
+  "bindings": {
+    "tasks": "cc2c73e82184bc6b2a954dbd0e46986a3589fabcf8479c551f7f6b62e7219e52",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2610.20107v1:numeric",
+      "question": "In Table 1 of 'Why Generate a Click? Plug-in Decision Heads for Web Agents', what is the maximum offline step success (%) reported in the 'Single' column across the listed M2W GUIAct web rows, and which configuration attains it?",
+      "answer": "The maximum is 84.4 percent, attained by the 8B Generator configuration.",
+      "quote": "84.4",
+      "id": "2610.20107v1:numeric",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2610.20107v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "short_name": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "caption": "Table 1: Offline step success (%). Our cascade (shaded) uses heads trained on the frozen generator of the first row. The heads decide 12 to 18% of the M2W steps and 27 to 64% of the GUIAct steps at \u03c4 = 0.9, and 37 to 46% and 66 to 89% at \u03c4 = 0.5.",
+        "header": "Single",
+        "reference": {
+          "exact_fraction": "422/5",
+          "decimal_approximation": "84.4",
+          "operation": "max",
+          "unit": "percent",
+          "count": 12,
+          "selected_rows": [
+            "8B Generator"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r0:c4",
+              "row": "4B Generator",
+              "group": "M2W GUIAct web",
+              "value": "84.1",
+              "unit": "percent",
+              "source": {
+                "text": "84.1",
+                "word_ids": [
+                  "2610.20107v1:p5:w18"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    106.12909698486328,
+                    347.73193359375,
+                    115.09549713134766
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r10:c4",
+              "row": "8B Joint, generation",
+              "group": "M2W GUIAct web",
+              "value": "83.6",
+              "unit": "percent",
+              "source": {
+                "text": "83.6",
+                "word_ids": [
+                  "2610.20107v1:p5:w119"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    211.53701782226562,
+                    347.73193359375,
+                    220.50341796875
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r11:c4",
+              "row": "8B Joint, cascade \u03c4 = 0.5",
+              "group": "M2W GUIAct web",
+              "value": "82.9",
+              "unit": "percent",
+              "source": {
+                "text": "82.9",
+                "word_ids": [
+                  "2610.20107v1:p5:w131"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    221.50003051757812,
+                    347.73193359375,
+                    230.4664306640625
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r1:c4",
+              "row": "4B Heads only",
+              "group": "M2W GUIAct web",
+              "value": "81.0",
+              "unit": "percent",
+              "source": {
+                "text": "81.0",
+                "word_ids": [
+                  "2610.20107v1:p5:w27"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    116.17294311523438,
+                    347.73193359375,
+                    125.13934326171875
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r2:c4",
+              "row": "4B Cascade, \u03c4 = 0.9",
+              "group": "M2W GUIAct web",
+              "value": "84.0",
+              "unit": "percent",
+              "source": {
+                "text": "84.0",
+                "word_ids": [
+                  "2610.20107v1:p5:w38"
+                ],
+                "boxes": [
+                  [
+                    332.03900146484375,
+                    126.13601684570312,
+                    347.730224609375,
+                    135.1024169921875
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r3:c4",
+              "row": "4B Cascade, \u03c4 = 0.5",
+              "group": "M2W GUIAct web",
+              "value": "82.9",
+              "unit": "percent",
+              "source": {
+                "text": "82.9",
+                "word_ids": [
+                  "2610.20107v1:p5:w49"
+                ],
+                "boxes": [
+                  [
+                    332.03900146484375,
+                    136.09896850585938,
+                    347.730224609375,
+                    145.06536865234375
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r4:c4",
+              "row": "4B Joint, generation",
+              "group": "M2W GUIAct web",
+              "value": "83.6",
+              "unit": "percent",
+              "source": {
+                "text": "83.6",
+                "word_ids": [
+                  "2610.20107v1:p5:w58"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    146.06094360351562,
+                    347.73193359375,
+                    155.02734375
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r5:c4",
+              "row": "4B Joint, cascade \u03c4 = 0.5",
+              "group": "M2W GUIAct web",
+              "value": "83.2",
+              "unit": "percent",
+              "source": {
+                "text": "83.2",
+                "word_ids": [
+                  "2610.20107v1:p5:w70"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    156.02395629882812,
+                    347.73193359375,
+                    164.9903564453125
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r6:c4",
+              "row": "8B Generator",
+              "group": "M2W GUIAct web",
+              "value": "84.4",
+              "unit": "percent",
+              "source": {
+                "text": "84.4",
+                "word_ids": [
+                  "2610.20107v1:p5:w79"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    171.60511779785156,
+                    347.73193359375,
+                    180.57151794433594
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r7:c4",
+              "row": "8B Heads only",
+              "group": "M2W GUIAct web",
+              "value": "81.3",
+              "unit": "percent",
+              "source": {
+                "text": "81.3",
+                "word_ids": [
+                  "2610.20107v1:p5:w88"
+                ],
+                "boxes": [
+                  [
+                    332.0407409667969,
+                    181.64895629882812,
+                    347.73193359375,
+                    190.6153564453125
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r8:c4",
+              "row": "8B Cascade, \u03c4 = 0.9",
+              "group": "M2W GUIAct web",
+              "value": "84.1",
+              "unit": "percent",
+              "source": {
+                "text": "84.1",
+                "word_ids": [
+                  "2610.20107v1:p5:w99"
+                ],
+                "boxes": [
+                  [
+                    332.03900146484375,
+                    191.61196899414062,
+                    347.730224609375,
+                    200.578369140625
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            },
+            {
+              "id": "measurement:2610.20107v1-table-0:b0:r9:c4",
+              "row": "8B Cascade, \u03c4 = 0.5",
+              "group": "M2W GUIAct web",
+              "value": "82.8",
+              "unit": "percent",
+              "source": {
+                "text": "82.8",
+                "word_ids": [
+                  "2610.20107v1:p5:w110"
+                ],
+                "boxes": [
+                  [
+                    332.03900146484375,
+                    201.57400512695312,
+                    347.730224609375,
+                    210.5404052734375
+                  ]
+                ]
+              },
+              "region_id": "region:2610.20107v1-table-0",
+              "header": "Single"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2610.20107v1-table-0:b0:r0:c4",
+          "measurement:2610.20107v1-table-0:b0:r10:c4",
+          "measurement:2610.20107v1-table-0:b0:r11:c4",
+          "measurement:2610.20107v1-table-0:b0:r1:c4",
+          "measurement:2610.20107v1-table-0:b0:r2:c4",
+          "measurement:2610.20107v1-table-0:b0:r3:c4",
+          "measurement:2610.20107v1-table-0:b0:r4:c4",
+          "measurement:2610.20107v1-table-0:b0:r5:c4",
+          "measurement:2610.20107v1-table-0:b0:r6:c4",
+          "measurement:2610.20107v1-table-0:b0:r7:c4",
+          "measurement:2610.20107v1-table-0:b0:r8:c4",
+          "measurement:2610.20107v1-table-0:b0:r9:c4"
+        ],
+        "region_ids": [
+          "region:2610.20107v1-table-0"
+        ],
+        "source_text": "Table 1: Offline step success (%). Our cascade (shaded) uses heads trained on the frozen generator of the first row. The heads decide 12 to 18% of the M2W steps and 27 to 64% of the GUIAct steps at \u03c4 = 0.9, and 37 to 46% and 66 to 89% at \u03c4 = 0.5."
+      },
+      "review": {
+        "task_id": "2610.20107v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 1, the 'Single' column, the M2W GUIAct web rows, and the metric (offline step success %). The max over the listed values is 84.4, attained by 8B Generator, matching the reference. No invented conditions."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "422/5",
+        "decimal_approximation": "84.4",
+        "operation": "max",
+        "unit": "percent",
+        "count": 12,
+        "selected_rows": [
+          "8B Generator"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r0:c4",
+            "row": "4B Generator",
+            "group": "M2W GUIAct web",
+            "value": "84.1",
+            "unit": "percent",
+            "source": {
+              "text": "84.1",
+              "word_ids": [
+                "2610.20107v1:p5:w18"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  106.12909698486328,
+                  347.73193359375,
+                  115.09549713134766
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r10:c4",
+            "row": "8B Joint, generation",
+            "group": "M2W GUIAct web",
+            "value": "83.6",
+            "unit": "percent",
+            "source": {
+              "text": "83.6",
+              "word_ids": [
+                "2610.20107v1:p5:w119"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  211.53701782226562,
+                  347.73193359375,
+                  220.50341796875
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r11:c4",
+            "row": "8B Joint, cascade \u03c4 = 0.5",
+            "group": "M2W GUIAct web",
+            "value": "82.9",
+            "unit": "percent",
+            "source": {
+              "text": "82.9",
+              "word_ids": [
+                "2610.20107v1:p5:w131"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  221.50003051757812,
+                  347.73193359375,
+                  230.4664306640625
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r1:c4",
+            "row": "4B Heads only",
+            "group": "M2W GUIAct web",
+            "value": "81.0",
+            "unit": "percent",
+            "source": {
+              "text": "81.0",
+              "word_ids": [
+                "2610.20107v1:p5:w27"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  116.17294311523438,
+                  347.73193359375,
+                  125.13934326171875
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r2:c4",
+            "row": "4B Cascade, \u03c4 = 0.9",
+            "group": "M2W GUIAct web",
+            "value": "84.0",
+            "unit": "percent",
+            "source": {
+              "text": "84.0",
+              "word_ids": [
+                "2610.20107v1:p5:w38"
+              ],
+              "boxes": [
+                [
+                  332.03900146484375,
+                  126.13601684570312,
+                  347.730224609375,
+                  135.1024169921875
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r3:c4",
+            "row": "4B Cascade, \u03c4 = 0.5",
+            "group": "M2W GUIAct web",
+            "value": "82.9",
+            "unit": "percent",
+            "source": {
+              "text": "82.9",
+              "word_ids": [
+                "2610.20107v1:p5:w49"
+              ],
+              "boxes": [
+                [
+                  332.03900146484375,
+                  136.09896850585938,
+                  347.730224609375,
+                  145.06536865234375
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r4:c4",
+            "row": "4B Joint, generation",
+            "group": "M2W GUIAct web",
+            "value": "83.6",
+            "unit": "percent",
+            "source": {
+              "text": "83.6",
+              "word_ids": [
+                "2610.20107v1:p5:w58"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  146.06094360351562,
+                  347.73193359375,
+                  155.02734375
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r5:c4",
+            "row": "4B Joint, cascade \u03c4 = 0.5",
+            "group": "M2W GUIAct web",
+            "value": "83.2",
+            "unit": "percent",
+            "source": {
+              "text": "83.2",
+              "word_ids": [
+                "2610.20107v1:p5:w70"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  156.02395629882812,
+                  347.73193359375,
+                  164.9903564453125
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r6:c4",
+            "row": "8B Generator",
+            "group": "M2W GUIAct web",
+            "value": "84.4",
+            "unit": "percent",
+            "source": {
+              "text": "84.4",
+              "word_ids": [
+                "2610.20107v1:p5:w79"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  171.60511779785156,
+                  347.73193359375,
+                  180.57151794433594
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r7:c4",
+            "row": "8B Heads only",
+            "group": "M2W GUIAct web",
+            "value": "81.3",
+            "unit": "percent",
+            "source": {
+              "text": "81.3",
+              "word_ids": [
+                "2610.20107v1:p5:w88"
+              ],
+              "boxes": [
+                [
+                  332.0407409667969,
+                  181.64895629882812,
+                  347.73193359375,
+                  190.6153564453125
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r8:c4",
+            "row": "8B Cascade, \u03c4 = 0.9",
+            "group": "M2W GUIAct web",
+            "value": "84.1",
+            "unit": "percent",
+            "source": {
+              "text": "84.1",
+              "word_ids": [
+                "2610.20107v1:p5:w99"
+              ],
+              "boxes": [
+                [
+                  332.03900146484375,
+                  191.61196899414062,
+                  347.730224609375,
+                  200.578369140625
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          },
+          {
+            "id": "measurement:2610.20107v1-table-0:b0:r9:c4",
+            "row": "8B Cascade, \u03c4 = 0.5",
+            "group": "M2W GUIAct web",
+            "value": "82.8",
+            "unit": "percent",
+            "source": {
+              "text": "82.8",
+              "word_ids": [
+                "2610.20107v1:p5:w110"
+              ],
+              "boxes": [
+                [
+                  332.03900146484375,
+                  201.57400512695312,
+                  347.730224609375,
+                  210.5404052734375
+                ]
+              ]
+            },
+            "region_id": "region:2610.20107v1-table-0",
+            "header": "Single"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.20107v1:text:0",
+      "question": "In Figure 3 of 'Why Generate a Click? Plug-in Decision Heads for Web Agents', how does the figure let a reader judge whether routing steps to the decision heads helps beyond chance, and what does the hollow marker at 100% represent?",
+      "answer": "The figure plots step success against the share of steps the heads decide, sweeping thresholds from 0.99 on the left to 0.5 on the right, and it includes dashed lines giving the expected success when the same share of steps goes to the heads at random, so a reader can compare the actual cascade curve against that random-routing baseline. The caption states that 'The leftmost point is the generator and the hollow marker at 100% is heads only,' so the hollow marker at 100% denotes the heads-only system where the heads act on every step.",
+      "quote": "The leftmost point is the generator and the hollow marker at 100% is heads only; dashed lines give the expected success when the same share of steps goes to the heads at random.",
+      "id": "2610.20107v1:text:0",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2610.20107v1:text:0",
+        "kind": "figure_context",
+        "title": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "short_name": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "section": [
+          "5 Results",
+          "5.2 Online Agents onMiniWoB++ and WebArena"
+        ],
+        "source_text": "Figure 3: Step success against the share of steps the heads decide, for thresholds from 0.99 (left of each curve) to 0.5 (right). The leftmost point is the generator and the hollow marker at 100% is heads only; dashed lines give the expected success when the same share of steps goes to the heads at random. Appendix E lists all test sets.",
+        "source_ids": [
+          "passage:2610.20107v1:paragraph:#/texts/168:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.20107v1:texts/168:text-0"
+        ],
+        "region_ids": [
+          "2610.20107v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2610.20107v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question and answer rely only on the provided caption text: threshold sweep direction, dashed random-routing baseline, and the hollow marker at 100% meaning heads only. No unseen-image details are asserted beyond the caption."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The figure plots step success against the share of steps the heads decide, sweeping thresholds from 0.99 on the left to 0.5 on the right, and it includes dashed lines giving the expected success when the same share of steps goes to the heads at random, so a reader can compare the actual cascade curve against that random-routing baseline. The caption states that 'The leftmost point is the generator and the hollow marker at 100% is heads only,' so the hollow marker at 100% denotes the heads-only system where the heads act on every step.",
+        "source_quote": "The leftmost point is the generator and the hollow marker at 100% is heads only; dashed lines give the expected success when the same share of steps goes to the heads at random."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2610.20107v1:text:1",
+      "question": "In the compared systems of 'Why Generate a Click? Plug-in Decision Heads for Web Agents', how does the Cascade system differ from the Joint system, and why were the thresholds 0.9 and 0.5 chosen?",
+      "answer": "The Cascade uses Eq. 9 with the frozen generator at thresholds \u03c4 = 0.9 and \u03c4 = 0.5, whereas the Joint system is one adapter trained on Lgen + Lheads with equal weights, the same data and the same schedule, used for generation alone or in the same cascade. The thresholds were fixed in early MiniWoB++ experiments: '0.9 as a strict setting and 0.5, at which the heads decide only when their action holds at least half of the probability.'",
+      "quote": "We fixed both thresholds in early MiniWoB++ experiments: 0.9 as a strict setting and 0.5, at which the heads decide only when their action holds at least half of the probability.",
+      "id": "2610.20107v1:text:1",
+      "paper_ids": [
+        "2610.20107v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2610.20107v1:text:1",
+        "kind": "method",
+        "title": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "short_name": "Why Generate a Click? Plug-in Decision Heads for Web Agents",
+        "section": [
+          "4 Experimental Setup",
+          "4.3 Compared Systems"
+        ],
+        "source_text": "Generator: the LoRA generator alone, decoding greedily without masks; an output that does not parse is an invalid action. Heads only: our heads act on every step; a WRITE falls back to the best listed text and an answer is left empty. Cascade: Eq. 9 with the frozen generator, at \u03c4 = 0.9 and \u03c4 = 0.5. We fixed both thresholds in early MiniWoB++ experiments: 0.9 as a strict setting and 0.5, at which the heads decide only when their action holds at least half of the probability. Joint: one adapter trained on Lgen + Lheads with equal weights, the same data and the same schedule, used for generation alone or in the same cascade. All systems share the prompt and the boxes. Section 5.4 compares with published M2W results, and Section 6 adds two-model cascades, a patch attention target head and a generator that writes a thought before each action.",
+        "source_ids": [
+          "passage:2610.20107v1:paragraph:#/texts/155:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2610.20107v1:texts/155:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2610.20107v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Correctly distinguishes Cascade (Eq. 9, frozen generator, \u03c4=0.9/0.5) from Joint (single adapter on Lgen+Lheads, equal weights, same data/schedule, used alone or in cascade), and the threshold rationale is quoted verbatim from the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The Cascade uses Eq. 9 with the frozen generator at thresholds \u03c4 = 0.9 and \u03c4 = 0.5, whereas the Joint system is one adapter trained on Lgen + Lheads with equal weights, the same data and the same schedule, used for generation alone or in the same cascade. The thresholds were fixed in early MiniWoB++ experiments: '0.9 as a strict setting and 0.5, at which the heads decide only when their action holds at least half of the probability.'",
+        "source_quote": "We fixed both thresholds in early MiniWoB++ experiments: 0.9 as a strict setting and 0.5, at which the heads decide only when their action holds at least half of the probability."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5102.995791938156,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3305,
+        "completion_tokens": 595,
+        "total_tokens": 3900,
+        "cost": 0.00074823,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00074823,
+          "upstream_inference_prompt_cost": 0.000485835,
+          "upstream_inference_completions_cost": 0.000262395
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2447.9926670901477,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3760,
+        "completion_tokens": 273,
+        "total_tokens": 4033,
+        "cost": 0.000673113,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000673113,
+          "upstream_inference_prompt_cost": 0.00055272,
+          "upstream_inference_completions_cost": 0.000120393
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

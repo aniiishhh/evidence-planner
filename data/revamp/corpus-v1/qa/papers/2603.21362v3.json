@@ -1,0 +1,631 @@
+{
+  "paper_id": "2603.21362v3",
+  "bindings": {
+    "tasks": "cf307ccd1e254f1ed8d3a223b29889a91fe470ed53c75f6f7a0d31f1dce2cbc9",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2603.21362v3:numeric",
+      "question": "In the AdaRubric multi-benchmark DPO training results on the Qwen2.5-7B backbone, what is the minimum value of the AgentBench (SR%) column across the reported rows, in percent?",
+      "answer": "7.7 percent",
+      "quote": "",
+      "id": "2603.21362v3:numeric",
+      "paper_ids": [
+        "2603.21362v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2603.21362v3:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning",
+        "short_name": "AdaRubric",
+        "caption": "Table 2: Multi-benchmark DPO training results. WebArena (SR%), ToolBench (TCR%), AgentBench (SR%). Qwen2.5-7B backbone. \u2206 vs. Prometheus.",
+        "header": "AB",
+        "reference": {
+          "exact_fraction": "77/10",
+          "decimal_approximation": "7.7",
+          "operation": "min",
+          "unit": "percent",
+          "count": 9,
+          "selected_rows": [
+            "\u2206vs. Prom."
+          ],
+          "operands": [
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r0:c3",
+              "row": "Base (zero-shot)",
+              "group": "",
+              "value": "15.2",
+              "unit": "percent",
+              "source": {
+                "text": "15.2",
+                "word_ids": [
+                  "2603.21362v3:p5:w309"
+                ],
+                "boxes": [
+                  [
+                    481.4438171386719,
+                    139.43399047851562,
+                    497.135009765625,
+                    148.400390625
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r1:c3",
+              "row": "SFT \u2013 Success only",
+              "group": "",
+              "value": "20.1",
+              "unit": "percent",
+              "source": {
+                "text": "20.1",
+                "word_ids": [
+                  "2603.21362v3:p5:w316"
+                ],
+                "boxes": [
+                  [
+                    481.4438171386719,
+                    149.89498901367188,
+                    497.135009765625,
+                    158.86138916015625
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r2:c3",
+              "row": "DPO \u2013 Random",
+              "group": "",
+              "value": "21.3",
+              "unit": "percent",
+              "source": {
+                "text": "21.3",
+                "word_ids": [
+                  "2603.21362v3:p5:w322"
+                ],
+                "boxes": [
+                  [
+                    481.4439392089844,
+                    160.35598754882812,
+                    497.1351318359375,
+                    169.3223876953125
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r3:c3",
+              "row": "DPO \u2013 G-Eval",
+              "group": "",
+              "value": "24.5",
+              "unit": "percent",
+              "source": {
+                "text": "24.5",
+                "word_ids": [
+                  "2603.21362v3:p5:w328"
+                ],
+                "boxes": [
+                  [
+                    481.4438781738281,
+                    170.81600952148438,
+                    497.13507080078125,
+                    179.78240966796875
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r4:c3",
+              "row": "DPO \u2013 Prometheus",
+              "group": "",
+              "value": "26.4",
+              "unit": "percent",
+              "source": {
+                "text": "26.4",
+                "word_ids": [
+                  "2603.21362v3:p5:w334"
+                ],
+                "boxes": [
+                  [
+                    481.4389953613281,
+                    181.27700805664062,
+                    497.13018798828125,
+                    190.243408203125
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r5:c3",
+              "row": "DPO \u2013 ADARUBRIC-WM",
+              "group": "",
+              "value": "30.8",
+              "unit": "percent",
+              "source": {
+                "text": "30.8",
+                "word_ids": [
+                  "2603.21362v3:p5:w340"
+                ],
+                "boxes": [
+                  [
+                    481.4384765625,
+                    197.43801879882812,
+                    497.12969970703125,
+                    206.4044189453125
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r6:c3",
+              "row": "DPO \u2013 ADARUBRIC-GM",
+              "group": "",
+              "value": "31.9",
+              "unit": "percent",
+              "source": {
+                "text": "31.9",
+                "word_ids": [
+                  "2603.21362v3:p5:w346"
+                ],
+                "boxes": [
+                  [
+                    481.4384765625,
+                    207.89901733398438,
+                    497.12969970703125,
+                    216.86541748046875
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r7:c3",
+              "row": "DPO \u2013 ADARUBRIC-DA",
+              "group": "",
+              "value": "34.1",
+              "unit": "percent",
+              "source": {
+                "text": "34.1",
+                "word_ids": [
+                  "2603.21362v3:p5:w352"
+                ],
+                "boxes": [
+                  [
+                    481.4389953613281,
+                    218.27711486816406,
+                    497.13018798828125,
+                    227.24351501464844
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            },
+            {
+              "id": "measurement:2603.21362v3-table-1:b0:r8:c3",
+              "row": "\u2206vs. Prom.",
+              "group": "",
+              "value": "+7.7",
+              "unit": "percent",
+              "source": {
+                "text": "+7.7",
+                "word_ids": [
+                  "2603.21362v3:p5:w357"
+                ],
+                "boxes": [
+                  [
+                    479.82098388671875,
+                    234.31248474121094,
+                    498.7669982910156,
+                    243.2788848876953
+                  ]
+                ]
+              },
+              "region_id": "region:2603.21362v3-table-1",
+              "header": "AB"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2603.21362v3-table-1:b0:r0:c3",
+          "measurement:2603.21362v3-table-1:b0:r1:c3",
+          "measurement:2603.21362v3-table-1:b0:r2:c3",
+          "measurement:2603.21362v3-table-1:b0:r3:c3",
+          "measurement:2603.21362v3-table-1:b0:r4:c3",
+          "measurement:2603.21362v3-table-1:b0:r5:c3",
+          "measurement:2603.21362v3-table-1:b0:r6:c3",
+          "measurement:2603.21362v3-table-1:b0:r7:c3",
+          "measurement:2603.21362v3-table-1:b0:r8:c3"
+        ],
+        "region_ids": [
+          "region:2603.21362v3-table-1"
+        ],
+        "source_text": "Table 2: Multi-benchmark DPO training results. WebArena (SR%), ToolBench (TCR%), AgentBench (SR%). Qwen2.5-7B backbone. \u2206 vs. Prometheus."
+      },
+      "review": {
+        "task_id": "2603.21362v3:numeric",
+        "unambiguous": false,
+        "source_supported": false,
+        "explanation": "The draft asks for the minimum of the AgentBench (SR%) column across reported rows, but the reference answer 7.7 is the value of the '\u2206vs. Prom.' row, which is a delta versus Prometheus, not an AgentBench SR% measurement. The actual AgentBench SR% values in the column are 15.2, 20.1, 21.3, 24.5, 26.4, 30.8, 31.9, 34.1, whose minimum is 15.2. Including the delta row in a min over the metric column is a category error, so the question's scope and answer are unsupported."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "77/10",
+        "decimal_approximation": "7.7",
+        "operation": "min",
+        "unit": "percent",
+        "count": 9,
+        "selected_rows": [
+          "\u2206vs. Prom."
+        ],
+        "operands": [
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r0:c3",
+            "row": "Base (zero-shot)",
+            "group": "",
+            "value": "15.2",
+            "unit": "percent",
+            "source": {
+              "text": "15.2",
+              "word_ids": [
+                "2603.21362v3:p5:w309"
+              ],
+              "boxes": [
+                [
+                  481.4438171386719,
+                  139.43399047851562,
+                  497.135009765625,
+                  148.400390625
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r1:c3",
+            "row": "SFT \u2013 Success only",
+            "group": "",
+            "value": "20.1",
+            "unit": "percent",
+            "source": {
+              "text": "20.1",
+              "word_ids": [
+                "2603.21362v3:p5:w316"
+              ],
+              "boxes": [
+                [
+                  481.4438171386719,
+                  149.89498901367188,
+                  497.135009765625,
+                  158.86138916015625
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r2:c3",
+            "row": "DPO \u2013 Random",
+            "group": "",
+            "value": "21.3",
+            "unit": "percent",
+            "source": {
+              "text": "21.3",
+              "word_ids": [
+                "2603.21362v3:p5:w322"
+              ],
+              "boxes": [
+                [
+                  481.4439392089844,
+                  160.35598754882812,
+                  497.1351318359375,
+                  169.3223876953125
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r3:c3",
+            "row": "DPO \u2013 G-Eval",
+            "group": "",
+            "value": "24.5",
+            "unit": "percent",
+            "source": {
+              "text": "24.5",
+              "word_ids": [
+                "2603.21362v3:p5:w328"
+              ],
+              "boxes": [
+                [
+                  481.4438781738281,
+                  170.81600952148438,
+                  497.13507080078125,
+                  179.78240966796875
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r4:c3",
+            "row": "DPO \u2013 Prometheus",
+            "group": "",
+            "value": "26.4",
+            "unit": "percent",
+            "source": {
+              "text": "26.4",
+              "word_ids": [
+                "2603.21362v3:p5:w334"
+              ],
+              "boxes": [
+                [
+                  481.4389953613281,
+                  181.27700805664062,
+                  497.13018798828125,
+                  190.243408203125
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r5:c3",
+            "row": "DPO \u2013 ADARUBRIC-WM",
+            "group": "",
+            "value": "30.8",
+            "unit": "percent",
+            "source": {
+              "text": "30.8",
+              "word_ids": [
+                "2603.21362v3:p5:w340"
+              ],
+              "boxes": [
+                [
+                  481.4384765625,
+                  197.43801879882812,
+                  497.12969970703125,
+                  206.4044189453125
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r6:c3",
+            "row": "DPO \u2013 ADARUBRIC-GM",
+            "group": "",
+            "value": "31.9",
+            "unit": "percent",
+            "source": {
+              "text": "31.9",
+              "word_ids": [
+                "2603.21362v3:p5:w346"
+              ],
+              "boxes": [
+                [
+                  481.4384765625,
+                  207.89901733398438,
+                  497.12969970703125,
+                  216.86541748046875
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r7:c3",
+            "row": "DPO \u2013 ADARUBRIC-DA",
+            "group": "",
+            "value": "34.1",
+            "unit": "percent",
+            "source": {
+              "text": "34.1",
+              "word_ids": [
+                "2603.21362v3:p5:w352"
+              ],
+              "boxes": [
+                [
+                  481.4389953613281,
+                  218.27711486816406,
+                  497.13018798828125,
+                  227.24351501464844
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          },
+          {
+            "id": "measurement:2603.21362v3-table-1:b0:r8:c3",
+            "row": "\u2206vs. Prom.",
+            "group": "",
+            "value": "+7.7",
+            "unit": "percent",
+            "source": {
+              "text": "+7.7",
+              "word_ids": [
+                "2603.21362v3:p5:w357"
+              ],
+              "boxes": [
+                [
+                  479.82098388671875,
+                  234.31248474121094,
+                  498.7669982910156,
+                  243.2788848876953
+                ]
+              ]
+            },
+            "region_id": "region:2603.21362v3-table-1",
+            "header": "AB"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.21362v3:text:0",
+      "question": "In AdaRubric's confidence-weighted evaluation stage, how do the Weighted Mean, Geometric Mean, and Min Score aggregation choices differ in what they enforce or suit, and what role does the recency-decay parameter play?",
+      "answer": "The Weighted Mean is the default and handles heterogeneous step importance, with a recency-decay parameter \u03bb \u2265 0 that up-weights final steps. The Geometric Mean instead enforces balanced competency across steps, while Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The passage states: \"Weighted Mean (WM, default) handles heterogeneous step importance\" and \"Geometric Mean (GM) enforces balanced competency across steps.\"",
+      "quote": "Weighted Mean (WM, default) handles heterogeneous step importance",
+      "id": "2603.21362v3:text:0",
+      "paper_ids": [
+        "2603.21362v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.21362v3:text:0",
+        "kind": "method",
+        "title": "AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning",
+        "short_name": "AdaRubric",
+        "section": [
+          "3 The ADARUBRIC Framework",
+          "3.3 Stage 2: Confidence-Weighted Evaluation"
+        ],
+        "source_text": "Weighted Mean (WM, default) handles heterogeneous step importance; \u03bb \u2265 0 is a recency-decay parameter up-weighting final steps. Geometric Mean (GM) enforces balanced competency across steps. Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The global trajectory score is S(\u03c4) = \u2211j wj \u00af sj .",
+        "source_ids": [
+          "passage:2603.21362v3:paragraph:#/texts/106:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21362v3:texts/106:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.21362v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly targets the AdaRubric confidence-weighted evaluation stage and asks for the differences among Weighted Mean, Geometric Mean, and Min Score plus the role of the recency-decay parameter. The answer accurately reflects the source: WM default handles heterogeneous step importance, \u03bb \u2265 0 up-weights final steps, GM enforces balanced competency, and Min Score suits safety-critical tasks where any step failure is disqualifying. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The Weighted Mean is the default and handles heterogeneous step importance, with a recency-decay parameter \u03bb \u2265 0 that up-weights final steps. The Geometric Mean instead enforces balanced competency across steps, while Min Score is appropriate for safety-critical tasks where any step failure is disqualifying. The passage states: \"Weighted Mean (WM, default) handles heterogeneous step importance\" and \"Geometric Mean (GM) enforces balanced competency across steps.\"",
+        "source_quote": "Weighted Mean (WM, default) handles heterogeneous step importance"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2603.21362v3:text:1",
+      "question": "Why does AdaRubric motivate confidence-weighted aggregation via the Best Linear Unbiased Estimator, and why is that rationale treated as motivation rather than a strict guarantee?",
+      "answer": "Under an inverse-confidence noise model, confidence-weighted aggregation is the BLUE for the per-dimension score by Gauss-Markov, giving strictly lower variance than uniform averaging. However, the Gaussian assumption is an idealisation: empirically the residuals on the heldout annotation set are approximately mean-zero with heavier-than-Gaussian tails, so BLUE is a motivating rationale rather than a strict guarantee. The passage notes: \"BLUE should be read as a motivating rationale rather than a strict guarantee.\"",
+      "quote": "BLUE should be read as a motivating rationale rather than a strict guarantee.",
+      "id": "2603.21362v3:text:1",
+      "paper_ids": [
+        "2603.21362v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2603.21362v3:text:1",
+        "kind": "method",
+        "title": "AdaRubric: Task-Adaptive Rubrics for Reliable LLM Agent Evaluation and Reward Learning",
+        "short_name": "AdaRubric",
+        "section": [
+          "3 The ADARUBRIC Framework",
+          "3.3 Stage 2: Confidence-Weighted Evaluation"
+        ],
+        "source_text": "Under an inverse-confidence noise model, confidence-weighted aggregation is the Best Linear Unbiased Estimator (BLUE) for the per-dimension score by Gauss-Markov, yielding strictly lower variance than uniform averaging (see Appendix B). We note the Gaussian assumption is an idealisation: empirically (Appendix B), residuals on our heldout annotation set are approximately mean-zero with heavier-than-Gaussian tails, so BLUE should be read as a motivating rationale rather than a strict guarantee.",
+        "source_ids": [
+          "passage:2603.21362v3:paragraph:#/texts/107:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2603.21362v3:texts/107:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2603.21362v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why confidence-weighted aggregation is motivated by BLUE and why it is only a motivating rationale. The answer correctly states the inverse-confidence noise model, Gauss-Markov BLUE, lower variance than uniform averaging, and the idealisation caveat: residuals are approximately mean-zero with heavier-than-Gaussian tails, so BLUE is not a strict guarantee. Fully supported by the passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Under an inverse-confidence noise model, confidence-weighted aggregation is the BLUE for the per-dimension score by Gauss-Markov, giving strictly lower variance than uniform averaging. However, the Gaussian assumption is an idealisation: empirically the residuals on the heldout annotation set are approximately mean-zero with heavier-than-Gaussian tails, so BLUE is a motivating rationale rather than a strict guarantee. The passage notes: \"BLUE should be read as a motivating rationale rather than a strict guarantee.\"",
+        "source_quote": "BLUE should be read as a motivating rationale rather than a strict guarantee."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5074.884916655719,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2508,
+        "completion_tokens": 469,
+        "total_tokens": 2977,
+        "cost": 0.000575505,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000575505,
+          "upstream_inference_prompt_cost": 0.000368676,
+          "upstream_inference_completions_cost": 0.000206829
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2779.7023337334394,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2835,
+        "completion_tokens": 418,
+        "total_tokens": 3253,
+        "cost": 0.000601083,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000601083,
+          "upstream_inference_prompt_cost": 0.000416745,
+          "upstream_inference_completions_cost": 0.000184338
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

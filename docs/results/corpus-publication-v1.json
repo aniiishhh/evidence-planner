@@ -1,0 +1,74 @@
+{
+  "protocol": "corpus-publication-audit-v1",
+  "descriptor": {
+    "protocol": "evidence-published-pilot-v1",
+    "status": "corpus_published",
+    "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
+    "path": "data/revamp/generations/corpus/693ae3a45b4fa5b67e4ce29a",
+    "manifest_sha256": "cfb954166c7d4990700adce6bcb75775089ebe8f2ccc4a135241af9ae4418620",
+    "ready_sha256": "dc64686de474db7270e9d145d6b41a24cf3aef88d0efe334d441c470fda49e86"
+  },
+  "counts": {
+    "records": 251514,
+    "papers": 100,
+    "kinds": {
+      "anchor": 48815,
+      "attribute": 1979,
+      "attribute_declaration": 2010,
+      "attribute_membership": 3165,
+      "axis": 1207,
+      "cell": 48031,
+      "chart_relation": 58,
+      "chart_relation_coverage": 4,
+      "configuration": 8434,
+      "context": 529,
+      "context_bundle": 1747,
+      "figure": 834,
+      "figure_edge": 1944,
+      "figure_node": 4653,
+      "link": 14646,
+      "measurement": 28001,
+      "metric": 3146,
+      "panel": 1435,
+      "paper": 100,
+      "passage": 15094,
+      "point": 786,
+      "region": 1751,
+      "row": 8434,
+      "section": 3970,
+      "series": 1471,
+      "source_page": 2234,
+      "source_text": 46123,
+      "table_extraction": 913
+    },
+    "vectors": 22621,
+    "indexed_numeric_groups": 1191,
+    "indexed_numeric_entries": 7852
+  },
+  "pilot_preservation": {
+    "original_generation": "d1c65ce73c0fac5c0283f5f3cd823ca35939d84adbe2b58e198c08cfa037ebfd",
+    "canonical_records_compared": 35139,
+    "all_equal": true,
+    "extra_old_paper_records": 0
+  },
+  "rejected_graphs": [
+    {
+      "region_id": "2604.18131v1-picture-4",
+      "reason": "no_grounded_context"
+    },
+    {
+      "region_id": "2609.13491v1-table-1",
+      "reason": "no_grounded_context"
+    },
+    {
+      "region_id": "2609.13491v1-table-2",
+      "reason": "no_grounded_context"
+    }
+  ],
+  "source_file_bindings": 5231,
+  "attribute_statuses": {
+    "checked": 82,
+    "unavailable": 3
+  },
+  "qualification": "Storage/vector/source integrity and complete canonical pilot-record preservation are verified. Measurement totals include unresolved and chart-attribution candidates; indexed numeric entries are the smaller executable population. These counts are not QA accuracy."
+}
