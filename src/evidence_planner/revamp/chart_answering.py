@@ -47,6 +47,42 @@ def image_content(images):
     return content
 
 
+def sharper_source_crop(api, rid, original):
+    """Re-render small charts from pinned PDF geometry, never enlarge a bitmap."""
+    try:
+        import pymupdf
+
+        region = api.store.get(rid)
+        anchor = api.store.get(region["anchor_ids"][0])["data"]
+        transform = anchor.get("transform", {})
+        pixels = transform.get("pixel_size", [])
+        if not pixels or pixels[1] >= 500 or transform.get("dpi", 144) >= 288:
+            return original, {"method": "verified_stored_crop"}
+        paper = api.store.get("paper:" + region["paper_id"])["data"]
+        path = (api.root / paper["pdf_path"]).resolve()
+        if not path.is_relative_to(api.root / "data") or path.suffix.lower() != ".pdf":
+            raise ValueError("Invalid source PDF path")
+        raw_pdf = path.read_bytes()
+        if hashlib.sha256(raw_pdf).hexdigest() != paper["pdf_sha256"]:
+            raise ValueError("Source PDF changed")
+        with pymupdf.open(stream=raw_pdf, filetype="pdf") as pdf:
+            page = pdf[anchor["page"] - 1]
+            rect = pymupdf.Rect(anchor["bbox_pdf_top_left"])
+            if rect.is_empty or rect.is_infinite or not page.rect.contains(rect):
+                raise ValueError("Invalid chart source geometry")
+            dpi = min(288, 2200 * 72 / rect.width)
+            pixmap = page.get_pixmap(clip=rect, dpi=round(dpi), alpha=False)
+            rendered = pixmap.tobytes("png")
+        if len(rendered) > MAX_IMAGE_BYTES // MAX_IMAGES:
+            return original, {"method": "verified_stored_crop", "reason": "rerender_byte_budget"}
+        return rendered, {"method": "pinned_pdf_rerender", "dpi": round(dpi),
+            "pdf_sha256": paper["pdf_sha256"], "page": anchor["page"],
+            "bbox_pdf_top_left": list(rect), "pixel_size": [pixmap.width, pixmap.height],
+            "original_crop_sha256": hashlib.sha256(original).hexdigest()}
+    except (AttributeError, KeyError, OSError, ValueError, IndexError, RuntimeError) as error:
+        return original, {"method": "verified_stored_crop", "rerender_error": type(error).__name__}
+
+
 def candidates(api, query, result):
     if query.kind != "semantic" or query.retrieval_purpose != "explanation":
         return []
@@ -78,6 +114,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
             continue
         try:
             raw = api.source_crop(rid)
+            raw, render = sharper_source_crop(api, rid, raw)
             if total_bytes + len(raw) > MAX_IMAGE_BYTES:
                 omitted.append(rid)
                 continue
@@ -96,7 +133,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                                if axis.get("side") in {"x", "bottom"} for tick in axis.get("ticks", [])
                                if any(c.isalpha() for c in tick.get("text", ""))]}
             images.append({"region_id": rid, "raw": raw, "sha256": hashlib.sha256(raw).hexdigest(),
-                           "source": api.source(region, rd)})
+                           "source": api.source(region, rd), "render": render})
             total_bytes += len(raw)
         except (ValueError, KeyError, OSError):
             omitted.append(rid)

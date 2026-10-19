@@ -20,12 +20,13 @@ def predicate_schema(catalog, columns):
             if values:
                 choices.append({
                     "type": "object", "additionalProperties": False,
-                    "required": ["column", "field", "values"],
+                    "required": ["column", "field", "values", "operator"],
                     "properties": {
                         "column": {"type": "string", "enum": [column["id"]]},
                         "field": {"type": "string", "enum": [field]},
                         "values": {"type": "array", "minItems": 1,
                                    "items": {"type": "string", "enum": values}},
+                        "operator": {"type": "string", "enum": ["in", "not_in"]},
                     },
                 })
     return {"anyOf": choices} if choices else None
@@ -62,7 +63,10 @@ def apply(step, catalog):
         rows = {catalog.row_aliases[r] for r in selection.rows} if selection.rows else set(group["rows"])
         rows = {r for r in rows if all(
             r in catalog.columns[catalog.aliases[p.column]]["rows"]
-            and catalog.field(r, p.field) in p.values for p in predicates
+            # Unknown fields do not prove exclusion. SQL-like null semantics:
+            # neither IN nor NOT IN silently admits an unknown value.
+            and catalog.field(r, p.field) is not None
+            and ((catalog.field(r, p.field) in p.values) == (p.operator == "in")) for p in predicates
         )}
         if not rows:
             raise ValueError("No source rows satisfy the literal configuration predicates")

@@ -1,6 +1,8 @@
 """Bounded NL compilation against native source identities, never QA references."""
 
 import json
+import re
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from decimal import Decimal
 from fractions import Fraction
@@ -20,7 +22,7 @@ class Strict(BaseModel):
 class SourceRequest(Strict):
     paper_id: str
     question: str = Field(min_length=1, max_length=700)
-    original_excerpt: str = Field(default="", max_length=1200)
+    original_excerpt: str = Field(default="", max_length=4000)
     focus_excerpts: list[str] = Field(default_factory=list, max_length=6,
         description="Literal pieces of the original question which together ask ONLY this paper's part; retain operation, metric and conditions")
     kind: Literal["numerical", "semantic"] = Field(default="semantic",
@@ -60,6 +62,7 @@ class RowPredicate(Strict):
     column: str
     field: str
     values: list[str] = Field(min_length=1)
+    operator: Literal["in", "not_in"] = "in"
 
 
 class SourceMembership(Strict):
@@ -102,8 +105,10 @@ class Step(Strict):
     count_mode: Literal["numeric", "missing", "all"]
     group_by: list[str]
     distinct_field: str
-    # Every requested condition is explicitly accounted for, for independent audit.
-    conditions: list[str]
+    # Strings retain compatibility with saved programs, but are forbidden in new
+    # model output. New conditions execute exactly like row_predicates.
+    conditions: list[RowPredicate | str]
+    population: Literal["selected_rows", "source_family"] = "selected_rows"
     comparison: Literal["lt", "le", "gt", "ge", "eq", "ne"] | None = None
     attribute_filters: list[AttributeFilter] = Field(default_factory=list, max_length=4)
     row_predicates: list[RowPredicate] = Field(default_factory=list, max_length=12)
@@ -186,6 +191,36 @@ If source_request is present, execute question: it is assembled from literal use
 
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
+
+# Both translators receive the same executable contract; no unexecuted prose
+# filter is accepted merely because two models repeat it.
+EXECUTABLE_CONDITIONS = """
+WIRE CONTRACT: conditions is NOT an explanation field. It is an array of executable source-field predicates
+{column,field,values,operator}, just like row_predicates. operator=in includes offered literal values;
+operator=not_in excludes them. Every literal row restriction MUST be represented here or in row_predicates
+or explicit selection rows. For a population excluding a source category, use not_in on that category's
+offered field value instead of describing an exclusion in label. Never put descriptions of columns,
+grouping, arithmetic or general source context in conditions; use [] when no row-field restriction exists.
+Filters on a step apply to BOTH paired operands, so put shared filters only on that step and distinguish
+treatment/baseline through their explicit selection rows. Do not filter away a requested baseline.
+population=source_family for ALL rows in a source comparison including verified continuation pages;
+code expands equivalent columns in that source family. Use selected_rows for named subsets/operands.
+A grouped mean already returns contributing_count; do not add a separate count. Paired arithmetic
+already returns BOTH operands; do not add lookups for them. A source-membership lookup already
+returns task labels, literal list provenance and unmatched keys; no separate text-list lookup is needed.
+"""
+COMPILE_PROMPT += EXECUTABLE_CONDITIONS
+VERIFY_PROMPT += EXECUTABLE_CONDITIONS
+
+
+def literal_question_parts(question):
+    """Finite exact user-text choices, not model-rewritten subquestions."""
+    parts = [question]
+    parts.extend(m.group().strip() for m in re.finditer(
+        r"[^,;.!?]+(?:[.!?]|$)", question) if m.group().strip())
+    for part in list(parts):
+        parts.extend(p.strip() for p in re.split(r"\s+and\s+|;\s*", part) if p.strip())
+    return list(dict.fromkeys(parts))[:64]
 
 
 def program_schema(wire, catalog):
@@ -273,7 +308,12 @@ def program_schema(wire, catalog):
             )
         if selections:
             branch = deepcopy(base)
-            branch["required"] = [*branch["required"], "attribute_filters", "row_predicates", "source_memberships"]
+            branch["required"] = [*branch["required"], "attribute_filters", "row_predicates", "source_memberships", "population"]
+            branch["properties"]["conditions"] = {"type": "array", "maxItems": 12,
+                "items": {"$ref": "#/$defs/RowPredicate"}}
+            if not row_schema:
+                branch["properties"]["conditions"]["maxItems"] = 0
+                branch["properties"]["row_predicates"]["maxItems"] = 0
             if not relations:
                 branch["properties"]["source_memberships"]["maxItems"] = 0
             if not attribute_ids:
@@ -353,7 +393,8 @@ def intent_signature(program, catalog):
     return [value for _, value in sorted({json.dumps(s, sort_keys=True): s for s in signatures}.items())]
 
 
-def compile_question(question, catalog, *, provider_factory=FastProvider, source_request=None):
+def compile_question(question, catalog, *, provider_factory=FastProvider, source_request=None,
+                     parallel_compilation=None):
     api = provider_factory(timeout=90)
     try:
         context_index = getattr(catalog, "source_context", None)
@@ -375,6 +416,10 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             scope_schema = Scope.model_json_schema()
             scope_schema["required"] = [*scope_schema["required"], "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
             scope_schema["$defs"]["SourceRequest"]["properties"]["paper_id"]["enum"] = list(payload["papers"])
+            scope_schema["$defs"]["SourceRequest"]["properties"]["original_excerpt"] = {
+                "type": "string", "enum": [question]}
+            scope_schema["$defs"]["SourceRequest"]["properties"]["focus_excerpts"]["items"] = {
+                "type": "string", "enum": literal_question_parts(question)}
             scope_schema["$defs"]["SourceRequest"]["required"] = list(scope_schema["$defs"]["SourceRequest"]["properties"])
             if source_request:
                 scope_schema["properties"]["multi_requests"]["maxItems"] = 0
@@ -456,6 +501,9 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
         from evidence_planner.revamp.list_memberships import offerings
 
         wire["list_memberships"] = offerings(catalog, wire["columns"])
+        from evidence_planner.revamp.compilation_contract import continuation_columns
+
+        wire["continuation_column_families"] = continuation_columns(wire)
         wire["required_attribute_ids"] = scope.attribute_ids
         offered_attributes = {a["id"]: a for a in wire.get("attributes", [])}
         if set(scope.attribute_ids) - offered_attributes.keys():
@@ -508,13 +556,23 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
         def checked(value):
             if value.unresolved or not value.steps:
                 raise ValueError("; ".join(value.unresolved) or "No supported source operation")
+            from evidence_planner.revamp.compilation_contract import (
+                bind_conditions,
+                expand_population,
+                prune_redundant_steps,
+            )
             from evidence_planner.revamp.row_predicates import apply
 
             for step in value.steps:
+                bind_conditions(step)
+                expand_population(step, wire)
                 apply(step, catalog)
+            prune_redundant_steps(value, catalog)
+            for step in value.steps:
                 _, spans = apply_memberships(step, catalog, wire["list_memberships"])
                 supports.update({s["id"]: s for s in spans})
             validate_program(value, catalog, scope.regions, question)
+            prune_redundant_steps(value, catalog)
             if source_request:
                 validate_source_request(value, catalog, source_request)
             if set(value.source_supports) - supports.keys():
@@ -536,7 +594,23 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
                                  "context_retrieval": context_info,
                                  "offered_context_sources": [s["source_id"] for s in context]}
 
-        program = call(api, Program, COMPILE_PROMPT, payload, schema_override=schema)
+        parallel = provider_factory is FastProvider if parallel_compilation is None else parallel_compilation
+        if parallel:
+            def translate(instruction):
+                provider = provider_factory(timeout=90)
+                try:
+                    return call(provider, Program, instruction, payload, schema_override=schema)
+                finally:
+                    provider.close()
+
+            # Separate clients and unchanged evidence: neither translation sees
+            # the other's output, and source mutation/validation stays serial.
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                primary = executor.submit(translate, COMPILE_PROMPT)
+                verifier = executor.submit(translate, VERIFY_PROMPT)
+                program, independent = primary.result(), verifier.result()
+        else:
+            program = call(api, Program, COMPILE_PROMPT, payload, schema_override=schema)
         try:
             checked(program)
         except ValueError as error:
@@ -549,7 +623,8 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             except ValueError as error:
                 return refuse(str(error))
         # The independent translation never receives the primary proposal or its labels.
-        independent = call(api, Program, VERIFY_PROMPT, payload, schema_override=schema)
+        if not parallel:
+            independent = call(api, Program, VERIFY_PROMPT, payload, schema_override=schema)
         try:
             checked(independent)
         except ValueError as error:

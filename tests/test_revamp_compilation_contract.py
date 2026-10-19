@@ -1,0 +1,115 @@
+import json
+import threading
+from copy import deepcopy
+
+import pytest
+from test_revamp_native import api as api
+from test_revamp_native import step
+
+from evidence_planner.revamp import native_ops
+from evidence_planner.revamp.compilation_contract import (
+    bind_conditions,
+    continuation_columns,
+    expand_population,
+    prune_redundant_steps,
+)
+from evidence_planner.revamp.grounded_query import Program, RowPredicate, Selection, compile_question
+from evidence_planner.revamp.row_predicates import apply
+from evidence_planner.revamp.scope_selection import multi_paper_hints
+
+
+def test_condition_exclusion_executes_before_every_physical_route(api):
+    q = step(operation="max", limit=1, conditions=[RowPredicate(
+        column="c0", field="row", values=["machine 1"], operator="not_in")])
+    bind_conditions(q)
+    apply(q, api.native)
+    results = [native_ops.execute(api, q, route) for route in ("N_SCAN", "N_POST", "N_ORDER")]
+    assert all(r["signature"] == results[0]["signature"] for r in results)
+    assert results[0]["measurements"][0]["value"] == "2.50"
+    assert "r1" not in q.selections[0].rows
+
+
+def test_prose_conditions_cannot_silently_claim_an_unexecuted_filter():
+    with pytest.raises(ValueError, match="executable"):
+        bind_conditions(step(conditions=["Exclude the fastest machine"]))
+
+
+def test_not_in_does_not_treat_unknown_source_fields_as_known_absence(api):
+    q = step(row_predicates=[RowPredicate(column="c0", field="field:engine",
+                                         values=["Mistral"], operator="not_in")])
+    with pytest.raises(ValueError, match="No source rows"):
+        apply(q, api.native)
+
+
+def test_mean_count_normalization_preserves_population_and_missingness(api):
+    mean = step(operation="mean", group_by=["field:engine"])
+    redundant = step(operation="count", group_by=["field:engine"])
+    missing = step(operation="count", count_mode="missing", group_by=["field:engine"])
+    subset = step(operation="count", selections=[Selection(column="c0", rows=["r0"])], group_by=["field:engine"])
+    program = Program(steps=[mean, redundant, missing, subset], unresolved=[])
+    prune_redundant_steps(program, api.native)
+    assert program.steps == [mean, missing, subset]
+
+
+def test_operand_lookup_normalization_does_not_drop_other_rows_or_bounds(api):
+    pair = step(operation="difference", selections=[Selection(column="c0", rows=["r1"]),
+                                                    Selection(column="c0", rows=["r0"])])
+    operand = step(selections=[Selection(column="c0", rows=["r0"])], limit=1)
+    other = step(selections=[Selection(column="c0", rows=["r2"])], limit=1)
+    bounded = operand.model_copy(update={"lower": "1"})
+    program = Program(steps=[pair, operand, other, bounded], unresolved=[])
+    prune_redundant_steps(program, api.native)
+    assert program.steps == [pair, other, bounded]
+
+
+def test_only_verified_matching_continuations_expand():
+    first = dict(id="c0", paper="p", region="region:a", continuation_of=None,
+                 header="Accuracy", metric="success", unit="percent", datatype="number", section="Tasks")
+    second = first | dict(id="c1", region="region:b", continuation_of="a")
+    unrelated = first | dict(id="c2", region="region:c")
+    other_metric = second | dict(id="c3", header="Runtime")
+    wire = {"columns": [first, second, unrelated, other_metric]}
+    assert continuation_columns(wire) == [["c0", "c1"]]
+    q = step(operation="count", population="source_family")
+    expand_population(q, wire)
+    assert [s.column for s in q.selections] == ["c0", "c1"]
+    q.selections[0].rows = ["r0"]
+    with pytest.raises(ValueError, match="subset"):
+        expand_population(q, wire)
+
+
+def test_separate_results_preserve_reporting_papers_without_adding_benchmark():
+    papers = {p: {"short_name": p} for p in ("Alpha", "Beta", "Arena")}
+    assert multi_paper_hints("Give separate results: Alpha's cost and Beta's improvement on Arena.",
+                             papers, ["Alpha"]) == ["Alpha", "Beta"]
+
+
+def test_parallel_translators_share_only_original_input_and_close_clients(api):
+    barrier = threading.Barrier(2, timeout=3)
+    payloads, closed = [], []
+    scope = dict(kind="numerical", paper_ids=["paper"], regions=["region:z"], labels=[], purpose="explanation")
+    result = Program(steps=[step(selections=[Selection(column="c0", rows=["r0"])])], unresolved=[]).model_dump()
+
+    class Provider:
+        def __init__(self, **kwargs):
+            self.identity = id(self)
+
+        def chat(self, messages, **kwargs):
+            payload = json.loads(messages[1]["content"])
+            if "catalog" not in payload:
+                reply = scope
+            else:
+                payloads.append(deepcopy(payload))
+                barrier.wait()
+                reply = result
+            return {"response": {"choices": [{"message": {"content": json.dumps(reply)}}]}}
+
+        def close(self):
+            closed.append(self.identity)
+
+    _, program, info = compile_question("Latency of machine 0?", api.native,
+        provider_factory=Provider, parallel_compilation=True)
+    assert program is not None and info["audits"][-1]["approved"]
+    assert len(payloads) == 2 and payloads[0] == payloads[1]
+    assert all("previous" not in p for p in payloads)
+    assert len(set(closed)) == 3

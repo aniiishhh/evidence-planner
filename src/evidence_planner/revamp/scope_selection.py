@@ -40,7 +40,7 @@ def multi_paper_hints(question, papers, hinted):
     text = " " + normalized(question) + " "
     named = [pid for pid, paper in papers.items()
              if " " + normalized(paper["short_name"]) + " " in text]
-    if len(named) < 2 or not re.search(r"\b(compare|across|between|both)\b", question, re.I):
+    if len(named) < 2 or not re.search(r"\b(compare|across|between|both|separate|respectively)\b", question, re.I):
         return hinted
     # Preserve an explicit single reporting-paper introduction in child queries.
     prefix = question.split(",", 1)[0]
@@ -48,7 +48,10 @@ def multi_paper_hints(question, papers, hinted):
                     in " " + normalized(prefix) + " "]
     if re.match(r"^\s*(?:in|within)\b", question, re.I) and len(prefix_names) == 1:
         return hinted
-    return named
+    # A named benchmark after "on" is not an additional reporting source.
+    sources = [pid for pid in named if pid in hinted or not re.search(
+        r"\bon\s+" + re.escape(normalized(papers[pid]["short_name"])) + r"\b", text)]
+    return sources if len(sources) >= 2 else hinted
 
 
 def schema(base, regions, attribute_ids):
