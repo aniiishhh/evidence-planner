@@ -117,6 +117,27 @@ def test_generated_family_schema_cannot_include_a_row_subset(api):
                    for s in branch["properties"]["selections"]["items"]["anyOf"])
 
 
+def test_hybrid_discovery_does_not_require_an_exhaustive_numeric_catalog(api):
+    import json
+
+    class Provider:
+        def __init__(self, **kwargs):
+            pass
+
+        def chat(self, *args, **kwargs):
+            scope = dict(kind="hybrid", answer_contract="explanation", paper_ids=[], regions=[],
+                         labels=["passage", "table_row"], purpose="explanation", search_more=True)
+            return {"response": {"choices": [{"message": {"content": json.dumps(scope)}}]}}
+
+        def close(self):
+            pass
+
+    scope, program, info = compile_question("Find passages and linked measured results.", api.native,
+                                           provider_factory=Provider)
+    assert scope.kind == "hybrid" and scope.paper_ids == []
+    assert program is None and info["method"] == "source_grounded_scope"
+
+
 def test_separate_results_preserve_reporting_papers_without_adding_benchmark():
     papers = {p: {"short_name": p} for p in ("Alpha", "Beta", "Arena")}
     assert multi_paper_hints("Give separate results: Alpha's cost and Beta's improvement on Arena.",

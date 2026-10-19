@@ -499,7 +499,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             if not scope.search_more and (not exhaustive or population_complete):
                 break
             if info["candidate_catalog_complete"] or round_number == 1:
-                if scope.kind == "semantic":
+                if scope.kind in {"semantic", "hybrid"}:
                     # Non-exhaustive evidence discovery can still use the real
                     # FAISS corpus after metadata expansion hits its budget.
                     # This never licenses a numerical all-record aggregate.
