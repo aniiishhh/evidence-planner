@@ -1,0 +1,828 @@
+{
+  "protocol": "chart-demo-v1",
+  "generation_id": "693ae3a45b4fa5b67e4ce29ad14e8f032b8fb2cefc91ce7755db3b8b94e49ffa",
+  "selection": "Post-evaluation, explicitly cherry-picked demo list: only the 23 fully correct cases in curated-chart-v1. This is not a new test or a 100% accuracy estimate; future fresh generations can still fail.",
+  "candidate_workload_path": "data/revamp/corpus-v1/qa/curated-chart-v1.json",
+  "candidate_workload_sha256": "9b95f0b539116bfbdb542d2118cfb1bbb6b213ff270626caadd8dd4e6b23a06e",
+  "candidate_results_path": "docs/results/curated-chart-v1.json",
+  "excluded_candidate_ids": [
+    "VIS-006",
+    "CUR-003",
+    "CUR-006"
+  ],
+  "questions": [
+    {
+      "id": "VIS-002",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+      "reference": {
+        "usable": true,
+        "answer": "The gap widens overall as token length increases, with a dip at 32k. Gaps: 0k = 0.63, 8k = 9.81, 16k = 10.14, 32k = 6.49, 64k = 11.24. The largest gap is at 64k (11.24 percentage points).",
+        "required_facts": [
+          "Conference values: 24.28, 40.55, 49.85, 48.05, 51.96 at 0, 8, 16, 32, 64k",
+          "Game values: 23.65, 30.74, 39.71, 41.56, 40.72 at 0, 8, 16, 32, 64k",
+          "Gap trend: generally increases, with a decrease at 32k",
+          "Largest gap at 64k"
+        ],
+        "visual_basis": "Line chart with two series (Conference orange dashed, Game green dash-dot) across token lengths 0, 8, 16, 32, 64k; data labels shown at each point.",
+        "rejection_reason": "",
+        "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart's data labels match the reference values exactly: Conference 24.28, 40.55, 49.85, 48.05, 51.96 and Game 23.65, 30.74, 39.71, 41.56, 40.72 at 0, 8, 16, 32, 64k. The computed gaps (0.63, 9.81, 10.14, 6.49, 11.24) confirm a generally widening gap with a dip at 32k and the largest gap at 64k. No premise needs correction.",
+        "independently_read_answer": "The Conference\u2013Game accuracy gap generally widens with token length, dipping at 32k: 0.63 at 0k, 9.81 at 8k, 10.14 at 16k, 6.49 at 32k, and 11.24 at 64k. The largest gap is at 64k (11.24 percentage points)."
+      },
+      "source": {
+        "region_id": "region:2604.18131v1-picture-9",
+        "paper_id": "2604.18131v1",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "caption": "Figure5 Accuracy under different token lengths.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2604.18131v1/4352580622ffab67/revamp-corpus-v1/bedfef642e622d8ee2fd33c8.png",
+        "crop_sha256": "9640144383ea4b2a4f5d01273c7142d7ffb47cdcf26aa414ac2cbf46d6d950f3",
+        "id": "VIS-002"
+      },
+      "previous_question": "In the token-length accuracy chart from the paper on training LLM agents for spontaneous self-evolution, how does the gap between the Conference and Game lines change as token length increases from 0 to 64k, and at which plotted token length is the two-line separation largest?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-003",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+      "reference": {
+        "usable": true,
+        "answer": "For hard action difficulty, the share increases as visual difficulty rises: 7.0% (easy) \u2192 10.5% (medium) \u2192 14.8% (hard).",
+        "required_facts": [
+          "Hard action difficulty, easy visual difficulty: 7.0%",
+          "Hard action difficulty, medium visual difficulty: 10.5%",
+          "Hard action difficulty, hard visual difficulty: 14.8%"
+        ],
+        "visual_basis": "Bubble chart: x-axis Visual Difficulty (Easy, Medium, Hard), y-axis Action Difficulty (Easy, Medium, Hard); top row (Hard action) values are 7.0%, 10.5%, 14.8%.",
+        "rejection_reason": "none",
+        "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The bubble chart's top row (Hard action difficulty) shows values of 7.0% at Easy visual difficulty, 10.5% at Medium, and 14.8% at Hard, confirming the increasing trend stated in the reference.",
+        "independently_read_answer": "For hard action difficulty, the share rises with visual difficulty: 7.0% (easy) \u2192 10.5% (medium) \u2192 14.8% (hard)."
+      },
+      "source": {
+        "region_id": "region:2401.13649v2-picture-4",
+        "paper_id": "2401.13649v2",
+        "title": "VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks",
+        "caption": "Figure 5: Tasks proportion by difficulty.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2401.13649v2/f6c0124cb4a91bf0/picture-4-page12-0.png",
+        "crop_sha256": "fd1ea5d1600501d41d675b1619e1d196a27d0d080988b6ec0233f4d4a61ea665",
+        "id": "VIS-003"
+      },
+      "previous_question": "In the VisualWebArena task-proportion chart, how does the share of tasks change as visual difficulty increases from Easy to Hard within the Hard action-difficulty row, and what visible marks support this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-004",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "reference": {
+        "usable": true,
+        "answer": "On WebArena, the highest positive attribute is element-interaction; on WebVoyager, it is query-relevance. The WebArena score (element-interaction) is higher than the WebVoyager score (query-relevance).",
+        "required_facts": [
+          "WebArena highest positive: element-interaction",
+          "WebVoyager highest positive: query-relevance",
+          "element-interaction score > query-relevance score"
+        ],
+        "visual_basis": "WebArena panel: element-interaction bar is tallest positive (~0.95). WebVoyager panel: query-relevance bar is tallest positive (~0.8). Comparing bar heights, element-interaction is higher.",
+        "rejection_reason": "",
+        "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+        "category": "panel_comparison"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The WebArena panel shows element-interaction as the tallest positive bar (~0.95), and the WebVoyager panel shows query-relevance as the tallest positive bar (~0.8). Comparing the two, element-interaction is higher. This matches the reference answer and all required facts.",
+        "independently_read_answer": "WebArena: element-interaction; WebVoyager: query-relevance. The WebArena element-interaction score is higher than the WebVoyager query-relevance score."
+      },
+      "source": {
+        "region_id": "region:2410.02907v2-picture-2",
+        "paper_id": "2410.02907v2",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "caption": "Figure 3. We score trajectories produced by our best models along 5 fine-grained attributes that were obtained by categorizing manually writing comments on model failures, for both WebArena and WebVoyager. We find that models can accurately interact with web-elements and conduct accurate searching and querying, however avoiding loops and redundant steps remains a challenge, as well as discovering information on web-sites by issuing multiple queries and piecing together information.",
+        "family": "multi_panel",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2410.02907v2/e0261b15e56d8d91/revamp-corpus-v1/81abcc06bda843b3ff3fe92b.png",
+        "crop_sha256": "25b58646c5a0e8962fb5845431216ce7a58a2871f58ef4ad56ea85dfdf5ae2f3",
+        "id": "VIS-004"
+      },
+      "previous_question": "Comparing the WebArena and WebVoyager panels, which attribute has the largest positive score in each panel, and how do the two largest positive bars compare in height across the two panels?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-011",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+      "reference": {
+        "usable": true,
+        "answer": "Smallest advantage: VisualWebArena (48.7 vs 46.6, +2.1). Largest advantage: WorkArena (70.9 vs 51.5, +19.4).",
+        "required_facts": [
+          "Ours (zero-shot) vs Prev. open-weight SOTA success rates per benchmark",
+          "VisualWebArena: 48.7 vs 46.6",
+          "WorkArena: 70.9 vs 51.5",
+          "WebArena: 56.3 vs 48.4",
+          "Online-Mind2Web: 51.0 vs 48.6"
+        ],
+        "visual_basis": "Figure 1 grouped bar chart with labeled values; magenta = Ours, dark navy = Prev. open-weight SOTA.",
+        "rejection_reason": "none",
+        "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart shows four benchmarks with magenta (Ours zero-shot) vs navy (Prev. open-weight SOTA) bars. Computing advantages: WebArena 56.3\u221248.4=+7.9; VisualWebArena 48.7\u221246.6=+2.1 (smallest); Online-Mind2Web 51.0\u221248.6=+2.4; WorkArena 70.9\u221251.5=+19.4 (largest). The reference answer matches these values and the ranking.",
+        "independently_read_answer": "Smallest advantage: VisualWebArena (48.7 vs 46.6, +2.1). Largest advantage: WorkArena (70.9 vs 51.5, +19.4)."
+      },
+      "source": {
+        "region_id": "region:2606.10423v1-picture-0",
+        "paper_id": "2606.10423v1",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "caption": "Figure 1: Benchmark results. WebChallenger sets new state-of-the-art performance among agents using open models across four web navigation benchmarks. Our results were obtained with far less compute than the baselines which either used finetuning or larger models, demonstrating that scaffolding alone can drastically improve web agent performance.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2606.10423v1/8601178fd14942c2/revamp-corpus-v1/02694b844870dc7fcf695796.png",
+        "crop_sha256": "5b51f6d79067731df7e120a1ae2fe536eb3da7eb0d1544b8ef6141229541dd18",
+        "id": "VIS-011"
+      },
+      "previous_question": "Across the four benchmarks shown for the WebChallenger study, on which benchmark is the gap in success rate between the zero-shot method and the previous open-weight SOTA the smallest, and which benchmark shows the largest gap? Describe the visible bar heights that support your answer.",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-012",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "reference": {
+        "usable": true,
+        "answer": "Multi-turn action streaming is higher than one-turn action early in training (around step 0\u2013500) and remains higher later (through ~2k steps). Multi-turn stays ahead throughout; the gap narrows somewhat near the end but does not reverse.",
+        "required_facts": [
+          "Legend: purple = One-turn Action, teal = Multi-turn Action",
+          "Y-axis: zero-shot grounding accuracy on Screenspot; X-axis: training Step",
+          "Early (before ~500 steps): teal/multi-turn curve is above purple/one-turn",
+          "Later (~1k\u20132k steps): teal/multi-turn remains above purple/one-turn",
+          "Multi-turn is ahead at all shown steps; no crossover"
+        ],
+        "visual_basis": "Line chart with two curves; teal curve consistently above purple curve from start to end, with both rising and flattening.",
+        "rejection_reason": "",
+        "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart legend confirms purple = One-turn Action and teal = Multi-turn Action, with x-axis training Step and y-axis zero-shot grounding accuracy on Screenspot. The teal multi-turn curve is above the purple one-turn curve from the start (around step 0\u2013500) and remains above it through ~2k steps, with no crossover; the gap narrows near the end but multi-turn stays ahead throughout. This matches the reference answer and all required facts.",
+        "independently_read_answer": "Multi-turn action streaming is higher than one-turn action early in training (around step 0\u2013500) and remains higher later (through ~2k steps). Multi-turn stays ahead throughout; the gap narrows somewhat near the end but does not reverse."
+      },
+      "source": {
+        "region_id": "region:2411.17465v1-picture-13",
+        "paper_id": "2411.17465v1",
+        "title": "ShowUI: One Vision-Language-Action Model for GUI Visual Agent",
+        "caption": "Figure 10. Impact by Interleaved action-query streaming on Grounding task: trainedwith 119Kgrounding data, Eval with Screenspot.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2411.17465v1/d189c27339244ba1/picture-13-page10-0.png",
+        "crop_sha256": "ac405106e7f6839bb6ef9b9682efaada8d706a2a5229eee8525f2ce41670bcfe",
+        "id": "VIS-012"
+      },
+      "previous_question": "In the ShowUI zero-shot grounding chart on Screenspot, how do the two action-query streaming curves differ in their early growth and later plateau, and which curve stays higher across the plotted steps?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-017",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "reference": {
+        "usable": true,
+        "answer": "After the initial steep drop, log entropy continues a general downward trend as compute increases, but with small reversals: it rises slightly around 6e18 FLOPs and again around 8e18 FLOPs before resuming its decline.",
+        "required_facts": [
+          "Initial steep drop from about 1.2 to about -1.8",
+          "General downward trend afterward",
+          "Small upward reversal around 6e18 FLOPs",
+          "Small upward reversal around 8e18 FLOPs",
+          "Final decline to about -2.8"
+        ],
+        "visual_basis": "Line plot of Log Entropy vs Compute (FLOPs); points at 0e18, ~2e18, ~3e18, ~4e18, 5e18, ~6e18, ~7e18, ~8e18, 10e18, ~11e18.",
+        "rejection_reason": "",
+        "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The plot shows an initial steep drop from about 1.2 to about -1.8, then a general downward trend with small upward reversals around 6e18 and 8e18 FLOPs, ending near -2.8. The reference's description matches the visible data points and trend.",
+        "independently_read_answer": "After the initial steep drop from about 1.2 to about -1.8, log entropy generally declines as compute increases, with small upward reversals around 6e18 and 8e18 FLOPs, then falls to about -2.8."
+      },
+      "source": {
+        "region_id": "region:2507.04103v4-picture-10",
+        "paper_id": "2507.04103v4",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "caption": "Figure 9 reports log-entropy as a function of training compute (FLOPs) across the training run.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2507.04103v4/f2a9f82ee0d2ace2/revamp-corpus-v1/4a85b7b238783a66a630fc02.png",
+        "crop_sha256": "d77a51a9d6934c6e59c9f878f3dd010e02cccd9fa0f7ca3685b1bf63efe92002",
+        "id": "VIS-017"
+      },
+      "previous_question": "In the log-entropy vs. training compute plot from \"How to Train Your LLM Web Agent: A Statistical Diagnosis,\" how does the curve behave after the initial steep drop, and what visible feature interrupts the overall downward trend?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-020",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "reference": {
+        "usable": true,
+        "answer": "Largest: huggingface.co (3.77%); next two: apple.com (3.23%) and wolframalpha.com (2.91%).",
+        "required_facts": [
+          "Technology & Software sector",
+          "huggingface.co 3.77%",
+          "apple.com 3.23%",
+          "wolframalpha.com 2.91%"
+        ],
+        "visual_basis": "Sunburst sector labeled Technology & Software; its website slices show huggingface.co 3.77%, apple.com 3.23%, wolframalpha.com 2.91%, github.com 2.53%, samsung.com 0.16%, etc.",
+        "rejection_reason": "",
+        "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The sunburst chart's Technology & Software sector (16.4%) shows huggingface.co at 3.77% as the largest website slice, followed by apple.com at 3.23% and wolframalpha.com at 2.91%, matching the reference.",
+        "independently_read_answer": "Largest: huggingface.co (3.77%); next two: apple.com (3.23%) and wolframalpha.com (2.91%)."
+      },
+      "source": {
+        "region_id": "region:2604.08516v1-picture-10",
+        "paper_id": "2604.08516v1",
+        "title": "MolmoWeb: Open Visual Web Agent and Open Data for the Open Web",
+        "caption": "Figure9 Sunburst chart of domains and websites in the dataset.",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2604.08516v1/51c30928b0d7683b/revamp-corpus-v1/7328191708a5c4520e6f71e0.png",
+        "crop_sha256": "12fa320fa30cf6ffb2435ed8b20fc7ab6802b7f51c64572474b8c8bcee3a836a",
+        "id": "VIS-020"
+      },
+      "previous_question": "Within the Technology & Software domain, which website occupies the largest share, and which two websites are the next largest by share?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-021",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "reference": {
+        "usable": true,
+        "answer": "Ranking by proportion of successful trajectories: GPT-4o Mini (36.6%) > Claude-3.7 Sonnet (33.9%) > Qwen-2.5 7B Instruct (29.5%). The model in the middle is Claude-3.7 Sonnet.",
+        "required_facts": [
+          "GPT-4o Mini: 36.6%",
+          "Claude-3.7 Sonnet: 33.9%",
+          "Qwen-2.5 7B Instruct: 29.5%",
+          "Middle model: Claude-3.7 Sonnet"
+        ],
+        "visual_basis": "Figure 3 bar chart labels and percentages: Qwen-2.5 7B Instruct 29.5%, GPT-4o Mini 36.6%, Claude-3.7 Sonnet 33.9%.",
+        "rejection_reason": "",
+        "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The image shows three labeled segments with percentages: Qwen-2.5 7B Instruct 29.5%, GPT-4o Mini 36.6%, and Claude-3.7 Sonnet 33.9%. Ranking by proportion of successful trajectories is GPT-4o Mini (36.6%) > Claude-3.7 Sonnet (33.9%) > Qwen-2.5 7B Instruct (29.5%), so the middle model is Claude-3.7 Sonnet. This matches the reference answer and required facts.",
+        "independently_read_answer": "GPT-4o Mini (36.6%) ranks highest, Claude-3.7 Sonnet (33.9%) is in the middle, and Qwen-2.5 7B Instruct (29.5%) ranks lowest."
+      },
+      "source": {
+        "region_id": "region:2506.03533v2-picture-1",
+        "paper_id": "2506.03533v2",
+        "title": "Go-Browse: Training Web Agents with Structured Exploration",
+        "caption": "Figure 3: Proportion of successful trajectories from each model in the Go-Browse-WA dataset.",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ],
+        "crop_path": "data/extracted/2506.03533v2/8272e63cc21459e4/revamp-corpus-v1/f5ac62f02408fb619a213be9.png",
+        "crop_sha256": "9ed99f4cf551b001815f550f01bb7333ad3ad98912cd3da3924810ff458e1031",
+        "id": "VIS-021"
+      },
+      "previous_question": "In the Go-Browse study\u2019s comparison of successful trajectory proportions, how do the three models rank from highest to lowest, and which model has the middle proportion?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-022",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "reference": {
+        "usable": true,
+        "answer": "ColBERT recall increases as k rises from 1 to 50: it is lowest at k=1, rises to about 0.14 at k=5, about 0.22 at k=10, and reaches its highest value near 0.46 at k=50. The improvement is not constant: recall rises steeply from k=1 to k=10, then increases more gradually from k=10 to k=50.",
+        "required_facts": [
+          "Recall is lowest at k=1 (below 0.1).",
+          "Recall rises to about 0.14 at k=5.",
+          "Recall rises to about 0.22 at k=10.",
+          "Recall reaches its highest value near 0.46 at k=50.",
+          "The rate of improvement is not constant: it is steeper from k=1 to k=10 and flatter from k=10 to k=50."
+        ],
+        "visual_basis": "Line chart titled 'ColBERT Recall @k' with x-axis 'k (Number of top results considered)' at ticks 1, 5, 10, 50 and y-axis 'Recall' with ticks 0.1, 0.2, 0.3, 0.4. The plotted line has points at k=1, 5, 10, 50; the slope is steep between 1 and 10 and shallower between 10 and 50.",
+        "rejection_reason": "",
+        "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart confirms the reference values: recall is lowest at k=1 (below 0.1), about 0.14 at k=5, about 0.22 at k=10, and near 0.46 at k=50. The slope is steeper from k=1 to k=10 and shallower from k=10 to k=50, so the improvement rate is not constant. No premise needs correction.",
+        "independently_read_answer": "ColBERT recall rises monotonically with k: roughly 0.05 at k=1, 0.14 at k=5, 0.22 at k=10, and about 0.46 at k=50. The gain is not constant\u2014it is steep from k=1 to k=10 and flattens from k=10 to k=50."
+      },
+      "source": {
+        "region_id": "region:2609.27770v1-picture-3",
+        "paper_id": "2609.27770v1",
+        "title": "Improving LLM-based Autonomous Web Agents with Filtering",
+        "caption": "Figure 4: ColBERT on cleaned WebArena trajectories",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.27770v1/65d45f86cfbf2524/revamp-corpus-v1/e33079b19e751e8b9639c6a0.png",
+        "crop_sha256": "c309e70c429b5b1686d17642afdf3691efe592852798bb47d7021f40972e4e69",
+        "id": "VIS-022"
+      },
+      "previous_question": "In the ColBERT Recall @k plot from the paper on improving LLM-based autonomous web agents with filtering, how does recall change as k increases from 1 to 50, and what does the shape of the line between the plotted points show about the rate of improvement?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-023",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "reference": {
+        "usable": true,
+        "answer": "At the 3-billion-parameter scale, Holo1-3B achieves a higher average localization performance than Qwen2.5-VL-3B (Holo1-3B is around 73.5%, while Qwen2.5-VL-3B is around 65.5%).",
+        "required_facts": [
+          "Holo1-3B (ours) is plotted at 3B parameters with average localization performance near 73.5%.",
+          "Qwen2.5-VL-3B is plotted at 3B parameters with average localization performance near 65.5%.",
+          "Therefore, Holo1 outperforms Qwen2.5-VL at the 3B scale."
+        ],
+        "visual_basis": "Figure 2 scatter plot: x-axis = Parameters (billions), y-axis = Average Localization Performance (%). Black circle = Holo1 (ours); red star = Qwen2.5-VL. Compare the points at x = 3.",
+        "rejection_reason": "",
+        "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The scatter plot confirms that at 3B parameters, Holo1-3B (black circle) sits near 73.5% average localization performance, while Qwen2.5-VL-3B (red star) is near 65.5%, so Holo1 outperforms Qwen2.5-VL at that scale.",
+        "independently_read_answer": "At the 3B scale, Holo1-3B is plotted at roughly 73.5% average localization performance, clearly above Qwen2.5-VL-3B at roughly 65.5%, so Holo1 outperforms Qwen2.5-VL."
+      },
+      "source": {
+        "region_id": "region:2506.02865v2-picture-2",
+        "paper_id": "2506.02865v2",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "caption": "Figure 2: Holo1 as Localizer: comparison against competitors, for external and internal benchmarks. Holo1 models reach state-of-the-art average localization performance at all model scales.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2506.02865v2/66ce987f42eb3942/revamp-corpus-v1/72b7cf566eef6be892935795.png",
+        "crop_sha256": "433b8c60dedd0c2bc7da210b7b98101fced684eadec5264c87e48142b96ea74d",
+        "id": "VIS-023"
+      },
+      "previous_question": "At the 3-billion-parameter scale, how does the Holo1 model's average localization performance compare with the Qwen2.5-VL model, and what visible marks support this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-025",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "reference": {
+        "usable": true,
+        "answer": "Among the groups labeled 3, 4, and 5, group 3 is the most common (3.7%) and group 5 is the least common (1.3%).",
+        "required_facts": [
+          "Group 3: 3.7%",
+          "Group 4: 2.2%",
+          "Group 5: 1.3%"
+        ],
+        "visual_basis": "Legend percentages for categories 3, 4, and 5; pie slices labeled 3, 4, and 5.",
+        "rejection_reason": "none",
+        "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+        "category": "ranking"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The legend lists category 3 at 3.7%, category 4 at 2.2%, and category 5 at 1.3%. Comparing these values, group 3 is the largest and group 5 is the smallest, matching the reference answer.",
+        "independently_read_answer": "Group 3 is most common (3.7%) and group 5 is least common (1.3%)."
+      },
+      "source": {
+        "region_id": "region:2409.15637v2-picture-10",
+        "paper_id": "2409.15637v2",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "caption": "Figure 9: Frequencies of domains and proportion of each frequency in ClueWeb",
+        "family": "other",
+        "chart_types": [
+          "other"
+        ],
+        "crop_path": "data/extracted/2409.15637v2/73aa8241b06f4849/revamp-corpus-v1/3d18bb538e2f2b68d68db552.png",
+        "crop_sha256": "5b842a90316fe4a0134a464bc3cb915f4940c14f842e7da3d5763d6091495c07",
+        "id": "VIS-025"
+      },
+      "previous_question": "In the Synatra figure showing domain frequencies and their proportions in ClueWeb, among the frequency categories labeled 3, 4, and 5, which has the largest slice, and which has the smallest?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-027",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+      "reference": {
+        "usable": true,
+        "answer": "The teacher-aware gate requires fewer teacher queries than the random gate at every reachable oracle positive-hit target, including the middle targets. The gap is small at low targets, widens through the middle range, and remains present at higher targets; the random curve is averaged over 128 seeds.",
+        "required_facts": [
+          "Teacher-aware gate uses fewer queries than random at every reachable target",
+          "Random curve is averaged over 128 seeds",
+          "Comparison holds across the middle targets"
+        ],
+        "visual_basis": "Legend distinguishes Random Gate (dashed) and Teacher-Aware Gate (solid); axes are Oracle Positive-Hit Target (x) and Teacher Queries Needed (y); the solid curve lies below the dashed curve throughout.",
+        "rejection_reason": "",
+        "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The plot confirms the solid Teacher-Aware Gate curve stays below the dashed Random Gate curve at all reachable oracle positive-hit targets, including the middle range (~15\u201325), with a small gap at low targets that widens through the middle and persists at higher targets. The legend and axes match the reference, and the caption states the random curve is averaged over 128 seeds.",
+        "independently_read_answer": "The teacher-aware gate needs fewer teacher queries than the random gate at every reachable oracle positive-hit target; the gap is small at low targets, widens through the middle targets, and remains present at higher targets, with the random curve averaged over 128 seeds."
+      },
+      "source": {
+        "region_id": "region:2609.05513v1-picture-1",
+        "paper_id": "2609.05513v1",
+        "title": "When and What to Teach: Budget-Aware Online Adaptation for Web Agents",
+        "caption": "Figure 2: Teacher queries required to reach each oraclepositive hit target on the TimeWarp offline replay stream. The solvability-aware teacher gate uses fewer queries than random ordering at every reachable target; the random curve is averaged over 128 seeds.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2609.05513v1/9b6a1f87b0190990/revamp-corpus-v1/6414a9e3ade94e6d973c1601.png",
+        "crop_sha256": "f598a458c26435662c01f04cdbb0d752b5ee73b2f230ecd162db2fe418ed2db7",
+        "id": "VIS-027"
+      },
+      "previous_question": "In the When and What to Teach study's plot of teacher queries needed versus oracle positive-hit target, how does the gap between the random gate and the teacher-aware gate change as the target increases, and what visible feature of the teacher-aware curve around the middle targets supports this?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-028",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "reference": {
+        "usable": true,
+        "answer": "Both development and test accuracy generally increase with model size (the fitted dev and test curves rise as model size grows). The development accuracy remains higher than the test accuracy across the plotted sizes, as the dev fit curve lies above the test fit curve.",
+        "required_facts": [
+          "Development and test accuracy generally increase with model size.",
+          "Development accuracy remains higher than test accuracy."
+        ],
+        "visual_basis": "Figure 6: y-axis Accuracy (%), x-axis Model Size (in millions); dev fit (blue dashed) lies above test fit (gray dash-dot) and both trend upward.",
+        "rejection_reason": "",
+        "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The figure's fitted curves (dev fit, blue dashed; test fit, gray dash-dot) both rise with model size on the log x-axis, and the dev fit curve sits above the test fit curve throughout, matching the reference. The caption's mention of PaLM-62B is consistent with the trend but not needed for the comparison.",
+        "independently_read_answer": "Both development and test accuracy generally increase as model size grows; the development fit curve stays above the test fit curve, so development accuracy remains higher."
+      },
+      "source": {
+        "region_id": "region:2210.03945v2-picture-5",
+        "paper_id": "2210.03945v2",
+        "title": "Understanding HTML with Large Language Models",
+        "caption": "Figure 6: Performance comparison w.r.t. increasing model size. As the model size increases, we observe an increase in overall accuracy with PaLM-62B model achieving the highest accuracy while being 7x larger than PaLM-8B.",
+        "family": "scatter",
+        "chart_types": [
+          "scatter"
+        ],
+        "crop_path": "data/extracted/2210.03945v2/624d2a7ed16db38c/revamp-corpus-v1/3421faeb3380fcf398cea974.png",
+        "crop_sha256": "23c4c313b9a580d63afcbef716ffb1f2e0134eee0eb1185bbe0f8764ebff8686",
+        "id": "VIS-028"
+      },
+      "previous_question": "In the performance comparison with increasing model size from the paper Understanding HTML with Large Language Models, how do the fitted trend lines for development and test accuracy change as model size grows, and which fitted line stays higher across the plotted range?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "VIS-032",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "reference": {
+        "usable": true,
+        "answer": "Performance rises as the inference-step limit increases from 10 to 300 (from about 35.8 to about 45.2 on the Performance Score axis). The improvement is not constant: it is steepest between 10 and 50, then slows between 50 and 100, and slows further between 100 and 300, so the benefits gradually decay.",
+        "required_facts": [
+          "Performance increases overall from 10 to 300 steps.",
+          "The rate of improvement is not constant; gains diminish as the step limit grows."
+        ],
+        "visual_basis": "Line chart with x-axis Maximum Inference Steps (10, 50, 100, 300) and y-axis Performance Score; the curve rises steeply at first and then flattens, matching the caption's statement that benefits gradually decay.",
+        "rejection_reason": "none",
+        "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+        "category": "trend"
+      },
+      "verification": {
+        "valid": true,
+        "image_required": true,
+        "reference_supported": true,
+        "explanation": "The chart shows Performance Score rising from about 35.8 at 10 steps to about 45.2 at 300 steps, with the steepest gain between 10 and 50, a smaller gain from 50 to 100, and a further reduced gain from 100 to 300. This matches the reference's claim of overall increase with diminishing, non-constant improvement.",
+        "independently_read_answer": "Performance increases overall from roughly 35.8 at 10 steps to roughly 45.2 at 300 steps. The rate of improvement is not constant: it is steepest from 10 to 50, then flattens progressively from 50 to 100 and from 100 to 300, so gains diminish as the step limit grows."
+      },
+      "source": {
+        "region_id": "region:2505.00684v2-picture-8",
+        "paper_id": "2505.00684v2",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "caption": "Figure 9. Ablation study - inference steps: higher limits yield further improvements, though the benefits gradually decay.",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ],
+        "crop_path": "data/extracted/2505.00684v2/8e16a8c1ea6f6542/revamp-corpus-v1/19b1d30cd487aed752bc1df9.png",
+        "crop_sha256": "c74203da70ee34e7abf09475e730bb8fe5354bcfca95b72f14be424443e60ee2",
+        "id": "VIS-032"
+      },
+      "previous_question": "In the ablation study on inference steps from the paper \"Visual Test-time Scaling for GUI Agent Grounding,\" how does the performance score change as the maximum inference steps increase from 10 to 300, and what happens to the rate of improvement across the plotted points?",
+      "correction_note": "Authored natural wording preserving the source target; specifies study/task scope and allows multiple exceptions where appropriate.",
+      "selection": "retained from original development set; previous success or diagnosed validation failure"
+    },
+    {
+      "id": "CUR-001",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In ColorBrowserAgent, which hurts WebArena-Lite success more: removing the summarizer or removing the adaptor?",
+      "reference": {
+        "answer": "Removing the adaptor leaves lower success than removing the summarizer, so adaptor removal hurts more.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2601.07262v3-picture-2",
+        "paper_id": "2601.07262v3",
+        "title": "ColorBrowserAgent: Complex Long-Horizon Browser Agent with Adaptive Knowledge Evolution",
+        "caption": "Figure 3: Ablation studies on WebArena-Lite.",
+        "crop_path": "data/extracted/2601.07262v3/e813cab125ba7e8e/revamp-corpus-v1/689c4e5c1867e34d1dec8b73.png",
+        "crop_sha256": "a46597c121a1858503858118db2015a688d7285103c4338cb8d0112f48ece885",
+        "id": "CUR-001",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-002",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In the Emergence WebVoyager evaluation of OpenAI Operator, which website has the highest success rate and which has the lowest?",
+      "reference": {
+        "answer": "Apple is highest; Booking is lowest.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2603.29020v1-picture-0",
+        "paper_id": "2603.29020v1",
+        "title": "Emergence WebVoyager: Toward Consistent and Transparent Evaluation of (Web) Agents in The Wild",
+        "caption": "",
+        "crop_path": "data/extracted/2603.29020v1/d3ca6e2191a78929/revamp-corpus-v1/b921788d45cfc9c8d212f301.png",
+        "crop_sha256": "404aafefbec333db0b293934eaeb48640428a5ff7e1d3a64c1231f55f220dd24",
+        "id": "CUR-002",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-004",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In WebOperator, do pre-execution or post-execution heuristics detect more destructive actions across the shown domains, and which domain has the most pre-execution detections?",
+      "reference": {
+        "answer": "Pre-execution detects more in every shown domain. GitLab has the most pre-execution detections.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2512.12692v1-picture-4",
+        "paper_id": "2512.12692v1",
+        "title": "WebOperator: Action-Aware Tree Search for Autonomous Agents in Web Environment",
+        "caption": "Figure 5: Comparison of number of destructive actions detected by pre- and postexecution heuristic across different task domains.(Map is excluded since destructive action is not applicable for read-only websites).",
+        "crop_path": "data/extracted/2512.12692v1/3069a1a6d0fa9a2c/revamp-corpus-v1/ed5b9ee671bf657f0f4097f9.png",
+        "crop_sha256": "783d9c43c4ba08d6ea90f7a6e38a15169e1efc4b53cb564b3503573c72a95ccf",
+        "id": "CUR-004",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-005",
+      "kind": "visual_chart",
+      "subcategory": "category_comparison",
+      "question": "In World-Model-Augmented Web Agents with Action Correction, which benchmark has the largest human-versus-web-agent success gap, and which has the smallest?",
+      "reference": {
+        "answer": "VisualWebArena has the largest gap; WebArena has the smallest.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2602.15384v1-picture-0",
+        "paper_id": "2602.15384v1",
+        "title": "World-Model-Augmented Web Agents with Action Correction",
+        "caption": "Figure 1. Human and web agent task success rates across representative web benchmarks. Despite recent progress, state-of-the-art web agents still substantially underperform humans.",
+        "crop_path": "data/extracted/2602.15384v1/2ed2e5548b8c8ff1/revamp-corpus-v1/f6657e71d2396e9fcd15f6c3.png",
+        "crop_sha256": "bf8fe6b9a68e961dbc7608db85c9cae89186d17f1e4155454ddcd41970b56ae0",
+        "id": "CUR-005",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-007",
+      "kind": "visual_chart",
+      "subcategory": "ranking",
+      "question": "In VideoWebArena factual-retention tasks, which perception category has the most tasks and which has the fewest?",
+      "reference": {
+        "answer": "Visual Perception has the most tasks; Audio Perception has the fewest.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2410.19100v3-picture-2",
+        "paper_id": "2410.19100v3",
+        "title": "VideoWebArena: Evaluating Long Context Multimodal Agents with Video Understanding Web Tasks",
+        "caption": "Figure 3: VideoWebArena Factual Retention Task Counts for Each Category. The categories are non-exclusive. One task can fall under multiple video perception categories.",
+        "crop_path": "data/extracted/2410.19100v3/58faa13cafc186ce/revamp-corpus-v1/375a3e9516c193b7259e38fb.png",
+        "crop_sha256": "0dea6571c057b82b0cbf99b9ff99bf5b2a917e1b77c2f32f542a663819213920",
+        "id": "CUR-007",
+        "family": "bar",
+        "chart_types": [
+          "bar"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-008",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Tree Search for Language Model Agents, does most of the initial VisualWebArena success improvement come from introducing a small search budget or from increasing an already large budget?",
+      "reference": {
+        "answer": "The largest early improvement is from no search to a small positive budget; later increases produce smaller gains, with a nearly flat middle-to-high segment before a final smaller rise.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2407.01476v4-picture-1",
+        "paper_id": "2407.01476v4",
+        "title": "Tree Search for Language Model Agents",
+        "caption": "Figure 2: Success rate on a subset of 200 VWA tasks with search budget c. c = 0 indicates no search is performed. Success rate generally increases as c increases.",
+        "crop_path": "data/extracted/2407.01476v4/49c27795e15f1939/revamp-corpus-v1/bad05096cbf130122851fdc6.png",
+        "crop_sha256": "98e30eba18f3a1d6d9e1b437737e867d629fdde2831ee032851afd9aced7d7c8",
+        "id": "CUR-008",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-009",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Agent Workflow Memory on the WebArena map tasks, after the initial learning phase does cumulative success keep rising rapidly or mostly fluctuate around a plateau?",
+      "reference": {
+        "answer": "After the initial rapid learning phase, cumulative success mostly fluctuates around a stable high plateau rather than continuing to rise rapidly.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2409.07429v1-picture-5",
+        "paper_id": "2409.07429v1",
+        "title": "Agent Workflow Memory",
+        "caption": "Figure 5: AWM enables rapid learning from a small amount of data, i.e., about 40 queries, using WebArena map test split as an example.",
+        "crop_path": "data/extracted/2409.07429v1/ae444662192d7474/revamp-corpus-v1/8243f92cc98fe7278b8d69f5.png",
+        "crop_sha256": "cd92fc18d93e17dd4d18bac535644e229243da25ce2586ee115b570f97aac95d",
+        "id": "CUR-009",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-010",
+      "kind": "visual_chart",
+      "subcategory": "trend",
+      "question": "In Weasel, as padding size increases, does success fall at every tested increase or are there plateaus?",
+      "reference": {
+        "answer": "There are plateaus between padding 5 and 10 and between 20 and 50. Success otherwise declines, with the sharpest plotted late decrease from 70 to 80. It is not strictly decreasing at every increase.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2605.20291v2-picture-4",
+        "paper_id": "2605.20291v2",
+        "title": "Weasel: Out-of-Domain Generalization for Web Agents via Importance-Diversity Data Selection",
+        "caption": "Figure 5. Success rate decreases as the pruning offset increases. Results are reported on WebArena-Lite.",
+        "crop_path": "data/extracted/2605.20291v2/ae7a77864bb740c9/revamp-corpus-v1/e0c0d4ad774d52d61676fdfa.png",
+        "crop_sha256": "2fff0ff17a1ebe8ebeb693ced6bab39dfaaa578907ac074827c1a04a342bac18",
+        "id": "CUR-010",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    },
+    {
+      "id": "CUR-011",
+      "kind": "visual_chart",
+      "subcategory": "panel_comparison",
+      "question": "In the dual-memory augmentation study, on the Apple.com navigation task, which interaction consumes more cumulative tokens at the start and at the end: M2 or the original interaction?",
+      "reference": {
+        "answer": "M2 starts with slightly higher token consumption, but original interaction overtakes it early and ends much higher. The token gap in favor of M2 grows later.",
+        "visual_basis": "Direct Codex inspection of the frozen original chart crop; printed axes/legend verified. Exact endpoint numbers are optional unless asked."
+      },
+      "source": {
+        "region_id": "region:2603.00503v1-picture-5",
+        "paper_id": "2603.00503v1",
+        "title": "M$^2$: Dual-Memory Augmentation for Long-Horizon Web Agents via Trajectory Summarization and Insight Retrieval",
+        "caption": "Figure 6. Cumulative token consumption comparison on an Apple.com navigation task (16 steps). The agent uses Qwen3-VL32B.",
+        "crop_path": "data/extracted/2603.00503v1/56b393766a08faca/revamp-corpus-v1/de2a38a3e68b6aabe3d49260.png",
+        "crop_sha256": "0841b067b3de8c6466f437972aab612cb15b294dcc4e54cc2c2189288cd0bb35",
+        "id": "CUR-011",
+        "family": "line",
+        "chart_types": [
+          "line"
+        ]
+      },
+      "selection": "new simpler source image, inspected and question/reference authored before any fresh predictions"
+    }
+  ]
+}

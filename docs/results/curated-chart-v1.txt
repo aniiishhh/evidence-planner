@@ -1,0 +1,140 @@
+Curated chart follow-up: all 26 candidates retained in evaluation
+User-authorized selection using previous results. This is a curated easier development/demo workload, not an unbiased benchmark or evidence of general 100-paper chart accuracy. All 26 final candidates remain scored; none removed after final inference. Historical questions/references/results unchanged. Codex review is not independent human gold.
+Complete 23/26 (88.5%); partial 1; wrong 2; unanswered 0.
+Expected source image provided: 26/26. Median query time: 6.65s.
+Retained same-question slice: {'count': 15, 'previous_complete': 11, 'current_complete': 14, 'current_partial': 1}. New-chart slice: {'count': 11, 'complete': 9}.
+Separate demo file selects the 23 complete cases after review; no 100% accuracy claim. The partial/wrong candidates remain here.
+Three unmodified historical figure-reference failures now pass code validation; explicit settings are preserved in metadata rescue. Original trial-budget case already had the correct chart; the problem was downstream evidence use.
+63 focused tests and lint passed. Existing estimator remains loaded; no new physical timing audit.
+One preliminary batch (9 completed cases) was stopped for the explicit-setting defect and preserved; all final questions then ran freshly. No further tuning/retries followed.
+
+VIS-002: complete | In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?
+Answer: In the chart, Conference stays above Game at every tested token length, with the two nearly tied at 0 and Conference pulling clearly ahead from 8 onward. The gap is smallest at 0, widens sharply at 8, remains large at 16 and 32, and is largest at the final tested length of 64.
+Review: Correct broad widening pattern and maximum at the final length. It does not explicitly describe the intermediate dip, but also does not claim monotonic widening; the qualitative question does not require all pointwise gaps.
+Expected chart provided: True
+
+VIS-003: complete | In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?
+Answer: In the Hard action-difficulty row, the share of tasks increases as visual difficulty rises from Easy to Medium to Hard, with the Hard visual-difficulty bubble being the largest in that row. The Hard action-difficulty row is the only row where the share grows monotonically with visual difficulty; the Easy and Medium action rows do not show a monotonic increase.
+Review: Correct increasing hard-action row; additional statement contrasting the other rows matches their non-increasing sequences.
+Expected chart provided: True
+
+VIS-004: complete | In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?
+Answer: On WebArena, the highest positive score is for element-interaction. On WebVoyager, the highest positive score is for query-relevance. Comparing the two, element-interaction on WebArena is higher than query-relevance on WebVoyager.
+Review: Correct leaders and comparison across the two panels.
+Expected chart provided: True
+
+VIS-006: partial | In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?
+Answer: In the WebCoT token-distribution chart, the webdreamer series is concentrated at low token counts but has a long right tail extending toward the upper end of the horizontal axis, while the branching series is tightly concentrated near the low end and drops off quickly. The chart's horizontal axis runs from 0 to 8000 tokens and the vertical axis is count, so the branching distribution extends far less far along the token axis than webdreamer. The paper states that a significantly smaller number of reasoning tokens is required for its method.
+Review: Correct concentration/tail comparison, now delivered. However, its extra claim that the horizontal axis runs only to 8000 mistakes the last labeled tick for the axis endpoint; the plotted tail extends beyond it. Partial, not a full success.
+Expected chart provided: True
+
+VIS-011: complete | In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?
+Answer: The smallest success-rate advantage over the previous open-weight state of the art is at VisualWebArena, where the two bars are nearly level. The largest advantage is at WorkArena, where the magenta bar stands far above the navy bar.
+Review: Correct smallest VisualWebArena and largest WorkArena advantage.
+Expected chart provided: True
+
+VIS-012: complete | For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?
+Answer: In the Screenspot zero-shot grounding chart, Multi-turn Action is above One-turn Action from the earliest steps, with a larger early separation during the steep warmup phase. Both curves rise steeply early and then flatten, with Multi-turn Action remaining slightly above One-turn Action through the middle and late steps. The multi-turn advantage is not reversed at any visible setting and persists to the final plotted step, though the late gap is narrower than the early gap.
+Review: Correct multi-turn lead early and late, with a narrower late gap and no crossing.
+Expected chart provided: True
+
+VIS-017: complete | In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?
+Answer: After the initial sharp drop, log entropy continues a gradual overall decline as training compute increases, flattening into a near-plateau with only minor fluctuations. The decline is not monotonic: there are small reversals, including a slight rise followed by a dip in the middle region and a small upward bump before the final decline. The paper itself describes an initial sharp drop followed by stabilization and gradual decline.
+Review: Correct overall decline and nonmonotonic reversals; exact reversal coordinates were not requested.
+Expected chart provided: True
+
+VIS-020: complete | In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?
+Answer: In the MolmoWeb sunburst chart of domains and websites, within the Technology & Software segment the website with the largest share is huggingface.co, followed by apple.com and wolframalpha.com as the next-largest.
+Review: Correct Huggingface, Apple, WolframAlpha ordering on the intended source chart. The application caveat concerns another unreadable candidate and does not invalidate the fully answered target.
+Expected chart provided: True
+
+VIS-021: complete | In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?
+Answer: In the Go-Browse-WA chart, the three models rank by proportion of successful trajectories as GPT-4o Mini highest, Claude-3.7 Sonnet in the middle, and Qwen-2.5 7B Instruct lowest. The model falling in the middle is Claude-3.7 Sonnet.
+Review: Correct complete model ordering and Claude in the middle.
+Expected chart provided: True
+
+VIS-022: complete | In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?
+Answer: In the ColBERT Recall @k chart on cleaned WebArena trajectories, recall rises as k increases from 1 through 5, 10, and 50. The rate of improvement is not constant: the curve is steepest between 1 and 5 and then flattens progressively.
+Review: Correct settings through 50 and diminishing gain per additional retrieved result; no repair-induced endpoint substitution.
+Expected chart provided: True
+
+VIS-023: complete | In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?
+Answer: In the average localization performance chart, the Holo1-3B point sits visibly higher than the Qwen2.5-VL-3B point at the three-billion-parameter scale. The paper states that Holo1-3B achieves the highest average localization performance among 2B and 3B models and outperforms the larger Qwen2.5-VL-7B by 4.23 percentage points. The paper also reports that Holo1-3B and Holo1-7B achieve the highest average localization performance for models of their size, scoring 73.55% and 76.16%, respectively.
+Review: Correct Holo1-3B advantage. Additional quoted source values match the paper text and displayed points.
+Expected chart provided: True
+
+VIS-025: complete | In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?
+Answer: In the ClueWeb frequency pie chart, among groups 3, 4 and 5, group 3 is the most common and group 5 is the least common.
+Review: Correct three maximum and five minimum among the requested groups.
+Expected chart provided: True
+
+VIS-027: complete | In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?
+Answer: On the TimeWarp offline replay stream, the teacher-aware gate requires fewer teacher queries than the random gate at every reachable oracle positive-hit target, including the middle targets. The chart shows the random gate's query requirement rising steadily and staying above the teacher-aware curve throughout the plotted target range. For example, at 20 oracle-positive hits the gate needs 45 queries versus 56.6 for random ordering, and at 35 hits it needs 84 versus 95.9.
+Review: Correct gate ordering including middle targets; extra reported query counts agree with quoted source text and plotted values.
+Expected chart provided: True
+
+VIS-028: complete | In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?
+Answer: In the chart, both development and test accuracy generally rise as model size increases, with the fitted lines climbing steeply at first and then flattening at larger sizes. The development fit line stays above the test fit line across the plotted range, so development accuracy remains higher than test accuracy.
+Review: Correct increasing, flattening fitted trends and dev-fit ordering above test-fit.
+Expected chart provided: True
+
+VIS-032: complete | In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?
+Answer: Performance rises monotonically as the maximum inference-step limit increases from 10 to 300. The rate of improvement is not constant: the steepest rise occurs between 10 and 50, with smaller gains from 50 to 100 and the smallest gain from 100 to 300, so benefits gradually decay.
+Review: Correct monotonic increase and progressively shallower slopes across the requested range.
+Expected chart provided: True
+
+CUR-001: complete | In ColorBrowserAgent, which hurts WebArena-Lite success more: removing the summarizer or removing the adaptor?
+Answer: Removing the adaptor hurts WebArena-Lite success more than removing the summarizer. The chart shows the w/o Adaptor bar lower than the w/o Summarizer bar on the Success Rate (%) on WebArena-Lite axis.
+Review: Correct: removing the adaptor leaves lower success than removing the summarizer.
+Expected chart provided: True
+
+CUR-002: complete | In the Emergence WebVoyager evaluation of OpenAI Operator, which website has the highest success rate and which has the lowest?
+Answer: In the Emergence WebVoyager success-rate chart for OpenAI Operator, Apple has the highest success rate and Booking has the lowest.
+Review: Correct Apple maximum and Booking minimum.
+Expected chart provided: True
+
+CUR-003: wrong | In A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis, which real-world website category has the largest HTML input and which has the smallest?
+Answer: In the chart of HTML tokens among real websites, the Real bars rise across categories, with E-Commerce and Real Estate the two tallest. The smallest Real bar is at the leftmost category, MiniWoB, while the largest is Real Estate.
+Review: Wrong minimum: MiniWoB is the green simulator category, not a real-world website category. The smallest real-world (red) bar is Q&A Community. Real Estate maximum is correct.
+Expected chart provided: True
+
+CUR-004: complete | In WebOperator, do pre-execution or post-execution heuristics detect more destructive actions across the shown domains, and which domain has the most pre-execution detections?
+Answer: Across the shown domains, the pre-execution heuristic detects more destructive actions than the post-execution heuristic in every category. The domain with the most pre-execution detections is GitLab (#180).
+Review: Correct pre-execution dominance in every shown domain and GitLab maximum.
+Expected chart provided: True
+
+CUR-005: complete | In World-Model-Augmented Web Agents with Action Correction, which benchmark has the largest human-versus-web-agent success gap, and which has the smallest?
+Answer: In the chart of human versus web-agent task success rates across benchmarks, VisualWebArena shows the largest human-versus-web-agent gap, while WebArena shows the smallest.
+Review: Correct largest gap at VisualWebArena and smallest at WebArena.
+Expected chart provided: True
+
+CUR-006: wrong | In SkillWeaver, on which website do synthesized skills outperform human-crafted APIs, and do synthesized skills beat the baseline on every shown website?
+Answer: In the SkillWeaver chart comparing success rate with synthesized versus human-crafted APIs, the synthesized-skills bar exceeds the human-APIs bar on the Shopping website. Synthesized skills do not beat the baseline on every shown website, since the human-APIs series is higher than synthesized skills on CMS, Gitlab and Map.
+Review: Shopping comparison is correct, but the baseline conclusion is false: synthesized skills exceed the green Baseline on all sites. The answer compares against Human APIs instead of Baseline in its second sentence.
+Expected chart provided: True
+
+CUR-007: complete | In VideoWebArena factual-retention tasks, which perception category has the most tasks and which has the fewest?
+Answer: Visual Perception has the most factual-retention tasks, while Audio Perception has the fewest. The categories are non-exclusive, so counts can overlap.
+Review: Correct Visual Perception maximum and Audio Perception minimum; overlap caveat comes from source caption.
+Expected chart provided: True
+
+CUR-008: complete | In Tree Search for Language Model Agents, does most of the initial VisualWebArena success improvement come from introducing a small search budget or from increasing an already large budget?
+Answer: Most of the initial VisualWebArena success improvement comes from introducing a small search budget rather than from increasing an already large budget. The success-rate-versus-search-budget chart shows a steep rise from no search to a small budget, followed by a much flatter climb at larger budgets.
+Review: Correct larger initial gain from introducing a small search budget and smaller later gains.
+Expected chart provided: True
+
+CUR-009: complete | In Agent Workflow Memory on the WebArena map tasks, after the initial learning phase does cumulative success keep rising rapidly or mostly fluctuate around a plateau?
+Answer: After the initial rapid learning phase, cumulative success mostly fluctuates around a plateau rather than continuing to rise rapidly.
+Review: Correct plateau with fluctuations after rapid initial learning.
+Expected chart provided: True
+
+CUR-010: complete | In Weasel, as padding size increases, does success fall at every tested increase or are there plateaus?
+Answer: Success does not fall at every tested increase in padding size; the chart shows plateaus between 5 and 10 and between 20 and 50. After the second plateau, success declines steadily from 50 through 60, 70, and 80, with the steepest visible drop between 70 and 80. These readings are qualitative interpretations of the source image for the WebArena-Lite results, not exact measurements.
+Review: Correct two plateaus and later decline, with largest late plotted decrease from 70 to 80.
+Expected chart provided: True
+
+CUR-011: complete | In the dual-memory augmentation study, on the Apple.com navigation task, which interaction consumes more cumulative tokens at the start and at the end: M2 or the original interaction?
+Answer: On the Apple.com navigation chart, the M² Interaction begins slightly above the Original Interaction at the first step, consistent with the stated initial overhead. By the final step, the Original Interaction's cumulative token curve is far above the M² Interaction curve.
+Review: Correct M2 initially higher and original interaction much higher at the end.
+Expected chart provided: True
+
