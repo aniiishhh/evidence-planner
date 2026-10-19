@@ -37,6 +37,14 @@ def test_numerical_scope_requires_a_known_nonempty_region_but_explanations_do_no
     assert other['properties']['answer_contract']['enum'] == ['explanation', 'qualitative_comparison']
 
 
+def test_full_title_does_not_hide_a_separate_short_name_reporting_source():
+    from evidence_planner.revamp.scope_selection import multi_paper_hints
+
+    papers = PAPERS | {'c': {'short_name': 'CompositionStudy', 'title': 'Limitations of Agents on Composed Web Tasks'}}
+    question = 'Compare Limitations of Agents on Composed Web Tasks and Agent-Oak.'
+    assert multi_paper_hints(question, papers, reporting_papers(question, papers)) == ['c', 'a']
+
+
 def test_mismatched_explicit_answer_contract_cannot_execute():
     from pydantic import ValidationError
 

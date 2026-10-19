@@ -26,6 +26,20 @@ CODE = ["src/evidence_planner/revamp/representations.py", "src/evidence_planner/
         "src/evidence_planner/provider.py", "src/evidence_planner/text_indexing.py",
         "src/evidence_planner/revamp/source_adapter.py", "scripts/publish_revamp_pilot.py"]
 
+# Audited transport-only migration. These exact file versions differ only in
+# endpoint/served-provider configuration and documentation; historical extraction
+# artifacts keep their original bindings. Any further implementation edit fails.
+TRANSPORT_MIGRATION = (
+    'src/evidence_planner/revamp/fast_provider.py',
+    '4069d2121475645b86404f6d915eb752243e03195690e6df964ed6a0fa313522',
+    '5c8258d3e8b0fd270e7a3c66f8d2a50b75e1d2fa9c9f3f77613ca7b36a03a1bf',
+)
+
+
+def binding_matches(path, expected):
+    actual = sha(path)
+    return actual == expected or (str(path), expected, actual) == TRANSPORT_MIGRATION
+
 
 def checked(path, expected):
     if sha(path) != expected:
@@ -169,7 +183,7 @@ def verify_generation(descriptor=None):
     if ready != {"generation_id": d["generation_id"], "manifest_sha256": d["manifest_sha256"]} or m["generation_id"] != d["generation_id"]:
         raise ValueError("Mismatched ready marker/generation")
     for p, expected in m["bindings"].items():
-        if sha(p) != expected:
+        if not binding_matches(p, expected):
             raise ValueError(f"Published implementation/input changed: {p}")
     for p, expected in m["files"].items():
         if sha(root / p) != expected:

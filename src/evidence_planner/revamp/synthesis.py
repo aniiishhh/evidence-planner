@@ -88,10 +88,12 @@ def packet(result):
             "source": evidence["source"],
             "record_ids": [evidence["id"]],
         }
-        if evidence.get("kind") == "visual_observation":
-            sources[f"S{i + 1}"].update(kind="visual_observation", image_sha256=evidence["image_sha256"],
+        if evidence.get("kind") in {"visual_observation", "source_image"}:
+            sources[f"S{i + 1}"].update(kind=evidence['kind'], image_sha256=evidence["image_sha256"],
                 panel_ids=evidence["panel_ids"], observation_kind=evidence["observation_kind"],
-                qualification="Model interpretation of a cited source image, not a literal source quotation or exact measurement.")
+                qualification=("Caption/labels locate a verified source image; support for visual claims comes from the image, not from a textual quotation. Not digitized numerical measurements."
+                    if evidence['kind'] == 'source_image' else
+                    "Model interpretation of a cited source image, not a literal source quotation or exact measurement."))
     for i, measurement in enumerate(result["measurements"]):
         sources[f"M{i + 1}"] = {
             "text": (
@@ -167,12 +169,12 @@ def validate(answer, sources):
     return answer
 
 
-def synthesize(question, result, generation_id, *, provider_factory=FastProvider):
+def synthesize(question, result, generation_id, *, provider_factory=FastProvider, images=None):
     all_sources = packet(result)
     # Bound context by complete records; analytical membership IDs remain in the trace.
     selected, budget = {}, 0
     order = sorted(all_sources, key=lambda k: (not k.startswith("C"),
-                   k != "G1", all_sources[k].get("kind") != "visual_observation", k))
+                   k != "G1", all_sources[k].get("kind") not in {"visual_observation", "source_image"}, k))
     if result.get("cross_source_guard"):
         priority = [k for k in order if k.startswith("C") or k == "G1"]
         by_paper = {}
@@ -206,6 +208,11 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
         "subquery_failures": result.get("subquery_failures", []),
         "qualification": "Stored source values and descriptive computations; scientific comparability and extraction completeness are unverified. Missing evidence is not a negative scientific finding.",
     }
+    image_parts = []
+    if images:
+        from evidence_planner.revamp.chart_answering import image_content
+
+        image_parts = image_content(images)
     api = provider_factory(timeout=90)
     schema = DraftAnswer.model_json_schema()
     schema["$defs"]["Support"] = {"anyOf": [{"type": "object", "additionalProperties": False,
@@ -233,10 +240,16 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                         "not confidence. If the packet does not answer a requested condition, explicitly say so. Limitations "
                         "are supplied by the application: return limitations=[]. Any evidence-insufficiency statement "
                         "must be a cited sentence. A descriptive aggregate does not require a scientifically comparable "
-                        "population; state its stored source-column scope without denying the executed result. Include no unsupported facts."
+                        "population; state its stored source-column scope without denying the executed result. Include no unsupported facts. "
+                        "When ORIGINAL IMAGES are supplied, inspect them directly to answer qualitative comparisons, ranks, trends and exceptions, even if prose only contains labels. "
+                        "Source_image captions/labels are provenance anchors: cite their support spans to locate the image, not as verbatim quotes of its visual meaning. "
+                        "Verify legend identity, benchmark, metric and all relevant settings against pixels; visual_observation text may be mistaken. "
+                        "Do not refuse an answerable qualitative question merely because exact source cells are unavailable. "
+                        "Do not estimate unprinted coordinates or calculate new numeric results from pixels. Keep genuinely unreadable differences unresolved."
                     ),
                 },
-                {"role": "user", "content": json.dumps(payload)},
+                {"role": "user", "content": ([{'type': 'text', 'text': json.dumps(payload)}, *image_parts]
+                                              if images else json.dumps(payload))},
             ],
             model=MODEL,
             schema=schema,
@@ -257,8 +270,10 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                      "Describe qualitative relationships in words. Copy model/condition names literally from cited spans; do not turn one-turn into 1-turn, "
                      "invent step counts, or estimate measured values. Preserve every requested comparison and exception. "
                      "Return sentences with supports pairing source and span IDs; limitations=[]. No new facts or calculations."},
-                    {"role": "user", "content": json.dumps(payload | {"previous_draft":
-                        raw["response"]["choices"][0]["message"]["content"], "validation_error": str(error)})},
+                    {"role": "user", "content": ([{'type': 'text', 'text': json.dumps(payload | {'previous_draft':
+                        raw['response']['choices'][0]['message']['content'], 'validation_error': str(error)})}, *image_parts]
+                        if images else json.dumps(payload | {"previous_draft":
+                        raw["response"]["choices"][0]["message"]["content"], "validation_error": str(error)}))},
                 ], model=MODEL, schema=schema, max_tokens=1800, gateway_addons="off")
                 try:
                     answer = validate(resolve_supports(DraftAnswer.model_validate_json(

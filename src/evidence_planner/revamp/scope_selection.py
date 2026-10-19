@@ -45,10 +45,13 @@ def multi_paper_hints(question, papers, hinted):
     text = " " + normalized(question) + " "
     if len(hinted) == 1:
         title = normalized(papers[hinted[0]].get('title', ''))
-        if len(title.split()) >= 4 and ' ' + title + ' ' in text:
+        prefix = ' ' + normalized(question.split(',', 1)[0]) + ' '
+        if (len(title.split()) >= 4 and ' ' + title + ' ' in prefix
+                and re.match(r'^\s*(?:in|within)\b', question, re.I)):
             return hinted
     named = [pid for pid, paper in papers.items()
              if " " + normalized(paper["short_name"]) + " " in text]
+    named = list(dict.fromkeys([*hinted, *named]))
     if len(named) < 2 or not re.search(r"\b(compare|across|between|both|separate|respectively)\b", question, re.I):
         return hinted
     # Preserve an explicit single reporting-paper introduction in child queries.

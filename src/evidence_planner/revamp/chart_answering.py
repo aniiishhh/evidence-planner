@@ -199,7 +199,8 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
             charts[rid]["label_aliases"] = label_aliases(figure)
             charts[rid]["native_printed_labels"] = native_chart_labels(api, region, rd)
             images.append({"region_id": rid, "raw": raw, "sha256": hashlib.sha256(raw).hexdigest(),
-                           "source": api.source(region, rd), "render": render})
+                           "source": api.source(region, rd), "render": render,
+                           "native_printed_labels": charts[rid]['native_printed_labels']})
             total_bytes += len(raw)
         except (ValueError, KeyError, OSError):
             omitted.append(rid)
@@ -367,7 +368,18 @@ def synthesize_chart_answer(question, result, generation_id, images, *,
     from evidence_planner.revamp.semantic_review import review_answer
 
     kwargs = {"provider_factory": text_provider_factory} if text_provider_factory else {}
-    answer = synthesize(question, result, generation_id, **kwargs)
+    existing = {e['id'] for e in result['evidence'] if 'id' in e}
+    for image in images:
+        if hashlib.sha256(image['raw']).hexdigest() != image['sha256']:
+            raise ValueError('Source image changed before answer writing')
+        eid = 'source-image:' + image['sha256']
+        if eid not in existing:
+            result['evidence'].append({'id': eid, 'kind': 'source_image', 'source': image['source'],
+                'image_sha256': image['sha256'], 'panel_ids': [], 'observation_kind': 'source_image',
+                'text': 'Original source image. Caption: ' + image['source'].get('caption', '')
+                    + '\nLiteral PDF labels (positions/associations must be checked against the image): '
+                    + ' '.join(w['text'] for w in image.get('native_printed_labels', []))})
+    answer = synthesize(question, result, generation_id, images=images, **kwargs)
     return review_answer(question, answer, provider_factory=vision_provider_factory,
                          images=images, model=VISION_REVIEW_MODEL)
 

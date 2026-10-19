@@ -21,6 +21,7 @@ from evidence_planner.revamp.grounded_runtime import EvidenceAPI
 from evidence_planner.revamp.source_adapter import digest, read, sha
 
 OUT = Path('artifacts/revamp/answer-alignment-v1')
+RESULTS = Path('docs/results/answer-alignment-v1')
 WORKLOAD = Path('data/revamp/corpus-v1/qa/answer-alignment-v1.json')
 
 
@@ -188,24 +189,32 @@ def report():
             'chart_status': response.get('resolution', {}).get('chart_reading', {}).get('status'),
             'seconds': current['wall_ms']/1000}
         rows.append(row)
-    result = {'protocol': 'answer-alignment-v1', 'policy': workload['policy'], 'questions': len(rows),
+    result = {'protocol': OUT.name, 'policy': workload['policy'], 'model': MODEL, 'provider': PROVIDER,
+        'questions': len(rows),
         'categories': {k: {v: dict(Counter(r['grades'][v] for r in rows if r['kind'] == k))
                            for v in ('previous', 'current', 'text')} for k in sorted({r['kind'] for r in rows})},
         'selected_routes': dict(routes), 'median_current_seconds': median(r['seconds'] for r in rows),
         'regressions': [r['id'] for r in rows if r['grades']['previous'] == 'complete' and r['grades']['current'] != 'complete'],
         'recovered': [r['id'] for r in rows if r['grades']['previous'] != 'complete' and r['grades']['current'] == 'complete'],
         'manifest_sha256': sha(OUT / 'manifest.json'), 'rows': rows}
-    visual.save(Path('docs/results/answer-alignment-v1.json'), result)
+    visual.save(RESULTS.with_suffix('.json'), result)
     lines = ['Answer alignment: one frozen pass', workload['policy'],
              'Automatic, blinded joint assessment; fallible development labels, not human gold.',
              'The chart slice is the full unchanged 26-question set; other categories are targeted regression checks.',
              json.dumps(result['categories'], indent=2), f"Routes: {dict(routes)}",
              f"Recovered: {result['recovered']}", f"Regressions: {result['regressions']}", '']
     lines.extend(f"{r['id']} {r['kind']} {r['grades']} | {r['question']}" for r in rows)
-    Path('docs/results/answer-alignment-v1.txt').write_text('\n'.join(lines)+'\n')
+    RESULTS.with_suffix('.txt').write_text('\n'.join(lines)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k != 'rows'}), flush=True)
 
 
 if __name__ == '__main__':
-    import sys
-    {'freeze': freeze, 'evaluate': evaluate, 'report': report}[sys.argv[1]]()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['freeze', 'evaluate', 'report'])
+    parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--results', type=Path, default=RESULTS)
+    args = parser.parse_args()
+    OUT, RESULTS = args.out, args.results
+    {'freeze': freeze, 'evaluate': evaluate, 'report': report}[args.action]()

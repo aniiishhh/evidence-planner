@@ -126,6 +126,51 @@ def test_native_chart_labels_are_literal_and_limited_to_the_source_crop():
     assert result == [{'id': 'inside', 'text': '51.96', 'position': [0.25, 0.25]}]
 
 
+def test_chart_writer_gets_original_pixels_with_image_provenance(fixture):
+    from evidence_planner.revamp.chart_answering import synthesize_chart_answer
+
+    _, query, result = fixture
+    raw = b'verified chart'
+    images = [{'region_id': 'region:0', 'raw': raw, 'sha256': hashlib.sha256(raw).hexdigest(),
+               'source': {'region_id': 'region:0', 'caption': 'Performance comparison'},
+               'native_printed_labels': [{'text': 'Model-X'}]}]
+    writer_calls, review_calls = [], []
+
+    class Writer:
+        def __init__(self, **kwargs): pass
+        def close(self): pass
+        def chat(self, messages, **kwargs):
+            writer_calls.append(messages)
+            content = messages[1]['content']
+            assert any(part['type'] == 'image_url' for part in content)
+            payload = json.loads(content[0]['text'])
+            source = payload['evidence']['S1']
+            assert source['kind'] == 'source_image'
+            assert source['image_sha256'] == images[0]['sha256']
+            span = next(iter(payload['support_spans']['S1']))
+            return {'response': {'choices': [{'message': {'content': json.dumps({'sentences': [
+                {'text': 'Performance rises.', 'supports': [{'source': 'S1', 'span': span}]}],
+                'limitations': []})}}]}, 'replayed': False}
+
+    answer = synthesize_chart_answer(query.question, result, 'generation', images,
+        text_provider_factory=Writer, vision_provider_factory=provider(
+            {'supported': True, 'answers_question': True, 'issues': []}, review_calls))
+    assert len(writer_calls) == len(review_calls) == 1
+    assert answer['status'] == 'grounded_candidate'
+
+
+def test_chart_writer_rejects_changed_pixels_before_any_model_call(fixture):
+    from evidence_planner.revamp.chart_answering import synthesize_chart_answer
+
+    _, query, result = fixture
+    calls = []
+    with pytest.raises(ValueError, match='Source image changed'):
+        synthesize_chart_answer(query.question, result, 'generation',
+            [{'raw': b'changed', 'sha256': hashlib.sha256(b'original').hexdigest()}],
+            text_provider_factory=provider({}, calls))
+    assert calls == []
+
+
 def test_changed_pdf_cannot_replace_a_verified_stored_chart_crop(tmp_path):
     from evidence_planner.revamp.chart_answering import sharper_source_crop
 

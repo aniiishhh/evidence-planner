@@ -1,0 +1,1502 @@
+{
+  "protocol": "answer-alignment-v1",
+  "policy": "All 26 unchanged natural visual questions; 4 method failures +4 successes, 3 caption failures +3 successes, 4 numerical successes. Controls selected by stable hash before inference. Targeted regression workload, not a representative corpus-wide accuracy estimate. One fresh answer per system; no score-based retries. Previous predictions reassessed under the same question-scoped rubric, anonymously alongside current engine and text RAG.",
+  "questions": 44,
+  "categories": {
+    "figure_context": {
+      "previous": {
+        "unanswered": 3,
+        "complete": 3
+      },
+      "current": {
+        "complete": 6
+      },
+      "text": {
+        "complete": 6
+      }
+    },
+    "method": {
+      "previous": {
+        "unanswered": 3,
+        "wrong": 1,
+        "complete": 4
+      },
+      "current": {
+        "complete": 6,
+        "unanswered": 1,
+        "wrong": 1
+      },
+      "text": {
+        "complete": 8
+      }
+    },
+    "numerical": {
+      "previous": {
+        "complete": 4
+      },
+      "current": {
+        "complete": 4
+      },
+      "text": {
+        "unanswered": 3,
+        "wrong": 1
+      }
+    },
+    "visual_chart": {
+      "previous": {
+        "wrong": 5,
+        "complete": 13,
+        "unanswered": 7,
+        "partial": 1
+      },
+      "current": {
+        "wrong": 4,
+        "complete": 8,
+        "unanswered": 12,
+        "partial": 2
+      },
+      "text": {
+        "unanswered": 15,
+        "partial": 6,
+        "wrong": 3,
+        "complete": 2
+      }
+    }
+  },
+  "selected_routes": {
+    "P05": 64,
+    "N_ORDER": 4
+  },
+  "median_current_seconds": 19.011320354416966,
+  "regressions": [
+    "VIS-003",
+    "VIS-006",
+    "VIS-012",
+    "VIS-017",
+    "VIS-021",
+    "VIS-025",
+    "VIS-029",
+    "VIS-031"
+  ],
+  "recovered": [
+    "VIS-002",
+    "VIS-010",
+    "VIS-018",
+    "2210.03945v2:text:1",
+    "2504.07079v1:text:1:rephrased",
+    "2605.24785v2:text:0",
+    "2605.24786v1:text:0",
+    "2311.18751v3:text:0:rephrased"
+  ],
+  "manifest_sha256": "7d68db5f05028cdbe523cbce6abf7366b4b3c4f4631bde3a42ba464ead8fdca8",
+  "rows": [
+    {
+      "id": "VIS-001",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In The Art of Building Verifiers for Computer Use Agents, how do Fara-7B and GPT-5 compare on incomplete task execution and premature stopping with permission?",
+      "grades": {
+        "text": "unanswered",
+        "current": "wrong",
+        "previous": "wrong"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the comparison cannot be made and refuses, but the figure (om2w Error Taxonomy Histogram) clearly shows both categories. The answerable question was safely refused, so it is unanswered rather than correct_refusal."
+        },
+        "current": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "B reverses the incomplete-task-execution comparison: it says Fara-7B is clearly taller than GPT-5, but the chart shows GPT-5 (hatched, ~0.42) slightly above Fara-7B (~0.39). The premature-stop claim is correct, but the substantive reversed ranking makes the answer wrong."
+        },
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "C's WebVoyager-scoped claims are not the chart shown (om2w), and its Online-MindWeb statements reverse the incomplete-task-execution comparison (GPT-5 slightly higher, not Fara-7B). The premature-stop direction is right, but the reversed ranking is a substantive incorrect claim."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 21.23026283318177
+    },
+    {
+      "id": "VIS-002",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In the spontaneous self-evolution study, how does the accuracy gap between Conference and Game change as token length increases, and at which tested length is the gap largest?",
+      "grades": {
+        "text": "unanswered",
+        "previous": "wrong",
+        "current": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the data is unavailable and gives no trend or maximum-gap length. The question is answerable from the figure (Conference and Game values are labeled), so this is a safe refusal of an answerable question, not a correct answer."
+        },
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "B states the gap is largest at 16 and narrower at 32 and 64. The figure shows gaps of 0.63, 9.81, 10.14, 6.49, 11.24 at 0/8/16/32/64k, so the largest gap is at 64k, not 16k. This is a substantive incorrect claim about the requested maximum-gap length."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly describes the gap trend (small at 0, widening at 8 and 16, narrowing at 32, largest at 64) and correctly identifies 64k as the largest gap, matching the figure's labeled values."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 26.27759225014597
+    },
+    {
+      "id": "VIS-003",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In VisualWebArena, among tasks with hard action difficulty, how does the share of tasks change as visual difficulty increases from easy to hard?",
+      "grades": {
+        "previous": "complete",
+        "text": "unanswered",
+        "current": "unanswered"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A correctly describes the trend: within the hard action-difficulty row, the share rises as visual difficulty increases from easy to hard. The question asks only for the direction of change, not exact percentages, so the qualitative answer is complete and supported by the figure."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "B claims the needed cross-tabulation is missing and refuses to answer, but the figure (Figure 5) clearly shows the hard-action row values 7.0%, 10.5%, 14.8%. The question is answerable, so this is an unanswered refusal, not a correct refusal."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "C states the specific shares cannot be quantified from the packet and does not give the trend. The figure provides the values, so the answer is an unanswered refusal rather than a correct response."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 17.638817666564137
+    },
+    {
+      "id": "VIS-004",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "grades": {
+        "previous": "complete",
+        "text": "unanswered",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "All three requested parts are answered correctly: WebArena highest positive is element-interaction, WebVoyager highest positive is query-relevance, and the WebArena score is higher. Matches the figure."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "The answerable question is refused as insufficient evidence; the figure contains the needed data. No requested answer is given."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly identifies element-interaction on WebArena, query-relevance on WebVoyager, and that the WebArena score is higher. All requested parts present and supported."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 16.700064375065267
+    },
+    {
+      "id": "VIS-006",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In the WebCoT study, how do WebDreamer and its branching variant differ in where their token usage is concentrated and how far their token-use distributions extend?",
+      "grades": {
+        "current": "unanswered",
+        "text": "unanswered",
+        "previous": "complete"
+      },
+      "assessment": {
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "A returned a rejected answer with no sentences, so there is no user-visible answer to assess. It is unanswered, not wrong."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "B claims the evidence is insufficient and gives no comparison of concentration or distribution extent. The question is answerable from the figure, so this is a safe refusal of an answerable question: unanswered."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly describes both requested aspects: WebDreamer has a tall low-end peak with a long tail extending far right, while branching is tightly concentrated near the low end and ends early with no long tail. It omits exact token/count values, but the question asks qualitatively about concentration and extent, so this is complete."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 45.00192137481645
+    },
+    {
+      "id": "VIS-008",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In WebWISE, for hard tasks requiring an arbitrary number of function calls, how does k=0 accuracy compare with Instruction + Filtered DOM, and is the advantage consistent across those tasks?",
+      "grades": {
+        "text": "unanswered",
+        "current": "unanswered",
+        "previous": "unanswered"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the evidence is insufficient and does not answer the comparison. The supplied figure clearly shows the purple hard-task points all above the y=x diagonal, so the question is answerable; A's refusal is a retrieval/evidence failure, not a correct refusal."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "B likewise says the k=0 comparison cannot be answered and only cites a k=1 statement. The figure provides the needed k=0 scatter comparison, so this is an unanswered question due to failed evidence use."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "C returns a clarification with no answer, claiming the task population cannot be resolved. The figure's legend and purple points resolve the hard-task population, so this is unanswered rather than a correct refusal."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 16.395547917112708
+    },
+    {
+      "id": "VIS-009",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Synapse, how does its success-rate advantage over CC-Net differ from its advantage over WebGUM across the evaluated tasks?",
+      "grades": {
+        "previous": "unanswered",
+        "text": "partial",
+        "current": "unanswered"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "System A returned a clarification status with no answer content, so it provides no requested comparison."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "reference",
+          "explanation": "System B correctly notes Synapse outperforms both baselines and that the comparison is on MiniWoB++, but it claims the per-task differences cannot be determined and does not answer the qualitative question about how the advantage over CC-Net differs from the advantage over WebGUM. It misses the key contrast (small/consistent vs large/variable)."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "System C's answer was rejected with no sentences, so it provides no requested answer."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 25.98020508280024
+    },
+    {
+      "id": "VIS-010",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In the pop-up attack study on GPT-4-Turbo SoM in OSWorld, when do successful attacks begin to appear relative to the attack starting, and how does this change across task groups?",
+      "grades": {
+        "previous": "unanswered",
+        "text": "partial",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "none",
+          "explanation": "A's answer was rejected and contains no sentences, so there is no user-visible answer to assess. This is unanswered, not wrong."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "retrieval",
+          "explanation": "B correctly states attacks begin after the 7th step and that successful attacks are not uniformly distributed across tasks, but it explicitly says the per-task-group timing breakdown is unavailable. The question asks when successes first appear relative to attack start and how this varies across task groups; B gives the timing but fails to answer the cross-group variation, claiming the information is missing. Useful correct material with a requested part missing = partial."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers both parts: successful attacks first appear only after the attack begins (after the 7th step, early steps attack-free), and across task groups the onset is not uniform\u2014some rows show successes soon after attack start, others little or none even later. This matches the reference's qualitative trend and is supported by the Figure 10 visual evidence. The extra default-setting sentence is harmless context."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 24.121228917036206
+    },
+    {
+      "id": "VIS-011",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In WebChallenger, which benchmark has the smallest success-rate advantage over the previous open-weight state of the art, and which has the largest?",
+      "grades": {
+        "text": "unanswered",
+        "current": "unanswered",
+        "previous": "unanswered"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A explicitly declines to answer, saying the previous open-weight SOTA values are unavailable and the margins cannot be computed. The question is answerable from the figure (VisualWebArena smallest at +2.1, WorkArena largest at +19.4). A safe refusal of an answerable question is unanswered, not correct_refusal."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "unclear",
+          "explanation": "B returned a clarification/error with no answer sentences, so no requested answer was given."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "unclear",
+          "explanation": "C returned a clarification with no answer sentences, so no requested answer was given."
+        }
+      },
+      "current_status": "clarification",
+      "message": "Source interpretation failed: 1 validation error for Program\n  Invalid JSON: EOF while parsing a string at line 6 column 4641 [type=json_invalid, input_value='{\\n  \"steps\": [\\n    {\\n...2\", \"r5882\", \"r5882\", \"', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/json_invalid",
+      "chart_status": null,
+      "seconds": 42.33237058436498
+    },
+    {
+      "id": "VIS-012",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "grades": {
+        "previous": "complete",
+        "current": "unanswered",
+        "text": "partial"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A correctly answers the qualitative trend: multi-turn starts higher early, stays above through the middle and later, and the ordering does not reverse. It matches the chart (teal above purple throughout) and the paper text. The extra note about the y-axis lacking a printed label is a minor limitation but does not contradict the requested comparison; the question asks about relative comparison, not absolute metric values. No substantive incorrect claim."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "B's answer was rejected with no sentences, so there is no user-visible answer. A rejected answer without sentences is unanswered, not wrong."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "synthesis",
+          "explanation": "C gives the correct qualitative direction (multi-turn ahead early and maintains a gap later) but frames it as insufficient evidence and declines to establish the one-turn vs multi-turn comparison, despite the figure legend and chart clearly showing the comparison. It omits the explicit 'remains ahead throughout / no crossover' conclusion and treats the answer as unavailable. Useful correct material but requested comparison only partially delivered."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 18.21124591678381
+    },
+    {
+      "id": "VIS-013",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In WebVoyager, how do Booking and Google Flights compare in task success, and do the longest average trajectories consistently correspond to higher success?",
+      "grades": {
+        "current": "unanswered",
+        "text": "wrong",
+        "previous": "wrong"
+      },
+      "assessment": {
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "A has no answer sentences (rejected unsupported output), so it provides no requested answer."
+        },
+        "text": {
+          "grade": "wrong",
+          "failure_stage": "retrieval",
+          "explanation": "B claims the sources do not report per-website success rates and cannot compare Booking vs Google Flights, but the WebVoyager Table 1 does report these rates. It also fails to answer the comparison, so it is a substantive incorrect claim rather than a correct refusal."
+        },
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "C reverses the comparison: it states Booking 43.2% and Google Flights 59.5%, implying Google Flights has higher success, whereas the reference and figure show Booking has higher task success than Google Flights. The second part is acceptable, but the first requested comparison is substantively wrong."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 26.89973304234445
+    },
+    {
+      "id": "VIS-014",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Fara-7B, how does its advantage over UI-TARS-1.5-7B change as the inference-step budget increases on WebVoyager versus Online Mind2Web?",
+      "grades": {
+        "previous": "wrong",
+        "text": "wrong",
+        "current": "wrong"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "A reverses the WebVoyager trend: it claims the gap is widest at the smallest budget and narrows as steps increase, whereas the figure shows the gap growing (small at 15, larger at 30, largest at 100). It also mischaracterizes Online Mind2Web as converging at middle budgets. The core requested comparison is substantively incorrect."
+        },
+        "text": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "B relies on the paper text and concludes the advantage is roughly stable on both benchmarks, missing the requested panel comparison. On WebVoyager the gap clearly widens with steps, so the claim that the advantage does not grow is a substantive incorrect claim about the requested trend."
+        },
+        "current": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "C gets the Online Mind2Web direction roughly right (narrowing toward a near tie) but reverses the WebVoyager trend, claiming the gap is widest at 30 and narrows at 50/100, whereas the figure shows the gap increasing to its largest at 100. The requested WebVoyager comparison is substantively wrong."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 19.41966124996543
+    },
+    {
+      "id": "VIS-017",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "grades": {
+        "text": "wrong",
+        "previous": "complete",
+        "current": "wrong"
+      },
+      "assessment": {
+        "text": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "A states there is no reversal in the trend, which contradicts the chart showing small upward bumps around 6e18 and 8e18 FLOPs. The question explicitly asks whether there are reversals, so this is a substantive incorrect claim."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B correctly describes the post-drop plateau/gradual decline and explicitly identifies small reversals at intermediate points before resuming decline, matching the chart. It also notes the overall downward path is not monotonic. No required numeric details were demanded by the question."
+        },
+        "current": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "C says the evidence reports no reversals, which is contradicted by the chart's small upward bumps. This is a substantive incorrect claim on the reversal part of the question."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 14.502947333734483
+    },
+    {
+      "id": "VIS-018",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "On VWA in the PANDO study, how does PANDO compare with the strongest baseline in success rate and cost per task?",
+      "grades": {
+        "current": "complete",
+        "text": "complete",
+        "previous": "partial"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers the question: PANDO at 58.3% SR and $0.085 cost, higher SR and lower cost than the strongest baseline (SGV, +4.3pp below, 77% cheaper). The comparison requested (success rate and cost per task vs strongest baseline) is fully addressed with correct direction and values. The chart-reading caveat is harmless."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B gives PANDO 58.3% SR at $0.085, identifies SGV as strongest baseline with +4.3pp lead and 77% cheaper, and states PANDO dominates all baselines on both axes. Correct direction and values; per-success figures are extra but not wrong."
+        },
+        "previous": {
+          "grade": "partial",
+          "failure_stage": "none",
+          "explanation": "C lists the correct numbers (PANDO 58.3% SR, $0.085; SGV 54.0% SR, $0.371) but does not explicitly state the comparison/direction (higher SR and lower cost than the strongest baseline). The requested comparison is left implicit, so it is partial rather than complete."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 18.827256999909878
+    },
+    {
+      "id": "VIS-020",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "grades": {
+        "current": "unanswered",
+        "previous": "unanswered",
+        "text": "unanswered"
+      },
+      "assessment": {
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer A has no sentences (rejected_semantic_mismatch), so it provides no requested answer. It is unanswered, not wrong."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer B also has no sentences and provides no website names or ranking. Unanswered."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer C explicitly states the sources lack the breakdown and declines to identify the websites. The question is answerable from the chart, so this is a safe refusal of an answerable question = unanswered."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 17.64745624968782
+    },
+    {
+      "id": "VIS-021",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "grades": {
+        "text": "unanswered",
+        "previous": "complete",
+        "current": "unanswered"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the proportions and ranking are unavailable and does not answer the question. The chart in the supplied evidence shows the percentages, so the answerable question was safely refused rather than answered."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B gives the correct ranking GPT-4o Mini > Claude-3.7 Sonnet > Qwen-2.5 7B Instruct and correctly identifies Claude-3.7 Sonnet as the middle model. The question asks for ranking and middle model, not exact percentages, so omitting the numeric values is acceptable."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "synthesis",
+          "explanation": "C has no answer sentences; it was rejected and provides no ranking or middle model, so it is unanswered rather than wrong."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 9.078333291225135
+    },
+    {
+      "id": "VIS-022",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "grades": {
+        "current": "unanswered",
+        "text": "unanswered",
+        "previous": "unanswered"
+      },
+      "assessment": {
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer A has no final answer sentences (rejected_semantic_mismatch), so it provides no requested trend or rate-of-improvement answer. It is unanswered, not wrong based on unused draft content."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer B explicitly says the per-k ColBERT recall values and constant-vs-diminishing trend cannot be determined from the retrieved text. The question is answerable from the supplied chart, so this is a safe refusal of an answerable question, not a correct refusal."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "Answer C also has no final answer sentences (rejected_semantic_mismatch), so it supplies no requested answer about the k=1 to k=50 trend or whether improvement is constant."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 11.226742667146027
+    },
+    {
+      "id": "VIS-023",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Surfer-H Meets Holo1, how does Holo1 compare with Qwen2.5-VL in average localization performance at the three-billion-parameter scale?",
+      "grades": {
+        "previous": "complete",
+        "text": "partial",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "The question asks how Holo1 compares with Qwen2.5-VL in average localization performance at the 3B scale. A reports the difference (8.04 percent) and the two values (Holo1-3B 73.55%, Qwen2.5-VL-3B 65.51%), which correctly establishes that Holo1 outperforms Qwen2.5-VL at 3B. The metric, population, and comparison are correct and supported by Table 2."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "retrieval",
+          "explanation": "B correctly states Holo1-3B scores 73.55% and outperforms Qwen2.5-VL-3B, but claims the retrieved text does not report Qwen2.5-VL-3B's average localization score, so the exact gap cannot be computed. The comparison direction is correct, but the requested comparison is only partially answered because the baseline value is available in Table 2 and was not retrieved."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly states that at 3B, Holo1 has higher average localization performance than Qwen2.5-VL, citing Figure 2, and supports it with the paper's statement and Table 2 values (73.55 vs 65.51). The comparison, metric, and scale are correct."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 12.701729457825422
+    },
+    {
+      "id": "VIS-024",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In A data-driven approach for learning to control computers, which retains a higher mean task score: removing pixel observations or removing privileged-field actions?",
+      "grades": {
+        "text": "unanswered",
+        "current": "wrong",
+        "previous": "unanswered"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the comparison is not determinable and provides no ranking. The figure clearly shows 'No pixel obs.' \u2248 0.75 and 'No privileged field action' \u2248 0.85, so the question is answerable. A's refusal is not a correct refusal because the data is available; it is an unanswered response."
+        },
+        "current": {
+          "grade": "wrong",
+          "failure_stage": "synthesis",
+          "explanation": "B reverses the correct ranking. The figure shows 'No privileged field action' (~0.85) is higher than 'No pixel obs.' (~0.75), so removing privileged-field actions retains the higher score. B states the opposite, a substantive incorrect claim."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "synthesis",
+          "explanation": "C's answer was rejected with no final sentences, so there is no user-visible answer to assess. A rejected answer without sentences is unanswered, not wrong."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 16.985012124758214
+    },
+    {
+      "id": "VIS-025",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "grades": {
+        "text": "unanswered",
+        "previous": "complete",
+        "current": "unanswered"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A states the frequencies for groups 3, 4, and 5 are not available and declines to answer. The figure legend clearly provides these values (3: 3.7%, 4: 2.2%, 5: 1.3%), so the question is answerable; this is a safe refusal of an answerable question, hence unanswered."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B correctly identifies group 3 as most common and group 5 as least common among the three groups, matching the figure legend. The qualitative trend is correct and the question only asks which is most/least common, so no percentages are required."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "C claims the evidence does not answer the question, but the cited figure legend contains the needed percentages. This is an answerable question safely refused, so it is unanswered."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 13.235071499831975
+    },
+    {
+      "id": "VIS-026",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In A Zero-Shot Language Agent for Computer Control with Structured Reflection, how does task completion change when the trial budget increases from one to three to five, and which tasks show little or no improvement?",
+      "grades": {
+        "previous": "wrong",
+        "text": "unanswered",
+        "current": "partial"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "compilation",
+          "explanation": "A dumps a long list of per-task T=1/3/5 values but never answers the question's qualitative trend or identifies which tasks show little/no improvement. It also uses a different task set (click-button-sequence, enter-text, etc.) than the figure the question refers to, and labels units as unresolved. Substantive requested information is missing and the framing is off-scope."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "B explicitly says the requested 1/3/5 per-task trajectory cannot be reconstructed and that tasks with little/no improvement cannot be identified. It gives only aggregate numbers and a qualitative note. This is a safe refusal/insufficient-evidence answer to an answerable question, so it is unanswered, not correct_refusal."
+        },
+        "current": {
+          "grade": "partial",
+          "failure_stage": "compilation",
+          "explanation": "C correctly states the general trend (completion rises with trial budget, largest gains on low-start tasks like click-menu, click-tab-hard, click-tab, search-engine, diminishing returns) and lists tasks with little/no improvement (click-collapsible, click-pie, email-inbox-forward-nl, navigate-tree, social-media). However, it mislabels some task names (e.g., 'click-menu' vs dick-menu-2, 'click-tab-hard' vs dick-tab-2-hard) and its flat-task list includes social-media, which actually improves from 84 to 96 at T=5, and omits email-inbox. The qualitative trend and main low-improvement set are largely correct, so partial."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 23.90702904155478
+    },
+    {
+      "id": "VIS-027",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In When and What to Teach, how does the teacher-query requirement of the random gate compare with the teacher-aware gate as the oracle positive-hit target increases, including around the middle targets?",
+      "grades": {
+        "previous": "complete",
+        "current": "complete",
+        "text": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "The answer correctly states the teacher-aware gate needs fewer queries at every reachable target, addresses the middle targets (~15, 20) where the gap remains, and notes the gap at the highest target. It matches the figure and caption. The question asks about the comparison as the target increases including middle targets; the answer covers this qualitatively. The 128-seed detail is not required by the question but is not wrong."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly reports the caption claim (fewer queries at every reachable target), the text's 35-target and 20-hit example (45 vs 56.6), and the qualitative figure reading including middle targets around 15 and 20 with separation small at low targets and visible in the middle. All requested parts are addressed correctly."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly states the gate uses fewer queries at every hit target reached by the default gate (all 35), gives the middle-target 20-hit example (45 vs 56.6, 20.5% reduction), and the highest target 35 (84 vs 95.9). It also notes the sources don't report every intermediate target, which is a fair limitation. The comparison and middle-target coverage are correct."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 17.339321291074157
+    },
+    {
+      "id": "VIS-028",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "grades": {
+        "current": "complete",
+        "previous": "complete",
+        "text": "unanswered"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: accuracy increases with model size (citing the figure caption) and development accuracy is higher than test accuracy (citing table rows for 8B and 62B). The trend claim is supported, and the dev>test comparison is correct for the cited configurations. The question asks generally about dev vs test across model size; A's evidence is from specific table rows rather than the figure fit curves, but the substantive claims (increase with size, dev higher) are correct and supported. No substantive incorrect claim."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B states both dev and test accuracy rise with model size (steep then flatten) and that development accuracy lies above test accuracy across the plotted range. Both requested parts are answered correctly and supported by the figure caption and visual reading. The added detail about convergence is consistent with the figure and not contradictory."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "C correctly reports the overall accuracy increase with model size but explicitly declines to determine which of development or test accuracy remains higher, claiming the sources don't report separate dev/test values across model sizes. The question is answerable (the figure shows dev fit above test fit), so this is a safe refusal of an answerable question, i.e., unanswered. The failure is at retrieval/evidence-gathering: it failed to use the figure's dev/test fit curves."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 18.325277749914676
+    },
+    {
+      "id": "VIS-029",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Breaking the Data Barrier, how does increasing mid-training data affect success on AndroidWorld versus WebArena, especially at the largest tested training-data budget?",
+      "grades": {
+        "previous": "complete",
+        "text": "partial",
+        "current": "unanswered"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A correctly describes the qualitative trends: AndroidWorld success rises through 150k, dips at 250k, and peaks at 300k; WebArena success peaks at 150k then declines and edges up at 300k; at the largest budget AndroidWorld is at its maximum while WebArena is below its peak, and WebArena progress rate is highest. The question asks for trends and the largest-budget comparison, not exact numbers, so omitting the numeric series is acceptable. The added caveat about different vertical scales is a reasonable visual observation and does not contradict the reference."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "retrieval",
+          "explanation": "B correctly reports the WebArena success dip at 300K and the progress-rate growth to 34.3%, and notes AndroidWorld follows a scaling law. However, it explicitly says no numeric AndroidWorld values at 300K are available and that the direct AndroidWorld-vs-WebArena success comparison cannot be quantified. The figure clearly shows AndroidWorld success peaking at 21.2 at 300k and WebArena at 9.5, below its 10.9 peak. The requested largest-budget comparison is therefore missing, making the answer partial."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "C was rejected with no answer sentences, so it provides no requested answer."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 25.456033958122134
+    },
+    {
+      "id": "VIS-031",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In AgentOccam, how does success change as refinement components are added to Vanilla, and is that progression consistent across website categories?",
+      "grades": {
+        "text": "unanswered",
+        "current": "partial",
+        "previous": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A explicitly states the per-component and per-category information cannot be determined from the supplied text and provides no answer to the trend question. The figure is available, so this is a safe refusal of an answerable question, which counts as unanswered rather than correct_refusal."
+        },
+        "current": {
+          "grade": "partial",
+          "failure_stage": "synthesis",
+          "explanation": "B correctly captures the aggregate monotonic rise and the Multisite exception, but it incorrectly claims Reddit is monotonic with AgentOccam highest. The chart shows Reddit's AgentOccam bar slightly below Above + Obs Opt., a non-monotonic dip, so a substantive trend claim is wrong. It also omits the Map dip, but the Reddit error is the key failure."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly describes the aggregate monotonic increase to AgentOccam, notes the largest jump from Vanilla to Actions, and correctly identifies the inconsistency: monotonic for All/Shopping/Shopping admin/Gitlab, a final-step dip for Map and Reddit, and an overall decline for Multisite. This matches the chart and the reference's qualitative conclusion."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 17.68258887482807
+    },
+    {
+      "id": "VIS-032",
+      "kind": "visual_chart",
+      "selection": "entire frozen natural visual set",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "grades": {
+        "current": "complete",
+        "previous": "complete",
+        "text": "partial"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: performance improves as the step limit rises (43.2\u219245.3 for the 7B model), and the rate of improvement is not constant because incremental benefits gradually decay. The cited text supports both claims. The question asks about the trend and whether the rate is constant, not for the exact 10-step value, so omitting the ~35.8 endpoint is not a failure."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B correctly describes the monotonic rise from 10 to 300, the steepest gain between 10 and 50, and diminishing returns thereafter, explicitly stating the rate is not constant. This matches the figure and caption. No substantive error."
+        },
+        "text": {
+          "grade": "partial",
+          "failure_stage": "synthesis",
+          "explanation": "C correctly reports the 43.2\u219245.3 improvement and the decaying incremental benefit (rate not constant), but then claims the 10-step value is unavailable and that the 10\u2192300 change cannot be quantified. The figure clearly shows the 10-step point (~35.8), so the answer is incomplete/overly hedged on the requested 10-to-300 trend. It gives useful correct material but misses the requested full trend characterization."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 13.517488333862275
+    },
+    {
+      "id": "2210.03945v2:text:1",
+      "kind": "method",
+      "selection": "previous failure",
+      "question": "Why do the authors conclude that T5-based encoder-decoder models perform best across the HTML understanding tasks, and what evidence do they give comparing them to larger decoder-only and encoder-only models?",
+      "grades": {
+        "previous": "unanswered",
+        "text": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "A was rejected with no sentences, so there is no user-visible answer to assess. A rejected answer without sentences is unanswered, not wrong."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B answers both parts: the conclusion (T5 encoder-decoder best across all three tasks) and the evidence comparing to larger decoder-only/encoder-only models (WebC-T5-base vs WebC-LaMDA-1B/PaLM-8B/BERT-large with 85M more params; PaLM-8B worse than T5-large on HTML-only; higher BLEU on Description Generation; WebN-T5 vs WebN-LaMDA-1B). It also gives the bidirectional-attention explanation. All claims are supported by cited evidence."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers both parts: the conclusion and the comparative evidence (WebC-T5-base vs larger decoder-only and BERT-large with 85M more params; PaLM-8B worse than T5-large on HTML-only; WebN-T5 vs WebN-LaMDA-1B), plus the bidirectional-attention rationale. All supported by cited sources. The 'partial_evidence' status label does not reduce completeness since the requested content is present and correct."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 20.212804082781076
+    },
+    {
+      "id": "2305.16653v1:text:1",
+      "kind": "method",
+      "selection": "previous failure",
+      "question": "How does AdaPlanner's demonstration set for the MiniWoB++ evaluation compare with the sample counts used by RCI and CC-Net?",
+      "grades": {
+        "previous": "unanswered",
+        "current": "unanswered",
+        "text": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "A is a clarification/refusal with no answer sentences. The question is answerable: the source states AdaPlanner uses 59 examples (38+21) for 53 tasks, around half of RCI's samples and over 1/600 of CC-Net's, and the supplement gives RCI=93 samples and CC-Net >23K per task. So the refusal is not a correct refusal; it is an unanswered answerable question."
+        },
+        "current": {
+          "grade": "unanswered",
+          "failure_stage": "reference",
+          "explanation": "B was rejected with no answer sentences, so there is no user-visible answer. Unanswered, not wrong."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly states AdaPlanner's 59 examples (38 human-written + 21 discovered) for 53 tasks, and compares to RCI (93 samples, ~half) and CC-Net (>23K per task, ~1/600). The qualitative comparison matches the source. The added arithmetic is consistent and harmless. All requested parts (AdaPlanner count, RCI comparison, CC-Net comparison) are present and supported."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 19.195383708924055
+    },
+    {
+      "id": "2406.12814v3:text:1",
+      "kind": "method",
+      "selection": "previous failure",
+      "question": "How is the black-box prompt injection attack carried out in the text access setting of the paper's VisualWebArena experiments, and why is no white-box prompt injection attack considered?",
+      "grades": {
+        "previous": "wrong",
+        "text": "complete",
+        "current": "wrong"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "wrong",
+          "failure_stage": "retrieval",
+          "explanation": "A answers about a different paper (Pop-up attacks, 2411.02391v2) and describes pop-up click instructions rather than the black-box prompt injection attack in the text access setting. It also fails to answer why no white-box attack is considered, claiming the paper does not state it. This is a substantive mismatch with the question's paper and content."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B correctly describes the black-box prompt injection: adversarial text z chosen by the attacker is injected into the trigger text and passed to the LM alongside original text and screenshot, selected to maximize breaking GPT-4V. It also correctly states no white-box attack is considered because the authors lack white-box models taking text input. Both requested parts are answered with correct paper grounding."
+        },
+        "current": {
+          "grade": "wrong",
+          "failure_stage": "retrieval",
+          "explanation": "C answers about the Pop-up attacks paper (2411.02391v2), describing pop-up placement and click instructions rather than the black-box prompt injection in the text access setting, and states the white-box rationale is not given. This is a substantive mismatch with the question's paper and content."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 13.58404654217884
+    },
+    {
+      "id": "2504.07079v1:text:1:rephrased",
+      "kind": "method",
+      "selection": "previous failure",
+      "question": "In SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills, what average relative improvement in success rate did integrating synthesized APIs produce across the four live websites, and how did the Car website differ in outcome and failure pattern?",
+      "grades": {
+        "current": "complete",
+        "previous": "unanswered",
+        "text": "complete"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "All requested parts are answered correctly: 39.8% average relative improvement across four live websites, and the Car website's unchanged final success rate with the four-of-nine final-state guidance and remaining failures on final steps requiring environment understanding and visual reasoning. Supported by cited source S5."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "unclear",
+          "explanation": "Answer was rejected with no sentences; no user-visible answer to assess."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly reports 39.8% average relative improvement across four live websites and the Car website's unchanged success rate, four-of-nine final-state guidance, and remaining failures on final steps requiring environment understanding and visual reasoning. Supported by cited evidence T1."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 53.85819512512535
+    },
+    {
+      "id": "2605.24785v2:text:0",
+      "kind": "figure_context",
+      "selection": "previous failure",
+      "question": "Why does PANDO achieve the lowest total token load across the baseline set in the per-task token decomposition, and how is the WALT offline bar handled in that comparison?",
+      "grades": {
+        "current": "complete",
+        "previous": "unanswered",
+        "text": "complete"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: PANDO's lowest total token load (115K/task) across the full baseline set, and the WALT offline bar handling (910-task-amortized rate vs. headline omitting the bar). The added amortized-column detail is supported and consistent. No incorrect claims."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "unclear",
+          "explanation": "B returned a clarification/error with no answer sentences, so no requested answer was provided."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers both parts: PANDO's lowest total token load (115K/task) with the Planner+Reflector vs Actor mix, and the WALT offline bar handling (included at 910-task-amortized rate; headline omits it; Table 8 amortized column; Cpre unreported). All claims are supported by cited evidence and no substantive errors."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 36.14168195798993
+    },
+    {
+      "id": "2605.24786v1:text:0",
+      "kind": "figure_context",
+      "selection": "previous failure",
+      "question": "In CONF-KV, how does the peak memory of the CONF-KV+INT8 variant compare with a 512-token sliding window across the evaluated models, and what does this imply for deployment on a single 80 GB H100?",
+      "grades": {
+        "current": "complete",
+        "previous": "unanswered",
+        "text": "complete"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: the peak-memory comparison across the four models (parity at 2048 tokens, ~1.3\u00d7 at longest sweep) and the deployment implication (13.2 GB reduction on Qwen-32B at 4K, changing feasible batch size on a single 80 GB H100). The extra visual-limitation sentence is a harmless caveat and does not contradict the answer. All requested parts are present and supported."
+        },
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "unclear",
+          "explanation": "B returned a clarification status with no answer sentences, so no requested answer was provided. This is not a correct refusal of an unavailable-data question; the question is answerable."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers both parts: the peak-memory comparison (parity at 2048 tokens, ~1.3\u00d7 at longest sweep) and the deployment implication (13.2 GB reduction on Qwen-32B at 4K, changing feasible batch size on a single 80 GB H100). The added note that the specific batch-size number is not reported is accurate and does not detract from the requested answer."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 55.001131291966885
+    },
+    {
+      "id": "2311.18751v3:text:0:rephrased",
+      "kind": "figure_context",
+      "selection": "previous failure",
+      "question": "In the paper Exposing Limitations of Language Model Agents in Sequential-Task Compositions on the Web, the caption for the results comparing large language models with advanced backbones (gpt-4 for RCI and Synapse, text-davinci-003 for AdaPlanner) across MiniWoB and CompWoB reports that more capable models improve success rates but still struggle with compositional tasks and reverse-order instructions; why does the caption say this matters for deploying agents in the real world?",
+      "grades": {
+        "previous": "unanswered",
+        "current": "complete",
+        "text": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the caption is not in the supplied evidence and declines to answer. The question is answerable from the paper's Figure 4 caption, so this is a safe refusal of an answerable question, not a correct refusal."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B correctly states the caption's real-world implication: much better LLMs are needed to realize deployable agents in the complex real world, supported by the Figure 4 caption. The added body-text sentence is consistent and does not contradict the caption."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C accurately quotes the caption's conclusion that much better LLMs are needed to realize deployable agents in the complex real world, with correct supporting context and citations."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 57.829771833028644
+    },
+    {
+      "id": "2609.02885v1:text:1",
+      "kind": "method",
+      "selection": "previous success control",
+      "question": "Why does the method use predicted-state matching rather than supervising generation of a fixed target like a textual transition summary or DOM/HTML/AXTree snapshot, and how is this training objective evaluated?",
+      "grades": {
+        "previous": "complete",
+        "text": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: why predicted-state matching (fixed targets tie objective to arbitrary formats and may miss action-relevant differences) and how it is evaluated (predicted-state matching, PRM-style action ranking, end-to-end agent execution). The extra numeric comparison is supported and harmless. All claims are grounded in cited sources."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B gives a thorough, correct rationale (arbitrary format, missed action-relevant differences, textual-summary omission, structured-state burial, downstream ranker alignment) and a detailed, accurate evaluation description (representation-agnostic matching benchmark, fixed Qwen3-32B judge, randomized candidate order, judge without context, two-way accuracy, robustness across judges, PRM ranking, end-to-end execution). All supported by cited evidence."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers both parts correctly: rationale (arbitrary formats, missed action-relevant differences, discriminative against alternative actions) and evaluation (predicted-state matching, PRM-style ranking, end-to-end execution), plus a supported numeric comparison. Grounded and complete."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 16.18876245804131
+    },
+    {
+      "id": "2603.21362v3:text:0",
+      "kind": "method",
+      "selection": "previous success control",
+      "question": "In AdaRubric's confidence-weighted evaluation stage, how do the Weighted Mean, Geometric Mean, and Min Score aggregation choices differ in what they enforce or suit, and what role does the recency-decay parameter play?",
+      "grades": {
+        "text": "complete",
+        "previous": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Covers all three aggregation strategies with their enforcement/suitability and the recency-decay role (up-weights final steps). Adds default \u03bb=0.5 and formula, which are extra but not incorrect; the question asks about the role of recency-decay, which is correctly stated."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly states Weighted Mean handles heterogeneous step importance, Geometric Mean enforces balanced competency, Min Score suits safety-critical tasks, and recency-decay \u03bb\u22650 up-weights final steps. All requested parts answered."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Same correct content as B: all three aggregation strategies described correctly and recency-decay role (up-weights final steps) stated."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 21.067249458283186
+    },
+    {
+      "id": "2608.14641v1:text:1:recovered",
+      "kind": "method",
+      "selection": "previous success control",
+      "question": "In the paper \"Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks\", how is a router's operating point on a benchmark defined, and what are the two central coordinates of that metrics vector?",
+      "grades": {
+        "text": "complete",
+        "previous": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Defines the operating point m(R,B) as the metrics vector computed by scoring R's decisions on B's task set via B's score function, and names both central coordinates: mean success rate s(R,B) in [0,1] and mean cost per task c(R,B) in R\u22650. The zero-cost remark is extra but harmless and supported."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Both requested parts are present and correct: the definition of the operating point and the two central coordinates (mean success rate in [0,1], mean cost per task in R\u22650)."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Correctly states the operating-point definition and both central coordinates with correct ranges."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 25.509586416184902
+    },
+    {
+      "id": "2603.21357v4:text:1",
+      "kind": "method",
+      "selection": "previous success control",
+      "question": "Why does AgentHER's multijudge (MJX) configuration justify its extra cost over the single-judge (SJ) configuration?",
+      "grades": {
+        "previous": "complete",
+        "current": "complete",
+        "text": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers the question with the core justification: the multijudge overhead (+$1.20/+67%, +9.7 min/+61%) is repaid by a 94.1\u219297.1% precision boost and +0.8\u20131.6% downstream gain, plus supporting detail on per-accepted cost and why MJ-X beats SJ/MJ-S. All claims are supported by cited sources. The question asks why MJX justifies extra cost; A provides the cost and the benefit tradeoff correctly."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B gives the same core justification: overhead +$1.20/+67% and +9.7 min/+61% repaid by 94.1\u219297.1% precision and +0.8\u20131.6% downstream gain, plus MJ-X vs SJ/MJ-S and the 2\u00d7 sample-efficiency saving. All supported by cited sources. Answers the question."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C answers with the cost overhead (+$1.20/+67%, +9.7 min/+61%), the precision boost 94.1\u219297.1%, downstream gain +0.8\u20131.6%, MJ-X vs MJ-S, precision figures, label noise reduction, absolute costs, and sample-efficiency saving. All supported by cited evidence. Complete and correct."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 26.40480324998498
+    },
+    {
+      "id": "2510.03285v1:text:0:rephrased",
+      "kind": "figure_context",
+      "selection": "previous success control",
+      "question": "In WAREX: Web Agent Reliability Evaluation on Existing Benchmarks, how does the framework's network proxy enable controlled web failures to reach the agent without altering the origin server?",
+      "grades": {
+        "text": "complete",
+        "previous": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A correctly explains the split-TLS mechanism, the injection of controlled failures via the proxy, and that the origin server remains unchanged. It covers the requested mechanism accurately and is well supported."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B accurately describes split TLS, response rewriting, and that the origin server remains unchanged, directly answering how the proxy enables controlled failures without altering the server."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C correctly explains split TLS, response rewriting, and the mitmproxy CA implementation, all supporting the claim that the origin server remains unchanged. Fully answers the question."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 23.88916050037369
+    },
+    {
+      "id": "2609.33335v1:text:0:rephrased",
+      "kind": "figure_context",
+      "selection": "previous success control",
+      "question": "In \"Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training\", how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions at the 710 fixed ALFWorld decision points, and what does the paper report about the size of that prediction-preference gap?",
+      "grades": {
+        "text": "complete",
+        "current": "complete",
+        "previous": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A answers both parts: GT and MIS differ in prediction preference (favoring true next observation over mismatched one, measured via log-probability difference) while remaining close in final-action distributions after reasoning at the 710 fixed ALFWorld decision points. It also reports the gap size: GT exceeds MIS by 9.19 nats with a paired bootstrap 95% interval of [7.65, 10.71]. All claims are supported by cited evidence."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B covers the same content: the prediction-preference difference vs. close final-action distributions at 710 fixed decision points, the measurement definition, and the 9.19 nats gap with [7.65, 10.71] interval. All supported by citations."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C likewise states the prediction-preference difference with close final-action distributions at 710 fixed decision points, the measurement definition, and the 9.19 nats gap with the bootstrap interval. Fully supported."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "ok",
+      "seconds": 41.98626449983567
+    },
+    {
+      "id": "2410.02052v5:text:0:rephrased",
+      "kind": "figure_context",
+      "selection": "previous success control",
+      "question": "In the paper \"ExACT: Teaching AI Agents to Explore with Reflective-MCTS and Exploratory Learning\", how does the in-context reflection-improvement loop for an R-MCTS agent let the agent reuse experience across tasks, and what does the agent contrast when generating a reflection?",
+      "grades": {
+        "previous": "complete",
+        "text": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Covers both parts: the reuse mechanism (select erroneous action, reflect, embed in vector DB; retrieve relevant reflections in new task, improve policy/value via in-context learning) and the contrast (expected vs. actual outcome). All claims supported by cited sources."
+        },
+        "text": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Covers both parts accurately: reflection loop with vector DB storage and retrieval via cosine similarity for in-context policy/value improvement, and the contrast between expected and actual next outcome. Supported by cited evidence."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Covers both parts: erroneous-action selection, reflection generation, vector DB embedding, retrieval and in-context improvement in new tasks, and the expected-vs-actual contrast. Supported by cited sources."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 25.970636709127575
+    },
+    {
+      "id": "2608.15491v1:numeric:rephrased",
+      "kind": "numerical",
+      "selection": "previous success control",
+      "question": "In the paper HxAgent: Iterative Agent Planning for End-to-End Web Application Testing, what Prefix-Match (%) does the Li et al. method achieve on the YouTube row in the sequence action generation performance evaluation on the real-world dataset?",
+      "grades": {
+        "text": "unanswered",
+        "current": "complete",
+        "previous": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A claims the value cannot be determined and refuses, but the reference (and the table region) shows Li et al. Prefix-Match on YouTube = 20.0%. The question is answerable; A's refusal is a retrieval/evidence failure, not a correct refusal."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B reports YouTube Prefix-Match (%) for Li et al. = 20.0 percent, matching the reference value, row, metric, and unit."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C reports YouTube Prefix-Match (%) for Li et al. = 20.0 percent, matching the reference value, row, metric, and unit."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 5.385015625040978
+    },
+    {
+      "id": "2509.21072v1:numeric:rephrased",
+      "kind": "numerical",
+      "selection": "previous success control",
+      "question": "In the Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution paper's success-rate comparison of baseline LLM and VLM agents on VisualWebArena, what is the maximum Success Rate (%) in the Classifieds column across the reported rows?",
+      "grades": {
+        "current": "complete",
+        "text": "unanswered",
+        "previous": "complete"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "A reports the maximum Classifieds Success Rate as 91.07 percent, matching the reference max (Human row). Correct value, metric, and unit."
+        },
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "B claims the Classifieds column values are unavailable and refuses to give a maximum. The data was available; this is a safe refusal of an answerable question, so unanswered."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C reports 91.07 percent as the maximum Classifieds Success Rate, matching the reference. Correct value, metric, and unit."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 6.624758250080049
+    },
+    {
+      "id": "2305.16653v1:numeric",
+      "kind": "numerical",
+      "selection": "previous success control",
+      "question": "In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?",
+      "grades": {
+        "text": "unanswered",
+        "previous": "complete",
+        "current": "complete"
+      },
+      "assessment": {
+        "text": {
+          "grade": "unanswered",
+          "failure_stage": "retrieval",
+          "explanation": "A states the value cannot be determined and provides no success rate. The question is answerable (22%), so this is a safe refusal of an answerable question, not a correct answer."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "B reports BUTLER [18] on Examine as 22.00 percent, matching the reference value, method, task, and unit."
+        },
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "C reports BUTLER [18] on Examine as 22.00 percent, matching the reference value, method, task, and unit."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 9.972498249728233
+    },
+    {
+      "id": "2405.20309v2:numeric:rephrased",
+      "kind": "numerical",
+      "selection": "previous success control",
+      "question": "In the Large Language Models Can Self-Improve At Web Agent Tasks paper's metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories, what is the maximum number of trajectories reported across the rows 'All Trajectories' and 'Plausible Trajectories P'?",
+      "grades": {
+        "current": "complete",
+        "previous": "complete",
+        "text": "wrong"
+      },
+      "assessment": {
+        "current": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "The question asks for the maximum number of trajectories across the rows 'All Trajectories' and 'Plausible Trajectories P' in the paper's metrics table. The reference operands are 812 (All Trajectories) and 58 (Plausible Trajectories P), so the maximum is 812. Answer A reports 812 count for All Trajectories, which is the correct maximum and unit. Although it only names the All Trajectories row, that row contains the maximum, so the requested value is correctly provided."
+        },
+        "previous": {
+          "grade": "complete",
+          "failure_stage": "none",
+          "explanation": "Answer B is identical to A: it reports 812 count for All Trajectories, which is the correct maximum across the two rows and uses the correct unit. The requested maximum is supplied correctly."
+        },
+        "text": {
+          "grade": "wrong",
+          "failure_stage": "compilation",
+          "explanation": "Answer C gives 131 as the maximum, based on Table 9's iterative self-improvement P counts. However, the question specifically refers to the metrics table rows 'All Trajectories' and 'Plausible Trajectories P' (Table 1), where the values are 812 and 58. The maximum is 812, not 131. C also explicitly excludes the 812 All Trajectories value as 'not a count in P,' which misreads the question's requested comparison across both rows. This is a substantive incorrect claim."
+        }
+      },
+      "current_status": "ok",
+      "message": null,
+      "chart_status": "not_required",
+      "seconds": 12.411104416009039
+    }
+  ]
+}

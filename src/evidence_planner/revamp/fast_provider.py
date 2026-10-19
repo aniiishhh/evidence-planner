@@ -1,4 +1,4 @@
-"""OpenRouter transport selected after the requested Baseten route returned 429."""
+"""DeepSeek on the explicitly selected OpenRouter inference.net endpoint."""
 
 import json
 import os
@@ -10,7 +10,8 @@ from dotenv import load_dotenv
 from evidence_planner.provider import Voyager
 
 MODEL = "deepseek/deepseek-v4.1-flash-1017:nitro"
-PROVIDER = "deepinfra/fp8"
+PROVIDER = "inference-net/fp8"
+SERVED_PROVIDER = "InferenceNet"
 
 
 class FastProvider(Voyager):
@@ -40,6 +41,6 @@ class FastProvider(Voyager):
         # Provider supports response_format; never silently discard the source schema.
         result = super().request(endpoint, actual, replay=replay, gateway_addons=None)
         response = result["response"]
-        if response.get("provider") != "DeepInfra" or response.get("model") != MODEL.removesuffix(":nitro"):
+        if response.get("provider") != SERVED_PROVIDER or response.get("model") != MODEL.removesuffix(":nitro"):
             raise ValueError("OpenRouter returned an unexpected model/provider")
         return result

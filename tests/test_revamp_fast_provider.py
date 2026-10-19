@@ -23,12 +23,12 @@ def test_model_provider_schema_and_cache_are_preserved(tmp_path):
         payload = json.loads(request.content)
         calls.append(payload)
         assert payload["model"] == MODEL
-        assert payload["provider"] == {"only": ["deepinfra/fp8"], "allow_fallbacks": False}
+        assert payload["provider"] == {"only": ["inference-net/fp8"], "allow_fallbacks": False}
         assert payload["reasoning"] == {"enabled": False}
         assert "reasoning_effort" not in payload
         assert payload["response_format"] == schema
         return httpx.Response(
-            200, json={"model": MODEL.removesuffix(":nitro"), "provider": "DeepInfra", "choices": []}
+            200, json={"model": MODEL.removesuffix(":nitro"), "provider": "InferenceNet", "choices": []}
         )
 
     p = provider(tmp_path, handler)
@@ -54,6 +54,19 @@ def test_unexpected_provider_is_rejected(tmp_path):
             p.request("embeddings", {})
     finally:
         p.close()
+
+
+def test_generation_accepts_only_the_exact_audited_transport_migration(monkeypatch):
+    from evidence_planner.revamp import publication
+
+    path, historical, current = publication.TRANSPORT_MIGRATION
+    monkeypatch.setattr(publication, 'sha', lambda _: current)
+    assert publication.binding_matches(path, historical)
+    assert publication.binding_matches(path, current)
+    assert not publication.binding_matches('other.py', historical)
+    assert not publication.binding_matches(path, 'unrelated historical version')
+    monkeypatch.setattr(publication, 'sha', lambda _: 'another implementation edit')
+    assert not publication.binding_matches(path, historical)
 
 
 def test_publication_keeps_older_partial_when_retry_loses_source_coverage():
