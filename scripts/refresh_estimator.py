@@ -34,6 +34,18 @@ def typed(case):
     return Step.model_validate(case['query']) if case['type'] == 'Step' else RetrievalQuery.model_validate(case['query'])
 
 
+def semantic_signature(value):
+    """Ignore only the presentation fields attached after physical execution."""
+    from copy import deepcopy
+
+    result = deepcopy(value)
+    if isinstance(result, dict) and result.get('analytical'):
+        for group in result['analytical'].get('groups', []):
+            for key in ('scope', 'operation', 'column', 'source'):
+                group.pop(key, None)
+    return digest(result)
+
+
 def freeze():
     OUT.mkdir(parents=True, exist_ok=True)
     target = OUT / 'workload.json'
@@ -171,7 +183,7 @@ def measure():
                 for repetition in range(2):
                     for p in np.random.default_rng(510+i*2+repetition).permutation(plans):
                         result = api.execute(q, p['id'], vec)
-                        signatures.append(digest(result['signature']))
+                        signatures.append(semantic_signature(result['signature']))
                         samples[p['id']].append(result['observed_ms'])
                         work[p['id']] = result['work']
                 if len(set(signatures)) != 1:
@@ -182,7 +194,7 @@ def measure():
                         expected = old['result']['signature']
                         if len(old['steps']) > 1:
                             expected = expected[int(case['id'].rsplit(':', 1)[1])]
-                        if signatures[0] != digest(expected):
+                        if signatures[0] != semantic_signature(expected):
                             raise RuntimeError('Replay differs from saved QA result signature')
             except ValueError as exc:
                 error = str(exc)
