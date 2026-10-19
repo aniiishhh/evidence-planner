@@ -1,4 +1,4 @@
-Current revamp checkpoint: see [implementation status](../docs/implementation-status.md). `evidence serve` loads the active 15-paper descriptor. `ingest_bar_relations.py` and `publish_bar_relations.py --embed --activate` are the frozen native-bar stage/publication commands; they preserve previous generations. `build_revamp_mocks.py` publishes separate fictional scales; `check_revamp_mocks.py` uses independent SQLite truth. Use fresh output paths for changed QA implementations. Do not run historical benchmarks or refit costs merely to repeat existing measurements.
+Current revamp checkpoint: see [implementation status](../docs/implementation-status.md). `evidence serve` loads the published 100-paper descriptor; the original 15-paper pilot is preserved. `ingest_bar_relations.py` and `publish_bar_relations.py --embed --activate` are the frozen native-bar stage/publication commands; they preserve previous generations. `build_revamp_mocks.py` publishes separate fictional scales; `check_revamp_mocks.py` uses independent SQLite truth. Use fresh output paths for changed QA implementations. Do not run historical benchmarks or refit costs merely to repeat existing measurements.
 
 # Script entry points
 
@@ -14,6 +14,7 @@ A script not imported by the server can still be necessary for reproducibility. 
 
 | Entry point | Purpose |
 | --- | --- |
+| `run_overall_qa.py` → `audit_overall_estimator.py` → `report_overall_results.py` | Versioned 257-question refresh, offline 24-operation route audit, then aggregation with the final 26 chart results into [overall results](../docs/overall-results.md). Read saved results by default; the first command makes paid inference calls. |
 | `validate_revamp_design.py` | Check isolated M2 schemas, source-bound examples, 26 development drafts and input/scoring separation; no ingestion or runtime publication. Explicit `--write-schemas`/`--write-manifest` freeze intentional design snapshots. |
 | `audit_revamp_dependencies.py` | Rebuild M2a static import/caller, descriptor/UI and frozen-cost binding inventory; no runtime module imports, inference or deletion. |
 | `verify_delivery.py` | Check saved-input hashes and runtime model compatibility; no inference. `--write-manifest` deliberately refreshes the local delivery inventory after changes. |
