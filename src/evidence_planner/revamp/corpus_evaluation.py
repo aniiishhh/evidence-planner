@@ -99,7 +99,8 @@ def calibrate():
 
 def evaluate():
     EVAL.mkdir(parents=True, exist_ok=True)
-    reference_path = QA / ('references-revised.json' if (QA / 'references-revised.json').exists() else 'references.json')
+    reference_path = next(QA / name for name in ['references-final.json', 'references-revised.json', 'references.json']
+                          if (QA / name).exists())
     source = read(reference_path)
     descriptor = read(BASE / 'searchable.json')
     if source['generation_id'] != descriptor['generation_id']:
@@ -219,6 +220,7 @@ def summarize(records, manifest, source, study):
             'invalid_references_retained': len(manifest['skipped_invalid_references']),
             'annotation_statuses': source['paper_statuses']}, 'results': groups,
         'reference_revision': source.get('revision'),
+        'annotation_recovery': source.get('recovery'),
         'estimator': [s['test_summary'] for s in study],
         'qualification': 'One expanded-corpus development assessment with fallible automatic judging; invalid references and unassessed predictions are explicit. No independent-human accuracy or new paired-RAG comparison is claimed. Inference costs exclude ingestion, embeddings, QA annotation and judging; missing usage cost is unavailable, not proven free.',
         'records': records}

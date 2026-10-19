@@ -1,0 +1,264 @@
+{
+  "paper_id": "2405.20309v2",
+  "bindings": {
+    "originals": "ae162bfec39c6cb1238e6261eac4d0e828a9426728e995c8fc844c40c95e7095",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2405.20309v2:numeric",
+      "question": "In the Large Language Models Can Self-Improve At Web Agent Tasks paper's metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories, what is the maximum number of trajectories reported across the rows 'All Trajectories' and 'Plausible Trajectories P'?",
+      "answer": "812",
+      "quote": "",
+      "id": "2405.20309v2:numeric:rephrased",
+      "paper_ids": [
+        "2405.20309v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2405.20309v2:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "short_name": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "caption": "Table 1: Metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories. Approximately 43% of trajectories in P successfully completed the task, up from ~7% with no filtering, indicating useful learning signal is introduced by filtering using self-critiques and information from the environment.",
+        "header": "#",
+        "reference": {
+          "exact_fraction": "812",
+          "decimal_approximation": "812",
+          "operation": "max",
+          "unit": "count",
+          "count": 2,
+          "selected_rows": [
+            "All Trajectories"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2405.20309v2-table-0:b0:r0:c1",
+              "row": "All Trajectories",
+              "group": "",
+              "value": "812",
+              "unit": "count",
+              "source": {
+                "text": "812",
+                "word_ids": [
+                  "2405.20309v2:p4:w393"
+                ],
+                "boxes": [
+                  [
+                    267.051025390625,
+                    653.7999267578125,
+                    280.50067138671875,
+                    662.766357421875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.20309v2-table-0",
+              "header": "#"
+            },
+            {
+              "id": "measurement:2405.20309v2-table-0:b0:r1:c1",
+              "row": "Plausible Trajectories P",
+              "group": "",
+              "value": "58",
+              "unit": "count",
+              "source": {
+                "text": "58",
+                "word_ids": [
+                  "2405.20309v2:p4:w401"
+                ],
+                "boxes": [
+                  [
+                    271.5299987792969,
+                    663.762939453125,
+                    280.49639892578125,
+                    672.7293701171875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.20309v2-table-0",
+              "header": "#"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2405.20309v2-table-0:b0:r0:c1",
+          "measurement:2405.20309v2-table-0:b0:r1:c1"
+        ],
+        "region_ids": [
+          "region:2405.20309v2-table-0"
+        ],
+        "source_text": "Table 1: Metrics on the proportion of trajectories that successfully completed the task in the set of plausible trajectories kept in P after filtering out low-quality trajectories. Approximately 43% of trajectories in P successfully completed the task, up from ~7% with no filtering, indicating useful learning signal is introduced by filtering using self-critiques and information from the environment."
+      },
+      "review": {
+        "task_id": "2405.20309v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table context, rows, and max operation; answer 812 matches the larger of 812 and 58."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "812",
+        "decimal_approximation": "812",
+        "operation": "max",
+        "unit": "count",
+        "count": 2,
+        "selected_rows": [
+          "All Trajectories"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2405.20309v2-table-0:b0:r0:c1",
+            "row": "All Trajectories",
+            "group": "",
+            "value": "812",
+            "unit": "count",
+            "source": {
+              "text": "812",
+              "word_ids": [
+                "2405.20309v2:p4:w393"
+              ],
+              "boxes": [
+                [
+                  267.051025390625,
+                  653.7999267578125,
+                  280.50067138671875,
+                  662.766357421875
+                ]
+              ]
+            },
+            "region_id": "region:2405.20309v2-table-0",
+            "header": "#"
+          },
+          {
+            "id": "measurement:2405.20309v2-table-0:b0:r1:c1",
+            "row": "Plausible Trajectories P",
+            "group": "",
+            "value": "58",
+            "unit": "count",
+            "source": {
+              "text": "58",
+              "word_ids": [
+                "2405.20309v2:p4:w401"
+              ],
+              "boxes": [
+                [
+                  271.5299987792969,
+                  663.762939453125,
+                  280.49639892578125,
+                  672.7293701171875
+                ]
+              ]
+            },
+            "region_id": "region:2405.20309v2-table-0",
+            "header": "#"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2405.20309v2:numeric"
+    },
+    {
+      "task_id": "2405.20309v2:text:0",
+      "question": "In the Large Language Models Can Self-Improve At Web Agent Tasks paper's caption describing the synthetic-data pipeline for fine-tuning LLM agents on WebArena tasks, how does the pipeline move from collecting initial trajectories to fine-tuning the base LLM agent, and what role does generating novel out-of-domain tasks play in that process?",
+      "answer": "The pipeline first collects an initial set of trajectories, filters out low-quality trajectories in an unsupervised fashion, and keeps the remainder as synthetic in-domain examples. It then prompts the base LLM to generate novel out-of-domain tasks along with hypothetical solution trajectories by providing a few in-domain examples. Finally, the base LLM agent is fine-tuned on each of three distinct synthetic training data mixtures and evaluated.",
+      "quote": "We first collect an initial set of trajectories, filter out low-quality trajectories in an unsupervised fashion, and keep the remainder as synthetic in-domain examples.",
+      "id": "2405.20309v2:text:0:rephrased",
+      "paper_ids": [
+        "2405.20309v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2405.20309v2:text:0",
+        "kind": "figure_context",
+        "title": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "short_name": "Large Language Models Can Self-Improve At Web Agent Tasks",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: We generate synthetic data to fine-tune LLM agents to accomplish WebArena tasks such as \"Add this product to my wishlist\". Step 1: We first collect an initial set of trajectories, filter out low-quality trajectories in an unsupervised fashion, and keep the remainder as synthetic in-domain examples. We prompt our base LLM to generate novel out-of-domain tasks along with hypothetical solution trajectories by providing a few in-domain examples. Step 2: We then fine-tune our base LLM agent on each of the three distinct synthetic training data mixtures and evaluate performance.",
+        "source_ids": [
+          "passage:2405.20309v2:paragraph:#/texts/14:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2405.20309v2:texts/14:text-0"
+        ],
+        "region_ids": [
+          "2405.20309v2-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2405.20309v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Caption-based question about pipeline steps and role of out-of-domain generation; answer is fully supported by the caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The pipeline first collects an initial set of trajectories, filters out low-quality trajectories in an unsupervised fashion, and keeps the remainder as synthetic in-domain examples. It then prompts the base LLM to generate novel out-of-domain tasks along with hypothetical solution trajectories by providing a few in-domain examples. Finally, the base LLM agent is fine-tuned on each of three distinct synthetic training data mixtures and evaluated.",
+        "source_quote": "We first collect an initial set of trajectories, filter out low-quality trajectories in an unsupervised fashion, and keep the remainder as synthetic in-domain examples."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2405.20309v2:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3434.115583077073,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3174,
+        "completion_tokens": 312,
+        "total_tokens": 3486,
+        "cost": 0.00056766696,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00056766696,
+          "upstream_inference_prompt_cost": 0.00043007496,
+          "upstream_inference_completions_cost": 0.000137592
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2525.7495418190956,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1346,
+        "completion_tokens": 127,
+        "total_tokens": 1473,
+        "cost": 0.000253869,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000253869,
+          "upstream_inference_prompt_cost": 0.000197862,
+          "upstream_inference_completions_cost": 5.6007e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

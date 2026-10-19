@@ -1,0 +1,914 @@
+{
+  "paper_id": "2510.03285v1",
+  "bindings": {
+    "tasks": "4e99a529ebcaa6ffc415b81a619f1d178a7a4fa36a4b5068460da52e666cf95f",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2510.03285v1:numeric",
+      "question": "In WAREX's Table 2 comparison of original Proxy - No Fault efficiency metrics versus Improved or \"Fixed\" versions across all benchmarks, how many reported rows have a Tokensin value (in thousands of tokens, lower preferred)?",
+      "answer": "15",
+      "quote": "Comparison between the original Proxy - No Fault efficiency metrics calculated by WAREX and the metrics for the Improved or \"Fixed\" versions. This shows results across all benchmarks.",
+      "id": "2510.03285v1:numeric",
+      "paper_ids": [
+        "2510.03285v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2510.03285v1:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "WAREX: Web Agent Reliability Evaluation on Existing Benchmarks",
+        "short_name": "WAREX",
+        "caption": "Table 2: Comparison between the original Proxy - No Fault efficiency metrics calculated by WAREX and the metrics for the Improved or \"Fixed\" versions. This shows results across all benchmarks. \u2206Succ. is the percent drop vs. the original run. ! \u2191 indicates that the metric is preferable when higher, while ! \u2193 indicates that the metric is preferable when lower.",
+        "header": "Tokensin \u2193",
+        "reference": {
+          "exact_fraction": "15",
+          "decimal_approximation": "15",
+          "operation": "count",
+          "unit": null,
+          "count": 15,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r0:c3",
+              "row": "WebArena Proxy - No Fault",
+              "group": "Metrics",
+              "value": "40.1",
+              "unit": "thousand_count",
+              "source": {
+                "text": "40.1k",
+                "word_ids": [
+                  "2510.03285v1:p12:w177"
+                ],
+                "boxes": [
+                  [
+                    306.73931884765625,
+                    364.906982421875,
+                    326.91375732421875,
+                    373.8733825683594
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r10:c3",
+              "row": "WebVoyager Proxy - No Fault",
+              "group": "Metrics",
+              "value": "82.9",
+              "unit": "thousand_count",
+              "source": {
+                "text": "82.9k",
+                "word_ids": [
+                  "2510.03285v1:p12:w271"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    504.0679931640625,
+                    326.9136962890625,
+                    513.0343627929688
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r11:c3",
+              "row": "WebVoyager Network Error",
+              "group": "Metrics",
+              "value": "126.8",
+              "unit": "thousand_count",
+              "source": {
+                "text": "126.8k",
+                "word_ids": [
+                  "2510.03285v1:p12:w279"
+                ],
+                "boxes": [
+                  [
+                    304.4976806640625,
+                    514.031005859375,
+                    329.15533447265625,
+                    522.9974365234375
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r12:c3",
+              "row": "WebVoyager Network Error - Fixed",
+              "group": "Metrics",
+              "value": "86.5",
+              "unit": "thousand_count",
+              "source": {
+                "text": "86.5k",
+                "word_ids": [
+                  "2510.03285v1:p12:w289"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    523.9929809570312,
+                    326.9136962890625,
+                    532.9594116210938
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r13:c3",
+              "row": "WebVoyager Server Error",
+              "group": "Metrics",
+              "value": "98.2",
+              "unit": "thousand_count",
+              "source": {
+                "text": "98.2k",
+                "word_ids": [
+                  "2510.03285v1:p12:w297"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    533.9559936523438,
+                    326.9136962890625,
+                    542.9224243164062
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r14:c3",
+              "row": "WebVoyager Server Error - Fixed",
+              "group": "Metrics",
+              "value": "85.4",
+              "unit": "thousand_count",
+              "source": {
+                "text": "85.4k",
+                "word_ids": [
+                  "2510.03285v1:p12:w307"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    543.9189453125,
+                    326.9136962890625,
+                    552.8853759765625
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r1:c3",
+              "row": "WebArena Network Error",
+              "group": "Metrics",
+              "value": "7.3",
+              "unit": "thousand_count",
+              "source": {
+                "text": "7.3k",
+                "word_ids": [
+                  "2510.03285v1:p12:w185"
+                ],
+                "boxes": [
+                  [
+                    308.9808654785156,
+                    374.8689880371094,
+                    324.67205810546875,
+                    383.83538818359375
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r2:c3",
+              "row": "WebArena Network Error - Fixed",
+              "group": "Metrics",
+              "value": "11.9",
+              "unit": "thousand_count",
+              "source": {
+                "text": "11.9k",
+                "word_ids": [
+                  "2510.03285v1:p12:w195"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    384.8320007324219,
+                    326.9136962890625,
+                    393.79840087890625
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r3:c3",
+              "row": "WebArena Server Error",
+              "group": "Metrics",
+              "value": "7.0",
+              "unit": "thousand_count",
+              "source": {
+                "text": "7.0k",
+                "word_ids": [
+                  "2510.03285v1:p12:w203"
+                ],
+                "boxes": [
+                  [
+                    308.9808654785156,
+                    394.7950134277344,
+                    324.67205810546875,
+                    403.76141357421875
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r4:c3",
+              "row": "WebArena Server Error - Fixed",
+              "group": "Metrics",
+              "value": "10.9",
+              "unit": "thousand_count",
+              "source": {
+                "text": "10.9k",
+                "word_ids": [
+                  "2510.03285v1:p12:w213"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    404.75701904296875,
+                    326.9136962890625,
+                    413.7234191894531
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r5:c3",
+              "row": "REAL Proxy - No Fault",
+              "group": "Metrics",
+              "value": "136.7",
+              "unit": "thousand_count",
+              "source": {
+                "text": "136.7k",
+                "word_ids": [
+                  "2510.03285v1:p12:w224"
+                ],
+                "boxes": [
+                  [
+                    304.4976806640625,
+                    434.4869689941406,
+                    329.15533447265625,
+                    443.453369140625
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r6:c3",
+              "row": "REAL Network Error",
+              "group": "Metrics",
+              "value": "36.7",
+              "unit": "thousand_count",
+              "source": {
+                "text": "36.7k",
+                "word_ids": [
+                  "2510.03285v1:p12:w232"
+                ],
+                "boxes": [
+                  [
+                    306.7392578125,
+                    444.4499816894531,
+                    326.9136962890625,
+                    453.4163818359375
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r7:c3",
+              "row": "REAL Network Error - Fixed",
+              "group": "Metrics",
+              "value": "101.2",
+              "unit": "thousand_count",
+              "source": {
+                "text": "101.2k",
+                "word_ids": [
+                  "2510.03285v1:p12:w242"
+                ],
+                "boxes": [
+                  [
+                    304.4976806640625,
+                    454.4129943847656,
+                    329.15533447265625,
+                    463.37939453125
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r8:c3",
+              "row": "REAL Server Error",
+              "group": "Metrics",
+              "value": "89",
+              "unit": "thousand_count",
+              "source": {
+                "text": "89k",
+                "word_ids": [
+                  "2510.03285v1:p12:w250"
+                ],
+                "boxes": [
+                  [
+                    310.10162353515625,
+                    464.375,
+                    323.55126953125,
+                    473.3414001464844
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            },
+            {
+              "id": "measurement:2510.03285v1-table-2:b0:r9:c3",
+              "row": "REAL Server Error - Fixed",
+              "group": "Metrics",
+              "value": "139.7",
+              "unit": "thousand_count",
+              "source": {
+                "text": "139.7k",
+                "word_ids": [
+                  "2510.03285v1:p12:w260"
+                ],
+                "boxes": [
+                  [
+                    304.4976806640625,
+                    474.3380126953125,
+                    329.15533447265625,
+                    483.3044128417969
+                  ]
+                ]
+              },
+              "region_id": "region:2510.03285v1-table-2",
+              "header": "Tokensin \u2193"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2510.03285v1-table-2:b0:r0:c3",
+          "measurement:2510.03285v1-table-2:b0:r10:c3",
+          "measurement:2510.03285v1-table-2:b0:r11:c3",
+          "measurement:2510.03285v1-table-2:b0:r12:c3",
+          "measurement:2510.03285v1-table-2:b0:r13:c3",
+          "measurement:2510.03285v1-table-2:b0:r14:c3",
+          "measurement:2510.03285v1-table-2:b0:r1:c3",
+          "measurement:2510.03285v1-table-2:b0:r2:c3",
+          "measurement:2510.03285v1-table-2:b0:r3:c3",
+          "measurement:2510.03285v1-table-2:b0:r4:c3",
+          "measurement:2510.03285v1-table-2:b0:r5:c3",
+          "measurement:2510.03285v1-table-2:b0:r6:c3",
+          "measurement:2510.03285v1-table-2:b0:r7:c3",
+          "measurement:2510.03285v1-table-2:b0:r8:c3",
+          "measurement:2510.03285v1-table-2:b0:r9:c3"
+        ],
+        "region_ids": [
+          "region:2510.03285v1-table-2"
+        ],
+        "source_text": "Table 2: Comparison between the original Proxy - No Fault efficiency metrics calculated by WAREX and the metrics for the Improved or \"Fixed\" versions. This shows results across all benchmarks. \u2206Succ. is the percent drop vs. the original run. ! \u2191 indicates that the metric is preferable when higher, while ! \u2193 indicates that the metric is preferable when lower."
+      },
+      "review": {
+        "task_id": "2510.03285v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies Table 2, the Tokensin column, and the population (all reported rows in the comparison). The count of 15 matches the 15 listed measurements. Wording 'reported rows' is clear and the metric/unit are stated."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "15",
+        "decimal_approximation": "15",
+        "operation": "count",
+        "unit": null,
+        "count": 15,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r0:c3",
+            "row": "WebArena Proxy - No Fault",
+            "group": "Metrics",
+            "value": "40.1",
+            "unit": "thousand_count",
+            "source": {
+              "text": "40.1k",
+              "word_ids": [
+                "2510.03285v1:p12:w177"
+              ],
+              "boxes": [
+                [
+                  306.73931884765625,
+                  364.906982421875,
+                  326.91375732421875,
+                  373.8733825683594
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r10:c3",
+            "row": "WebVoyager Proxy - No Fault",
+            "group": "Metrics",
+            "value": "82.9",
+            "unit": "thousand_count",
+            "source": {
+              "text": "82.9k",
+              "word_ids": [
+                "2510.03285v1:p12:w271"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  504.0679931640625,
+                  326.9136962890625,
+                  513.0343627929688
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r11:c3",
+            "row": "WebVoyager Network Error",
+            "group": "Metrics",
+            "value": "126.8",
+            "unit": "thousand_count",
+            "source": {
+              "text": "126.8k",
+              "word_ids": [
+                "2510.03285v1:p12:w279"
+              ],
+              "boxes": [
+                [
+                  304.4976806640625,
+                  514.031005859375,
+                  329.15533447265625,
+                  522.9974365234375
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r12:c3",
+            "row": "WebVoyager Network Error - Fixed",
+            "group": "Metrics",
+            "value": "86.5",
+            "unit": "thousand_count",
+            "source": {
+              "text": "86.5k",
+              "word_ids": [
+                "2510.03285v1:p12:w289"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  523.9929809570312,
+                  326.9136962890625,
+                  532.9594116210938
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r13:c3",
+            "row": "WebVoyager Server Error",
+            "group": "Metrics",
+            "value": "98.2",
+            "unit": "thousand_count",
+            "source": {
+              "text": "98.2k",
+              "word_ids": [
+                "2510.03285v1:p12:w297"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  533.9559936523438,
+                  326.9136962890625,
+                  542.9224243164062
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r14:c3",
+            "row": "WebVoyager Server Error - Fixed",
+            "group": "Metrics",
+            "value": "85.4",
+            "unit": "thousand_count",
+            "source": {
+              "text": "85.4k",
+              "word_ids": [
+                "2510.03285v1:p12:w307"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  543.9189453125,
+                  326.9136962890625,
+                  552.8853759765625
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r1:c3",
+            "row": "WebArena Network Error",
+            "group": "Metrics",
+            "value": "7.3",
+            "unit": "thousand_count",
+            "source": {
+              "text": "7.3k",
+              "word_ids": [
+                "2510.03285v1:p12:w185"
+              ],
+              "boxes": [
+                [
+                  308.9808654785156,
+                  374.8689880371094,
+                  324.67205810546875,
+                  383.83538818359375
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r2:c3",
+            "row": "WebArena Network Error - Fixed",
+            "group": "Metrics",
+            "value": "11.9",
+            "unit": "thousand_count",
+            "source": {
+              "text": "11.9k",
+              "word_ids": [
+                "2510.03285v1:p12:w195"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  384.8320007324219,
+                  326.9136962890625,
+                  393.79840087890625
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r3:c3",
+            "row": "WebArena Server Error",
+            "group": "Metrics",
+            "value": "7.0",
+            "unit": "thousand_count",
+            "source": {
+              "text": "7.0k",
+              "word_ids": [
+                "2510.03285v1:p12:w203"
+              ],
+              "boxes": [
+                [
+                  308.9808654785156,
+                  394.7950134277344,
+                  324.67205810546875,
+                  403.76141357421875
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r4:c3",
+            "row": "WebArena Server Error - Fixed",
+            "group": "Metrics",
+            "value": "10.9",
+            "unit": "thousand_count",
+            "source": {
+              "text": "10.9k",
+              "word_ids": [
+                "2510.03285v1:p12:w213"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  404.75701904296875,
+                  326.9136962890625,
+                  413.7234191894531
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r5:c3",
+            "row": "REAL Proxy - No Fault",
+            "group": "Metrics",
+            "value": "136.7",
+            "unit": "thousand_count",
+            "source": {
+              "text": "136.7k",
+              "word_ids": [
+                "2510.03285v1:p12:w224"
+              ],
+              "boxes": [
+                [
+                  304.4976806640625,
+                  434.4869689941406,
+                  329.15533447265625,
+                  443.453369140625
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r6:c3",
+            "row": "REAL Network Error",
+            "group": "Metrics",
+            "value": "36.7",
+            "unit": "thousand_count",
+            "source": {
+              "text": "36.7k",
+              "word_ids": [
+                "2510.03285v1:p12:w232"
+              ],
+              "boxes": [
+                [
+                  306.7392578125,
+                  444.4499816894531,
+                  326.9136962890625,
+                  453.4163818359375
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r7:c3",
+            "row": "REAL Network Error - Fixed",
+            "group": "Metrics",
+            "value": "101.2",
+            "unit": "thousand_count",
+            "source": {
+              "text": "101.2k",
+              "word_ids": [
+                "2510.03285v1:p12:w242"
+              ],
+              "boxes": [
+                [
+                  304.4976806640625,
+                  454.4129943847656,
+                  329.15533447265625,
+                  463.37939453125
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r8:c3",
+            "row": "REAL Server Error",
+            "group": "Metrics",
+            "value": "89",
+            "unit": "thousand_count",
+            "source": {
+              "text": "89k",
+              "word_ids": [
+                "2510.03285v1:p12:w250"
+              ],
+              "boxes": [
+                [
+                  310.10162353515625,
+                  464.375,
+                  323.55126953125,
+                  473.3414001464844
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          },
+          {
+            "id": "measurement:2510.03285v1-table-2:b0:r9:c3",
+            "row": "REAL Server Error - Fixed",
+            "group": "Metrics",
+            "value": "139.7",
+            "unit": "thousand_count",
+            "source": {
+              "text": "139.7k",
+              "word_ids": [
+                "2510.03285v1:p12:w260"
+              ],
+              "boxes": [
+                [
+                  304.4976806640625,
+                  474.3380126953125,
+                  329.15533447265625,
+                  483.3044128417969
+                ]
+              ]
+            },
+            "region_id": "region:2510.03285v1-table-2",
+            "header": "Tokensin \u2193"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2510.03285v1:text:0",
+      "question": "How does the WAREX framework's proxy enable controlled web failures to reach the agent without altering the origin server, according to the Figure 1 caption?",
+      "answer": "The proxy splits TLS between client and server and runs an injection script with web failure logic defined by Type (network delay, 5xx, JS error, popup) and Frequency (exact/regex URL targeting, k'th/every-k/random n occurrences). It rewrites selected responses and returns a modified page to the agent, which uses it to decide its next action, while the server remains unchanged.",
+      "quote": "The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged.",
+      "id": "2510.03285v1:text:0",
+      "paper_ids": [
+        "2510.03285v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2510.03285v1:text:0",
+        "kind": "figure_context",
+        "title": "WAREX: Web Agent Reliability Evaluation on Existing Benchmarks",
+        "short_name": "WAREX",
+        "section": [
+          "3 WAREX FRAMEWORK",
+          "3.1 HIGH-LEVEL ARCHITECTURE"
+        ],
+        "source_text": "Figure 1: WAREX Framework. A network proxy splits TLS between client and server and runs an injection script with web failure logic: Type (failure mode - network delay, 5xx, JS error, popup) and Frequency (targeting injection policy - exact/regex URL(s); k'th/every-k/random n occurrences). The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged.",
+        "source_ids": [
+          "passage:2510.03285v1:paragraph:#/texts/29:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2510.03285v1:texts/29:text-0"
+        ],
+        "region_ids": [
+          "2510.03285v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2510.03285v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question is tied to the Figure 1 caption and asks how the proxy enables controlled failures without altering the server. The answer restates caption content (split TLS, injection script, Type/Frequency, rewriting responses, server unchanged) without adding unseen image details. Supported."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The proxy splits TLS between client and server and runs an injection script with web failure logic defined by Type (network delay, 5xx, JS error, popup) and Frequency (exact/regex URL targeting, k'th/every-k/random n occurrences). It rewrites selected responses and returns a modified page to the agent, which uses it to decide its next action, while the server remains unchanged.",
+        "source_quote": "The proxy rewrites selected responses and returns a modified page to the agent which it uses to decide its next action, while the server remains unchanged."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2510.03285v1:text:1",
+      "question": "Why does WAREX's proxy perform \"split TLS\" rather than simply forwarding encrypted traffic, and how does this support fault injection?",
+      "answer": "Split TLS lets the proxy hold one encrypted connection to the client (presenting an interception certificate) and a separate encrypted connection to the origin server, so it can decrypt client requests, apply the Web Failure Logic, and re-encrypt traffic to the server. This enables it to forward the normal HTTPS response unchanged or rewrite it according to the injection rules, while the origin server and its content remain unchanged.",
+      "quote": "it holds one encrypted connection to the client (presenting an interception certificate) and a separate encrypted connection to the origin server, so it can decrypt client requests, apply Web Failure Logic, and re-encrypt traffic to the server.",
+      "id": "2510.03285v1:text:1",
+      "paper_ids": [
+        "2510.03285v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2510.03285v1:text:1",
+        "kind": "method",
+        "title": "WAREX: Web Agent Reliability Evaluation on Existing Benchmarks",
+        "short_name": "WAREX",
+        "section": [
+          "3 WAREX FRAMEWORK",
+          "3.1 HIGH-LEVEL ARCHITECTURE"
+        ],
+        "source_text": "The high-level architecture of WAREX is shown in Figure 1. A client (web agent) issues a request to visit a website to execute a benchmark task; that request is routed through a proxy that implements the injection logic for controlled faults (e.g., delays, HTTP 4xx/5xx responses, JavaScript failures, popups/overlays) and terminates TLS. The proxy performs \"split TLS\": it holds one encrypted connection to the client (presenting an interception certificate) and a separate encrypted connection to the origin server, so it can decrypt client requests, apply Web Failure Logic, and re-encrypt traffic to the server. An Injection Script specifies the failure Type (e.g., 4xx network delay, 5xx server error, JS failure, popup/overlay) and the Frequency rules that determine when injections occur (e.g., exact URL or regex match, k-th occurrence of URL, first k occurrences, every k-th occurrence, or random selection n times). The proxy may forward the origin server's normal HTTPS response unchanged or rewrite it according to the Web Failure Logic; the agent observes the resulting Modified Webpage and decides its next action accordingly, while the origin server and its content remain unchanged. WAREX also allo",
+        "source_ids": [
+          "passage:2510.03285v1:paragraph:#/texts/30:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2510.03285v1:texts/30:text-0",
+          "anchor:2510.03285v1:texts/30:text-1"
+        ],
+        "region_ids": [
+          "2510.03285v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2510.03285v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks why split TLS is used and how it supports fault injection. The answer is directly supported by the method passage: one encrypted connection to client with interception certificate, separate to origin, decrypt requests, apply Web Failure Logic, re-encrypt; forward unchanged or rewrite; origin unchanged. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Split TLS lets the proxy hold one encrypted connection to the client (presenting an interception certificate) and a separate encrypted connection to the origin server, so it can decrypt client requests, apply the Web Failure Logic, and re-encrypt traffic to the server. This enables it to forward the normal HTTPS response unchanged or rewrite it according to the injection rules, while the origin server and its content remain unchanged.",
+        "source_quote": "it holds one encrypted connection to the client (presenting an interception certificate) and a separate encrypted connection to the origin server, so it can decrypt client requests, apply Web Failure Logic, and re-encrypt traffic to the server."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6787.372374907136,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3871,
+        "completion_tokens": 496,
+        "total_tokens": 4367,
+        "cost": 0.000787773,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000787773,
+          "upstream_inference_prompt_cost": 0.000569037,
+          "upstream_inference_completions_cost": 0.000218736
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3419.1954997368157,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 4221,
+        "completion_tokens": 283,
+        "total_tokens": 4504,
+        "cost": 0.00074529,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00074529,
+          "upstream_inference_prompt_cost": 0.000620487,
+          "upstream_inference_completions_cost": 0.000124803
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

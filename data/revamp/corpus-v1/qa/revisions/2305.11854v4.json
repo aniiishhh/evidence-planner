@@ -1,0 +1,261 @@
+{
+  "paper_id": "2305.11854v4",
+  "bindings": {
+    "originals": "fc8b2f71d1492fff94764c19352d138ea3e08608e6673686a75fc52860c56ea4",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2305.11854v4:numeric",
+      "question": "In the WebGUM dataset-size study reported in \"Multimodal Web Navigation with Instruction-Finetuned Foundation Models\", what average success rate (in percent) is reported for the T5-XL (Gur et al., 2022) configuration?",
+      "answer": "48.4 percent",
+      "quote": "",
+      "id": "2305.11854v4:numeric:rephrased",
+      "paper_ids": [
+        "2305.11854v4"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2305.11854v4:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "short_name": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "caption": "Table 4: Average success rate of WebGUM with different dataset sizes. We observe the larger the dataset size is, the higher the success rate is. Surprisingly, our approach outperforms previous state-of-the-art by over 7.3% even with 2.8K-episode dataset (about 25% of the previous dataset curated by Liu et al. (2018)).",
+        "header": "Success Rate",
+        "reference": {
+          "exact_fraction": "242/5",
+          "decimal_approximation": "48.4",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "T5-XL (Gur et al., 2022)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2305.11854v4-table-4:b0:r0:c3",
+              "row": "T5-XL (Gur et al., 2022)",
+              "group": "",
+              "value": "48.4",
+              "unit": "percent",
+              "source": {
+                "text": "48.4%",
+                "word_ids": [
+                  "2305.11854v4:p20:w348"
+                ],
+                "boxes": [
+                  [
+                    389.7972412109375,
+                    381.9507751464844,
+                    408.325439453125,
+                    389.1238708496094
+                  ]
+                ]
+              },
+              "region_id": "region:2305.11854v4-table-4",
+              "header": "Success Rate"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2305.11854v4-table-4:b0:r0:c3"
+        ],
+        "region_ids": [
+          "region:2305.11854v4-table-4"
+        ],
+        "source_text": "Table 4: Average success rate of WebGUM with different dataset sizes. We observe the larger the dataset size is, the higher the success rate is. Surprisingly, our approach outperforms previous state-of-the-art by over 7.3% even with 2.8K-episode dataset (about 25% of the previous dataset curated by Liu et al. (2018))."
+      },
+      "review": {
+        "task_id": "2305.11854v4:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table context (dataset-size study), metric (average success rate in percent), and row (T5-XL). Operation is lookup; answer 48.4 percent matches the cited cell. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "242/5",
+        "decimal_approximation": "48.4",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "T5-XL (Gur et al., 2022)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2305.11854v4-table-4:b0:r0:c3",
+            "row": "T5-XL (Gur et al., 2022)",
+            "group": "",
+            "value": "48.4",
+            "unit": "percent",
+            "source": {
+              "text": "48.4%",
+              "word_ids": [
+                "2305.11854v4:p20:w348"
+              ],
+              "boxes": [
+                [
+                  389.7972412109375,
+                  381.9507751464844,
+                  408.325439453125,
+                  389.1238708496094
+                ]
+              ]
+            },
+            "region_id": "region:2305.11854v4-table-4",
+            "header": "Success Rate"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2305.11854v4:numeric"
+    },
+    {
+      "task_id": "2305.11854v4:text:0",
+      "question": "In \"Multimodal Web Navigation with Instruction-Finetuned Foundation Models\", why does the caption describing the MiniWoB++ input-perturbation evaluation conclude that WebGUM, especially with multimodality, is more robust to input corruptions than previous methods?",
+      "answer": "The caption explains that the perturbation evaluation tests three corruption types (extra HTML at the top or bottom, and task-irrelevant attributes such as coordinate information), and reports that \"while all the methods are affected by input corruptions to some extent, WebGUM, especially with multimodality, achieves significantly better performances than previous method.\" Thus, although every method degrades under corruption, WebGUM's success rate under perturbation remains substantially higher, which is the basis for the robustness conclusion.",
+      "quote": "while all the methods are affected by input corruptions to some extent, WebGUM, especially with multimodality, achieves significantly better performances than previous method.",
+      "id": "2305.11854v4:text:0:rephrased",
+      "paper_ids": [
+        "2305.11854v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2305.11854v4:text:0",
+        "kind": "figure_context",
+        "title": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "short_name": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "section": [
+          "5 RESULTS",
+          "5.1 TEMPORAL AND LOCAL VISUAL PERCEPTION FOR GROUNDED WEB NAVIGATION"
+        ],
+        "source_text": "Figure 6: (Left) Example of input perturbation for MiniWoB++ evaluation, taken from click-button. We prepare three different types of perturbations at test time: adding extra HTML at the top of the original input HTML (left) or at the bottom (middle), and adding task-irrelevant attributes in each element (right) such as coordinate information (left, right, top, bottom). (Right) Average success rate of perturbation evaluation on MiniWoB++. The results reveal that while all the methods are affected by input corruptions to some extent, WebGUM, especially with multimodality, achieves significantly better performances than previous method.",
+        "source_ids": [
+          "passage:2305.11854v4:paragraph:#/texts/185:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2305.11854v4:texts/185:text-0"
+        ],
+        "region_ids": [
+          "2305.11854v4-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2305.11854v4:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why the caption concludes WebGUM is more robust; answer accurately paraphrases the caption's three perturbation types and the quoted conclusion. No unseen-image details added; supported by source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption explains that the perturbation evaluation tests three corruption types (extra HTML at the top or bottom, and task-irrelevant attributes such as coordinate information), and reports that \"while all the methods are affected by input corruptions to some extent, WebGUM, especially with multimodality, achieves significantly better performances than previous method.\" Thus, although every method degrades under corruption, WebGUM's success rate under perturbation remains substantially higher, which is the basis for the robustness conclusion.",
+        "source_quote": "while all the methods are affected by input corruptions to some extent, WebGUM, especially with multimodality, achieves significantly better performances than previous method."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2305.11854v4:text:0"
+    },
+    {
+      "task_id": "2305.11854v4:text:1",
+      "question": "In \"Multimodal Web Navigation with Instruction-Finetuned Foundation Models\", how does WebGUM use multimodal input to solve web-based tasks such as the email-forwarding episode on MiniWoB++?",
+      "answer": "In the email-inbox-forward-nl episode, the agent must click the email from the proper sender and type the correct receiver to forward it according to the instruction. The caption states that \"WebGUMmakes use of both HTML and image screenshot information to adapt a pre-trained instruction-finetuned foundation model to solve challenging web-based tasks,\" so the agent grounds its actions in both the page's HTML structure and its visual screenshot rather than a single modality.",
+      "quote": "WebGUMmakes use of both HTML and image screenshot information to adapt a pre-trained instruction-finetuned foundation model to solve challenging web-based tasks.",
+      "id": "2305.11854v4:text:1:rephrased",
+      "paper_ids": [
+        "2305.11854v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2305.11854v4:text:1",
+        "kind": "figure_context",
+        "title": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "short_name": "Multimodal Web Navigation with Instruction-Finetuned Foundation Models",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: Example episode on MiniWoB++ (Shi et al., 2017; Liu et al., 2018) (email-inbox-forward-nl). The agent clicks the email from the proper sender, and types the correct receiver to forward that email, to satisfy the given instruction (e.g. Find Gisele's email and forward it to Siana, please). WebGUMmakes use of both HTML and image screenshot information to adapt a pre-trained instruction-finetuned foundation model to solve challenging web-based tasks.",
+        "source_ids": [
+          "passage:2305.11854v4:paragraph:#/texts/13:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2305.11854v4:texts/13:text-0"
+        ],
+        "region_ids": [
+          "2305.11854v4-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2305.11854v4:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper and episode; answer correctly restates the caption's description of using HTML and screenshot information. No invented conditions or unsupported claims."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "In the email-inbox-forward-nl episode, the agent must click the email from the proper sender and type the correct receiver to forward it according to the instruction. The caption states that \"WebGUMmakes use of both HTML and image screenshot information to adapt a pre-trained instruction-finetuned foundation model to solve challenging web-based tasks,\" so the agent grounds its actions in both the page's HTML structure and its visual screenshot rather than a single modality.",
+        "source_quote": "WebGUMmakes use of both HTML and image screenshot information to adapt a pre-trained instruction-finetuned foundation model to solve challenging web-based tasks."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2305.11854v4:text:1"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4490.87354214862,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3834,
+        "completion_tokens": 496,
+        "total_tokens": 4330,
+        "cost": 0.00074583096,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00074583096,
+          "upstream_inference_prompt_cost": 0.00052709496,
+          "upstream_inference_completions_cost": 0.000218736
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2294.1762497648597,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1700,
+        "completion_tokens": 225,
+        "total_tokens": 1925,
+        "cost": 0.000349125,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000349125,
+          "upstream_inference_prompt_cost": 0.0002499,
+          "upstream_inference_completions_cost": 9.9225e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

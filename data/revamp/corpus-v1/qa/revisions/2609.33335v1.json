@@ -1,0 +1,112 @@
+{
+  "paper_id": "2609.33335v1",
+  "bindings": {
+    "originals": "2e764d35837b03e878d10d675ae2173d1e800388e37f811755f3e6a4a57fa481",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2609.33335v1:text:0",
+      "question": "In \"Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training\", how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions at the 710 fixed ALFWorld decision points, and what does the paper report about the size of that prediction-preference gap?",
+      "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+      "quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning.",
+      "id": "2609.33335v1:text:0:rephrased",
+      "paper_ids": [
+        "2609.33335v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.33335v1:text:0",
+        "kind": "figure_context",
+        "title": "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training",
+        "short_name": "Does Learning to Predict the World Help Agents Act? Auditing World-Mod",
+        "section": [
+          "3 ANALYSIS RESULTS",
+          "3.4 TRAINING RESHAPES ACTION GENERATION WITHOUT REQUIRING CORRECT OBSERVATION CONTENT"
+        ],
+        "source_text": "Figure 3 shows that GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning. We compare both at 710 fixed ALFWorld decision points. Prediction preference measures how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71]. Appendix C.1 gives the scoring details.",
+        "source_ids": [
+          "passage:2609.33335v1:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33335v1:texts/159:text-0"
+        ],
+        "region_ids": [
+          "2609.33335v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2609.33335v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, the GT/MIS conditions, the 710 fixed ALFWorld decision points, the prediction-preference metric, and asks for the reported gap size. The answer matches the source: differing predictive preferences with close final-action distributions, log-probability difference metric, GT exceeding MIS by 9.19 nats with 95% interval [7.65, 10.71]. No invented conditions or answers; operation matches the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+        "source_quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2609.33335v1:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2429.2005002498627,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1390,
+        "completion_tokens": 206,
+        "total_tokens": 1596,
+        "cost": 0.00025867296,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00025867296,
+          "upstream_inference_prompt_cost": 0.00016782696,
+          "upstream_inference_completions_cost": 9.0846e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1844.7349583730102,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 635,
+        "completion_tokens": 137,
+        "total_tokens": 772,
+        "cost": 0.000153762,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000153762,
+          "upstream_inference_prompt_cost": 9.3345e-05,
+          "upstream_inference_completions_cost": 6.0417e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

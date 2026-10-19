@@ -1,0 +1,150 @@
+{
+  "paper_id": "2604.18131v1",
+  "bindings": {
+    "tasks": "b55e83af5274b9ed40abcba7369c2a6fb16816212b540202b1d3d8dadd72583f",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.18131v1:text:0",
+      "question": "According to the caption for the figure comparing self-evolution agent paradigms, how does the proposed Meta-Learning-Driven Evolution differ from the earlier Experience-Driven and Adversarial Evolution paradigms in terms of what the agent relies on and how much human effort is needed?",
+      "answer": "The earlier paradigms still depend on human-designed components: Experience-Driven Evolution updates agents through predefined tasks and external rewards, and Adversarial Evolution, though its tasks and rewards are agent-generated, still has a cooperative pipeline that requires human setup. In contrast, Meta-Learning-Driven Evolution lets agents autonomously explore and compress environments into reusable world knowledge for adaptation, achieving a task- and reward-free paradigm with minimal human intervention.",
+      "quote": "Our Meta-Learning-Driven Evolution enables agents to autonomously explore and compress environments into reusable world knowledge for adaptation, achieving a task- and reward-free paradigm with minimal human intervention.",
+      "id": "2604.18131v1:text:0",
+      "paper_ids": [
+        "2604.18131v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.18131v1:text:0",
+        "kind": "figure_context",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "short_name": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via Wo",
+        "section": [
+          "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration"
+        ],
+        "source_text": "Figure 1 Progression of self-evolution agent paradigms. Left: Experience-Driven Evolution updates agents through predefined tasks and external rewards, requiring extensive human effort to design these components. Center: Adversarial Evolution employs a challenger-solver dynamic where one proposes harder tasks and the other improves to solve them; while tasks and rewards are agent-generated, the cooperative pipeline still requires human setup. Right: Our Meta-Learning-Driven Evolution enables agents to autonomously explore and compress environments into reusable world knowledge for adaptation, achieving a task- and reward-free paradigm with minimal human intervention.",
+        "source_ids": [
+          "passage:2604.18131v1:paragraph:#/texts/15:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.18131v1:texts/15:text-0"
+        ],
+        "region_ids": [
+          "2604.18131v1-picture-5"
+        ]
+      },
+      "review": {
+        "task_id": "2604.18131v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the figure caption comparing self-evolution paradigms and asks for the contrast in reliance and human effort. The answer is fully supported by the caption text: Experience-Driven uses predefined tasks and external rewards requiring human effort; Adversarial Evolution has agent-generated tasks/rewards but still requires human setup; Meta-Learning-Driven is task- and reward-free with minimal human intervention. No invented conditions or answers; the quote supports the key claim. The question does not require unseen image details beyond the caption content."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The earlier paradigms still depend on human-designed components: Experience-Driven Evolution updates agents through predefined tasks and external rewards, and Adversarial Evolution, though its tasks and rewards are agent-generated, still has a cooperative pipeline that requires human setup. In contrast, Meta-Learning-Driven Evolution lets agents autonomously explore and compress environments into reusable world knowledge for adaptation, achieving a task- and reward-free paradigm with minimal human intervention.",
+        "source_quote": "Our Meta-Learning-Driven Evolution enables agents to autonomously explore and compress environments into reusable world knowledge for adaptation, achieving a task- and reward-free paradigm with minimal human intervention."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.18131v1:text:1",
+      "question": "In the methodology, why do the authors ground their Native Evolution implementation in web agents, and what obstacle do they identify when moving from the conceptual framework to a functional autonomous agent?",
+      "answer": "They use web navigation as a representative and challenging testbed because it requires handling highly unstructured and dynamic environments. The obstacle is that standard LLMs are typically trained for reactive instruction-following and lack the inherent instinct to explore for the sake of knowledge.",
+      "quote": "standard LLMs are typically trained for reactive instruction-following and lack the inherent instinct to explore for the sake of knowledge.",
+      "id": "2604.18131v1:text:1",
+      "paper_ids": [
+        "2604.18131v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.18131v1:text:1",
+        "kind": "method",
+        "title": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via World Knowledge Exploration",
+        "short_name": "Training LLM Agents for Spontaneous, Reward-Free Self-Evolution via Wo",
+        "section": [
+          "3 Methodology"
+        ],
+        "source_text": "While the principles of Native Evolution are domain-agnostic, we ground our implementation in the context of web agents to provide a concrete illustration of our approach. Web navigation serves as a representative and challenging testbed, as it requires the agent to handle highly unstructured and dynamic environments. However, bridging the gap between this conceptual framework and a functional autonomous agent reveals a significant hurdle: standard LLMs are typically trained for reactive instruction-following and lack the inherent instinct to explore for the sake of knowledge.",
+        "source_ids": [
+          "passage:2604.18131v1:paragraph:#/texts/142:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.18131v1:texts/142:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.18131v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why the authors ground Native Evolution in web agents and what obstacle they identify. The answer matches the source: web navigation is a representative, challenging testbed requiring handling of unstructured/dynamic environments; the obstacle is that standard LLMs are trained for reactive instruction-following and lack the instinct to explore for knowledge. The quote supports the obstacle claim. No hidden IDs, invented conditions, or unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "They use web navigation as a representative and challenging testbed because it requires handling highly unstructured and dynamic environments. The obstacle is that standard LLMs are typically trained for reactive instruction-following and lack the inherent instinct to explore for the sake of knowledge.",
+        "source_quote": "standard LLMs are typically trained for reactive instruction-following and lack the inherent instinct to explore for the sake of knowledge."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4826.96425030008,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 363,
+        "total_tokens": 1115,
+        "cost": 0.000270627,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000270627,
+          "upstream_inference_prompt_cost": 0.000110544,
+          "upstream_inference_completions_cost": 0.000160083
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4565.875832922757,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 976,
+        "completion_tokens": 271,
+        "total_tokens": 1247,
+        "cost": 0.000262983,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000262983,
+          "upstream_inference_prompt_cost": 0.000143472,
+          "upstream_inference_completions_cost": 0.000119511
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

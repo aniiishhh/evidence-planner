@@ -1,0 +1,198 @@
+{
+  "paper_id": "2608.14641v1",
+  "bindings": {
+    "tasks": "535754678ff58383d6f761ad92fdc08b235f3684341984051385f326170af7c2",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [],
+  "calls": [
+    {
+      "elapsed_ms": 3200.5840418860316,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1786,
+        "completion_tokens": 287,
+        "total_tokens": 2073,
+        "cost": 0.000389109,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000389109,
+          "upstream_inference_prompt_cost": 0.000262542,
+          "upstream_inference_completions_cost": 0.000126567
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotation_error",
+  "error_type": "ValueError",
+  "message": "QA tasks missing or duplicated",
+  "tasks": [
+    {
+      "task_id": "2608.14641v1:numeric",
+      "kind": "numerical",
+      "operation": "mean",
+      "title": "Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks",
+      "short_name": "Task- and Session-Level Model Routing",
+      "caption": "Table 6: Idealized cascade operating cost alongside success. Average model calls per task, mean summed latency, cost per task, and success-per-dollar (success rate divided by cost per task); RouterBench is replay, so no generation latency is logged.",
+      "header": "USD/task",
+      "reference": {
+        "exact_fraction": "21017/200000",
+        "decimal_approximation": "0.105085",
+        "operation": "mean",
+        "unit": "USD",
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2608.14641v1-table-5:b0:r0:c4",
+            "row": "RouterBench",
+            "group": "",
+            "value": "0.00099",
+            "unit": "USD",
+            "source": {
+              "text": "0.00099",
+              "word_ids": [
+                "2608.14641v1:p14:w49"
+              ],
+              "boxes": [
+                [
+                  392.8963623046875,
+                  152.1374969482422,
+                  440.0357971191406,
+                  166.64193725585938
+                ]
+              ]
+            },
+            "region_id": "region:2608.14641v1-table-5",
+            "header": "USD/task"
+          },
+          {
+            "id": "measurement:2608.14641v1-table-5:b0:r1:c4",
+            "row": "BFCL",
+            "group": "",
+            "value": "0.00151",
+            "unit": "USD",
+            "source": {
+              "text": "0.00151",
+              "word_ids": [
+                "2608.14641v1:p14:w55"
+              ],
+              "boxes": [
+                [
+                  392.8963623046875,
+                  169.5426483154297,
+                  440.0357971191406,
+                  184.04708862304688
+                ]
+              ]
+            },
+            "region_id": "region:2608.14641v1-table-5",
+            "header": "USD/task"
+          },
+          {
+            "id": "measurement:2608.14641v1-table-5:b0:r2:c4",
+            "row": "tau2-bench",
+            "group": "",
+            "value": "0.23241",
+            "unit": "USD",
+            "source": {
+              "text": "0.23241",
+              "word_ids": [
+                "2608.14641v1:p14:w61"
+              ],
+              "boxes": [
+                [
+                  392.8963623046875,
+                  186.94786071777344,
+                  440.0357971191406,
+                  201.45230102539062
+                ]
+              ]
+            },
+            "region_id": "region:2608.14641v1-table-5",
+            "header": "USD/task"
+          },
+          {
+            "id": "measurement:2608.14641v1-table-5:b0:r3:c4",
+            "row": "WebArena",
+            "group": "",
+            "value": "0.18543",
+            "unit": "USD",
+            "source": {
+              "text": "0.18543",
+              "word_ids": [
+                "2608.14641v1:p14:w67"
+              ],
+              "boxes": [
+                [
+                  392.8963623046875,
+                  204.35447692871094,
+                  440.0357971191406,
+                  218.85891723632812
+                ]
+              ]
+            },
+            "region_id": "region:2608.14641v1-table-5",
+            "header": "USD/task"
+          }
+        ]
+      },
+      "source_ids": [
+        "measurement:2608.14641v1-table-5:b0:r0:c4",
+        "measurement:2608.14641v1-table-5:b0:r1:c4",
+        "measurement:2608.14641v1-table-5:b0:r2:c4",
+        "measurement:2608.14641v1-table-5:b0:r3:c4"
+      ],
+      "region_ids": [
+        "region:2608.14641v1-table-5"
+      ],
+      "source_text": "Table 6: Idealized cascade operating cost alongside success. Average model calls per task, mean summed latency, cost per task, and success-per-dollar (success rate divided by cost per task); RouterBench is replay, so no generation latency is logged."
+    },
+    {
+      "task_id": "2608.14641v1:text:0",
+      "kind": "method",
+      "title": "Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks",
+      "short_name": "Task- and Session-Level Model Routing",
+      "section": [
+        "3 Formal Evaluation Framework"
+      ],
+      "source_text": "Definition 1 (Task, candidate, router). A task t is a tuple (xt, \u03c4t, Ct) where xt is the task input, \u03c4t \u2208 {0, 1} a tool-call requirement flag, and Ct = {c1, . . . , ck} a finite candidate pool, each candidate characterized by a task-dependent quality and a per-invocation dollar cost and latency. Difficulty descriptors are introduced later as an analysis-only candidate-agreement proxy, not as an input to the routing formalism. A router is a function R : (t, ctx,Ct) \u21a6\u2192 (c\u22c6 , conf, fb,meta), mapping a task, its context, and the candidate pool to a selected candidate c\u22c6 \u2208 Ct, a confidence, a fallback flag, and auxiliary metadata (Section 4).",
+      "source_ids": [
+        "passage:2608.14641v1:paragraph:#/texts/36:chunk-0"
+      ],
+      "anchor_ids": [
+        "anchor:2608.14641v1:texts/36:text-0"
+      ],
+      "region_ids": []
+    },
+    {
+      "task_id": "2608.14641v1:text:1",
+      "kind": "method",
+      "title": "Task- and Session-Level Model Routing: A Common-Interface Hybrid Evaluation of Four Open-Source Routers Across Four Benchmarks",
+      "short_name": "Task- and Session-Level Model Routing",
+      "section": [
+        "3 Formal Evaluation Framework"
+      ],
+      "source_text": "Definition 2 (Operating point). For router R and benchmark B, the operating point m(R, B) is the metrics vector defined in Section 4, computed by scoring R's decisions on B's task set via B's own score(t, decision) function; the two coordinates central to this paper are mean success rate s(R,B) \u2208 [0, 1] and mean cost per task c(R, B) \u2208 R\u22650. Zero cost is admissible: a replayed RouterBench cell can carry a zero logged cost, and a transport failure is detected as a zero billed cost.",
+      "source_ids": [
+        "passage:2608.14641v1:paragraph:#/texts/38:chunk-0"
+      ],
+      "anchor_ids": [
+        "anchor:2608.14641v1:texts/38:text-0"
+      ],
+      "region_ids": []
+    }
+  ]
+}

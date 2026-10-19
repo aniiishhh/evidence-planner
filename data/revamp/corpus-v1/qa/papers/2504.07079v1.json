@@ -1,0 +1,153 @@
+{
+  "paper_id": "2504.07079v1",
+  "bindings": {
+    "tasks": "dfba372b95b0903bf7b2f7812d812e410e5c7f006f3fc9f99e9ff96e8e45425f",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2504.07079v1:text:0",
+      "question": "In the SkillWeaver framework overview, how does the pipeline turn a proposed skill into a robust, reusable API, and what role does the reward model play in that process?",
+      "answer": "The Skill Proposal module (Stage I) identifies novel skills to practice from environment observations and available APIs in the skill library. For each proposed skill, the agent executes it to generate trajectories, which the reward model then evaluates; if successful, the trajectory is used to synthesize an API (Stage II). To ensure robustness, the synthesized API is tested with automatically generated test cases and debugged in the Skill Honing module (Stage III).",
+      "quote": "If successful, the trajectory is utilized to synthesize an API (Stage II).",
+      "id": "2504.07079v1:text:0",
+      "paper_ids": [
+        "2504.07079v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2504.07079v1:text:0",
+        "kind": "figure_context",
+        "title": "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills",
+        "short_name": "SkillWeaver",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: An overview of the SKILLWEAVER framework. The Skill Proposal module (Stage I) identifies novel skills to practice based on observations of the environment and available APIs in the skill library. For each proposed skill, the agent executes it to generate trajectories, which are later evaluated by the reward model. If successful, the trajectory is utilized to synthesize an API (Stage II). To ensure robustness, the synthesized API undergoes testing with automatically generated test cases and debugging within the Skill Honing module (Stage III).",
+        "source_ids": [
+          "passage:2504.07079v1:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.07079v1:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2504.07079v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2504.07079v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the SkillWeaver pipeline from the figure caption and the role of the reward model. The answer is fully supported by the source text: Stage I proposes skills, trajectories are evaluated by the reward model, successful trajectories synthesize an API (Stage II), and the API is tested/debugged in Skill Honing (Stage III). The quote is a valid excerpt. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The Skill Proposal module (Stage I) identifies novel skills to practice from environment observations and available APIs in the skill library. For each proposed skill, the agent executes it to generate trajectories, which the reward model then evaluates; if successful, the trajectory is used to synthesize an API (Stage II). To ensure robustness, the synthesized API is tested with automatically generated test cases and debugged in the Skill Honing module (Stage III).",
+        "source_quote": "If successful, the trajectory is utilized to synthesize an API (Stage II)."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2504.07079v1:text:1",
+      "question": "What average relative improvement in success rate did integrating synthesized APIs produce across the four live websites in SkillWeaver, and how did the Car website differ in outcome and failure pattern?",
+      "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+      "quote": "",
+      "id": "2504.07079v1:text:1",
+      "paper_ids": [
+        "2504.07079v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2504.07079v1:text:1",
+        "kind": "method",
+        "title": "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills",
+        "short_name": "SkillWeaver",
+        "section": [
+          "4 Results and Analysis",
+          "4.1 Experimental Results"
+        ],
+        "source_text": "Live Website Results. As shown in Table 2, integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites. For the Car website, while the final success rate remained unchanged after incorporating synthesized APIs, we observed that in four out of nine tasks, the synthesized APIs successfully guided the agent to the final state required for task completion. However, the agent still encountered failures during the final steps that demanded strong environment understanding and visual reasoning.",
+        "source_ids": [
+          "passage:2504.07079v1:paragraph:#/texts/102:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.07079v1:texts/102:text-0"
+        ],
+        "region_ids": [
+          "2504.07079v1-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2504.07079v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the average relative improvement across four live websites and how the Car website differed. The answer matches the source: 39.8% average relative improvement, Car final success rate unchanged, four of nine tasks guided to final state, failures in final steps requiring environment understanding and visual reasoning. The empty quote is acceptable since the answer is directly supported by the source text. No unsupported details."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+        "source_quote": ""
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4469.419624656439,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 722,
+        "completion_tokens": 331,
+        "total_tokens": 1053,
+        "cost": 0.000252105,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000252105,
+          "upstream_inference_prompt_cost": 0.000106134,
+          "upstream_inference_completions_cost": 0.000145971
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2730.259208008647,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 243,
+        "total_tokens": 1156,
+        "cost": 0.000241374,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000241374,
+          "upstream_inference_prompt_cost": 0.000134211,
+          "upstream_inference_completions_cost": 0.000107163
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

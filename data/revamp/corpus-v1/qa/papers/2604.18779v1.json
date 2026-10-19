@@ -1,0 +1,151 @@
+{
+  "paper_id": "2604.18779v1",
+  "bindings": {
+    "tasks": "8d166865acf1f154aa7df8fac7ace81208beac75c470fff1602cc64941a2d26f",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2604.18779v1:text:0",
+      "question": "How does Mango use Thompson sampling and a reflection agent together to decide which URLs to navigate under a limited navigation budget?",
+      "answer": "Mango models URL selection as a Multi-Armed Bandit problem and applies Thompson sampling to adaptively prioritize promising URLs during navigation. For each selected URL, the web navigation agent interacts with the browser starting from that URL; after each navigation attempt, the reflection agent evaluates the trajectory and provides feedback that updates the bandit posterior for the next attempt. This creates a loop in which reflection feedback reshapes the sampling priorities under the budget.",
+      "quote": "the reflection agent evaluates the navigation trajectory and provides feedback to update the bandit posterior for the next navigation attempt",
+      "id": "2604.18779v1:text:0",
+      "paper_ids": [
+        "2604.18779v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2604.18779v1:text:0",
+        "kind": "figure_context",
+        "title": "Mango: Multi-Agent Web Navigation via Global-View Optimization",
+        "short_name": "Mango",
+        "section": [
+          "3 Method"
+        ],
+        "source_text": "Figure 1 provides an overview of MANGO. Given the user query q and the root URL ur, MANGO first constructs and analyzes the website structure to identify a candidate set of URLs. Under a limited navigation budget, MANGO models URL selection as a Multi-Armed Bandit (MAB) problem and applies Thompson sampling to adaptively prioritize promising URLs during navigation. For each selected URL, the web navigation agent interacts with the browser to navigate starting from that URL. After each navigation attempt, the reflection agent evaluates the navigation trajectory and provides feedback to update the bandit posterior for the next navigation attempt.",
+        "source_ids": [
+          "passage:2604.18779v1:paragraph:#/texts/25:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.18779v1:texts/25:text-0",
+          "anchor:2604.18779v1:texts/25:text-1"
+        ],
+        "region_ids": [
+          "2604.18779v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2604.18779v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies Mango, the method (Thompson sampling + reflection agent), and the setting (limited navigation budget). The requested operation (explain how they work together) matches the source text. The answer is fully supported by the passage: MAB modeling, Thompson sampling prioritization, per-URL navigation, reflection feedback updating the bandit posterior. No invented conditions or answers. The quote is accurate."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Mango models URL selection as a Multi-Armed Bandit problem and applies Thompson sampling to adaptively prioritize promising URLs during navigation. For each selected URL, the web navigation agent interacts with the browser starting from that URL; after each navigation attempt, the reflection agent evaluates the trajectory and provides feedback that updates the bandit posterior for the next attempt. This creates a loop in which reflection feedback reshapes the sampling priorities under the budget.",
+        "source_quote": "the reflection agent evaluates the navigation trajectory and provides feedback to update the bandit posterior for the next navigation attempt"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2604.18779v1:text:1",
+      "question": "In Mango's decision framework, how does the agent distinguish a 'feasible' path from an 'infeasible' one, and what action follows each?",
+      "answer": "A path is 'feasible' when the answer was not found yet but the current page is relevant to the user query, possibly because the stop was due to budget constraints and the agent simply needs to visit more links or navigate deeper; in that case the agent should not give up on the path yet. A path is 'infeasible' when the page is irrelevant, a dead end, or the site is broken, or when repeated actions in the trajectory suggest no answer exists there; in that case the agent should abandon the path.",
+      "quote": "Repeated actions in the trajectory suggest no answer exists here.",
+      "id": "2604.18779v1:text:1",
+      "paper_ids": [
+        "2604.18779v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2604.18779v1:text:1",
+        "kind": "method",
+        "title": "Mango: Multi-Agent Web Navigation via Global-View Optimization",
+        "short_name": "Mango",
+        "section": [
+          "DECISION FRAMEWORK"
+        ],
+        "source_text": "feasible - The answer was not found yet, but the current page is relevant to the User Query. - The stop might be due to budget constraints, but the agent simply needs to visit more links or navigate deeper on this site. - We should NOT give up on this path yet. B. infeasible - The page is irrelevant, a dead end, or the site is broken. - Repeated actions in the trajectory suggest no answer exists here. - We should abandon this path.",
+        "source_ids": [
+          "passage:2604.18779v1:paragraph:#/texts/312:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2604.18779v1:texts/312:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2604.18779v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies Mango's decision framework and asks for the feasible/infeasible distinction and follow-up action. The answer accurately reflects the source: feasible = answer not found but page relevant, possibly budget-limited, don't give up; infeasible = irrelevant/dead end/broken site or repeated actions suggest no answer, abandon path. No invented conditions. The quote is accurate and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "A path is 'feasible' when the answer was not found yet but the current page is relevant to the user query, possibly because the stop was due to budget constraints and the agent simply needs to visit more links or navigate deeper; in that case the agent should not give up on the path yet. A path is 'infeasible' when the page is irrelevant, a dead end, or the site is broken, or when repeated actions in the trajectory suggest no answer exists there; in that case the agent should abandon the path.",
+        "source_quote": "Repeated actions in the trajectory suggest no answer exists here."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3782.5247920118272,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 373,
+        "total_tokens": 1105,
+        "cost": 0.000272097,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000272097,
+          "upstream_inference_prompt_cost": 0.000107604,
+          "upstream_inference_completions_cost": 0.000164493
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 5834.318875335157,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 965,
+        "completion_tokens": 242,
+        "total_tokens": 1207,
+        "cost": 0.000248577,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000248577,
+          "upstream_inference_prompt_cost": 0.000141855,
+          "upstream_inference_completions_cost": 0.000106722
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

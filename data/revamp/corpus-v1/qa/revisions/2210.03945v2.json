@@ -1,0 +1,111 @@
+{
+  "paper_id": "2210.03945v2",
+  "bindings": {
+    "originals": "56fb114ec059bb0657044e518c6400dca23134757395086b9854d4f1837a6003",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2210.03945v2:text:0",
+      "question": "In the paper Understanding HTML with Large Language Models, how do the canonical tasks relate to the highlighted salient element, and how do decoder-only models differ from encoder-decoder models in processing the HTML snippet?",
+      "answer": "The caption states that all canonical tasks evaluate a distinct interaction with the highlighted element, either by classifying it, generating a text description of its purpose, or applying an action during sequential navigation of a multi-page website. For decoder-only models, the caption notes they are similar to encoder-decoder models but the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+      "quote": "All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website.",
+      "id": "2210.03945v2:text:0:rephrased",
+      "paper_ids": [
+        "2210.03945v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2210.03945v2:text:0",
+        "kind": "figure_context",
+        "title": "Understanding HTML with Large Language Models",
+        "short_name": "Understanding HTML with Large Language Models",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: a) HTML example page with a highlighted salient element, an element of interest (dashed box). All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website. b) LLM architectures overview. Dashed boxes denote sub-modules that are specific to either encoder-only or encoder-decoder models. For encoder-only models, we add an extra classification layer. Decoder-only models (not in the diagram) are similar to encoder-decoder models, the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+        "source_ids": [
+          "passage:2210.03945v2:paragraph:#/texts/14:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2210.03945v2:texts/14:text-0"
+        ],
+        "region_ids": [
+          "2210.03945v2-table-0"
+        ]
+      },
+      "review": {
+        "task_id": "2210.03945v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, references the figure caption, and asks two operations (relation of canonical tasks to the highlighted element; decoder-only vs encoder-decoder processing) that are both directly answered by the source text. The answer is complete and supported, with no invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that all canonical tasks evaluate a distinct interaction with the highlighted element, either by classifying it, generating a text description of its purpose, or applying an action during sequential navigation of a multi-page website. For decoder-only models, the caption notes they are similar to encoder-decoder models but the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+        "source_quote": "All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2210.03945v2:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2067.000832874328,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1360,
+        "completion_tokens": 202,
+        "total_tokens": 1562,
+        "cost": 0.00025249896,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00025249896,
+          "upstream_inference_prompt_cost": 0.00016341696,
+          "upstream_inference_completions_cost": 8.9082e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2210.9334589913487,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 102,
+        "total_tokens": 730,
+        "cost": 0.000137298,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000137298,
+          "upstream_inference_prompt_cost": 9.2316e-05,
+          "upstream_inference_completions_cost": 4.4982e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

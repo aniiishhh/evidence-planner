@@ -1,0 +1,491 @@
+{
+  "paper_id": "2609.32993v1",
+  "bindings": {
+    "tasks": "3fc4b9a6f306a62c5d9531845900536a01ed448a855227b05ba92c44230cc383",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.32993v1:numeric",
+      "question": "In the X-Tree study's MiniWoB++ success-rate comparison where only the skill bank in context changes, how many skill-bank configurations are reported for Qwen3-14B, counting the no-skills row, the four LLM-written baselines, and X-Tree?",
+      "answer": "6",
+      "quote": "",
+      "id": "2609.32993v1:numeric",
+      "paper_ids": [
+        "2609.32993v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.32993v1:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "X-Tree: Tokenizing Reusable Experience for Efficient Agent Generalization",
+        "short_name": "X-Tree",
+        "caption": "Table 15: X-Tree as advice in context (MiniWoB++, SR, %). Only the skill bank in context changes. Four LLM-written baselines and X-Tree.",
+        "header": "Qwen3-14B",
+        "reference": {
+          "exact_fraction": "6",
+          "decimal_approximation": "6",
+          "operation": "count",
+          "unit": null,
+          "count": 6,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r0:c3",
+              "row": "no skills",
+              "group": "",
+              "value": "68.1",
+              "unit": "percent",
+              "source": {
+                "text": "68.1",
+                "word_ids": [
+                  "2609.32993v1:p16:w363"
+                ],
+                "boxes": [
+                  [
+                    469.6390075683594,
+                    664.9519653320312,
+                    485.3302001953125,
+                    673.9183959960938
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            },
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r1:c3",
+              "row": "AWM",
+              "group": "",
+              "value": "69.0",
+              "unit": "percent",
+              "source": {
+                "text": "69.0",
+                "word_ids": [
+                  "2609.32993v1:p16:w367"
+                ],
+                "boxes": [
+                  [
+                    469.6391296386719,
+                    674.9139404296875,
+                    485.330322265625,
+                    683.88037109375
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            },
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r2:c3",
+              "row": "SkillWeaver",
+              "group": "",
+              "value": "68.3",
+              "unit": "percent",
+              "source": {
+                "text": "68.3",
+                "word_ids": [
+                  "2609.32993v1:p16:w371"
+                ],
+                "boxes": [
+                  [
+                    469.6390686035156,
+                    684.876953125,
+                    485.33026123046875,
+                    693.8433837890625
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            },
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r3:c3",
+              "row": "WALT",
+              "group": "",
+              "value": "68.5",
+              "unit": "percent",
+              "source": {
+                "text": "68.5",
+                "word_ids": [
+                  "2609.32993v1:p16:w375"
+                ],
+                "boxes": [
+                  [
+                    469.6391296386719,
+                    694.8399658203125,
+                    485.330322265625,
+                    703.806396484375
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            },
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r4:c3",
+              "row": "WebXSkill",
+              "group": "",
+              "value": "68.6",
+              "unit": "percent",
+              "source": {
+                "text": "68.6",
+                "word_ids": [
+                  "2609.32993v1:p16:w379"
+                ],
+                "boxes": [
+                  [
+                    469.6390686035156,
+                    704.8019409179688,
+                    485.33026123046875,
+                    713.7683715820312
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            },
+            {
+              "id": "measurement:2609.32993v1-table-7:b0:r5:c3",
+              "row": "X-Tree",
+              "group": "",
+              "value": "72.6",
+              "unit": "percent",
+              "source": {
+                "text": "72.6",
+                "word_ids": [
+                  "2609.32993v1:p16:w383"
+                ],
+                "boxes": [
+                  [
+                    469.6391296386719,
+                    714.68310546875,
+                    485.330322265625,
+                    723.6495361328125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.32993v1-table-7",
+              "header": "Qwen3-14B"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.32993v1-table-7:b0:r0:c3",
+          "measurement:2609.32993v1-table-7:b0:r1:c3",
+          "measurement:2609.32993v1-table-7:b0:r2:c3",
+          "measurement:2609.32993v1-table-7:b0:r3:c3",
+          "measurement:2609.32993v1-table-7:b0:r4:c3",
+          "measurement:2609.32993v1-table-7:b0:r5:c3"
+        ],
+        "region_ids": [
+          "region:2609.32993v1-table-7"
+        ],
+        "source_text": "Table 15: X-Tree as advice in context (MiniWoB++, SR, %). Only the skill bank in context changes. Four LLM-written baselines and X-Tree."
+      },
+      "review": {
+        "task_id": "2609.32993v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the MiniWoB++ SR comparison, the Qwen3-14B column, and the six configurations (no skills, four LLM-written baselines, X-Tree); count of 6 matches the source rows and caption. No invented conditions or answers beyond the count."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "6",
+        "decimal_approximation": "6",
+        "operation": "count",
+        "unit": null,
+        "count": 6,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r0:c3",
+            "row": "no skills",
+            "group": "",
+            "value": "68.1",
+            "unit": "percent",
+            "source": {
+              "text": "68.1",
+              "word_ids": [
+                "2609.32993v1:p16:w363"
+              ],
+              "boxes": [
+                [
+                  469.6390075683594,
+                  664.9519653320312,
+                  485.3302001953125,
+                  673.9183959960938
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          },
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r1:c3",
+            "row": "AWM",
+            "group": "",
+            "value": "69.0",
+            "unit": "percent",
+            "source": {
+              "text": "69.0",
+              "word_ids": [
+                "2609.32993v1:p16:w367"
+              ],
+              "boxes": [
+                [
+                  469.6391296386719,
+                  674.9139404296875,
+                  485.330322265625,
+                  683.88037109375
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          },
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r2:c3",
+            "row": "SkillWeaver",
+            "group": "",
+            "value": "68.3",
+            "unit": "percent",
+            "source": {
+              "text": "68.3",
+              "word_ids": [
+                "2609.32993v1:p16:w371"
+              ],
+              "boxes": [
+                [
+                  469.6390686035156,
+                  684.876953125,
+                  485.33026123046875,
+                  693.8433837890625
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          },
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r3:c3",
+            "row": "WALT",
+            "group": "",
+            "value": "68.5",
+            "unit": "percent",
+            "source": {
+              "text": "68.5",
+              "word_ids": [
+                "2609.32993v1:p16:w375"
+              ],
+              "boxes": [
+                [
+                  469.6391296386719,
+                  694.8399658203125,
+                  485.330322265625,
+                  703.806396484375
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          },
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r4:c3",
+            "row": "WebXSkill",
+            "group": "",
+            "value": "68.6",
+            "unit": "percent",
+            "source": {
+              "text": "68.6",
+              "word_ids": [
+                "2609.32993v1:p16:w379"
+              ],
+              "boxes": [
+                [
+                  469.6390686035156,
+                  704.8019409179688,
+                  485.33026123046875,
+                  713.7683715820312
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          },
+          {
+            "id": "measurement:2609.32993v1-table-7:b0:r5:c3",
+            "row": "X-Tree",
+            "group": "",
+            "value": "72.6",
+            "unit": "percent",
+            "source": {
+              "text": "72.6",
+              "word_ids": [
+                "2609.32993v1:p16:w383"
+              ],
+              "boxes": [
+                [
+                  469.6391296386719,
+                  714.68310546875,
+                  485.330322265625,
+                  723.6495361328125
+                ]
+              ]
+            },
+            "region_id": "region:2609.32993v1-table-7",
+            "header": "Qwen3-14B"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.32993v1:text:0",
+      "question": "How do the three training integrations with X-Tree differ in the role they give X-Tree nodes, and what does the OPSD integration specifically provide to the self-teacher?",
+      "answer": "The three integrations use X-Tree nodes differently: in offline RL, X-Tree nodes serve as RL instances that are partially rolled out from a gold prefix and rewarded for node completion; in online RLVR, an adaptive bonus is given for X-Tree nodes a rollout executes, plus an outcome signal; and in OPSD, the same weights are given the retrieved X-Tree skills as privileged context for the self-teacher. The caption states: \"(c) OPSD: the same weights, given the retrieved X-Tree skills (examples in Appendix G) as privileged context for the self-teacher.\"",
+      "quote": "(c) OPSD: the same weights, given the retrieved X-Tree skills (examples in Appendix G) as privileged context for the self-teacher.",
+      "id": "2609.32993v1:text:0",
+      "paper_ids": [
+        "2609.32993v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.32993v1:text:0",
+        "kind": "figure_context",
+        "title": "X-Tree: Tokenizing Reusable Experience for Efficient Agent Generalization",
+        "short_name": "X-Tree",
+        "section": [
+          "3 X-TREE: TOKENIZING REUSABLE EXPERIENCE",
+          "3.1 X-TREE MINING"
+        ],
+        "source_text": "Figure 2: Three training integrations with X-Tree. (a) Offline RL: X-Tree nodes as RL instances, partially rolled out from gold prefix and rewarded for node completion. (b) Online RLVR: an adaptive bonus for X-Tree nodes a rollout executes plus outcome signal. (c) OPSD: the same weights, given the retrieved X-Tree skills (examples in Appendix G) as privileged context for the self-teacher.",
+        "source_ids": [
+          "passage:2609.32993v1:paragraph:#/texts/96:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.32993v1:texts/96:text-0"
+        ],
+        "region_ids": [
+          "2609.32993v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.32993v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks about the three integrations and OPSD's privileged context; answer is fully supported by the caption text, including the quoted OPSD clause. No unseen-image details are asserted beyond the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The three integrations use X-Tree nodes differently: in offline RL, X-Tree nodes serve as RL instances that are partially rolled out from a gold prefix and rewarded for node completion; in online RLVR, an adaptive bonus is given for X-Tree nodes a rollout executes, plus an outcome signal; and in OPSD, the same weights are given the retrieved X-Tree skills as privileged context for the self-teacher. The caption states: \"(c) OPSD: the same weights, given the retrieved X-Tree skills (examples in Appendix G) as privileged context for the self-teacher.\"",
+        "source_quote": "(c) OPSD: the same weights, given the retrieved X-Tree skills (examples in Appendix G) as privileged context for the self-teacher."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.32993v1:text:1",
+      "question": "In the WebArena offline RL ablation, what two changes does the X-Tree recipe make relative to Go-Browse SFT on the same corpus, and how does the ablation isolate their contributions?",
+      "answer": "The recipe changes two things compared to Go-Browse SFT on the same corpus: the training instance (X-Tree nodes instead of whole trajectories) and a novel RL method with a step-matching reward and a completion bonus. The ablation isolates their contributions by ablating one at a time against the full recipe, as stated: \"Table 2 ablates one at a time against the full recipe.\"",
+      "quote": "Table 2 ablates one at a time against the full recipe.",
+      "id": "2609.32993v1:text:1",
+      "paper_ids": [
+        "2609.32993v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.32993v1:text:1",
+        "kind": "method",
+        "title": "X-Tree: Tokenizing Reusable Experience for Efficient Agent Generalization",
+        "short_name": "X-Tree",
+        "section": [
+          "5 RESULTS AND ANALYSIS",
+          "5.1 OFFLINE RL ON WEBARENA",
+          "5.1.1 WHICH PART OF THE RECIPE CARRIES THE GAIN, THE TREE OR THE RL METHOD?"
+        ],
+        "source_text": "Our recipe changes two things compared to Go-Browse SFT on the same corpus: the training instance (X-Tree nodes instead of whole trajectories) and a novel RL method (with a step-matching reward and a completion bonus). Table 2 ablates one at a time against the full recipe.",
+        "source_ids": [
+          "passage:2609.32993v1:paragraph:#/texts/195:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.32993v1:texts/195:text-0"
+        ],
+        "region_ids": [
+          "2609.32993v1-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2609.32993v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the WebArena offline RL ablation, the two recipe changes, and the one-at-a-time ablation method; all supported by the source passage. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The recipe changes two things compared to Go-Browse SFT on the same corpus: the training instance (X-Tree nodes instead of whole trajectories) and a novel RL method with a step-matching reward and a completion bonus. The ablation isolates their contributions by ablating one at a time against the full recipe, as stated: \"Table 2 ablates one at a time against the full recipe.\"",
+        "source_quote": "Table 2 ablates one at a time against the full recipe."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7961.894833017141,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1962,
+        "completion_tokens": 517,
+        "total_tokens": 2479,
+        "cost": 0.000516411,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000516411,
+          "upstream_inference_prompt_cost": 0.000288414,
+          "upstream_inference_completions_cost": 0.000227997
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4449.043584056199,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2329,
+        "completion_tokens": 254,
+        "total_tokens": 2583,
+        "cost": 0.000454377,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000454377,
+          "upstream_inference_prompt_cost": 0.000342363,
+          "upstream_inference_completions_cost": 0.000112014
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

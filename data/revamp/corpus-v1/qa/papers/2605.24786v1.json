@@ -1,0 +1,152 @@
+{
+  "paper_id": "2605.24786v1",
+  "bindings": {
+    "tasks": "16c060e82fbed41d69bd7b81945a32ae2dc4d934b30e7a8b642e98dd879f8670",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2605.24786v1:text:0",
+      "question": "In CONF-KV, how does the peak memory of the CONF-KV+INT8 variant compare with a 512-token sliding window across the evaluated models, and what does this imply for deployment on a single 80 GB H100?",
+      "answer": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window across all four evaluated models\u2014from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep\u2014while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+      "quote": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window",
+      "id": "2605.24786v1:text:0",
+      "paper_ids": [
+        "2605.24786v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.24786v1:text:0",
+        "kind": "figure_context",
+        "title": "CONF-KV: Confidence-Aware KV Cache Eviction with Mixed-Precision Storage for Long-Horizon LLM",
+        "short_name": "CONF-KV",
+        "section": [
+          "5 Results"
+        ],
+        "source_text": "Figure 2 shows that the CONF-KV variants lie on the Pareto frontier. Across all four evaluated models, CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window, from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep, while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+        "source_ids": [
+          "passage:2605.24786v1:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24786v1:texts/103:text-0"
+        ],
+        "region_ids": [
+          "2605.24786v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2605.24786v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies CONF-KV, the CONF-KV+INT8 variant, the 512-token sliding window comparison, the four evaluated models, and the 80 GB H100 deployment context. The requested operation (compare peak memory and state the deployment implication) matches the source. The answer is complete and supported: same-range memory (parity at 2048 tokens to ~1.3x at longest sweep), much more quality retained, and the Qwen-32B 4K reduction of 13.2 GB (15.8 to 2.6 GB) changing feasible batch size on a single 80 GB H100. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window across all four evaluated models\u2014from parity at the main 2048-token comparison to about 1.3\u00d7 the sliding footprint at the longest sweep\u2014while retaining much more quality. On Qwen-32B at 4K generated tokens with matched prefill state, the absolute KV-memory reduction is 13.2 GB (15.8 GB to 2.6 GB), which changes feasible batch size on a single 80 GB H100.",
+        "source_quote": "CONF-KV+INT8 keeps peak memory in the same range as a 512-token sliding window"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2605.24786v1:text:1",
+      "question": "How does the CONF-KV pipeline use per-step confidence to manage the KV cache, and what operations does the cache manager perform on the surviving tokens?",
+      "answer": "The logits at each decoding step are converted into confidence c, which selects a tight or loose cache budget. The cache manager then ranks candidates by attention mass and recency, protects the most recent tokens, compacts the survivors, and serves the next attention call from a mixed-precision cache.",
+      "quote": "The logits at each decoding step are converted into confidence c, which selects a tight or loose cache budget.",
+      "id": "2605.24786v1:text:1",
+      "paper_ids": [
+        "2605.24786v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2605.24786v1:text:1",
+        "kind": "figure_context",
+        "title": "CONF-KV: Confidence-Aware KV Cache Eviction with Mixed-Precision Storage for Long-Horizon LLM",
+        "short_name": "CONF-KV",
+        "section": [
+          "3 Method"
+        ],
+        "source_text": "Figure 1: CONF-KV pipeline. The logits at each decoding step are converted into confidence c, which selects a tight or loose cache budget. The cache manager ranks candidates by attention mass and recency, protects the most recent tokens, compacts the survivors, and serves the next attention call from a mixed-precision cache.",
+        "source_ids": [
+          "passage:2605.24786v1:paragraph:#/texts/26:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2605.24786v1:texts/26:text-0"
+        ],
+        "region_ids": [
+          "2605.24786v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2605.24786v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies the CONF-KV pipeline and asks how per-step confidence manages the KV cache and what the cache manager does to survivors. This matches the Figure 1 caption content. The answer faithfully restates: logits converted to confidence c selecting tight/loose budget; ranking by attention mass and recency; protecting most recent tokens; compacting survivors; serving next attention call from mixed-precision cache. No unseen-image details are added beyond the caption, and no answers or conditions are invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The logits at each decoding step are converted into confidence c, which selects a tight or loose cache budget. The cache manager then ranks candidates by attention mass and recency, protects the most recent tokens, compacts the survivors, and serves the next attention call from a mixed-precision cache.",
+        "source_quote": "The logits at each decoding step are converted into confidence c, which selects a tight or loose cache budget."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5389.011667110026,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 731,
+        "completion_tokens": 383,
+        "total_tokens": 1114,
+        "cost": 0.00027636,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00027636,
+          "upstream_inference_prompt_cost": 0.000107457,
+          "upstream_inference_completions_cost": 0.000168903
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3383.269166108221,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 981,
+        "completion_tokens": 315,
+        "total_tokens": 1296,
+        "cost": 0.000283122,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000283122,
+          "upstream_inference_prompt_cost": 0.000144207,
+          "upstream_inference_completions_cost": 0.000138915
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

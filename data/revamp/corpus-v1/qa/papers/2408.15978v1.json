@@ -1,0 +1,442 @@
+{
+  "paper_id": "2408.15978v1",
+  "bindings": {
+    "tasks": "e6f6d629dfbfc5386f903108f805ab87c2d06cf2cf19ec737f2cc96db468f435",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2408.15978v1:numeric",
+      "question": "In WebPilot's ablation study on WebArena, how many of the reported configurations (w/o Child Reflection, w/o Sibling Reflection, w/o Controller, w/o Planner, and WebPilot) have a WI value reported in percent?",
+      "answer": "5",
+      "quote": "",
+      "id": "2408.15978v1:numeric",
+      "paper_ids": [
+        "2408.15978v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2408.15978v1:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration",
+        "short_name": "WebPilot",
+        "caption": "Table 4: Ablation studies on WebArena.",
+        "header": "WI",
+        "reference": {
+          "exact_fraction": "5",
+          "decimal_approximation": "5",
+          "operation": "count",
+          "unit": null,
+          "count": 5,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2408.15978v1-table-3:b0:r0:c2",
+              "row": "w/o Child Reflection",
+              "group": "",
+              "value": "70",
+              "unit": "percent",
+              "source": {
+                "text": "70%",
+                "word_ids": [
+                  "2408.15978v1:p8:w810"
+                ],
+                "boxes": [
+                  [
+                    491.03857421875,
+                    638.4558715820312,
+                    507.4738464355469,
+                    647.4222412109375
+                  ]
+                ]
+              },
+              "region_id": "region:2408.15978v1-table-3",
+              "header": "WI"
+            },
+            {
+              "id": "measurement:2408.15978v1-table-3:b0:r1:c2",
+              "row": "w/o Sibling Reflection",
+              "group": "",
+              "value": "60",
+              "unit": "percent",
+              "source": {
+                "text": "60%",
+                "word_ids": [
+                  "2408.15978v1:p8:w815"
+                ],
+                "boxes": [
+                  [
+                    491.03857421875,
+                    648.3189697265625,
+                    507.4738464355469,
+                    657.2853393554688
+                  ]
+                ]
+              },
+              "region_id": "region:2408.15978v1-table-3",
+              "header": "WI"
+            },
+            {
+              "id": "measurement:2408.15978v1-table-3:b0:r2:c2",
+              "row": "w/o Controller",
+              "group": "",
+              "value": "60",
+              "unit": "percent",
+              "source": {
+                "text": "60%",
+                "word_ids": [
+                  "2408.15978v1:p8:w819"
+                ],
+                "boxes": [
+                  [
+                    491.03857421875,
+                    658.1820678710938,
+                    507.4738464355469,
+                    667.1484375
+                  ]
+                ]
+              },
+              "region_id": "region:2408.15978v1-table-3",
+              "header": "WI"
+            },
+            {
+              "id": "measurement:2408.15978v1-table-3:b0:r3:c2",
+              "row": "w/o Planner",
+              "group": "",
+              "value": "24",
+              "unit": "percent",
+              "source": {
+                "text": "24%",
+                "word_ids": [
+                  "2408.15978v1:p8:w823"
+                ],
+                "boxes": [
+                  [
+                    491.03857421875,
+                    668.045166015625,
+                    507.4738464355469,
+                    677.0115356445312
+                  ]
+                ]
+              },
+              "region_id": "region:2408.15978v1-table-3",
+              "header": "WI"
+            },
+            {
+              "id": "measurement:2408.15978v1-table-3:b0:r4:c2",
+              "row": "WebPilot",
+              "group": "",
+              "value": "100",
+              "unit": "percent",
+              "source": {
+                "text": "100%",
+                "word_ids": [
+                  "2408.15978v1:p8:w826"
+                ],
+                "boxes": [
+                  [
+                    488.796630859375,
+                    678.267333984375,
+                    509.7151184082031,
+                    687.2337036132812
+                  ]
+                ]
+              },
+              "region_id": "region:2408.15978v1-table-3",
+              "header": "WI"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2408.15978v1-table-3:b0:r0:c2",
+          "measurement:2408.15978v1-table-3:b0:r1:c2",
+          "measurement:2408.15978v1-table-3:b0:r2:c2",
+          "measurement:2408.15978v1-table-3:b0:r3:c2",
+          "measurement:2408.15978v1-table-3:b0:r4:c2"
+        ],
+        "region_ids": [
+          "region:2408.15978v1-table-3"
+        ],
+        "source_text": "Table 4: Ablation studies on WebArena."
+      },
+      "review": {
+        "task_id": "2408.15978v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the paper (WebPilot), the experiment (ablation study on WebArena), the metric (WI values reported in percent), and the population (the five listed configurations). The operation is a count, and the answer 5 matches the five configurations, each of which has a WI value in percent. No answers or conditions are invented, and the answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "5",
+        "decimal_approximation": "5",
+        "operation": "count",
+        "unit": null,
+        "count": 5,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2408.15978v1-table-3:b0:r0:c2",
+            "row": "w/o Child Reflection",
+            "group": "",
+            "value": "70",
+            "unit": "percent",
+            "source": {
+              "text": "70%",
+              "word_ids": [
+                "2408.15978v1:p8:w810"
+              ],
+              "boxes": [
+                [
+                  491.03857421875,
+                  638.4558715820312,
+                  507.4738464355469,
+                  647.4222412109375
+                ]
+              ]
+            },
+            "region_id": "region:2408.15978v1-table-3",
+            "header": "WI"
+          },
+          {
+            "id": "measurement:2408.15978v1-table-3:b0:r1:c2",
+            "row": "w/o Sibling Reflection",
+            "group": "",
+            "value": "60",
+            "unit": "percent",
+            "source": {
+              "text": "60%",
+              "word_ids": [
+                "2408.15978v1:p8:w815"
+              ],
+              "boxes": [
+                [
+                  491.03857421875,
+                  648.3189697265625,
+                  507.4738464355469,
+                  657.2853393554688
+                ]
+              ]
+            },
+            "region_id": "region:2408.15978v1-table-3",
+            "header": "WI"
+          },
+          {
+            "id": "measurement:2408.15978v1-table-3:b0:r2:c2",
+            "row": "w/o Controller",
+            "group": "",
+            "value": "60",
+            "unit": "percent",
+            "source": {
+              "text": "60%",
+              "word_ids": [
+                "2408.15978v1:p8:w819"
+              ],
+              "boxes": [
+                [
+                  491.03857421875,
+                  658.1820678710938,
+                  507.4738464355469,
+                  667.1484375
+                ]
+              ]
+            },
+            "region_id": "region:2408.15978v1-table-3",
+            "header": "WI"
+          },
+          {
+            "id": "measurement:2408.15978v1-table-3:b0:r3:c2",
+            "row": "w/o Planner",
+            "group": "",
+            "value": "24",
+            "unit": "percent",
+            "source": {
+              "text": "24%",
+              "word_ids": [
+                "2408.15978v1:p8:w823"
+              ],
+              "boxes": [
+                [
+                  491.03857421875,
+                  668.045166015625,
+                  507.4738464355469,
+                  677.0115356445312
+                ]
+              ]
+            },
+            "region_id": "region:2408.15978v1-table-3",
+            "header": "WI"
+          },
+          {
+            "id": "measurement:2408.15978v1-table-3:b0:r4:c2",
+            "row": "WebPilot",
+            "group": "",
+            "value": "100",
+            "unit": "percent",
+            "source": {
+              "text": "100%",
+              "word_ids": [
+                "2408.15978v1:p8:w826"
+              ],
+              "boxes": [
+                [
+                  488.796630859375,
+                  678.267333984375,
+                  509.7151184082031,
+                  687.2337036132812
+                ]
+              ]
+            },
+            "region_id": "region:2408.15978v1-table-3",
+            "header": "WI"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2408.15978v1:text:0",
+      "question": "According to the overview of WebPilot's Local Optimization stage, what four components does the figure highlight, and what example subtask is used to illustrate them?",
+      "answer": "The figure highlights Goal-Oriented Selection (GOS), Reflection-Enhanced Node Expansion (RENE), Dynamic Evaluation and Simulation (DES), and Maximal Value Backpropagation (MVB). The example subtask is \"Navigate to the 'Pages' site.\"",
+      "quote": "Goal-Oriented Selection (GOS), Reflection-Enhanced Node Expansion (RENE), Dynamic Evaluation and Simulation (DES), and Maximal Value Backpropagation (MVB)",
+      "id": "2408.15978v1:text:0",
+      "paper_ids": [
+        "2408.15978v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2408.15978v1:text:0",
+        "kind": "figure_context",
+        "title": "WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration",
+        "short_name": "WebPilot",
+        "section": [
+          "3 Methodology",
+          "3.3 Local Optimization: MCTS-Enhanced Decision Strategies"
+        ],
+        "source_text": "Figure 2: Overview of the Local Optimization stage in WebPilot, highlighting key components: Goal-Oriented Selection (GOS), Reflection-Enhanced Node Expansion (RENE), Dynamic Evaluation and Simulation (DES), and Maximal Value Backpropagation (MVB). The subtask in this example is \"Navigate to the 'Pages' site.\" For detailed results, please refer to the Appendix.",
+        "source_ids": [
+          "passage:2408.15978v1:paragraph:#/texts/119:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2408.15978v1:texts/119:text-0"
+        ],
+        "region_ids": [
+          "2408.15978v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2408.15978v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the figure caption's highlighted components and example subtask. The answer lists the four components (GOS, RENE, DES, MVB) and the example subtask \"Navigate to the 'Pages' site,\" both directly stated in the caption. No unseen-image details are added, and the answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The figure highlights Goal-Oriented Selection (GOS), Reflection-Enhanced Node Expansion (RENE), Dynamic Evaluation and Simulation (DES), and Maximal Value Backpropagation (MVB). The example subtask is \"Navigate to the 'Pages' site.\"",
+        "source_quote": "Goal-Oriented Selection (GOS), Reflection-Enhanced Node Expansion (RENE), Dynamic Evaluation and Simulation (DES), and Maximal Value Backpropagation (MVB)"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2408.15978v1:text:1",
+      "question": "Why does WebPilot's Hierarchical Task Decomposition help it handle complex web tasks more effectively than a concurrent search-based web agent?",
+      "answer": "HTD has the Planner break complex tasks into smaller, targeted subtasks, so each subtask can be refined in real time and handled with MCTS-enhanced local optimization within a focused scope. This avoids the expanding search space that the concurrent search-based agent struggles with, minimizing unnecessary search paths and mitigating the challenges of vast action spaces.",
+      "quote": "HTD ensures that each subtask is more targeted and efficient",
+      "id": "2408.15978v1:text:1",
+      "paper_ids": [
+        "2408.15978v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2408.15978v1:text:1",
+        "kind": "method",
+        "title": "WebPilot: A Versatile and Autonomous Multi-Agent System for Web Task Execution with Strategic Exploration",
+        "short_name": "WebPilot",
+        "section": [
+          "3 Methodology",
+          "3.2 Global Optimization: Adaptive Strategy Refinement through Reflective Adjustment"
+        ],
+        "source_text": "Hierarchical Task Decomposition (HTD) begins with Planner breaking down complex tasks into smaller, manageable subtasks Ti, thereby creating a flexible high-level plan that can adapt to the uncertain and ever-changing conditions of web environments. In generating this plan, Planner utilizes only a few high-level demonstrations to ensure robust and adaptive task decomposition; an example of this is provided in the Appendix. This approach allows WebPilot to dynamically adjust its strategies for specific aspects of each task, making it more responsive to environmental changes. Unlike the concurrent search-based web agent (Koh et al. 2024), which struggles with complex tasks due to its expanding search space, HTD ensures that each subtask is more targeted and efficient. This decomposition enables WebPilot to refine each subtask in real time, adjusting dynamically to evolving conditions without requiring a complete overhaul of the entire task execution. By concentrating on these manageable subtasks, WebPilot employs MCTS-enhanced decision strategies, specifically through the Local Optimization phase as described in \u00a73.3, to minimize unnecessary search paths and optimize decision-making within a focused scope, effectively mitigating the challenges posed by vast action spaces that often hinder classical MCTS. The effectiveness of Planner is demonstr",
+        "source_ids": [
+          "passage:2408.15978v1:paragraph:#/texts/113:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2408.15978v1:texts/113:text-0",
+          "anchor:2408.15978v1:texts/113:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2408.15978v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why HTD helps WebPilot handle complex tasks better than a concurrent search-based web agent. The answer accurately reflects the source: Planner decomposes tasks into targeted subtasks, enabling real-time refinement and MCTS-enhanced local optimization within a focused scope, avoiding the expanding search space and mitigating vast action spaces. The answer is complete and supported by the passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "HTD has the Planner break complex tasks into smaller, targeted subtasks, so each subtask can be refined in real time and handled with MCTS-enhanced local optimization within a focused scope. This avoids the expanding search space that the concurrent search-based agent struggles with, minimizing unnecessary search paths and mitigating the challenges of vast action spaces.",
+        "source_quote": "HTD ensures that each subtask is more targeted and efficient"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4488.225667271763,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1861,
+        "completion_tokens": 402,
+        "total_tokens": 2263,
+        "cost": 0.000450849,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000450849,
+          "upstream_inference_prompt_cost": 0.000273567,
+          "upstream_inference_completions_cost": 0.000177282
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 6413.809333927929,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2116,
+        "completion_tokens": 339,
+        "total_tokens": 2455,
+        "cost": 0.000460551,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000460551,
+          "upstream_inference_prompt_cost": 0.000311052,
+          "upstream_inference_completions_cost": 0.000149499
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

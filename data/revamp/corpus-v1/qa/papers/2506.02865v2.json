@@ -1,0 +1,582 @@
+{
+  "paper_id": "2506.02865v2",
+  "bindings": {
+    "tasks": "b36d7729c84ade6118cc4363615bea0df7fb83c7de9138e0d1e53821bb6cc5f7",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2506.02865v2:numeric",
+      "question": "In the Surfer-H Meets Holo1 paper's click-accuracy comparison across models and benchmarks, what is the unweighted mean click accuracy (in percent) over the eight reported models for the WebClick (ours) calendar column?",
+      "answer": "59.32875 percent",
+      "quote": "",
+      "id": "2506.02865v2:numeric",
+      "paper_ids": [
+        "2506.02865v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2506.02865v2:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "short_name": "Surfer-H Meets Holo1",
+        "caption": "Table 2: Click Accuracy (%) across models and benchmarks.",
+        "header": "WebClick (ours) calendar",
+        "reference": {
+          "exact_fraction": "47463/800",
+          "decimal_approximation": "59.32875",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 8,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r0:c6",
+              "row": "Qwen2.5-VL-3B-Instruct [2]",
+              "group": "",
+              "value": "51.70",
+              "unit": "percent",
+              "source": {
+                "text": "51.70",
+                "word_ids": [
+                  "2506.02865v2:p7:w387"
+                ],
+                "boxes": [
+                  [
+                    426.6950988769531,
+                    511.9337463378906,
+                    448.3924255371094,
+                    521.45849609375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r1:c6",
+              "row": "UGround-V1-2B [9]",
+              "group": "",
+              "value": "50.76",
+              "unit": "percent",
+              "source": {
+                "text": "50.76",
+                "word_ids": [
+                  "2506.02865v2:p7:w397"
+                ],
+                "boxes": [
+                  [
+                    426.692626953125,
+                    525.6492309570312,
+                    448.3899230957031,
+                    535.1740112304688
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r2:c6",
+              "row": "UI-TARS-2B [27]",
+              "group": "",
+              "value": "42.05",
+              "unit": "percent",
+              "source": {
+                "text": "42.05",
+                "word_ids": [
+                  "2506.02865v2:p7:w407"
+                ],
+                "boxes": [
+                  [
+                    426.69781494140625,
+                    539.3656616210938,
+                    448.3951416015625,
+                    548.8904418945312
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r3:c6",
+              "row": "Holo1-3B (ours)",
+              "group": "",
+              "value": "65.91",
+              "unit": "percent",
+              "source": {
+                "text": "65.91",
+                "word_ids": [
+                  "2506.02865v2:p7:w417"
+                ],
+                "boxes": [
+                  [
+                    425.0653991699219,
+                    553.0811157226562,
+                    450.0106506347656,
+                    562.6058959960938
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r4:c6",
+              "row": "Qwen2.5-VL-7B-Instruct [2]",
+              "group": "",
+              "value": "59.09",
+              "unit": "percent",
+              "source": {
+                "text": "59.09",
+                "word_ids": [
+                  "2506.02865v2:p7:w427"
+                ],
+                "boxes": [
+                  [
+                    426.695068359375,
+                    571.5787963867188,
+                    448.39239501953125,
+                    581.1035766601562
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r5:c6",
+              "row": "UGround-V1-7B [9]",
+              "group": "",
+              "value": "68.75",
+              "unit": "percent",
+              "source": {
+                "text": "68.75",
+                "word_ids": [
+                  "2506.02865v2:p7:w437"
+                ],
+                "boxes": [
+                  [
+                    426.6926574707031,
+                    585.2943115234375,
+                    448.38995361328125,
+                    594.819091796875
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r6:c6",
+              "row": "UI-TARS-7B [27]",
+              "group": "",
+              "value": "63.45",
+              "unit": "percent",
+              "source": {
+                "text": "63.45",
+                "word_ids": [
+                  "2506.02865v2:p7:w447"
+                ],
+                "boxes": [
+                  [
+                    426.695068359375,
+                    599.009765625,
+                    448.39239501953125,
+                    608.5345458984375
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            },
+            {
+              "id": "measurement:2506.02865v2-table-1:b0:r7:c6",
+              "row": "Holo1-7B (ours)",
+              "group": "",
+              "value": "72.92",
+              "unit": "percent",
+              "source": {
+                "text": "72.92",
+                "word_ids": [
+                  "2506.02865v2:p7:w457"
+                ],
+                "boxes": [
+                  [
+                    425.0654602050781,
+                    612.7252807617188,
+                    450.0107116699219,
+                    622.2500610351562
+                  ]
+                ]
+              },
+              "region_id": "region:2506.02865v2-table-1",
+              "header": "WebClick (ours) calendar"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2506.02865v2-table-1:b0:r0:c6",
+          "measurement:2506.02865v2-table-1:b0:r1:c6",
+          "measurement:2506.02865v2-table-1:b0:r2:c6",
+          "measurement:2506.02865v2-table-1:b0:r3:c6",
+          "measurement:2506.02865v2-table-1:b0:r4:c6",
+          "measurement:2506.02865v2-table-1:b0:r5:c6",
+          "measurement:2506.02865v2-table-1:b0:r6:c6",
+          "measurement:2506.02865v2-table-1:b0:r7:c6"
+        ],
+        "region_ids": [
+          "region:2506.02865v2-table-1"
+        ],
+        "source_text": "Table 2: Click Accuracy (%) across models and benchmarks."
+      },
+      "review": {
+        "task_id": "2506.02865v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table, metric (click accuracy), column (WebClick calendar), and population (eight reported models); operation is unweighted mean and answer matches the mean of the eight listed values."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "47463/800",
+        "decimal_approximation": "59.32875",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 8,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r0:c6",
+            "row": "Qwen2.5-VL-3B-Instruct [2]",
+            "group": "",
+            "value": "51.70",
+            "unit": "percent",
+            "source": {
+              "text": "51.70",
+              "word_ids": [
+                "2506.02865v2:p7:w387"
+              ],
+              "boxes": [
+                [
+                  426.6950988769531,
+                  511.9337463378906,
+                  448.3924255371094,
+                  521.45849609375
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r1:c6",
+            "row": "UGround-V1-2B [9]",
+            "group": "",
+            "value": "50.76",
+            "unit": "percent",
+            "source": {
+              "text": "50.76",
+              "word_ids": [
+                "2506.02865v2:p7:w397"
+              ],
+              "boxes": [
+                [
+                  426.692626953125,
+                  525.6492309570312,
+                  448.3899230957031,
+                  535.1740112304688
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r2:c6",
+            "row": "UI-TARS-2B [27]",
+            "group": "",
+            "value": "42.05",
+            "unit": "percent",
+            "source": {
+              "text": "42.05",
+              "word_ids": [
+                "2506.02865v2:p7:w407"
+              ],
+              "boxes": [
+                [
+                  426.69781494140625,
+                  539.3656616210938,
+                  448.3951416015625,
+                  548.8904418945312
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r3:c6",
+            "row": "Holo1-3B (ours)",
+            "group": "",
+            "value": "65.91",
+            "unit": "percent",
+            "source": {
+              "text": "65.91",
+              "word_ids": [
+                "2506.02865v2:p7:w417"
+              ],
+              "boxes": [
+                [
+                  425.0653991699219,
+                  553.0811157226562,
+                  450.0106506347656,
+                  562.6058959960938
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r4:c6",
+            "row": "Qwen2.5-VL-7B-Instruct [2]",
+            "group": "",
+            "value": "59.09",
+            "unit": "percent",
+            "source": {
+              "text": "59.09",
+              "word_ids": [
+                "2506.02865v2:p7:w427"
+              ],
+              "boxes": [
+                [
+                  426.695068359375,
+                  571.5787963867188,
+                  448.39239501953125,
+                  581.1035766601562
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r5:c6",
+            "row": "UGround-V1-7B [9]",
+            "group": "",
+            "value": "68.75",
+            "unit": "percent",
+            "source": {
+              "text": "68.75",
+              "word_ids": [
+                "2506.02865v2:p7:w437"
+              ],
+              "boxes": [
+                [
+                  426.6926574707031,
+                  585.2943115234375,
+                  448.38995361328125,
+                  594.819091796875
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r6:c6",
+            "row": "UI-TARS-7B [27]",
+            "group": "",
+            "value": "63.45",
+            "unit": "percent",
+            "source": {
+              "text": "63.45",
+              "word_ids": [
+                "2506.02865v2:p7:w447"
+              ],
+              "boxes": [
+                [
+                  426.695068359375,
+                  599.009765625,
+                  448.39239501953125,
+                  608.5345458984375
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          },
+          {
+            "id": "measurement:2506.02865v2-table-1:b0:r7:c6",
+            "row": "Holo1-7B (ours)",
+            "group": "",
+            "value": "72.92",
+            "unit": "percent",
+            "source": {
+              "text": "72.92",
+              "word_ids": [
+                "2506.02865v2:p7:w457"
+              ],
+              "boxes": [
+                [
+                  425.0654602050781,
+                  612.7252807617188,
+                  450.0107116699219,
+                  622.2500610351562
+                ]
+              ]
+            },
+            "region_id": "region:2506.02865v2-table-1",
+            "header": "WebClick (ours) calendar"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.02865v2:text:0",
+      "question": "According to the Surfer-H architecture description, how do the policy, localizer, and validator divide responsibilities during a web task?",
+      "answer": "The policy generates thoughts and selects the next action; the localizer, when necessary, refines the coordinates for clicks or typing; and the validator filters answers, gives feedback, and decides whether a task is complete. The agent operates via screenshots and a limited action set while maintaining internal memory of the task, recent screenshots, and thought history.",
+      "quote": "The policy generates thoughts and selects the next action. If necessary, the localizer refines the coordinates for clicks or typing. The validator filters answers, gives feedback, and decides whether a task is complete.",
+      "id": "2506.02865v2:text:0",
+      "paper_ids": [
+        "2506.02865v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.02865v2:text:0",
+        "kind": "figure_context",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "short_name": "Surfer-H Meets Holo1",
+        "section": [
+          "2 Surfer-H"
+        ],
+        "source_text": "Figure 1: Surfer-H operates via screenshots and a limited action set. It maintains an internal memory with the task, recent screenshots, and thought history. The policy generates thoughts and selects the next action. If necessary, the localizer refines the coordinates for clicks or typing. The validator filters answers, gives feedback, and decides whether a task is complete.",
+        "source_ids": [
+          "passage:2506.02865v2:paragraph:#/texts/22:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.02865v2:texts/22:text-0"
+        ],
+        "region_ids": [
+          "2506.02865v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2506.02865v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks for role division among policy, localizer, and validator; answer is fully supported by the caption text and adds only the memory/action-set context also present in the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The policy generates thoughts and selects the next action; the localizer, when necessary, refines the coordinates for clicks or typing; and the validator filters answers, gives feedback, and decides whether a task is complete. The agent operates via screenshots and a limited action set while maintaining internal memory of the task, recent screenshots, and thought history.",
+        "source_quote": "The policy generates thoughts and selects the next action. If necessary, the localizer refines the coordinates for clicks or typing. The validator filters answers, gives feedback, and decides whether a task is complete."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2506.02865v2:text:1",
+      "question": "How does the Surfer-H evaluation on WebVoyager handle date-dependent tasks and compute success?",
+      "answer": "The evaluation uses all 643 tasks from 10 different websites. For date-dependent tasks, the original dates are adjusted so they are always in the future relative to when the benchmark is executed, preventing invalid lookups such as booking a cruise that set sail the month before last. Success is computed as the majority vote from three samples of GPT-4o.",
+      "quote": "For date-dependent tasks, we adjust the original dates so that they are always in the future relative to when the benchmark is executed, preventing invalid lookups",
+      "id": "2506.02865v2:text:1",
+      "paper_ids": [
+        "2506.02865v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2506.02865v2:text:1",
+        "kind": "method",
+        "title": "Surfer-H Meets Holo1: Cost-Efficient Web Agent Powered by Open Weights",
+        "short_name": "Surfer-H Meets Holo1",
+        "section": [
+          "5 Surfing WebVoyager",
+          "5.1 Methodology"
+        ],
+        "source_text": "WebVoyager Setup We evaluate Surfer-H and external competitors on the WebVoyager benchmark [11], using all 643 tasks from 10 different websites. For date-dependent tasks, we adjust the original dates so that they are always in the future relative to when the benchmark is executed, preventing invalid lookups, such as attempting to book a cruise that set sail the month before last. Success is computed as the majority vote from three samples of GPT-4o.",
+        "source_ids": [
+          "passage:2506.02865v2:paragraph:#/texts/138:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.02865v2:texts/138:text-0",
+          "anchor:2506.02865v2:texts/138:text-1"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2506.02865v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks how WebVoyager evaluation handles date-dependent tasks and computes success; answer matches the methodology passage including 643 tasks, 10 websites, date adjustment, and GPT-4o majority vote."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The evaluation uses all 643 tasks from 10 different websites. For date-dependent tasks, the original dates are adjusted so they are always in the future relative to when the benchmark is executed, preventing invalid lookups such as booking a cruise that set sail the month before last. Success is computed as the majority vote from three samples of GPT-4o.",
+        "source_quote": "For date-dependent tasks, we adjust the original dates so that they are always in the future relative to when the benchmark is executed, preventing invalid lookups"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4476.7673327587545,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2313,
+        "completion_tokens": 434,
+        "total_tokens": 2747,
+        "cost": 0.000531405,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000531405,
+          "upstream_inference_prompt_cost": 0.000340011,
+          "upstream_inference_completions_cost": 0.000191394
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2966.2008746527135,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2600,
+        "completion_tokens": 236,
+        "total_tokens": 2836,
+        "cost": 0.000486276,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000486276,
+          "upstream_inference_prompt_cost": 0.0003822,
+          "upstream_inference_completions_cost": 0.000104076
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,398 @@
+{
+  "paper_id": "2606.10423v1",
+  "bindings": {
+    "tasks": "00c745b9c4d80be6240fc1342f77bde38e18a0ddfc9c74cce7d25c3d7985c0a7",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2606.10423v1:numeric",
+      "question": "In the GLM-4-32B component ablations of WebChallenger, what is the maximum average number of steps (counting compound actions as one step) reported across the four configurations: WebChallenger (GLM-4-32B), \u2212memory, \u2212compound actions, and \u2212observation pipeline?",
+      "answer": "11.26 steps",
+      "quote": "",
+      "id": "2606.10423v1:numeric",
+      "paper_ids": [
+        "2606.10423v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2606.10423v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "short_name": "WebChallenger",
+        "caption": "Table 3: Token and step usage for the GLM-4-32B component ablations. Tokens/Prompt is the average input token count per LLM call. We count compound actions as one step.",
+        "header": "Avg Steps",
+        "reference": {
+          "exact_fraction": "563/50",
+          "decimal_approximation": "11.26",
+          "operation": "max",
+          "unit": "steps",
+          "count": 4,
+          "selected_rows": [
+            "\u2212observation pipeline"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2606.10423v1-table-2:b0:r0:c1",
+              "row": "WebChallenger (GLM-4-32B)",
+              "group": "",
+              "value": "7.20",
+              "unit": "steps",
+              "source": {
+                "text": "7.20",
+                "word_ids": [
+                  "2606.10423v1:p8:w122"
+                ],
+                "boxes": [
+                  [
+                    303.72369384765625,
+                    231.59500122070312,
+                    319.4149169921875,
+                    240.5614013671875
+                  ]
+                ]
+              },
+              "region_id": "region:2606.10423v1-table-2",
+              "header": "Avg Steps"
+            },
+            {
+              "id": "measurement:2606.10423v1-table-2:b0:r1:c1",
+              "row": "\u2212memory",
+              "group": "",
+              "value": "7.34",
+              "unit": "steps",
+              "source": {
+                "text": "7.34",
+                "word_ids": [
+                  "2606.10423v1:p8:w126"
+                ],
+                "boxes": [
+                  [
+                    303.72430419921875,
+                    241.55801391601562,
+                    319.41552734375,
+                    250.5244140625
+                  ]
+                ]
+              },
+              "region_id": "region:2606.10423v1-table-2",
+              "header": "Avg Steps"
+            },
+            {
+              "id": "measurement:2606.10423v1-table-2:b0:r2:c1",
+              "row": "\u2212compound actions",
+              "group": "",
+              "value": "9.85",
+              "unit": "steps",
+              "source": {
+                "text": "9.85",
+                "word_ids": [
+                  "2606.10423v1:p8:w131"
+                ],
+                "boxes": [
+                  [
+                    303.72430419921875,
+                    251.51998901367188,
+                    319.41552734375,
+                    260.48638916015625
+                  ]
+                ]
+              },
+              "region_id": "region:2606.10423v1-table-2",
+              "header": "Avg Steps"
+            },
+            {
+              "id": "measurement:2606.10423v1-table-2:b0:r3:c1",
+              "row": "\u2212observation pipeline",
+              "group": "",
+              "value": "11.26",
+              "unit": "steps",
+              "source": {
+                "text": "11.26",
+                "word_ids": [
+                  "2606.10423v1:p8:w136"
+                ],
+                "boxes": [
+                  [
+                    299.2410888671875,
+                    261.4830017089844,
+                    319.41552734375,
+                    270.44940185546875
+                  ]
+                ]
+              },
+              "region_id": "region:2606.10423v1-table-2",
+              "header": "Avg Steps"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2606.10423v1-table-2:b0:r0:c1",
+          "measurement:2606.10423v1-table-2:b0:r1:c1",
+          "measurement:2606.10423v1-table-2:b0:r2:c1",
+          "measurement:2606.10423v1-table-2:b0:r3:c1"
+        ],
+        "region_ids": [
+          "region:2606.10423v1-table-2"
+        ],
+        "source_text": "Table 3: Token and step usage for the GLM-4-32B component ablations. Tokens/Prompt is the average input token count per LLM call. We count compound actions as one step."
+      },
+      "review": {
+        "task_id": "2606.10423v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper, the GLM-4-32B component ablations, the metric (average steps, compound actions counted as one step), and the four configurations. The max operation matches the task, and 11.26 steps is the largest of 7.20, 7.34, 9.85, 11.26. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "563/50",
+        "decimal_approximation": "11.26",
+        "operation": "max",
+        "unit": "steps",
+        "count": 4,
+        "selected_rows": [
+          "\u2212observation pipeline"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2606.10423v1-table-2:b0:r0:c1",
+            "row": "WebChallenger (GLM-4-32B)",
+            "group": "",
+            "value": "7.20",
+            "unit": "steps",
+            "source": {
+              "text": "7.20",
+              "word_ids": [
+                "2606.10423v1:p8:w122"
+              ],
+              "boxes": [
+                [
+                  303.72369384765625,
+                  231.59500122070312,
+                  319.4149169921875,
+                  240.5614013671875
+                ]
+              ]
+            },
+            "region_id": "region:2606.10423v1-table-2",
+            "header": "Avg Steps"
+          },
+          {
+            "id": "measurement:2606.10423v1-table-2:b0:r1:c1",
+            "row": "\u2212memory",
+            "group": "",
+            "value": "7.34",
+            "unit": "steps",
+            "source": {
+              "text": "7.34",
+              "word_ids": [
+                "2606.10423v1:p8:w126"
+              ],
+              "boxes": [
+                [
+                  303.72430419921875,
+                  241.55801391601562,
+                  319.41552734375,
+                  250.5244140625
+                ]
+              ]
+            },
+            "region_id": "region:2606.10423v1-table-2",
+            "header": "Avg Steps"
+          },
+          {
+            "id": "measurement:2606.10423v1-table-2:b0:r2:c1",
+            "row": "\u2212compound actions",
+            "group": "",
+            "value": "9.85",
+            "unit": "steps",
+            "source": {
+              "text": "9.85",
+              "word_ids": [
+                "2606.10423v1:p8:w131"
+              ],
+              "boxes": [
+                [
+                  303.72430419921875,
+                  251.51998901367188,
+                  319.41552734375,
+                  260.48638916015625
+                ]
+              ]
+            },
+            "region_id": "region:2606.10423v1-table-2",
+            "header": "Avg Steps"
+          },
+          {
+            "id": "measurement:2606.10423v1-table-2:b0:r3:c1",
+            "row": "\u2212observation pipeline",
+            "group": "",
+            "value": "11.26",
+            "unit": "steps",
+            "source": {
+              "text": "11.26",
+              "word_ids": [
+                "2606.10423v1:p8:w136"
+              ],
+              "boxes": [
+                [
+                  299.2410888671875,
+                  261.4830017089844,
+                  319.41552734375,
+                  270.44940185546875
+                ]
+              ]
+            },
+            "region_id": "region:2606.10423v1-table-2",
+            "header": "Avg Steps"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2606.10423v1:text:0",
+      "question": "How does WebChallenger's PageMem design let the agent avoid processing an entire webpage in detail, and how are section types used afterward?",
+      "answer": "Each webpage is decomposed along the DOM into sections corresponding to semantic regions, and these sections are indexed by short summaries to form a PageMem cached in per-website memory. The agent skims these summaries and expands only the task-relevant sections for detailed processing, and specialized multi-step workflows are executed based on section type.",
+      "quote": "The agent skims these summaries and expands only the task-relevant sections for detailed processing.",
+      "id": "2606.10423v1:text:0",
+      "paper_ids": [
+        "2606.10423v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2606.10423v1:text:0",
+        "kind": "figure_context",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "short_name": "WebChallenger",
+        "section": [
+          "2 Method",
+          "2.1 ProblemFormulation",
+          "2.1.1 System overview."
+        ],
+        "source_text": "Figure 2: Overview of WebChallenger. (left) Each webpage is decomposed along the DOM into sections that correspond to semantic regions of the page. (middle) These sections are indexed by short summaries to form a PageMem, a structured page representation cached in per-website memory. The agent skims these summaries and expands only the task-relevant sections for detailed processing. (right) Specialized multi-step workflows are executed based on section type.",
+        "source_ids": [
+          "passage:2606.10423v1:paragraph:#/texts/52:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2606.10423v1:texts/52:text-0"
+        ],
+        "region_ids": [
+          "2606.10423v1-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2606.10423v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question and answer are fully grounded in the Figure 2 caption: DOM decomposition into semantic sections, summary indexing into PageMem cached per website, skimming summaries and expanding only task-relevant sections, and section-type-based workflows. No unseen-image details are asserted beyond the caption."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Each webpage is decomposed along the DOM into sections corresponding to semantic regions, and these sections are indexed by short summaries to form a PageMem cached in per-website memory. The agent skims these summaries and expands only the task-relevant sections for detailed processing, and specialized multi-step workflows are executed based on section type.",
+        "source_quote": "The agent skims these summaries and expands only the task-relevant sections for detailed processing."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2606.10423v1:text:1",
+      "question": "In the DIVIDEPAGE algorithm, how does the SPLIT procedure decide when to create a section versus recurse into children, and what role does sibling grouping play?",
+      "answer": "SPLIT checks whether a node is terminal; if so it appends a section made from that node, otherwise it groups the node's children and recurses into each group. A node is terminal if it is a list section, its tag is in Tgroup, or it is not oversized (oversized meaning height > 900 and width > 320, or height > 500 and width > 800). GROUPSIBLINGS scans consecutive siblings sharing tag and class and replaces each group of length at least 4 with a single list-section node, shortening the sequence before recursion.",
+      "quote": "replace each group of length \u2265 4 with a single list-section node containing the group",
+      "id": "2606.10423v1:text:1",
+      "paper_ids": [
+        "2606.10423v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2606.10423v1:text:1",
+        "kind": "method",
+        "title": "WebChallenger: A Reliable and Efficient Generalist Web Agent",
+        "short_name": "WebChallenger",
+        "section": [
+          "Algorithm 1 DIVIDEPAGE"
+        ],
+        "source_text": "Input: DOM root node r Output: PageMem p 1: L\u2190 [ ] 2: SPLIT(r, L) 3: p \u2190 NEWPAGEMEM( ) 4: p.u \u2190 CURRENTURL( ) 5: p.n\u2190 EXTRACTTITLE( ) 6: p.S \u2190L 7: return p 8: procedure SPLIT(node v, list L) 9: if ISTERMINAL(v) then 10: append MAKESECTION(v) to L 11: else 12: C \u2190 GROUPSIBLINGS(v.children) 13: for c \u2208 C do 14: SPLIT(c, L) 15: function ISTERMINAL(node v) 16: return v.isListSection \u2228 v.tag \u2208 Tgroup \u2228 \u00acOVERSIZED(v) 17: function OVERSIZED(node v) 18: return (v.h > 900 \u2227 v.w > 320) \u2228 (v.h > 500 \u2227 v.w > 800) 19: function GROUPSIBLINGS(children (c1, . . . , ck)) 20: scan (c1, . . . , ck) for groups of consecutive siblings that share tag and class 21: replace each group of length \u2265 4 with a single list-section node containing the group 22: return the resulting (shortened) sequence",
+        "source_ids": [
+          "passage:2606.10423v1:paragraph:#/texts/229:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2606.10423v1:texts/229:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2606.10423v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Accurately reflects Algorithm 1: ISTERMINAL condition (list section, tag in Tgroup, or not oversized), OVERSIZED thresholds, recursion into grouped children, and GROUPSIBLINGS replacing groups of length >= 4 with a list-section node. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "SPLIT checks whether a node is terminal; if so it appends a section made from that node, otherwise it groups the node's children and recurses into each group. A node is terminal if it is a list section, its tag is in Tgroup, or it is not oversized (oversized meaning height > 900 and width > 320, or height > 500 and width > 800). GROUPSIBLINGS scans consecutive siblings sharing tag and class and replaces each group of length at least 4 with a single list-section node, shortening the sequence before recursion.",
+        "source_quote": "replace each group of length \u2265 4 with a single list-section node containing the group"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5810.3178748860955,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1871,
+        "completion_tokens": 475,
+        "total_tokens": 2346,
+        "cost": 0.000484512,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000484512,
+          "upstream_inference_prompt_cost": 0.000275037,
+          "upstream_inference_completions_cost": 0.000209475
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3220.048042014241,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2209,
+        "completion_tokens": 303,
+        "total_tokens": 2512,
+        "cost": 0.000458346,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000458346,
+          "upstream_inference_prompt_cost": 0.000324723,
+          "upstream_inference_completions_cost": 0.000133623
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

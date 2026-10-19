@@ -1,0 +1,394 @@
+{
+  "paper_id": "2210.03945v2",
+  "bindings": {
+    "tasks": "ffa04e192410bb2078c56f209c9a86cbbf92031b50a4192c676f62b0c6a23633",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2210.03945v2:numeric",
+      "question": "In the description generation accuracy results of LLMs, what is the unweighted mean Test Accuracy(%) across the four reported rows: WebD-T5-large, WebD-LaMDA-1B, WebD-T5-3B, and Closest Description?",
+      "answer": "76.975 percent",
+      "quote": "",
+      "id": "2210.03945v2:numeric",
+      "paper_ids": [
+        "2210.03945v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2210.03945v2:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Understanding HTML with Large Language Models",
+        "short_name": "Understanding HTML with Large Language Models",
+        "caption": "Table 3: Description generation accuracy of LLMs.",
+        "header": "Test Accuracy(%)",
+        "reference": {
+          "exact_fraction": "3079/40",
+          "decimal_approximation": "76.975",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 4,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2210.03945v2-table-5:b0:r0:c1",
+              "row": "WebD-T5-large",
+              "group": "",
+              "value": "83.2",
+              "unit": "percent",
+              "source": {
+                "text": "83.2",
+                "word_ids": [
+                  "2210.03945v2:p9:w11"
+                ],
+                "boxes": [
+                  [
+                    218.1790008544922,
+                    102.35897827148438,
+                    233.8701934814453,
+                    111.32537841796875
+                  ]
+                ]
+              },
+              "region_id": "region:2210.03945v2-table-5",
+              "header": "Test Accuracy(%)"
+            },
+            {
+              "id": "measurement:2210.03945v2-table-5:b0:r1:c1",
+              "row": "WebD-LaMDA-1B",
+              "group": "",
+              "value": "83.3",
+              "unit": "percent",
+              "source": {
+                "text": "83.3",
+                "word_ids": [
+                  "2210.03945v2:p9:w18"
+                ],
+                "boxes": [
+                  [
+                    218.1790008544922,
+                    112.32199096679688,
+                    233.8701934814453,
+                    121.28839111328125
+                  ]
+                ]
+              },
+              "region_id": "region:2210.03945v2-table-5",
+              "header": "Test Accuracy(%)"
+            },
+            {
+              "id": "measurement:2210.03945v2-table-5:b0:r2:c1",
+              "row": "WebD-T5-3B",
+              "group": "",
+              "value": "84",
+              "unit": "percent",
+              "source": {
+                "text": "84",
+                "word_ids": [
+                  "2210.03945v2:p9:w25"
+                ],
+                "boxes": [
+                  [
+                    221.54100036621094,
+                    122.28500366210938,
+                    230.5074005126953,
+                    131.25140380859375
+                  ]
+                ]
+              },
+              "region_id": "region:2210.03945v2-table-5",
+              "header": "Test Accuracy(%)"
+            },
+            {
+              "id": "measurement:2210.03945v2-table-5:b0:r3:c1",
+              "row": "Closest Description",
+              "group": "",
+              "value": "57.4",
+              "unit": "percent",
+              "source": {
+                "text": "57.4",
+                "word_ids": [
+                  "2210.03945v2:p9:w33"
+                ],
+                "boxes": [
+                  [
+                    218.1790008544922,
+                    132.64596557617188,
+                    233.8701934814453,
+                    141.61236572265625
+                  ]
+                ]
+              },
+              "region_id": "region:2210.03945v2-table-5",
+              "header": "Test Accuracy(%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2210.03945v2-table-5:b0:r0:c1",
+          "measurement:2210.03945v2-table-5:b0:r1:c1",
+          "measurement:2210.03945v2-table-5:b0:r2:c1",
+          "measurement:2210.03945v2-table-5:b0:r3:c1"
+        ],
+        "region_ids": [
+          "region:2210.03945v2-table-5"
+        ],
+        "source_text": "Table 3: Description generation accuracy of LLMs."
+      },
+      "review": {
+        "task_id": "2210.03945v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper, metric (Test Accuracy %), population (four named rows), and operation (unweighted mean). The four values 83.2, 83.3, 84, 57.4 average to 76.975, matching the reference. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3079/40",
+        "decimal_approximation": "76.975",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 4,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2210.03945v2-table-5:b0:r0:c1",
+            "row": "WebD-T5-large",
+            "group": "",
+            "value": "83.2",
+            "unit": "percent",
+            "source": {
+              "text": "83.2",
+              "word_ids": [
+                "2210.03945v2:p9:w11"
+              ],
+              "boxes": [
+                [
+                  218.1790008544922,
+                  102.35897827148438,
+                  233.8701934814453,
+                  111.32537841796875
+                ]
+              ]
+            },
+            "region_id": "region:2210.03945v2-table-5",
+            "header": "Test Accuracy(%)"
+          },
+          {
+            "id": "measurement:2210.03945v2-table-5:b0:r1:c1",
+            "row": "WebD-LaMDA-1B",
+            "group": "",
+            "value": "83.3",
+            "unit": "percent",
+            "source": {
+              "text": "83.3",
+              "word_ids": [
+                "2210.03945v2:p9:w18"
+              ],
+              "boxes": [
+                [
+                  218.1790008544922,
+                  112.32199096679688,
+                  233.8701934814453,
+                  121.28839111328125
+                ]
+              ]
+            },
+            "region_id": "region:2210.03945v2-table-5",
+            "header": "Test Accuracy(%)"
+          },
+          {
+            "id": "measurement:2210.03945v2-table-5:b0:r2:c1",
+            "row": "WebD-T5-3B",
+            "group": "",
+            "value": "84",
+            "unit": "percent",
+            "source": {
+              "text": "84",
+              "word_ids": [
+                "2210.03945v2:p9:w25"
+              ],
+              "boxes": [
+                [
+                  221.54100036621094,
+                  122.28500366210938,
+                  230.5074005126953,
+                  131.25140380859375
+                ]
+              ]
+            },
+            "region_id": "region:2210.03945v2-table-5",
+            "header": "Test Accuracy(%)"
+          },
+          {
+            "id": "measurement:2210.03945v2-table-5:b0:r3:c1",
+            "row": "Closest Description",
+            "group": "",
+            "value": "57.4",
+            "unit": "percent",
+            "source": {
+              "text": "57.4",
+              "word_ids": [
+                "2210.03945v2:p9:w33"
+              ],
+              "boxes": [
+                [
+                  218.1790008544922,
+                  132.64596557617188,
+                  233.8701934814453,
+                  141.61236572265625
+                ]
+              ]
+            },
+            "region_id": "region:2210.03945v2-table-5",
+            "header": "Test Accuracy(%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2210.03945v2:text:0",
+      "question": "According to the Figure 1 caption, how do the canonical tasks relate to the highlighted salient element, and how do decoder-only models differ from encoder-decoder models in processing the HTML snippet?",
+      "answer": "The caption states that all canonical tasks evaluate a distinct interaction with the highlighted element, either by classifying it, generating a text description of its purpose, or applying an action during sequential navigation of a multi-page website. For decoder-only models, the caption notes they are similar to encoder-decoder models but the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+      "quote": "All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website.",
+      "id": "2210.03945v2:text:0",
+      "paper_ids": [
+        "2210.03945v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2210.03945v2:text:0",
+        "kind": "figure_context",
+        "title": "Understanding HTML with Large Language Models",
+        "short_name": "Understanding HTML with Large Language Models",
+        "section": [
+          "1 INTRODUCTION"
+        ],
+        "source_text": "Figure 1: a) HTML example page with a highlighted salient element, an element of interest (dashed box). All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website. b) LLM architectures overview. Dashed boxes denote sub-modules that are specific to either encoder-only or encoder-decoder models. For encoder-only models, we add an extra classification layer. Decoder-only models (not in the diagram) are similar to encoder-decoder models, the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+        "source_ids": [
+          "passage:2210.03945v2:paragraph:#/texts/14:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2210.03945v2:texts/14:text-0"
+        ],
+        "region_ids": [
+          "2210.03945v2-table-0"
+        ]
+      },
+      "review": {
+        "task_id": "2210.03945v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question is answerable from the Figure 1 caption text provided; both parts (canonical tasks relation and decoder-only vs encoder-decoder processing) are directly stated. No unseen-image details are required."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that all canonical tasks evaluate a distinct interaction with the highlighted element, either by classifying it, generating a text description of its purpose, or applying an action during sequential navigation of a multi-page website. For decoder-only models, the caption notes they are similar to encoder-decoder models but the main difference is that the HTML snippet is fed to the decoder and processed from left-to-right.",
+        "source_quote": "All canonical tasks evaluate a distinct interaction with this element, either by classifying it as one of a set of categories, generating a text description of its purpose, or applying an action as part of a sequential navigation of a multi-page website."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2210.03945v2:text:1",
+      "question": "Why do the authors conclude that T5-based encoder-decoder models perform best across the HTML understanding tasks, and what evidence do they give comparing them to larger decoder-only and encoder-only models?",
+      "answer": "The authors report that encoder-decoder T5-based models perform better across all three tasks. They support this by noting that on Semantic Classification the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models and to the largest encoder-only model with 85M more parameters, that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data, and that on Description Generation the encoder-decoder architecture has a higher BLEU score.",
+      "quote": "Encoder-decoder T5 based models perform better across all three tasks.",
+      "id": "2210.03945v2:text:1",
+      "paper_ids": [
+        "2210.03945v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2210.03945v2:text:1",
+        "kind": "method",
+        "title": "Understanding HTML with Large Language Models",
+        "short_name": "Understanding HTML with Large Language Models",
+        "section": [
+          "8 RESULTS",
+          "8.4 HTML UNDERSTANDING LLMS PERFORMANCE ANALYSIS ACROSS TASKS",
+          "8.4.2 ARCHITECTURE EFFECT: T5-BASED MODELS PERFORM BEST ACROSS ALL TASKS"
+        ],
+        "source_text": "Encoder-decoder T5 based models perform better across all three tasks. On the Autonomous Web Navigation task, encoder-decoder (WebN-T5) architectures are better or comparable to WebNLaMDA-1B (Figure 2a). On the Semantic Classification, the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models (WebC-LaMDA-1B or WebC-PaLM-8B) and the largest encoder-only model (WebC-BERT-large) which has 85M more parameters (Table 2). We also observe that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data. Finally, on the Description Generation encoder-decoder architecture has higher BLEU score.",
+        "source_ids": [
+          "passage:2210.03945v2:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2210.03945v2:texts/159:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2210.03945v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks for the authors' conclusion and supporting evidence; the answer accurately reflects the source passage, including the Semantic Classification comparison, PaLM-8B vs T5-large, and BLEU score claim. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors report that encoder-decoder T5-based models perform better across all three tasks. They support this by noting that on Semantic Classification the smallest encoder-decoder model (WebC-T5-base) performs comparably to much larger decoder-only models and to the largest encoder-only model with 85M more parameters, that decoder-only PaLM-8B performs worse than much-smaller encoder-decoder T5-large when trained only on HTML data, and that on Description Generation the encoder-decoder architecture has a higher BLEU score.",
+        "source_quote": "Encoder-decoder T5 based models perform better across all three tasks."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7068.375791888684,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1689,
+        "completion_tokens": 503,
+        "total_tokens": 2192,
+        "cost": 0.000470106,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000470106,
+          "upstream_inference_prompt_cost": 0.000248283,
+          "upstream_inference_completions_cost": 0.000221823
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3027.1252091042697,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2045,
+        "completion_tokens": 262,
+        "total_tokens": 2307,
+        "cost": 0.000416157,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000416157,
+          "upstream_inference_prompt_cost": 0.000300615,
+          "upstream_inference_completions_cost": 0.000115542
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

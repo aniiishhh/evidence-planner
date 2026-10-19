@@ -1,0 +1,111 @@
+{
+  "paper_id": "2409.15637v2",
+  "bindings": {
+    "originals": "563b8c4d06def97f0f31662feb836e6dd5a365aa5a91f49431b326610c7dbb7b",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2409.15637v2:text:0",
+      "question": "In the Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale paper, how does the approach's synthesized output differ in kind from the knowledge sources it is built from?",
+      "answer": "The synthesized output consists of direct demonstrations that specify the immediate next actions given previous actions and current observations, whereas the sources are only indirect knowledge\u2014tutorials written for humans and randomly sampled observations that lack associated tasks and actions.",
+      "quote": "The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions.",
+      "id": "2409.15637v2:text:0:rephrased",
+      "paper_ids": [
+        "2409.15637v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2409.15637v2:text:0",
+        "kind": "figure_context",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "short_name": "Synatra",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Our approach aims to synthesize direct demonstrations (right of the arrow) that specify the immediate next actions based on previous actions and current observations. The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions.",
+        "source_ids": [
+          "passage:2409.15637v2:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2409.15637v2:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2409.15637v2-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2409.15637v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the figure context, and asks for the contrast between synthesized output and sources. The answer is fully supported by the caption: synthesized output = direct demonstrations specifying immediate next actions based on previous actions and current observations; sources = only indirect knowledge (human tutorials and random observations lacking tasks/actions). No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The synthesized output consists of direct demonstrations that specify the immediate next actions given previous actions and current observations, whereas the sources are only indirect knowledge\u2014tutorials written for humans and randomly sampled observations that lack associated tasks and actions.",
+        "source_quote": "The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2409.15637v2:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2397.2384170629084,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1131,
+        "completion_tokens": 149,
+        "total_tokens": 1280,
+        "cost": 0.00019546296,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00019546296,
+          "upstream_inference_prompt_cost": 0.00012975396,
+          "upstream_inference_completions_cost": 6.5709e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1690.6099999323487,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 496,
+        "completion_tokens": 116,
+        "total_tokens": 612,
+        "cost": 0.000124068,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000124068,
+          "upstream_inference_prompt_cost": 7.2912e-05,
+          "upstream_inference_completions_cost": 5.1156e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

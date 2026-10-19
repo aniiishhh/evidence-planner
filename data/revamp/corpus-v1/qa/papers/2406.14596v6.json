@@ -1,0 +1,816 @@
+{
+  "paper_id": "2406.14596v6",
+  "bindings": {
+    "tasks": "82b1b9a4fd5e590230369cb223935ac4a73e3426c60a385a5f23ce3d02520c56",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2406.14596v6:numeric",
+      "question": "In the TEACh validation results for ICAL after examples have been learned for each task type, evaluated with GPT3.5 or GPT4, what is the unweighted mean GC (%) across the reported task-type rows (Breakfast, Boil_X, Water_Plant, Salad, Sandwich, Put_All_X_On_Y, Plate_Of_Toast, N_Slices_Of_X_In_Y, Clean_All_X, Put_All_X_In_One_Y, Coffee, and N_Cooked_Slices_Of_X_In_Y), excluding the Average row?",
+      "answer": "52.18% (3392/65 \u2248 52.1846%)",
+      "quote": "",
+      "id": "2406.14596v6:numeric",
+      "paper_ids": [
+        "2406.14596v6"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2406.14596v6:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought",
+        "short_name": "VLM Agents Generate Their Own Memories",
+        "caption": "Table S3: TEACh validation performance of ICAL after examples have been learned for each task type when evaluated using GPT3.5 or GPT4.",
+        "header": "GC (%)",
+        "reference": {
+          "exact_fraction": "3392/65",
+          "decimal_approximation": "52.1846153846",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 13,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r0:c2",
+              "row": "Breakfast",
+              "group": "GPT3.5 GPT4",
+              "value": "37.5",
+              "unit": "percent",
+              "source": {
+                "text": "37.5",
+                "word_ids": [
+                  "2406.14596v6:p22:w34"
+                ],
+                "boxes": [
+                  [
+                    331.70050048828125,
+                    137.89913940429688,
+                    343.9046630859375,
+                    144.87294006347656
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r10:c2",
+              "row": "Coffee",
+              "group": "GPT3.5 GPT4",
+              "value": "44.6",
+              "unit": "percent",
+              "source": {
+                "text": "44.6",
+                "word_ids": [
+                  "2406.14596v6:p22:w84"
+                ],
+                "boxes": [
+                  [
+                    331.70050048828125,
+                    217.59988403320312,
+                    343.9046630859375,
+                    224.5736846923828
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r11:c2",
+              "row": "N_Cooked_Slices_Of_X_In_Y",
+              "group": "GPT3.5 GPT4",
+              "value": "44.7",
+              "unit": "percent",
+              "source": {
+                "text": "44.7",
+                "word_ids": [
+                  "2406.14596v6:p22:w89"
+                ],
+                "boxes": [
+                  [
+                    331.70050048828125,
+                    225.56985473632812,
+                    343.9046630859375,
+                    232.5436553955078
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r12:c2",
+              "row": "Average",
+              "group": "GPT3.5 GPT4",
+              "value": "49.3",
+              "unit": "percent",
+              "source": {
+                "text": "49.3",
+                "word_ids": [
+                  "2406.14596v6:p22:w94"
+                ],
+                "boxes": [
+                  [
+                    331.70050048828125,
+                    233.54086303710938,
+                    343.9046630859375,
+                    240.51466369628906
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r1:c2",
+              "row": "Boil_X",
+              "group": "GPT3.5 GPT4",
+              "value": "18.2",
+              "unit": "percent",
+              "source": {
+                "text": "18.2",
+                "word_ids": [
+                  "2406.14596v6:p22:w39"
+                ],
+                "boxes": [
+                  [
+                    331.700439453125,
+                    145.80543518066406,
+                    343.90460205078125,
+                    152.77923583984375
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r2:c2",
+              "row": "Water_Plant",
+              "group": "GPT3.5 GPT4",
+              "value": "73.0",
+              "unit": "percent",
+              "source": {
+                "text": "73.0",
+                "word_ids": [
+                  "2406.14596v6:p22:w44"
+                ],
+                "boxes": [
+                  [
+                    331.70050048828125,
+                    153.77540588378906,
+                    343.9046630859375,
+                    160.74920654296875
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r3:c2",
+              "row": "Salad",
+              "group": "GPT3.5 GPT4",
+              "value": "61.7",
+              "unit": "percent",
+              "source": {
+                "text": "61.7",
+                "word_ids": [
+                  "2406.14596v6:p22:w49"
+                ],
+                "boxes": [
+                  [
+                    331.7004699707031,
+                    161.81008911132812,
+                    343.9046325683594,
+                    168.7838897705078
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r4:c2",
+              "row": "Sandwich",
+              "group": "GPT3.5 GPT4",
+              "value": "45.4",
+              "unit": "percent",
+              "source": {
+                "text": "45.4",
+                "word_ids": [
+                  "2406.14596v6:p22:w54"
+                ],
+                "boxes": [
+                  [
+                    331.700439453125,
+                    169.78005981445312,
+                    343.90460205078125,
+                    176.7538604736328
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r5:c2",
+              "row": "Put_All_X_On_Y",
+              "group": "GPT3.5 GPT4",
+              "value": "65.6",
+              "unit": "percent",
+              "source": {
+                "text": "65.6",
+                "word_ids": [
+                  "2406.14596v6:p22:w59"
+                ],
+                "boxes": [
+                  [
+                    331.7004089355469,
+                    177.75003051757812,
+                    343.9045715332031,
+                    184.7238311767578
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r6:c2",
+              "row": "Plate_Of_Toast",
+              "group": "GPT3.5 GPT4",
+              "value": "50.0",
+              "unit": "percent",
+              "source": {
+                "text": "50.0",
+                "word_ids": [
+                  "2406.14596v6:p22:w64"
+                ],
+                "boxes": [
+                  [
+                    331.7004699707031,
+                    185.72000122070312,
+                    343.9046325683594,
+                    192.6938018798828
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r7:c2",
+              "row": "N_Slices_Of_X_In_Y",
+              "group": "GPT3.5 GPT4",
+              "value": "57.6",
+              "unit": "percent",
+              "source": {
+                "text": "57.6",
+                "word_ids": [
+                  "2406.14596v6:p22:w69"
+                ],
+                "boxes": [
+                  [
+                    331.700439453125,
+                    193.68997192382812,
+                    343.90460205078125,
+                    200.6637725830078
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r8:c2",
+              "row": "Clean_All_X",
+              "group": "GPT3.5 GPT4",
+              "value": "58.8",
+              "unit": "percent",
+              "source": {
+                "text": "58.8",
+                "word_ids": [
+                  "2406.14596v6:p22:w74"
+                ],
+                "boxes": [
+                  [
+                    331.7004699707031,
+                    201.65994262695312,
+                    343.9046325683594,
+                    208.6337432861328
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            },
+            {
+              "id": "measurement:2406.14596v6-table-5:b0:r9:c2",
+              "row": "Put_All_X_In_One_Y",
+              "group": "GPT3.5 GPT4",
+              "value": "72.0",
+              "unit": "percent",
+              "source": {
+                "text": "72.0",
+                "word_ids": [
+                  "2406.14596v6:p22:w79"
+                ],
+                "boxes": [
+                  [
+                    331.7004089355469,
+                    209.5662384033203,
+                    343.9045715332031,
+                    216.5400390625
+                  ]
+                ]
+              },
+              "region_id": "region:2406.14596v6-table-5",
+              "header": "GC (%)"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2406.14596v6-table-5:b0:r0:c2",
+          "measurement:2406.14596v6-table-5:b0:r10:c2",
+          "measurement:2406.14596v6-table-5:b0:r11:c2",
+          "measurement:2406.14596v6-table-5:b0:r12:c2",
+          "measurement:2406.14596v6-table-5:b0:r1:c2",
+          "measurement:2406.14596v6-table-5:b0:r2:c2",
+          "measurement:2406.14596v6-table-5:b0:r3:c2",
+          "measurement:2406.14596v6-table-5:b0:r4:c2",
+          "measurement:2406.14596v6-table-5:b0:r5:c2",
+          "measurement:2406.14596v6-table-5:b0:r6:c2",
+          "measurement:2406.14596v6-table-5:b0:r7:c2",
+          "measurement:2406.14596v6-table-5:b0:r8:c2",
+          "measurement:2406.14596v6-table-5:b0:r9:c2"
+        ],
+        "region_ids": [
+          "region:2406.14596v6-table-5"
+        ],
+        "source_text": "Table S3: TEACh validation performance of ICAL after examples have been learned for each task type when evaluated using GPT3.5 or GPT4."
+      },
+      "review": {
+        "task_id": "2406.14596v6:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table (TEACh validation, ICAL, GPT3.5/GPT4), metric GC (%), and population (12 task-type rows excluding Average). Operation is unweighted mean, matching the listed rows. Sum of the 12 values is 630.1, /12 = 52.5083, not 52.1846. The reference includes the Average row (49.3) in its 13 operands, so 3392/65 is the mean over 13 rows including Average, contradicting the question's exclusion of Average. Answer is therefore unsupported for the stated population."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "3392/65",
+        "decimal_approximation": "52.1846153846",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 13,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r0:c2",
+            "row": "Breakfast",
+            "group": "GPT3.5 GPT4",
+            "value": "37.5",
+            "unit": "percent",
+            "source": {
+              "text": "37.5",
+              "word_ids": [
+                "2406.14596v6:p22:w34"
+              ],
+              "boxes": [
+                [
+                  331.70050048828125,
+                  137.89913940429688,
+                  343.9046630859375,
+                  144.87294006347656
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r10:c2",
+            "row": "Coffee",
+            "group": "GPT3.5 GPT4",
+            "value": "44.6",
+            "unit": "percent",
+            "source": {
+              "text": "44.6",
+              "word_ids": [
+                "2406.14596v6:p22:w84"
+              ],
+              "boxes": [
+                [
+                  331.70050048828125,
+                  217.59988403320312,
+                  343.9046630859375,
+                  224.5736846923828
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r11:c2",
+            "row": "N_Cooked_Slices_Of_X_In_Y",
+            "group": "GPT3.5 GPT4",
+            "value": "44.7",
+            "unit": "percent",
+            "source": {
+              "text": "44.7",
+              "word_ids": [
+                "2406.14596v6:p22:w89"
+              ],
+              "boxes": [
+                [
+                  331.70050048828125,
+                  225.56985473632812,
+                  343.9046630859375,
+                  232.5436553955078
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r12:c2",
+            "row": "Average",
+            "group": "GPT3.5 GPT4",
+            "value": "49.3",
+            "unit": "percent",
+            "source": {
+              "text": "49.3",
+              "word_ids": [
+                "2406.14596v6:p22:w94"
+              ],
+              "boxes": [
+                [
+                  331.70050048828125,
+                  233.54086303710938,
+                  343.9046630859375,
+                  240.51466369628906
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r1:c2",
+            "row": "Boil_X",
+            "group": "GPT3.5 GPT4",
+            "value": "18.2",
+            "unit": "percent",
+            "source": {
+              "text": "18.2",
+              "word_ids": [
+                "2406.14596v6:p22:w39"
+              ],
+              "boxes": [
+                [
+                  331.700439453125,
+                  145.80543518066406,
+                  343.90460205078125,
+                  152.77923583984375
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r2:c2",
+            "row": "Water_Plant",
+            "group": "GPT3.5 GPT4",
+            "value": "73.0",
+            "unit": "percent",
+            "source": {
+              "text": "73.0",
+              "word_ids": [
+                "2406.14596v6:p22:w44"
+              ],
+              "boxes": [
+                [
+                  331.70050048828125,
+                  153.77540588378906,
+                  343.9046630859375,
+                  160.74920654296875
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r3:c2",
+            "row": "Salad",
+            "group": "GPT3.5 GPT4",
+            "value": "61.7",
+            "unit": "percent",
+            "source": {
+              "text": "61.7",
+              "word_ids": [
+                "2406.14596v6:p22:w49"
+              ],
+              "boxes": [
+                [
+                  331.7004699707031,
+                  161.81008911132812,
+                  343.9046325683594,
+                  168.7838897705078
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r4:c2",
+            "row": "Sandwich",
+            "group": "GPT3.5 GPT4",
+            "value": "45.4",
+            "unit": "percent",
+            "source": {
+              "text": "45.4",
+              "word_ids": [
+                "2406.14596v6:p22:w54"
+              ],
+              "boxes": [
+                [
+                  331.700439453125,
+                  169.78005981445312,
+                  343.90460205078125,
+                  176.7538604736328
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r5:c2",
+            "row": "Put_All_X_On_Y",
+            "group": "GPT3.5 GPT4",
+            "value": "65.6",
+            "unit": "percent",
+            "source": {
+              "text": "65.6",
+              "word_ids": [
+                "2406.14596v6:p22:w59"
+              ],
+              "boxes": [
+                [
+                  331.7004089355469,
+                  177.75003051757812,
+                  343.9045715332031,
+                  184.7238311767578
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r6:c2",
+            "row": "Plate_Of_Toast",
+            "group": "GPT3.5 GPT4",
+            "value": "50.0",
+            "unit": "percent",
+            "source": {
+              "text": "50.0",
+              "word_ids": [
+                "2406.14596v6:p22:w64"
+              ],
+              "boxes": [
+                [
+                  331.7004699707031,
+                  185.72000122070312,
+                  343.9046325683594,
+                  192.6938018798828
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r7:c2",
+            "row": "N_Slices_Of_X_In_Y",
+            "group": "GPT3.5 GPT4",
+            "value": "57.6",
+            "unit": "percent",
+            "source": {
+              "text": "57.6",
+              "word_ids": [
+                "2406.14596v6:p22:w69"
+              ],
+              "boxes": [
+                [
+                  331.700439453125,
+                  193.68997192382812,
+                  343.90460205078125,
+                  200.6637725830078
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r8:c2",
+            "row": "Clean_All_X",
+            "group": "GPT3.5 GPT4",
+            "value": "58.8",
+            "unit": "percent",
+            "source": {
+              "text": "58.8",
+              "word_ids": [
+                "2406.14596v6:p22:w74"
+              ],
+              "boxes": [
+                [
+                  331.7004699707031,
+                  201.65994262695312,
+                  343.9046325683594,
+                  208.6337432861328
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          },
+          {
+            "id": "measurement:2406.14596v6-table-5:b0:r9:c2",
+            "row": "Put_All_X_In_One_Y",
+            "group": "GPT3.5 GPT4",
+            "value": "72.0",
+            "unit": "percent",
+            "source": {
+              "text": "72.0",
+              "word_ids": [
+                "2406.14596v6:p22:w79"
+              ],
+              "boxes": [
+                [
+                  331.7004089355469,
+                  209.5662384033203,
+                  343.9045715332031,
+                  216.5400390625
+                ]
+              ]
+            },
+            "region_id": "region:2406.14596v6-table-5",
+            "header": "GC (%)"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2406.14596v6:text:0",
+      "question": "In the ICAL overview, how do the abstraction phase and the human-in-the-loop phase differ in what they use to improve a noisy trajectory, and why is the human-in-the-loop phase needed after abstraction?",
+      "answer": "The abstraction phase uses a VLM to identify and correct action errors and to generate preliminary program-of-thought language annotations, and it does not involve executing the sequence in the environment. The human-in-the-loop phase then executes the sequence within the environment and further refines the actions and thoughts using human feedback conveyed in natural language. Thus the human-in-the-loop phase is needed to ground and refine the abstracted example through execution and natural-language human feedback, beyond what the VLM's abstraction alone provides.",
+      "quote": "the sequence is executed within the environment and the actions and thoughts are further refined by human feedback conveyed in natural language",
+      "id": "2406.14596v6:text:0",
+      "paper_ids": [
+        "2406.14596v6"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2406.14596v6:text:0",
+        "kind": "figure_context",
+        "title": "VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought",
+        "short_name": "VLM Agents Generate Their Own Memories",
+        "section": [
+          "3 In-Context Abstraction Learning (ICAL)",
+          "3.1 Overview"
+        ],
+        "source_text": "Figure 1 shows an overview of ICAL. Each iteration starts with a noisy trajectory, which may come from a human or suboptimal policy. ICAL transform it into a high-quality example in two phases: (1) abstraction phase (Fabstract), where the VLM identifies and corrects action errors while generating preliminary program-of-thought language annotations (Section 3.2). (2) The human-in-the-loop phase, denoted Fhitl, during which the sequence is executed within the environment and the actions and thoughts are further refined by human feedback conveyed in natural language (Section 3.3).",
+        "source_ids": [
+          "passage:2406.14596v6:paragraph:#/texts/30:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2406.14596v6:texts/30:text-0"
+        ],
+        "region_ids": [
+          "2406.14596v6-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2406.14596v6:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks about the two phases in the ICAL overview and their difference. The passage states abstraction uses a VLM to identify/correct action errors and generate preliminary program-of-thought annotations, and the human-in-the-loop phase executes the sequence in the environment and refines actions/thoughts via natural-language human feedback. The answer's 'why needed' is a reasonable inference grounded in the described execution/refinement role; no invented conditions. Quote is verbatim from the passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The abstraction phase uses a VLM to identify and correct action errors and to generate preliminary program-of-thought language annotations, and it does not involve executing the sequence in the environment. The human-in-the-loop phase then executes the sequence within the environment and further refines the actions and thoughts using human feedback conveyed in natural language. Thus the human-in-the-loop phase is needed to ground and refine the abstracted example through execution and natural-language human feedback, beyond what the VLM's abstraction alone provides.",
+        "source_quote": "the sequence is executed within the environment and the actions and thoughts are further refined by human feedback conveyed in natural language"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2406.14596v6:text:1",
+      "question": "In the ICAL algorithm for a single trajectory, what does the abstraction function Fabstract do, and why can this phase operate without environment or human interaction?",
+      "answer": "Fabstract leverages an LLM or VLM to correct errors or inefficiencies in the noisy trajectory and generates language abstractions capturing the essence of the task, including subgoals, causal relationships, and state changes. Because it relies on the LLM/VLM to reason over and annotate the trajectory rather than on executing actions or collecting feedback, this phase does not require interaction with the environment or humans.",
+      "quote": "This phase does not require interaction with the environment or humans.",
+      "id": "2406.14596v6:text:1",
+      "paper_ids": [
+        "2406.14596v6"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2406.14596v6:text:1",
+        "kind": "method",
+        "title": "VLM Agents Generate Their Own Memories: Distilling Experience into Embodied Programs of Thought",
+        "short_name": "VLM Agents Generate Their Own Memories",
+        "section": [
+          "S5.1 In-Context Abstraction Learning (ICAL) Algorithm"
+        ],
+        "source_text": "We present the method for In-Context Abstraction Learning (ICAL) for a single trajectory in Algorithm S1. Given a noisy trajectory, the method proceeds by first abstracting the trajectory through a function Fabstract, which leverages a LLM or VLM to correct errors or inefficiencies in the trajectory and generates language abstractions that capture the essence of the task, including subgoals, causal relationships, and state changes. This phase does not require interaction with the environment or humans.",
+        "source_ids": [
+          "passage:2406.14596v6:paragraph:#/texts/272:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2406.14596v6:texts/272:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2406.14596v6:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question asks what Fabstract does and why it can operate without environment/human interaction. Passage states Fabstract leverages LLM/VLM to correct errors/inefficiencies and generate language abstractions (subgoals, causal relationships, state changes), and that this phase does not require interaction with environment or humans. The 'why' explanation (relies on reasoning/annotation rather than execution/feedback) is a direct restatement of the passage's contrast; supported. Quote is verbatim."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Fabstract leverages an LLM or VLM to correct errors or inefficiencies in the noisy trajectory and generates language abstractions capturing the essence of the task, including subgoals, causal relationships, and state changes. Because it relies on the LLM/VLM to reason over and annotate the trajectory rather than on executing actions or collecting feedback, this phase does not require interaction with the environment or humans.",
+        "source_quote": "This phase does not require interaction with the environment or humans."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6081.78533334285,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3241,
+        "completion_tokens": 543,
+        "total_tokens": 3784,
+        "cost": 0.00071589,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00071589,
+          "upstream_inference_prompt_cost": 0.000476427,
+          "upstream_inference_completions_cost": 0.000239463
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 5325.9497079998255,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3639,
+        "completion_tokens": 440,
+        "total_tokens": 4079,
+        "cost": 0.000728973,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000728973,
+          "upstream_inference_prompt_cost": 0.000534933,
+          "upstream_inference_completions_cost": 0.00019404
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

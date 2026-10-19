@@ -1,0 +1,153 @@
+{
+  "paper_id": "2410.02907v2",
+  "bindings": {
+    "tasks": "9c13fe7023ccef03773d0bc2c8770fc18077ff4a6210713d62d0e66667856892",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2410.02907v2:text:0",
+      "question": "In NNetNav's exploration pipeline, why does the trajectory labeler infer an instruction at fixed intervals and then retroactively generate a new action for each instruction, rather than simply labeling the original actions?",
+      "answer": "The labeler infers an instruction describing the trajectory so far at fixed intervals, and if the resulting (instruction, trajectory) pair scores low on the ORM the episode is pruned. For each instruction, NNetNav retroactively generates a new action from the (instruction, observation, previous actions) tuple so that actions at each time-step correspond directly to the inferred instruction.",
+      "quote": "we retroactively generate a new action, given the (instruction, observation, previous actions) tuple to ensure that actions at each time-step correspond directly to the inferred instruction.",
+      "id": "2410.02907v2:text:0",
+      "paper_ids": [
+        "2410.02907v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2410.02907v2:text:0",
+        "kind": "figure_context",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "short_name": "NNetNav",
+        "section": [
+          "2. Background"
+        ],
+        "source_text": "Figure 2. Left: NNetNav uses four components to interact with websites to create training examples, built out of zero-shot language models. Right (Top): An exploration episode on a website begins with sampling a persona, followed by generating persona-conditioned action sequences from the exploration policy. At fixed intervals, the trajectory labeler infers an instruction to describe the trajectory so far. If the resulting (instruction, trajectory) pair receives a low score from the ORM, the episode is pruned (indicated by a red cross). Right (Bottom): For each instruction, we retroactively generate a new action, given the (instruction, observation, previous actions) tuple to ensure that actions at each time-step correspond directly to the inferred instruction.",
+        "source_ids": [
+          "passage:2410.02907v2:paragraph:#/texts/91:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.02907v2:texts/91:text-0"
+        ],
+        "region_ids": [
+          "2410.02907v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2410.02907v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the paper (NNetNav), the pipeline component (trajectory labeler), and the operation (why infer instruction at fixed intervals and retroactively generate new actions). The answer is supported by the caption: labeler infers instruction at fixed intervals, ORM prunes low-scoring pairs, and new actions are generated from (instruction, observation, previous actions) so actions correspond to the inferred instruction. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The labeler infers an instruction describing the trajectory so far at fixed intervals, and if the resulting (instruction, trajectory) pair scores low on the ORM the episode is pruned. For each instruction, NNetNav retroactively generates a new action from the (instruction, observation, previous actions) tuple so that actions at each time-step correspond directly to the inferred instruction.",
+        "source_quote": "we retroactively generate a new action, given the (instruction, observation, previous actions) tuple to ensure that actions at each time-step correspond directly to the inferred instruction."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2410.02907v2:text:1",
+      "question": "How does NNetNav's interaction-first approach differ from starting with a sampled instruction when constructing demonstrations?",
+      "answer": "NNetNav samples an interaction first and then retroactively labels it into an instruction that is feasible by definition, whereas the alternative starts with a sampled instruction. An exploration policy interacts with a browser in a structured manner to sample long trajectories, which are retroactively labeled into instructions and then post-processed to add post-hoc actions corresponding to the generated instructions.",
+      "quote": "Instead of starting with a sampled instruction, we start by sampling an interaction first, and then retroactively labeling it into an instruction that is feasible by definition.",
+      "id": "2410.02907v2:text:1",
+      "paper_ids": [
+        "2410.02907v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2410.02907v2:text:1",
+        "kind": "method",
+        "title": "NNetNav: Unsupervised Learning of Browser Agents Through Environment Interaction in the Wild",
+        "short_name": "NNetNav",
+        "section": [
+          "3. Our Approach"
+        ],
+        "source_text": "Instead of starting with a sampled instruction, we start by sampling an interaction first, and then retroactively labeling it into an instruction that is feasible by definition. NNetNav (Fig 2) is an interaction-first method for constructing demonstrations: An exploration policy interacts with a browser in a structured manner to sample long trajectories which are retroactively labeled into instructions (\u00a73.2). We then post-process each trajectory to add post-hoc actions corresponding to the generated instructions.",
+        "source_ids": [
+          "passage:2410.02907v2:paragraph:#/texts/154:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2410.02907v2:texts/154:text-0",
+          "anchor:2410.02907v2:texts/154:text-1"
+        ],
+        "region_ids": [
+          "2410.02907v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2410.02907v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies NNetNav's interaction-first approach and asks for the contrast with starting from a sampled instruction. The answer matches the source: sample interaction first, retroactively label into a feasible instruction, use exploration policy to sample long trajectories, then post-process to add post-hoc actions. No unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "NNetNav samples an interaction first and then retroactively labels it into an instruction that is feasible by definition, whereas the alternative starts with a sampled instruction. An exploration policy interacts with a browser in a structured manner to sample long trajectories, which are retroactively labeled into instructions and then post-processed to add post-hoc actions corresponding to the generated instructions.",
+        "source_quote": "Instead of starting with a sampled instruction, we start by sampling an interaction first, and then retroactively labeling it into an instruction that is feasible by definition."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4190.416624769568,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 778,
+        "completion_tokens": 355,
+        "total_tokens": 1133,
+        "cost": 0.000270921,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000270921,
+          "upstream_inference_prompt_cost": 0.000114366,
+          "upstream_inference_completions_cost": 0.000156555
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2701.9524592906237,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 994,
+        "completion_tokens": 239,
+        "total_tokens": 1233,
+        "cost": 0.000251517,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000251517,
+          "upstream_inference_prompt_cost": 0.000146118,
+          "upstream_inference_completions_cost": 0.000105399
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

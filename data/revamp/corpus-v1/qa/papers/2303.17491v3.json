@@ -1,0 +1,154 @@
+{
+  "paper_id": "2303.17491v3",
+  "bindings": {
+    "tasks": "08f52678539f8455395e04cd412688b5d169cf1ace05f718fbfe2822391072ea",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2303.17491v3:text:0",
+      "question": "According to the caption of the figure comparing average performance with baselines and relating performance to the amount of expert training data, how does the RCI-prompting agent's performance compare with baselines and with the current state of the art in terms of data usage, and what does the caption say about which tasks were averaged?",
+      "answer": "The caption states that the agent with RCI prompting achieves state-of-the-art performance in the MiniWoB++ environment, and that the tasks included in the averaging process are indicated in Table 18. It also says that the agent displays comparable performance to the current state-of-the-art scores on the MiniWoB++ benchmark despite using the least amount of data.",
+      "quote": "Our agent with RCI prompting achieves state-of-the-art performance in MiniWoB++ environment.",
+      "id": "2303.17491v3:text:0",
+      "paper_ids": [
+        "2303.17491v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2303.17491v3:text:0",
+        "kind": "figure_context",
+        "title": "Language Models can Solve Computer Tasks",
+        "short_name": "Language Models can Solve Computer Tasks",
+        "section": [
+          "3 Evaluation",
+          "3.2 Computer tasks",
+          "3.2.1 Setup"
+        ],
+        "source_text": "Figure 4: (a) Average performance comparison with baselines. Our agent with RCI prompting achieves state-of-the-art performance in MiniWoB++ environment. The tasks that were included in the averaging process are indicated in Table 18. (b) Relationship between performance and amount of expert training data. Our agent displays comparable performance to the current state-of-the-art scores on the MiniWoB++ benchmark, despite using the least amount of data.",
+        "source_ids": [
+          "passage:2303.17491v3:paragraph:#/texts/132:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2303.17491v3:texts/132:text-0"
+        ],
+        "region_ids": [
+          "2303.17491v3-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2303.17491v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question is grounded in the figure caption, asks about the comparison with baselines, data usage, and which tasks were averaged, and the answer is fully supported by the caption text. No hidden IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that the agent with RCI prompting achieves state-of-the-art performance in the MiniWoB++ environment, and that the tasks included in the averaging process are indicated in Table 18. It also says that the agent displays comparable performance to the current state-of-the-art scores on the MiniWoB++ benchmark despite using the least amount of data.",
+        "source_quote": "Our agent with RCI prompting achieves state-of-the-art performance in MiniWoB++ environment."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2303.17491v3:text:1",
+      "question": "In the RCI method for computer tasks, why does the paper decompose action sampling into three reasoning steps, and what does each of task grounding, state grounding, and agent grounding contribute?",
+      "answer": "The paper decomposes action sampling because sampling actions fully generatively is challenging: actions must simultaneously consider the given task, feasibility in the current state, and admissibility for the computer agent. Task grounding improves actions to be more effective in solving the given task, state grounding ensures the feasibility of actions in the current state, and agent grounding considers the executability of actions given the specification of the computer agent.",
+      "quote": "Sampling the actions in a fully generative manner presents a challenge, as the actions must consider the given task, feasibility in the current state, and admissibility for the computer agent simultaneously.",
+      "id": "2303.17491v3:text:1",
+      "paper_ids": [
+        "2303.17491v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2303.17491v3:text:1",
+        "kind": "method",
+        "title": "Language Models can Solve Computer Tasks",
+        "short_name": "Language Models can Solve Computer Tasks",
+        "section": [
+          "2 Methods",
+          "2.2 RCI for Computer Tasks",
+          "2.2.1 Problem Setting"
+        ],
+        "source_text": "We assume that we are given an instruction-following computer agent that can execute a set of admissible actions given some natural language instructions. An instruction that is not part of the admissible actions will be ignored. At every step, we receive a high-level natural language task prompt and a state of the environment. Given the current state and task, we sample the most probable action from LLMs. The generated natural language action is then fed into the computer agent. Sampling the actions in a fully generative manner presents a challenge, as the actions must consider the given task, feasibility in the current state, and admissibility for the computer agent simultaneously. Therefore, we propose decomposing this action sampling into three reasoning steps each of which considers task grounding, state grounding, and agent grounding. Task grounding improves actions to be more effective in solving the given task, state grounding ensures the feasibility of actions in the current state, and agent grounding considers the executability of actions given the specification of the computer agent. We first sample a step-by-step plan to solve the given task which improves the task grounding. Next, the task-grounded action is sampled conditioned on the current state, task, and the generated plan. The state-grounded actions ",
+        "source_ids": [
+          "passage:2303.17491v3:paragraph:#/texts/113:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2303.17491v3:texts/113:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2303.17491v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks why action sampling is decomposed and what each grounding step contributes; the answer matches the method text exactly, with no invented details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The paper decomposes action sampling because sampling actions fully generatively is challenging: actions must simultaneously consider the given task, feasibility in the current state, and admissibility for the computer agent. Task grounding improves actions to be more effective in solving the given task, state grounding ensures the feasibility of actions in the current state, and agent grounding considers the executability of actions given the specification of the computer agent.",
+        "source_quote": "Sampling the actions in a fully generative manner presents a challenge, as the actions must consider the given task, feasibility in the current state, and admissibility for the computer agent simultaneously."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4442.722250241786,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 853,
+        "completion_tokens": 394,
+        "total_tokens": 1247,
+        "cost": 0.000299145,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000299145,
+          "upstream_inference_prompt_cost": 0.000125391,
+          "upstream_inference_completions_cost": 0.000173754
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2226.751583162695,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1108,
+        "completion_tokens": 154,
+        "total_tokens": 1262,
+        "cost": 0.00023079,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00023079,
+          "upstream_inference_prompt_cost": 0.000162876,
+          "upstream_inference_completions_cost": 6.7914e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

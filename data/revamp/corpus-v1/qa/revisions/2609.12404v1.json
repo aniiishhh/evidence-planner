@@ -1,0 +1,111 @@
+{
+  "paper_id": "2609.12404v1",
+  "bindings": {
+    "originals": "178b7b99e473553f6789ce35ab91b53d50660ddeb409e929065a09481c31e912",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2609.12404v1:text:0",
+      "question": "In VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets, how does controlling reflection replay in the interior conditions separate writing reflection memory from using it, and what does the no-memory endpoint represent?",
+      "answer": "The gate separates writing from using memory by letting failures update reflection memory while, before each later trial, exposing that memory with probability 1 - \u03b5 or withholding it with probability \u03b5, without clearing it. This isolates the effect of replaying stored reflections from the act of writing them, since actor and writer configurations, shared T1, and trial limits stay fixed. The no-memory endpoint supplies no reflection to the Actor, representing the condition where stored reflections are never used.",
+      "quote": "a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it",
+      "id": "2609.12404v1:text:0:rephrased",
+      "paper_ids": [
+        "2609.12404v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.12404v1:text:0",
+        "kind": "figure_context",
+        "title": "VRL-Bench: Benchmarking agents on computer control tasks under finite trial budgets",
+        "short_name": "VRL-Bench",
+        "section": [
+          "4 Replay Exposure Changes the Value of Reflection"
+        ],
+        "source_text": "Figure 3: Controlling reflection replay separates writing memory from using it. In the interior conditions, failures update reflection memory; before each later trial, a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it. Actor and writer configurations, shared T1, and trial limits stay fixed. Endpoints reuse full-replay and no-memory runs; the no-memory endpoint supplies no reflection to the Actor.",
+        "source_ids": [
+          "passage:2609.12404v1:paragraph:#/texts/123:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.12404v1:texts/123:text-0"
+        ],
+        "region_ids": [
+          "2609.12404v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2609.12404v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the figure context (interior conditions, no-memory endpoint), and asks for the mechanism described in the caption. The answer is fully supported by the source text: failures update reflection memory, the gate exposes it with probability 1-\u03b5 or withholds with \u03b5 without clearing, actor/writer configs, shared T1, and trial limits stay fixed, and the no-memory endpoint supplies no reflection to the Actor. No invented conditions or answers; the operation (explain how replay control separates writing from using, and what the endpoint represents) matches the caption content."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The gate separates writing from using memory by letting failures update reflection memory while, before each later trial, exposing that memory with probability 1 - \u03b5 or withholding it with probability \u03b5, without clearing it. This isolates the effect of replaying stored reflections from the act of writing them, since actor and writer configurations, shared T1, and trial limits stay fixed. The no-memory endpoint supplies no reflection to the Actor, representing the condition where stored reflections are never used.",
+        "source_quote": "a gate exposes it with probability 1 - \u03b5 or withholds it with probability \u03b5, without clearing it"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2609.12404v1:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 8342.940791975707,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1341,
+        "completion_tokens": 197,
+        "total_tokens": 1538,
+        "cost": 0.00024750096,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00024750096,
+          "upstream_inference_prompt_cost": 0.00016062396,
+          "upstream_inference_completions_cost": 8.6877e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2399.649790953845,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 605,
+        "completion_tokens": 164,
+        "total_tokens": 769,
+        "cost": 0.000161259,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000161259,
+          "upstream_inference_prompt_cost": 8.8935e-05,
+          "upstream_inference_completions_cost": 7.2324e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

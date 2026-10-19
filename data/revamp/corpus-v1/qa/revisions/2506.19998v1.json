@@ -1,0 +1,111 @@
+{
+  "paper_id": "2506.19998v1",
+  "bindings": {
+    "originals": "473488f907d39c26a7c8d98175f337a023b522259247859e17e2e0f18b86870d",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2506.19998v1:text:0",
+      "question": "In the paper Doc2Agent: Scalable Generation of Tool-Using Agents from API Documentation, why does conventional agent development face scalability issues, and how does the Doc2Agent approach address this gap?",
+      "answer": "The caption states that conventional agent development \"relies on high-quality APIs and manual integration, leading to scalability issues,\" whereas Doc2Agent \"automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.\"",
+      "quote": "relies on high-quality APIs and manual integration, leading to scalability issues",
+      "id": "2506.19998v1:text:0:rephrased",
+      "paper_ids": [
+        "2506.19998v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2506.19998v1:text:0",
+        "kind": "figure_context",
+        "title": "Doc2Agent: Scalable Generation of Tool-Using Agents from API Documentation",
+        "short_name": "Doc2Agent",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Bridging the Gap Between Real-World APIs and AI Agents (Top) Conventional agent development relies on high-quality APIs and manual integration, leading to scalability issues. (Bottom) Our approach automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.",
+        "source_ids": [
+          "passage:2506.19998v1:paragraph:#/texts/10:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2506.19998v1:texts/10:text-0"
+        ],
+        "region_ids": [
+          "2506.19998v1-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2506.19998v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the paper by title, asks about the figure caption's stated cause of scalability issues and how the approach addresses it; answer is fully supported by the caption text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that conventional agent development \"relies on high-quality APIs and manual integration, leading to scalability issues,\" whereas Doc2Agent \"automates tool generation from natural language API documentation, enabling self-validation, refinement, and seamless deployment of AI agents.\"",
+        "source_quote": "relies on high-quality APIs and manual integration, leading to scalability issues"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2506.19998v1:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2091.5192081592977,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 145,
+        "total_tokens": 1234,
+        "cost": 0.00018752496,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00018752496,
+          "upstream_inference_prompt_cost": 0.00012357996,
+          "upstream_inference_completions_cost": 6.3945e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1288.3003749884665,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 78,
+        "total_tokens": 571,
+        "cost": 0.000106869,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000106869,
+          "upstream_inference_prompt_cost": 7.2471e-05,
+          "upstream_inference_completions_cost": 3.4398e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

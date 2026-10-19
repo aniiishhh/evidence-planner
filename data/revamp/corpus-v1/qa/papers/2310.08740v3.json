@@ -1,0 +1,152 @@
+{
+  "paper_id": "2310.08740v3",
+  "bindings": {
+    "tasks": "27c31ed55db9353d63e92d3e0c9e9cfe7a75e49a940597e12d3e707c372019d4",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2310.08740v3:text:0",
+      "question": "In the reflective planning experiments on challenging tasks, how does the zero-shot agent's performance compare with prior few-shot models, and what advantage does the agent have over them despite the comparison being described as unfair?",
+      "answer": "The agent achieved performance comparable to the prior few-shot models despite being at an unfair disadvantage because those few-shot models exploited inconsistent screens. Its advantage is that it does not require in-context trace examples for few-shot (sometimes many-shot) prompting, and it needs no customized and detailed environment feedback.",
+      "quote": "our agent achieved performance comparable to them",
+      "id": "2310.08740v3:text:0",
+      "paper_ids": [
+        "2310.08740v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2310.08740v3:text:0",
+        "kind": "method",
+        "title": "A Zero-Shot Language Agent for Computer Control with Structured Reflection",
+        "short_name": "A Zero-Shot Language Agent for Computer Control with Structured Reflec",
+        "section": [
+          "6 Experiments",
+          "6.5 Reflective Planning on Challenging Tasks"
+        ],
+        "source_text": "Again, we compare with prior best models in Tab. 6. The few-shot models exploited inconsistent screens (as discussed in Sec. 1), thus our work is in an unfair disadvantage against them. Despite such disadvantage, our agent achieved performance comparable to them. Importantly, our agent does not require in-context trace examples for few-shot, sometimes many-shot, prompting, and no customized and detailed environment feedback. Finally, we note that the gap on complex tasks between supervised model and unsupervised ones is still large.",
+        "source_ids": [
+          "passage:2310.08740v3:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2310.08740v3:texts/103:text-0"
+        ],
+        "region_ids": [
+          "2310.08740v3-table-6"
+        ]
+      },
+      "review": {
+        "task_id": "2310.08740v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question clearly identifies the reflective planning experiment on challenging tasks, the zero-shot agent, and the comparison population (prior few-shot models). The requested operation (compare performance and state advantage) matches the source. Answer is complete and supported: comparable performance, unfair disadvantage due to inconsistent screens, no in-context trace examples, no customized environment feedback. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The agent achieved performance comparable to the prior few-shot models despite being at an unfair disadvantage because those few-shot models exploited inconsistent screens. Its advantage is that it does not require in-context trace examples for few-shot (sometimes many-shot) prompting, and it needs no customized and detailed environment feedback.",
+        "source_quote": "our agent achieved performance comparable to them"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2310.08740v3:text:1",
+      "question": "Why does the paper treat its structured reflection as not directly comparable to the 'original' reflection mechanism when analyzing reflection strategies?",
+      "answer": "Because reflection is a general scope with different formations, and the original reflection was introduced on environments significantly different from MINIWOB++ and was often used with an iterative planning strategy, which is not directly compatible with the paper's staged planning.",
+      "quote": "it was often used along with iterative planning strategy, which is not directly compatible with our staged planning",
+      "id": "2310.08740v3:text:1",
+      "paper_ids": [
+        "2310.08740v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2310.08740v3:text:1",
+        "kind": "method",
+        "title": "A Zero-Shot Language Agent for Computer Control with Structured Reflection",
+        "short_name": "A Zero-Shot Language Agent for Computer Control with Structured Reflec",
+        "section": [
+          "7 Analysis &Discussions",
+          "7.1 Ablation on Reflection Strategies"
+        ],
+        "source_text": "Here, we compare our structured reflection against the \"original\" reflection mechanism. We should note that reflection is a general scope that has different formations (e.g. Shinn et al., 2023; Madaan et al., 2023) and was introduced on environments (e.g., ALFWORLD) that are significantly different from MINIWOB++. Moreover, it was often used along with iterative planning strategy, which is not directly compatible with our staged planning.",
+        "source_ids": [
+          "passage:2310.08740v3:paragraph:#/texts/107:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2310.08740v3:texts/107:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2310.08740v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question identifies the reflection strategy analysis and the comparison between structured reflection and the 'original' reflection mechanism. The requested operation (explain why not directly comparable) matches the source. Answer is fully supported: reflection is a general scope with different formations, introduced on environments significantly different from MINIWOB++, and often used with iterative planning incompatible with staged planning. No answers or conditions invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Because reflection is a general scope with different formations, and the original reflection was introduced on environments significantly different from MINIWOB++ and was often used with an iterative planning strategy, which is not directly compatible with the paper's staged planning.",
+        "source_quote": "it was often used along with iterative planning strategy, which is not directly compatible with our staged planning"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4625.144707970321,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 731,
+        "completion_tokens": 289,
+        "total_tokens": 1020,
+        "cost": 0.000234906,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000234906,
+          "upstream_inference_prompt_cost": 0.000107457,
+          "upstream_inference_completions_cost": 0.000127449
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2451.1570422910154,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 874,
+        "completion_tokens": 232,
+        "total_tokens": 1106,
+        "cost": 0.00023079,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00023079,
+          "upstream_inference_prompt_cost": 0.000128478,
+          "upstream_inference_completions_cost": 0.000102312
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

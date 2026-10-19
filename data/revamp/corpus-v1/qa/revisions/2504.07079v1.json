@@ -1,0 +1,112 @@
+{
+  "paper_id": "2504.07079v1",
+  "bindings": {
+    "originals": "d48caa5e012130884c3814c5ca99caf5b17526c8120615380992faac3c326660",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2504.07079v1:text:1",
+      "question": "In SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills, what average relative improvement in success rate did integrating synthesized APIs produce across the four live websites, and how did the Car website differ in outcome and failure pattern?",
+      "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+      "quote": "integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites",
+      "id": "2504.07079v1:text:1:rephrased",
+      "paper_ids": [
+        "2504.07079v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2504.07079v1:text:1",
+        "kind": "method",
+        "title": "SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills",
+        "short_name": "SkillWeaver",
+        "section": [
+          "4 Results and Analysis",
+          "4.1 Experimental Results"
+        ],
+        "source_text": "Live Website Results. As shown in Table 2, integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites. For the Car website, while the final success rate remained unchanged after incorporating synthesized APIs, we observed that in four out of nine tasks, the synthesized APIs successfully guided the agent to the final state required for task completion. However, the agent still encountered failures during the final steps that demanded strong environment understanding and visual reasoning.",
+        "source_ids": [
+          "passage:2504.07079v1:paragraph:#/texts/102:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2504.07079v1:texts/102:text-0"
+        ],
+        "region_ids": [
+          "2504.07079v1-table-1"
+        ]
+      },
+      "review": {
+        "task_id": "2504.07079v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question names the paper, identifies the experiment (integrating synthesized APIs on live websites), metric (average relative improvement in success rate), and population (four live websites). The requested operation matches the source: reporting the 39.8% improvement and the Car website's unchanged final success rate with the four-of-nine guided tasks and final-step failure pattern. Answer is complete and supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Integrating synthesized APIs led to an average relative improvement of 39.8% in success rate across four websites. For the Car website, the final success rate remained unchanged, but in four out of nine tasks the synthesized APIs successfully guided the agent to the final state required for task completion; the agent still failed during final steps that demanded strong environment understanding and visual reasoning.",
+        "source_quote": "integrating synthesized APIs leads to an average relative improvement of 39.8% in success rate across four websites"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2504.07079v1:text:1"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2126.3521248474717,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1220,
+        "completion_tokens": 183,
+        "total_tokens": 1403,
+        "cost": 0.00022353996,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00022353996,
+          "upstream_inference_prompt_cost": 0.00014283696,
+          "upstream_inference_completions_cost": 8.0703e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1719.430375378579,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 573,
+        "completion_tokens": 124,
+        "total_tokens": 697,
+        "cost": 0.000138915,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000138915,
+          "upstream_inference_prompt_cost": 8.4231e-05,
+          "upstream_inference_completions_cost": 5.4684e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

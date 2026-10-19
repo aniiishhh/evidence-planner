@@ -41,9 +41,11 @@ def main():
                     publish(activate=args.activate)
                 elif phase == "qa":
                     from evidence_planner.revamp.corpus_qa import generate
+                    from evidence_planner.revamp.corpus_qa_completion import complete
                     from evidence_planner.revamp.corpus_qa_revision import improve
                     generate()
                     improve()
+                    complete()
                 else:
                     from evidence_planner.revamp.corpus_evaluation import evaluate
                     evaluate()

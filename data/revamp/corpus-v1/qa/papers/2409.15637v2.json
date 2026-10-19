@@ -1,0 +1,152 @@
+{
+  "paper_id": "2409.15637v2",
+  "bindings": {
+    "tasks": "07c1899a6aa1e3a3da9b533908c9970b5fa5db17145e603b16c6863cbac2d4da",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2409.15637v2:text:0",
+      "question": "According to the Synatra paper's Figure 1 caption, how does the approach's synthesized output differ in kind from the knowledge sources it is built from?",
+      "answer": "The synthesized output consists of direct demonstrations that specify the immediate next actions given previous actions and current observations, whereas the sources are only indirect knowledge\u2014tutorials written for humans and randomly sampled observations that lack associated tasks and actions.",
+      "quote": "The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions.",
+      "id": "2409.15637v2:text:0",
+      "paper_ids": [
+        "2409.15637v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2409.15637v2:text:0",
+        "kind": "figure_context",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "short_name": "Synatra",
+        "section": [
+          "1 Introduction"
+        ],
+        "source_text": "Figure 1: Our approach aims to synthesize direct demonstrations (right of the arrow) that specify the immediate next actions based on previous actions and current observations. The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions.",
+        "source_ids": [
+          "passage:2409.15637v2:paragraph:#/texts/12:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2409.15637v2:texts/12:text-0"
+        ],
+        "region_ids": [
+          "2409.15637v2-picture-0"
+        ]
+      },
+      "review": {
+        "task_id": "2409.15637v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the Synatra paper, Figure 1 caption, and asks for the contrast between synthesized output and sources. The answer is fully supported by the caption text, which states the output is direct demonstrations specifying immediate next actions given previous actions and current observations, while sources are only indirect knowledge (tutorials for humans and random observations lacking tasks/actions). No invented conditions or answers."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The synthesized output consists of direct demonstrations that specify the immediate next actions given previous actions and current observations, whereas the sources are only indirect knowledge\u2014tutorials written for humans and randomly sampled observations that lack associated tasks and actions.",
+        "source_quote": "The sources comprise only indirect knowledge (left of the arrow), such as tutorials designed for human consumption and randomly sampled observations that lack associated tasks and actions."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2409.15637v2:text:1",
+      "question": "In Synatra's data statistics analysis, why do intents synthesized from random observations show broader coverage than those from tutorials, and how does this synthesized data relate to Mind2Web despite being produced independently of it?",
+      "answer": "The broader coverage from random observations is attributed to humans often preferring to write tutorials for critical domains, while randomly sampled observations offer a more objective reflection of the diverse internet. Although the synthesis process is entirely independent of Mind2Web, the generated intents show substantial coverage of Mind2Web tasks, which were created by human annotators from top-use websites.",
+      "quote": "This may be because humans often prefer to write tutorials for critical domains, while randomly sampled observations offer a more objective reflection of the diverse internet.",
+      "id": "2409.15637v2:text:1",
+      "paper_ids": [
+        "2409.15637v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2409.15637v2:text:1",
+        "kind": "method",
+        "title": "Synatra: Turning Indirect Knowledge into Direct Demonstrations for Digital Agents at Scale",
+        "short_name": "Synatra",
+        "section": [
+          "4 Data Statistics"
+        ],
+        "source_text": "vectors using the embedding model all-mpnet-base-v2 [30]. We visualize these embeddings with t-SNE [40]. As shown on the left of Figure 2, intents synthesized from random observations exhibit broader coverage compared to those from tutorials. This may be because humans often prefer to write tutorials for critical domains, while randomly sampled observations offer a more objective reflection of the diverse internet. Although our data synthesis process is entirely independent of Mind2Web, the generated intents show substantial coverage of Mind2Web tasks, which were created by human annotators from top-use websites. Finally, we apply the same embedding and visualization approach for accessibility trees and display the results on the right of Figure 2. The generated observations from tutorials overlap significantly with real web pages, both from random observations and those in Mind2Web.",
+        "source_ids": [
+          "passage:2409.15637v2:paragraph:#/texts/112:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2409.15637v2:texts/112:text-0"
+        ],
+        "region_ids": [
+          "2409.15637v2-picture-1"
+        ]
+      },
+      "review": {
+        "task_id": "2409.15637v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question identifies the paper, the data statistics analysis, and asks two supported points: the reason for broader coverage from random observations and the relation to Mind2Web. The answer matches the source: humans prefer tutorials for critical domains, random observations reflect the diverse internet more objectively, and generated intents substantially cover Mind2Web tasks despite independent synthesis. No unsupported claims."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The broader coverage from random observations is attributed to humans often preferring to write tutorials for critical domains, while randomly sampled observations offer a more objective reflection of the diverse internet. Although the synthesis process is entirely independent of Mind2Web, the generated intents show substantial coverage of Mind2Web tasks, which were created by human annotators from top-use websites.",
+        "source_quote": "This may be because humans often prefer to write tutorials for critical domains, while randomly sampled observations offer a more objective reflection of the diverse internet."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 3887.2206658124924,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 733,
+        "completion_tokens": 330,
+        "total_tokens": 1063,
+        "cost": 0.000253281,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000253281,
+          "upstream_inference_prompt_cost": 0.000107751,
+          "upstream_inference_completions_cost": 0.00014553
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2609.723124653101,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 926,
+        "completion_tokens": 234,
+        "total_tokens": 1160,
+        "cost": 0.000239316,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000239316,
+          "upstream_inference_prompt_cost": 0.000136122,
+          "upstream_inference_completions_cost": 0.000103194
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

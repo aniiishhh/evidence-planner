@@ -1,0 +1,148 @@
+{
+  "paper_id": "2507.04103v4",
+  "bindings": {
+    "tasks": "9460698cc74ed4ebf535ecab752c0f50f25030dd27efc6caa0f4c3216be2d93b",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2507.04103v4:text:0",
+      "question": "According to the discussion of the log-entropy figure, why might warm-starting with SFT change which hyperparameters are optimal compared with the base checkpoint?",
+      "answer": "The authors observe an initial sharp drop in log-entropy during SFT warm-starting, followed by stabilization and gradual decline. They speculate that this entropy reduction makes rollouts more deterministic, which may explain the difference in optimal hyperparameters between the base and warm-started checkpoints.",
+      "quote": "We speculate that this reduction in entropy, which makes rollouts more deterministic, may explain the difference in optimal hyperparameters between the base and warm-started checkpoints.",
+      "id": "2507.04103v4:text:0",
+      "paper_ids": [
+        "2507.04103v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2507.04103v4:text:0",
+        "kind": "figure_context",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "short_name": "How to Train Your LLM Web Agent",
+        "section": [
+          "H Entropy"
+        ],
+        "source_text": "Figure 9 relationship between log-entropy and compute allocated to SFT warm-starting. We observe an initial sharp drop in log-entropy, followed by a period of stabilization and gradual decline. We speculate that this reduction in entropy, which makes rollouts more deterministic, may explain the difference in optimal hyperparameters between the base and warm-started checkpoints.",
+        "source_ids": [
+          "passage:2507.04103v4:paragraph:#/texts/1297:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2507.04103v4:texts/1297:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2507.04103v4:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the authors' speculation about why SFT warm-starting changes optimal hyperparameters, which is directly stated in the source text. It identifies the figure context (log-entropy vs. compute for SFT warm-starting) and the answer is fully supported by the quoted speculation. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The authors observe an initial sharp drop in log-entropy during SFT warm-starting, followed by stabilization and gradual decline. They speculate that this entropy reduction makes rollouts more deterministic, which may explain the difference in optimal hyperparameters between the base and warm-started checkpoints.",
+        "source_quote": "We speculate that this reduction in entropy, which makes rollouts more deterministic, may explain the difference in optimal hyperparameters between the base and warm-started checkpoints."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2507.04103v4:text:1",
+      "question": "In the bootstrap procedure for estimating hyperparameter importance, how are the resampling weights defined and how is the winning hyperparameter value determined for each bootstrap sample?",
+      "answer": "Each distinct hyperparameter value is assigned a weight equal to the inverse of its count in the results (1/count). For each of the B bootstrap iterations, results are resampled using these weights, and the winning value is the one that maximizes the metric M in that sample; win counts are tallied per value, and score samples are collected to compute 95% confidence intervals.",
+      "quote": "weights = { hi : 1/count(Results[hi]) for each hi \u2208 Hvals }",
+      "id": "2507.04103v4:text:1",
+      "paper_ids": [
+        "2507.04103v4"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2507.04103v4:text:1",
+        "kind": "method",
+        "title": "How to Train Your LLM Web Agent: A Statistical Diagnosis",
+        "short_name": "How to Train Your LLM Web Agent",
+        "section": [
+          "Algorithm 1 Bootstrap Estimation of Hyperparameter Importance"
+        ],
+        "source_text": "of bootstrap iterations B 1: W = dict( ) \u25b7 Win counts per HP value 2: S = defaultdict(List) \u25b7 Score samples per HP value 3: Hvals = unique(Results[H]) \u25b7 Distinct values of the hyperparameter 4: weights = { hi : 1/count(Results[hi]) for each hi \u2208 Hvals } 5: for b = 1 to B do 6: sampleb = resample(Results, weights) 7: h\u2217 = argmaxh sampleb [M] \u25b7 Get the winning HP value for sampleb 8: W[h\u2217 ] += 1 9: for each h in Hvals do 10: S[h]+ = max sampleb [sampleb [H] == h][M] 11: end for 12: end for 13: for each h in Hvals do 14: Compute 95% confidence interval from S[h] 15: end for 16: return W, S with confidence intervals",
+        "source_ids": [
+          "passage:2507.04103v4:paragraph:#/texts/108:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2507.04103v4:texts/108:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2507.04103v4:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the bootstrap procedure's weighting scheme and winner determination, both explicitly defined in Algorithm 1 (weights = 1/count; h* = argmax of M in each resample). The answer accurately reflects the algorithm, including win counts and confidence intervals. No unsupported details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Each distinct hyperparameter value is assigned a weight equal to the inverse of its count in the results (1/count). For each of the B bootstrap iterations, results are resampled using these weights, and the winning value is the one that maximizes the metric M in that sample; win counts are tallied per value, and score samples are collected to compute 95% confidence intervals.",
+        "source_quote": "weights = { hi : 1/count(Results[hi]) for each hi \u2208 Hvals }"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4299.6795838698745,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 804,
+        "completion_tokens": 335,
+        "total_tokens": 1139,
+        "cost": 0.000265923,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000265923,
+          "upstream_inference_prompt_cost": 0.000118188,
+          "upstream_inference_completions_cost": 0.000147735
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 1718.6855003237724,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 206,
+        "total_tokens": 1209,
+        "cost": 0.000238287,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000238287,
+          "upstream_inference_prompt_cost": 0.000147441,
+          "upstream_inference_completions_cost": 9.0846e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

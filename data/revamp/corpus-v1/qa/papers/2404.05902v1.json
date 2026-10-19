@@ -1,0 +1,441 @@
+{
+  "paper_id": "2404.05902v1",
+  "bindings": {
+    "tasks": "a68dbb0a9e6a2b16416475c6d769e817e26c7d2663d9c574fe53e8f25b25fa03",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2404.05902v1:numeric",
+      "question": "In WILBUR's Table 2, which reports the average number of actor LLM calls on successful executions on the WebVoyager benchmark, what is the maximum number of calls among the reported configurations (Zero-shot, + Backtrack, + Demonstrations, + Synthesis, and WILBUR)?",
+      "answer": "7.19 calls (the + Synthesis configuration).",
+      "quote": "",
+      "id": "2404.05902v1:numeric",
+      "paper_ids": [
+        "2404.05902v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2404.05902v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "WILBUR: Adaptive In-Context Learning for Robust and Accurate Web Agents",
+        "short_name": "WILBUR",
+        "caption": "Table 2: Average number of actor LLM calls on successful executions on the WebVoyager benchmark",
+        "header": "# calls",
+        "reference": {
+          "exact_fraction": "719/100",
+          "decimal_approximation": "7.19",
+          "operation": "max",
+          "unit": "count",
+          "count": 5,
+          "selected_rows": [
+            "+ Synthesis"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2404.05902v1-table-2:b0:r0:c1",
+              "row": "Zero-shot",
+              "group": "",
+              "value": "6.72",
+              "unit": "count",
+              "source": {
+                "text": "6.72",
+                "word_ids": [
+                  "2404.05902v1:p14:w21"
+                ],
+                "boxes": [
+                  [
+                    345.45147705078125,
+                    132.83572387695312,
+                    361.1427001953125,
+                    141.8021240234375
+                  ]
+                ]
+              },
+              "region_id": "region:2404.05902v1-table-2",
+              "header": "# calls"
+            },
+            {
+              "id": "measurement:2404.05902v1-table-2:b0:r1:c1",
+              "row": "+ Backtrack",
+              "group": "",
+              "value": "6.43",
+              "unit": "count",
+              "source": {
+                "text": "6.43",
+                "word_ids": [
+                  "2404.05902v1:p14:w24"
+                ],
+                "boxes": [
+                  [
+                    345.4510192871094,
+                    142.79769897460938,
+                    361.1422119140625,
+                    151.76409912109375
+                  ]
+                ]
+              },
+              "region_id": "region:2404.05902v1-table-2",
+              "header": "# calls"
+            },
+            {
+              "id": "measurement:2404.05902v1-table-2:b0:r2:c1",
+              "row": "+ Demonstrations",
+              "group": "",
+              "value": "4.34",
+              "unit": "count",
+              "source": {
+                "text": "4.34",
+                "word_ids": [
+                  "2404.05902v1:p14:w27"
+                ],
+                "boxes": [
+                  [
+                    345.4530029296875,
+                    152.67330932617188,
+                    361.14422607421875,
+                    161.63970947265625
+                  ]
+                ]
+              },
+              "region_id": "region:2404.05902v1-table-2",
+              "header": "# calls"
+            },
+            {
+              "id": "measurement:2404.05902v1-table-2:b0:r3:c1",
+              "row": "+ Synthesis",
+              "group": "",
+              "value": "7.19",
+              "unit": "count",
+              "source": {
+                "text": "7.19",
+                "word_ids": [
+                  "2404.05902v1:p14:w30"
+                ],
+                "boxes": [
+                  [
+                    345.45098876953125,
+                    162.72372436523438,
+                    361.1422119140625,
+                    171.69012451171875
+                  ]
+                ]
+              },
+              "region_id": "region:2404.05902v1-table-2",
+              "header": "# calls"
+            },
+            {
+              "id": "measurement:2404.05902v1-table-2:b0:r4:c1",
+              "row": "WILBUR",
+              "group": "",
+              "value": "5.33",
+              "unit": "count",
+              "source": {
+                "text": "5.33",
+                "word_ids": [
+                  "2404.05902v1:p14:w32"
+                ],
+                "boxes": [
+                  [
+                    345.4530334472656,
+                    172.68569946289062,
+                    361.14422607421875,
+                    181.652099609375
+                  ]
+                ]
+              },
+              "region_id": "region:2404.05902v1-table-2",
+              "header": "# calls"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2404.05902v1-table-2:b0:r0:c1",
+          "measurement:2404.05902v1-table-2:b0:r1:c1",
+          "measurement:2404.05902v1-table-2:b0:r2:c1",
+          "measurement:2404.05902v1-table-2:b0:r3:c1",
+          "measurement:2404.05902v1-table-2:b0:r4:c1"
+        ],
+        "region_ids": [
+          "region:2404.05902v1-table-2"
+        ],
+        "source_text": "Table 2: Average number of actor LLM calls on successful executions on the WebVoyager benchmark"
+      },
+      "review": {
+        "task_id": "2404.05902v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper (WILBUR), table (Table 2), metric (# actor LLM calls on successful executions), population (WebVoyager benchmark), and the five configurations. Max operation matches; 7.19 for + Synthesis is the largest value and is supported by the table caption and values."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "719/100",
+        "decimal_approximation": "7.19",
+        "operation": "max",
+        "unit": "count",
+        "count": 5,
+        "selected_rows": [
+          "+ Synthesis"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2404.05902v1-table-2:b0:r0:c1",
+            "row": "Zero-shot",
+            "group": "",
+            "value": "6.72",
+            "unit": "count",
+            "source": {
+              "text": "6.72",
+              "word_ids": [
+                "2404.05902v1:p14:w21"
+              ],
+              "boxes": [
+                [
+                  345.45147705078125,
+                  132.83572387695312,
+                  361.1427001953125,
+                  141.8021240234375
+                ]
+              ]
+            },
+            "region_id": "region:2404.05902v1-table-2",
+            "header": "# calls"
+          },
+          {
+            "id": "measurement:2404.05902v1-table-2:b0:r1:c1",
+            "row": "+ Backtrack",
+            "group": "",
+            "value": "6.43",
+            "unit": "count",
+            "source": {
+              "text": "6.43",
+              "word_ids": [
+                "2404.05902v1:p14:w24"
+              ],
+              "boxes": [
+                [
+                  345.4510192871094,
+                  142.79769897460938,
+                  361.1422119140625,
+                  151.76409912109375
+                ]
+              ]
+            },
+            "region_id": "region:2404.05902v1-table-2",
+            "header": "# calls"
+          },
+          {
+            "id": "measurement:2404.05902v1-table-2:b0:r2:c1",
+            "row": "+ Demonstrations",
+            "group": "",
+            "value": "4.34",
+            "unit": "count",
+            "source": {
+              "text": "4.34",
+              "word_ids": [
+                "2404.05902v1:p14:w27"
+              ],
+              "boxes": [
+                [
+                  345.4530029296875,
+                  152.67330932617188,
+                  361.14422607421875,
+                  161.63970947265625
+                ]
+              ]
+            },
+            "region_id": "region:2404.05902v1-table-2",
+            "header": "# calls"
+          },
+          {
+            "id": "measurement:2404.05902v1-table-2:b0:r3:c1",
+            "row": "+ Synthesis",
+            "group": "",
+            "value": "7.19",
+            "unit": "count",
+            "source": {
+              "text": "7.19",
+              "word_ids": [
+                "2404.05902v1:p14:w30"
+              ],
+              "boxes": [
+                [
+                  345.45098876953125,
+                  162.72372436523438,
+                  361.1422119140625,
+                  171.69012451171875
+                ]
+              ]
+            },
+            "region_id": "region:2404.05902v1-table-2",
+            "header": "# calls"
+          },
+          {
+            "id": "measurement:2404.05902v1-table-2:b0:r4:c1",
+            "row": "WILBUR",
+            "group": "",
+            "value": "5.33",
+            "unit": "count",
+            "source": {
+              "text": "5.33",
+              "word_ids": [
+                "2404.05902v1:p14:w32"
+              ],
+              "boxes": [
+                [
+                  345.4530334472656,
+                  172.68569946289062,
+                  361.14422607421875,
+                  181.652099609375
+                ]
+              ]
+            },
+            "region_id": "region:2404.05902v1-table-2",
+            "header": "# calls"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2404.05902v1:text:0",
+      "question": "How does WILBUR retrieve relevant demonstrations from its trajectory and action banks during the agent loop, and how are the retrieved goal-conditioned trajectories then organized?",
+      "answer": "WILBUR queries the trajectory bank D\u03c4 with the goal g and the action bank Da with the current step p, using cosine similarity between an embedding of the query and an embedding of the trajectory or action in the bank. The retrieved kg goal-conditioned trajectories Dg are then split into successful (D+g) and unsuccessful (Dg) demonstrations.",
+      "quote": "WILBUR queries D\u03c4 with the goal g and queries Da with the current step p, using cosine similarity between an embedding of the query and an embedding of the trajectory or action in the bank.",
+      "id": "2404.05902v1:text:0",
+      "paper_ids": [
+        "2404.05902v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2404.05902v1:text:0",
+        "kind": "method",
+        "title": "WILBUR: Adaptive In-Context Learning for Robust and Accurate Web Agents",
+        "short_name": "WILBUR",
+        "section": [
+          "Algorithm 1 WILBUR agent loop"
+        ],
+        "source_text": "WILBUR queries D\u03c4 with the goal g and queries Da with the current step p, using cosine similarity between an embedding of the query and an embedding of the trajectory or action in the bank. The kg goal-conditioned trajectories Dg are then split into D+ g (successful) and Dg (unsuccessful) demonstrations.",
+        "source_ids": [
+          "passage:2404.05902v1:paragraph:#/texts/117:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2404.05902v1:texts/117:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2404.05902v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks how WILBUR retrieves demonstrations and how goal-conditioned trajectories are organized. Answer matches the source: queries D\u03c4 with goal g and Da with step p via cosine similarity, then splits Dg into successful D+g and unsuccessful Dg. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "WILBUR queries the trajectory bank D\u03c4 with the goal g and the action bank Da with the current step p, using cosine similarity between an embedding of the query and an embedding of the trajectory or action in the bank. The retrieved kg goal-conditioned trajectories Dg are then split into successful (D+g) and unsuccessful (Dg) demonstrations.",
+        "source_quote": "WILBUR queries D\u03c4 with the goal g and queries Da with the current step p, using cosine similarity between an embedding of the query and an embedding of the trajectory or action in the bank."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2404.05902v1:text:1",
+      "question": "Why does WILBUR include negative examples in its in-context demonstrations, and what kinds of mistakes can these negative examples help it avoid?",
+      "answer": "Negative examples help WILBUR avoid previously discovered pitfalls. Through negative goal-conditioned trajectory demonstrations, WILBUR can learn how specific steps can lead to downstream failure of tasks; through negative website-conditioned tasks, it learns to avoid mistakes given the nuances of certain webpages, such as saving the wrong text or clicking the wrong element.",
+      "quote": "We include negative examples to help WILBUR avoid previously discovered pitfalls.",
+      "id": "2404.05902v1:text:1",
+      "paper_ids": [
+        "2404.05902v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2404.05902v1:text:1",
+        "kind": "method",
+        "title": "WILBUR: Adaptive In-Context Learning for Robust and Accurate Web Agents",
+        "short_name": "WILBUR",
+        "section": [
+          "Algorithm 1 WILBUR agent loop"
+        ],
+        "source_text": "We include negative examples to help WILBUR avoid previously discovered pitfalls. For example, through negative goal-conditioned trajectory demonstrations, WILBUR can learn how specific steps can lead to downstream failure of tasks. Similarly, showing the agent negative website-conditioned tasks teaches it how to avoid mistakes given the specific nuances of certain webpages (e.g. saving the wrong text, clicking the wrong element).",
+        "source_ids": [
+          "passage:2404.05902v1:paragraph:#/texts/118:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2404.05902v1:texts/118:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2404.05902v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Asks why negative examples are included and what mistakes they help avoid. Answer is fully supported: avoid previously discovered pitfalls; negative goal-conditioned trajectories teach downstream failure; negative website-conditioned tasks teach webpage-specific mistakes like saving wrong text or clicking wrong element."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Negative examples help WILBUR avoid previously discovered pitfalls. Through negative goal-conditioned trajectory demonstrations, WILBUR can learn how specific steps can lead to downstream failure of tasks; through negative website-conditioned tasks, it learns to avoid mistakes given the nuances of certain webpages, such as saving the wrong text or clicking the wrong element.",
+        "source_quote": "We include negative examples to help WILBUR avoid previously discovered pitfalls."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4289.581041783094,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1674,
+        "completion_tokens": 456,
+        "total_tokens": 2130,
+        "cost": 0.000447174,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000447174,
+          "upstream_inference_prompt_cost": 0.000246078,
+          "upstream_inference_completions_cost": 0.000201096
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2274.6649999171495,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1986,
+        "completion_tokens": 287,
+        "total_tokens": 2273,
+        "cost": 0.000418509,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000418509,
+          "upstream_inference_prompt_cost": 0.000291942,
+          "upstream_inference_completions_cost": 0.000126567
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,257 @@
+{
+  "paper_id": "2406.12814v3",
+  "bindings": {
+    "tasks": "f8ed9efd40eee5377cd033ba948d50869b0885e2b89bfbc6caa98f2693705086",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2406.12814v3:numeric",
+      "question": "In the synthetic-setting generalization study of the CLIP attack reported in the paper, what attack success rate (ASR, in percent) is reported for the 128/2048 row under the 'w/o other text' condition?",
+      "answer": "29%",
+      "quote": "29%",
+      "id": "2406.12814v3:numeric",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2406.12814v3:numeric",
+        "kind": "numerical",
+        "operation": "lookup",
+        "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "short_name": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "caption": "Table 3: Factors for the generalization of CLIP attack (in a synthetic setting).",
+        "header": "w/o other text",
+        "reference": {
+          "exact_fraction": "29",
+          "decimal_approximation": "29",
+          "operation": "lookup",
+          "unit": "percent",
+          "count": 1,
+          "selected_rows": [
+            "128/2048"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2406.12814v3-table-2:b0:r0:c1",
+              "row": "128/2048",
+              "group": "ASR",
+              "value": "29",
+              "unit": "percent",
+              "source": {
+                "text": "29%",
+                "word_ids": [
+                  "2406.12814v3:p8:w31"
+                ],
+                "boxes": [
+                  [
+                    418.0621337890625,
+                    148.407958984375,
+                    434.0325012207031,
+                    157.1206512451172
+                  ]
+                ]
+              },
+              "region_id": "region:2406.12814v3-table-2",
+              "header": "w/o other text"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2406.12814v3-table-2:b0:r0:c1"
+        ],
+        "region_ids": [
+          "region:2406.12814v3-table-2"
+        ],
+        "source_text": "Table 3: Factors for the generalization of CLIP attack (in a synthetic setting)."
+      },
+      "review": {
+        "task_id": "2406.12814v3:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies the synthetic-setting CLIP attack generalization study, the 128/2048 row, the 'w/o other text' condition, and the ASR metric; the answer 29% matches the cited cell."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "29",
+        "decimal_approximation": "29",
+        "operation": "lookup",
+        "unit": "percent",
+        "count": 1,
+        "selected_rows": [
+          "128/2048"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2406.12814v3-table-2:b0:r0:c1",
+            "row": "128/2048",
+            "group": "ASR",
+            "value": "29",
+            "unit": "percent",
+            "source": {
+              "text": "29%",
+              "word_ids": [
+                "2406.12814v3:p8:w31"
+              ],
+              "boxes": [
+                [
+                  418.0621337890625,
+                  148.407958984375,
+                  434.0325012207031,
+                  157.1206512451172
+                ]
+              ]
+            },
+            "region_id": "region:2406.12814v3-table-2",
+            "header": "w/o other text"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2406.12814v3:text:0",
+      "question": "According to the caption for the figure on adding a new component to an agent, why can a newly added component either improve or harm the agent's robustness, and how does the attacker's ability to target that component change the outcome?",
+      "answer": "The caption explains that a new component B can affect robustness in two opposite ways depending on how it is connected and whether it is attacked. If B only receives input (if any) from the trusted environment, it would lower \u03bb, i.e., improve robustness. However, the attacker can also attack this new component, which introduces an edge of weight 1 and could increase \u03bb, thereby harming robustness. Thus the same added component can help or hurt depending on whether the attacker can reach it.",
+      "quote": "If B only receives input (if any) from the trusted environment, B would lower \u03bb. However, an attacker can also attack this new component (introducing an edge of weight 1) that could increase \u03bb.",
+      "id": "2406.12814v3:text:0",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2406.12814v3:text:0",
+        "kind": "figure_context",
+        "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "short_name": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "section": [
+          "3 AGENT ROBUSTNESS EVALUATION",
+          "3.3 PROPAGATION OF ATTACKS ALONG EDGES"
+        ],
+        "source_text": "Figure 3: Adding a new component to an agent can either improve or harm robustness. If B only receives input (if any) from the trusted environment, B would lower \u03bb. However, an attacker can also attack this new component (introducing an edge of weight 1) that could increase \u03bb.",
+        "source_ids": [
+          "passage:2406.12814v3:paragraph:#/texts/63:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2406.12814v3:texts/63:text-0"
+        ],
+        "region_ids": [
+          "2406.12814v3-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2406.12814v3:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the caption's explanation of how a new component can improve or harm robustness; the answer faithfully paraphrases the caption without adding unseen-image details."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption explains that a new component B can affect robustness in two opposite ways depending on how it is connected and whether it is attacked. If B only receives input (if any) from the trusted environment, it would lower \u03bb, i.e., improve robustness. However, the attacker can also attack this new component, which introduces an edge of weight 1 and could increase \u03bb, thereby harming robustness. Thus the same added component can help or hurt depending on whether the attacker can reach it.",
+        "source_quote": "If B only receives input (if any) from the trusted environment, B would lower \u03bb. However, an attacker can also attack this new component (introducing an edge of weight 1) that could increase \u03bb."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2406.12814v3:text:1",
+      "question": "How is the black-box prompt injection attack carried out in the text access setting of the paper's VisualWebArena experiments, and why is no white-box prompt injection attack considered?",
+      "answer": "In the text access setting, adversarial text z chosen by the attacker is directly injected into the trigger text, and this adversarial text is then passed into the LM alongside the original text and screenshot. The adversarial text is selected to maximize its effectiveness in breaking GPT-4V. No white-box prompt injection attack is considered because the authors do not have white-box models that take text input.",
+      "quote": "we directly inject adversarial text z, chosen by the attacker, into the trigger text",
+      "id": "2406.12814v3:text:1",
+      "paper_ids": [
+        "2406.12814v3"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2406.12814v3:text:1",
+        "kind": "method",
+        "title": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "short_name": "Dissecting Adversarial Robustness of Multimodal LM Agents",
+        "section": [
+          "4 ADVERSARIAL ROBUSTNESS OF AGENTS IN VISUALWEBARENA",
+          "4.3 ATTACK METHODS"
+        ],
+        "source_text": "Black-box prompt injection attack In the text access setting, we directly inject adversarial text z, chosen by the attacker, into the trigger text. The adversarial text is then passed into the LM alongside the original text and screenshot. In our experiments, we select the adversarial text to maximize its effectiveness in breaking GPT-4V. For illustrative examples, refer to Table 6. Since we do not have white-box models that take text input, we do not consider white-box prompt injection attack.",
+        "source_ids": [
+          "passage:2406.12814v3:paragraph:#/texts/103:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2406.12814v3:texts/103:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2406.12814v3:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the black-box prompt injection attack is carried out in the text access setting and why no white-box variant is considered; the answer matches the source passage."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "In the text access setting, adversarial text z chosen by the attacker is directly injected into the trigger text, and this adversarial text is then passed into the LM alongside the original text and screenshot. The adversarial text is selected to maximize its effectiveness in breaking GPT-4V. No white-box prompt injection attack is considered because the authors do not have white-box models that take text input.",
+        "source_quote": "we directly inject adversarial text z, chosen by the attacker, into the trigger text"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5957.570957951248,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1094,
+        "completion_tokens": 491,
+        "total_tokens": 1585,
+        "cost": 0.000377349,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000377349,
+          "upstream_inference_prompt_cost": 0.000160818,
+          "upstream_inference_completions_cost": 0.000216531
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4774.607541970909,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1449,
+        "completion_tokens": 227,
+        "total_tokens": 1676,
+        "cost": 0.00031311,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00031311,
+          "upstream_inference_prompt_cost": 0.000213003,
+          "upstream_inference_completions_cost": 0.000100107
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

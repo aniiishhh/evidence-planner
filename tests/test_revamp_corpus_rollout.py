@@ -113,3 +113,26 @@ def test_published_numerical_answer_uses_the_independent_reference_not_draft():
     answer = reference_answer(question)
     assert '900' not in answer
     assert '0.5 percent' in answer and 'exact rational value 1/2' in answer
+
+
+def test_annotation_recovery_preserves_failed_batch_and_resumes_without_new_calls(tmp_path, monkeypatch):
+    import json
+
+    from evidence_planner.revamp import corpus_qa_completion as completion
+
+    task = {'task_id': 'p:text:0', 'kind': 'method', 'title': 'Study P',
+            'source_text': 'The agent plans first and then executes.'}
+    path = tmp_path / 'p.json'
+    path.write_text(json.dumps({'paper_id': 'p', 'status': 'annotation_error', 'questions': [], 'tasks': [task]}))
+    original = path.read_bytes()
+    monkeypatch.setattr(completion, 'QA', tmp_path / 'qa')
+    draft = qa.Draft(task_id=task['task_id'], question='In Study P, what happens before the agent executes?',
+                     answer='The agent plans first.', quote='The agent plans first')
+    review = qa.Review(task_id=task['task_id'], unambiguous=True, source_supported=True, explanation='Source-supported.')
+    monkeypatch.setattr(completion, 'model', lambda schema, *args: (draft if schema is qa.Draft else review, {}))
+    result = completion.recover_paper(path)
+    assert result['status'] == 'recovered_once'
+    assert result['questions'][0]['reference_valid'] is True
+    assert path.read_bytes() == original
+    monkeypatch.setattr(completion, 'model', lambda *args: pytest.fail('Do not retry saved recovery'))
+    assert completion.recover_paper(path) == result

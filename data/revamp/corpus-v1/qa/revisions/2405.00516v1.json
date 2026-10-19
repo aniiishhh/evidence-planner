@@ -1,0 +1,597 @@
+{
+  "paper_id": "2405.00516v1",
+  "bindings": {
+    "originals": "310bec302bb6b7a10931bf9011bd897b93af07e23b1f48ef79cde25e17d11a4e",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2405.00516v1:numeric",
+      "question": "In the paper 'Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning', what is the maximum Average Accuracy, in percent, among the ten listed model configurations (fine-tuned T5 variants and combinations with CC-Net)?",
+      "answer": "43.58 percent",
+      "quote": "43.58%",
+      "id": "2405.00516v1:numeric:rephrased",
+      "paper_ids": [
+        "2405.00516v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2405.00516v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Navigating WebAI: Training Agents to Complete Web Tasks with Large Language Models and Reinforcement Learning",
+        "short_name": "Navigating WebAI",
+        "caption": "Table 1: Average Accuracy of the Different Models, FineTuned T5 and Combined with CC-Net.",
+        "header": "Average Accuracy",
+        "reference": {
+          "exact_fraction": "2179/50",
+          "decimal_approximation": "43.58",
+          "operation": "max",
+          "unit": "percent",
+          "count": 10,
+          "selected_rows": [
+            "T5-Large Hierarchical No-History"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r0:c1",
+              "row": "T5-Base Hierarchical",
+              "group": "",
+              "value": "39.77",
+              "unit": "percent",
+              "source": {
+                "text": "39.77%",
+                "word_ids": [
+                  "2405.00516v1:p8:w141"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    514.0459594726562,
+                    239.95179748535156,
+                    521.019775390625
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r1:c1",
+              "row": "T5-Base Hierarchical No-History",
+              "group": "",
+              "value": "38.02",
+              "unit": "percent",
+              "source": {
+                "text": "38.02%",
+                "word_ids": [
+                  "2405.00516v1:p8:w145"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    522.4149780273438,
+                    239.95179748535156,
+                    529.3887939453125
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r2:c1",
+              "row": "T5-Large Hierarchical",
+              "group": "",
+              "value": "43.49",
+              "unit": "percent",
+              "source": {
+                "text": "43.49%",
+                "word_ids": [
+                  "2405.00516v1:p8:w148"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    530.782958984375,
+                    239.95179748535156,
+                    537.7567749023438
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r3:c1",
+              "row": "T5-Large Hierarchical No-History",
+              "group": "",
+              "value": "43.58",
+              "unit": "percent",
+              "source": {
+                "text": "43.58%",
+                "word_ids": [
+                  "2405.00516v1:p8:w152"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    539.1519775390625,
+                    239.95179748535156,
+                    546.1257934570312
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r4:c1",
+              "row": "WebNT5-Base",
+              "group": "",
+              "value": "37.94",
+              "unit": "percent",
+              "source": {
+                "text": "37.94%",
+                "word_ids": [
+                  "2405.00516v1:p8:w154"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    547.5209350585938,
+                    239.95179748535156,
+                    554.4947509765625
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r5:c1",
+              "row": "WebNT5-Base No-History",
+              "group": "",
+              "value": "35.99",
+              "unit": "percent",
+              "source": {
+                "text": "35.99%",
+                "word_ids": [
+                  "2405.00516v1:p8:w157"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    555.8889770507812,
+                    239.95179748535156,
+                    562.86279296875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r6:c1",
+              "row": "WebNT5-Base Ordered Refs",
+              "group": "",
+              "value": "35.25",
+              "unit": "percent",
+              "source": {
+                "text": "35.25%",
+                "word_ids": [
+                  "2405.00516v1:p8:w161"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    564.2579956054688,
+                    239.95179748535156,
+                    571.2318115234375
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r7:c1",
+              "row": "WebNT5-Base Randomized Refs Test",
+              "group": "",
+              "value": "24.19",
+              "unit": "percent",
+              "source": {
+                "text": "24.19%",
+                "word_ids": [
+                  "2405.00516v1:p8:w166"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    572.6259765625,
+                    239.95179748535156,
+                    579.5997924804688
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r8:c1",
+              "row": "CC-NeT5 Hierarchical (SL)",
+              "group": "",
+              "value": "36.69",
+              "unit": "percent",
+              "source": {
+                "text": "36.69%",
+                "word_ids": [
+                  "2405.00516v1:p8:w170"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    580.9949340820312,
+                    239.95179748535156,
+                    587.96875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            },
+            {
+              "id": "measurement:2405.00516v1-table-0:b0:r9:c1",
+              "row": "CC-NeT5 Hierarchical (SL+RL)",
+              "group": "",
+              "value": "33.86",
+              "unit": "percent",
+              "source": {
+                "text": "33.86%",
+                "word_ids": [
+                  "2405.00516v1:p8:w174"
+                ],
+                "boxes": [
+                  [
+                    221.00399780273438,
+                    589.3639526367188,
+                    239.95179748535156,
+                    596.3377685546875
+                  ]
+                ]
+              },
+              "region_id": "region:2405.00516v1-table-0",
+              "header": "Average Accuracy"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2405.00516v1-table-0:b0:r0:c1",
+          "measurement:2405.00516v1-table-0:b0:r1:c1",
+          "measurement:2405.00516v1-table-0:b0:r2:c1",
+          "measurement:2405.00516v1-table-0:b0:r3:c1",
+          "measurement:2405.00516v1-table-0:b0:r4:c1",
+          "measurement:2405.00516v1-table-0:b0:r5:c1",
+          "measurement:2405.00516v1-table-0:b0:r6:c1",
+          "measurement:2405.00516v1-table-0:b0:r7:c1",
+          "measurement:2405.00516v1-table-0:b0:r8:c1",
+          "measurement:2405.00516v1-table-0:b0:r9:c1"
+        ],
+        "region_ids": [
+          "region:2405.00516v1-table-0"
+        ],
+        "source_text": "Table 1: Average Accuracy of the Different Models, FineTuned T5 and Combined with CC-Net."
+      },
+      "review": {
+        "task_id": "2405.00516v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the metric (Average Accuracy in percent), the population (ten listed model configurations: fine-tuned T5 variants and CC-Net combinations), and asks for the maximum, matching the operation. The answer 43.58 percent is supported by the table row T5-Large Hierarchical No-History and is the maximum among the ten values. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "2179/50",
+        "decimal_approximation": "43.58",
+        "operation": "max",
+        "unit": "percent",
+        "count": 10,
+        "selected_rows": [
+          "T5-Large Hierarchical No-History"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r0:c1",
+            "row": "T5-Base Hierarchical",
+            "group": "",
+            "value": "39.77",
+            "unit": "percent",
+            "source": {
+              "text": "39.77%",
+              "word_ids": [
+                "2405.00516v1:p8:w141"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  514.0459594726562,
+                  239.95179748535156,
+                  521.019775390625
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r1:c1",
+            "row": "T5-Base Hierarchical No-History",
+            "group": "",
+            "value": "38.02",
+            "unit": "percent",
+            "source": {
+              "text": "38.02%",
+              "word_ids": [
+                "2405.00516v1:p8:w145"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  522.4149780273438,
+                  239.95179748535156,
+                  529.3887939453125
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r2:c1",
+            "row": "T5-Large Hierarchical",
+            "group": "",
+            "value": "43.49",
+            "unit": "percent",
+            "source": {
+              "text": "43.49%",
+              "word_ids": [
+                "2405.00516v1:p8:w148"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  530.782958984375,
+                  239.95179748535156,
+                  537.7567749023438
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r3:c1",
+            "row": "T5-Large Hierarchical No-History",
+            "group": "",
+            "value": "43.58",
+            "unit": "percent",
+            "source": {
+              "text": "43.58%",
+              "word_ids": [
+                "2405.00516v1:p8:w152"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  539.1519775390625,
+                  239.95179748535156,
+                  546.1257934570312
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r4:c1",
+            "row": "WebNT5-Base",
+            "group": "",
+            "value": "37.94",
+            "unit": "percent",
+            "source": {
+              "text": "37.94%",
+              "word_ids": [
+                "2405.00516v1:p8:w154"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  547.5209350585938,
+                  239.95179748535156,
+                  554.4947509765625
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r5:c1",
+            "row": "WebNT5-Base No-History",
+            "group": "",
+            "value": "35.99",
+            "unit": "percent",
+            "source": {
+              "text": "35.99%",
+              "word_ids": [
+                "2405.00516v1:p8:w157"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  555.8889770507812,
+                  239.95179748535156,
+                  562.86279296875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r6:c1",
+            "row": "WebNT5-Base Ordered Refs",
+            "group": "",
+            "value": "35.25",
+            "unit": "percent",
+            "source": {
+              "text": "35.25%",
+              "word_ids": [
+                "2405.00516v1:p8:w161"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  564.2579956054688,
+                  239.95179748535156,
+                  571.2318115234375
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r7:c1",
+            "row": "WebNT5-Base Randomized Refs Test",
+            "group": "",
+            "value": "24.19",
+            "unit": "percent",
+            "source": {
+              "text": "24.19%",
+              "word_ids": [
+                "2405.00516v1:p8:w166"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  572.6259765625,
+                  239.95179748535156,
+                  579.5997924804688
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r8:c1",
+            "row": "CC-NeT5 Hierarchical (SL)",
+            "group": "",
+            "value": "36.69",
+            "unit": "percent",
+            "source": {
+              "text": "36.69%",
+              "word_ids": [
+                "2405.00516v1:p8:w170"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  580.9949340820312,
+                  239.95179748535156,
+                  587.96875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          },
+          {
+            "id": "measurement:2405.00516v1-table-0:b0:r9:c1",
+            "row": "CC-NeT5 Hierarchical (SL+RL)",
+            "group": "",
+            "value": "33.86",
+            "unit": "percent",
+            "source": {
+              "text": "33.86%",
+              "word_ids": [
+                "2405.00516v1:p8:w174"
+              ],
+              "boxes": [
+                [
+                  221.00399780273438,
+                  589.3639526367188,
+                  239.95179748535156,
+                  596.3377685546875
+                ]
+              ]
+            },
+            "region_id": "region:2405.00516v1-table-0",
+            "header": "Average Accuracy"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2405.00516v1:numeric"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 1543.712082784623,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 5981,
+        "completion_tokens": 99,
+        "total_tokens": 6080,
+        "cost": 0.00088636296,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00088636296,
+          "upstream_inference_prompt_cost": 0.00084270396,
+          "upstream_inference_completions_cost": 4.3659e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2101.4765831641853,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2175,
+        "completion_tokens": 126,
+        "total_tokens": 2301,
+        "cost": 0.000375291,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000375291,
+          "upstream_inference_prompt_cost": 0.000319725,
+          "upstream_inference_completions_cost": 5.5566e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

@@ -1,0 +1,770 @@
+{
+  "paper_id": "2609.33335v1",
+  "bindings": {
+    "tasks": "7ff175685cfe2d169d8f3c31e81a89bab7e5a9e1976d91dc8684adc539ff68c4",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.33335v1:numeric",
+      "question": "In the ALFWorld results reported in the paper's table of task-type pass@1 and overall results before and after reward permutation, what is the unweighted mean of the Clean Domain score: pass@1 (%) values across the twelve reported rows (List regime GT, GT-PERM, \u0394, MIS, MIS-PERM, \u0394; No-list regime GT, GT-PERM, \u0394, MIS, MIS-PERM, \u0394), in percent?",
+      "answer": "9.1783% (exactly 5507/600).",
+      "quote": "",
+      "id": "2609.33335v1:numeric",
+      "paper_ids": [
+        "2609.33335v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.33335v1:numeric",
+        "kind": "numerical",
+        "operation": "mean",
+        "title": "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training",
+        "short_name": "Does Learning to Predict the World Help Agents Act? Auditing World-Mod",
+        "caption": "Table 7: Task-type pass@1 and overall results before and after reward permutation on ALFWorld. \u2206 is PERMminus the original condition, computed before rounding. Rate changes are in %, and Turns changes are steps per episode.",
+        "header": "Domain score: pass@1 (%) \u2191 Clean",
+        "reference": {
+          "exact_fraction": "5507/600",
+          "decimal_approximation": "9.17833333333",
+          "operation": "mean",
+          "unit": "percent",
+          "count": 12,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r0:c2",
+              "row": "List regime GT",
+              "group": "ALFWorld",
+              "value": "23.14",
+              "unit": "percent",
+              "source": {
+                "text": "23.14",
+                "word_ids": [
+                  "2609.33335v1:p16:w65"
+                ],
+                "boxes": [
+                  [
+                    176.4307403564453,
+                    178.04013061523438,
+                    192.12176513671875,
+                    185.01393127441406
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r10:c2",
+              "row": "No-list regime MIS-PERM",
+              "group": "ALFWorld",
+              "value": "6.87",
+              "unit": "percent",
+              "source": {
+                "text": "6.87",
+                "word_ids": [
+                  "2609.33335v1:p16:w197"
+                ],
+                "boxes": [
+                  [
+                    178.17420959472656,
+                    282.48919677734375,
+                    190.3783416748047,
+                    289.4629821777344
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r11:c2",
+              "row": "No-list regime \u2206",
+              "group": "ALFWorld",
+              "value": "-3.31",
+              "unit": "percent",
+              "source": {
+                "text": "-3.31",
+                "word_ids": [
+                  "2609.33335v1:p16:w210"
+                ],
+                "boxes": [
+                  [
+                    177.01377868652344,
+                    290.9921875,
+                    191.54019165039062,
+                    297.9659729003906
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r1:c2",
+              "row": "List regime GT-PERM",
+              "group": "ALFWorld",
+              "value": "21.36",
+              "unit": "percent",
+              "source": {
+                "text": "21.36",
+                "word_ids": [
+                  "2609.33335v1:p16:w78"
+                ],
+                "boxes": [
+                  [
+                    176.43075561523438,
+                    186.54318237304688,
+                    192.1217803955078,
+                    193.51698303222656
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r2:c2",
+              "row": "List regime \u2206",
+              "group": "ALFWorld",
+              "value": "-1.78",
+              "unit": "percent",
+              "source": {
+                "text": "-1.78",
+                "word_ids": [
+                  "2609.33335v1:p16:w91"
+                ],
+                "boxes": [
+                  [
+                    177.01321411132812,
+                    195.04519653320312,
+                    191.5396270751953,
+                    202.0189971923828
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r3:c2",
+              "row": "List regime MIS",
+              "group": "ALFWorld",
+              "value": "29.15",
+              "unit": "percent",
+              "source": {
+                "text": "29.15",
+                "word_ids": [
+                  "2609.33335v1:p16:w104"
+                ],
+                "boxes": [
+                  [
+                    176.43075561523438,
+                    205.53915405273438,
+                    192.1217803955078,
+                    212.51295471191406
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r4:c2",
+              "row": "List regime MIS-PERM",
+              "group": "ALFWorld",
+              "value": "22.39",
+              "unit": "percent",
+              "source": {
+                "text": "22.39",
+                "word_ids": [
+                  "2609.33335v1:p16:w117"
+                ],
+                "boxes": [
+                  [
+                    176.43075561523438,
+                    214.04116821289062,
+                    192.1217803955078,
+                    221.0149688720703
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r5:c2",
+              "row": "List regime \u2206",
+              "group": "ALFWorld",
+              "value": "-6.76",
+              "unit": "percent",
+              "source": {
+                "text": "-6.76",
+                "word_ids": [
+                  "2609.33335v1:p16:w130"
+                ],
+                "boxes": [
+                  [
+                    177.01377868652344,
+                    222.54318237304688,
+                    191.54019165039062,
+                    229.51698303222656
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r6:c2",
+              "row": "No-list regime GT",
+              "group": "ALFWorld",
+              "value": "5.55",
+              "unit": "percent",
+              "source": {
+                "text": "5.55",
+                "word_ids": [
+                  "2609.33335v1:p16:w145"
+                ],
+                "boxes": [
+                  [
+                    178.1741943359375,
+                    246.48916625976562,
+                    190.37832641601562,
+                    253.4629669189453
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r7:c2",
+              "row": "No-list regime GT-PERM",
+              "group": "ALFWorld",
+              "value": "4.45",
+              "unit": "percent",
+              "source": {
+                "text": "4.45",
+                "word_ids": [
+                  "2609.33335v1:p16:w158"
+                ],
+                "boxes": [
+                  [
+                    178.1741943359375,
+                    254.99118041992188,
+                    190.37832641601562,
+                    261.9649658203125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r8:c2",
+              "row": "No-list regime \u2206",
+              "group": "ALFWorld",
+              "value": "-1.10",
+              "unit": "percent",
+              "source": {
+                "text": "-1.10",
+                "word_ids": [
+                  "2609.33335v1:p16:w171"
+                ],
+                "boxes": [
+                  [
+                    177.01376342773438,
+                    263.4931335449219,
+                    191.54017639160156,
+                    270.4669189453125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            },
+            {
+              "id": "measurement:2609.33335v1-table-6:b0:r9:c2",
+              "row": "No-list regime MIS",
+              "group": "ALFWorld",
+              "value": "10.18",
+              "unit": "percent",
+              "source": {
+                "text": "10.18",
+                "word_ids": [
+                  "2609.33335v1:p16:w184"
+                ],
+                "boxes": [
+                  [
+                    176.43075561523438,
+                    273.9871520996094,
+                    192.1217803955078,
+                    280.9609375
+                  ]
+                ]
+              },
+              "region_id": "region:2609.33335v1-table-6",
+              "header": "Domain score: pass@1 (%) \u2191 Clean"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.33335v1-table-6:b0:r0:c2",
+          "measurement:2609.33335v1-table-6:b0:r10:c2",
+          "measurement:2609.33335v1-table-6:b0:r11:c2",
+          "measurement:2609.33335v1-table-6:b0:r1:c2",
+          "measurement:2609.33335v1-table-6:b0:r2:c2",
+          "measurement:2609.33335v1-table-6:b0:r3:c2",
+          "measurement:2609.33335v1-table-6:b0:r4:c2",
+          "measurement:2609.33335v1-table-6:b0:r5:c2",
+          "measurement:2609.33335v1-table-6:b0:r6:c2",
+          "measurement:2609.33335v1-table-6:b0:r7:c2",
+          "measurement:2609.33335v1-table-6:b0:r8:c2",
+          "measurement:2609.33335v1-table-6:b0:r9:c2"
+        ],
+        "region_ids": [
+          "region:2609.33335v1-table-6"
+        ],
+        "source_text": "Table 7: Task-type pass@1 and overall results before and after reward permutation on ALFWorld. \u2206 is PERMminus the original condition, computed before rounding. Rate changes are in %, and Turns changes are steps per episode."
+      },
+      "review": {
+        "task_id": "2609.33335v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper's table (task-type pass@1 and overall results before/after reward permutation), the metric (Clean Domain score: pass@1 in %), the population (the twelve listed rows), and the operation (unweighted mean). The listed rows match the twelve source values, and the mean 5507/600 \u2248 9.1783% is consistent with those values. No answer or condition is invented."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "5507/600",
+        "decimal_approximation": "9.17833333333",
+        "operation": "mean",
+        "unit": "percent",
+        "count": 12,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r0:c2",
+            "row": "List regime GT",
+            "group": "ALFWorld",
+            "value": "23.14",
+            "unit": "percent",
+            "source": {
+              "text": "23.14",
+              "word_ids": [
+                "2609.33335v1:p16:w65"
+              ],
+              "boxes": [
+                [
+                  176.4307403564453,
+                  178.04013061523438,
+                  192.12176513671875,
+                  185.01393127441406
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r10:c2",
+            "row": "No-list regime MIS-PERM",
+            "group": "ALFWorld",
+            "value": "6.87",
+            "unit": "percent",
+            "source": {
+              "text": "6.87",
+              "word_ids": [
+                "2609.33335v1:p16:w197"
+              ],
+              "boxes": [
+                [
+                  178.17420959472656,
+                  282.48919677734375,
+                  190.3783416748047,
+                  289.4629821777344
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r11:c2",
+            "row": "No-list regime \u2206",
+            "group": "ALFWorld",
+            "value": "-3.31",
+            "unit": "percent",
+            "source": {
+              "text": "-3.31",
+              "word_ids": [
+                "2609.33335v1:p16:w210"
+              ],
+              "boxes": [
+                [
+                  177.01377868652344,
+                  290.9921875,
+                  191.54019165039062,
+                  297.9659729003906
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r1:c2",
+            "row": "List regime GT-PERM",
+            "group": "ALFWorld",
+            "value": "21.36",
+            "unit": "percent",
+            "source": {
+              "text": "21.36",
+              "word_ids": [
+                "2609.33335v1:p16:w78"
+              ],
+              "boxes": [
+                [
+                  176.43075561523438,
+                  186.54318237304688,
+                  192.1217803955078,
+                  193.51698303222656
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r2:c2",
+            "row": "List regime \u2206",
+            "group": "ALFWorld",
+            "value": "-1.78",
+            "unit": "percent",
+            "source": {
+              "text": "-1.78",
+              "word_ids": [
+                "2609.33335v1:p16:w91"
+              ],
+              "boxes": [
+                [
+                  177.01321411132812,
+                  195.04519653320312,
+                  191.5396270751953,
+                  202.0189971923828
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r3:c2",
+            "row": "List regime MIS",
+            "group": "ALFWorld",
+            "value": "29.15",
+            "unit": "percent",
+            "source": {
+              "text": "29.15",
+              "word_ids": [
+                "2609.33335v1:p16:w104"
+              ],
+              "boxes": [
+                [
+                  176.43075561523438,
+                  205.53915405273438,
+                  192.1217803955078,
+                  212.51295471191406
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r4:c2",
+            "row": "List regime MIS-PERM",
+            "group": "ALFWorld",
+            "value": "22.39",
+            "unit": "percent",
+            "source": {
+              "text": "22.39",
+              "word_ids": [
+                "2609.33335v1:p16:w117"
+              ],
+              "boxes": [
+                [
+                  176.43075561523438,
+                  214.04116821289062,
+                  192.1217803955078,
+                  221.0149688720703
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r5:c2",
+            "row": "List regime \u2206",
+            "group": "ALFWorld",
+            "value": "-6.76",
+            "unit": "percent",
+            "source": {
+              "text": "-6.76",
+              "word_ids": [
+                "2609.33335v1:p16:w130"
+              ],
+              "boxes": [
+                [
+                  177.01377868652344,
+                  222.54318237304688,
+                  191.54019165039062,
+                  229.51698303222656
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r6:c2",
+            "row": "No-list regime GT",
+            "group": "ALFWorld",
+            "value": "5.55",
+            "unit": "percent",
+            "source": {
+              "text": "5.55",
+              "word_ids": [
+                "2609.33335v1:p16:w145"
+              ],
+              "boxes": [
+                [
+                  178.1741943359375,
+                  246.48916625976562,
+                  190.37832641601562,
+                  253.4629669189453
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r7:c2",
+            "row": "No-list regime GT-PERM",
+            "group": "ALFWorld",
+            "value": "4.45",
+            "unit": "percent",
+            "source": {
+              "text": "4.45",
+              "word_ids": [
+                "2609.33335v1:p16:w158"
+              ],
+              "boxes": [
+                [
+                  178.1741943359375,
+                  254.99118041992188,
+                  190.37832641601562,
+                  261.9649658203125
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r8:c2",
+            "row": "No-list regime \u2206",
+            "group": "ALFWorld",
+            "value": "-1.10",
+            "unit": "percent",
+            "source": {
+              "text": "-1.10",
+              "word_ids": [
+                "2609.33335v1:p16:w171"
+              ],
+              "boxes": [
+                [
+                  177.01376342773438,
+                  263.4931335449219,
+                  191.54017639160156,
+                  270.4669189453125
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          },
+          {
+            "id": "measurement:2609.33335v1-table-6:b0:r9:c2",
+            "row": "No-list regime MIS",
+            "group": "ALFWorld",
+            "value": "10.18",
+            "unit": "percent",
+            "source": {
+              "text": "10.18",
+              "word_ids": [
+                "2609.33335v1:p16:w184"
+              ],
+              "boxes": [
+                [
+                  176.43075561523438,
+                  273.9871520996094,
+                  192.1217803955078,
+                  280.9609375
+                ]
+              ]
+            },
+            "region_id": "region:2609.33335v1-table-6",
+            "header": "Domain score: pass@1 (%) \u2191 Clean"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.33335v1:text:0",
+      "question": "At the 710 fixed ALFWorld decision points, how do the GT and MIS conditions differ in prediction preference while remaining close in final-action distributions, and what does the paper report about the size of that prediction-preference gap? Use the paper's description of Figure 3.",
+      "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+      "quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning.",
+      "id": "2609.33335v1:text:0",
+      "paper_ids": [
+        "2609.33335v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.33335v1:text:0",
+        "kind": "figure_context",
+        "title": "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training",
+        "short_name": "Does Learning to Predict the World Help Agents Act? Auditing World-Mod",
+        "section": [
+          "3 ANALYSIS RESULTS",
+          "3.4 TRAINING RESHAPES ACTION GENERATION WITHOUT REQUIRING CORRECT OBSERVATION CONTENT"
+        ],
+        "source_text": "Figure 3 shows that GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning. We compare both at 710 fixed ALFWorld decision points. Prediction preference measures how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71]. Appendix C.1 gives the scoring details.",
+        "source_ids": [
+          "passage:2609.33335v1:paragraph:#/texts/159:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33335v1:texts/159:text-0"
+        ],
+        "region_ids": [
+          "2609.33335v1-picture-2"
+        ]
+      },
+      "review": {
+        "task_id": "2609.33335v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the paper's description of Figure 3 at 710 fixed ALFWorld decision points, the GT vs MIS prediction-preference difference, and the reported gap. The answer is fully supported by the source text: the qualitative difference, the definition of prediction preference, the 9.19 nats gap, and the 95% interval [7.65, 10.71]. No unseen-image details are asserted beyond the text."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The paper states that GT and MIS \"differ in their predictive preferences while remaining close in their final-action distributions after reasoning.\" Prediction preference is measured as how strongly the model favors the true next observation over a mismatched one, using the difference in their log probabilities. GT exceeds MIS by 9.19 nats, with a paired bootstrap 95% interval of [7.65, 10.71].",
+        "source_quote": "GT and MIS differ in their predictive preferences while remaining close in their final-action distributions after reasoning."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.33335v1:text:1",
+      "question": "How do the two world-model post-training methods studied in the attribution design differ in how they supervise next-observation prediction?",
+      "answer": "The RL-based method takes the interaction history, current observation, and executed action as input, generates a reasoning trace followed by a next-observation prediction, compares predicted and observed next observations in an embedding space, and optimizes the policy with GRPO. The distillation-based method supervises the same prediction through a teacher's token distribution, following the on-policy self-distillation (OPSD) procedure in COMAP, and the teacher additionally receives the true or mismatched next observation.",
+      "quote": "The distillation-based method supervises the same prediction through a teacher's token distribution",
+      "id": "2609.33335v1:text:1",
+      "paper_ids": [
+        "2609.33335v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.33335v1:text:1",
+        "kind": "method",
+        "title": "Does Learning to Predict the World Help Agents Act? Auditing World-Model Post-Training",
+        "short_name": "Does Learning to Predict the World Help Agents Act? Auditing World-Mod",
+        "section": [
+          "2 ATTRIBUTION DESIGN",
+          "2.1 METHODS UNDER STUDY"
+        ],
+        "source_text": "We study two recent forms of world-model post-training. The RL-based method takes the interaction history, current observation, and executed action as input, and generates a reasoning trace followed by a next-observation prediction. It compares the predicted and observed next observations in an embedding space and optimizes the policy with GRPO (Yu et al., 2026b; Shao et al., 2024). The distillation-based method supervises the same prediction through a teacher's token distribution, following the on-policy self-distillation (OPSD) procedure in COMAP (Liu et al., 2026). The teacher additionally receives the true or mismatched next observation. We analyze representative implementations of these two methods.",
+        "source_ids": [
+          "passage:2609.33335v1:paragraph:#/texts/52:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.33335v1:texts/52:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.33335v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the two world-model post-training methods differ in supervising next-observation prediction. The answer accurately reflects the source: the RL-based method uses embedding-space comparison and GRPO, while the distillation-based method uses a teacher's token distribution via OPSD/COMAP with the teacher receiving the true or mismatched next observation. No invented conditions or answers."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The RL-based method takes the interaction history, current observation, and executed action as input, generates a reasoning trace followed by a next-observation prediction, compares predicted and observed next observations in an embedding space, and optimizes the policy with GRPO. The distillation-based method supervises the same prediction through a teacher's token distribution, following the on-policy self-distillation (OPSD) procedure in COMAP, and the teacher additionally receives the true or mismatched next observation.",
+        "source_quote": "The distillation-based method supervises the same prediction through a teacher's token distribution"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 6074.453874956816,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3278,
+        "completion_tokens": 528,
+        "total_tokens": 3806,
+        "cost": 0.000714714,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000714714,
+          "upstream_inference_prompt_cost": 0.000481866,
+          "upstream_inference_completions_cost": 0.000232848
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3833.0322499386966,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3670,
+        "completion_tokens": 372,
+        "total_tokens": 4042,
+        "cost": 0.000703542,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000703542,
+          "upstream_inference_prompt_cost": 0.00053949,
+          "upstream_inference_completions_cost": 0.000164052
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

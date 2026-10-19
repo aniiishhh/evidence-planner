@@ -1,0 +1,112 @@
+{
+  "paper_id": "2202.08137v2",
+  "bindings": {
+    "originals": "0ca2894a273625ef5a3bf8e9ca100cbf97486320ac36fc3299d15d83a9a26dc1",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2202.08137v2:text:0",
+      "question": "In the paper \"A data-driven approach for learning to control computers\", how does the caption comparing CC-Net and human performance on MiniWob++ characterize the overall pattern of performance differences across tasks, and what does it say about the tasks shown in the scatter-plot? Use the caption's own wording.",
+      "answer": "The caption states that for the large majority of tasks performance differences are minimal because both humans and agents solve them nearly perfectly, while on a small number of tasks humans outperform the agent and vice versa. It also says the scatter-plot shows performance scores for all 104 tasks except three outliers, described as the polar extremes of the bar plot where one of the human or agent scores is below 0.7.",
+      "quote": "For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly",
+      "id": "2202.08137v2:text:0:rephrased",
+      "paper_ids": [
+        "2202.08137v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2202.08137v2:text:0",
+        "kind": "figure_context",
+        "title": "A data-driven approach for learning to control computers",
+        "short_name": "A data-driven approach for learning to control computers",
+        "section": [
+          "3. Results",
+          "3.1. Human-Level Performance on MiniWob++"
+        ],
+        "source_text": "Figure 4. Per-task comparison of CC-Net and human performance. a) On a small number of tasks humans (green) perform better than our agent (blue), and vice versa. For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly (see Appendix Fig. 10 for all tasks). b) Depicted in the scatter-plot on the right are performance scores for all 104 tasks save for three outliers (the polar extremes of the bar plot where one of human or agent scores are < 0.7).",
+        "source_ids": [
+          "passage:2202.08137v2:paragraph:#/texts/172:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2202.08137v2:texts/172:text-0"
+        ],
+        "region_ids": [
+          "2202.08137v2-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2202.08137v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question names the paper, identifies the caption comparing CC-Net and human performance on MiniWob++, and asks for the caption's characterization of overall performance differences and the scatter-plot tasks. The answer is fully supported by the source text: minimal differences for the large majority, humans better on a few and vice versa, and the scatter-plot showing all 104 tasks except three outliers (polar extremes where one score is <0.7). No invented conditions or answers; the operation (describe caption wording) matches the figure_context task."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that for the large majority of tasks performance differences are minimal because both humans and agents solve them nearly perfectly, while on a small number of tasks humans outperform the agent and vice versa. It also says the scatter-plot shows performance scores for all 104 tasks except three outliers, described as the polar extremes of the bar plot where one of the human or agent scores is below 0.7.",
+        "source_quote": "For the large majority, performance differences are minimal, as both humans and agents solve the tasks nearly perfectly"
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2202.08137v2:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 2444.0345829352736,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1329,
+        "completion_tokens": 201,
+        "total_tokens": 1530,
+        "cost": 0.00024750096,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00024750096,
+          "upstream_inference_prompt_cost": 0.00015885996,
+          "upstream_inference_completions_cost": 8.8641e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2465.5161248520017,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 618,
+        "completion_tokens": 153,
+        "total_tokens": 771,
+        "cost": 0.000158319,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000158319,
+          "upstream_inference_prompt_cost": 9.0846e-05,
+          "upstream_inference_completions_cost": 6.7473e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

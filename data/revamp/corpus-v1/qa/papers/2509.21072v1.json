@@ -1,0 +1,1007 @@
+{
+  "paper_id": "2509.21072v1",
+  "bindings": {
+    "tasks": "7505727e58b99a8c28a528aa04c19d3293141835e8f3fe2ad81b45dabb9a99aa",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2509.21072v1:numeric",
+      "question": "In Table 1 of the Recon-Act paper, which reports success rates of baseline LLM and VLM agents on VisualWebArena, what is the maximum Success Rate (%) in the Classifieds column across the reported rows?",
+      "answer": "91.07 percent",
+      "quote": "",
+      "id": "2509.21072v1:numeric",
+      "paper_ids": [
+        "2509.21072v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2509.21072v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution",
+        "short_name": "Recon-Act",
+        "caption": "Table 1: Success rates of baseline LLM and VLM agents on VisualWebArena",
+        "header": "Success Rate (\u2191) (%) Classifieds",
+        "reference": {
+          "exact_fraction": "9107/100",
+          "decimal_approximation": "91.07",
+          "operation": "max",
+          "unit": "percent",
+          "count": 17,
+          "selected_rows": [
+            "Human"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r0:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "3.42",
+              "unit": "percent",
+              "source": {
+                "text": "3.42",
+                "word_ids": [
+                  "2509.21072v1:p6:w52"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    163.25448608398438,
+                    410.8199462890625,
+                    171.13729858398438
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r10:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "25.0",
+              "unit": "percent",
+              "source": {
+                "text": "25.0",
+                "word_ids": [
+                  "2509.21072v1:p6:w150"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    263.58056640625,
+                    410.8199768066406,
+                    271.46337890625
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r11:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "23.2",
+              "unit": "percent",
+              "source": {
+                "text": "23.2",
+                "word_ids": [
+                  "2509.21072v1:p6:w157"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    273.7037048339844,
+                    410.8199768066406,
+                    281.5865173339844
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r13:c3",
+              "row": "TreeSearch4",
+              "group": "",
+              "value": "26.5",
+              "unit": "percent",
+              "source": {
+                "text": "26.5",
+                "word_ids": [
+                  "2509.21072v1:p6:w173"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    293.8858642578125,
+                    410.8199768066406,
+                    301.7686767578125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r14:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "37.6",
+              "unit": "percent",
+              "source": {
+                "text": "37.6",
+                "word_ids": [
+                  "2509.21072v1:p6:w186"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    303.7684326171875,
+                    410.8199157714844,
+                    311.6512451171875
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r15:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "40.2",
+              "unit": "percent",
+              "source": {
+                "text": "40.2",
+                "word_ids": [
+                  "2509.21072v1:p6:w199"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    313.6518249511719,
+                    410.8199462890625,
+                    321.5346374511719
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r16:c3",
+              "row": "ExAct5",
+              "group": "",
+              "value": "41.0",
+              "unit": "percent",
+              "source": {
+                "text": "41.0",
+                "word_ids": [
+                  "2509.21072v1:p6:w212"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    323.4575500488281,
+                    410.8199768066406,
+                    331.3403625488281
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r17:c3",
+              "row": "ours",
+              "group": "",
+              "value": "39.32",
+              "unit": "percent",
+              "source": {
+                "text": "39.32",
+                "word_ids": [
+                  "2509.21072v1:p6:w219"
+                ],
+                "boxes": [
+                  [
+                    395.0541687011719,
+                    336.16339111328125,
+                    412.79046630859375,
+                    344.04620361328125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r18:c3",
+              "row": "Human",
+              "group": "",
+              "value": "91.07",
+              "unit": "percent",
+              "source": {
+                "text": "91.07",
+                "word_ids": [
+                  "2509.21072v1:p6:w226"
+                ],
+                "boxes": [
+                  [
+                    395.05413818359375,
+                    348.7923583984375,
+                    412.7904357910156,
+                    356.6751708984375
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r1:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "3.42",
+              "unit": "percent",
+              "source": {
+                "text": "3.42",
+                "word_ids": [
+                  "2509.21072v1:p6:w65"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    173.22726440429688,
+                    410.82000732421875,
+                    181.11007690429688
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r2:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "5.56",
+              "unit": "percent",
+              "source": {
+                "text": "5.56",
+                "word_ids": [
+                  "2509.21072v1:p6:w74"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    183.2000732421875,
+                    410.8199462890625,
+                    191.0828857421875
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r3:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "8.55",
+              "unit": "percent",
+              "source": {
+                "text": "8.55",
+                "word_ids": [
+                  "2509.21072v1:p6:w87"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    193.1728515625,
+                    410.82000732421875,
+                    201.0556640625
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r4:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "8.12",
+              "unit": "percent",
+              "source": {
+                "text": "8.12",
+                "word_ids": [
+                  "2509.21072v1:p6:w100"
+                ],
+                "boxes": [
+                  [
+                    397.0251159667969,
+                    203.14566040039062,
+                    410.8200378417969,
+                    211.02847290039062
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r5:c3",
+              "row": "VWA1",
+              "group": "",
+              "value": "9.83",
+              "unit": "percent",
+              "source": {
+                "text": "9.83",
+                "word_ids": [
+                  "2509.21072v1:p6:w113"
+                ],
+                "boxes": [
+                  [
+                    397.0250549316406,
+                    213.11767578125,
+                    410.8199768066406,
+                    221.00048828125
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r6:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "17.9",
+              "unit": "percent",
+              "source": {
+                "text": "17.9",
+                "word_ids": [
+                  "2509.21072v1:p6:w120"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    223.24081420898438,
+                    410.8199462890625,
+                    231.12362670898438
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r7:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "19.6",
+              "unit": "percent",
+              "source": {
+                "text": "19.6",
+                "word_ids": [
+                  "2509.21072v1:p6:w127"
+                ],
+                "boxes": [
+                  [
+                    397.0250244140625,
+                    233.36392211914062,
+                    410.8199157714844,
+                    241.24673461914062
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            },
+            {
+              "id": "measurement:2509.21072v1-table-0:b0:r8:c3",
+              "row": "WebDreamer2",
+              "group": "",
+              "value": "21.4",
+              "unit": "percent",
+              "source": {
+                "text": "21.4",
+                "word_ids": [
+                  "2509.21072v1:p6:w134"
+                ],
+                "boxes": [
+                  [
+                    397.02508544921875,
+                    243.48782348632812,
+                    410.82000732421875,
+                    251.37063598632812
+                  ]
+                ]
+              },
+              "region_id": "region:2509.21072v1-table-0",
+              "header": "Success Rate (\u2191) (%) Classifieds"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2509.21072v1-table-0:b0:r0:c3",
+          "measurement:2509.21072v1-table-0:b0:r10:c3",
+          "measurement:2509.21072v1-table-0:b0:r11:c3",
+          "measurement:2509.21072v1-table-0:b0:r13:c3",
+          "measurement:2509.21072v1-table-0:b0:r14:c3",
+          "measurement:2509.21072v1-table-0:b0:r15:c3",
+          "measurement:2509.21072v1-table-0:b0:r16:c3",
+          "measurement:2509.21072v1-table-0:b0:r17:c3",
+          "measurement:2509.21072v1-table-0:b0:r18:c3",
+          "measurement:2509.21072v1-table-0:b0:r1:c3",
+          "measurement:2509.21072v1-table-0:b0:r2:c3",
+          "measurement:2509.21072v1-table-0:b0:r3:c3",
+          "measurement:2509.21072v1-table-0:b0:r4:c3",
+          "measurement:2509.21072v1-table-0:b0:r5:c3",
+          "measurement:2509.21072v1-table-0:b0:r6:c3",
+          "measurement:2509.21072v1-table-0:b0:r7:c3",
+          "measurement:2509.21072v1-table-0:b0:r8:c3"
+        ],
+        "region_ids": [
+          "region:2509.21072v1-table-0"
+        ],
+        "source_text": "Table 1: Success rates of baseline LLM and VLM agents on VisualWebArena"
+      },
+      "review": {
+        "task_id": "2509.21072v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, Table 1, metric (Success Rate %), column (Classifieds), and operation (max). The maximum among the listed values is 91.07 (Human), matching the reference. No invented conditions."
+      },
+      "reference_valid": false,
+      "reference": {
+        "exact_fraction": "9107/100",
+        "decimal_approximation": "91.07",
+        "operation": "max",
+        "unit": "percent",
+        "count": 17,
+        "selected_rows": [
+          "Human"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r0:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "3.42",
+            "unit": "percent",
+            "source": {
+              "text": "3.42",
+              "word_ids": [
+                "2509.21072v1:p6:w52"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  163.25448608398438,
+                  410.8199462890625,
+                  171.13729858398438
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r10:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "25.0",
+            "unit": "percent",
+            "source": {
+              "text": "25.0",
+              "word_ids": [
+                "2509.21072v1:p6:w150"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  263.58056640625,
+                  410.8199768066406,
+                  271.46337890625
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r11:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "23.2",
+            "unit": "percent",
+            "source": {
+              "text": "23.2",
+              "word_ids": [
+                "2509.21072v1:p6:w157"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  273.7037048339844,
+                  410.8199768066406,
+                  281.5865173339844
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r13:c3",
+            "row": "TreeSearch4",
+            "group": "",
+            "value": "26.5",
+            "unit": "percent",
+            "source": {
+              "text": "26.5",
+              "word_ids": [
+                "2509.21072v1:p6:w173"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  293.8858642578125,
+                  410.8199768066406,
+                  301.7686767578125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r14:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "37.6",
+            "unit": "percent",
+            "source": {
+              "text": "37.6",
+              "word_ids": [
+                "2509.21072v1:p6:w186"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  303.7684326171875,
+                  410.8199157714844,
+                  311.6512451171875
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r15:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "40.2",
+            "unit": "percent",
+            "source": {
+              "text": "40.2",
+              "word_ids": [
+                "2509.21072v1:p6:w199"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  313.6518249511719,
+                  410.8199462890625,
+                  321.5346374511719
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r16:c3",
+            "row": "ExAct5",
+            "group": "",
+            "value": "41.0",
+            "unit": "percent",
+            "source": {
+              "text": "41.0",
+              "word_ids": [
+                "2509.21072v1:p6:w212"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  323.4575500488281,
+                  410.8199768066406,
+                  331.3403625488281
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r17:c3",
+            "row": "ours",
+            "group": "",
+            "value": "39.32",
+            "unit": "percent",
+            "source": {
+              "text": "39.32",
+              "word_ids": [
+                "2509.21072v1:p6:w219"
+              ],
+              "boxes": [
+                [
+                  395.0541687011719,
+                  336.16339111328125,
+                  412.79046630859375,
+                  344.04620361328125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r18:c3",
+            "row": "Human",
+            "group": "",
+            "value": "91.07",
+            "unit": "percent",
+            "source": {
+              "text": "91.07",
+              "word_ids": [
+                "2509.21072v1:p6:w226"
+              ],
+              "boxes": [
+                [
+                  395.05413818359375,
+                  348.7923583984375,
+                  412.7904357910156,
+                  356.6751708984375
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r1:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "3.42",
+            "unit": "percent",
+            "source": {
+              "text": "3.42",
+              "word_ids": [
+                "2509.21072v1:p6:w65"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  173.22726440429688,
+                  410.82000732421875,
+                  181.11007690429688
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r2:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "5.56",
+            "unit": "percent",
+            "source": {
+              "text": "5.56",
+              "word_ids": [
+                "2509.21072v1:p6:w74"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  183.2000732421875,
+                  410.8199462890625,
+                  191.0828857421875
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r3:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "8.55",
+            "unit": "percent",
+            "source": {
+              "text": "8.55",
+              "word_ids": [
+                "2509.21072v1:p6:w87"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  193.1728515625,
+                  410.82000732421875,
+                  201.0556640625
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r4:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "8.12",
+            "unit": "percent",
+            "source": {
+              "text": "8.12",
+              "word_ids": [
+                "2509.21072v1:p6:w100"
+              ],
+              "boxes": [
+                [
+                  397.0251159667969,
+                  203.14566040039062,
+                  410.8200378417969,
+                  211.02847290039062
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r5:c3",
+            "row": "VWA1",
+            "group": "",
+            "value": "9.83",
+            "unit": "percent",
+            "source": {
+              "text": "9.83",
+              "word_ids": [
+                "2509.21072v1:p6:w113"
+              ],
+              "boxes": [
+                [
+                  397.0250549316406,
+                  213.11767578125,
+                  410.8199768066406,
+                  221.00048828125
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r6:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "17.9",
+            "unit": "percent",
+            "source": {
+              "text": "17.9",
+              "word_ids": [
+                "2509.21072v1:p6:w120"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  223.24081420898438,
+                  410.8199462890625,
+                  231.12362670898438
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r7:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "19.6",
+            "unit": "percent",
+            "source": {
+              "text": "19.6",
+              "word_ids": [
+                "2509.21072v1:p6:w127"
+              ],
+              "boxes": [
+                [
+                  397.0250244140625,
+                  233.36392211914062,
+                  410.8199157714844,
+                  241.24673461914062
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          },
+          {
+            "id": "measurement:2509.21072v1-table-0:b0:r8:c3",
+            "row": "WebDreamer2",
+            "group": "",
+            "value": "21.4",
+            "unit": "percent",
+            "source": {
+              "text": "21.4",
+              "word_ids": [
+                "2509.21072v1:p6:w134"
+              ],
+              "boxes": [
+                [
+                  397.02508544921875,
+                  243.48782348632812,
+                  410.82000732421875,
+                  251.37063598632812
+                ]
+              ]
+            },
+            "region_id": "region:2509.21072v1-table-0",
+            "header": "Success Rate (\u2191) (%) Classifieds"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2509.21072v1:text:0",
+      "question": "According to the Figure 1 caption, how does Recon-Act's success rate on VisualWebArena compare with other automated agents, and what does the caption say about its step usage and self-corrective actions?",
+      "answer": "The caption states that Recon-Act reaches 36.48% success rates, outperforming the other automated agents, while still remaining a substantial gap to human performance. On steps, it says that despite requiring a moderate number of steps, Recon-Act achieves stable web navigation with only little self-corrective actions.",
+      "quote": "Recon-Act reaches 36.48% success rates, outperforming the other automated agents",
+      "id": "2509.21072v1:text:0",
+      "paper_ids": [
+        "2509.21072v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2509.21072v1:text:0",
+        "kind": "figure_context",
+        "title": "Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution",
+        "short_name": "Recon-Act",
+        "section": [
+          "Abstract"
+        ],
+        "source_text": "Figure 1: Success Rates on VisualWebArena Dataset (Left) While remains a substantial gap to human performance, Recon-Act reaches 36.48% success rates, outperforming the other automated agents (Gu et al., 2025a; Koh et al., 2024b; Yu et al., 2025; Koh et al., 2024a). Average Steps of Different Domains on VisualWebArena (Right) Despite requiring a moderate number of steps, Recon-Act achieves stable web navigation with only little self-corrective actions. Other steps data comes from Gu et al. (2025a).",
+        "source_ids": [
+          "passage:2509.21072v1:paragraph:#/texts/7:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2509.21072v1:texts/7:text-0"
+        ],
+        "region_ids": [
+          "2509.21072v1-picture-3"
+        ]
+      },
+      "review": {
+        "task_id": "2509.21072v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question is grounded in the provided Figure 1 caption and asks only what the caption states; answer faithfully paraphrases the caption (36.48%, outperforming automated agents, gap to human, moderate steps, little self-corrective actions). No unseen-image details are asserted."
+      },
+      "reference_valid": false,
+      "reference": {
+        "answer": "The caption states that Recon-Act reaches 36.48% success rates, outperforming the other automated agents, while still remaining a substantial gap to human performance. On steps, it says that despite requiring a moderate number of steps, Recon-Act achieves stable web navigation with only little self-corrective actions.",
+        "source_quote": "Recon-Act reaches 36.48% success rates, outperforming the other automated agents"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2509.21072v1:text:1",
+      "question": "In the Recon-Act methodology, how does the Reconnaissance Team enable the Action Team to gain new capabilities during task execution?",
+      "answer": "The Reconnaissance Team gathers intelligence such as failed trajectories from the Action Team's interactions, successful trajectories from the training set, and browser contexts, then identifies causes of failure and creates or updates a helpful tool. Once the tool is registered, the Action Team immediately receives its specifications and can invoke it in real time.",
+      "quote": "Once such tool is registered, the Action Team immediately receives their specifications, thereby acquiring the capability to invoke them in real time.",
+      "id": "2509.21072v1:text:1",
+      "paper_ids": [
+        "2509.21072v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2509.21072v1:text:1",
+        "kind": "method",
+        "title": "Recon-Act: A Self-Evolving Multi-Agent Browser-Use System via Web Reconnaissance, Tool Generation, and Task Execution",
+        "short_name": "Recon-Act",
+        "section": [
+          "3 Methodology"
+        ],
+        "source_text": "Our pipeline comprises two integrated teams, namely Reconnaissance Team and Action Team. In accordance with its role specification, the Reconnaissance Team gives requirements and advices based on its intelligence gatherd through reconnaissance. These intelligence include failed trajectories derived from the Action Team's interactions with the environment, successful trajectories from training set, and browser contexts along the trajectories. The Reconnaissance Team identifies the causes of failure, and create or update a tool that is helpful to the Action Team in solving the task. Once such tool is registered, the Action Team immediately receives their specifications, thereby acquiring the capability to invoke them in real time.",
+        "source_ids": [
+          "passage:2509.21072v1:paragraph:#/texts/125:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2509.21072v1:texts/125:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2509.21072v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Question targets the methodology passage and the answer accurately reflects the described Reconnaissance Team/Action Team interaction, including intelligence sources, failure diagnosis, tool creation/update, registration, and real-time invocation. Supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The Reconnaissance Team gathers intelligence such as failed trajectories from the Action Team's interactions, successful trajectories from the training set, and browser contexts, then identifies causes of failure and creates or updates a helpful tool. Once the tool is registered, the Action Team immediately receives its specifications and can invoke it in real time.",
+        "source_quote": "Once such tool is registered, the Action Team immediately receives their specifications, thereby acquiring the capability to invoke them in real time."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 5247.852667234838,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3959,
+        "completion_tokens": 411,
+        "total_tokens": 4370,
+        "cost": 0.000763224,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000763224,
+          "upstream_inference_prompt_cost": 0.000581973,
+          "upstream_inference_completions_cost": 0.000181251
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2810.279916971922,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 4222,
+        "completion_tokens": 264,
+        "total_tokens": 4486,
+        "cost": 0.000737058,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000737058,
+          "upstream_inference_prompt_cost": 0.000620634,
+          "upstream_inference_completions_cost": 0.000116424
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,448 @@
+{
+  "paper_id": "2407.01476v4",
+  "bindings": {
+    "originals": "92a9da6ca51b0e37b57dbaf66a7dc355e931501e28bded4b24fe012a56d951c9",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e"
+  },
+  "questions": [
+    {
+      "task_id": "2407.01476v4:numeric",
+      "question": "In \"Tree Search for Language Model Agents,\" the GPT-4o agent's success rates and relative change (\u2206) on WA websites are reported across the CMS, Map, Shopping, Reddit, Gitlab, and Overall rows; how many of these listed rows have a \u2206 value?",
+      "answer": "6",
+      "quote": "Table 7: Success rates and relative change (\u2206) of the GPT-4o agent on WA websites.",
+      "id": "2407.01476v4:numeric:rephrased",
+      "paper_ids": [
+        "2407.01476v4"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2407.01476v4:numeric",
+        "kind": "numerical",
+        "operation": "count",
+        "title": "Tree Search for Language Model Agents",
+        "short_name": "Tree Search for Language Model Agents",
+        "caption": "Table 7: Success rates and relative change (\u2206) of the GPT-4o agent on WA websites.",
+        "header": "\u2206",
+        "reference": {
+          "exact_fraction": "6",
+          "decimal_approximation": "6",
+          "operation": "count",
+          "unit": null,
+          "count": 6,
+          "selected_rows": [],
+          "operands": [
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r0:c3",
+              "row": "CMS",
+              "group": "",
+              "value": "+50",
+              "unit": "percent",
+              "source": {
+                "text": "+50%",
+                "word_ids": [
+                  "2407.01476v4:p10:w181"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    393.5408935546875,
+                    530.486328125,
+                    403.7485656738281
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            },
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r1:c3",
+              "row": "Map",
+              "group": "",
+              "value": "+22",
+              "unit": "percent",
+              "source": {
+                "text": "+22%",
+                "word_ids": [
+                  "2407.01476v4:p10:w185"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    405.7909851074219,
+                    530.486328125,
+                    415.9986572265625
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            },
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r2:c3",
+              "row": "Shopping",
+              "group": "",
+              "value": "+17",
+              "unit": "percent",
+              "source": {
+                "text": "+17%",
+                "word_ids": [
+                  "2407.01476v4:p10:w189"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    418.0400695800781,
+                    530.486328125,
+                    428.24774169921875
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            },
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r3:c3",
+              "row": "Reddit",
+              "group": "",
+              "value": "+33",
+              "unit": "percent",
+              "source": {
+                "text": "+33%",
+                "word_ids": [
+                  "2407.01476v4:p10:w193"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    430.2891845703125,
+                    530.486328125,
+                    440.4968566894531
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            },
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r4:c3",
+              "row": "Gitlab",
+              "group": "",
+              "value": "+30",
+              "unit": "percent",
+              "source": {
+                "text": "+30%",
+                "word_ids": [
+                  "2407.01476v4:p10:w197"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    442.53826904296875,
+                    530.486328125,
+                    452.7459411621094
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            },
+            {
+              "id": "measurement:2407.01476v4-table-6:b0:r5:c3",
+              "row": "Overall",
+              "group": "",
+              "value": "+28",
+              "unit": "percent",
+              "source": {
+                "text": "+28%",
+                "word_ids": [
+                  "2407.01476v4:p10:w201"
+                ],
+                "boxes": [
+                  [
+                    503.83404541015625,
+                    459.7074890136719,
+                    530.486328125,
+                    469.9151611328125
+                  ]
+                ]
+              },
+              "region_id": "region:2407.01476v4-table-6",
+              "header": "\u2206"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2407.01476v4-table-6:b0:r0:c3",
+          "measurement:2407.01476v4-table-6:b0:r1:c3",
+          "measurement:2407.01476v4-table-6:b0:r2:c3",
+          "measurement:2407.01476v4-table-6:b0:r3:c3",
+          "measurement:2407.01476v4-table-6:b0:r4:c3",
+          "measurement:2407.01476v4-table-6:b0:r5:c3"
+        ],
+        "region_ids": [
+          "region:2407.01476v4-table-6"
+        ],
+        "source_text": "Table 7: Success rates and relative change (\u2206) of the GPT-4o agent on WA websites."
+      },
+      "review": {
+        "task_id": "2407.01476v4:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper, table caption, population (GPT-4o agent on WA websites), rows, and metric (\u2206). Count of 6 listed rows matches the six source measurements. Operation is a count and answer is supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "6",
+        "decimal_approximation": "6",
+        "operation": "count",
+        "unit": null,
+        "count": 6,
+        "selected_rows": [],
+        "operands": [
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r0:c3",
+            "row": "CMS",
+            "group": "",
+            "value": "+50",
+            "unit": "percent",
+            "source": {
+              "text": "+50%",
+              "word_ids": [
+                "2407.01476v4:p10:w181"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  393.5408935546875,
+                  530.486328125,
+                  403.7485656738281
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          },
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r1:c3",
+            "row": "Map",
+            "group": "",
+            "value": "+22",
+            "unit": "percent",
+            "source": {
+              "text": "+22%",
+              "word_ids": [
+                "2407.01476v4:p10:w185"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  405.7909851074219,
+                  530.486328125,
+                  415.9986572265625
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          },
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r2:c3",
+            "row": "Shopping",
+            "group": "",
+            "value": "+17",
+            "unit": "percent",
+            "source": {
+              "text": "+17%",
+              "word_ids": [
+                "2407.01476v4:p10:w189"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  418.0400695800781,
+                  530.486328125,
+                  428.24774169921875
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          },
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r3:c3",
+            "row": "Reddit",
+            "group": "",
+            "value": "+33",
+            "unit": "percent",
+            "source": {
+              "text": "+33%",
+              "word_ids": [
+                "2407.01476v4:p10:w193"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  430.2891845703125,
+                  530.486328125,
+                  440.4968566894531
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          },
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r4:c3",
+            "row": "Gitlab",
+            "group": "",
+            "value": "+30",
+            "unit": "percent",
+            "source": {
+              "text": "+30%",
+              "word_ids": [
+                "2407.01476v4:p10:w197"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  442.53826904296875,
+                  530.486328125,
+                  452.7459411621094
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          },
+          {
+            "id": "measurement:2407.01476v4-table-6:b0:r5:c3",
+            "row": "Overall",
+            "group": "",
+            "value": "+28",
+            "unit": "percent",
+            "source": {
+              "text": "+28%",
+              "word_ids": [
+                "2407.01476v4:p10:w201"
+              ],
+              "boxes": [
+                [
+                  503.83404541015625,
+                  459.7074890136719,
+                  530.486328125,
+                  469.9151611328125
+                ]
+              ]
+            },
+            "region_id": "region:2407.01476v4-table-6",
+            "header": "\u2206"
+          }
+        ]
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2407.01476v4:numeric"
+    },
+    {
+      "task_id": "2407.01476v4:text:0",
+      "question": "In \"Tree Search for Language Model Agents,\" why does search help the model on the VWA shopping task #96, and how does this differ from the baseline agent's outcome?",
+      "answer": "The caption states that on this task \"the baseline agent without search failed, but the agent with search is able to prune less promising trajectories (faded nodes in the figure) to identify the successful one.\" Thus search makes the model more robust to sampling bad actions by pruning less promising trajectories to find the successful one, whereas the baseline without search failed.",
+      "quote": "the baseline agent without search failed, but the agent with search is able to prune less promising trajectories (faded nodes in the figure) to identify the successful one.",
+      "id": "2407.01476v4:text:0:rephrased",
+      "paper_ids": [
+        "2407.01476v4"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2407.01476v4:text:0",
+        "kind": "figure_context",
+        "title": "Tree Search for Language Model Agents",
+        "short_name": "Tree Search for Language Model Agents",
+        "section": [
+          "GPT-4o Agent + Search"
+        ],
+        "source_text": "Figure 6: VWA shopping task #96 is another example where search allows the model to be more robust to sampling bad actions. On this task, the baseline agent without search failed, but the agent with search is able to prune less promising trajectories (faded nodes in the figure) to identify the successful one.",
+        "source_ids": [
+          "passage:2407.01476v4:paragraph:#/texts/309:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2407.01476v4:texts/309:text-0"
+        ],
+        "region_ids": [
+          "2407.01476v4-table-7"
+        ]
+      },
+      "review": {
+        "task_id": "2407.01476v4:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "Identifies paper and figure caption context. Asks why search helps on VWA shopping task #96 and contrasts baseline outcome; answer is directly supported by the caption text. No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that on this task \"the baseline agent without search failed, but the agent with search is able to prune less promising trajectories (faded nodes in the figure) to identify the successful one.\" Thus search makes the model more robust to sampling bad actions by pruning less promising trajectories to find the successful one, whereas the baseline without search failed.",
+        "source_quote": "the baseline agent without search failed, but the agent with search is able to prune less promising trajectories (faded nodes in the figure) to identify the successful one."
+      },
+      "qualification": "One source-only wording revision before inference; original invalid draft retained. Automatic development reference, not human gold.",
+      "original_id": "2407.01476v4:text:0"
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 4152.925083879381,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 4649,
+        "completion_tokens": 288,
+        "total_tokens": 4937,
+        "cost": 0.00077390796,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 256,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00077390796,
+          "upstream_inference_prompt_cost": 0.00064689996,
+          "upstream_inference_completions_cost": 0.000127008
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 2199.9737499281764,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 1796,
+        "completion_tokens": 164,
+        "total_tokens": 1960,
+        "cost": 0.000336336,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000336336,
+          "upstream_inference_prompt_cost": 0.000264012,
+          "upstream_inference_completions_cost": 7.2324e-05
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "revised_once"
+}

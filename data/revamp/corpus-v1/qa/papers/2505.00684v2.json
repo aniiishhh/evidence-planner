@@ -1,0 +1,724 @@
+{
+  "paper_id": "2505.00684v2",
+  "bindings": {
+    "tasks": "e6b9b0d6cbbb2c02820bf259b16c6f839ba4ec6e80c98c73a4dfb27b2dfeaf29",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2505.00684v2:numeric",
+      "question": "In the WebVoyager comparison of various models, what is the minimum Huggingface performance (in percent) reported among the listed rows, including both base models and their RegionFocus variants?",
+      "answer": "24.9 percent",
+      "quote": "24.9%\u00b11.6%",
+      "id": "2505.00684v2:numeric",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2505.00684v2:numeric",
+        "kind": "numerical",
+        "operation": "min",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "short_name": "Visual Test-time Scaling for GUI Agent Grounding",
+        "caption": "Table 2. Comparison of various models on WebVoyager [13]. For each automatic evaluation, we run GPT evaluator three times to calculate the performance mean and standard deviation. We evaluated our method on UI-TARS [28] and Qwen2.5-VL [3], consistently observing performance improvements.",
+        "header": "Huggingface",
+        "reference": {
+          "exact_fraction": "249/10",
+          "decimal_approximation": "24.9",
+          "operation": "min",
+          "unit": "percent",
+          "count": 11,
+          "selected_rows": [
+            "UI-TARS-72B"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r0:c6",
+              "row": "Claude",
+              "group": "",
+              "value": "53.5",
+              "unit": "percent",
+              "source": {
+                "text": "53.5%\u00b14.7%",
+                "word_ids": [
+                  "2505.00684v2:p6:w135"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    234.30914306640625,
+                    443.1576232910156,
+                    243.16944885253906
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r10:c6",
+              "row": "+ RegionFocus",
+              "group": "",
+              "value": "59.6",
+              "unit": "percent",
+              "source": {
+                "text": "59.6%\u00b11.3%",
+                "word_ids": [
+                  "2505.00684v2:p6:w229"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    339.75970458984375,
+                    443.1576232910156,
+                    348.694091796875
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r1:c6",
+              "row": "GPT-4o",
+              "group": "",
+              "value": "42.6",
+              "unit": "percent",
+              "source": {
+                "text": "42.6%\u00b13.6%",
+                "word_ids": [
+                  "2505.00684v2:p6:w144"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    244.04660034179688,
+                    443.1576232910156,
+                    252.9069366455078
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r2:c6",
+              "row": "WebVoyager",
+              "group": "",
+              "value": "55.8",
+              "unit": "percent",
+              "source": {
+                "text": "55.8%\u00b12.3%",
+                "word_ids": [
+                  "2505.00684v2:p6:w153"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    253.78408813476562,
+                    443.1576232910156,
+                    262.6444091796875
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r3:c6",
+              "row": "Qwen2.5-VL-7B",
+              "group": "",
+              "value": "41.4",
+              "unit": "percent",
+              "source": {
+                "text": "41.4%\u00b10.3%",
+                "word_ids": [
+                  "2505.00684v2:p6:w162"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    267.5965270996094,
+                    443.1576232910156,
+                    276.4560241699219
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r4:c6",
+              "row": "+ RegionFocus",
+              "group": "",
+              "value": "60.0",
+              "unit": "percent",
+              "source": {
+                "text": "60.0%\u00b12.8%",
+                "word_ids": [
+                  "2505.00684v2:p6:w172"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    277.2598876953125,
+                    443.1576232910156,
+                    286.1943054199219
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r5:c6",
+              "row": "Qwen2.5-VL-72B",
+              "group": "",
+              "value": "38.3",
+              "unit": "percent",
+              "source": {
+                "text": "38.3%\u00b12.9%",
+                "word_ids": [
+                  "2505.00684v2:p6:w181"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    287.07147216796875,
+                    443.1576232910156,
+                    295.9317626953125
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r6:c6",
+              "row": "+ RegionFocus",
+              "group": "",
+              "value": "51.5",
+              "unit": "percent",
+              "source": {
+                "text": "51.5%\u00b14.9%",
+                "word_ids": [
+                  "2505.00684v2:p6:w191"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    296.7348327636719,
+                    443.1576232910156,
+                    305.6692199707031
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r7:c6",
+              "row": "UI-TARS-7B",
+              "group": "",
+              "value": "40.7",
+              "unit": "percent",
+              "source": {
+                "text": "40.7%\u00b11.4%",
+                "word_ids": [
+                  "2505.00684v2:p6:w200"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    310.6205749511719,
+                    443.1576232910156,
+                    319.4808654785156
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r8:c6",
+              "row": "+ RegionFocus",
+              "group": "",
+              "value": "45.7",
+              "unit": "percent",
+              "source": {
+                "text": "45.7%\u00b11.3%",
+                "word_ids": [
+                  "2505.00684v2:p6:w210"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    320.2847595214844,
+                    443.1576232910156,
+                    329.21832275390625
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            },
+            {
+              "id": "measurement:2505.00684v2-table-1:b1:r9:c6",
+              "row": "UI-TARS-72B",
+              "group": "",
+              "value": "24.9",
+              "unit": "percent",
+              "source": {
+                "text": "24.9%\u00b11.6%",
+                "word_ids": [
+                  "2505.00684v2:p6:w219"
+                ],
+                "boxes": [
+                  [
+                    403.39202880859375,
+                    330.0963439941406,
+                    443.1576232910156,
+                    338.9566345214844
+                  ]
+                ]
+              },
+              "region_id": "region:2505.00684v2-table-1",
+              "header": "Huggingface"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2505.00684v2-table-1:b1:r0:c6",
+          "measurement:2505.00684v2-table-1:b1:r10:c6",
+          "measurement:2505.00684v2-table-1:b1:r1:c6",
+          "measurement:2505.00684v2-table-1:b1:r2:c6",
+          "measurement:2505.00684v2-table-1:b1:r3:c6",
+          "measurement:2505.00684v2-table-1:b1:r4:c6",
+          "measurement:2505.00684v2-table-1:b1:r5:c6",
+          "measurement:2505.00684v2-table-1:b1:r6:c6",
+          "measurement:2505.00684v2-table-1:b1:r7:c6",
+          "measurement:2505.00684v2-table-1:b1:r8:c6",
+          "measurement:2505.00684v2-table-1:b1:r9:c6"
+        ],
+        "region_ids": [
+          "region:2505.00684v2-table-1"
+        ],
+        "source_text": "Table 2. Comparison of various models on WebVoyager [13]. For each automatic evaluation, we run GPT evaluator three times to calculate the performance mean and standard deviation. We evaluated our method on UI-TARS [28] and Qwen2.5-VL [3], consistently observing performance improvements."
+      },
+      "review": {
+        "task_id": "2505.00684v2:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the WebVoyager comparison table, the Huggingface metric, and the population (all listed rows including base models and RegionFocus variants). The operation is min, and the answer 24.9 percent matches the minimum value among the listed operands (UI-TARS-72B at 24.9%). The caption's reference to Table 2 vs. the region id table-1 is a minor labeling inconsistency but does not create ambiguity about which table is meant, since the caption text and the WebVoyager/Huggingface context are consistent. The answer is complete and supported."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "249/10",
+        "decimal_approximation": "24.9",
+        "operation": "min",
+        "unit": "percent",
+        "count": 11,
+        "selected_rows": [
+          "UI-TARS-72B"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r0:c6",
+            "row": "Claude",
+            "group": "",
+            "value": "53.5",
+            "unit": "percent",
+            "source": {
+              "text": "53.5%\u00b14.7%",
+              "word_ids": [
+                "2505.00684v2:p6:w135"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  234.30914306640625,
+                  443.1576232910156,
+                  243.16944885253906
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r10:c6",
+            "row": "+ RegionFocus",
+            "group": "",
+            "value": "59.6",
+            "unit": "percent",
+            "source": {
+              "text": "59.6%\u00b11.3%",
+              "word_ids": [
+                "2505.00684v2:p6:w229"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  339.75970458984375,
+                  443.1576232910156,
+                  348.694091796875
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r1:c6",
+            "row": "GPT-4o",
+            "group": "",
+            "value": "42.6",
+            "unit": "percent",
+            "source": {
+              "text": "42.6%\u00b13.6%",
+              "word_ids": [
+                "2505.00684v2:p6:w144"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  244.04660034179688,
+                  443.1576232910156,
+                  252.9069366455078
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r2:c6",
+            "row": "WebVoyager",
+            "group": "",
+            "value": "55.8",
+            "unit": "percent",
+            "source": {
+              "text": "55.8%\u00b12.3%",
+              "word_ids": [
+                "2505.00684v2:p6:w153"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  253.78408813476562,
+                  443.1576232910156,
+                  262.6444091796875
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r3:c6",
+            "row": "Qwen2.5-VL-7B",
+            "group": "",
+            "value": "41.4",
+            "unit": "percent",
+            "source": {
+              "text": "41.4%\u00b10.3%",
+              "word_ids": [
+                "2505.00684v2:p6:w162"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  267.5965270996094,
+                  443.1576232910156,
+                  276.4560241699219
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r4:c6",
+            "row": "+ RegionFocus",
+            "group": "",
+            "value": "60.0",
+            "unit": "percent",
+            "source": {
+              "text": "60.0%\u00b12.8%",
+              "word_ids": [
+                "2505.00684v2:p6:w172"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  277.2598876953125,
+                  443.1576232910156,
+                  286.1943054199219
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r5:c6",
+            "row": "Qwen2.5-VL-72B",
+            "group": "",
+            "value": "38.3",
+            "unit": "percent",
+            "source": {
+              "text": "38.3%\u00b12.9%",
+              "word_ids": [
+                "2505.00684v2:p6:w181"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  287.07147216796875,
+                  443.1576232910156,
+                  295.9317626953125
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r6:c6",
+            "row": "+ RegionFocus",
+            "group": "",
+            "value": "51.5",
+            "unit": "percent",
+            "source": {
+              "text": "51.5%\u00b14.9%",
+              "word_ids": [
+                "2505.00684v2:p6:w191"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  296.7348327636719,
+                  443.1576232910156,
+                  305.6692199707031
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r7:c6",
+            "row": "UI-TARS-7B",
+            "group": "",
+            "value": "40.7",
+            "unit": "percent",
+            "source": {
+              "text": "40.7%\u00b11.4%",
+              "word_ids": [
+                "2505.00684v2:p6:w200"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  310.6205749511719,
+                  443.1576232910156,
+                  319.4808654785156
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r8:c6",
+            "row": "+ RegionFocus",
+            "group": "",
+            "value": "45.7",
+            "unit": "percent",
+            "source": {
+              "text": "45.7%\u00b11.3%",
+              "word_ids": [
+                "2505.00684v2:p6:w210"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  320.2847595214844,
+                  443.1576232910156,
+                  329.21832275390625
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          },
+          {
+            "id": "measurement:2505.00684v2-table-1:b1:r9:c6",
+            "row": "UI-TARS-72B",
+            "group": "",
+            "value": "24.9",
+            "unit": "percent",
+            "source": {
+              "text": "24.9%\u00b11.6%",
+              "word_ids": [
+                "2505.00684v2:p6:w219"
+              ],
+              "boxes": [
+                [
+                  403.39202880859375,
+                  330.0963439941406,
+                  443.1576232910156,
+                  338.9566345214844
+                ]
+              ]
+            },
+            "region_id": "region:2505.00684v2-table-1",
+            "header": "Huggingface"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.00684v2:text:0",
+      "question": "According to the qualitative results caption for the image-as-map approach, how does action aggregation with the image-as-map help the agent, and what do the star-like landmarks represent in the RegionFocus process?",
+      "answer": "The caption states that action aggregation enhanced by the image-as-map \"helps distinguish subtle coordinate differences between target elements,\" addressing cases where the agent's initial predictions (indicated by the mouse pointer) were incorrect. It also explains that \"Each star-like landmark is generated during the RegionFocus process before action aggregation,\" so the landmarks are intermediate RegionFocus outputs that precede aggregation.",
+      "quote": "helps distinguish subtle coordinate differences between target elements",
+      "id": "2505.00684v2:text:0",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2505.00684v2:text:0",
+        "kind": "figure_context",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "short_name": "Visual Test-time Scaling for GUI Agent Grounding",
+        "section": [
+          "4. Experiments",
+          "4.1. ScreenSpot-Pro"
+        ],
+        "source_text": "Figure 6. Qualitative results - image-as-map. These examples demonstrate how action aggregation, enhanced by the proposed image-asmap, helps distinguish subtle coordinate differences between target elements. The mouse pointer indicates the agent's initial predictions, which were incorrect in both cases. Each star-like landmark is generated during the RegionFocus process before action aggregation. Left pair of images: The two landmarks at the top left correspond to the home and search buttons. Right pair of images: the landmarks correspond to different options in a dropdown menu.",
+        "source_ids": [
+          "passage:2505.00684v2:paragraph:#/texts/132:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.00684v2:texts/132:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2505.00684v2:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks about the qualitative results caption for the image-as-map approach, and the answer accurately paraphrases and quotes the caption: action aggregation enhanced by image-as-map helps distinguish subtle coordinate differences, and star-like landmarks are generated during RegionFocus before action aggregation. No unseen-image details are invented; the answer stays within the caption text. The question and answer are supported by the source."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "The caption states that action aggregation enhanced by the image-as-map \"helps distinguish subtle coordinate differences between target elements,\" addressing cases where the agent's initial predictions (indicated by the mouse pointer) were incorrect. It also explains that \"Each star-like landmark is generated during the RegionFocus process before action aggregation,\" so the landmarks are intermediate RegionFocus outputs that precede aggregation.",
+        "source_quote": "helps distinguish subtle coordinate differences between target elements"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2505.00684v2:text:1",
+      "question": "How does the proposed visual test-time scaling method differ from traditional GUI agent approaches in handling interface elements, and why does this reduce errors?",
+      "answer": "Unlike traditional methods that \"uniformly treat all interface elements,\" the proposed method \"dynamically adjusts the model's focus by selectively emphasizing visually salient regions whenever potential errors are detected.\" This selective emphasis on salient regions is what \"significantly reduces misclicks and navigation mistakes.\"",
+      "quote": "dynamically adjusts the model's focus by selectively emphasizing visually salient regions whenever potential errors are detected",
+      "id": "2505.00684v2:text:1",
+      "paper_ids": [
+        "2505.00684v2"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2505.00684v2:text:1",
+        "kind": "method",
+        "title": "Visual Test-time Scaling for GUI Agent Grounding",
+        "short_name": "Visual Test-time Scaling for GUI Agent Grounding",
+        "section": [
+          "3. Method"
+        ],
+        "source_text": "To address the limitations of current GUI agent frameworks, we propose a visual test-time scaling approach that enhances the robustness and accuracy of VLM agents interacting with complex graphical user interfaces. Unlike traditional methods, which uniformly treat all interface elements, our method dynamically adjusts the model's focus by selectively emphasizing visually salient regions whenever potential errors are detected. This approach significantly reduces misclicks and navigation mistakes.",
+        "source_ids": [
+          "passage:2505.00684v2:paragraph:#/texts/56:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2505.00684v2:texts/56:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2505.00684v2:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the proposed method differs from traditional approaches and why it reduces errors. The answer directly quotes the source: traditional methods uniformly treat all interface elements, while the proposed method dynamically adjusts focus by selectively emphasizing visually salient regions when potential errors are detected, which significantly reduces misclicks and navigation mistakes. The answer is complete and fully supported by the source text."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "Unlike traditional methods that \"uniformly treat all interface elements,\" the proposed method \"dynamically adjusts the model's focus by selectively emphasizing visually salient regions whenever potential errors are detected.\" This selective emphasis on salient regions is what \"significantly reduces misclicks and navigation mistakes.\"",
+        "source_quote": "dynamically adjusts the model's focus by selectively emphasizing visually salient regions whenever potential errors are detected"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7530.12162540108,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2915,
+        "completion_tokens": 404,
+        "total_tokens": 3319,
+        "cost": 0.000606669,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000606669,
+          "upstream_inference_prompt_cost": 0.000428505,
+          "upstream_inference_completions_cost": 0.000178164
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 4487.295540980995,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 3172,
+        "completion_tokens": 386,
+        "total_tokens": 3558,
+        "cost": 0.00063651,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.00063651,
+          "upstream_inference_prompt_cost": 0.000466284,
+          "upstream_inference_completions_cost": 0.000170226
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}

@@ -1,0 +1,445 @@
+{
+  "paper_id": "2609.05511v1",
+  "bindings": {
+    "tasks": "9b9a38b0f8c93e09bd98942ebbf1f9acd72c38eb46ac574bc0d966660abfe3f6",
+    "code": "a938490f7fc5c71ca865804456100f036d768ed76ccfffd4639b567db837e274"
+  },
+  "questions": [
+    {
+      "task_id": "2609.05511v1:numeric",
+      "question": "In SCAFFOLD's incremental build-up on WebArena, what is the maximum success rate (SR, in percent) reported across the five configurations, from SKILLWEAVER through the full SCAFFOLD with MDL compaction?",
+      "answer": "42.7 percent",
+      "quote": "42.7",
+      "id": "2609.05511v1:numeric",
+      "paper_ids": [
+        "2609.05511v1"
+      ],
+      "kind": "numerical",
+      "task": {
+        "task_id": "2609.05511v1:numeric",
+        "kind": "numerical",
+        "operation": "max",
+        "title": "SCAFFOLD: Self-Improving Web Agents via Recursive Parametric Skill Abstraction",
+        "short_name": "SCAFFOLD",
+        "caption": "Table 7: Incremental build-up on WebArena (SR %), starting from SKILLWEAVER and adding one component at a time. Every addition is bootstrap-significant (p < 0.05). The intermediate point 39.6 coincides with the \"- MDL compaction\" row of Table 2 by construction.",
+        "header": "WA",
+        "reference": {
+          "exact_fraction": "427/10",
+          "decimal_approximation": "42.7",
+          "operation": "max",
+          "unit": "percent",
+          "count": 5,
+          "selected_rows": [
+            "+ MDL compaction (= full SCAFFOLD)"
+          ],
+          "operands": [
+            {
+              "id": "measurement:2609.05511v1-table-6:b0:r0:c1",
+              "row": "SKILLWEAVER",
+              "group": "",
+              "value": "29.1",
+              "unit": "percent",
+              "source": {
+                "text": "29.1",
+                "word_ids": [
+                  "2609.05511v1:p15:w162"
+                ],
+                "boxes": [
+                  [
+                    268.8483581542969,
+                    350.93621826171875,
+                    284.7984619140625,
+                    360.0505676269531
+                  ]
+                ]
+              },
+              "region_id": "region:2609.05511v1-table-6",
+              "header": "WA"
+            },
+            {
+              "id": "measurement:2609.05511v1-table-6:b0:r1:c1",
+              "row": "+ multi-instance induction with holdout validation",
+              "group": "",
+              "value": "31.9",
+              "unit": "percent",
+              "source": {
+                "text": "31.9",
+                "word_ids": [
+                  "2609.05511v1:p15:w169"
+                ],
+                "boxes": [
+                  [
+                    268.852294921875,
+                    361.0625915527344,
+                    284.80242919921875,
+                    370.17694091796875
+                  ]
+                ]
+              },
+              "region_id": "region:2609.05511v1-table-6",
+              "header": "WA"
+            },
+            {
+              "id": "measurement:2609.05511v1-table-6:b0:r2:c1",
+              "row": "+ recursive composition",
+              "group": "",
+              "value": "34.0",
+              "unit": "percent",
+              "source": {
+                "text": "34.0",
+                "word_ids": [
+                  "2609.05511v1:p15:w173"
+                ],
+                "boxes": [
+                  [
+                    268.8522644042969,
+                    371.19000244140625,
+                    284.8023681640625,
+                    380.3043518066406
+                  ]
+                ]
+              },
+              "region_id": "region:2609.05511v1-table-6",
+              "header": "WA"
+            },
+            {
+              "id": "measurement:2609.05511v1-table-6:b0:r3:c1",
+              "row": "+ distillation",
+              "group": "",
+              "value": "39.6",
+              "unit": "percent",
+              "source": {
+                "text": "39.6",
+                "word_ids": [
+                  "2609.05511v1:p15:w176"
+                ],
+                "boxes": [
+                  [
+                    268.852294921875,
+                    381.3174133300781,
+                    284.80242919921875,
+                    390.4317626953125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.05511v1-table-6",
+              "header": "WA"
+            },
+            {
+              "id": "measurement:2609.05511v1-table-6:b0:r4:c1",
+              "row": "+ MDL compaction (= full SCAFFOLD)",
+              "group": "",
+              "value": "42.7",
+              "unit": "percent",
+              "source": {
+                "text": "42.7",
+                "word_ids": [
+                  "2609.05511v1:p15:w183"
+                ],
+                "boxes": [
+                  [
+                    268.85223388671875,
+                    391.360595703125,
+                    284.8023681640625,
+                    400.47491455078125
+                  ]
+                ]
+              },
+              "region_id": "region:2609.05511v1-table-6",
+              "header": "WA"
+            }
+          ]
+        },
+        "source_ids": [
+          "measurement:2609.05511v1-table-6:b0:r0:c1",
+          "measurement:2609.05511v1-table-6:b0:r1:c1",
+          "measurement:2609.05511v1-table-6:b0:r2:c1",
+          "measurement:2609.05511v1-table-6:b0:r3:c1",
+          "measurement:2609.05511v1-table-6:b0:r4:c1"
+        ],
+        "region_ids": [
+          "region:2609.05511v1-table-6"
+        ],
+        "source_text": "Table 7: Incremental build-up on WebArena (SR %), starting from SKILLWEAVER and adding one component at a time. Every addition is bootstrap-significant (p < 0.05). The intermediate point 39.6 coincides with the \"- MDL compaction\" row of Table 2 by construction."
+      },
+      "review": {
+        "task_id": "2609.05511v1:numeric",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question clearly identifies the paper (SCAFFOLD), the experiment (incremental build-up on WebArena), the metric (SR in percent), and the population (five configurations from SKILLWEAVER through full SCAFFOLD with MDL compaction). The max operation matches the requested operation, and the answer 42.7 percent is supported by the final row value. No hidden task IDs or invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "exact_fraction": "427/10",
+        "decimal_approximation": "42.7",
+        "operation": "max",
+        "unit": "percent",
+        "count": 5,
+        "selected_rows": [
+          "+ MDL compaction (= full SCAFFOLD)"
+        ],
+        "operands": [
+          {
+            "id": "measurement:2609.05511v1-table-6:b0:r0:c1",
+            "row": "SKILLWEAVER",
+            "group": "",
+            "value": "29.1",
+            "unit": "percent",
+            "source": {
+              "text": "29.1",
+              "word_ids": [
+                "2609.05511v1:p15:w162"
+              ],
+              "boxes": [
+                [
+                  268.8483581542969,
+                  350.93621826171875,
+                  284.7984619140625,
+                  360.0505676269531
+                ]
+              ]
+            },
+            "region_id": "region:2609.05511v1-table-6",
+            "header": "WA"
+          },
+          {
+            "id": "measurement:2609.05511v1-table-6:b0:r1:c1",
+            "row": "+ multi-instance induction with holdout validation",
+            "group": "",
+            "value": "31.9",
+            "unit": "percent",
+            "source": {
+              "text": "31.9",
+              "word_ids": [
+                "2609.05511v1:p15:w169"
+              ],
+              "boxes": [
+                [
+                  268.852294921875,
+                  361.0625915527344,
+                  284.80242919921875,
+                  370.17694091796875
+                ]
+              ]
+            },
+            "region_id": "region:2609.05511v1-table-6",
+            "header": "WA"
+          },
+          {
+            "id": "measurement:2609.05511v1-table-6:b0:r2:c1",
+            "row": "+ recursive composition",
+            "group": "",
+            "value": "34.0",
+            "unit": "percent",
+            "source": {
+              "text": "34.0",
+              "word_ids": [
+                "2609.05511v1:p15:w173"
+              ],
+              "boxes": [
+                [
+                  268.8522644042969,
+                  371.19000244140625,
+                  284.8023681640625,
+                  380.3043518066406
+                ]
+              ]
+            },
+            "region_id": "region:2609.05511v1-table-6",
+            "header": "WA"
+          },
+          {
+            "id": "measurement:2609.05511v1-table-6:b0:r3:c1",
+            "row": "+ distillation",
+            "group": "",
+            "value": "39.6",
+            "unit": "percent",
+            "source": {
+              "text": "39.6",
+              "word_ids": [
+                "2609.05511v1:p15:w176"
+              ],
+              "boxes": [
+                [
+                  268.852294921875,
+                  381.3174133300781,
+                  284.80242919921875,
+                  390.4317626953125
+                ]
+              ]
+            },
+            "region_id": "region:2609.05511v1-table-6",
+            "header": "WA"
+          },
+          {
+            "id": "measurement:2609.05511v1-table-6:b0:r4:c1",
+            "row": "+ MDL compaction (= full SCAFFOLD)",
+            "group": "",
+            "value": "42.7",
+            "unit": "percent",
+            "source": {
+              "text": "42.7",
+              "word_ids": [
+                "2609.05511v1:p15:w183"
+              ],
+              "boxes": [
+                [
+                  268.85223388671875,
+                  391.360595703125,
+                  284.8023681640625,
+                  400.47491455078125
+                ]
+              ]
+            },
+            "region_id": "region:2609.05511v1-table-6",
+            "header": "WA"
+          }
+        ]
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.05511v1:text:0",
+      "question": "Why does SCAFFOLD transfer better than SKILLWEAVER across sites in the cross-site transfer analysis, and what does the GitHub case reveal about the limits of this advantage?",
+      "answer": "SCAFFOLD transfers better because its skills are generic procedures whose parameters can be re-bound to new sites, whereas SKILLWEAVER's skills hard-code selectors. The passage states that \"generic procedural skills such as filter _ results(query, sort _ by, max _price), login(site, credentials), and paginate _ until(condition) carry over via parameter re-binding, while SKILLWEAVER's opaque APIs encode selectors directly and must be rediscovered per site.\" The GitHub case shows the limit: because \"GitHub's issue/PR navigation is structurally unlike e-commerce flows,\" SCAFFOLD's general skills transfer only modestly (27-31%) and SKILLWEAVER's effectively do not.",
+      "quote": "generic procedural skills such as filter _ results(query, sort _ by, max _price), login(site, credentials), and paginate _ until(condition) carry over via parameter re-binding, while SKILLWEAVER's opaque APIs encode selectors directly and must be rediscovered per site.",
+      "id": "2609.05511v1:text:0",
+      "paper_ids": [
+        "2609.05511v1"
+      ],
+      "kind": "figure_context",
+      "task": {
+        "task_id": "2609.05511v1:text:0",
+        "kind": "figure_context",
+        "title": "SCAFFOLD: Self-Improving Web Agents via Recursive Parametric Skill Abstraction",
+        "short_name": "SCAFFOLD",
+        "section": [
+          "4 Experiments",
+          "4.7 Cross-Site Transfer"
+        ],
+        "source_text": "Figure 4 compares site-to-site transfer for the two methods, beyond the granularity of domain split. Averaging over the 30 off-diagonal cells, SKILLWEAVER reaches 16.6% mean transfer SR versus SCAFFOLD's 35.9%, a 19.3-point gap; on the 15 cells under the three held-out sites in main experiments, SCAFFOLD stays in 27-47% while SKILLWEAVER falls to 11-28%, with representative pairs amazon\u2192ziprecruiter (38% vs. 19%) and landwatch\u2192ticketmaster (47% vs. 28%) sharing the search\u2192filter\u2192select\u2192confirm structure but differing in DOM and layout. Inspecting the library shows the mechanism: generic procedural skills such as filter _ results(query, sort _ by, max _price), login(site, credentials), and paginate _ until(condition) carry over via parameter re-binding, while SKILLWEAVER's opaque APIs encode selectors directly and must be rediscovered per site. The github row shows where this still leaves a gap. GitHub's issue/PR navigation is structurally unlike e-commerce flows, so SCAFFOLD's general skills transfer only modestly (2731%) and SKILLWEAVER's effectively do not (11-",
+        "source_ids": [
+          "passage:2609.05511v1:paragraph:#/texts/117:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.05511v1:texts/117:text-0"
+        ],
+        "region_ids": [
+          "2609.05511v1-picture-4"
+        ]
+      },
+      "review": {
+        "task_id": "2609.05511v1:text:0",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks for the mechanism of SCAFFOLD's better cross-site transfer and the GitHub limit, both explicitly stated in the source text. The answer quotes the relevant mechanism and correctly reports the GitHub range as 27-31% (the source text has a formatting artifact '2731%' but the intended range is clear from context). No invented conditions."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "SCAFFOLD transfers better because its skills are generic procedures whose parameters can be re-bound to new sites, whereas SKILLWEAVER's skills hard-code selectors. The passage states that \"generic procedural skills such as filter _ results(query, sort _ by, max _price), login(site, credentials), and paginate _ until(condition) carry over via parameter re-binding, while SKILLWEAVER's opaque APIs encode selectors directly and must be rediscovered per site.\" The GitHub case shows the limit: because \"GitHub's issue/PR navigation is structurally unlike e-commerce flows,\" SCAFFOLD's general skills transfer only modestly (27-31%) and SKILLWEAVER's effectively do not.",
+        "source_quote": "generic procedural skills such as filter _ results(query, sort _ by, max _price), login(site, credentials), and paginate _ until(condition) carry over via parameter re-binding, while SKILLWEAVER's opaque APIs encode selectors directly and must be rediscovered per site."
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    },
+    {
+      "task_id": "2609.05511v1:text:1",
+      "question": "How does SCAFFOLD's formal definition of a skill support composition of skills, and what role do preconditions and postconditions play in that definition?",
+      "answer": "A skill is defined as a tuple \u03c3 = (name, description, \u03b8, pre, body, post, d\u03c3), where \u03b8 is a typed parameter list that admits \"pointers to other skills,\" and body is \"an executable program over Aprim \u222aAskill,\" so a skill can invoke other skills and thereby compose them. The pre and post fields are \"LLM-checkable preconditions and postconditions phrased as predicates over ot,\" which let the agent verify when a skill is applicable and whether it succeeded, supporting reliable composition.",
+      "quote": "pointers to other skills",
+      "id": "2609.05511v1:text:1",
+      "paper_ids": [
+        "2609.05511v1"
+      ],
+      "kind": "method",
+      "task": {
+        "task_id": "2609.05511v1:text:1",
+        "kind": "method",
+        "title": "SCAFFOLD: Self-Improving Web Agents via Recursive Parametric Skill Abstraction",
+        "short_name": "SCAFFOLD",
+        "section": [
+          "3 Methodology",
+          "3.1 Problem Setup and Notation"
+        ],
+        "source_text": "We consider an agent operating in a partially observable web environment E. At step t, the agent receives observation ot = (st, dt, ut) consisting of a screenshot st, accessibility-tree / document object model (DOM) snippet dt, and current URL ut. The agent emits an action at \u2208 Aprim \u222a Askill, where Aprim are primitive actions (click, type, scroll, wait) and Askill is the set of currently available skill invocations. A task \u03c4 = (I, init, V ) specifies a natural-language instruction I, an initial environment state, and a verifier V that returns binary success on the final state. We denote a trajectory by \u03b6 = (o0, a0, o1, . . . , oT ). A skill is a tuple \u03c3 = (name, description, \u03b8, pre, body, post, d\u03c3). \u03b8 is a typed parameter list admitting primitive values (strings, numbers), semantic element references (natural-language descriptors grounded to DOM elements at run time by a VLM grounder), and pointers to other skills. pre and post are LLM-checkable preconditions and postconditions phrased as predicates over ot, body is an executable program over Aprim \u222aAskill, and d\u03c3 \u2208 N is the abstraction depth. The library Lk at iteration k is a set of such skills together with an embedding-",
+        "source_ids": [
+          "passage:2609.05511v1:paragraph:#/texts/25:chunk-0"
+        ],
+        "anchor_ids": [
+          "anchor:2609.05511v1:texts/25:text-0"
+        ],
+        "region_ids": []
+      },
+      "review": {
+        "task_id": "2609.05511v1:text:1",
+        "unambiguous": true,
+        "source_supported": true,
+        "explanation": "The question asks how the formal skill definition supports composition and the role of pre/postconditions. The answer accurately reflects the source: typed parameters admit pointers to other skills, body is executable over primitive and skill actions, and pre/post are LLM-checkable predicates over observations. Supported and complete."
+      },
+      "reference_valid": true,
+      "reference": {
+        "answer": "A skill is defined as a tuple \u03c3 = (name, description, \u03b8, pre, body, post, d\u03c3), where \u03b8 is a typed parameter list that admits \"pointers to other skills,\" and body is \"an executable program over Aprim \u222aAskill,\" so a skill can invoke other skills and thereby compose them. The pre and post fields are \"LLM-checkable preconditions and postconditions phrased as predicates over ot,\" which let the agent verify when a skill is applicable and whether it succeeded, supporting reliable composition.",
+        "source_quote": "pointers to other skills"
+      },
+      "qualification": "Automatic source-grounded development annotation; not independently human-verified gold."
+    }
+  ],
+  "calls": [
+    {
+      "elapsed_ms": 7194.893500301987,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2264,
+        "completion_tokens": 595,
+        "total_tokens": 2859,
+        "cost": 0.000595203,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000595203,
+          "upstream_inference_prompt_cost": 0.000332808,
+          "upstream_inference_completions_cost": 0.000262395
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    },
+    {
+      "elapsed_ms": 3108.1039155833423,
+      "replayed": false,
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "usage": {
+        "prompt_tokens": 2711,
+        "completion_tokens": 338,
+        "total_tokens": 3049,
+        "cost": 0.000547575,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.000547575,
+          "upstream_inference_prompt_cost": 0.000398517,
+          "upstream_inference_completions_cost": 0.000149058
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 0,
+          "audio_tokens": 0
+        }
+      }
+    }
+  ],
+  "status": "annotated"
+}
