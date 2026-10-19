@@ -1,0 +1,325 @@
+{
+  "protocol": "corpus-reference-audit-v1",
+  "bindings": {
+    "data/revamp/corpus-v1/qa/references-final.json": "eca6c9bb1777a3cf2494bc634645b93302cb6cad0dacbb24eab1f96e7da34715",
+    "artifacts/revamp/corpus-v1/evaluation/responses/2406.14596v6_numeric.json": "7db6ca2b1309261b8e8fe5be780a5140c3e5274b767d3675625715c21171ad1d",
+    "artifacts/revamp/corpus-v1/evaluation/judgments/2406.14596v6_numeric.json": "3233a2480f44d38b4515ca2d4caf7d39dd9cf192d0737f1480b09c9c35cc70fe"
+  },
+  "errata": [
+    {
+      "id": "2406.14596v6:numeric",
+      "question": "In the TEACh validation results for ICAL after examples have been learned for each task type, evaluated with GPT3.5 or GPT4, what is the unweighted mean GC (%) across the reported task-type rows (Breakfast, Boil_X, Water_Plant, Salad, Sandwich, Put_All_X_On_Y, Plate_Of_Toast, N_Slices_Of_X_In_Y, Clean_All_X, Put_All_X_In_One_Y, Coffee, and N_Cooked_Slices_Of_X_In_Y), excluding the Average row?",
+      "reason": "Question explicitly excludes Average; frozen reference included it.",
+      "original_reference_fraction": "3392/65",
+      "corrected_fraction": "2097/40",
+      "corrected_decimal": "52.425",
+      "unit": "percent",
+      "contributing_count": 12,
+      "member_ids": [
+        "measurement:2406.14596v6-table-5:b0:r0:c2",
+        "measurement:2406.14596v6-table-5:b0:r10:c2",
+        "measurement:2406.14596v6-table-5:b0:r11:c2",
+        "measurement:2406.14596v6-table-5:b0:r1:c2",
+        "measurement:2406.14596v6-table-5:b0:r2:c2",
+        "measurement:2406.14596v6-table-5:b0:r3:c2",
+        "measurement:2406.14596v6-table-5:b0:r4:c2",
+        "measurement:2406.14596v6-table-5:b0:r5:c2",
+        "measurement:2406.14596v6-table-5:b0:r6:c2",
+        "measurement:2406.14596v6-table-5:b0:r7:c2",
+        "measurement:2406.14596v6-table-5:b0:r8:c2",
+        "measurement:2406.14596v6-table-5:b0:r9:c2"
+      ],
+      "source_operands": [
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r0:c2",
+          "row": "Breakfast",
+          "group": "GPT3.5 GPT4",
+          "value": "37.5",
+          "unit": "percent",
+          "source": {
+            "text": "37.5",
+            "word_ids": [
+              "2406.14596v6:p22:w34"
+            ],
+            "boxes": [
+              [
+                331.70050048828125,
+                137.89913940429688,
+                343.9046630859375,
+                144.87294006347656
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r10:c2",
+          "row": "Coffee",
+          "group": "GPT3.5 GPT4",
+          "value": "44.6",
+          "unit": "percent",
+          "source": {
+            "text": "44.6",
+            "word_ids": [
+              "2406.14596v6:p22:w84"
+            ],
+            "boxes": [
+              [
+                331.70050048828125,
+                217.59988403320312,
+                343.9046630859375,
+                224.5736846923828
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r11:c2",
+          "row": "N_Cooked_Slices_Of_X_In_Y",
+          "group": "GPT3.5 GPT4",
+          "value": "44.7",
+          "unit": "percent",
+          "source": {
+            "text": "44.7",
+            "word_ids": [
+              "2406.14596v6:p22:w89"
+            ],
+            "boxes": [
+              [
+                331.70050048828125,
+                225.56985473632812,
+                343.9046630859375,
+                232.5436553955078
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r1:c2",
+          "row": "Boil_X",
+          "group": "GPT3.5 GPT4",
+          "value": "18.2",
+          "unit": "percent",
+          "source": {
+            "text": "18.2",
+            "word_ids": [
+              "2406.14596v6:p22:w39"
+            ],
+            "boxes": [
+              [
+                331.700439453125,
+                145.80543518066406,
+                343.90460205078125,
+                152.77923583984375
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r2:c2",
+          "row": "Water_Plant",
+          "group": "GPT3.5 GPT4",
+          "value": "73.0",
+          "unit": "percent",
+          "source": {
+            "text": "73.0",
+            "word_ids": [
+              "2406.14596v6:p22:w44"
+            ],
+            "boxes": [
+              [
+                331.70050048828125,
+                153.77540588378906,
+                343.9046630859375,
+                160.74920654296875
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r3:c2",
+          "row": "Salad",
+          "group": "GPT3.5 GPT4",
+          "value": "61.7",
+          "unit": "percent",
+          "source": {
+            "text": "61.7",
+            "word_ids": [
+              "2406.14596v6:p22:w49"
+            ],
+            "boxes": [
+              [
+                331.7004699707031,
+                161.81008911132812,
+                343.9046325683594,
+                168.7838897705078
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r4:c2",
+          "row": "Sandwich",
+          "group": "GPT3.5 GPT4",
+          "value": "45.4",
+          "unit": "percent",
+          "source": {
+            "text": "45.4",
+            "word_ids": [
+              "2406.14596v6:p22:w54"
+            ],
+            "boxes": [
+              [
+                331.700439453125,
+                169.78005981445312,
+                343.90460205078125,
+                176.7538604736328
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r5:c2",
+          "row": "Put_All_X_On_Y",
+          "group": "GPT3.5 GPT4",
+          "value": "65.6",
+          "unit": "percent",
+          "source": {
+            "text": "65.6",
+            "word_ids": [
+              "2406.14596v6:p22:w59"
+            ],
+            "boxes": [
+              [
+                331.7004089355469,
+                177.75003051757812,
+                343.9045715332031,
+                184.7238311767578
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r6:c2",
+          "row": "Plate_Of_Toast",
+          "group": "GPT3.5 GPT4",
+          "value": "50.0",
+          "unit": "percent",
+          "source": {
+            "text": "50.0",
+            "word_ids": [
+              "2406.14596v6:p22:w64"
+            ],
+            "boxes": [
+              [
+                331.7004699707031,
+                185.72000122070312,
+                343.9046325683594,
+                192.6938018798828
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r7:c2",
+          "row": "N_Slices_Of_X_In_Y",
+          "group": "GPT3.5 GPT4",
+          "value": "57.6",
+          "unit": "percent",
+          "source": {
+            "text": "57.6",
+            "word_ids": [
+              "2406.14596v6:p22:w69"
+            ],
+            "boxes": [
+              [
+                331.700439453125,
+                193.68997192382812,
+                343.90460205078125,
+                200.6637725830078
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r8:c2",
+          "row": "Clean_All_X",
+          "group": "GPT3.5 GPT4",
+          "value": "58.8",
+          "unit": "percent",
+          "source": {
+            "text": "58.8",
+            "word_ids": [
+              "2406.14596v6:p22:w74"
+            ],
+            "boxes": [
+              [
+                331.7004699707031,
+                201.65994262695312,
+                343.9046325683594,
+                208.6337432861328
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        },
+        {
+          "id": "measurement:2406.14596v6-table-5:b0:r9:c2",
+          "row": "Put_All_X_In_One_Y",
+          "group": "GPT3.5 GPT4",
+          "value": "72.0",
+          "unit": "percent",
+          "source": {
+            "text": "72.0",
+            "word_ids": [
+              "2406.14596v6:p22:w79"
+            ],
+            "boxes": [
+              [
+                331.7004089355469,
+                209.5662384033203,
+                343.9045715332031,
+                216.5400390625
+              ]
+            ]
+          },
+          "region_id": "region:2406.14596v6-table-5",
+          "header": "GC (%)"
+        }
+      ],
+      "engine_answer_verified_correct": true,
+      "frozen_judgment": "wrong"
+    }
+  ],
+  "raw_scores_preserved": true,
+  "queries_rerun": 0,
+  "minimal_verified_adjustment": {
+    "new_papers_complete": 198,
+    "new_papers_questions": 231,
+    "new_papers_percent": 85.71428571428571,
+    "all_strict_successes": 218,
+    "all_questions": 257,
+    "all_percent": 84.8249027237354
+  },
+  "qualification": "One independently verified arithmetic/population correction discovered in the reference-stage warnings. All other raw automatic labels remain unchanged. This is not an exhaustive human regrading or an independently established accuracy score. The frozen benchmark inputs and predictions are unchanged."
+}

@@ -1,0 +1,125 @@
+{
+  "protocol": "corpus-evaluation-v1",
+  "question_coverage": {
+    "new_papers": 85,
+    "draft_questions": 273,
+    "invalid_references_retained": 42,
+    "annotation_statuses": {
+      "annotated": 84,
+      "annotation_error": 1
+    }
+  },
+  "results": {
+    "new_papers": {
+      "questions": 231,
+      "grades": {
+        "complete": 197,
+        "unanswered": 13,
+        "wrong": 10,
+        "partial": 11
+      },
+      "strict_successes": 197,
+      "median_seconds": 7.272453458048403,
+      "p95_seconds": 17.289105020929128,
+      "reported_inference_cost_usd": 0.70599451272,
+      "calls_without_reported_cost": 0,
+      "model_calls": 813,
+      "failure_stages": {
+        "none": 197,
+        "synthesis": 16,
+        "retrieval": 7,
+        "reference": 3,
+        "execution": 3,
+        "unclear": 5
+      },
+      "route_distribution": {
+        "P05": 301,
+        "N_ORDER": 53,
+        "N_POST": 9,
+        "P06": 4,
+        "P06_POST": 2
+      }
+    },
+    "pilot_controls": {
+      "questions": 26,
+      "grades": {
+        "complete": 19,
+        "wrong": 2,
+        "partial": 2,
+        "unanswered": 2,
+        "correct_refusal": 1
+      },
+      "strict_successes": 20,
+      "median_seconds": 9.347660208353773,
+      "p95_seconds": 19.001614625332877,
+      "reported_inference_cost_usd": 0.11563089972,
+      "calls_without_reported_cost": 0,
+      "model_calls": 95,
+      "failure_stages": {
+        "none": 20,
+        "synthesis": 4,
+        "compilation": 1,
+        "retrieval": 1
+      },
+      "route_distribution": {
+        "N_ORDER": 13,
+        "N_POST": 3,
+        "P05": 12
+      }
+    }
+  },
+  "reference_revision": {
+    "source_path": "data/revamp/corpus-v1/qa/references.json",
+    "source_sha256": "c3db218cd22434eedc60a59d8fce1c3bfcbab6ed0e1073f9c32f94092741136c",
+    "implementation": "222f503b65201b2e7ff3ff06de6087d6d6867ed9f8c50dc58447d09d949ae75e",
+    "policy": "One wording-only repair for drafts already approved for source support and scope; no engine answers or QA scores.",
+    "status_counts": {
+      "revised_once": 25
+    },
+    "papers_without_valid_references": [
+      "2608.14641v1"
+    ],
+    "original_invalid_questions_retained": 41,
+    "valid_rephrased_questions": 33
+  },
+  "annotation_recovery": {
+    "source_path": "data/revamp/corpus-v1/qa/references-revised.json",
+    "source_sha256": "e47aca186b226cd5d02dd5f4b0eae92f4d016c4559c0d232248b983f82fdb5bd",
+    "implementation": "8f79869ec7be444eb8019dc81d18d0d31f6401b2e47d833417aefd1e3c558526",
+    "statuses": {
+      "recovered_once": 1
+    },
+    "papers_without_valid_references": [],
+    "policy": "One source-only individual recovery for each task in a failed batch; original failures retained, no prediction/score-based retries.",
+    "inputs_digest": "772c39f43ab82f7fd1e0735780aabd5af2aef37ccf4a880c83538cc563f162a3"
+  },
+  "estimator": [
+    {
+      "queries": 7,
+      "within_20_percent": 6,
+      "route_counts": {
+        "N_ORDER": 2,
+        "N_POST": 2,
+        "P05": 1,
+        "P06": 1,
+        "P06_POST": 1
+      },
+      "fastest_route_counts": {
+        "N_ORDER": 2,
+        "N_POST": 2,
+        "P05": 1,
+        "P06": 1,
+        "P05_POST": 1
+      },
+      "median_regret_ratio": 1.0,
+      "p95_regret_ratio": 2.016706447165502,
+      "median_q_error": 1.4709297984287186,
+      "p95_q_error": 11.943321791762333,
+      "median_absolute_error_ms": 0.7061648576827062,
+      "median_all_routes_q_error": 1.5091709834560816,
+      "selected_execution_ms": 18.849729327484965,
+      "fastest_execution_ms": 15.126313315704465
+    }
+  ],
+  "qualification": "One expanded-corpus development assessment with fallible automatic judging; invalid references and unassessed predictions are explicit. No independent-human accuracy or new paired-RAG comparison is claimed. Inference costs exclude ingestion, embeddings, QA annotation and judging; missing usage cost is unavailable, not proven free."
+}
