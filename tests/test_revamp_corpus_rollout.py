@@ -61,3 +61,22 @@ def test_unsupported_prose_quote_is_retained_but_not_approved(tmp_path, monkeypa
     assert saved['questions'][0]['reference_valid'] is False
     monkeypatch.setattr(qa, 'model', lambda *args: pytest.fail('Resume must not re-annotate'))
     assert qa.annotate('p', []) == saved
+
+
+def test_publication_checks_actual_pdf_not_only_a_pack_hash(tmp_path):
+    path = tmp_path / 'paper.pdf'
+    path.write_bytes(b'original source')
+    row = {'kind': 'paper', 'data': {'pdf_path': str(path), 'pdf_sha256': publication.sha(path)}}
+    assert publication.source_bindings([row]) == {str(path): row['data']['pdf_sha256']}
+    path.write_bytes(b'replaced source')
+    with pytest.raises(ValueError, match='Pinned source file changed'):
+        publication.source_bindings([row])
+
+
+def test_region_count_cannot_be_satisfied_by_a_different_source(tmp_path):
+    pack = tmp_path / 'pack.json'
+    pack.write_text('{"paper":{"paper_id":"p"},"regions":[{"id":"p-table-0"}]}')
+    with pytest.raises(ValueError, match='exactly the pinned'):
+        publication.assemble({'status': 'staged', 'new_regions': 1,
+            'outputs': [{'region_id': 'wrong-region'}],
+            'packs': [{'path': str(pack), 'sha256': publication.sha(pack)}]})

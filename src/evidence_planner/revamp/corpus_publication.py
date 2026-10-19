@@ -33,12 +33,17 @@ def assemble(manifest):
             raise ValueError("Source pack changed")
         packs.append(read(entry["path"]))
     by_pid = {p["paper"]["paper_id"]: p for p in packs}
+    expected_regions = {r["id"]: p["paper"]["paper_id"] for p in packs for r in p["regions"]}
+    if set(expected_regions) != {e["region_id"] for e in manifest["outputs"]}:
+        raise ValueError("Outputs do not cover exactly the pinned source regions")
     tables, figures, rejected = [], [], []
     candidates = defaultdict(list)
     for entry in manifest["outputs"]:
         if sha(entry["path"]) != entry["sha256"]:
             raise ValueError("Extraction output changed")
         result = read(entry["path"])["result"]
+        if result.get("region_id") != entry["region_id"] or result.get("paper_id") != expected_regions[entry["region_id"]]:
+            raise ValueError("Extraction result belongs to another source region/paper")
         table = "-table-" in entry["region_id"]
         if "context_bundle" not in result:
             rejected.append({"region_id": entry["region_id"], "reason": "no_grounded_context"})
@@ -68,6 +73,33 @@ def assemble(manifest):
     if {r["paper_id"] for r in records if r["kind"] == "paper"} != set(by_pid):
         raise ValueError("A source paper disappeared during graph assembly")
     return records, reps, rejected
+
+
+def source_bindings(records):
+    """Bind actual source files, not only JSON containing their expected hashes."""
+    paths = {}
+
+    def bind(path, expected):
+        if path in paths and paths[path] != expected:
+            raise ValueError("Conflicting source-file identities")
+        paths[path] = expected
+
+    for row in records:
+        data = row["data"]
+        if row["kind"] == "paper":
+            for name in ("pdf", "document", "crop_manifest", "original_document"):
+                if data.get(name + "_path"):
+                    bind(data[name + "_path"], data[name + "_sha256"])
+        if row["kind"] == "anchor":
+            if data.get("crop_path"):
+                bind(data["crop_path"], data["crop_sha256"])
+            if data.get("original_crop"):
+                original = data["original_crop"]
+                bind(original["crop_path"], original["crop_sha256"])
+    for path, expected in paths.items():
+        if sha(path) != expected:
+            raise ValueError("Pinned source file changed: " + path)
+    return paths
 
 
 def source_attributes(records):
@@ -129,6 +161,7 @@ def publish(activate=False):
     records = sorted([*old_records, *records], key=lambda r: r["id"])
     reps = sorted([*old_reps, *reps], key=lambda r: r["id"])
     validate_records(records, reps)
+    source_files = source_bindings(records)
     if sum(r["kind"] == "paper" for r in records) != source["target_papers"]:
         raise ValueError("Published paper count differs from the pinned corpus target")
     vectors = VectorStore(old_path / "faiss")
@@ -152,6 +185,7 @@ def publish(activate=False):
                    *[Path(e["path"]) for e in source["outputs"]], *[Path(e["path"]) for e in attribute_ledger]]
     code = ["corpus_publication", "representations", "embeddings", "attributes", "attribute_graph", "store", "ordered_store"]
     bindings = dict(source["bindings"])
+    bindings.update(source_files)
     bindings.update({str(p): sha(p) for p in bound_paths})
     bindings.update({"src/evidence_planner/revamp/"+name+".py": sha("src/evidence_planner/revamp/"+name+".py") for name in code})
     bindings[source["base"]["descriptor_path"]] = sha(source["base"]["descriptor_path"])
