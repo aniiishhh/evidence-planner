@@ -116,6 +116,31 @@ def test_support_span_cannot_be_attached_to_another_source():
         resolve_supports(draft, {"S1": {"S1q0": "First fact."}, "S2": {"S2q0": "Second fact."}})
 
 
+def test_hybrid_writer_packet_keeps_measurements_linked_to_retrieved_rows_and_reports_omissions():
+    from evidence_planner.revamp.synthesis import bounded_synthesis_sources, packet
+
+    source = {"paper_id": "paper-a", "region_id": "region:table", "caption": "Construction costs."}
+    evidence = [{"id": f"row-{i}", "kind": "table_row", "score": 1 - i / 100,
+                 "text": f"Paper A\nTable row: Domain {i}\nCost Web: $1.00\nTotal Cost: $3.00",
+                 "source": source} for i in range(3)]
+    measurements = []
+    for row in range(10):
+        for column in ["# Trajectories", "Cost Web", "Cost FSM", "Cost Queries", "Cost Thinking", "Total Cost"]:
+            measurements.append({"id": f"measurement:row-{row}:{column}", "row": f"Domain {row}",
+                "column": column, "value": "1.00", "unit": "USD", "source": source})
+
+    selected, coverage = bounded_synthesis_sources(packet({"evidence": evidence, "measurements": measurements}),
+        "Find passages about construction costs and show linked measurements.")
+
+    included = [value for key, value in selected.items() if key.startswith("M")]
+    assert coverage["retrieved_measurements"] == 60
+    assert coverage["included_measurements"] == 15
+    assert coverage["omitted_measurements"] == 45
+    assert coverage["by_paper"]["paper-a"] == {"retrieved": 60, "included": 15}
+    assert len({value["row"] for value in included}) == 3
+    assert all(value["record_ids"][0].startswith("measurement:row-") for value in included)
+
+
 def test_condition_context_stays_in_citations_without_flooding_numeric_answer():
     from evidence_planner.revamp.synthesis import render_numerical
 

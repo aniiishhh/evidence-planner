@@ -31,6 +31,20 @@ from evidence_planner.revamp.source_adapter import digest, read, sha
 WORKLOAD=Path('data/revamp/corpus-v1/qa/final-demo-v1.json')
 ROOT=Path('artifacts/revamp/final-demo-v1/evaluation-v1')
 DESCRIPTOR=Path('data/revamp/corpus-v1/searchable.json')
+V1_EVALUATOR_SHA256='6deb945020ff21986b790ff0863ab7e6de607e90362d7f80f9173b29e8ba1d20'
+V1_POLICY_SOURCE_SHA256='2062fdc39bbc257ff620c63831989fe80d9f6efe32bce3930f6610b957faebd1'
+
+
+def evaluation_root(version='v1', output_dir=None):
+    if output_dir is not None:
+        return Path(output_dir)
+    return ROOT if version == 'v1' else ROOT.parent / f'evaluation-{version}'
+
+
+def rubric_binding():
+    return digest({'judge':JUDGE,'policy':POLICY,
+                   'judge_source_sha256':sha('src/evidence_planner/revamp/corpus_evaluation.py'),
+                   'policy_source_sha256':sha('scripts/assess_natural_visual.py')})
 
 
 def validate_workload(payload):
@@ -47,21 +61,34 @@ def validate_workload(payload):
     return questions
 
 
-def freeze(workers):
+def freeze(workers, root=ROOT, version='v1', reuse_text_manifest_sha256=None):
     payload=read(WORKLOAD)
     qs=validate_workload(payload)
+    policy=('Curated source-supported demonstration, frozen before this run. One fresh answer per variant/question '
+           'and one source-grounded automatic judgment. No cross-paper numerical comparisons; broad discovery '
+           'may cite separate papers. Only NL question text enters the engine; reference/mode/route intent never '
+           'enters compilation. Text RAG sees literal passages only and constrained citation IDs. '
+           'Engine actual chart evidence mode is observed, not supplied. All failures retained. '
+           'No score-driven retries. Inference latency under concurrent workers is descriptive. '
+           'Physical alternative timing is a separate replay, not extra hidden answer work.')
     manifest={'questions':qs,'workload_sha256':sha(WORKLOAD),'descriptor_sha256':sha(DESCRIPTOR),
         'model':MODEL,'provider':PROVIDER,'workers':workers,'script_sha256':sha(__file__),
         'code':{str(p):sha(p) for p in sorted(Path('src/evidence_planner/revamp').glob('*.py'))},
         'faiss_threads':faiss.omp_get_max_threads(),
-        'policy':'Curated source-supported demonstration, frozen before this run. One fresh answer per variant/question '
-                 'and one source-grounded automatic judgment. No cross-paper numerical comparisons; broad discovery '
-                 'may cite separate papers. Only NL question text enters the engine; reference/mode/route intent never '
-                 'enters compilation. Text RAG sees literal passages only and constrained citation IDs. '
-                 'Engine actual chart evidence mode is observed, not supplied. All failures retained. '
-                 'No score-driven retries. Inference latency under concurrent workers is descriptive. '
-                 'Physical alternative timing is a separate replay, not extra hidden answer work.'}
-    path=ROOT/'manifest.json'
+        'policy':policy}
+    if version != 'v1' or reuse_text_manifest_sha256:
+        if reuse_text_manifest_sha256:
+            manifest['source_comparison_policy']=policy
+            manifest['policy']=policy.replace(
+                'One fresh answer per variant/question and one source-grounded automatic judgment.',
+                'One fresh engine answer and judgment per question; validated text answers and judgments are reused.')
+        manifest.update({'version':version,'rubric_sha256':rubric_binding(),
+                         'evaluation_mode':'fresh_engine_reused_text' if reuse_text_manifest_sha256 else 'paired_fresh',
+                         'reused_text_manifest_sha256':reuse_text_manifest_sha256,
+                         'timing_provenance':{
+                             'engine':'fresh for this evaluation',
+                             'text':f'reused from manifest {reuse_text_manifest_sha256}' if reuse_text_manifest_sha256 else 'fresh for this evaluation'}})
+    path=root/'manifest.json'
     if path.exists() and read(path)!=manifest:
         raise ValueError('Frozen evaluation bindings changed; use a new versioned output directory')
     save(path,manifest)
@@ -114,12 +141,71 @@ def grade(api_response,q,variant):
         provider.close()
 
 
-def run(workers):
-    manifest=freeze(workers)
-    manifest_sha256=sha(ROOT/'manifest.json')
+def reuse_text_baseline(source_root, target_root, manifest, target_manifest_sha256):
+    source_root=Path(source_root)
+    baseline_path=source_root/'manifest.json'
+    complete_path=source_root/'complete.json'
+    if not baseline_path.is_file() or not complete_path.is_file():
+        raise ValueError('Text baseline needs a completed source manifest and completion marker')
+    baseline=read(baseline_path)
+    baseline_sha256=sha(baseline_path)
+    complete=read(complete_path)
+    if complete.get('manifest_sha256')!=baseline_sha256 or complete.get('questions')!=80:
+        raise ValueError('Text baseline completion marker is not bound to its 80-question manifest')
+    if (baseline.get('script_sha256')!=V1_EVALUATOR_SHA256
+            or sha('scripts/assess_natural_visual.py')!=V1_POLICY_SOURCE_SHA256
+            or baseline.get('code',{}).get('src/evidence_planner/revamp/corpus_evaluation.py')
+               !=sha('src/evidence_planner/revamp/corpus_evaluation.py')):
+        raise ValueError('Text baseline evaluator or grader rubric does not match the validated v1 source')
+    for key in ('workload_sha256','descriptor_sha256','model','provider','faiss_threads'):
+        if baseline.get(key)!=manifest.get(key):
+            raise ValueError(f'Text baseline {key} differs from the fresh evaluation')
+    if baseline.get('policy')!=manifest.get('source_comparison_policy',manifest.get('policy')):
+        raise ValueError('Text baseline evaluation policy differs from the fresh comparison')
+    if baseline.get('questions')!=manifest.get('questions'):
+        raise ValueError('Text baseline questions or source references differ from the frozen workload')
+
+    for q in manifest['questions']:
+        name=digest(q['id'])[:20]+'.json'
+        saved_path=source_root/'text'/name
+        judgment_path=source_root/'judgments'/'text'/name
+        saved=read(saved_path)
+        validate_prediction_binding(saved,q,'text',baseline_sha256)
+        prediction_sha256=sha(saved_path)
+        assessment=read(judgment_path)
+        if (assessment.get('prediction_sha256')!=prediction_sha256
+                or assessment.get('input_binding')!=judgment_binding(baseline_sha256,q,'text',prediction_sha256)
+                or assessment.get('id')!=q['id']):
+            raise ValueError(f'Text baseline judgment is not bound to its saved prediction: {q["id"]}')
+
+        saved['manifest_sha256']=target_manifest_sha256
+        saved['timing_provenance']={'kind':'reused','evaluation_version':'v1',
+                                    'source_manifest_sha256':baseline_sha256}
+        target=target_root/'text'/name
+        save(target,saved)
+        rebound_sha256=sha(target)
+        assessment['prediction_sha256']=rebound_sha256
+        assessment['input_binding']=judgment_binding(target_manifest_sha256,q,'text',rebound_sha256)
+        save(target_root/'judgments'/'text'/name,assessment)
+
+
+def run(workers, root=ROOT, version='v1', engine_only=False, reuse_text_from=None):
+    root=Path(root)
+    if engine_only and not reuse_text_from:
+        raise ValueError('--engine-only requires --reuse-text-from so the comparison remains paired')
+    source_manifest_sha256=None
+    if reuse_text_from:
+        source_manifest=Path(reuse_text_from)/'manifest.json'
+        if not source_manifest.is_file():
+            raise ValueError(f'Missing source text baseline manifest: {source_manifest}')
+        source_manifest_sha256=sha(source_manifest)
+    manifest=freeze(workers,root,version,source_manifest_sha256)
+    manifest_sha256=sha(root/'manifest.json')
+    if reuse_text_from:
+        reuse_text_baseline(reuse_text_from,root,manifest,manifest_sha256)
     # One tiny fail-fast check prevents an invalid credential from producing 80
     # repeated failures. No alternate provider/model is silently substituted.
-    provider=FastProvider(cache='data/cache/final-demo-v1/health',timeout=15)
+    provider=FastProvider(cache=f'data/cache/final-demo-{version}/health',timeout=15)
     try:
         provider.request('chat/completions',{'messages':[{'role':'user','content':'Reply ready.'}],'max_tokens':10},replay=False)
     finally:
@@ -175,10 +261,11 @@ def run(workers):
         api.plans,api.execute=plans,execute
         try:
             for q in chunk:
-                variants=('engine','text') if int(digest(q['id'])[:2],16)%2 else ('text','engine')
+                variants=('engine',) if engine_only else (
+                    ('engine','text') if int(digest(q['id'])[:2],16)%2 else ('text','engine'))
                 for variant in variants:
                     name=digest(q['id'])[:20]+'.json'
-                    target=ROOT/variant/name
+                    target=root/variant/name
                     local.calls=[]
                     operations.clear()
                     vectors.clear()
@@ -210,13 +297,15 @@ def run(workers):
                             response={'status':'run_error','error_type':type(error).__name__,'message':str(error)[:300]}
                         save(target,{'id':q['id'],'category':q['category'],'question':q['question'],
                             'variant':variant,'manifest_sha256':manifest_sha256,'response':response,
-                            'wall_ms':(perf_counter()-started)*1000,'model_calls':list(local.calls),'operations':list(operations)})
-                        vp=ROOT/'vectors'/variant/name.replace('.json','.npz')
+                            'wall_ms':(perf_counter()-started)*1000,'model_calls':list(local.calls),
+                            'operations':list(operations),
+                            'timing_provenance':{'kind':'fresh','evaluation_version':version}})
+                        vp=root/'vectors'/variant/name.replace('.json','.npz')
                         vp.parent.mkdir(parents=True,exist_ok=True)
                         np.savez_compressed(vp,**vectors)
                     saved=read(target)
                     validate_prediction_binding(saved,q,variant,manifest_sha256)
-                    judged=ROOT/'judgments'/variant/name
+                    judged=root/'judgments'/variant/name
                     prediction_sha256=sha(target)
                     input_binding=judgment_binding(manifest_sha256,q,variant,prediction_sha256)
                     if judged.exists():
@@ -235,20 +324,22 @@ def run(workers):
                                      'input_binding':input_binding,'assessment':assessment,
                                      'model_calls':list(local.calls)})
                 print(json.dumps({'completed':q['id'],'category':q['category'],
-                    'grades':{v:read(ROOT/'judgments'/v/(digest(q['id'])[:20]+'.json'))['assessment']['grade']
-                              for v in variants}}),flush=True)
+                    'grades':{v:read(root/'judgments'/v/(digest(q['id'])[:20]+'.json'))['assessment']['grade']
+                              for v in ('engine','text')
+                              if (root/'judgments'/v/(digest(q['id'])[:20]+'.json')).exists()}}),flush=True)
         finally:
             api.close()
     with (patch.object(FastProvider,'request',tracked),patch.object(ThreadPoolExecutor,'submit',inherited_submit),
           ThreadPoolExecutor(max_workers=workers) as pool):
         list(pool.map(worker,[manifest['questions'][i::workers] for i in range(workers)]))
-    save(ROOT/'complete.json',{'questions':len(manifest['questions']),'manifest_sha256':manifest_sha256})
+    save(root/'complete.json',{'questions':len(manifest['questions']),'manifest_sha256':manifest_sha256})
 
 
-def report():
-    manifest=read(ROOT/'manifest.json')
-    manifest_sha256=sha(ROOT/'manifest.json')
-    complete=read(ROOT/'complete.json')
+def report(root=ROOT, version='v1', result_path=None):
+    root=Path(root)
+    manifest=read(root/'manifest.json')
+    manifest_sha256=sha(root/'manifest.json')
+    complete=read(root/'complete.json')
     if (complete.get('manifest_sha256')!=manifest_sha256
             or complete.get('questions')!=len(manifest['questions'])):
         raise ValueError('Completion marker belongs to a different or incomplete manifest')
@@ -257,10 +348,10 @@ def report():
         row={key:q[key] for key in ('id','category','question','subcategory','evidence_mode') if key in q}
         for variant in ('engine','text'):
             name=digest(q['id'])[:20]+'.json'
-            target=ROOT/variant/name
+            target=root/variant/name
             saved=read(target)
             validate_prediction_binding(saved,q,variant,manifest_sha256)
-            judgment=read(ROOT/'judgments'/variant/name)
+            judgment=read(root/'judgments'/variant/name)
             prediction_sha256=sha(target)
             if (judgment.get('prediction_sha256')!=prediction_sha256
                     or judgment.get('input_binding')!=judgment_binding(
@@ -270,23 +361,42 @@ def report():
             response=saved['response']
             steps=response.get('steps',[])
             known_cost=[c.get('usage',{}).get('cost') for c in saved['model_calls'] if c.get('usage',{}).get('cost') is not None]
+            timing=saved.get('timing_provenance',{
+                'kind':'fresh','evaluation_version':manifest.get('version','v1')})
+            timing_origin=(f"reused from evaluation-{timing.get('evaluation_version','prior')}"
+                           if timing.get('kind')=='reused' else 'fresh')
             row[variant]={'grade':judgment['assessment']['grade'],'wall_ms':saved['wall_ms'],
                 'known_answer_cost_usd':sum(known_cost),'answer_routes':dict(Counter(s['selected'] for s in steps)),
                 'all_routes':dict(Counter(o['selected'] for o in saved['operations'])),
-                'chart_mode':response.get('resolution',{}).get('chart_reading',{}).get('status','not_required')}
+                'chart_mode':response.get('resolution',{}).get('chart_reading',{}).get('status','not_required'),
+                'timing_origin':timing_origin}
         rows.append(row)
     def aggregate(subset,variant):
         grades=Counter(r[variant]['grade'] for r in subset)
+        timing_origins=sorted({r[variant]['timing_origin'] for r in subset})
         return {'questions':len(subset),'grades':dict(grades),'successes':grades['complete']+grades['correct_refusal'],
             'median_seconds':median(r[variant]['wall_ms'] for r in subset)/1000,
             'known_answer_cost_usd':sum(r[variant]['known_answer_cost_usd'] for r in subset),
+            'timing_origin':' / '.join(timing_origins),
             'answer_routes':dict(sum((Counter(r[variant]['answer_routes']) for r in subset),Counter())),
             'all_routes':dict(sum((Counter(r[variant]['all_routes']) for r in subset),Counter()))}
-    result={'policy':manifest['policy'],'manifest_sha256':manifest_sha256,
+    result={'version':manifest.get('version','v1'),'policy':manifest['policy'],'manifest_sha256':manifest_sha256,
+            'timing_provenance':manifest.get('timing_provenance',{
+                'engine':'fresh for evaluation-v1','text':'fresh for evaluation-v1'}),
             'overall':{v:aggregate(rows,v) for v in ('engine','text')},
             'categories':{c:{v:aggregate([r for r in rows if r['category']==c],v) for v in ('engine','text')}
-                          for c in ('numerical','chart','semantic')},'rows':rows}
-    save('docs/results/final-demo-v1.json',result)
+                          for c in ('numerical','chart','semantic')},
+            'numerical_subcategories':{
+                name:{variant:aggregate(subset,variant) for variant in ('engine','text')}
+                for name,subset in {
+                    'direct_calculation':[r for r in rows if r['category']=='numerical'
+                                          and r.get('subcategory')!='semantic_linked_measurement'],
+                    'semantic_linked_measurement':[r for r in rows if r['category']=='numerical'
+                                                   and r.get('subcategory')=='semantic_linked_measurement'],
+                }.items()},
+            'rows':rows}
+    result_path=Path(result_path or f'docs/results/final-demo-{version}.json')
+    save(result_path,result)
     print(json.dumps(result['overall'],indent=2))
 
 
@@ -294,5 +404,12 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('phase',choices=['freeze','run','report'])
     parser.add_argument('--workers',type=int,choices=[1,2,3],default=2)
+    parser.add_argument('--version',choices=['v1','v2'],default='v1')
+    parser.add_argument('--output-dir',type=Path,help='Evaluation artifact directory; defaults to evaluation-<version>')
+    parser.add_argument('--engine-only',action='store_true',help='Run only fresh engine answers; requires a validated text baseline')
+    parser.add_argument('--reuse-text-from',type=Path,help='Completed evaluation directory whose validated text baseline is reused')
     args=parser.parse_args()
-    {'freeze':lambda:freeze(args.workers),'run':lambda:run(args.workers),'report':report}[args.phase]()
+    root=evaluation_root(args.version,args.output_dir)
+    {'freeze':lambda:freeze(args.workers,root,args.version),
+     'run':lambda:run(args.workers,root,args.version,args.engine_only,args.reuse_text_from),
+     'report':lambda:report(root,args.version)}[args.phase]()

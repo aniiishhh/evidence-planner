@@ -43,8 +43,10 @@ def observation(**changes):
     return dict(region_id='region:0', panel_ids=['p0'], kind='trend', text='Performance rises as sample size increases.') | changes
 
 
-def test_source_images_are_attached_and_only_qualitative_evidence_is_added(fixture):
+@pytest.mark.parametrize("kind", ["semantic", "hybrid"])
+def test_source_images_are_attached_and_only_qualitative_evidence_is_added(fixture, kind):
     api, query, result = fixture
+    query = query.model_copy(update={"kind": kind})
     calls=[]
     info, images = read_chart_context(api, query.question, query, result,
         provider_factory=provider({'observations': [observation()], 'unreadable_regions': []}, calls))
@@ -74,6 +76,93 @@ def test_numeric_entity_and_setting_labels_are_resolved_without_allowing_measure
         render_observation('Qwen-7B scores 7.', chart)
     with pytest.raises(ValueError, match='unknown label'):
         render_observation('[[L99]] is higher.', chart)
+
+
+def test_node_category_labels_are_available_as_checked_aliases():
+    from evidence_planner.revamp.chart_answering import label_aliases, render_observation
+
+    figure = {'panels': [], 'series': [], 'nodes': [
+        {'id': 'n0', 'label': '3'}, {'id': 'n1', 'label': '4'}]}
+    aliases = label_aliases(figure)
+    assert aliases == {
+        'L0': {'text': '3', 'role': 'category_label', 'node_id': 'n0'},
+        'L1': {'text': '4', 'role': 'category_label', 'node_id': 'n1'},
+    }
+    assert render_observation('[[L0]] is larger than [[L1]].', {
+        **figure, 'label_aliases': aliases}) == '3 is larger than 4.'
+
+
+def test_panel_check_trace_can_supply_checked_visual_evidence_if_observations_are_omitted(fixture):
+    api, query, result = fixture
+    figure = api.store.get('figure:0')['data']
+    figure['axes'] = [{'side': 'x', 'label': 'k', 'ticks': [
+        {'text': '1', 'word_ids': ['tick-1']}, {'text': '50', 'word_ids': ['tick-50']}]}]
+    trace = 'Recall rises from [[L2]] toward [[L3]], with steeper gains early and a flatter rise later.'
+    reading = {'observations': [], 'panel_checks': [{
+        'region_id': 'region:0', 'panel_id': 'p0', 'horizontal_variable': 'k',
+        'vertical_variable': 'Recall', 'legend_mapping': 'single line',
+        'comparison_trace': trace}], 'visible_labels': [{
+            'region_id': 'region:0', 'panel_id': 'p0', 'role': 'horizontal_setting', 'text': '50'}],
+        'unreadable_regions': [],
+        'category_checks': {}}
+    info, images = read_chart_context(api, query.question, query, result,
+                                      provider_factory=provider(reading, []))
+    assert info['status'] == 'ok' and images
+    assert len(info['panel_trace_fallbacks']) == 1
+    evidence = result['evidence'][-1]
+    assert evidence['kind'] == 'visual_observation'
+    assert evidence['image_sha256'] == images[0]['sha256']
+    assert evidence['source']['region_id'] == 'region:0'
+    assert evidence['panel_ids'] == ['p0']
+    assert 'from 1 toward 50' in evidence['text']
+    reading['unreadable_regions'] = ['region:0']
+    fresh = {'evidence': [], 'measurements': [], 'analytical': None}
+    unreadable, _ = read_chart_context(api, query.question, query, fresh,
+                                      provider_factory=provider(reading, []))
+    assert not unreadable['panel_trace_fallbacks']
+    assert not any(item.get('kind') == 'visual_observation' for item in fresh['evidence'])
+
+
+def test_panel_check_trace_cannot_introduce_unaliased_measurements(fixture):
+    api, query, result = fixture
+    trace = 'Recall rises to 0.46 at k=50 and then declines.'
+    reading = {'observations': [], 'panel_checks': [{
+        'region_id': 'region:0', 'panel_id': 'p0', 'horizontal_variable': 'k',
+        'vertical_variable': 'Recall', 'legend_mapping': 'single line',
+        'comparison_trace': trace}], 'visible_labels': [{
+            'region_id': 'region:0', 'panel_id': 'p0', 'role': 'horizontal_setting', 'text': '50'}],
+        'unreadable_regions': [],
+        'category_checks': {}}
+    info, images = read_chart_context(api, query.question, query, result,
+                                      provider_factory=provider(reading, []))
+    assert info['status'] == 'unavailable' and not images
+    assert not result['evidence']
+    assert info['rejected_observations'][0]['reason'].startswith('Panel check trace:')
+
+
+def test_metadata_context_keeps_each_of_three_candidate_charts_separate(fixture):
+    from evidence_planner.revamp.chart_metadata import stored_chart_context
+
+    api, _, _ = fixture
+    regions, figures = {}, {}
+    for i in range(3):
+        rid = f'region:{i}'
+        regions[rid] = {'id': rid, 'kind': 'region', 'paper_id': 'p',
+                        'data': {'original_caption': f'Figure {i}: study chart'}}
+        figures[f'figure:{i}'] = {'id': f'figure:{i}', 'data': {
+            'panels': [], 'series': [], 'axes': [
+                {'side': 'x', 'label': f'Horizontal {i}'},
+                {'side': 'left', 'label': f'Vertical {i}'}]}}
+    api.native.regions = regions
+    api.store = SimpleNamespace(get=figures.__getitem__)
+    api.source = lambda record, rd: {'paper_id': record['paper_id'], 'region_id': record['id']}
+    result = {'evidence': []}
+    info = stored_chart_context(api, 'What are the horizontal and vertical axis labels?', result,
+                                list(regions))
+    assert info['status'] == 'metadata_only'
+    assert [record['source']['region_id'] for record in result['evidence']] == list(regions)
+    assert all(record['source']['region_id'] in record['text'] for record in result['evidence'])
+    assert all(f'Horizontal {i}' in result['evidence'][i]['text'] for i in range(3))
 
 
 def test_image_read_setting_can_correct_a_stale_tick_without_authorizing_arbitrary_values(fixture):

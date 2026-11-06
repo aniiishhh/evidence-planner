@@ -5,6 +5,8 @@ from time import perf_counter
 
 from evidence_planner.revamp.access import Reads
 
+MAX_STRUCTURAL_CHARTS = 4
+
 STRUCTURE = re.compile(r'\b(axes|axis|legend|series|labels?|categories|variables|quantities|metrics?|scale)\b', re.I)
 VISUAL = re.compile(r'\b(highest|lowest|best|worst|greater|smaller|largest|smallest|higher|lower|'
                     r'outperform\w*|increas\w*|decreas\w*|ris(?:e|es|ing)|falls?|trend\w*|'
@@ -26,7 +28,7 @@ def stored_chart_context(api, question, result, regions):
         return None
     rd = Reads(api.store)
     records = []
-    for rid in regions[:2]:
+    for rid in regions[:MAX_STRUCTURAL_CHARTS]:
         try:
             region = api.native.regions[rid]
             record = rd.get('figure:' + rid.removeprefix('region:'))
@@ -48,7 +50,7 @@ def stored_chart_context(api, question, result, regions):
             continue
         if not axes and not series:
             continue
-        lines = ['Stored chart metadata. These are labels and experiment settings, not measured coordinates.',
+        lines = [f'Stored metadata for source chart {rid}. These are labels and experiment settings, not measured coordinates.',
                  'Caption: ' + region['data'].get('original_caption', '')]
         lines.extend(f"Panel: {p['label']}" for p in panels)
         for axis in axes:

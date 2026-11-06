@@ -3,19 +3,36 @@
 from collections import Counter
 from decimal import Decimal
 import hashlib
+import argparse
 import json
 from pathlib import Path
+from statistics import median
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EVALUATION = ROOT / "docs/results/final-demo-v1.json"
-EVALUATION_RUN = ROOT / "artifacts/revamp/final-demo-v1/evaluation-v1"
-ROUTE_REPLAY = ROOT / "artifacts/revamp/final-demo-v1/route-replay-v1/report.json"
-ROUTE_OPERATIONS = ROOT / "artifacts/revamp/final-demo-v1/route-replay-v1/operations.json"
-OUTPUT = ROOT / "docs/results/final-demo-v1.md"
+ARTIFACT_ROOT = ROOT / "artifacts/revamp/final-demo-v1"
 GRADES = ("complete", "partial", "wrong", "unanswered")
 VARIANTS = ("engine", "text")
 CATEGORIES = ("numerical", "chart", "semantic")
+
+
+def evaluation_root(version="v1", output_dir=None):
+    if output_dir is not None:
+        return Path(output_dir)
+    return ARTIFACT_ROOT / ("evaluation-v1" if version == "v1" else f"evaluation-{version}")
+
+
+def replay_root(version="v1", output_dir=None):
+    if output_dir is not None:
+        return Path(output_dir)
+    return ARTIFACT_ROOT / ("route-replay-v1" if version == "v1" else f"route-replay-{version}")
+
+
+def path_label(path):
+    try:
+        return Path(path).relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def read(path):
@@ -58,7 +75,7 @@ def format_money(value):
     return f"${Decimal(str(value)):.4f}"
 
 
-def cost_coverage(result):
+def cost_coverage(result, evaluation_run):
     """Count price-bearing API calls from manifest-bound per-question records."""
     rows = result.get("rows", [])
     manifest_sha256 = result.get("manifest_sha256")
@@ -71,7 +88,7 @@ def cost_coverage(result):
                         "priced_calls": 0, "known_cost": Decimal("0")}
                  for name, selected in slices.items()}
         for question in rows:
-            path = EVALUATION_RUN / variant / (json_id(question["id"]) + ".json")
+            path = evaluation_run / variant / (json_id(question["id"]) + ".json")
             if not path.exists():
                 continue
             saved = read(path)
@@ -195,9 +212,9 @@ def route_count_text(counts):
     return ", ".join(f"{route} {count}" for route, count in sorted(counts.items()))
 
 
-def render(result, replay=None, operations=None):
+def render(result, replay=None, operations=None, *, evaluation_run, replay_path):
     rows = result.get("rows", [])
-    costs = cost_coverage(result)
+    costs = cost_coverage(result, evaluation_run)
     validate_reported_costs(result, costs)
     lines = [
         "# Final demo results",
@@ -210,7 +227,7 @@ def render(result, replay=None, operations=None):
         "Cost is the sum of provider-reported tracked answer-chat costs; coverage counts tracked chat calls with a reported cost.",
         "Latency is end-to-end per-question time under concurrent inference and is descriptive.",
         "",
-        "| Slice | System | Questions | Grades C/P/W/U/other | Median seconds | Known answer cost | Cost coverage |",
+        "| Slice | System | Questions | Grades C/P/W/U/other | Median seconds (timing source) | Known answer cost | Cost coverage |",
         "| --- | --- | ---: | ---: | ---: | ---: | --- |",
     ]
     for slice_name, summaries in [("Overall", result.get("overall", {})),
@@ -222,7 +239,8 @@ def render(result, replay=None, operations=None):
                 continue
             variant_name = "Grounded engine" if variant == "engine" else "Text RAG"
             median_seconds = summary.get("median_seconds")
-            median_text = "—" if median_seconds is None else f"{median_seconds:.2f}"
+            median_text = "—" if median_seconds is None else (
+                f"{median_seconds:.2f} ({summary.get('timing_origin', 'fresh')})")
             lines.append(
                 f"| {slice_name} | {variant_name} | {summary.get('questions', 0)} | {count_text(summary)} | "
                 f"{median_text} | {format_money(summary.get('known_answer_cost_usd'))} | "
@@ -246,6 +264,42 @@ def render(result, replay=None, operations=None):
             f"{row_grade_text(subset, 'text')} | {route_count_text(statuses)} |"
         )
 
+    timing = result.get("timing_provenance", {})
+    if "reused" in str(timing.get("text", "")).lower():
+        lines += ["", "Text RAG answers and judgments were reused from the validated prior evaluation. Its displayed latency and cost are historical baseline measurements; engine latency and cost are fresh for this version.", ""]
+
+    lines += ["", "## Numerical questions: direct and linked evidence", "",
+              "Groups use only the frozen question subcategory: semantic_linked_measurement is linked; all other numerical subcategories are direct calculation.",
+              "",
+              "| Group | System | Questions | Grades C/P/W/U/other | Median seconds (timing source) |",
+              "| --- | --- | ---: | ---: | ---: |"]
+    numerical_groups = {
+        "direct_calculation": [row for row in rows if row.get("category") == "numerical"
+                               and row.get("subcategory") != "semantic_linked_measurement"],
+        "semantic_linked_measurement": [row for row in rows if row.get("category") == "numerical"
+                                         and row.get("subcategory") == "semantic_linked_measurement"],
+    }
+    for group, subset in numerical_groups.items():
+        for variant in VARIANTS:
+            summary = result.get("numerical_subcategories", {}).get(group, {}).get(variant, {})
+            if not summary and subset:
+                times = [item.get(variant, {}).get("wall_ms") for item in subset
+                         if item.get(variant, {}).get("wall_ms") is not None]
+                summary = {
+                    "questions": len(subset),
+                    "grades": dict(Counter(item.get(variant, {}).get("grade", "unanswered") for item in subset)),
+                    "median_seconds": median(times) / 1000 if times else None,
+                    "timing_origin": subset[0].get(variant, {}).get("timing_origin", "unknown"),
+                }
+            if not summary:
+                continue
+            variant_name = "Grounded engine" if variant == "engine" else "Text RAG"
+            median_seconds = summary.get("median_seconds")
+            median_text = "—" if median_seconds is None else (
+                f"{median_seconds:.2f} ({summary.get('timing_origin', 'fresh')})")
+            lines.append(f"| {group} | {variant_name} | {summary.get('questions', 0)} | "
+                         f"{count_text(summary)} | {median_text} |")
+
     lines += ["", "## Selected answer routes by category", "",
               "Counts come from saved evaluator traces. Answer routes include selected steps even when execution failed or the response was a clarification, so they are attempted-route counts, not successful-answer counts. All routes also include physical retrieval/context operations.",
               "",
@@ -265,7 +319,7 @@ def render(result, replay=None, operations=None):
 
     lines += ["", "## Offline estimator replay", ""]
     if replay is None:
-        lines += [f"Pending: `{ROUTE_REPLAY.relative_to(ROOT)}` has not been produced. No estimator accuracy or regret is reported.", ""]
+        lines += [f"Pending: `{path_label(replay_path)}` has not been produced. No estimator accuracy or regret is reported.", ""]
     else:
         metrics = estimator_metrics(replay, operations)
         if replay.get("input_manifest_sha256") != result.get("manifest_sha256"):
@@ -341,11 +395,40 @@ def render(result, replay=None, operations=None):
                 "",
             ]
 
+    route_counts = (replay or {}).get("route_counts", {})
+    if route_counts:
+        lines += ["", "### Physical replay route distribution", "",
+                  "Counts are captured selected answer operations, eligible primary routes and successful route measurements.",
+                  "",
+                  "| Slice | Route | Selected | Eligible | Measured |",
+                  "| --- | --- | ---: | ---: | ---: |"]
+        route_slices = [("Overall", route_counts.get("overall", {}))] + [
+            (name.title(), route_counts.get("categories", {}).get(name, {})) for name in CATEGORIES
+        ]
+        for slice_name, counts in route_slices:
+            selected = counts.get("selected", {})
+            eligible = counts.get("eligible", {})
+            measured = counts.get("measured", {})
+            for route in sorted(set(selected) | set(eligible) | set(measured)):
+                lines.append(f"| {slice_name} | {route} | {selected.get(route, 0)} | "
+                             f"{eligible.get(route, 0)} | {measured.get(route, 0)} |")
+
+    overall_engine = result.get("overall", {}).get("engine", {})
+    engine_questions = overall_engine.get("questions", 0)
+    engine_complete = overall_engine.get("grades", {}).get("complete", 0)
+    complete_rate = 100 * engine_complete / engine_questions if engine_questions else 0
     lines += [
-        "## Remaining gaps", "",
-        "- Complete-answer accuracy is 82.5%, below the earlier 90% aspiration. Metadata source resolution, a few visual requests, and linked numeric evidence still fail or miss required details.",
-        "- All six primary routes occur. P05 accounts for 53/97 selected traces (54.6%). P05_POST and P06_POST occur only 2 and 3 times, below the workload target of four uses each. Runtime routing has no quota.",
-        "- The smaller frozen set includes harder linked requests and new metadata questions. Its score cannot be treated as a controlled improvement or regression against older question collections.", "",
+        "", "## Remaining gaps", "",
+        f"- Grounded engine complete grades: {engine_complete}/{engine_questions} ({complete_rate:.1f}%).",
+    ]
+    linked = result.get("numerical_subcategories", {}).get("semantic_linked_measurement", {}).get("engine")
+    if linked:
+        linked_count = linked.get("questions", 0)
+        linked_complete = linked.get("grades", {}).get("complete", 0)
+        lines.append(f"- Linked measurement questions complete: {linked_complete}/{linked_count}.")
+    lines += [
+        "- This curated 80-question demonstration does not represent all papers or user questions.",
+        "- Scores are comparisons against the frozen reference set and should not be read as a controlled comparison with older question collections.", "",
         "## Limitations",
         "",
         "- This is a curated 80-question demonstration set, not a representative sample of all papers or questions.",
@@ -358,24 +441,37 @@ def render(result, replay=None, operations=None):
     return "\n".join(lines)
 
 
-def main():
-    if not EVALUATION.exists():
+def main(version="v1", output_dir=None, evaluation_dir=None, route_dir=None):
+    results_dir = Path(output_dir) if output_dir is not None else ROOT / "docs/results"
+    evaluation_path = results_dir / f"final-demo-{version}.json"
+    evaluation_run = evaluation_root(version, evaluation_dir)
+    replay_dir = replay_root(version, route_dir)
+    route_replay = replay_dir / "report.json"
+    route_operations = replay_dir / "operations.json"
+    output_path = results_dir / f"final-demo-{version}.md"
+    if not evaluation_path.exists():
         content = "\n".join([
             "# Final demo results",
             "",
-            f"Pending: `{EVALUATION.relative_to(ROOT)}` has not been produced. No evaluation values are reported.",
-            f"Pending: `{ROUTE_REPLAY.relative_to(ROOT)}` has not been produced. No estimator metrics are reported.",
+            f"Pending: `{path_label(evaluation_path)}` has not been produced. No evaluation values are reported.",
+            f"Pending: `{path_label(route_replay)}` has not been produced. No estimator metrics are reported.",
             "",
         ])
     else:
-        result = read(EVALUATION)
-        replay = read(ROUTE_REPLAY) if ROUTE_REPLAY.exists() else None
-        operations = read(ROUTE_OPERATIONS) if ROUTE_OPERATIONS.exists() else None
-        content = render(result, replay, operations)
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(content)
-    print(OUTPUT.relative_to(ROOT))
+        result = read(evaluation_path)
+        replay = read(route_replay) if route_replay.exists() else None
+        operations = read(route_operations) if route_operations.exists() else None
+        content = render(result, replay, operations, evaluation_run=evaluation_run, replay_path=route_replay)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(content)
+    print(path_label(output_path))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--output-dir", type=Path, help="Result directory containing the evaluation JSON; defaults to docs/results")
+    parser.add_argument("--evaluation-dir", type=Path, help="Evaluation artifact directory; defaults to evaluation-<version>")
+    parser.add_argument("--route-dir", type=Path, help="Route replay directory; defaults to route-replay-<version>")
+    args = parser.parse_args()
+    main(args.version, args.output_dir, args.evaluation_dir, args.route_dir)

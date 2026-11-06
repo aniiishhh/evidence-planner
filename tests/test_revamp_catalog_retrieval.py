@@ -103,3 +103,48 @@ def test_unavailable_semantic_service_keeps_lexical_results():
                                             "info": {"status": "lexical_fallback", "error_type": "ReadTimeout"}}
     payload, info = index.retrieve("unmatchedword")
     assert payload["source_regions"] and info["semantic_fallback"]["status"] == "lexical_fallback"
+
+
+def test_stored_figure_labels_are_discoverable_without_measurements():
+    from evidence_planner.revamp.catalog_retrieval import figure_metadata
+
+    rid = "region:example-picture-0"
+    metadata = figure_metadata([{
+        "parent_ids": [rid],
+        "data": {
+            "region_id": "example-picture-0",
+            "axes": [{"label": "Teacher Queries Needed", "side": "left", "scale": "linear",
+                      "ticks": [{"text": "100"}]}],
+            "series": [{"label": "Human"}, {"label": "Web Agent"}],
+            "points": [{"value": "99"}],
+        },
+    }])
+    assert metadata[rid]["axes"] == [
+        {"label": "Teacher Queries Needed", "side": "left", "scale": "linear"}]
+    assert metadata[rid]["legend_labels"] == ["Human", "Web Agent"]
+    assert "points" not in metadata[rid]
+    catalog = SimpleNamespace(
+        papers={"p": {"short_name": "Example", "title": "Example study"}},
+        columns={}, attributes={}, attribute_states={}, chart_metadata={}, figure_metadata=metadata,
+        regions={rid: {"paper_id": "p", "data": {"original_caption": "Query efficiency"}}},
+    )
+    index = CatalogIndex.from_catalog(catalog)
+    payload, _ = index.retrieve("Which axes appear in the teacher-query chart?")
+    assert next(iter(payload["source_regions"])) == rid
+    assert {"teacher", "query"} <= index.postings.keys()
+    assert payload["source_regions"][rid]["chart_metadata"]["axes"][0]["label"] == "Teacher Queries Needed"
+
+
+def test_legend_requests_prioritize_matching_legend_labels():
+    catalog = SimpleNamespace(
+        papers={"p": {"short_name": "Study", "title": "Human agent comparisons"}},
+        columns={}, attributes={}, attribute_states={},
+    )
+    index = CatalogIndex(catalog, {
+        "unrelated": {"paper": "p", "caption": "Human agent success rate group comparison",
+                      "chart_metadata": {"legend_labels": ["Training", "Reference"]}},
+        "target": {"paper": "p", "caption": "Evaluation",
+                   "chart_metadata": {"legend_labels": ["Human", "Web Agent"]}},
+    })
+    payload, _ = index.retrieve("Which legend labels identify the human-versus-agent groups?")
+    assert next(iter(payload["source_regions"])) == "target"

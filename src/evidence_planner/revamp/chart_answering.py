@@ -20,14 +20,30 @@ VISION_REVIEW_MODEL = MODEL
 MAX_IMAGES = 2
 MAX_IMAGE_BYTES = 6_000_000
 LABEL_REF = re.compile(r"\[\[(L\d+)\]\]")
+VISUAL_RELATION = re.compile(
+    r"\b(?:higher|lower|rises?|rose|rising|falls?|fell|falling|increases?|increased|increasing|"
+    r"decreases?|decreased|decreasing|declines?|declined|declining|grows?|grew|growing|"
+    r"larger|largest|smaller|smallest|higher|highest|lower|lowest|steeper|flatter|"
+    r"constant|stead(?:y|ily)|plateau\w*|stable|stabiliz\w*|revers\w*|outperform\w*|"
+    r"more common|less common|most common|least common|dominates?|exceeds?|"
+    r"greater|greatest|maximum|minimum|difference|gap)\b", re.I)
 
 
 def label_aliases(figure):
     """Separate source entity/settings labels from visually estimated quantities."""
     labels = []
-    for kind in ("panels", "series"):
-        labels.extend({"text": x["label"], "role": kind, "panel_id": x.get("panel_id", x.get("id"))}
-                      for x in figure.get(kind, []) if x.get("label"))
+    for kind in ("panels", "series", "nodes"):
+        role = {"panels": "panels", "series": "series", "nodes": "category_label"}[kind]
+        for label in figure.get(kind, []):
+            if not label.get("label"):
+                continue
+            alias = {"text": label["label"], "role": role}
+            panel_id = label.get("panel_id") or (label.get("id") if kind == "panels" else None)
+            if panel_id:
+                alias["panel_id"] = panel_id
+            if kind == "nodes" and label.get("id"):
+                alias["node_id"] = label["id"]
+            labels.append(alias)
     for axis in figure.get("axes", []):
         if axis.get("side") in {"x", "bottom"}:
             labels.extend({"text": t["text"], "role": "horizontal_setting_label",
@@ -158,7 +174,7 @@ def sharper_source_crop(api, rid, original):
 
 
 def candidates(api, query, result):
-    if query.kind != "semantic" or query.retrieval_purpose != "explanation":
+    if query.kind not in {"semantic", "hybrid"} or query.retrieval_purpose != "explanation":
         return []
     if not query.labels and not query.region_ids:
         return []  # Broad discovery is not an implicit request to interpret charts.
@@ -356,6 +372,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
              "For grouped bars align each label with its tick before choosing bars. Compare all requested alternatives, allowing ties. "
              "Attach each observation to its offered region and panel IDs (use multiple panels for cross-panel comparisons). "
              "Use [[L...]] references from each chart's label_aliases to mention model names or horizontal settings containing digits. "
+             "Use aliases for printed category/node labels containing digits too. "
              "For example use '[[L0]] is higher than [[L1]]', NOT numeric characters in prose. Code restores the literal labels. "
              "If an alias is wrong or missing, use a literal entity/setting label declared in visible_labels instead; never substitute the wrong tick. "
              "Horizontal setting labels identify positions/conditions, never measured vertical values. "
@@ -398,6 +415,39 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                 "source": image["source"], "panel_ids": observation.panel_ids,
                 "observation_kind": observation.kind, "image_sha256": image["sha256"],
                 "model": VISION_MODEL})
+        # Some readers complete the per-panel check but omit the separate
+        # observation list. Reuse a checked trace only as qualitative evidence:
+        # it must cite a real panel, use only offered label aliases, contain an
+        # explicit visual relation, and pass the same no-new-number guard.
+        panel_trace_fallbacks = []
+        if not added:
+            for check in reading.panel_checks:
+                if check.region_id in reading.unreadable_regions or check.region_id not in charts or check.panel_id not in {
+                        panel['id'] for panel in charts[check.region_id]['panels']}:
+                    continue
+                if not VISUAL_RELATION.search(check.comparison_trace):
+                    continue
+                try:
+                    # Unlike ordinary observation text, a panel check cannot
+                    # make an arbitrary scalar safe just by also declaring it
+                    # as a visible label. Only source-declared aliases may
+                    # carry digits through this fallback path.
+                    chart = dict(charts[check.region_id], visible_labels=[])
+                    text = render_observation(check.comparison_trace, chart)
+                except ValueError as error:
+                    rejected.append({"region_id": check.region_id,
+                                     "reason": "Panel check trace: " + str(error)})
+                    continue
+                image = image_map[check.region_id]
+                panel_trace_fallbacks.append({
+                    "id": "visual:" + image["sha256"] + ":panel-check:" + check.panel_id,
+                    "kind": "visual_observation",
+                    "text": "Visual reading (qualitative, not a verbatim paper quote): " + text,
+                    "source": image["source"], "panel_ids": [check.panel_id],
+                    "observation_kind": "comparison", "image_sha256": image["sha256"],
+                    "model": VISION_MODEL,
+                })
+            added.extend(panel_trace_fallbacks)
         if set(reading.category_checks) != set(comparisons):
             raise ValueError("Category inspection omitted a required source panel")
         unresolved = []
@@ -427,6 +477,8 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
                     "model": VISION_MODEL})
         result["evidence"].extend(added)
         info["rejected_observations"] = rejected
+        surviving_ids = {e["id"] for e in added}
+        info["panel_trace_fallbacks"] = [e["id"] for e in panel_trace_fallbacks if e["id"] in surviving_ids]
         if rejected and not added:
             info.update(status="unavailable", reason="No valid qualitative observations",
                         detail=rejected[0]["reason"])

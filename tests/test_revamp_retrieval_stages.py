@@ -31,7 +31,6 @@ def test_figure_explanations_retrieve_remote_prose_without_cross_paper_leakage()
 
 
 @pytest.mark.parametrize("changes", [
-    {"kind": "hybrid"},
     {"retrieval_purpose": "prompt"},
     {"labels": ("figure", "chart_series")},
     {"region_ids": ()},
@@ -51,6 +50,23 @@ def test_unrestricted_paper_field_is_bounded_by_nominated_sources():
 def test_passage_only_request_is_not_executed_twice():
     stages = explanation_stages(query(labels=("passage",)), {"figure:a": "a"})
     assert len(stages) == 1 and stages[0].region_ids == ()
+
+
+def test_scoped_hybrid_retrieval_adds_bounded_passage_join_within_reporting_paper():
+    original = query(kind="hybrid", labels=("passage", "figure", "table_row"))
+    stages = explanation_stages(original, {"figure:a": "a"})
+    assert len(stages) == 2
+    assert stages[0] is original
+    assert stages[1].kind == "hybrid"
+    assert stages[1].labels == ("passage",)
+    assert stages[1].paper_ids == ("a",)
+    assert stages[1].region_ids == ()
+    assert stages[1].limit == 6
+
+
+def test_region_free_hybrid_corpus_query_is_not_repeated():
+    original = query(kind="hybrid", paper_ids=(), region_ids=(), labels=("passage", "table_row"))
+    assert explanation_stages(original, {"figure:a": "a"}) == [original]
 
 
 def test_combined_retrieval_retains_cost_counters_and_deduplicates_evidence():

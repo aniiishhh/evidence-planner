@@ -81,6 +81,9 @@ class EvidenceResources:
                     k: p["data"][k] for k in ("short_name", "title", "abstract_url")
                 }
             self.native = NativeCatalog(self.store, self.papers)
+            from evidence_planner.revamp.catalog_retrieval import figure_metadata
+
+            self.native.figure_metadata = figure_metadata(self.store.records("figure"))
             self.native.context_resolver = self.compiler_context
             self.native.catalog_resolver = self.catalog_candidates
             self.chart_fact_counts = Counter()

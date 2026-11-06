@@ -287,7 +287,7 @@ class EvidenceAPI(EvidenceResources):
         info["condition_context_work"] = dict(context_reads.work)
         answer = None
         chart_info, chart_images = {"status": "not_required", "elapsed_ms": 0}, []
-        if request.get("synthesize", False) and scope.kind == "semantic":
+        if request.get("synthesize", False) and scope.kind in {"semantic", "hybrid"}:
             chart_info, chart_images = self.chart_reader(self, question, q, result)
         info["chart_reading"] = chart_info
         start = perf_counter()

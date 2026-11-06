@@ -62,6 +62,9 @@ def numeric_tokens(text):
 
 
 FIGURE_REFERENCE = re.compile(r"\b(?:figure|fig)\.?\s+(\d+)(?:[a-z]|\([a-z]\))?\b", re.I)
+TABLE_ROW = re.compile(r"(?:^|\n)Table row:\s*(.+?)\s*(?:\n|$)")
+MAX_MEASUREMENT_SOURCES = 24
+MAX_MEASUREMENTS_PER_ROW = 5
 
 
 def without_verified_figure_references(text, sources):
@@ -104,7 +107,12 @@ def packet(result):
             "text": evidence["text"],
             "source": evidence["source"],
             "record_ids": [evidence["id"]],
+            "kind": evidence.get("kind"),
+            "retrieval_score": evidence.get("score"),
         }
+        row = TABLE_ROW.search(evidence["text"])
+        if row:
+            sources[f"S{i + 1}"]["row"] = row.group(1).strip()
         if evidence.get("kind") in {"visual_observation", "source_image"}:
             sources[f"S{i + 1}"].update(kind=evidence['kind'], image_sha256=evidence["image_sha256"],
                 panel_ids=evidence["panel_ids"], observation_kind=evidence["observation_kind"],
@@ -126,6 +134,10 @@ def packet(result):
             ),
             "source": measurement["source"],
             "record_ids": [measurement["id"]],
+            "kind": "measurement",
+            "row": measurement["row"],
+            "column": measurement["column"],
+            "unit": measurement.get("unit"),
         }
     for i, group in enumerate((result.get("analytical") or {}).get("groups", [])):
         source = group.get("source") or (
@@ -160,6 +172,122 @@ def packet(result):
     return sources
 
 
+def _normalized_label(value):
+    return " ".join(re.findall(r"[a-z0-9]+", (value or "").casefold()))
+
+
+def bounded_synthesis_sources(all_sources, question, *, char_budget=28000, cross_source_guard=False):
+    """Keep grounded evidence and a relevance-balanced sample of linked values.
+
+    Hybrid source joins may contain every measurement in a large table even
+    when retrieval surfaced only a few relevant rows. Bound only the writer's
+    context, retain original record IDs, and expose truncation in the payload.
+    Executed aggregates and the database result itself are never truncated.
+    """
+    from evidence_planner.revamp.source_context import terms
+
+    question_terms = set(terms(question))
+    row_hits = {}
+    for key, value in all_sources.items():
+        if not value.get("row") or value.get("kind") != "table_row":
+            continue
+        source = value.get("source") or {}
+        identity = (source.get("paper_id"), source.get("region_id"), _normalized_label(value["row"]))
+        score = value.get("retrieval_score") or 0
+        row_hits[identity] = max(row_hits.get(identity, 0), score)
+    rows_by_region = {}
+    for (paper, region, row), score in row_hits.items():
+        rows_by_region.setdefault((paper, region), {})[row] = score
+
+    measurement_keys = [key for key, value in all_sources.items() if value.get("kind") == "measurement"]
+    ranked_measurements = []
+    for key in measurement_keys:
+        value = all_sources[key]
+        source = value.get("source") or {}
+        row = _normalized_label(value.get("row"))
+        column = value.get("column") or ""
+        identity = (source.get("paper_id"), source.get("region_id"))
+        candidates = rows_by_region.get(identity, {})
+        row_score = candidates.get(row)
+        if candidates and row_score is None:
+            # For a region with retrieved table rows, retain only facts from
+            # those rows. Region membership alone is too broad a link.
+            continue
+        caption = source.get("caption", "")
+        lexical_score = 3 * len(question_terms & set(terms(column)))
+        lexical_score += len(question_terms & set(terms(caption)))
+        lexical_score += len(question_terms & set(terms(value.get("row", ""))))
+        if row_score is not None:
+            lexical_score += 10 + row_score
+        ranked_measurements.append((-lexical_score, key, value, row, identity))
+
+    ranked_measurements.sort(key=lambda item: (item[0], item[1]))
+    if cross_source_guard:
+        by_paper = {}
+        for item in ranked_measurements:
+            paper = (item[2].get("source") or {}).get("paper_id", "unscoped")
+            by_paper.setdefault(paper, []).append(item)
+        ranked_measurements = [item for row in zip_longest(*by_paper.values()) for item in row if item is not None]
+    chosen_measurements, per_row = [], {}
+    for _, key, value, row, identity in ranked_measurements:
+        row_key = (*identity, row)
+        if per_row.get(row_key, 0) >= MAX_MEASUREMENTS_PER_ROW:
+            continue
+        chosen_measurements.append(key)
+        per_row[row_key] = per_row.get(row_key, 0) + 1
+        if len(chosen_measurements) >= MAX_MEASUREMENT_SOURCES:
+            break
+
+    coverage_by_paper = {}
+    for key in measurement_keys:
+        paper = (all_sources[key].get("source") or {}).get("paper_id", "unscoped")
+        coverage_by_paper.setdefault(paper, {"retrieved": 0, "included": 0})["retrieved"] += 1
+    for key in chosen_measurements:
+        paper = (all_sources[key].get("source") or {}).get("paper_id", "unscoped")
+        coverage_by_paper[paper]["included"] += 1
+    coverage = {
+        "retrieved_measurements": len(measurement_keys),
+        "included_measurements": len(chosen_measurements),
+        "omitted_measurements": len(measurement_keys) - len(chosen_measurements),
+        "by_paper": coverage_by_paper,
+        "selection": "row-linked and question-relevant bounded source values; this packet is not exhaustive",
+    }
+
+    priority = [key for key, value in all_sources.items()
+                if key.startswith("C") or key == "G1"]
+    visual = [key for key, value in all_sources.items()
+              if key not in priority and value.get("kind") in {"visual_observation", "source_image"}]
+    textual = [key for key, value in all_sources.items()
+               if key not in priority and key not in visual and key not in measurement_keys]
+    if cross_source_guard:
+        def interleave(keys):
+            by_paper = {}
+            for key in keys:
+                paper = (all_sources[key].get("source") or {}).get("paper_id", "unscoped")
+                by_paper.setdefault(paper, []).append(key)
+            return [key for row in zip_longest(*by_paper.values()) for key in row if key is not None]
+
+        visual, textual = interleave(visual), interleave(textual)
+    order = [*priority, *visual, *textual, *chosen_measurements]
+    selected, budget = {}, 0
+    for key in order:
+        value = all_sources[key]
+        size = len(value["text"])
+        if budget + size > char_budget:
+            continue
+        selected[key] = value
+        budget += size
+    included_measurements = [key for key in chosen_measurements if key in selected]
+    coverage["included_measurements"] = len(included_measurements)
+    coverage["omitted_measurements"] = len(measurement_keys) - len(included_measurements)
+    coverage["by_paper"] = {paper: {**counts, "included": sum(
+        (all_sources[key].get("source") or {}).get("paper_id", "unscoped") == paper
+        for key in included_measurements)} for paper, counts in coverage_by_paper.items()}
+    selected = {key: {field: value for field, value in source.items() if field != "retrieval_score"}
+                for key, source in selected.items()}
+    return selected, coverage
+
+
 def validate(answer, sources):
     if not answer.sentences or len(answer.sentences) > 8:
         raise ValueError("Expected one to eight grounded sentences")
@@ -189,31 +317,17 @@ def validate(answer, sources):
 
 def synthesize(question, result, generation_id, *, provider_factory=FastProvider, images=None):
     all_sources = packet(result)
-    # Bound context by complete records; analytical membership IDs remain in the trace.
-    selected, budget = {}, 0
-    order = sorted(all_sources, key=lambda k: (not k.startswith("C"),
-                   k != "G1", all_sources[k].get("kind") not in {"visual_observation", "source_image"}, k))
-    if result.get("cross_source_guard"):
-        priority = [k for k in order if k.startswith("C") or k == "G1"]
-        by_paper = {}
-        for key in order:
-            if key not in priority:
-                pid = (all_sources[key].get("source") or {}).get("paper_id", "unscoped")
-                by_paper.setdefault(pid, []).append(key)
-        order = priority + [k for row in zip_longest(*by_paper.values()) for k in row if k is not None]
-    for key in order:
-        value = all_sources[key]
-        text = value["text"]
-        if budget + len(text) > 28000:
-            continue
-        selected[key] = value
-        budget += len(text)
+    # Keep exact computations, source rows and figure provenance while
+    # preventing broad joins from crowding relevant evidence out of the packet.
+    selected, measurement_coverage = bounded_synthesis_sources(
+        all_sources, question, cross_source_guard=bool(result.get("cross_source_guard")))
     if not selected:
         return {
             "status": "insufficient_evidence",
             "sentences": [],
             "limitations": ["No usable retrieved evidence."],
             "sources": {},
+            "measurement_coverage": measurement_coverage,
         }
     spans = {key: {f"{key}q{i}": text for i, text in enumerate(quote_candidates({key: value}))}
              for key, value in selected.items()}
@@ -224,6 +338,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
         "support_spans": spans,
         "cross_source_guard": result.get("cross_source_guard"),
         "subquery_failures": result.get("subquery_failures", []),
+        "measurement_coverage": measurement_coverage,
         "qualification": "Stored source values and descriptive computations; scientific comparability and extraction completeness are unverified. Missing evidence is not a negative scientific finding.",
     }
     image_parts = []
@@ -252,7 +367,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                         "Never turn these readings into numerical values or calculations. Answer only what was asked; omit unrelated example values. Copy database-computed values "
                         "from C records when available; these are authoritative executed results, even if the original paper did not print the aggregate. "
                         "Describe C results as computed from stored source values, not as aggregates printed/reported by the paper. "
-                        "exactly from C records; never recompute arithmetic, convert units or silently round. Source numbers "
+                        "exactly from C records; never recompute arithmetic, convert units or silently round. If measurement_coverage reports omissions, use selected M records only as individual retrieved examples; do not calculate arithmetic from that bounded subset or imply completeness. Source numbers "
                         "must keep their row/metric attribution. Do not claim exhaustive, universal, causal or scientifically "
                         "comparable results unless supplied evidence explicitly establishes that scope. A retrieval match is "
                         "not confidence. If the packet does not answer a requested condition, explicitly say so. Limitations "
@@ -303,7 +418,8 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                         repaired["response"]["choices"][0]["message"]["content"]), spans), selected)
                     return {"status": "grounded_candidate", **answer.model_dump(), "sources": selected,
                             "model": MODEL, "wording_repair_used": True, "request_sha256": digest(payload),
-                            "provider_replayed": repaired["replayed"]}
+                            "provider_replayed": repaired["replayed"],
+                            "measurement_coverage": measurement_coverage}
                 except (ValueError, KeyError, IndexError):
                     pass  # Keep the original rejection if the single repair also fails.
             return {
@@ -316,6 +432,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
                 "sources": selected,
                 "request_sha256": digest(payload),
                 "provider_replayed": raw["replayed"],
+                "measurement_coverage": measurement_coverage,
             }
         return {
             "status": "grounded_candidate",
@@ -326,6 +443,7 @@ def synthesize(question, result, generation_id, *, provider_factory=FastProvider
             "served_provider": raw["response"].get("provider"),
             "request_sha256": digest(payload),
             "provider_replayed": raw["replayed"],
+            "measurement_coverage": measurement_coverage,
             "qualification": "Citation IDs, literal support quotes and numerical tokens are checked; semantic entailment is evaluated separately, not guaranteed by these checks.",
         }
     finally:

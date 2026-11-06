@@ -7,6 +7,7 @@ Every route measurement uses the typed operation and cached query vector saved
 by ``evaluate_final_demo.py``. Scan references are deliberately excluded.
 """
 
+import argparse
 import json
 import math
 import os
@@ -40,12 +41,25 @@ PHYSICAL_CONTRACT = Path("artifacts/revamp/final-demo-v1/physical-contract.json"
 COST_BINDING = Path("artifacts/revamp/final-demo-v1/cost-binding.json")
 EVALUATOR = Path("scripts/evaluate_final_demo.py")
 BINDER = Path("scripts/bind_final_demo_costs.py")
+V1_EVALUATOR_SHA256 = "6deb945020ff21986b790ff0863ab7e6de607e90362d7f80f9173b29e8ba1d20"
 ROUTE_ORDER_SALT = "final-demo-route-replay-v1"
 NUMERICAL_CATEGORIES = {"numerical", "chart", "semantic"}
 
 
 def repo_path(path):
     return REPO / path
+
+
+def evaluation_root(version="v1", output_dir=None):
+    if output_dir is not None:
+        return Path(output_dir)
+    return EVALUATION if version == "v1" else EVALUATION.parent / f"evaluation-{version}"
+
+
+def replay_root(version="v1", output_dir=None):
+    if output_dir is not None:
+        return Path(output_dir)
+    return REPLAY if version == "v1" else REPLAY.parent / f"route-replay-{version}"
 
 
 def atomic_json(path, value):
@@ -67,9 +81,9 @@ def require_file(path, label):
     return full
 
 
-def validate_inputs():
-    manifest_path = require_file(EVALUATION / "manifest.json", "frozen evaluation manifest")
-    complete_path = require_file(EVALUATION / "complete.json", "completed final evaluation marker")
+def validate_inputs(evaluation_dir=EVALUATION):
+    manifest_path = require_file(evaluation_dir / "manifest.json", "frozen evaluation manifest")
+    complete_path = require_file(evaluation_dir / "complete.json", "completed final evaluation marker")
     manifest = read(manifest_path)
     complete = read(complete_path)
 
@@ -86,12 +100,15 @@ def validate_inputs():
     expected_bindings = {
         "descriptor_sha256": DESCRIPTOR,
         "workload_sha256": WORKLOAD,
-        "script_sha256": EVALUATOR,
     }
     for field, path in expected_bindings.items():
         expected = manifest.get(field)
         if not expected or sha(require_file(path, field)) != expected:
             raise ValueError(f"The frozen evaluation {field} binding no longer matches {path}")
+    evaluator_sha = manifest.get("script_sha256")
+    expected_evaluator_sha = V1_EVALUATOR_SHA256 if manifest.get("version") is None else sha(EVALUATOR)
+    if evaluator_sha != expected_evaluator_sha:
+        raise ValueError("The frozen evaluation script binding no longer matches its version")
     for path, expected in manifest.get("code", {}).items():
         current = repo_path(path)
         if not current.is_file() or sha(current) != expected:
@@ -436,8 +453,8 @@ def measure_operation(api, question, item, vector_archive):
     }
 
 
-def open_vectors(question_id):
-    path = repo_path(EVALUATION / "vectors" / "engine" / (digest(question_id)[:20] + ".npz"))
+def open_vectors(question_id, evaluation_dir=EVALUATION):
+    path = repo_path(evaluation_dir / "vectors" / "engine" / (digest(question_id)[:20] + ".npz"))
     if not path.is_file():
         return None
     return np.load(path, allow_pickle=False)
@@ -516,10 +533,13 @@ def prediction_error_summary(operations):
     }
 
 
-def run():
-    if repo_path(REPLAY).exists() and any(repo_path(REPLAY).iterdir()):
-        raise ValueError(f"Refusing to overwrite prior replay artifacts in {REPLAY}")
-    evaluation = validate_inputs()
+def run(version="v1", evaluation_dir=None, output_dir=None):
+    evaluation_dir = evaluation_root(version, evaluation_dir)
+    replay_dir = replay_root(version, output_dir)
+    protocol = f"final-demo-route-replay-{version}"
+    if repo_path(replay_dir).exists() and any(repo_path(replay_dir).iterdir()):
+        raise ValueError(f"Refusing to overwrite prior replay artifacts in {replay_dir}")
+    evaluation = validate_inputs(evaluation_dir)
     manifest = evaluation["manifest"]
     faiss.omp_set_num_threads(int(manifest["faiss_threads"]))
     api = EvidenceAPI(REPO, descriptor_path=str(DESCRIPTOR), verify=True)
@@ -532,7 +552,7 @@ def run():
 
         for question in evaluation["questions"]:
             filename = digest(question["id"])[:20] + ".json"
-            saved_path = require_file(EVALUATION / "engine" / filename, f"captured engine response for {question['id']}")
+            saved_path = require_file(evaluation_dir / "engine" / filename, f"captured engine response for {question['id']}")
             saved = read(saved_path)
             if saved.get("id") != question["id"] or saved.get("category") != question["category"]:
                 raise ValueError(f"Captured engine response identity changed for {question['id']}")
@@ -544,7 +564,7 @@ def run():
             unmatched_trace_count += len(issues)
             failed_answer_count += len(failed_matches)
             unclassified_count += len(unclassified)
-            vector_archive = open_vectors(question["id"])
+            vector_archive = open_vectors(question["id"], evaluation_dir)
             per_question = []
             try:
                 for answer_step in matched:
@@ -596,7 +616,7 @@ def run():
             })
 
         operation_report = {
-            "protocol": "final-demo-route-replay-v1",
+            "protocol": protocol,
             "questions": questions_out,
             "operations": operations_out,
             "matching": {
@@ -614,7 +634,7 @@ def run():
             for category in sorted(NUMERICAL_CATEGORIES)
         }
         report = {
-            "protocol": "final-demo-route-replay-v1",
+            "protocol": protocol,
             "input_manifest_sha256": evaluation["manifest_sha256"],
             "qualification": (
                 "One deterministic shuffled measurement pass per captured answer operation, including a fresh measurement of the selected route. "
@@ -639,10 +659,10 @@ def run():
             },
             "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         }
-        if repo_path(REPLAY).exists() and any(repo_path(REPLAY).iterdir()):
-            raise ValueError(f"Replay artifacts appeared while this pass was running: {REPLAY}")
+        if repo_path(replay_dir).exists() and any(repo_path(replay_dir).iterdir()):
+            raise ValueError(f"Replay artifacts appeared while this pass was running: {replay_dir}")
         output_manifest = {
-            "protocol": "final-demo-route-replay-v1",
+            "protocol": protocol,
             "input_evaluation_manifest_sha256": evaluation["manifest_sha256"],
             "input_evaluation_complete_sha256": evaluation["complete_sha256"],
             "descriptor_sha256": sha(repo_path(DESCRIPTOR)),
@@ -657,11 +677,11 @@ def run():
         }
         report["operations_sha256"] = digest(operation_report)
         output_manifest["report_sha256"] = digest(report)
-        atomic_json(REPLAY / "manifest.json", output_manifest)
-        atomic_json(REPLAY / "operations.json", operation_report)
-        atomic_json(REPLAY / "report.json", report)
+        atomic_json(replay_dir / "manifest.json", output_manifest)
+        atomic_json(replay_dir / "operations.json", operation_report)
+        atomic_json(replay_dir / "report.json", report)
         print(json.dumps({
-            "artifact_directory": str(REPLAY),
+            "artifact_directory": str(replay_dir),
             "answer_operations": report["overall"]["answer_operations"],
             "fully_equivalent_operations": report["overall"]["fully_equivalent_operations"],
             "selected_exact_fastest_rate": report["overall"]["selected_exact_fastest_rate"],
@@ -674,4 +694,9 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--version", choices=["v1", "v2"], default="v1")
+    parser.add_argument("--evaluation-dir", type=Path, help="Completed evaluation directory; defaults to evaluation-<version>")
+    parser.add_argument("--output-dir", type=Path, help="Replay artifact directory; defaults to route-replay-<version>")
+    args = parser.parse_args()
+    run(args.version, args.evaluation_dir, args.output_dir)

@@ -58,3 +58,7 @@ Use existing saved source/evaluation data first. Run only tests that verify chan
 - M4 complete. Dashboard supports three featured examples, browsing all questions, cited evidence, compiled query, trace replay and optional measured alternatives. Browser checks covered numerical, chart, semantic, measured comparison, Enter submission and a 390px viewport. Empty submission is browser constrained. Reduced-motion handling and error rendering were inspected in code, without an additional induced network failure or OS reduced-motion test.
 - Verification used focused tests and syntax/contract checks. The independent final review agent hit its usage limit. Root completed a focused integration review instead.
 - Remaining limitations are recorded in the final report. The 90% complete-answer aspiration and minimum-four-use hybrid-route targets were not achieved. These results do not establish blind generalization or an end-to-end speedup.
+
+## Accuracy follow-up, November 6
+
+Keep the same frozen 80 questions, sources, grading policy, six primary routes and cost-based selection. Diagnose the saved failures, improve source/region discovery and bounded evidence assembly, then run one versioned evaluation and estimator replay. Preserve v1 outcomes. Report category accuracy, route distribution and predicted-time errors alongside fastest-route rates. Use focused regression checks, with no score-based question replacement or forced route selection.

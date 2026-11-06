@@ -17,6 +17,7 @@ from evidence_planner.revamp.grounded_query import (
     Program,
     RowPredicate,
     Selection,
+    validate_source_table_context,
     compile_question,
 )
 from evidence_planner.revamp.row_predicates import apply
@@ -142,6 +143,41 @@ def test_separate_results_preserve_reporting_papers_without_adding_benchmark():
     papers = {p: {"short_name": p} for p in ("Alpha", "Beta", "Arena")}
     assert multi_paper_hints("Give separate results: Alpha's cost and Beta's improvement on Arena.",
                              papers, ["Alpha"]) == ["Alpha", "Beta"]
+
+
+def test_same_complete_rows_and_header_do_not_hide_distinct_table_contexts():
+    from types import SimpleNamespace
+
+    row_labels = {"row0": "Task Log (text)", "row1": "Screenshots (vision)",
+                  "row2": "Screenshot + Final Response (multimodal)"}
+    columns, aliases, facts = {}, {"c0": "g0", "c1": "g1"}, {}
+    for i, (region, caption, values) in enumerate((
+        ("region:validator", "Table 2: Validator accuracy by website.", [70.0, 56.25, 75.0]),
+        ("region:success", "Table 4: Success rate by website.", [70.0, 63.18, 85.71]),
+    )):
+        record_ids = {}
+        for row, value in zip(row_labels, values):
+            record = f"measurement:{i}:{row}"
+            record_ids[row] = record
+            facts[record] = {"data": {"value": {"kind": "printed", "value": str(value)}}}
+        columns[f"g{i}"] = {"paper_id": "paper", "region_id": region, "header": "Huggingface",
+                             "datatype": "number", "unit": "percent", "rows": record_ids,
+                             "caption": caption}
+    catalog = SimpleNamespace(columns=columns, aliases=aliases,
+        row_aliases={f"r{i}": row for i, row in enumerate(row_labels)}, facts=facts,
+        context={"region:validator": [], "region:success": []},
+        row_data=lambda row: {"label": row_labels[row]})
+    selection = Selection(column="c0", rows=["r0", "r1", "r2"])
+    program = SimpleNamespace(steps=[SimpleNamespace(selections=[selection])])
+    ambiguous = "In the paper's Huggingface results, what mean is reported for Task Log, Screenshots, and Screenshot + Final Response?"
+    with pytest.raises(ValueError, match="multiple tables"):
+        validate_source_table_context(program, catalog, ambiguous)
+
+    validate_source_table_context(program, catalog, "What is the mean of the three rows in Table 2?")
+    with pytest.raises(ValueError, match="conflicts with the question"):
+        validate_source_table_context(program, catalog, "What is the mean success rate for the Task Log, Screenshots, and Screenshot + Final Response rows?")
+    correct_table = SimpleNamespace(steps=[SimpleNamespace(selections=[Selection(column="c1", rows=["r0", "r1", "r2"])])])
+    validate_source_table_context(correct_table, catalog, "What is the mean success rate for the Task Log, Screenshots, and Screenshot + Final Response rows?")
 
 
 

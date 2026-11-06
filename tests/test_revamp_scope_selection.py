@@ -2,7 +2,11 @@ from types import SimpleNamespace
 
 import pytest
 
-from evidence_planner.revamp.grounded_query import Scope
+from evidence_planner.revamp.grounded_query import (
+    Scope,
+    preserve_linked_measurement_contract,
+    requests_linked_measurements,
+)
 from evidence_planner.revamp.scope_selection import bound_attributes, reporting_papers, schema
 
 PAPERS = {"a": {"short_name": "Agent-Oak"}, "b": {"short_name": "ExampleArena"}}
@@ -35,6 +39,36 @@ def test_numerical_scope_requires_a_known_nonempty_region_but_explanations_do_no
     assert "minItems" not in other["properties"]["regions"]
     assert numeric['properties']['answer_contract']['enum'] == ['exact_operation']
     assert other['properties']['answer_contract']['enum'] == ['explanation', 'qualitative_comparison']
+
+
+@pytest.mark.parametrize("question", [
+    "Find WALT passages about tools and evaluation and show the linked measured results with metrics and citations.",
+    "Find AutoWebWorld passages about construction costs and show their linked numerical measurements with units.",
+    "Across papers in this collection, report each linked measure with its metric name, unit, and source citation.",
+])
+def test_explicit_linked_measurement_requests_keep_the_hybrid_join(question):
+    assert requests_linked_measurements(question)
+
+
+@pytest.mark.parametrize("question", [
+    "Find passages about WALT tools and evaluation.",
+    "What average relative improvement in success rate is reported?",
+    "How does the agent's failure pattern change?",
+    "Why do linked model parameters help the agent?",
+    "What are linked measurements?",
+    "Why are linked measurements difficult to extract?",
+])
+def test_passages_without_an_explicit_linked_measurement_request_stay_semantic(question):
+    assert not requests_linked_measurements(question)
+
+
+def test_explicit_linked_measurements_promote_only_semantic_scope_to_hybrid():
+    semantic = Scope(kind="semantic", paper_ids=[], regions=[], labels=["passage"], purpose="explanation")
+    numeric = Scope(kind="numerical", paper_ids=["a"], regions=["region:x"], labels=["table_row"], purpose="explanation")
+    question = "Across papers in this collection, report each linked measure with its metric name and unit."
+    assert preserve_linked_measurement_contract(semantic, question).kind == "hybrid"
+    assert semantic.answer_contract == "explanation"
+    assert preserve_linked_measurement_contract(numeric, question).kind == "numerical"
 
 
 def test_full_title_does_not_hide_a_separate_short_name_reporting_source():

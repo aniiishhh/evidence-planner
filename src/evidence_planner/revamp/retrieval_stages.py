@@ -33,31 +33,36 @@ def lexical_candidates(index, question, papers, captions, *, focused_query=""):
 
 
 def explanation_stages(query: RetrievalQuery, region_papers):
-    """Add bounded, separately planned prose access only for scoped explanations.
+    """Add bounded prose access for scoped explanations and linked evidence.
 
     A figure selection restricts figure retrieval, but its crop is not the whole
     method section. Passage retrieval stays within the selected reporting papers.
-    Numerical populations, hybrid source joins and literal prompt requests keep
-    their original contracts.
+    Hybrid passage retrieval keeps the hybrid contract so only measurements
+    linked to those passages' source regions are joined.
     """
     if (
-        query.kind != "semantic"
+        query.kind not in {"semantic", "hybrid"}
         or query.retrieval_purpose != "explanation"
         or "passage" not in query.labels
-        or not query.region_ids
     ):
         return [query]
     selected_papers = {region_papers[rid] for rid in query.region_ids}
     if query.paper_ids and selected_papers - set(query.paper_ids):
         raise ValueError("Selected evidence regions conflict with the reporting-paper scope")
-    paper_ids = query.paper_ids or tuple(sorted(selected_papers))
+
+    # Region-free requests already search their full paper/corpus in one pass.
+    # A second pass is useful only when selected evidence regions could crowd
+    # prose out of the original top-k.
+    if not query.region_ids:
+        return [query]
+
     passages = query.model_copy(update={
-        "paper_ids": paper_ids,
+        "paper_ids": query.paper_ids or tuple(sorted(selected_papers)),
         "labels": ("passage",),
         "region_ids": (),
         "limit": min(query.limit, PASSAGE_LIMIT),
     })
-    if query.labels == ("passage",):
+    if query.labels == ("passage",) and query.kind == "semantic":
         return [passages]
     return [query, passages]
 

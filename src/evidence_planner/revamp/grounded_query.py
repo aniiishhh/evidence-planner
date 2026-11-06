@@ -57,6 +57,104 @@ class Scope(Strict):
         return self
 
 
+def requests_linked_measurements(question):
+    """Recognize requests to return prose/evidence with linked measured values."""
+    linked_values = re.search(
+        r"\b(?:linked|associated|corresponding)\b.{0,80}\b(?:measurements?|measures?|measured\s+results?)\b",
+        question,
+        re.I,
+    )
+    if not linked_values:
+        return False
+    actions = list(re.finditer(r"\b(?:find|show|report|retrieve|include|return|give|list|display|provide)\b",
+                               question, re.I))
+    return any(abs(action.start() - linked_values.start()) <= 140 for action in actions)
+
+
+def preserve_linked_measurement_contract(scope, question):
+    """Promote explicit linked evidence requests that were classified semantic."""
+    if scope.kind == "semantic" and requests_linked_measurements(question):
+        scope.kind = "hybrid"
+        scope.answer_contract = "explanation"
+    return scope
+
+
+def validate_source_table_context(program, catalog, question):
+    """Reject a numerical choice when identical row/header tables have distinct contexts.
+
+    Research papers often repeat the same modality, benchmark, or model rows in
+    separate tables. Literal row/header agreement cannot establish which
+    experiment a user means, so compare complete row-label populations and the
+    native table context before accepting a source selection.
+    """
+    from evidence_planner.revamp.source_context import terms
+
+    question_terms = {term for term in terms(question) if not term.isdecimal()}
+    question_terms.update("table#" + number for number in re.findall(r"\btable\s+(\d+)\b", question, re.I))
+
+    def context_text(group):
+        region = group["region_id"]
+        parts = [group.get("caption", "")]
+        parts.extend(item.get("text", "") for item in getattr(catalog, "context", {}).get(region, [])
+                     if not item.get("ambiguous") and item.get("relation") != "same_page")
+        return " ".join(parts)
+
+    def context_terms(group):
+        text = context_text(group)
+        return set(terms(text)) | {"table#" + number for number in re.findall(r"\btable\s+(\d+)\b", text, re.I)}
+
+    def label(row_id):
+        return " ".join(re.findall(r"[a-z0-9]+", catalog.row_data(row_id)["label"].casefold()))
+
+    def values(group, labels):
+        found = []
+        for row_id, record_id in group["rows"].items():
+            row_label = label(row_id)
+            if row_label not in labels:
+                continue
+            fact = catalog.facts.get(record_id)
+            if fact:
+                found.append((row_label, fact["data"].get("value")))
+        return tuple(sorted((label, json.dumps(value, sort_keys=True)) for label, value in found))
+
+    for step in program.steps:
+        for selection in step.selections:
+            selected = catalog.columns[catalog.aliases[selection.column]]
+            selected_rows = ([catalog.row_aliases[row] for row in selection.rows]
+                             if selection.rows else list(selected["rows"]))
+            selected_labels = tuple(sorted(label(row_id) for row_id in selected_rows))
+            selected_label_set = set(selected_labels)
+            selected_values = values(selected, selected_label_set)
+            alternatives = []
+            for candidate in catalog.columns.values():
+                if (candidate["paper_id"] == selected["paper_id"]
+                    and candidate["region_id"] != selected["region_id"]
+                    and candidate["header"].casefold() == selected["header"].casefold()
+                    and candidate["datatype"] == selected["datatype"]
+                    and candidate.get("unit") == selected.get("unit")
+                ):
+                    candidate_rows = {label(row_id) for row_id in candidate["rows"]}
+                    if (not selection.rows and candidate_rows != selected_label_set) or (
+                        selection.rows and not selected_label_set <= candidate_rows
+                    ):
+                        continue
+                    if values(candidate, selected_label_set) != selected_values:
+                        alternatives.append(candidate)
+            if not alternatives:
+                continue
+
+            selected_score = len(question_terms & context_terms(selected))
+            alternative_scores = [
+                (len(question_terms & context_terms(candidate)), candidate)
+                for candidate in alternatives
+            ]
+            best_alternative = max(score for score, _ in alternative_scores)
+            if best_alternative > selected_score:
+                raise ValueError("The selected table context conflicts with the question; choose the matching source experiment")
+            if best_alternative == selected_score:
+                raise ValueError("The question matches multiple tables with the same complete row labels and headers but different source contexts; specify the metric or experiment")
+
+
 class AttributeFilter(Strict):
     attribute_id: str
     state: Literal["present", "absent"]
@@ -209,6 +307,12 @@ If source_request is present, execute question: it is assembled from literal use
 
 VERIFY_PROMPT = COMPILE_PROMPT + """
 Independently translate the ORIGINAL request into a typed program, without seeing another model's proposal. Account for every user condition from the source aliases and fields. Select actual row/column identities; do not answer or calculate values. The engine validates source identity, continuation unions, units, completeness and operator mechanics. Do not invent extra dataset subsets or reject an intent just because a table has unresolved OTHER cells. Unresolved means the question's requested entities/conditions cannot be mapped to the source schema. Return the Program schema, not a prose opinion or approval."""
+
+TABLE_CONTEXT_GUIDANCE = """
+When several source tables have the same measurement header and complete row-label population, use each table's caption and attached source context to match the requested metric/experiment. If those contexts differ and the user wording does not distinguish them, return unresolved instead of selecting by alias order or treating matching rows as proof that the tables are interchangeable. Apply explicit metric, benchmark, modality and experiment wording to both the table context and the complete requested row labels before selecting source aliases.
+"""
+COMPILE_PROMPT += TABLE_CONTEXT_GUIDANCE
+VERIFY_PROMPT += TABLE_CONTEXT_GUIDANCE
 
 # Both translators receive the same executable contract; no unexecuted prose
 # filter is accepted merely because two models repeat it.
@@ -491,6 +595,10 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             retrieval.append(info)
             previous_regions = tuple(payload["source_regions"])
             scope = call(api, Scope, SCOPE_PROMPT, request, 1800, schema_override=scope_schema)
+            # A retrieved passage and its region-linked measurements form one
+            # evidence unit. Preserve that join if the scope model only
+            # recognized the explanatory phrasing.
+            preserve_linked_measurement_contract(scope, question)
             if source_request or hinted or scope.kind == "numerical" or scope.multi_requests:
                 # Explicit reporting sources and per-paper requests are always
                 # bounded to their nominated sources. A catalog shortlist is
@@ -634,6 +742,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
                 _, spans = apply_memberships(step, catalog, wire["list_memberships"])
                 supports.update({s["id"]: s for s in spans})
             validate_program(value, catalog, scope.regions, question)
+            validate_source_table_context(value, catalog, question)
             prune_redundant_steps(value, catalog)
             if source_request:
                 validate_source_request(value, catalog, source_request)

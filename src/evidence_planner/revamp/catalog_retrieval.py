@@ -6,15 +6,43 @@ exhaustive scientific population. No embedding requests or QA references enter i
 
 import json
 import math
+import re
 from collections import Counter, OrderedDict, defaultdict
 from time import perf_counter
 
 from evidence_planner.revamp.scope_selection import bound_attributes, normalized
-from evidence_planner.revamp.source_context import terms
+from evidence_planner.revamp.source_context import terms as source_terms
 
 MAX_PAYLOAD_BYTES = 24000
 INITIAL_LIMIT = 12
 SEMANTIC_CACHE_SIZE = 32
+
+
+def terms(text):
+    """Keep compound names while also matching their ordinary word components."""
+    tokens = source_terms(text)
+    components = [part for token in tokens if "-" in token
+                  for part in source_terms(token.replace("-", " "))]
+    return tokens + components
+
+
+def figure_metadata(records):
+    """Expose existing structural labels for schema discovery, without chart values."""
+    result = {}
+    for record in records:
+        data = record["data"]
+        rid = data.get("region_id") or next(
+            (parent for parent in record.get("parent_ids", []) if parent.startswith("region:")), None)
+        if not rid:
+            continue
+        rid = rid if rid.startswith("region:") else "region:" + rid
+        result[rid] = {
+            "axes": [{key: axis[key] for key in ("label", "side", "scale") if key in axis}
+                     for axis in data.get("axes", []) if axis.get("label")],
+            "legend_labels": list(dict.fromkeys(item["label"] for item in data.get("series", [])
+                                                if item.get("label"))),
+        }
+    return result
 
 
 def size(value):
@@ -36,8 +64,10 @@ class CatalogIndex:
             region = regions[rid]
             if record["data"].get("continuation_of"):
                 region["continuation_of"] = "region:" + record["data"]["continuation_of"]
-            if rid in catalog.chart_metadata:
-                region["chart_metadata"] = catalog.chart_metadata[rid]
+            chart = dict(catalog.chart_metadata.get(rid, {}))
+            chart.update(getattr(catalog, "figure_metadata", {}).get(rid, {}))
+            if chart:
+                region["chart_metadata"] = chart
         return cls(catalog, regions)
 
     def __init__(self, catalog, regions):
@@ -93,6 +123,18 @@ class CatalogIndex:
                     length = self.lengths[rid] / max(1, self.average)
                     scores[rid] += idf * frequency * 2.2 / (frequency + 1.2 * (.25 + .75 * length))
                     matched[rid].add(term)
+        # For structural requests, the requested field is a stronger location
+        # signal than incidental words in a paper title or unrelated caption.
+        wants_legend = bool(re.search(r"\b(legend|series)\b", question, re.I))
+        wants_axes = bool(re.search(r"\b(axes|axis)\b", question, re.I))
+        if wants_legend or wants_axes:
+            for rid in allowed:
+                chart = self.regions[rid].get("chart_metadata", {})
+                labels = chart.get("legend_labels", []) + chart.get("series", []) if wants_legend else [
+                    axis["label"] for axis in chart.get("axes", []) if axis.get("label")]
+                overlap = query_terms.intersection(terms(" ".join(labels)))
+                scores[rid] += sum(2 * math.log(1 + len(self.regions) / max(1, len(self.postings[term])))
+                                   for term in overlap)
         lexical_coverage = max((len(v) for v in matched.values()), default=0) / max(1, len(query_terms))
         # A named method is a useful ranking cue without imposing a reporting
         # restriction merely because its name is also a benchmark name.
