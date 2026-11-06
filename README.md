@@ -10,7 +10,7 @@ For example, a user can ask:
 
 The project follows the [original proposal](Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf). The main idea is to parse papers once, keep evidence with its source, and reuse it for many questions. An LLM translates the question and writes explanations; database code performs numerical filtering and arithmetic.
 
-**Current state:** 100 papers are ingested, and the query engine, planner, and teaching dashboard work. The frozen `final-demo-v1` demonstration contains **80 curated questions**: the grounded engine produced **66 complete answers**, compared with **37** for passage-only text RAG. Its separate offline route replay chose the measured fastest eligible route on 89 of 97 operations. These are scoped development results, not a blind estimate of performance on arbitrary papers or questions, and the replay does not establish a query speedup.
+**Current state:** 100 papers are ingested, and the query engine, planner, and teaching dashboard work. On the frozen 80-question `final-demo-v1` workload, the v2 grounded engine produced **71 complete answers**. The passage-only text RAG result remains **37/80**, reused from the validated v1 run; its latency and cost are historical baseline measurements. The separate v2 offline replay selected the measured fastest eligible route on 93 of 101 operations. These are scoped development results, not a blind estimate of performance on arbitrary papers or questions, and the replay does not establish a query speedup.
 
 ## Start here
 
@@ -53,16 +53,16 @@ Some words used throughout this guide:
 
 ## Main results
 
-These are the saved results for the **frozen, curated 80-question `final-demo-v1` demonstration**. Questions cover numerical results, charts, and semantic discovery. The evaluation used one fresh answer per system/question and a source-grounded automatic judge; partial answers are not counted as complete.
+These are the saved results for the **frozen, curated 80-question `final-demo-v1` demonstration**, reevaluated with the v2 engine. Questions cover numerical results, charts, and semantic discovery. The engine produced fresh answers and judgments in v2. Text RAG answers and judgments were reused from the validated v1 baseline with the same workload, sources, model, provider, and rubric; its timings and costs below are historical. A source-grounded automatic judge was used, and partial answers are not counted as complete.
 
 | Question category | Questions | Grounded engine complete | Passage-only text RAG complete |
 | --- | ---: | ---: | ---: |
 | Numerical calculations | 30 | **25/30 — 83.3%** | 6/30 — 20.0% |
-| Charts | 25 | **19/25 — 76.0%** | 6/25 — 24.0% |
-| Semantic questions | 25 | 22/25 — 88.0% | **25/25 — 100%** |
-| **Overall** | **80** | **66/80 — 82.5%** | **37/80 — 46.3%** |
+| Charts | 25 | **23/25 — 92.0%** | 6/25 — 24.0% |
+| Semantic questions | 25 | **23/25 — 92.0%** | **25/25 — 100%** |
+| **Overall** | **80** | **71/80 — 88.8%** | **37/80 — 46.3%** |
 
-The grounded engine produced **66 complete, 6 partial, 3 wrong, and 5 unanswered** results. Text RAG produced **37 complete, 5 partial, 5 wrong, and 33 unanswered**. “Unanswered” includes requests blocked because the source, interpretation, or calculation could not be supported.
+The v2 grounded engine produced **71 complete, 3 partial, 3 wrong, and 3 unanswered** results. The reused text baseline produced **37 complete, 5 partial, 5 wrong, and 33 unanswered**. “Unanswered” includes requests blocked because the source, interpretation, or calculation could not be supported.
 
 ### What is the text-only RAG comparison?
 
@@ -70,14 +70,14 @@ RAG means retrieving relevant passages and giving them to an LLM to answer. Our 
 
 For example, text RAG can explain a method from a paragraph. If a question needs numbers buried in a table, or the shape of a curve, those passages may not contain the answer. Evidence Planner can retrieve structured values or the actual image instead.
 
-| Overall measurement | Grounded engine | Passage-only text RAG |
+| Overall measurement | Grounded engine v2 | Passage-only text RAG (reused v1 baseline) |
 | --- | ---: | ---: |
-| Median end-to-end time per question | 6.23 seconds | 2.00 seconds |
-| Known answer-chat cost across 80 questions | $0.1726 | $0.0581 |
+| Median end-to-end time per question | 7.46 seconds, fresh | 2.00 seconds, historical |
+| Known answer-chat cost across 80 questions | $0.1722, fresh | $0.0581, historical |
 
-The engine completed more answers overall and led on the numerical and chart subsets; text RAG completed all 25 semantic questions while the engine completed 22. In this run, the engine also had higher median latency and known answer-chat cost. Latency is descriptive under concurrent inference, not a controlled speed test. Cost covers provider-reported answer chats only, excluding embeddings, ingestion, grading, and other runs.
+The engine completed more answers overall and led on the chart subset. Numerical accuracy remained 25/30; within that category it completed 21/22 direct-calculation questions and 4/8 linked-measurement questions. Text RAG completed all 25 semantic questions while the engine completed 23. Latency is descriptive under concurrent inference, not a controlled speed test. Cost covers provider-reported answer chats only, excluding embeddings, ingestion, grading, and other runs.
 
-This is a curated demonstration, not a representative sample of papers or questions; scores do not establish blind generalization. The automatic judge is not a set of human gold labels. Chart questions are deliberately selected and use 17 source-image questions and 8 stored-metadata questions. The [current answer report](docs/results/final-demo-v1.md) summarizes chart modes, route use, and remaining gaps. Its [JSON companion](docs/results/final-demo-v1.json) includes every question and outcome. The older [295-question development report](docs/results/accuracy-routing-v2.md) is retained as historical work and is not the current headline result.
+This is a curated demonstration, not a representative sample of papers or questions; scores do not establish blind generalization. The automatic judge is not a set of human gold labels. Chart questions are deliberately selected and use 17 source-image questions and 8 stored-metadata questions. The [current v2 results report](docs/results/final-demo-v2.md) summarizes chart modes, numerical subcategories, route use, and remaining gaps. Its [JSON companion](docs/results/final-demo-v2.json) includes every question and outcome. The original [v1 paired evaluation](docs/results/final-demo-v1.md) is preserved as historical work, as is the [295-question development report](docs/results/accuracy-routing-v2.md).
 
 ### Where did the questions and expected answers come from?
 
@@ -461,18 +461,18 @@ A **posting list** is a shortcut from a column or region to its record IDs. A **
 
 There are **six primary routes** across numerical, semantic, and linked-measurement operations. Three scan routes remain reference implementations. Eligibility depends on the request and available data. FAISS search is exact in this project.
 
-The frozen 80-question run recorded these selected answer-step traces. A question can have several steps. Counts include any failed-step traces and exclude compiler/context searches.
+The v2 engine run recorded these selected answer-step traces. A question can have several steps. Counts include any failed-step traces and exclude compiler/context searches.
 
 | Route | Selected steps | Share |
 | --- | ---: | ---: |
-| N_POST | 15 | 15.5% |
-| N_ORDER | 7 | 7.2% |
-| P05 | 53 | 54.6% |
-| P06 | 17 | 17.5% |
-| P05_POST | 2 | 2.1% |
-| P06_POST | 3 | 3.1% |
+| N_POST | 15 | 14.9% |
+| N_ORDER | 7 | 6.9% |
+| P05 | 56 | 55.4% |
+| P06 | 14 | 13.9% |
+| P05_POST | 3 | 3.0% |
+| P06_POST | 6 | 5.9% |
 
-All six appear. The two linked-measurement routes fall short of our target of four uses each. We curated different question patterns before freezing the set. The running optimizer uses estimated costs and has no rotation rule or route quota.
+All six appear. P05_POST remains below the target of four uses; P06_POST reached six. P05 accounts for 56/101 selected traces (55.4%), just above the roughly 55% target. We curated different question patterns before freezing the set. The running optimizer uses estimated costs and has no rotation rule or route quota.
 
 ### A concrete comparison of routes
 
@@ -492,7 +492,7 @@ For mixed search, a semantic hit is joined to measurements through explicit sour
 
 The planner does not try to use every route equally. A full scan can remain useful for correctness checks even when indexed access wins on the available workload. We time these alternatives during physical studies to check that the chosen methods have a real advantage.
 
-One natural-language question can also cause catalog nomination, source-context lookup, and final answer retrieval. This run recorded **97 selected answer-step traces and 63 additional dispatches**, for **160 engine dispatches**. The passage-only baseline separately made 80 P06 searches. These counts describe database operations, rather than separate user questions.
+One natural-language question can also cause catalog nomination, source-context lookup, and final answer retrieval. The v2 engine recorded **101 selected answer-step traces and 55 additional dispatches**, for **156 engine dispatches**. The reused passage-only baseline separately made 80 P06 searches. These counts describe database operations, rather than separate user questions.
 
 ## The estimator
 
@@ -512,20 +512,20 @@ For that update, 704 operations/probes plus pause checks produced **402 training
 
 ### How it did on the final questions
 
-After the answer run, we replayed the captured typed operations with their cached query vectors. We measured each eligible primary alternative once, including a fresh measurement of the chosen route. No model calls or new answer generation were needed. All 97 operations returned equivalent outputs across their eligible alternatives.
+After the v2 answer run, we replayed the captured typed operations with their cached query vectors. We measured each eligible primary alternative once, including a fresh measurement of the chosen route. No model calls or new answer generation were needed. All 101 operations returned equivalent outputs across their eligible alternatives.
 
 | Category | Operations | Chosen route was fastest | Chosen route within 20% of fastest |
 | --- | ---: | ---: | ---: |
-| Numerical | 31 | 23/31 | 27/31 |
-| Chart | 31 | 31/31 | 31/31 |
+| Numerical | 33 | 25/33 | 29/33 |
+| Chart | 33 | 33/33 | 33/33 |
 | Semantic | 35 | 35/35 | 35/35 |
-| **Overall** | **97** | **89/97 — 91.8%** | **93/97 — 95.9%** |
+| **Overall** | **101** | **93/101 — 92.1%** | **97/101 — 96.0%** |
 
-The mean chosen-time / fastest-time ratio was **1.019×**. These are single-pass local measurements with resident indexes. They describe route ranking for this workload and do not establish cold-start performance or an end-to-end speedup.
+The mean chosen-time / fastest-time ratio was **1.017×**. These are single-pass local measurements with resident indexes. They describe route ranking for this workload and do not establish cold-start performance or an end-to-end speedup.
 
-The estimated milliseconds remain poorly calibrated in this replay. Across 192 candidate-route measurements, median absolute error was **8.02 ms** and median absolute percentage error was **414.7%**. The estimator often identifies the faster route while substantially overestimating its duration. The final workload reused the compatible trained model after verifying that physical operators, features, data generation, vectors, and runtime settings were unchanged. It introduced no new fit.
+The estimated milliseconds remain poorly calibrated in this replay. Across 200 candidate-route measurements, median absolute error was **7.91 ms** and median absolute percentage error was **399.2%**. The estimator often identifies the faster route while substantially overestimating its duration. The v2 replay reused the compatible trained model; it was not retrained for this workload.
 
-The [final results report](docs/results/final-demo-v1.md) contains the category breakdown. Earlier model-training details are retained in the [training report](docs/results/estimator-choice-v2.md).
+The [v2 results report](docs/results/final-demo-v2.md) contains the category and route breakdown. Earlier model-training details are retained in the [training report](docs/results/estimator-choice-v2.md). The original [v1 evaluation report](docs/results/final-demo-v1.md) remains available for comparison.
 
 ### Understanding the three different meanings of “accuracy”
 
@@ -658,12 +658,12 @@ Record/byte counters describe application-level work. They are not exact physica
 
 | Part | Current position |
 | --- | --- |
-| Table evidence and arithmetic | Exact operators and source links work. The numerical group has 25/30 complete answers, including linked-evidence questions. |
-| Chart answering | Both stored metadata and original-image answering work. The chart group has 19/25 complete answers. Ambiguous figure selection and some visual requests still fail. |
-| Semantic explanations | 22/25 complete, compared with 25/25 for text RAG. Some broad requests miss required details. |
+| Table evidence and arithmetic | Exact operators and source links work. The numerical group has 25/30 complete answers: 21/22 direct calculations and 4/8 linked-measurement requests. |
+| Chart answering | Both stored metadata and original-image answering work. The chart group has 23/25 complete answers. Ambiguous figure selection and some visual requests still fail. |
+| Semantic explanations | 23/25 complete, compared with 25/25 for the reused text baseline. Some broad requests miss required details. |
 | Cross-paper comparison | Deferred. Broad discovery returns separate cited sources without numerical pooling. |
-| Physical planning | Six primary routes appear. P05 is 54.6% of selected traces, while linked routes remain underrepresented. |
-| Estimator | 89/97 fastest in a single local replay. Absolute millisecond predictions remain poorly calibrated. |
+| Physical planning | All six primary routes appear in v2. P05 is 55.4% of selected traces; P05_POST remains below the four-use target. |
+| Estimator | 93/101 fastest in a single local replay. Absolute millisecond predictions remain poorly calibrated. |
 | Larger-scale testing | The 100-paper corpus and separate 50K mocks exist. Targeted mock checks do not cover every possible query. |
 
 A planner can choose the fastest implementation of a wrongly compiled request. A synthesizer can also misread correctly retrieved evidence. Those are different failures, which is why we keep source selection, operation correctness, route choice, and final-answer grading separate.
@@ -723,4 +723,4 @@ Completed runs are tied to saved inputs/code/model settings. A changed implement
 | `scripts/` and `tests/` | Ingestion/evaluation commands and focused checks |
 | `data/` and local `artifacts/` | Manifests, references, published data, and saved runs |
 
-For details, see [final results](docs/results/final-demo-v1.md), [remaining-work plan](docs/final-delivery-plan.md), [script guide](scripts/README.md), and [document index](docs/README.md).
+For details, see [current v2 results](docs/results/final-demo-v2.md), the [original v1 paired results](docs/results/final-demo-v1.md), the [delivery plan](docs/final-delivery-plan.md), [script guide](scripts/README.md), and [document index](docs/README.md).

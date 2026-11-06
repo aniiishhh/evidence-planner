@@ -426,6 +426,13 @@ def render(result, replay=None, operations=None, *, evaluation_run, replay_path)
         linked_count = linked.get("questions", 0)
         linked_complete = linked.get("grades", {}).get("complete", 0)
         lines.append(f"- Linked measurement questions complete: {linked_complete}/{linked_count}.")
+    if result.get("version") == "v2":
+        lines += [
+            "- Compared with the same frozen v1 questions, charts improved from 19/25 to 23/25 and semantic answers from 22/25 to 23/25. Numerical completeness stayed at 25/30.",
+            "- Direct calculations remain 21/22 complete. Linked evidence is 4/8, with missed aggregate/source context, irrelevant linked examples and drafts rejected by numerical support checks.",
+            "- Some individual linked questions regressed while others improved. The aggregate numerical score alone does not establish regression-free behavior.",
+            "- All six routes occur, but P05 is 56/101 selected steps (55.4%) and P05_POST has only three uses, below the four-use target. No routing quota was added.",
+        ]
     lines += [
         "- This curated 80-question demonstration does not represent all papers or user questions.",
         "- Scores are comparisons against the frozen reference set and should not be read as a controlled comparison with older question collections.", "",

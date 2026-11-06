@@ -1,0 +1,2776 @@
+{
+  "version": "v2",
+  "policy": "Curated source-supported demonstration, frozen before this run. One fresh engine answer and judgment per question; validated text answers and judgments are reused. No cross-paper numerical comparisons; broad discovery may cite separate papers. Only NL question text enters the engine; reference/mode/route intent never enters compilation. Text RAG sees literal passages only and constrained citation IDs. Engine actual chart evidence mode is observed, not supplied. All failures retained. No score-driven retries. Inference latency under concurrent workers is descriptive. Physical alternative timing is a separate replay, not extra hidden answer work.",
+  "manifest_sha256": "109e4bcf97562c36bc4bb9d7d4f679a31039ae3f3c2db8a90f5b7a66ce38610a",
+  "timing_provenance": {
+    "engine": "fresh for this evaluation",
+    "text": "reused from manifest a2efac0628afe754eeb8682202bad25535b15b86fca886bc3763bb905b08f013"
+  },
+  "overall": {
+    "engine": {
+      "questions": 80,
+      "grades": {
+        "complete": 71,
+        "unanswered": 3,
+        "wrong": 3,
+        "partial": 3
+      },
+      "successes": 71,
+      "median_seconds": 7.455117917037569,
+      "known_answer_cost_usd": 0.172232638,
+      "timing_origin": "fresh",
+      "answer_routes": {
+        "P05": 56,
+        "N_POST": 15,
+        "N_ORDER": 7,
+        "P05_POST": 3,
+        "P06_POST": 6,
+        "P06": 14
+      },
+      "all_routes": {
+        "P05": 74,
+        "P06": 51,
+        "N_POST": 15,
+        "N_ORDER": 7,
+        "P05_POST": 3,
+        "P06_POST": 6
+      }
+    },
+    "text": {
+      "questions": 80,
+      "grades": {
+        "complete": 37,
+        "unanswered": 33,
+        "wrong": 5,
+        "partial": 5
+      },
+      "successes": 37,
+      "median_seconds": 1.9976446254877374,
+      "known_answer_cost_usd": 0.05810994,
+      "timing_origin": "reused from evaluation-v1",
+      "answer_routes": {},
+      "all_routes": {
+        "P06": 80
+      }
+    }
+  },
+  "categories": {
+    "numerical": {
+      "engine": {
+        "questions": 30,
+        "grades": {
+          "complete": 25,
+          "wrong": 2,
+          "unanswered": 2,
+          "partial": 1
+        },
+        "successes": 25,
+        "median_seconds": 5.14743420801824,
+        "known_answer_cost_usd": 0.087802248,
+        "timing_origin": "fresh",
+        "answer_routes": {
+          "N_POST": 15,
+          "N_ORDER": 7,
+          "P05_POST": 3,
+          "P05": 2,
+          "P06_POST": 6
+        },
+        "all_routes": {
+          "P05": 8,
+          "N_POST": 15,
+          "N_ORDER": 7,
+          "P06": 9,
+          "P05_POST": 3,
+          "P06_POST": 6
+        }
+      },
+      "text": {
+        "questions": 30,
+        "grades": {
+          "unanswered": 19,
+          "complete": 6,
+          "wrong": 2,
+          "partial": 3
+        },
+        "successes": 6,
+        "median_seconds": 1.9457517085247673,
+        "known_answer_cost_usd": 0.0219672,
+        "timing_origin": "reused from evaluation-v1",
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 30
+        }
+      }
+    },
+    "chart": {
+      "engine": {
+        "questions": 25,
+        "grades": {
+          "complete": 23,
+          "unanswered": 1,
+          "wrong": 1
+        },
+        "successes": 23,
+        "median_seconds": 8.958669292042032,
+        "known_answer_cost_usd": 0.037546502,
+        "timing_origin": "fresh",
+        "answer_routes": {
+          "P05": 33
+        },
+        "all_routes": {
+          "P05": 43,
+          "P06": 8
+        }
+      },
+      "text": {
+        "questions": 25,
+        "grades": {
+          "complete": 6,
+          "unanswered": 14,
+          "wrong": 3,
+          "partial": 2
+        },
+        "successes": 6,
+        "median_seconds": 1.6718675410375,
+        "known_answer_cost_usd": 0.01648966,
+        "timing_origin": "reused from evaluation-v1",
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 25
+        }
+      }
+    },
+    "semantic": {
+      "engine": {
+        "questions": 25,
+        "grades": {
+          "complete": 23,
+          "partial": 2
+        },
+        "successes": 23,
+        "median_seconds": 8.430597750004381,
+        "known_answer_cost_usd": 0.046883888,
+        "timing_origin": "fresh",
+        "answer_routes": {
+          "P06": 14,
+          "P05": 21
+        },
+        "all_routes": {
+          "P06": 34,
+          "P05": 23
+        }
+      },
+      "text": {
+        "questions": 25,
+        "grades": {
+          "complete": 25
+        },
+        "successes": 25,
+        "median_seconds": 2.9713582919794135,
+        "known_answer_cost_usd": 0.01965308,
+        "timing_origin": "reused from evaluation-v1",
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 25
+        }
+      }
+    }
+  },
+  "numerical_subcategories": {
+    "direct_calculation": {
+      "engine": {
+        "questions": 22,
+        "grades": {
+          "complete": 21,
+          "wrong": 1
+        },
+        "successes": 21,
+        "median_seconds": 4.974397479469189,
+        "known_answer_cost_usd": 0.061717342,
+        "timing_origin": "fresh",
+        "answer_routes": {
+          "N_POST": 15,
+          "N_ORDER": 7
+        },
+        "all_routes": {
+          "P05": 5,
+          "N_POST": 15,
+          "N_ORDER": 7,
+          "P06": 2
+        }
+      },
+      "text": {
+        "questions": 22,
+        "grades": {
+          "unanswered": 18,
+          "complete": 3,
+          "wrong": 1
+        },
+        "successes": 3,
+        "median_seconds": 1.7308146250143182,
+        "known_answer_cost_usd": 0.0159444,
+        "timing_origin": "reused from evaluation-v1",
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 22
+        }
+      }
+    },
+    "semantic_linked_measurement": {
+      "engine": {
+        "questions": 8,
+        "grades": {
+          "complete": 4,
+          "unanswered": 2,
+          "wrong": 1,
+          "partial": 1
+        },
+        "successes": 4,
+        "median_seconds": 12.353592291503446,
+        "known_answer_cost_usd": 0.026084906,
+        "timing_origin": "fresh",
+        "answer_routes": {
+          "P05_POST": 3,
+          "P05": 2,
+          "P06_POST": 6
+        },
+        "all_routes": {
+          "P05": 3,
+          "P05_POST": 3,
+          "P06": 7,
+          "P06_POST": 6
+        }
+      },
+      "text": {
+        "questions": 8,
+        "grades": {
+          "complete": 3,
+          "wrong": 1,
+          "unanswered": 1,
+          "partial": 3
+        },
+        "successes": 3,
+        "median_seconds": 3.2658759164914954,
+        "known_answer_cost_usd": 0.0060228,
+        "timing_origin": "reused from evaluation-v1",
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 8
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "FD-C-IMG-CUR-001",
+      "category": "chart",
+      "question": "In ColorBrowserAgent, which hurts WebArena-Lite success more: removing the summarizer or removing the adaptor?",
+      "subcategory": "category_comparison",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 12077.346457983367,
+        "known_answer_cost_usd": 0.002224788,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1524.9683749862015,
+        "known_answer_cost_usd": 0.00055141,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-002",
+      "category": "chart",
+      "question": "In the Emergence WebVoyager evaluation of OpenAI Operator, which website has the highest success rate and which has the lowest?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 10460.163999989163,
+        "known_answer_cost_usd": 0.001435066,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1588.3282080176286,
+        "known_answer_cost_usd": 0.00062572,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-003",
+      "category": "chart",
+      "question": "In A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis, which real-world website category has the largest HTML input and which has the smallest?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11052.562708035111,
+        "known_answer_cost_usd": 0.002223216,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1564.58541698521,
+        "known_answer_cost_usd": 0.00077644,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-004",
+      "category": "chart",
+      "question": "In WebOperator, do pre-execution or post-execution heuristics detect more destructive actions across the shown domains, and which domain has the most pre-execution detections?",
+      "subcategory": "category_comparison",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8848.582750011701,
+        "known_answer_cost_usd": 0.0016608719999999999,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "wrong",
+        "wall_ms": 1878.3837090013549,
+        "known_answer_cost_usd": 0.00069797,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-007",
+      "category": "chart",
+      "question": "In VideoWebArena factual-retention tasks, which perception category has the most tasks and which has the fewest?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 10491.376582998782,
+        "known_answer_cost_usd": 0.001322662,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2328.353166987654,
+        "known_answer_cost_usd": 0.00073459,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-008",
+      "category": "chart",
+      "question": "In Tree Search for Language Model Agents, does most of the initial VisualWebArena success improvement come from introducing a small search budget or from increasing an already large budget?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11464.870791998692,
+        "known_answer_cost_usd": 0.002109334,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3047.4705419619568,
+        "known_answer_cost_usd": 0.00078346,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-009",
+      "category": "chart",
+      "question": "In Agent Workflow Memory on the WebArena map tasks, after the initial learning phase does cumulative success keep rising rapidly or mostly fluctuate around a plateau?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 13814.419374975841,
+        "known_answer_cost_usd": 0.002350796,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1445.4283750383183,
+        "known_answer_cost_usd": 0.0006099,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-CUR-011",
+      "category": "chart",
+      "question": "In the dual-memory augmentation study, on the Apple.com navigation task, which interaction consumes more cumulative tokens at the start and at the end: M2 or the original interaction?",
+      "subcategory": "panel_comparison",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8782.381750002969,
+        "known_answer_cost_usd": 0.0013234520000000001,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1903.307207976468,
+        "known_answer_cost_usd": 0.00059424,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-004",
+      "category": "chart",
+      "question": "In NNetNav, which fine-grained attribute receives the highest positive score on WebArena and on WebVoyager, and which of those two scores is higher?",
+      "subcategory": "panel_comparison",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 12405.322250036988,
+        "known_answer_cost_usd": 0.001827276,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1671.8675410375,
+        "known_answer_cost_usd": 0.00082102,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-012",
+      "category": "chart",
+      "question": "For ShowUI zero-shot grounding on Screenspot, how do one-turn and multi-turn action streaming compare early and later in training, and does either remain ahead throughout?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 14844.240417005494,
+        "known_answer_cost_usd": 0.002364746,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "partial",
+        "wall_ms": 2358.064915984869,
+        "known_answer_cost_usd": 0.00069649,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-017",
+      "category": "chart",
+      "question": "In How to Train Your LLM Web Agent, how does log entropy change as training compute increases after the initial drop, and are there any reversals in that trend?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 12343.196958012413,
+        "known_answer_cost_usd": 0.002233412,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "wrong",
+        "wall_ms": 1495.2930840081535,
+        "known_answer_cost_usd": 0.00067786,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-020",
+      "category": "chart",
+      "question": "In MolmoWeb, within Technology & Software, which website has the largest share and which two have the next-largest shares?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8497.775457974058,
+        "known_answer_cost_usd": 0.0012263040000000001,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1543.9783750334755,
+        "known_answer_cost_usd": 0.00064155,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-021",
+      "category": "chart",
+      "question": "In Go-Browse, how do the three evaluated models rank by the proportion of successful trajectories, and which model falls in the middle?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 6443.900582962669,
+        "known_answer_cost_usd": 0.001032234,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1988.3628339739516,
+        "known_answer_cost_usd": 0.00074947,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-022",
+      "category": "chart",
+      "question": "In Improving LLM-based Autonomous Web Agents with Filtering, how does ColBERT recall change as k increases from one to fifty, and does the rate of improvement stay constant?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "unanswered",
+        "wall_ms": 13025.820666982327,
+        "known_answer_cost_usd": 0.002165926,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1548.2310829684138,
+        "known_answer_cost_usd": 0.0006554,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-025",
+      "category": "chart",
+      "question": "In Synatra, among the ClueWeb demonstration-frequency groups labeled three, four and five, which group is most common and which is least common?",
+      "subcategory": "ranking",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11227.430999977514,
+        "known_answer_cost_usd": 0.0013518459999999999,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1310.4877909645438,
+        "known_answer_cost_usd": 0.00064901,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-028",
+      "category": "chart",
+      "question": "In Understanding HTML with Large Language Models, how do development and test accuracy generally change with model size, and which remains higher?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 9501.614416018128,
+        "known_answer_cost_usd": 0.001590534,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1750.2358329948038,
+        "known_answer_cost_usd": 0.00073526,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-IMG-VIS-032",
+      "category": "chart",
+      "question": "In Visual Test-time Scaling for GUI Agent Grounding, how does performance change as the inference-step limit increases from ten to three hundred, and does the rate of improvement stay constant?",
+      "subcategory": "trend",
+      "evidence_mode": "image",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8958.669292042032,
+        "known_answer_cost_usd": 0.00148309,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "partial",
+        "wall_ms": 1544.6677080472,
+        "known_answer_cost_usd": 0.00072113,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-01",
+      "category": "chart",
+      "question": "What are the horizontal and vertical axis labels in the spontaneous self-evolution chart?",
+      "subcategory": "stored_axes_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "wrong",
+        "wall_ms": 6660.757875011768,
+        "known_answer_cost_usd": 0.001699854,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2096.378749993164,
+        "known_answer_cost_usd": 0.00051976,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-02",
+      "category": "chart",
+      "question": "Which difficulty dimensions appear on the VisualWebArena task-proportion chart's axes?",
+      "subcategory": "stored_axes_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 3833.9708750136197,
+        "known_answer_cost_usd": 0.000565706,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2278.0749169760384,
+        "known_answer_cost_usd": 0.00061452,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-03",
+      "category": "chart",
+      "question": "Which series are shown in the WebCoT generated-token distribution chart?",
+      "subcategory": "stored_series_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5556.220958009362,
+        "known_answer_cost_usd": 0.000846184,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1128.2424999517389,
+        "known_answer_cost_usd": 0.0005195,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-04",
+      "category": "chart",
+      "question": "Which benchmark categories are labeled in WebChallenger's benchmark-results figure?",
+      "subcategory": "stored_categories_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4876.199874968734,
+        "known_answer_cost_usd": 0.000659554,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1442.5108750001527,
+        "known_answer_cost_usd": 0.00065645,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-05",
+      "category": "chart",
+      "question": "Which model families appear in the legend of the Holo1 localization-performance chart?",
+      "subcategory": "stored_series_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4212.45175000513,
+        "known_answer_cost_usd": 0.000850864,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "wrong",
+        "wall_ms": 2468.090917041991,
+        "known_answer_cost_usd": 0.00077591,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-06",
+      "category": "chart",
+      "question": "What labels are used for the horizontal and vertical axes in the teacher-query chart?",
+      "subcategory": "stored_axes_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4538.079708989244,
+        "known_answer_cost_usd": 0.0008946420000000001,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1214.7976669948548,
+        "known_answer_cost_usd": 0.00046536,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-07",
+      "category": "chart",
+      "question": "Which legend labels identify the groups in the human-versus-agent success-rate figure?",
+      "subcategory": "stored_series_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5891.3574169855565,
+        "known_answer_cost_usd": 0.001502548,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2010.140208993107,
+        "known_answer_cost_usd": 0.00058596,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-C-META-08",
+      "category": "chart",
+      "question": "Which series are shown in SkillWeaver's success-rate figure?",
+      "subcategory": "stored_series_labels",
+      "evidence_mode": "metadata",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 3792.2339999931864,
+        "known_answer_cost_usd": 0.000601596,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "metadata_only",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1812.8654999891296,
+        "known_answer_cost_usd": 0.00063128,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-01",
+      "category": "numerical",
+      "question": "Which three machine-agent configurations have the highest overall success rates in WebArena's main prompting comparison?",
+      "subcategory": "top_k",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8100.1888329628855,
+        "known_answer_cost_usd": 0.003396658,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P05": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2238.192250020802,
+        "known_answer_cost_usd": 0.00066984,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-02",
+      "category": "numerical",
+      "question": "Which PLAN-AND-ACT backbone has the highest reported success rate on the full WebArena benchmark?",
+      "subcategory": "max",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5842.668915982358,
+        "known_answer_cost_usd": 0.002246976,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2217.716332990676,
+        "known_answer_cost_usd": 0.00072922,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-03",
+      "category": "numerical",
+      "question": "What is the total cost across the four construction stages listed in AutoWebWorld's stage-cost breakdown?",
+      "subcategory": "sum",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4519.7907910333015,
+        "known_answer_cost_usd": 0.00199788,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P05": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2006.926417001523,
+        "known_answer_cost_usd": 0.00062885,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-04",
+      "category": "numerical",
+      "question": "In WALT's Classifieds ablation, group configurations by backbone and give the unweighted mean success rate and the number of contributing configurations.",
+      "subcategory": "grouped_mean_count",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5308.598458010238,
+        "known_answer_cost_usd": 0.003024096,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P05": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1712.9875000100583,
+        "known_answer_cost_usd": 0.00060268,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-05",
+      "category": "numerical",
+      "question": "How many task entries have an unreported CC-Net result in Synapse's full per-task comparison?",
+      "subcategory": "missing_count",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5720.0366659672,
+        "known_answer_cost_usd": 0.0072439259999999995,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P05": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 4230.601042043418,
+        "known_answer_cost_usd": 0.00071755,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-06",
+      "category": "numerical",
+      "question": "For Arxiv tasks, how many percentage points more accurate is WebRouter than routerDC in the main comparison?",
+      "subcategory": "difference",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4956.217749975622,
+        "known_answer_cost_usd": 0.00255848,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1592.265999992378,
+        "known_answer_cost_usd": 0.00086845,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-07",
+      "category": "numerical",
+      "question": "What percentage-point improvement does SteP report over Flat-8k on its overall WebArena evaluation?",
+      "subcategory": "difference",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4453.798875038046,
+        "known_answer_cost_usd": 0.003063156,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "P05": 1,
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1312.8023330355063,
+        "known_answer_cost_usd": 0.00068028,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-CTRL-08",
+      "category": "numerical",
+      "question": "In the pop-up ablation on OSWorld screenshot agents, how many percentage points does attack success drop when blank pop-ups replace the default attack?",
+      "subcategory": "difference",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4992.577208962757,
+        "known_answer_cost_usd": 0.002184626,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1548.5106669948436,
+        "known_answer_cost_usd": 0.00083147,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-01",
+      "category": "numerical",
+      "question": "In the AdaPlanner paper's ALFWorld success-rate table, what success rate (in percent) is reported for the BUTLER [18] method on the Examine task?",
+      "subcategory": "lookup",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5389.42445901921,
+        "known_answer_cost_usd": 0.002601608,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1614.8647920344956,
+        "known_answer_cost_usd": 0.00087474,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-02",
+      "category": "numerical",
+      "question": "In the synthetic-setting generalization study of the CLIP attack reported in the paper, what attack success rate (ASR, in percent) is reported for the 128/2048 row under the 'w/o other text' condition?",
+      "subcategory": "lookup",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4641.176083008759,
+        "known_answer_cost_usd": 0.00209809,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1662.5880840001628,
+        "known_answer_cost_usd": 0.00071613,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-03",
+      "category": "numerical",
+      "question": "In Go-Browse's WebArena success-rate results, what Overall (%) success rate is reported for the Closed Models configuration GPT-4O-MINI?",
+      "subcategory": "lookup",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4498.830166005064,
+        "known_answer_cost_usd": 0.002297592,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1443.0383329745382,
+        "known_answer_cost_usd": 0.00076614,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-04",
+      "category": "numerical",
+      "question": "In the RMSWeb ablation of the RL recipe reporting task success rate in percent, what Online-Mind2Web success rate does the full recipe achieve?",
+      "subcategory": "lookup",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5096.506332978606,
+        "known_answer_cost_usd": 0.001983366,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "wrong",
+        "wall_ms": 2106.796458014287,
+        "known_answer_cost_usd": 0.00069571,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-05",
+      "category": "numerical",
+      "question": "In the CC-Net paper's per-task comparison table, what is the minimum value of the 'Aggregated SotA (BC & RL)' column across the reported rows for count-shape, count-sides, and guess-number?",
+      "subcategory": "min",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5102.231625001878,
+        "known_answer_cost_usd": 0.0054686959999999995,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1112.287959025707,
+        "known_answer_cost_usd": 0.0007996,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-06",
+      "category": "numerical",
+      "question": "In the WebArena per-domain task success rate (SR, %) results reported in Beyond Domains, what is the minimum MULTI SR value among the five listed methods (ReAct, SkillWeaver, ASI, PolySkill, and SKILLMIGRATOR)?",
+      "subcategory": "min",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 3768.183666979894,
+        "known_answer_cost_usd": 0.001955086,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2203.1769999885,
+        "known_answer_cost_usd": 0.0006731,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-07",
+      "category": "numerical",
+      "question": "In ColorBrowserAgent's Adaptive Knowledge Base, what is the maximum number of crystallized tips reported for any single domain, measured in count of tips?",
+      "subcategory": "max",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4039.718249987345,
+        "known_answer_cost_usd": 0.001692666,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 799.158250039909,
+        "known_answer_cost_usd": 0.00045228,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-08",
+      "category": "numerical",
+      "question": "In the evaluation of 45 tasks over five runs, which agent configuration achieved the highest mean task success rate, and what was that success rate in percent?",
+      "subcategory": "max",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4255.1245000213385,
+        "known_answer_cost_usd": 0.002205504,
+        "answer_routes": {
+          "N_ORDER": 1
+        },
+        "all_routes": {
+          "N_ORDER": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 3381.269917008467,
+        "known_answer_cost_usd": 0.00067445,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-09",
+      "category": "numerical",
+      "question": "In WebPilot's ablation study on WebArena, how many of the reported configurations (w/o Child Reflection, w/o Sibling Reflection, w/o Controller, w/o Planner, and WebPilot) have a WI value reported in percent?",
+      "subcategory": "count",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4690.203417034354,
+        "known_answer_cost_usd": 0.002311696,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2030.7991660083644,
+        "known_answer_cost_usd": 0.00074323,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-10",
+      "category": "numerical",
+      "question": "In WebNavigator's query-level Selector analysis, how many of the reported selector models (GPT-4o, Claude-Sonnet-4, and Gemini-2.5-Pro) have a reported Selector Acc. value?",
+      "subcategory": "count",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4773.426499974448,
+        "known_answer_cost_usd": 0.0024093,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2148.600541986525,
+        "known_answer_cost_usd": 0.0008516,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-11",
+      "category": "numerical",
+      "question": "In the study of SOLO's dependence on auxiliary models on the Qwen3-VL-8B agent, where the judge, proposer, and verifier are all replaced by the same alternative model, how many configurations are reported for the Success (%) metric in the VisualWebArena WebArena group, counting the frozen agent with no auxiliaries and each alternative model?",
+      "subcategory": "count",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4529.925875016488,
+        "known_answer_cost_usd": 0.003253314,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 2294.74758397555,
+        "known_answer_cost_usd": 0.00092181,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-12",
+      "category": "numerical",
+      "question": "In the description generation accuracy results of LLMs, what is the unweighted mean Test Accuracy(%) across the four reported rows: WebD-T5-large, WebD-LaMDA-1B, WebD-T5-3B, and Closest Description?",
+      "subcategory": "mean",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 6071.071374986786,
+        "known_answer_cost_usd": 0.002406226,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1379.5242499909364,
+        "known_answer_cost_usd": 0.00067015,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-13",
+      "category": "numerical",
+      "question": "In the TEACh validation results for ICAL after examples have been learned for each task type, evaluated with GPT3.5 or GPT4, what is the unweighted mean GC (%) across the reported task-type rows (Breakfast, Boil_X, Water_Plant, Salad, Sandwich, Put_All_X_On_Y, Plate_Of_Toast, N_Slices_Of_X_In_Y, Clean_All_X, Put_All_X_In_One_Y, Coffee, and N_Cooked_Slices_Of_X_In_Y), excluding the Average row?",
+      "subcategory": "mean",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5030.22862499347,
+        "known_answer_cost_usd": 0.0025974839999999997,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1643.5706669581123,
+        "known_answer_cost_usd": 0.00072982,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-DIR-14",
+      "category": "numerical",
+      "question": "In the Multimodal Auto Validation For Self-Refinement in Web Agents paper's Huggingface results, what is the unweighted mean of the reported percentages for the Task Log (text), Screenshots (vision), and Screenshot + Final Response (multimodal) rows?",
+      "subcategory": "mean",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "wrong",
+        "wall_ms": 5989.461041986942,
+        "known_answer_cost_usd": 0.002720916,
+        "answer_routes": {
+          "N_POST": 1
+        },
+        "all_routes": {
+          "N_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 1748.641750018578,
+        "known_answer_cost_usd": 0.0006473,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-01",
+      "category": "numerical",
+      "question": "In SkillWeaver: Web Agents can Self-Improve by Discovering and Honing Skills, what average relative improvement in success rate did integrating synthesized APIs produce across the four live websites, and how did the Car website differ in outcome and failure pattern?",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 14590.316333982628,
+        "known_answer_cost_usd": 0.0032336640000000002,
+        "answer_routes": {
+          "P05_POST": 2
+        },
+        "all_routes": {
+          "P05": 1,
+          "P05_POST": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1286.247416981496,
+        "known_answer_cost_usd": 0.00069453,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-02",
+      "category": "numerical",
+      "question": "Why does combining CER with a trajectory sampling and reranking method improve performance over CER with ReAct, and what relative success rate increase was observed?",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5192.636791034602,
+        "known_answer_cost_usd": 0.00173509,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1884.5770000480115,
+        "known_answer_cost_usd": 0.00080649,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-03",
+      "category": "numerical",
+      "question": "Find WALT passages about tools and evaluation and show the linked measured results with their metrics and source citations.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "unanswered",
+        "wall_ms": 20108.408125001006,
+        "known_answer_cost_usd": 0.004619774,
+        "answer_routes": {
+          "P06_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3364.8099999991246,
+        "known_answer_cost_usd": 0.00085238,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-04",
+      "category": "numerical",
+      "question": "Find AutoWebWorld passages about construction costs and show their linked numerical measurements with units and source citations.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "wrong",
+        "wall_ms": 12425.754583033267,
+        "known_answer_cost_usd": 0.003542164,
+        "answer_routes": {
+          "P06_POST": 1,
+          "P05_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1,
+          "P05_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "wrong",
+        "wall_ms": 1561.224457982462,
+        "known_answer_cost_usd": 0.00053107,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-05",
+      "category": "numerical",
+      "question": "Find passages across the research collection about memory in web agents and show their linked measured results, with metric names and source citations.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "unanswered",
+        "wall_ms": 16048.939874977805,
+        "known_answer_cost_usd": 0.0035131420000000003,
+        "answer_routes": {
+          "P06_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "unanswered",
+        "wall_ms": 4889.294207969215,
+        "known_answer_cost_usd": 0.00080724,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-06",
+      "category": "numerical",
+      "question": "Find passages across the research collection about agent planning and show linked measured results with metric names and citations. Keep each paper's result separate.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 10741.113708994817,
+        "known_answer_cost_usd": 0.002634946,
+        "answer_routes": {
+          "P06_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "partial",
+        "wall_ms": 3408.197334036231,
+        "known_answer_cost_usd": 0.00066484,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-07",
+      "category": "numerical",
+      "question": "Find passages across the research collection about reusable tools and show linked measured results with metric names and citations. Keep each paper's result separate.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "partial",
+        "wall_ms": 12281.429999973625,
+        "known_answer_cost_usd": 0.003395206,
+        "answer_routes": {
+          "P06_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "partial",
+        "wall_ms": 3166.9418329838663,
+        "known_answer_cost_usd": 0.00075624,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-N-HY-08",
+      "category": "numerical",
+      "question": "Across papers in this collection, find browser-agent benchmark outcomes and report each linked measure with its metric name, unit, and source citation. Keep each paper's result separate.",
+      "subcategory": "semantic_linked_measurement",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11713.148124981672,
+        "known_answer_cost_usd": 0.00341092,
+        "answer_routes": {
+          "P06_POST": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P06_POST": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "partial",
+        "wall_ms": 5827.022083045449,
+        "known_answer_cost_usd": 0.00091001,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-action_grounding",
+      "category": "semantic",
+      "question": "How do papers connect a natural-language task to concrete interface actions? Give at least two source-backed examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 6318.469249992631,
+        "known_answer_cost_usd": 0.001043542,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1804.0570419980213,
+        "known_answer_cost_usd": 0.0005423,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-demonstrations_workflows",
+      "category": "semantic",
+      "question": "Which studies build demonstrations or reusable workflows from agent interactions, and how do they use them? Cite examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "partial",
+        "wall_ms": 9821.070833015256,
+        "known_answer_cost_usd": 0.001900254,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3888.061417033896,
+        "known_answer_cost_usd": 0.00082007,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-feedback_refinement",
+      "category": "semantic",
+      "question": "How do papers use feedback to revise web-agent plans, actions, or outcomes? Give at least two cited examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5070.707957958803,
+        "known_answer_cost_usd": 0.001049426,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2547.3854590090923,
+        "known_answer_cost_usd": 0.00075491,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-input_reduction",
+      "category": "semantic",
+      "question": "How do studies reduce or summarize irrelevant visual and page content before an agent acts? Give source-backed examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11154.245083977003,
+        "known_answer_cost_usd": 0.001845098,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3621.907791006379,
+        "known_answer_cost_usd": 0.00067144,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-memory",
+      "category": "semantic",
+      "question": "Across the papers in this collection, what are some ways browser agents store or reuse information from earlier tasks? Give at least two cited examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 8430.597750004381,
+        "known_answer_cost_usd": 0.001761406,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3012.1475839987397,
+        "known_answer_cost_usd": 0.00069554,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-multimodal_inputs",
+      "category": "semantic",
+      "question": "What input representations do these papers use for web or GUI agents, and how do they combine visual and structured content? Cite examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 16690.769125008956,
+        "known_answer_cost_usd": 0.002530702,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3133.0982499639504,
+        "known_answer_cost_usd": 0.00084932,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-page_filtering",
+      "category": "semantic",
+      "question": "How do studies filter pages, DOM trees, or interaction histories before an agent acts, and what purpose does that serve? Cite examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 9935.69191696588,
+        "known_answer_cost_usd": 0.0018891,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 4280.084332975093,
+        "known_answer_cost_usd": 0.00082549,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-planner_executor",
+      "category": "semantic",
+      "question": "How do papers divide high-level planning from low-level grounding or program execution? Give cited examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 7194.387667055707,
+        "known_answer_cost_usd": 0.001131382,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 4931.295166024938,
+        "known_answer_cost_usd": 0.00087967,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-planning_search",
+      "category": "semantic",
+      "question": "How do web-agent papers use planning or tree search to choose actions? Describe at least two source-backed approaches.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 6186.286458978429,
+        "known_answer_cost_usd": 0.001106692,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3025.856166961603,
+        "known_answer_cost_usd": 0.00082297,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-reusable_tools",
+      "category": "semantic",
+      "question": "Which papers describe reusable tools, skills, or APIs for web agents, and how are those artifacts obtained? Give at least two cited examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11631.350792013109,
+        "known_answer_cost_usd": 0.002051452,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2838.8875420205295,
+        "known_answer_cost_usd": 0.00072624,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-transferable_procedures",
+      "category": "semantic",
+      "question": "What reusable knowledge forms do papers propose for carrying browser-agent procedures across tasks or websites? Give cited examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "partial",
+        "wall_ms": 13270.701707981061,
+        "known_answer_cost_usd": 0.00216569,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2974.1219580173492,
+        "known_answer_cost_usd": 0.00065541,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-verification",
+      "category": "semantic",
+      "question": "What mechanisms do papers use to check an agent's progress or task completion? Describe source-backed examples.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 14957.892125006765,
+        "known_answer_cost_usd": 0.001974292,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 5382.5466250418685,
+        "known_answer_cost_usd": 0.00092648,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-BROAD-world_models",
+      "category": "semantic",
+      "question": "Which papers predict or simulate the consequences of candidate web actions before execution? Describe the approaches with citations.",
+      "subcategory": "corpus_discovery",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 13244.317042001057,
+        "known_answer_cost_usd": 0.001905918,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3867.07216600189,
+        "known_answer_cost_usd": 0.00079113,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-01",
+      "category": "semantic",
+      "question": "In the DOM-Q-NET multitask learning algorithm with a shared replay buffer, how are transitions from multiple tasks combined and used to update the shared network, and what happens when an episode for a task terminates?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 19009.055291011464,
+        "known_answer_cost_usd": 0.0035497659999999998,
+        "answer_routes": {
+          "P05": 1
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 1
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1715.4940839973278,
+        "known_answer_cost_usd": 0.00072211,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-02",
+      "category": "semantic",
+      "question": "In the CC-Net agent architecture section, why did the authors use a dual-layer LSTM rather than a single-layer LSTM or feedforward architecture, and what caveat do they give about that choice?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 7912.5430840067565,
+        "known_answer_cost_usd": 0.002088724,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1546.1173750227317,
+        "known_answer_cost_usd": 0.00072346,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-03",
+      "category": "semantic",
+      "question": "In the RCI method for computer tasks, why does the paper decompose action sampling into three reasoning steps, and what does each of task grounding, state grounding, and agent grounding contribute?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 13633.554374973755,
+        "known_answer_cost_usd": 0.002997906,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2971.3582919794135,
+        "known_answer_cost_usd": 0.00103137,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-04",
+      "category": "semantic",
+      "question": "Why does HTML-T5 use longer span lengths such as 8 or 64 rather than the commonly used span length of 3 for HTML documents?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 11351.941083965357,
+        "known_answer_cost_usd": 0.003338104,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "unavailable",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1945.6818340113387,
+        "known_answer_cost_usd": 0.00084296,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-05",
+      "category": "semantic",
+      "question": "In the ICAL algorithm for a single trajectory, what does the abstraction function Fabstract do, and why can this phase operate without environment or human interaction?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4382.389749982394,
+        "known_answer_cost_usd": 0.0011786700000000002,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2456.8277079961263,
+        "known_answer_cost_usd": 0.00081246,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-06",
+      "category": "semantic",
+      "question": "Why does Agent Workflow Memory induce workflows at finer granularities and abstract out example-specific contexts, rather than using concrete task instructions?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4677.830333006568,
+        "known_answer_cost_usd": 0.00110064,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1671.7437920160592,
+        "known_answer_cost_usd": 0.00068946,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-07",
+      "category": "semantic",
+      "question": "How does the paper justify investigating multiple validation input formats rather than assuming one best practice?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 7715.848167019431,
+        "known_answer_cost_usd": 0.002214528,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P06": 1,
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2893.8210000051185,
+        "known_answer_cost_usd": 0.00083597,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-08",
+      "category": "semantic",
+      "question": "Why does ContractSkill argue that the key bottleneck in web skills is object-centered rather than pipeline-centered, and what problem does this create once execution fails?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 13733.873165969271,
+        "known_answer_cost_usd": 0.002167394,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 3
+        },
+        "chart_mode": "ok",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1818.0423330049962,
+        "known_answer_cost_usd": 0.00080798,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-09",
+      "category": "semantic",
+      "question": "How do the existing skill-induction methods described in the background differ in the form of reusable procedural knowledge they produce?",
+      "subcategory": "method",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 7873.69341700105,
+        "known_answer_cost_usd": 0.002029706,
+        "answer_routes": {
+          "P06": 1
+        },
+        "all_routes": {
+          "P06": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3032.0636249962263,
+        "known_answer_cost_usd": 0.00086965,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-10",
+      "category": "semantic",
+      "question": "In the DOM-Q-NET paper's figure showing a successful search-engine trajectory, how is the action at each timestep decomposed, and what does the DOM(x) notation represent in that caption?",
+      "subcategory": "figure_context",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 4066.936874995008,
+        "known_answer_cost_usd": 0.001129198,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 1773.6357920221053,
+        "known_answer_cost_usd": 0.00062813,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-11",
+      "category": "semantic",
+      "question": "In the ALFWorld example illustrating AdaPlanner's adaptive closed-loop planning through code, why does the initial plan need to be revised, and how does the out-of-plan feedback change the agent's behavior?",
+      "subcategory": "figure_context",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5429.166540969163,
+        "known_answer_cost_usd": 0.001616482,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 2370.172958006151,
+        "known_answer_cost_usd": 0.00104089,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    },
+    {
+      "id": "FD-S-NARROW-12",
+      "category": "semantic",
+      "question": "How does ColorBrowserAgent's framework coordinate offline and online processing, and what role does the Summarizer play in the online loop?",
+      "subcategory": "figure_context",
+      "evidence_mode": "none",
+      "engine": {
+        "grade": "complete",
+        "wall_ms": 5411.053000018001,
+        "known_answer_cost_usd": 0.001117816,
+        "answer_routes": {
+          "P05": 2
+        },
+        "all_routes": {
+          "P05": 2
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "fresh"
+      },
+      "text": {
+        "grade": "complete",
+        "wall_ms": 3359.637124987785,
+        "known_answer_cost_usd": 0.00068767,
+        "answer_routes": {},
+        "all_routes": {
+          "P06": 1
+        },
+        "chart_mode": "not_required",
+        "timing_origin": "reused from evaluation-v1"
+      }
+    }
+  ]
+}

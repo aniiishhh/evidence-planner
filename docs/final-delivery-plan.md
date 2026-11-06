@@ -1,6 +1,6 @@
 # Final delivery plan
 
-Agreed November 5, 2026. This is the active remaining-work plan; older plans/results remain reference material.
+Agreed November 5, 2026; updated November 6. This records delivery scope, decisions and outcomes; older plans/results remain reference material.
 
 ## Scope and decisions
 
@@ -53,12 +53,19 @@ Use existing saved source/evaluation data first. Run only tests that verify chan
 ## Progress
 
 - M1 complete. Frozen collection has 30 numerical, 25 chart and 25 semantic questions. Charts include 8 stored-metadata and 17 image questions. Numerical coverage includes 8 linked requests, split between paper-scoped and corpus-wide retrieval.
-- M2 complete with coverage shortfall recorded. Scope handling, metadata answering, comparison traces and compatible cost bindings are implemented. All six routes appeared, with P05 at 53/97 selected traces. Linked routes appeared only 2 and 3 times, below the target of four. Routing remains cost based.
-- M3 complete. One frozen paired run produced 66/80 complete engine answers and 37/80 complete passage-only RAG answers. All outcomes were retained. One offline physical replay found 89/97 fastest choices and 93/97 within 20%, with equivalent outputs throughout. Absolute time prediction remains poorly calibrated. See docs/results/final-demo-v1.md.
+- M2 complete with the v1 coverage shortfall recorded. Scope handling, metadata answering, comparison traces and compatible cost bindings are implemented. The original run used all six routes, with P05 at 53/97 selected traces; P05_POST and P06_POST had 2 and 3 uses. Routing remains cost based.
+- M3 complete for the original v1 paired run. It produced 66/80 complete engine answers and 37/80 complete passage-only RAG answers. All outcomes were retained. Its offline replay found 89/97 fastest choices and 93/97 within 20%, with equivalent outputs throughout. See [the preserved v1 report](results/final-demo-v1.md).
 - M4 complete. Dashboard supports three featured examples, browsing all questions, cited evidence, compiled query, trace replay and optional measured alternatives. Browser checks covered numerical, chart, semantic, measured comparison, Enter submission and a 390px viewport. Empty submission is browser constrained. Reduced-motion handling and error rendering were inspected in code, without an additional induced network failure or OS reduced-motion test.
 - Verification used focused tests and syntax/contract checks. The independent final review agent hit its usage limit. Root completed a focused integration review instead.
 - Remaining limitations are recorded in the final report. The 90% complete-answer aspiration and minimum-four-use hybrid-route targets were not achieved. These results do not establish blind generalization or an end-to-end speedup.
 
-## Accuracy follow-up, November 6
+## Accuracy follow-up, November 6 — complete
 
-Keep the same frozen 80 questions, sources, grading policy, six primary routes and cost-based selection. Diagnose the saved failures, improve source/region discovery and bounded evidence assembly, then run one versioned evaluation and estimator replay. Preserve v1 outcomes. Report category accuracy, route distribution and predicted-time errors alongside fastest-route rates. Use focused regression checks, with no score-based question replacement or forced route selection.
+The same frozen 80 questions, source references, model, provider and grading rubric were evaluated with the updated engine. The v1 text answers and judgments were validated against their original manifest and reused; their time and cost figures remain historical. The engine produced fresh v2 answers and judgments. Original v1 files remain intact.
+
+- Overall engine results: **71/80 complete (88.8%)**, 3 partial, 3 wrong, 3 unanswered. Chart results improved from 19/25 to **23/25**; semantic results improved from 22/25 to **23/25**. Numerical results remained **25/30**: 21/22 direct calculations and 4/8 linked-measurement requests.
+- All six primary routes appeared in 101 selected answer operations. P05 handled 56/101 (55.4%); P05_POST had 3 uses, below the target of four, while P06_POST had 6.
+- The offline replay found equivalent outputs for all 101 operations, chose the fastest eligible route on 93/101, and was within 20% on 97/101. Median absolute time error was **7.91 ms** and median percentage error was **399.2%**. The compatible estimator was reused without retraining; replay does not establish an end-to-end speedup.
+- Limitations remain: the 90% complete-answer aspiration was not reached, linked-measurement completeness remains weak, route-use targets are not runtime quotas, and the curated workload does not establish blind generalization.
+
+See the [v2 results report](results/final-demo-v2.md) for category, timing, cost, route and estimator details. The passage-only comparison values in that report are reused from v1, not newly inferred.
