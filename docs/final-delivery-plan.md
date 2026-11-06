@@ -52,5 +52,7 @@ Use existing saved source/evaluation data first. Run only tests that verify chan
 
 ## Progress
 
-- M1: plan written; inventory and route investigation next.
-- M2–M4: pending.
+- M1: complete. Candidate collection has 30 numerical, 25 chart and 25 semantic questions. Charts include 8 stored-metadata and 17 image questions. Numerical coverage includes 8 linked requests, split between paper-scoped and corpus-wide retrieval. Focused source/reference checks passed.
+- M2: scope handling, chart metadata routing, honest comparison traces and compatible cost bindings implemented. Fourteen bounded route probes returned equivalent outputs across primary alternatives. Live smoke and workload freeze next.
+- M3: paired evaluator prepared with source-grounded citation checks and frozen input bindings. Final inference pending.
+- M4: frontend implemented. Browser smoke underway.
