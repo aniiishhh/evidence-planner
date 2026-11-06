@@ -69,3 +69,7 @@ The same frozen 80 questions, source references, model, provider and grading rub
 - Limitations remain: the 90% complete-answer aspiration was not reached, linked-measurement completeness remains weak, route-use targets are not runtime quotas, and the curated workload does not establish blind generalization.
 
 See the [v2 results report](results/final-demo-v2.md) for category, timing, cost, route and estimator details. The passage-only comparison values in that report are reused from v1, not newly inferred.
+
+## Presentation refinement, November 6 — complete
+
+Current documentation centers on the focused 80-question set and v2 measurements. Obsolete status summaries were replaced with current pointers. Frozen result artifacts retain their original contents. The dashboard uses a restrained slate/blue-teal palette, clearer button states and reduced-motion-aware transitions. Evidence filters show cited text, source values and inline table/figure crops, with full-size links and expandable context. Browser checks covered chart/text evidence, tables, filters, route comparison, keyboard navigation and a 390px layout. Narrow tables scroll horizontally to preserve numeric readability.

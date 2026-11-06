@@ -14,12 +14,31 @@ const tabPairs = [
   ["tab-query", "query-details"],
 ];
 let catalog = null;
-let currentData = null;
 let busy = false;
 let traceHasPlayed = false;
+let setEvidenceFilter = null;
+const activeAnimations = new WeakMap();
 
 function scrollBehavior() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches ? "auto" : "smooth";
+}
+
+function reducedMotion() {
+  return window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+}
+
+function animateIn(node, keyframes, { duration = 190, delay = 0 } = {}) {
+  activeAnimations.get(node)?.cancel();
+  activeAnimations.delete(node);
+  if (reducedMotion() || typeof node.animate !== "function") return;
+  const animation = node.animate(keyframes, { duration, delay, easing: "cubic-bezier(0.2, 0.65, 0.3, 1)" });
+  activeAnimations.set(node, animation);
+  animation.addEventListener("finish", () => {
+    if (activeAnimations.get(node) === animation) activeAnimations.delete(node);
+  }, { once: true });
+  animation.addEventListener("cancel", () => {
+    if (activeAnimations.get(node) === animation) activeAnimations.delete(node);
+  }, { once: true });
 }
 
 function tab(id, focus = false) {
@@ -28,6 +47,12 @@ function tab(id, focus = false) {
     $(buttonId).setAttribute("aria-selected", String(active));
     $(buttonId).tabIndex = active ? 0 : -1;
     $(panelId).hidden = !active;
+    if (active && !$("output").hidden) {
+      animateIn($(panelId), [
+        { opacity: 0.35, transform: "translateY(4px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ]);
+    }
   }
   if (focus) $(id).focus();
   if (id === "tab-planner" && !traceHasPlayed) replayTrace();
@@ -99,6 +124,9 @@ function details(title, value, { open = false, cls = "" } = {}) {
 
 function table(headers, rows, { className = "", rowIds = [] } = {}) {
   const wrap = el("div", undefined, `table-wrap ${className}`.trim());
+  wrap.tabIndex = 0;
+  wrap.setAttribute("role", "region");
+  wrap.setAttribute("aria-label", "Scrollable data table");
   const result = el("table");
   const head = el("thead");
   const headRow = el("tr");
@@ -147,17 +175,44 @@ function sourceMeta(source) {
   return line;
 }
 
-function sourceCrop(source) {
+function sourceCropUrl(source) {
   if (!source?.crop_url) return null;
-  const disclosure = el("details", undefined, "source-crop-details");
-  disclosure.append(el("summary", "View source page crop"));
-  const image = el("img", undefined, "source-crop");
-  image.src = source.crop_url;
+  try {
+    const url = new URL(source.crop_url, window.location.href);
+    if (url.origin !== window.location.origin || url.pathname !== "/api/crop") return null;
+    if (url.searchParams.get("dataset") !== "revamp" || !url.searchParams.get("id")) return null;
+    return `${url.pathname}${url.search}`;
+  } catch {
+    return null;
+  }
+}
+
+function sourceCrop(source, kindLabel = "Source page crop") {
+  const cropUrl = sourceCropUrl(source);
+  if (!cropUrl) return null;
+  const media = el("figure", undefined, "evidence-media");
+  media.append(el("span", kindLabel, "evidence-kind"));
+  const image = el("img", undefined, "evidence-media-image");
+  image.src = cropUrl;
   image.alt = source.caption || `Source crop from ${source.paper || "the paper"}${source.page ? `, page ${source.page}` : ""}`;
   image.loading = "lazy";
-  disclosure.append(image);
-  if (source.caption) disclosure.append(el("p", source.caption, "note"));
-  return disclosure;
+  image.decoding = "async";
+  const unavailable = el("p", "Source crop unavailable.", "evidence-caption");
+  unavailable.hidden = true;
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    unavailable.hidden = false;
+  }, { once: true });
+
+  const caption = el("figcaption", undefined, "evidence-caption");
+  caption.append(el("span", source.caption || `${source.paper || "Source"}${source.page ? ` · page ${source.page}` : ""}`));
+  const link = el("a", "Open full crop", "evidence-source-link");
+  link.href = cropUrl;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  caption.append(link);
+  media.append(image, caption, unavailable);
+  return media;
 }
 
 function exampleCategory(question) {
@@ -261,6 +316,7 @@ function showAnswer(data) {
           : "View supporting evidence";
         link.addEventListener("click", (event) => {
           event.preventDefault();
+          if (setEvidenceFilter) setEvidenceFilter("all", { announce: false });
           tab("tab-results");
           requestAnimationFrame(() => {
             const node = document.getElementById(target);
@@ -287,133 +343,361 @@ function showAnswer(data) {
   }
 }
 
+function citedRecordIds(data) {
+  const ids = new Set();
+  const citedKeys = new Set((data.answer?.sentences || []).flatMap((sentence) => sentence.citations || []));
+  citedKeys.forEach((key) => {
+    const source = data.answer?.sources?.[key];
+    const records = source?.record_ids || (source?.record_id ? [source.record_id] : []);
+    records.forEach((id) => ids.add(id));
+  });
+  return ids;
+}
+
+function evidenceCategory(item) {
+  const kind = String(item?.kind || "").toLowerCase();
+  if (kind === "chart_context") return "text";
+  if (item?.chart_relation || item?.chart_coverage || /chart|figure|visual_observation|source_image/.test(kind)) return "charts";
+  if (/table|measurement/.test(kind)) return "tables";
+  return "text";
+}
+
+function itemIsCited(item, ids) {
+  return Boolean(item?.id && ids.has(item.id) || item?.source_record_id && ids.has(item.source_record_id));
+}
+
+function renderEvidenceArticle(item, category, chartStatus, citedIds, seenCrops = new Set()) {
+  const article = el("article", undefined, "evidence-item");
+  if (item.id) article.id = `evidence-${item.id}`;
+  article.append(el("span", `${itemIsCited(item, citedIds) ? "Cited · " : ""}${evidenceLabelBase(item, category, chartStatus)}`, "evidence-kind"));
+  article.append(sourceMeta(item.source));
+  if (item.kind === "source_image" && item.text) {
+    article.append(details("Image labels and provenance", item.text));
+  } else if (item.text) {
+    const text = String(item.text);
+    const body = el("div", undefined, "evidence-text-body");
+    if (text.length > 700) {
+      const boundary = text.lastIndexOf(" ", 620);
+      const excerpt = `${text.slice(0, boundary > 350 ? boundary : 620).trimEnd()}…`;
+      const preview = el("p", excerpt, "evidence-text");
+      const full = el("p", text, "evidence-text");
+      full.hidden = true;
+      const toggle = el("button", "Read full text", "evidence-text-toggle");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", () => {
+        const expanded = toggle.getAttribute("aria-expanded") !== "true";
+        preview.hidden = expanded;
+        full.hidden = !expanded;
+        toggle.setAttribute("aria-expanded", String(expanded));
+        toggle.textContent = expanded ? "Show shorter text" : "Read full text";
+      });
+      body.append(preview, full, toggle);
+    } else {
+      body.append(el("p", text, "evidence-text"));
+    }
+    article.append(body);
+  }
+  const cropLabel = category === "charts" ? "Figure source preview" : category === "tables" ? "Table source preview" : "Source page preview";
+  const cropUrl = sourceCropUrl(item.source);
+  if (cropUrl && !seenCrops.has(cropUrl)) {
+    const crop = sourceCrop(item.source, cropLabel);
+    if (crop) {
+      article.append(crop);
+      seenCrops.add(cropUrl);
+    }
+  }
+  const metadata = {};
+  for (const key of ["kind", "score", "qualification", "source_record_id", "char_span"]) {
+    if (item[key] !== undefined) metadata[key] = item[key];
+  }
+  if (Object.keys(metadata).length) article.append(details("Source record details", metadata));
+  return article;
+}
+
+function evidenceLabelBase(item, category, chartStatus) {
+  const kind = String(item?.kind || "").toLowerCase();
+  if (category === "charts") {
+    if (["visual_observation", "source_image"].includes(kind)) {
+      return chartStatus === "ok" ? "Image evidence" : "Source image";
+    }
+    if (kind === "chart_context" || kind === "figure") return "Retrieved figure text";
+    return "Stored chart metadata";
+  }
+  if (category === "tables") return kind.includes("table") ? "Table row text" : "Reported table value";
+  return kind === "passage" || kind === "passage_context" ? "Retrieved passage" : "Retrieved text";
+}
+
+function uniqueSourceCrops(items, label, seen = new Set()) {
+  const nodes = [];
+  items.forEach((item) => {
+    const source = item?.source;
+    const url = sourceCropUrl(source);
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    const block = el("div", undefined, "evidence-source-block");
+    block.append(sourceMeta(source));
+    const crop = sourceCrop(source, label);
+    if (crop) block.append(crop);
+    nodes.push(block);
+  });
+  return nodes;
+}
+
+function evidenceOverview(specs) {
+  const available = specs.filter((spec) => spec.count > 0 && spec.node);
+  const total = available.reduce((sum, spec) => sum + spec.count, 0);
+  if (!total) return null;
+  const overview = el("section", undefined, "evidence-overview");
+  overview.setAttribute("aria-label", "Retrieved evidence");
+  const toolbar = el("div", undefined, "evidence-toolbar");
+  const filters = el("div", undefined, "evidence-filters");
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", "Filter retrieved evidence");
+  const count = el("p", `${total} retrieved items`, "evidence-count");
+  count.setAttribute("aria-live", "polite");
+  toolbar.append(filters, count);
+  overview.append(toolbar);
+
+  const filterSpecs = [{ kind: "all", label: "All", count: total }, ...available.map((spec) => ({
+    kind: spec.kind,
+    label: spec.label,
+    count: spec.count,
+  }))];
+  const buttons = new Map();
+  filterSpecs.forEach((spec) => {
+    const button = el("button", `${spec.label} (${spec.count})`, "evidence-filter");
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(spec.kind === "all"));
+    button.dataset.filter = spec.kind;
+    button.addEventListener("click", () => applyEvidenceFilter(spec.kind));
+    buttons.set(spec.kind, button);
+    filters.append(button);
+  });
+  function applyEvidenceFilter(kind, { announce = true } = {}) {
+    const selected = filterSpecs.some((spec) => spec.kind === kind) ? kind : "all";
+    buttons.forEach((button, key) => button.setAttribute("aria-pressed", String(key === selected)));
+    available.forEach((spec) => {
+      const visible = selected === "all" || spec.kind === selected;
+      spec.node.hidden = !visible;
+      if (spec.extraDisclosure) {
+        if (selected === spec.kind) spec.extraDisclosure.open = true;
+        else if (selected === "all") spec.extraDisclosure.open = false;
+      }
+    });
+    const selectedSpec = available.find((spec) => spec.kind === selected);
+    count.textContent = selected === "all"
+      ? `${total} retrieved items`
+      : `${selectedSpec?.count || 0} items`;
+    if (announce && !reducedMotion()) animateIn(count, [{ opacity: 0.55 }, { opacity: 1 }], { duration: 160 });
+  }
+  setEvidenceFilter = (kind, options) => applyEvidenceFilter(kind, options);
+  return overview;
+}
+
 function showResults(data) {
   const target = $("results");
   target.replaceChildren();
+  setEvidenceFilter = null;
   const result = data.result || {};
   const groups = result.analytical?.groups || [];
   const comparisonGroups = groups.filter((group) => group.comparison_rows);
-
-  if (groups.length && !comparisonGroups.length) {
-    target.append(el("h3", "Computed from stored source values"));
-    target.append(table(
-      ["Group", "Result", "Unit", "Contributing values"],
-      groups.map((group) => [
-        group.keys?.length ? group.keys.map((key) => key ?? "Unknown").join(" · ") : group.column || "Selected source column",
-        group.distinct_values?.length ? `${group.distinct_values.join(", ")} (${group.value} distinct)` : group.value ?? "Undefined",
-        group.unit || "—",
-        String(group.contributing_count ?? "—"),
-      ]),
-    ));
-    target.append(el("p", "This is a descriptive calculation over the selected stored source column. Missing values are not treated as zero.", "note"));
-  }
-
-  comparisonGroups.forEach((group) => {
-    target.append(el("h3", "Matching source rows"));
-    target.append(el("p", `${group.value} matches · ${group.contributing_count} comparable rows · ${group.unknown_count} unknown`, "note"));
-    if (group.comparison_rows?.length) {
-      const first = group.comparison_rows[0];
-      target.append(table(
-        ["Row", first.left_column, "Comparison", first.right_column],
-        group.comparison_rows.map((row) => [row.row, row.left, row.symbol, row.right]),
-      ));
-    }
-    if (group.source) target.append(sourceMeta(group.source));
-  });
-
   const measurements = result.measurements || [];
-  if (measurements.length) {
-    target.append(el("h3", comparisonGroups.length ? "Linked measurements" : "Reported source values"));
-    const displayed = measurements.slice(0, 10);
-    target.append(table(
-      ["Reported row", "Metric", "Value", "Unit", "Source"],
-      displayed.map((item) => [item.row || "—", item.column ? `${item.column}${item.section ? ` · ${item.section}` : ""}` : "—", item.raw_token || item.value, item.unit || "—", sourceLink(item.source)]),
-      { rowIds: displayed.map((item) => item.id) },
-    ));
-    if (measurements.length > displayed.length) {
-      const disclosure = el("details", undefined, "more-results");
-      disclosure.append(el("summary", `Show all ${measurements.length} linked measurements`));
-      disclosure.append(table(
-        ["Reported row", "Metric", "Value", "Unit", "Source"],
-        measurements.slice(displayed.length).map((item) => [item.row || "—", item.column ? `${item.column}${item.section ? ` · ${item.section}` : ""}` : "—", item.raw_token || item.value, item.unit || "—", sourceLink(item.source)]),
-        { rowIds: measurements.slice(displayed.length).map((item) => item.id) },
-      ));
-      target.append(disclosure);
-    }
-  }
-
-  const chartFacts = (result.evidence || []).filter((item) => item.chart_relation);
-  if (chartFacts.length) {
-    target.append(el("h3", "Reported chart relationships"));
-    target.append(table(
-      ["Panel", "Category", "Series", "Relationship", "Compared with"],
-      chartFacts.map(({ chart_relation: relation }) => [
-        relation.panel?.text || "—", relation.category?.text || "—", relation.left_series?.text || "—",
-        ({ higher: "Higher", lower: "Lower", indistinguishable: "Too close to distinguish" })[relation.relation] || relation.relation,
-        relation.right_series?.text || "—",
-      ]),
-    ));
-    const figureSources = new Map();
-    chartFacts.forEach((item) => {
-      const source = item.source;
-      if (source?.crop_url && !figureSources.has(source.region_id || source.crop_url)) figureSources.set(source.region_id || source.crop_url, source);
-    });
-    figureSources.forEach((source) => {
-      const disclosure = el("details", undefined, "figure-source");
-      disclosure.append(el("summary", `Source figure · ${source.paper || "paper"}${source.page ? ` · page ${source.page}` : ""}`));
-      disclosure.append(sourceMeta(source));
-      const crop = sourceCrop(source);
-      if (crop) {
-        crop.open = true;
-        disclosure.append(crop);
-      }
-      target.append(disclosure);
-    });
-  }
-
   const chartInfo = data.resolution?.chart_reading;
-  if (chartInfo?.status && chartInfo.status !== "not_required") {
-    const message = ({
-      metadata_only: "This answer used stored chart metadata. The original image was not needed for the requested relationship.",
-      ok: "Original figure imagery was inspected for this answer.",
-      unavailable: "Original image inspection was unavailable; stored source evidence remains below.",
-    })[chartInfo.status] || `Chart evidence mode: ${chartInfo.status.replaceAll("_", " ")}.`;
-    target.append(el("p", message, "note chart-mode-note"));
-  }
+  const citedIds = citedRecordIds(data);
+  const evidence = (result.evidence || []).filter((item) => item && item.kind !== "join_provenance");
+  const tableEvidence = evidence.filter((item) => evidenceCategory(item) === "tables" && item.text);
+  const chartEvidence = evidence.filter((item) => evidenceCategory(item) === "charts");
+  const chartFacts = chartEvidence.filter((item) => item.chart_relation);
+  const chartCoverage = chartEvidence.filter((item) => item.chart_coverage);
+  const chartContext = chartEvidence.filter((item) => !item.chart_relation && !item.chart_coverage);
+  const textEvidence = evidence.filter((item) => evidenceCategory(item) === "text" && item.text);
+  const specs = [];
 
-  const evidence = (result.evidence || []).filter((item) => item.text && !item.chart_relation);
-  if (evidence.length) {
-    target.append(el("h3", measurements.length || groups.length ? "Supporting source evidence" : "Source evidence"));
-    const citedKeys = new Set((data.answer?.sentences || []).flatMap((sentence) => sentence.citations || []));
-    const citedRecords = new Set([...citedKeys].flatMap((key) => {
-      const source = data.answer?.sources?.[key];
-      return source?.record_ids || (source?.record_id ? [source.record_id] : []);
-    }));
-    const extra = el("details", undefined, "more-results");
-    extra.append(el("summary", "Additional retrieved context"));
-    evidence.forEach((item) => {
-      const article = el("article", undefined, "evidence-item");
-      if (item.id) article.id = `evidence-${item.id}`;
-      article.append(sourceMeta(item.source));
-      article.append(el("p", item.text, "evidence-text"));
-      const crop = sourceCrop(item.source);
-      if (crop) article.append(crop);
-      const metadata = {};
-      for (const key of ["kind", "score", "qualification", "source_record_id", "char_span"]) {
-        if (item[key] !== undefined) metadata[key] = item[key];
+  if (measurements.length || groups.length || tableEvidence.length) {
+    const tableGroup = el("section", undefined, "evidence-group");
+    tableGroup.dataset.evidenceKind = "tables";
+    const citedMeasurements = measurements.filter((item) => itemIsCited(item, citedIds));
+    const citedTableEvidence = tableEvidence.filter((item) => itemIsCited(item, citedIds));
+    const tableHasCitations = citedMeasurements.length > 0 || citedTableEvidence.length > 0;
+    const additional = [];
+    let itemCount = measurements.length + tableEvidence.length;
+
+    if (groups.length && !comparisonGroups.length) {
+      tableGroup.append(el("h3", "Computed from stored source values"));
+      tableGroup.append(table(
+        ["Group", "Result", "Unit", "Contributing values"],
+        groups.map((group) => [
+          group.keys?.length ? group.keys.map((key) => key ?? "Unknown").join(" · ") : group.column || "Selected source column",
+          group.distinct_values?.length ? `${group.distinct_values.join(", ")} (${group.value} distinct)` : group.value ?? "Undefined",
+          group.unit || "—",
+          String(group.contributing_count ?? "—"),
+        ]),
+      ));
+      tableGroup.append(el("p", "This is a descriptive calculation over the selected stored source column. Missing values are not treated as zero.", "note"));
+      itemCount += groups.length;
+    }
+
+    comparisonGroups.forEach((group) => {
+      tableGroup.append(el("h3", "Matching source rows"));
+      tableGroup.append(el("p", `${group.value} matches · ${group.contributing_count} comparable rows · ${group.unknown_count} unknown`, "note"));
+      if (group.comparison_rows?.length) {
+        const first = group.comparison_rows[0];
+        tableGroup.append(table(
+          ["Row", first.left_column, "Comparison", first.right_column],
+          group.comparison_rows.map((row) => [row.row, row.left, row.symbol, row.right]),
+        ));
       }
-      if (Object.keys(metadata).length) article.append(details("Source record details", metadata));
-      if (!citedRecords.size || citedRecords.has(item.id) || citedRecords.has(item.source_record_id)) target.append(article);
-      else extra.append(article);
+      if (group.source) tableGroup.append(sourceMeta(group.source));
+      itemCount += 1;
     });
-    if (extra.childElementCount > 1) target.append(extra);
+
+    if (measurements.length) {
+      tableGroup.append(el("h3", comparisonGroups.length ? "Linked measurements" : "Reported source values"));
+      const visibleMeasurements = tableHasCitations
+        ? citedMeasurements
+        : measurements.slice(0, 10);
+      const additionalMeasurements = tableHasCitations
+        ? measurements.filter((item) => !itemIsCited(item, citedIds))
+        : measurements.slice(visibleMeasurements.length);
+      const renderMeasurements = (rows) => table(
+        ["Reported row", "Metric", "Value", "Unit", "Source"],
+        rows.map((item) => [item.row || "—", item.column ? `${item.column}${item.section ? ` · ${item.section}` : ""}` : "—", item.raw_token || item.value, item.unit || "—", sourceLink(item.source)]),
+        { rowIds: rows.map((item) => item.id) },
+      );
+      if (visibleMeasurements.length) tableGroup.append(renderMeasurements(visibleMeasurements));
+      if (additionalMeasurements.length) {
+        const hiddenRows = el("div", undefined, "evidence-additional-table");
+        hiddenRows.append(renderMeasurements(additionalMeasurements));
+        uniqueSourceCrops(additionalMeasurements, "Table source preview").forEach((node) => hiddenRows.append(node));
+        additional.push(hiddenRows);
+      }
+      uniqueSourceCrops(visibleMeasurements, "Table source preview").forEach((node) => tableGroup.append(node));
+    }
+
+    if (tableEvidence.length) {
+      tableGroup.append(el("h3", "Source table evidence"));
+      const visible = tableHasCitations ? citedTableEvidence : tableEvidence;
+      const hidden = tableHasCitations ? tableEvidence.filter((item) => !itemIsCited(item, citedIds)) : [];
+      visible.forEach((item) => tableGroup.append(renderEvidenceArticle(item, "tables", chartInfo?.status, citedIds)));
+      hidden.forEach((item) => additional.push(renderEvidenceArticle(item, "tables", chartInfo?.status, citedIds)));
+    }
+
+    let extraDisclosure = null;
+    if (additional.length) {
+      extraDisclosure = el("details", undefined, "more-results");
+      extraDisclosure.append(el("summary", `Additional table context (${additional.length} items)`));
+      extraDisclosure.append(...additional);
+      tableGroup.append(extraDisclosure);
+    }
+    specs.push({ kind: "tables", label: "Tables", count: itemCount, node: tableGroup, extraDisclosure, records: [...measurements, ...tableEvidence] });
   }
 
-  const coverage = result.evidence?.filter((item) => item.chart_coverage) || [];
-  if (coverage.length) target.append(details("Chart coverage and limits", coverage.map((item) => item.text).filter(Boolean).join("\n\n")));
-  if (!measurements.length && !groups.length && !evidence.length && !chartFacts.length) {
-    target.append(el("p", "No source rows or passages were returned for this question.", "note"));
+  if (chartFacts.length || chartContext.length || chartCoverage.length) {
+    const chartGroup = el("section", undefined, "evidence-group");
+    const chartCropUrls = new Set();
+    chartGroup.dataset.evidenceKind = "charts";
+    const citedChartFacts = chartFacts.filter((item) => itemIsCited(item, citedIds));
+    const citedChartContext = chartContext.filter((item) => itemIsCited(item, citedIds));
+    const chartHasCitations = citedChartFacts.length > 0 || citedChartContext.length > 0;
+    const additional = [];
+    let itemCount = chartFacts.length + chartContext.length + chartCoverage.length;
+    const visibleFacts = chartHasCitations ? citedChartFacts : chartFacts;
+    const hiddenFacts = chartHasCitations ? chartFacts.filter((item) => !itemIsCited(item, citedIds)) : [];
+
+    if (chartFacts.length) {
+      chartGroup.append(el("h3", "Reported chart relationships"));
+      chartGroup.append(el("span", chartHasCitations ? "Cited · Stored chart metadata" : "Stored chart metadata", "evidence-kind"));
+      if (visibleFacts.length) {
+        chartGroup.append(table(
+          ["Panel", "Category", "Series", "Relationship", "Compared with"],
+          visibleFacts.map(({ chart_relation: relation }) => [
+            relation.panel?.text || "—", relation.category?.text || "—", relation.left_series?.text || "—",
+            ({ higher: "Higher", lower: "Lower", indistinguishable: "Too close to distinguish" })[relation.relation] || relation.relation,
+            relation.right_series?.text || "—",
+          ]),
+          { rowIds: visibleFacts.map((item) => item.id) },
+        ));
+        uniqueSourceCrops(visibleFacts, "Figure source preview", chartCropUrls).forEach((node) => chartGroup.append(node));
+      }
+      if (hiddenFacts.length) {
+        const hidden = el("div", undefined, "evidence-additional-chart");
+        hidden.append(table(
+          ["Panel", "Category", "Series", "Relationship", "Compared with"],
+          hiddenFacts.map(({ chart_relation: relation }) => [
+            relation.panel?.text || "—", relation.category?.text || "—", relation.left_series?.text || "—",
+            ({ higher: "Higher", lower: "Lower", indistinguishable: "Too close to distinguish" })[relation.relation] || relation.relation,
+            relation.right_series?.text || "—",
+          ]),
+          { rowIds: hiddenFacts.map((item) => item.id) },
+        ));
+        uniqueSourceCrops(hiddenFacts, "Figure source preview").forEach((node) => hidden.append(node));
+        additional.push(hidden);
+      }
+    }
+
+    const visibleChartContext = chartHasCitations ? citedChartContext : chartContext;
+    const hiddenChartContext = chartHasCitations ? chartContext.filter((item) => !itemIsCited(item, citedIds)) : [];
+    visibleChartContext.forEach((item) => chartGroup.append(renderEvidenceArticle(item, "charts", chartInfo?.status, citedIds, chartCropUrls)));
+    hiddenChartContext.forEach((item) => additional.push(renderEvidenceArticle(item, "charts", chartInfo?.status, citedIds, chartCropUrls)));
+
+    if (chartInfo?.status && chartInfo.status !== "not_required") {
+      const message = ({
+        metadata_only: "This answer used stored chart metadata. The original image was not needed for the requested relationship.",
+        ok: "Original figure imagery was inspected for this answer.",
+        unavailable: "Original image inspection was unavailable; stored source evidence remains below.",
+      })[chartInfo.status] || `Chart evidence mode: ${chartInfo.status.replaceAll("_", " ")}.`;
+      chartGroup.append(el("p", message, "note chart-mode-note"));
+    }
+    if (chartCoverage.length) {
+      const coverage = details("Chart coverage and limits", chartCoverage.map((item) => item.text).filter(Boolean).join("\n\n"));
+      if (chartHasCitations) additional.push(coverage);
+      else chartGroup.append(coverage);
+    }
+
+    let extraDisclosure = null;
+    if (additional.length) {
+      extraDisclosure = el("details", undefined, "more-results");
+      extraDisclosure.append(el("summary", `Additional chart context (${additional.length} items)`));
+      extraDisclosure.append(...additional);
+      chartGroup.append(extraDisclosure);
+    }
+    specs.push({ kind: "charts", label: "Charts", count: itemCount, node: chartGroup, extraDisclosure, records: chartEvidence });
   }
+
+  if (textEvidence.length) {
+    const textGroup = el("section", undefined, "evidence-group");
+    textGroup.dataset.evidenceKind = "text";
+    textGroup.append(el("h3", measurements.length || groups.length ? "Supporting source text" : "Source text"));
+    const citedText = textEvidence.filter((item) => itemIsCited(item, citedIds));
+    const visible = citedText.length ? citedText : textEvidence;
+    const additional = citedText.length ? textEvidence.filter((item) => !itemIsCited(item, citedIds)) : [];
+    visible.forEach((item) => textGroup.append(renderEvidenceArticle(item, "text", chartInfo?.status, citedIds)));
+    let extraDisclosure = null;
+    if (additional.length) {
+      extraDisclosure = el("details", undefined, "more-results");
+      extraDisclosure.append(el("summary", `Additional retrieved context (${additional.length} items)`));
+      additional.forEach((item) => extraDisclosure.append(renderEvidenceArticle(item, "text", chartInfo?.status, citedIds)));
+      textGroup.append(extraDisclosure);
+    }
+    specs.push({ kind: "text", label: "Text", count: textEvidence.length, node: textGroup, extraDisclosure, records: textEvidence });
+  }
+
+  const kindOrder = { tables: 0, charts: 1, text: 2 };
+  const citationRank = (records = []) => {
+    let rank = Infinity;
+    [...citedIds].forEach((id, index) => {
+      if (records.some((record) => record?.id === id || record?.member_ids?.includes?.(id))) rank = Math.min(rank, index);
+    });
+    return rank;
+  };
+  specs.sort((left, right) => citationRank(left.records) - citationRank(right.records) || kindOrder[left.kind] - kindOrder[right.kind]);
+  const overview = evidenceOverview(specs);
+  if (overview) {
+    target.append(overview);
+    specs.forEach((spec) => target.append(spec.node));
+  } else target.append(el("p", "No source rows or passages were returned for this question.", "evidence-empty"));
+
   if (data.query?.kind === "hybrid") {
     target.append(el("p", "Measurements are linked through references to the retrieved sources. This is a bounded evidence set, not a complete ranking across the collection.", "note"));
   }
@@ -596,8 +880,12 @@ function replayTrace() {
   const trace = $("execution-trace");
   if (!trace) return;
   trace.classList.remove("trace-replay");
-  void trace.offsetWidth;
-  trace.classList.add("trace-replay");
+  trace.querySelectorAll(".trace-item").forEach((item, index) => {
+    animateIn(item, [
+      { opacity: 0.35, transform: "translateY(5px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { duration: 230, delay: index * 60 });
+  });
   traceHasPlayed = true;
 }
 
@@ -679,7 +967,7 @@ function showQuery(data) {
 }
 
 function showOutput(data) {
-  currentData = data;
+  const wasHidden = $("output").hidden;
   const kind = data.compiled_summary?.[0]?.kind || data.resolution?.compiled_scope?.kind || data.query?.kind || "evidence";
   $("answer-kind").textContent = kind === "numerical" ? "Computed or reported values" : kind === "hybrid" ? "Linked evidence and measurements" : "Retrieved evidence";
   $("headline").textContent = data.headline || "Query completed";
@@ -690,9 +978,15 @@ function showOutput(data) {
   showResults(data);
   showPlanner(data);
   showQuery(data);
-  tab("tab-results");
   traceHasPlayed = false;
   $("output").hidden = false;
+  if (wasHidden) animateIn($("output"), [
+    { opacity: 0, transform: "translateY(7px)" },
+    { opacity: 1, transform: "translateY(0)" },
+  ], { duration: 230 });
+  animateIn($("answer-copy"), [{ opacity: 0.35 }, { opacity: 1 }], { duration: 210, delay: 40 });
+  animateIn($("route-shortcut"), [{ opacity: 0.35, transform: "translateY(3px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 190, delay: 85 });
+  tab("tab-results");
   $("examples").hidden = true;
   $("more-examples").open = false;
   $("answer-title").focus({ preventScroll: true });

@@ -640,7 +640,7 @@ The latest estimator study uses captured real-corpus QA operations and separate 
 
 The dashboard is designed around a natural-language input box, three initial examples, and additional examples available to browse. A user does not need to choose internal route IDs or fill in a large filter form.
 
-The answer appears first, with cited evidence and source crops. Additional retrieved context is collapsed. Separate tabs show the planner and a simple description of the actual compiled database request. The animated flow replays a completed execution trace after the response arrives.
+The answer appears first. The evidence view has Text, Tables and Charts filters, cited passages, exact source values and visible table/figure previews. Each preview links to its full-size crop. Long text expands on request, and duplicate chart previews are combined. Additional retrieved context is collapsed. Separate tabs show the planner and a simple description of the actual compiled database request. The animated flow replays a completed execution trace after the response arrives.
 
 The **Measure equivalent routes** checkbox executes eligible alternatives after ordinary selection, checks output agreement, and shows measured cost bars beside predictions. Scan references have a separate opt-in. Comparison work is timed separately. A fastest-route label appears only when the measured outputs agree. Keyboard access, responsive layouts, and reduced-motion handling are included.
 
