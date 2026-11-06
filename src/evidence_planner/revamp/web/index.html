@@ -3,114 +3,116 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>Evidence Query Lab</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/style.css" />
     <script src="/app.js" defer></script>
   </head>
   <body>
-    <header>
-      <a href="/" class="wordmark">Evidence Query Lab</a
-      ><span id="scope">Loading collection…</span>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Evidence Query Lab home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>Evidence Query Lab</span>
+      </a>
+      <p id="scope" class="collection-scope">Loading collection…</p>
     </header>
+
     <main>
-      <section class="ask" aria-labelledby="heading">
-        <p class="eyebrow" id="collection-size">Research papers · Pilot</p>
-        <h1 id="heading">Ask the evidence.</h1>
-        <form id="query-form">
+      <section class="question-workspace" aria-labelledby="heading">
+        <div class="intro">
+          <p class="context-label">Research evidence, made inspectable</p>
+          <h1 id="heading">Ask a question.<br />Follow the evidence.</h1>
+          <p class="intro-copy">Explore reported results, methods, and figures across the collection.</p>
+        </div>
+
+        <form id="query-form" class="query-form">
           <label for="question">Your question</label>
           <div class="input-row">
             <textarea
               id="question"
               rows="2"
-              maxlength="3000"
+              maxlength="4000"
               required
-              placeholder="Ask about a result, a method, or how the evidence connects…"
-            ></textarea
-            ><button id="submit" type="submit">
-              Run query <span aria-hidden="true">↗</span>
+              placeholder="Ask about a result, method, or figure…"
+              aria-describedby="question-hint"
+            ></textarea>
+            <button id="submit" class="primary-button" type="submit">
+              <span>Run query</span><span aria-hidden="true">↗</span>
             </button>
           </div>
-          <p class="hint">Enter to run · Shift + Enter for a new line</p>
-        </form>
-        <div id="examples" aria-label="Example questions"></div>
-        <details id="more-examples">
-          <summary>More examples</summary>
-          <div id="all-examples"></div>
-        </details>
-        <details class="ingestion-view">
-          <summary>How papers become queryable evidence</summary>
-          <ol class="ingestion-flow">
-            <li><strong>Read the PDF</strong><span>Docling keeps text, layout, tables and image crops.</span></li>
-            <li><strong>Interpret regions</strong><span>Vision models map headers, chart labels and figure structure.</span></li>
-            <li><strong>Check the source</strong><span>PDF words bind numbers. Native bar geometry supports chart comparisons. Uncertain output stays flagged.</span></li>
-            <li><strong>Build both stores</strong><span>RocksDB keeps facts and indexes. FAISS finds relevant evidence.</span></li>
-            <li><strong>Plan and answer</strong><span>Execute a costed route, then write from its sources and calculations.</span></li>
-          </ol>
-          <p id="store-counts" class="note"></p>
-        </details>
-      </section>
-      <p id="status" role="status" aria-live="polite"></p>
-      <section id="clarification" hidden></section>
-      <section id="output" hidden>
-        <div class="answer-heading">
-          <div>
-            <p class="eyebrow" id="answer-kind"></p>
-            <h2 id="headline"></h2>
+          <div class="form-controls">
+            <div class="comparison-controls">
+              <label class="check-row" for="measure-alternatives">
+                <input id="measure-alternatives" type="checkbox" />
+                <span>Measure equivalent routes</span>
+              </label>
+              <p class="control-note">Runs eligible alternatives after the selected route, then checks their outputs.</p>
+              <label id="reference-option" class="check-row reference-option" for="include-references" hidden>
+                <input id="include-references" type="checkbox" />
+                <span>Include scan reference paths</span>
+              </label>
+            </div>
+            <p id="question-hint" class="hint">Enter to run · Shift + Enter for a new line</p>
           </div>
-          <button class="quiet" id="route-shortcut" type="button"></button>
+        </form>
+
+        <section id="example-shelf" class="example-shelf" aria-labelledby="examples-heading">
+          <div class="section-heading">
+            <h2 id="examples-heading">Start with a question</h2>
+            <span id="example-count" class="subtle-label"></span>
+          </div>
+          <div id="examples" class="featured-examples" aria-label="Featured example questions"></div>
+          <details id="more-examples" class="browse-examples">
+            <summary id="more-title">Browse all questions</summary>
+            <div class="example-browser">
+              <div class="browser-controls">
+                <div>
+                  <label for="example-search">Search the question set</label>
+                  <input id="example-search" type="search" placeholder="Search by paper, result, or method" />
+                </div>
+                <div>
+                  <label for="category-filter">Category</label>
+                  <select id="category-filter">
+                    <option value="all">All categories</option>
+                  </select>
+                </div>
+              </div>
+              <p id="browse-count" class="browse-count" aria-live="polite"></p>
+              <div id="all-examples" class="question-list" aria-label="Question examples"></div>
+            </div>
+          </details>
+        </section>
+      </section>
+
+      <p id="status" class="status-line" role="status" aria-live="polite"></p>
+
+      <section id="clarification" class="clarification" aria-live="polite" hidden></section>
+
+      <section id="output" class="output" aria-labelledby="answer-title" hidden>
+        <div class="answer-topline">
+          <p id="answer-kind" class="context-label"></p>
+          <button class="route-shortcut" id="route-shortcut" type="button"></button>
         </div>
+        <h2 id="answer-title" tabindex="-1">Answer</h2>
+        <p id="headline" class="result-summary"></p>
         <div id="answer-copy" class="answer-copy"></div>
-        <div role="tablist" aria-label="Query output" class="tabs">
-          <button
-            id="tab-results"
-            role="tab"
-            aria-controls="results"
-            aria-selected="true"
-          >
-            Evidence
-          </button>
-          <button
-            id="tab-planner"
-            role="tab"
-            aria-controls="planner"
-            aria-selected="false"
-            tabindex="-1"
-          >
-            Planner
-          </button>
-          <button
-            id="tab-details"
-            role="tab"
-            aria-controls="query-details"
-            aria-selected="false"
-            tabindex="-1"
-          >
-            Details
-          </button>
-        </div>
-        <section
-          id="results"
-          role="tabpanel"
-          aria-labelledby="tab-results"
-        ></section>
-        <section
-          id="planner"
-          role="tabpanel"
-          aria-labelledby="tab-planner"
-          hidden
-        ></section>
-        <section
-          id="query-details"
-          role="tabpanel"
-          aria-labelledby="tab-details"
-          hidden
-        ></section>
+        <div id="answer-qualification" class="answer-qualification"></div>
+
+        <nav class="tabs" role="tablist" aria-label="Query output">
+          <button id="tab-results" role="tab" aria-controls="results" aria-selected="true">Evidence</button>
+          <button id="tab-planner" role="tab" aria-controls="planner" aria-selected="false" tabindex="-1">Planner</button>
+          <button id="tab-query" role="tab" aria-controls="query-details" aria-selected="false" tabindex="-1">Compiled query</button>
+        </nav>
+        <section id="results" class="tab-panel" role="tabpanel" aria-labelledby="tab-results" tabindex="0"></section>
+        <section id="planner" class="tab-panel" role="tabpanel" aria-labelledby="tab-planner" tabindex="0" hidden></section>
+        <section id="query-details" class="tab-panel" role="tabpanel" aria-labelledby="tab-query" tabindex="0" hidden></section>
       </section>
     </main>
-    <footer>
-      Real paper evidence · RocksDB + FAISS
-      <span id="cost-footer">Source comparability unverified</span>
+
+    <footer class="footer">
+      <span>RocksDB <span aria-hidden="true">×</span> FAISS</span>
+      <span id="cost-footer">Cost estimates describe database work</span>
     </footer>
   </body>
 </html>
