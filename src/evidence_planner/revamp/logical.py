@@ -22,3 +22,4 @@ class RunRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000, strict=True)
     synthesize: bool = Field(default=False, strict=True)
     measure_alternatives: bool = Field(default=False, strict=True)
+    include_reference_plans: bool = Field(default=False, strict=True)

@@ -232,6 +232,11 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
     images, charts, omitted = [], {}, []
     rd = Reads(api.store)
     regions, info['candidate_ranking'] = rank_chart_candidates(api, question, query, regions, rd)
+    from evidence_planner.revamp.chart_metadata import stored_chart_context
+
+    metadata = stored_chart_context(api, question, result, regions)
+    if metadata:
+        return info | metadata, []
     total_bytes = 0
     for rid in regions:
         if len(images) >= MAX_IMAGES:

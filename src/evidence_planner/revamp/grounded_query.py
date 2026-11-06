@@ -34,6 +34,7 @@ class SourceRequest(Strict):
 class Scope(Strict):
     kind: Literal["numerical", "semantic", "hybrid"]
     answer_contract: Literal["exact_operation", "explanation", "qualitative_comparison", "legacy"] = "legacy"
+    discovery_scope: Literal["selected_sources", "corpus"] = "selected_sources"
     paper_ids: list[str]
     regions: list[str] = Field(max_length=8)
     labels: list[Literal["passage", "table_row", "figure", "chart_series"]]
@@ -51,6 +52,8 @@ class Scope(Strict):
     def consistent_answer_contract(self):
         if self.answer_contract != 'legacy' and ((self.kind == 'numerical') != (self.answer_contract == 'exact_operation')):
             raise ValueError('Answer contract and executable kind disagree')
+        if self.kind == 'numerical' and self.discovery_scope == 'corpus':
+            raise ValueError('Corpus discovery scope is only available for semantic or hybrid evidence retrieval')
         return self
 
 
@@ -195,7 +198,7 @@ COMPILE_PROMPT += """
 For a source-list lookup, select list-containing source_rows offered in list_memberships for the relevant policies/configurations. An optional proof lookup on that text source column should use these same list-containing rows; structural parents or other rows omitted from the source_rows map do not supply an identifier list. This rule does not omit missing numerical results or change count-mode semantics. Unmatched source-list keys must remain visible, without guessed aliases."""
 
 SCOPE_PROMPT += """
-For a question requiring several REPORTING PAPERS, use multi_requests: a bounded list of 2-6 {paper_id,question} requests, each addressing one specific part in one offered reporting paper. These are independent typed database requests, not answers or code. Keep each requested clause as close to the original wording as possible. Never inject column names, examples, constraints, proxy metrics or alternative fallback questions that the original user did not request. Keep the original conditions. Prefer 2-3 requests; do not decompose ordinary single-paper requests. For a general cross-paper discovery/comparison, choose relevant reporting papers from this retrieved catalog and query each separately so one source cannot crowd out another. No exhaustive-corpus claim follows from a shortlist. Questions may combine numerical operations and explanation retrieval. Each subquestion should be directly executable from that paper and preserve exact entities/metrics, without naming table numbers unnecessarily.
+For a question requiring distinct answers for several REPORTING PAPERS, use multi_requests: a bounded list of 2-6 {paper_id,question} requests, each addressing one specific part in one offered reporting paper. Also use it for an explicitly requested scientific reduction across reporting papers, where a per-paper value from each source is required. These are independent typed database requests, not answers or code. Keep each requested clause as close to the original wording as possible. Never inject column names, examples, constraints, proxy metrics or alternative fallback questions that the original user did not request. Keep the original conditions. Prefer 2-3 requests; do not decompose ordinary single-paper requests. General topic discovery or qualitative comparison across papers remains one corpus semantic/hybrid search unless the user explicitly asks for distinct per-paper answers; do not decompose it just to prevent one source from crowding out another. No exhaustive-corpus claim follows from a metadata shortlist. Questions may combine numerical operations and explanation retrieval. Each subquestion should be directly executable from that paper and preserve exact entities/metrics, without naming table numbers unnecessarily.
 Each request MUST include original_excerpt: a literal contiguous excerpt of the user's question containing its complete requested clause, never a rewritten subquestion. Execution uses this excerpt; question is only a descriptive label. If one clause applies to multiple papers, reuse that clause for each. kind=numerical for exact reported quantities, arithmetic, counts and distinct lists; kind=semantic for qualitative explanations. The detailed compiler alone chooses the numerical operator. Never substitute prose for a requested numerical operation or substitute another metric for an unavailable quantity. population=full_source for a distinct property/list across a comparison with no requested method/configuration restriction; otherwise specified. A reporting paper's name does not restrict a comparison to its own method. Preserve ALL baseline/configuration variants unless the user supplies a restriction.
 focus_excerpts contains literal substrings of the original question which together ask ONLY this source's part. Reuse shared operation/metric wording and the relevant source/entity phrase; omit clauses belonging to other source requests. Code joins these pieces rather than executing rewritten question. For example, for 'Compare the latency reported for Alpha and the cost reported for Beta', the Alpha pieces are ['the latency reported for Alpha'], while Beta uses ['the cost reported for Beta']. For a shared quantity, retain the quantity wording and the relevant source name, not both source names. Do not drop conditions. Availability never changes a numerical request into a semantic explanation.
 When source_request is supplied, it is a source-bound execution contract: address only that reporting paper's clause, multi_requests=[], and preserve its intent. Numerical contracts require kind=numerical and a relevant source table; never fall back to a proxy or explanation. For a shared clause mentioning multiple papers, handle only source_request.paper_id.
@@ -234,7 +237,11 @@ Read the complete header path, section and row configuration. Repeated same-name
 COMPILE_PROMPT += POPULATION_GUIDANCE
 VERIFY_PROMPT += POPULATION_GUIDANCE
 SCOPE_PROMPT += """
-Corpus evidence discovery ('find papers/passages describing ...') without named per-paper answer requests is ONE semantic search, not multi_requests. Keep paper_ids=[] and regions=[] so all papers can compete in retrieval. Discovery requesting passages AND their linked measured results is ONE hybrid search; preserve its global or explicitly named-paper scope. Only decompose when the user asks distinct per-paper answers or a scientific cross-paper reduction. For a broad hybrid request choose labels=[passage,table_row] so source-linked text and numerical evidence are available together.
+Corpus evidence discovery ('find papers/passages describing ...') without named per-paper answer requests is ONE semantic search, not multi_requests. Mark it discovery_scope=corpus; paper_ids/regions may record nominated shortlist sources for the audit, but they do not constrain corpus retrieval. Discovery requesting passages AND their linked measured results is ONE hybrid search; preserve its global or explicitly named-paper scope. Only decompose when the user asks distinct per-paper answers or a scientific cross-paper reduction. For a broad hybrid request choose labels=[passage,table_row] so source-linked text and numerical evidence are available together.
+"""
+
+SCOPE_PROMPT += """
+discovery_scope is an explicit executable search boundary. Use discovery_scope=corpus for semantic or hybrid discovery that asks to find evidence across the research corpus, across papers/studies, or to find papers about a topic without naming reporting sources. The metadata catalog is only a shortlist for source nomination: preserve nominated paper_ids/regions as audit evidence, not as execution filters, when marking corpus scope. Use discovery_scope=selected_sources for a named reporting paper, a source-specific question, or any per-paper SourceRequest. A benchmark name alone is not a reporting source. Numerical table operations always use selected_sources; discovery_scope does not expand numerical populations.
 """
 
 
@@ -450,7 +457,7 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             if not payload["source_regions"]:
                 raise ValueError("No source family fits the bounded catalog; narrow the reporting source")
             scope_schema = Scope.model_json_schema()
-            scope_schema["required"] = [*scope_schema["required"], "answer_contract", "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
+            scope_schema["required"] = [*scope_schema["required"], "answer_contract", "discovery_scope", "needs_source_context", "context_query", "attribute_ids", "search_more", "population_scope", "multi_requests", "combine", "combine_direction"]
             scope_schema["$defs"]["SourceRequest"]["properties"]["paper_id"]["enum"] = list(payload["papers"])
             scope_schema["$defs"]["SourceRequest"]["properties"]["original_excerpt"] = {
                 "type": "string", "enum": [question]}
@@ -484,6 +491,11 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
             retrieval.append(info)
             previous_regions = tuple(payload["source_regions"])
             scope = call(api, Scope, SCOPE_PROMPT, request, 1800, schema_override=scope_schema)
+            if source_request or hinted or scope.kind == "numerical" or scope.multi_requests:
+                # Explicit reporting sources and per-paper requests are always
+                # bounded to their nominated sources. A catalog shortlist is
+                # executable scope only when the question asks for those sources.
+                scope.discovery_scope = "selected_sources"
             if source_request and source_request.kind == "numerical" and scope.kind != "numerical":
                 raise ValueError("Requested numerical operation has no selected numerical source; contextual prose cannot replace it")
             if set(scope.paper_ids) - payload["papers"].keys() or set(scope.regions) - payload["source_regions"].keys():
@@ -527,7 +539,19 @@ def compile_question(question, catalog, *, provider_factory=FastProvider, source
         if scope.combine != "separate":
             raise ValueError("A cross-source reduction requires explicit per-paper requests")
         if scope.kind != "numerical":
-            return scope, None, {"method": "source_grounded_scope", "catalog_retrieval": retrieval}
+            scope_info = {"discovery_scope": scope.discovery_scope}
+            if scope.discovery_scope == "corpus":
+                # Keep the nomination evidence in the trace while removing the
+                # bounded metadata shortlist from the real vector search.
+                scope_info["catalog_shortlist"] = {
+                    "paper_ids": list(scope.paper_ids),
+                    "region_ids": list(scope.regions),
+                }
+                scope.paper_ids = []
+                scope.regions = []
+                scope_info["executable_scope"] = {"paper_ids": [], "region_ids": []}
+            return scope, None, {"method": "source_grounded_scope", "catalog_retrieval": retrieval,
+                                 "scope": scope_info}
         if not scope.regions:
             raise ValueError("No source table represents the requested numerical population")
         wire = catalog.wire(scope.regions)

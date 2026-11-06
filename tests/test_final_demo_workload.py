@@ -17,10 +17,10 @@ from scripts.build_final_demo_workload import write_output
 WORKLOAD_PATH = ROOT / "data/revamp/corpus-v1/qa/final-demo-v1.json"
 
 
-def test_final_demo_candidate_contract():
+def test_final_demo_workload_contract():
     document = json.loads(WORKLOAD_PATH.read_text())
     questions = document["questions"]
-    assert document["status"] == "candidate"
+    assert document["status"] in {"candidate", "frozen"}
     assert Counter(question["category"] for question in questions) == {
         "numerical": 30,
         "chart": 25,

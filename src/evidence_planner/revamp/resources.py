@@ -226,7 +226,9 @@ class EvidenceResources:
                 delattr(self, name)
 
     def catalog(self):
-        return {
+        from evidence_planner.revamp.presentation import PRIMARY_ROUTES, REFERENCE_ROUTES, public_workload
+
+        result = {
             "runtime": "grounded_relational_v2",
             "synthetic": bool(self.manifest.get("synthetic")),
             "generation_id": self.descriptor["generation_id"],
@@ -249,6 +251,14 @@ class EvidenceResources:
             "startup": self.startup,
             "qualification": QUALIFICATION,
         }
+        workload = public_workload(self.root) if not self.manifest.get('synthetic') else None
+        if workload:
+            result['examples'] = workload['examples']
+            result['workload'] = {key: value for key, value in workload.items() if key != 'examples'}
+        result['route_policy'] = {'primary': list(PRIMARY_ROUTES), 'reference': list(REFERENCE_ROUTES),
+            'note': 'Select minimum estimated cost among eligible routes; no rotation or route quotas. '
+                    'Comparison mode measures primary routes by default; scan references are optional.'}
+        return result
 
     def source(self, record, rd, refs=()):
         region_id = record["data"].get("region_id")

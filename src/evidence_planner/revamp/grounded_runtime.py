@@ -88,6 +88,9 @@ class EvidenceAPI(EvidenceResources):
             profile = retrieval_profile(self, q, self.eligible_vectors(q))
         state = native_costs.runtime_state(self)
         for plan in plans:
+            from evidence_planner.revamp.presentation import REFERENCE_ROUTES
+
+            plan['role'] = 'reference' if plan['id'] in REFERENCE_ROUTES else 'primary'
             plan["estimated_work"] = native_costs.work(self, q, plan["id"], profile=profile)
             plan["estimated_work"].update(state)
             plan["estimated_work"]["op_hybrid"] = float(not isinstance(q, Step) and q.kind == 'hybrid')
@@ -150,6 +153,14 @@ class EvidenceAPI(EvidenceResources):
         resolution_ms = (perf_counter() - started) * 1000
         if "status" in info:
             return info | {"generation_id": self.descriptor["generation_id"], "options": []}
+        if getattr(scope, 'discovery_scope', 'selected_sources') == 'corpus':
+            if scope.kind == 'numerical' or paper_bound or source_request or scope.multi_requests:
+                return {'status': 'clarification', 'message': 'Corpus discovery cannot escape a numerical or per-paper contract.', 'options': []}
+            # The metadata shortlist nominates sources; it is not an executable
+            # restriction on a genuinely corpus-wide evidence search.
+            scope.paper_ids, scope.regions = [], []
+        info['compiled_scope'] = scope.model_dump()
+        info.setdefault('scope', scope.model_dump())
         if scope.multi_requests:
             if not allow_multi:
                 return {"status": "clarification", "message": "Nested multi-source plans are not allowed.", "options": []}
@@ -195,8 +206,12 @@ class EvidenceAPI(EvidenceResources):
         if paper_bound and program and any(self.native.columns[self.native.aliases[s.column]]["paper_id"] != paper_bound
                                             for step in program.steps for s in step.selections):
             return {"status": "clarification", "message": "Numerical subquery escaped its reporting paper.", "options": []}
-        results, traces, alternatives = [], [], []
+        from evidence_planner.revamp.presentation import compare_routes, operation_summary
+
+        compiled_summary = [operation_summary(self, operation, index + 1) for index, operation in enumerate(operations)]
+        results, traces, alternatives, comparisons = [], [], [], []
         planning_ms = 0
+        alternative_comparison_ms = 0
         for index, operation in enumerate(operations):
             start = perf_counter()
             plans = self.plans(operation)
@@ -218,24 +233,16 @@ class EvidenceAPI(EvidenceResources):
                     "resolution": info,
                     "steps": traces,
                     "alternatives": alternatives,
+                    "comparisons": comparisons,
+                    "compiled_summary": compiled_summary,
                 }
             if request.get("measure_alternatives", False):
-                for p in plans:
-                    if p["eligible"] and p["id"] != selected["id"]:
-                        other = self.execute(operation, p["id"], vector)
-                        if other["signature"] != result["signature"]:
-                            raise RuntimeError(
-                                "Physical alternatives disagree for the same grounded selection"
-                            )
-                        alternatives.append(
-                            {
-                                "step": index + 1,
-                                "plan": p["id"],
-                                "observed_ms": other["observed_ms"],
-                                "work": other["work"],
-                                "vector_work": other["vector_work"],
-                            }
-                        )
+                comparison = compare_routes(self, operation, plans, selected['id'], result['signature'], vector,
+                    step=index + 1, include_reference=request['include_reference_plans'])
+                comparisons.append(comparison)
+                alternative_comparison_ms += comparison['elapsed_ms']
+                alternatives.extend({'step': index + 1, **measurement} for measurement in comparison['measurements']
+                                    if measurement['plan'] != selected['id'] and measurement['status'] == 'ok')
             for group in (result.get("analytical") or {}).get("groups", []):
                 group["scope"] = getattr(operation, "label", question)
                 group["operation"] = operation.operation
@@ -258,6 +265,7 @@ class EvidenceAPI(EvidenceResources):
                     "label": stage_label(operation),
                     "plans": plans,
                     "selected": selected["id"],
+                    "compiled": compiled_summary[index],
                     "observed_ms": result["observed_ms"],
                     "work": result["work"],
                     "vector_work": result["vector_work"],
@@ -327,6 +335,18 @@ class EvidenceAPI(EvidenceResources):
             "steps": traces,
             "result": result,
             "alternatives": alternatives,
+            "comparisons": comparisons,
+            "compiled_summary": compiled_summary,
+            "execution_flow": [
+                {'id': 'resolve', 'label': 'Find sources and compile', 'elapsed_ms': resolution_ms},
+                {'id': 'plan', 'label': 'Estimate candidate routes', 'elapsed_ms': planning_ms},
+                {'id': 'execute', 'label': 'Execute selected database routes', 'elapsed_ms': result['observed_ms']},
+                *([{'id': 'compare', 'label': 'Measure equivalent alternatives', 'elapsed_ms': alternative_comparison_ms}]
+                  if comparisons else []),
+                {'id': 'context', 'label': 'Prepare source evidence', 'elapsed_ms': answer_context['elapsed_ms'] + chart_info['elapsed_ms'] + condition_context_ms},
+                {'id': 'answer', 'label': 'Write and check answer', 'elapsed_ms': synthesis_ms},
+            ],
+            "trace_mode": "completed_execution",
             "embedding": embedding,
             "answer": answer,
             "timing": {
@@ -334,6 +354,7 @@ class EvidenceAPI(EvidenceResources):
                 "embedding_ms": embedding_ms,
                 "answer_context_ms": answer_context["elapsed_ms"],
                 "planning_ms": planning_ms,
+                "alternative_comparison_ms": alternative_comparison_ms,
                 "estimated_operator_ms": estimated_total_ms(traces),
                 "condition_context_ms": condition_context_ms,
                 "operator_ms": result["operator_ms"],

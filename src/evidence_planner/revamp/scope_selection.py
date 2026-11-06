@@ -85,10 +85,12 @@ def schema(base, regions, attribute_ids):
     numerical = deepcopy(base)
     numerical["properties"]["kind"]["enum"] = ["numerical"]
     numerical["properties"]["answer_contract"]["enum"] = ["exact_operation"]
+    numerical["properties"]["discovery_scope"]["enum"] = ["selected_sources"]
     numerical["properties"]["regions"]["minItems"] = 1
     other = deepcopy(base)
     other["properties"]["kind"]["enum"] = ["semantic", "hybrid"]
     other["properties"]["answer_contract"]["enum"] = ["explanation", "qualitative_comparison"]
+    other["properties"]["discovery_scope"]["enum"] = ["selected_sources", "corpus"]
     # A within-paper SUM/mean is not a cross-paper combine. Make that
     # distinction valid by construction instead of repairing contradictory JSON.
     choices = []
