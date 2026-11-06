@@ -77,7 +77,7 @@ For example, text RAG can explain a method from a paragraph. If a question needs
 
 The engine completed more answers overall and led on the chart subset. Numerical accuracy remained 25/30; within that category it completed 21/22 direct-calculation questions and 4/8 linked-measurement questions. Text RAG completed all 25 semantic questions while the engine completed 23. Latency is descriptive under concurrent inference, not a controlled speed test. Cost covers provider-reported answer chats only, excluding embeddings, ingestion, grading, and other runs.
 
-This is a curated demonstration, not a representative sample of papers or questions; scores do not establish blind generalization. The automatic judge is not a set of human gold labels. Chart questions are deliberately selected and use 17 source-image questions and 8 stored-metadata questions. The [current v2 results report](docs/results/final-demo-v2.md) summarizes chart modes, numerical subcategories, route use, and remaining gaps. Its [JSON companion](docs/results/final-demo-v2.json) includes every question and outcome. The original [v1 paired evaluation](docs/results/final-demo-v1.md) is preserved as historical work, as is the [295-question development report](docs/results/accuracy-routing-v2.md).
+This is a curated demonstration, not a representative sample of papers or questions; scores do not establish blind generalization. The automatic judge is not a set of human gold labels. Chart questions are deliberately selected and use 17 source-image questions and 8 stored-metadata questions. The [current v2 results report](docs/results/final-demo-v2.md) summarizes chart modes, numerical subcategories, route use, and remaining gaps. Its [JSON companion](docs/results/final-demo-v2.json) includes every question and outcome. Earlier development artifacts remain preserved for provenance; the v2 report is the current result.
 
 ### Where did the questions and expected answers come from?
 
@@ -723,4 +723,4 @@ Completed runs are tied to saved inputs/code/model settings. A changed implement
 | `scripts/` and `tests/` | Ingestion/evaluation commands and focused checks |
 | `data/` and local `artifacts/` | Manifests, references, published data, and saved runs |
 
-For details, see [current v2 results](docs/results/final-demo-v2.md), the [original v1 paired results](docs/results/final-demo-v1.md), the [delivery plan](docs/final-delivery-plan.md), [script guide](scripts/README.md), and [document index](docs/README.md).
+For details, see [current v2 results](docs/results/final-demo-v2.md), the [delivery plan](docs/final-delivery-plan.md), [script guide](scripts/README.md), and [document index](docs/README.md).

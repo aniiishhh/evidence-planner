@@ -1,15 +1,11 @@
-# Five-minute pilot demo
+# Five-minute demo
 
-Start `uv run evidence serve` and open [the dashboard](http://127.0.0.1:8765/). The active dataset is **15 real papers**, with separate fictional scale datasets. User input is natural language; no table IDs are needed.
+Open the dashboard after restoring the saved local data; setup is in the [run and restore guide](replay-and-rebuild.md). The active corpus contains **100 research papers**. The examples below are drawn from the frozen 80-question evaluation.
 
-1. Ask **“What latency does WebSight report for its own 7B model on the Showdown/Clicks benchmark?”** Evidence shows the selected source cells, configuration and units. The engine selects the source before executing a typed lookup.
-2. Open **Planner**. Numerical alternatives are N_SCAN (source scan), N_POST (column postings) and N_ORDER (decimal covering index). Only eligible alternatives compete by estimated cost. Observed alternative timings appear only if measurement was requested; a prediction is not a measurement.
-3. Ask **“What is the total cost across the four construction stages listed in AutoWebWorld's stage-cost breakdown?”** The database computes **447.37 USD** using source decimals; an LLM does not do the arithmetic.
-4. Ask **“On which ToolQA categories does BAGEL perform worse than zero-shot despite a higher overall average?”** This uses qualitative chart relationships, exact FAISS retrieval and RocksDB source links. Chart relationships do not establish unprinted coordinates.
-5. Ask **“How does ShowUI select useful visual tokens from a screenshot rather than treating every patch equally?”** Show the actual passage/figure evidence and checked source spans. Prose is a reviewed model candidate, with unsupported claims withheld.
-6. Ask **“Within AgentOccam's main WebArena ablation, which configurations include planning actions, and how do their overall success rates compare?”** The source-owned capability executes as a membership semijoin; unknown configurations stay unknown. The final-stage stored value is **43.1 percent**.
-7. Explain the measured planner result: **17/19** bounded development probes selected a route no more than 20% slower than the fastest observed eligible alternative. This is a warm operator study, not an answer-accuracy score or total request speedup. The 1K mock has substantial prediction errors.
+1. **Numerical:** “What is the total cost across the four construction stages listed in AutoWebWorld's stage-cost breakdown?” The database adds the source values and returns the sourced total.
+2. **Chart:** “In Tree Search for Language Model Agents, does most of the initial VisualWebArena success improvement come from introducing a small search budget or from increasing an already large budget?” The answer uses the selected paper's figure evidence and explains the observed trend.
+3. **Semantic:** “How do papers use planning or tree search to choose actions? Describe at least two source-backed approaches.” The system retrieves relevant passages and cites each paper separately.
 
-For scale exploration, start another server with `uv run evidence serve --port 8766 --descriptor data/revamp/mock-attributes-5101/50000/searchable.json`. Its **50K measurements**, 231,300 records and 10,200 genuine vectors describe fictional studies. Do not present their answers as real research results.
+The current v2 run completed **71/80** answers: 25/30 numerical, 23/25 chart, and 23/25 semantic. In the separate offline planner replay, the selected route was fastest on **93/101** equivalent answer operations and within 20% on **97/101**. Those route figures describe database execution only; they are not answer accuracy or whole-request speedup. The [v2 report](results/final-demo-v2.md) includes the grading and timing qualifications.
 
-Identical questions may reuse cached model responses; database execution still runs. Route choices depend on query/data costs, with no artificial rotation. Unsupported populations and unprinted chart coordinates require an explicit limitation. See [current results](final-report.md) for the complete-run failures and separate targeted repairs.
+The separate 50K mock descriptor is for fictional data and database-scale exploration. It is not part of the paper-question evaluation.
