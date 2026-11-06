@@ -1,0 +1,413 @@
+{
+  "protocol": "final-demo-route-replay-v1",
+  "input_manifest_sha256": "a2efac0628afe754eeb8682202bad25535b15b86fca886bc3763bb905b08f013",
+  "qualification": "One deterministic shuffled measurement pass per captured answer operation, including a fresh measurement of the selected route. Only eligible primary routes are included; scan reference paths are excluded. Timings are descriptive single-pass local observations, not repeated benchmarks, cold-start times, or inference latency. Estimate error is calculated only when a replayed route's signature matches the captured answer operation.",
+  "overall": {
+    "answer_operations": 97,
+    "fully_equivalent_operations": 97,
+    "operations_with_incomplete_or_different_outputs": 0,
+    "selected_exact_fastest_count": 89,
+    "selected_exact_fastest_rate": 0.9175257731958762,
+    "within_20_percent_count": 93,
+    "within_20_percent_rate": 0.9587628865979382,
+    "median_regret": 1.0,
+    "mean_regret": 1.0186002740060045,
+    "predicted_selection_matches": 97,
+    "predicted_selection_count": 97,
+    "predicted_selection_accuracy": 1.0,
+    "route_estimate_observations": 192,
+    "median_absolute_error_ms": 8.02031186648093,
+    "mean_absolute_error_ms": 38.52720622840545,
+    "median_absolute_percentage_error": 414.69315379297814,
+    "mean_absolute_percentage_error": 403.63918722696224
+  },
+  "categories": {
+    "chart": {
+      "answer_operations": 31,
+      "fully_equivalent_operations": 31,
+      "operations_with_incomplete_or_different_outputs": 0,
+      "selected_exact_fastest_count": 31,
+      "selected_exact_fastest_rate": 1.0,
+      "within_20_percent_count": 31,
+      "within_20_percent_rate": 1.0,
+      "median_regret": 1.0,
+      "mean_regret": 1.0,
+      "predicted_selection_matches": 31,
+      "predicted_selection_count": 31,
+      "predicted_selection_accuracy": 1.0,
+      "route_estimate_observations": 62,
+      "median_absolute_error_ms": 7.666194487998406,
+      "mean_absolute_error_ms": 44.84815719610753,
+      "median_absolute_percentage_error": 330.79842279938515,
+      "mean_absolute_percentage_error": 345.45824258574737
+    },
+    "numerical": {
+      "answer_operations": 31,
+      "fully_equivalent_operations": 31,
+      "operations_with_incomplete_or_different_outputs": 0,
+      "selected_exact_fastest_count": 23,
+      "selected_exact_fastest_rate": 0.7419354838709677,
+      "within_20_percent_count": 27,
+      "within_20_percent_rate": 0.8709677419354839,
+      "median_regret": 1.0,
+      "mean_regret": 1.0582008573736272,
+      "predicted_selection_matches": 31,
+      "predicted_selection_count": 31,
+      "predicted_selection_accuracy": 1.0,
+      "route_estimate_observations": 60,
+      "median_absolute_error_ms": 4.5676512364030195,
+      "mean_absolute_error_ms": 19.06269610330348,
+      "median_absolute_percentage_error": 427.1158756412366,
+      "mean_absolute_percentage_error": 442.09924694159275
+    },
+    "semantic": {
+      "answer_operations": 35,
+      "fully_equivalent_operations": 35,
+      "operations_with_incomplete_or_different_outputs": 0,
+      "selected_exact_fastest_count": 35,
+      "selected_exact_fastest_rate": 1.0,
+      "within_20_percent_count": 35,
+      "within_20_percent_rate": 1.0,
+      "median_regret": 1.0,
+      "mean_regret": 1.0,
+      "predicted_selection_matches": 35,
+      "predicted_selection_count": 35,
+      "predicted_selection_accuracy": 1.0,
+      "route_estimate_observations": 70,
+      "median_absolute_error_ms": 23.26867978284995,
+      "mean_absolute_error_ms": 49.612515478528145,
+      "median_absolute_percentage_error": 441.27429307450143,
+      "mean_absolute_percentage_error": 422.2051155823549
+    }
+  },
+  "route_counts": {
+    "overall": {
+      "selected": {
+        "N_POST": 15,
+        "N_ORDER": 7,
+        "P05": 53,
+        "P06": 17,
+        "P05_POST": 2,
+        "P06_POST": 3
+      },
+      "measured": {
+        "N_POST": 22,
+        "N_ORDER": 20,
+        "P05": 70,
+        "P06": 70,
+        "P05_POST": 5,
+        "P06_POST": 5
+      },
+      "eligible": {
+        "N_POST": 22,
+        "N_ORDER": 20,
+        "P05": 70,
+        "P06": 70,
+        "P05_POST": 5,
+        "P06_POST": 5
+      }
+    },
+    "categories": {
+      "chart": {
+        "selected": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 30,
+          "P06": 1,
+          "P05_POST": 0,
+          "P06_POST": 0
+        },
+        "measured": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 31,
+          "P06": 31,
+          "P05_POST": 0,
+          "P06_POST": 0
+        },
+        "eligible": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 31,
+          "P06": 31,
+          "P05_POST": 0,
+          "P06_POST": 0
+        }
+      },
+      "numerical": {
+        "selected": {
+          "N_POST": 15,
+          "N_ORDER": 7,
+          "P05": 2,
+          "P06": 2,
+          "P05_POST": 2,
+          "P06_POST": 3
+        },
+        "measured": {
+          "N_POST": 22,
+          "N_ORDER": 20,
+          "P05": 4,
+          "P06": 4,
+          "P05_POST": 5,
+          "P06_POST": 5
+        },
+        "eligible": {
+          "N_POST": 22,
+          "N_ORDER": 20,
+          "P05": 4,
+          "P06": 4,
+          "P05_POST": 5,
+          "P06_POST": 5
+        }
+      },
+      "semantic": {
+        "selected": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 21,
+          "P06": 14,
+          "P05_POST": 0,
+          "P06_POST": 0
+        },
+        "measured": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 35,
+          "P06": 35,
+          "P05_POST": 0,
+          "P06_POST": 0
+        },
+        "eligible": {
+          "N_POST": 0,
+          "N_ORDER": 0,
+          "P05": 35,
+          "P06": 35,
+          "P05_POST": 0,
+          "P06_POST": 0
+        }
+      }
+    }
+  },
+  "prediction_errors": {
+    "overall_by_route": {
+      "N_POST": {
+        "n": 22,
+        "mae_ms": 8.461137245484746,
+        "median_absolute_error_ms": 3.7127115126763313,
+        "mean_absolute_percentage_error": 436.9939302128303,
+        "median_absolute_percentage_error": 424.1291524087758,
+        "mean_signed_error_ms": 8.461137245484746
+      },
+      "N_ORDER": {
+        "n": 20,
+        "mae_ms": 6.330348852036328,
+        "median_absolute_error_ms": 3.702724681920319,
+        "mean_absolute_percentage_error": 547.0082257544608,
+        "median_absolute_percentage_error": 542.6776309691998,
+        "mean_signed_error_ms": 6.330348852036328
+      },
+      "P05": {
+        "n": 70,
+        "mae_ms": 37.91533477453362,
+        "median_absolute_error_ms": 7.399877870870532,
+        "mean_absolute_percentage_error": 472.7502443258865,
+        "median_absolute_percentage_error": 459.525699404895,
+        "mean_signed_error_ms": 37.81425901486693
+      },
+      "P06": {
+        "n": 70,
+        "mae_ms": 59.33206687729079,
+        "median_absolute_error_ms": 31.20598024004828,
+        "mean_absolute_percentage_error": 314.10638621331344,
+        "median_absolute_percentage_error": 323.527916239639,
+        "mean_signed_error_ms": 58.65557885558192
+      },
+      "P05_POST": {
+        "n": 5,
+        "mae_ms": 31.53992890532869,
+        "median_absolute_error_ms": 28.47987347329058,
+        "mean_absolute_percentage_error": 214.37640495368694,
+        "median_absolute_percentage_error": 235.91107122562218,
+        "mean_signed_error_ms": 31.53992890532869
+      },
+      "P06_POST": {
+        "n": 5,
+        "mae_ms": 23.890767851620478,
+        "median_absolute_error_ms": 16.373812282104577,
+        "mean_absolute_percentage_error": 158.569361058566,
+        "median_absolute_percentage_error": 147.03580361673895,
+        "mean_signed_error_ms": 23.890767851620478
+      }
+    },
+    "by_category": {
+      "chart": {
+        "N_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "N_ORDER": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "P05": {
+          "n": 31,
+          "mae_ms": 6.128183348371628,
+          "median_absolute_error_ms": 6.819248512770136,
+          "mean_absolute_percentage_error": 394.35619229325454,
+          "median_absolute_percentage_error": 428.9160635862912,
+          "mean_signed_error_ms": 6.019934119407474
+        },
+        "P06": {
+          "n": 31,
+          "mae_ms": 83.56813104384344,
+          "median_absolute_error_ms": 112.540173957213,
+          "mean_absolute_percentage_error": 296.56029287824026,
+          "median_absolute_percentage_error": 315.85253911605867,
+          "mean_signed_error_ms": 82.69275085125386
+        },
+        "P05_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "P06_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        }
+      },
+      "numerical": {
+        "N_POST": {
+          "n": 22,
+          "mae_ms": 8.461137245484746,
+          "median_absolute_error_ms": 3.7127115126763313,
+          "mean_absolute_percentage_error": 436.9939302128303,
+          "median_absolute_percentage_error": 424.1291524087758,
+          "mean_signed_error_ms": 8.461137245484746
+        },
+        "N_ORDER": {
+          "n": 20,
+          "mae_ms": 6.330348852036328,
+          "median_absolute_error_ms": 3.702724681920319,
+          "mean_absolute_percentage_error": 547.0082257544608,
+          "median_absolute_percentage_error": 542.6776309691998,
+          "mean_signed_error_ms": 6.330348852036328
+        },
+        "P05": {
+          "n": 4,
+          "mae_ms": 103.45387899665255,
+          "median_absolute_error_ms": 106.31071118886365,
+          "mean_absolute_percentage_error": 674.8298817129925,
+          "median_absolute_percentage_error": 809.0171987661465,
+          "mean_signed_error_ms": 103.45387899665255
+        },
+        "P06": {
+          "n": 4,
+          "mae_ms": 35.01019249636545,
+          "median_absolute_error_ms": 28.246842977686313,
+          "mean_absolute_percentage_error": 351.96886995271194,
+          "median_absolute_percentage_error": 398.3012315655765,
+          "mean_signed_error_ms": 34.42180385617121
+        },
+        "P05_POST": {
+          "n": 5,
+          "mae_ms": 31.53992890532869,
+          "median_absolute_error_ms": 28.47987347329058,
+          "mean_absolute_percentage_error": 214.37640495368694,
+          "median_absolute_percentage_error": 235.91107122562218,
+          "mean_signed_error_ms": 31.53992890532869
+        },
+        "P06_POST": {
+          "n": 5,
+          "mae_ms": 23.890767851620478,
+          "median_absolute_error_ms": 16.373812282104577,
+          "mean_absolute_percentage_error": 158.569361058566,
+          "median_absolute_percentage_error": 147.03580361673895,
+          "mean_signed_error_ms": 23.890767851620478
+        }
+      },
+      "semantic": {
+        "N_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "N_ORDER": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "P05": {
+          "n": 35,
+          "mae_ms": 58.57954955517779,
+          "median_absolute_error_ms": 10.195983005760912,
+          "mean_absolute_percentage_error": 519.0901604248342,
+          "median_absolute_percentage_error": 493.0788346541694,
+          "mean_signed_error_ms": 58.47327592435552
+        },
+        "P06": {
+          "n": 35,
+          "mae_ms": 40.6454814018785,
+          "median_absolute_error_ms": 23.571804791790647,
+          "mean_absolute_percentage_error": 325.32007073987563,
+          "median_absolute_percentage_error": 340.21588096227697,
+          "mean_signed_error_ms": 40.13508651649086
+        },
+        "P05_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        },
+        "P06_POST": {
+          "n": 0,
+          "mae_ms": null,
+          "median_absolute_error_ms": null,
+          "mean_absolute_percentage_error": null,
+          "median_absolute_percentage_error": null,
+          "mean_signed_error_ms": null
+        }
+      }
+    }
+  },
+  "matching": {
+    "captured_execute_calls": 160,
+    "matched_returned_answer_operations": 97,
+    "classified_auxiliary_calls": 63,
+    "matched_nonreturned_answer_steps": 0,
+    "unclassified_execute_calls": 0,
+    "unmatched_answer_trace_steps": 0,
+    "qualification": "Captured calls are called auxiliaries only when every successful answer trace for a successful response was matched; otherwise they remain unclassified."
+  },
+  "model": {
+    "identity": "71bc065ec6b38860adbb0382c24e5d559b62bc39f6b97143f7b0cc75056bfc7f",
+    "status": "compatible_final_demo_v1",
+    "model_family": "context_calibrated_prior_log",
+    "cost_binding_sha256": "b6afae901587fefffd966118be01ad8ea9b99af483742fcb979036d3f1c98581",
+    "physical_contract_sha256": "385c81130095d684bb80f64e61804c046adfc11cb917e46c864adcde4f66a3a5"
+  },
+  "generated_at_utc": "2026-11-06T01:41:30.394178+00:00",
+  "operations_sha256": "d5458a8c1d829d0492c1a7f9ce9f7694ae927dadc2f9746c1f6c89a0028e0599"
+}

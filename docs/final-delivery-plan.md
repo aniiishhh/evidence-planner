@@ -52,7 +52,9 @@ Use existing saved source/evaluation data first. Run only tests that verify chan
 
 ## Progress
 
-- M1: complete. Candidate collection has 30 numerical, 25 chart and 25 semantic questions. Charts include 8 stored-metadata and 17 image questions. Numerical coverage includes 8 linked requests, split between paper-scoped and corpus-wide retrieval. Focused source/reference checks passed.
-- M2: scope handling, chart metadata routing, honest comparison traces and compatible cost bindings implemented. Fourteen bounded route probes returned equivalent outputs across primary alternatives. Live smoke and workload freeze next.
-- M3: paired evaluator prepared with source-grounded citation checks and frozen input bindings. Final inference pending.
-- M4: frontend implemented. Browser smoke underway.
+- M1 complete. Frozen collection has 30 numerical, 25 chart and 25 semantic questions. Charts include 8 stored-metadata and 17 image questions. Numerical coverage includes 8 linked requests, split between paper-scoped and corpus-wide retrieval.
+- M2 complete with coverage shortfall recorded. Scope handling, metadata answering, comparison traces and compatible cost bindings are implemented. All six routes appeared, with P05 at 53/97 selected traces. Linked routes appeared only 2 and 3 times, below the target of four. Routing remains cost based.
+- M3 complete. One frozen paired run produced 66/80 complete engine answers and 37/80 complete passage-only RAG answers. All outcomes were retained. One offline physical replay found 89/97 fastest choices and 93/97 within 20%, with equivalent outputs throughout. Absolute time prediction remains poorly calibrated. See docs/results/final-demo-v1.md.
+- M4 complete. Dashboard supports three featured examples, browsing all questions, cited evidence, compiled query, trace replay and optional measured alternatives. Browser checks covered numerical, chart, semantic, measured comparison, Enter submission and a 390px viewport. Empty submission is browser constrained. Reduced-motion handling and error rendering were inspected in code, without an additional induced network failure or OS reduced-motion test.
+- Verification used focused tests and syntax/contract checks. The independent final review agent hit its usage limit. Root completed a focused integration review instead.
+- Remaining limitations are recorded in the final report. The 90% complete-answer aspiration and minimum-four-use hybrid-route targets were not achieved. These results do not establish blind generalization or an end-to-end speedup.

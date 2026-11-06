@@ -10,7 +10,7 @@ For example, a user can ask:
 
 The project follows the [original proposal](Proposal/Completeness_Aware_Query_Processingfor_Research_Tables_and_Charts.pdf). The main idea is to parse papers once, keep evidence with its source, and reuse it for many questions. An LLM translates the question and writes explanations; database code performs numerical filtering and arithmetic.
 
-**Current state:** 100 papers are ingested. The query engine, planner, and teaching dashboard work. Overall answer accuracy is **86.4%**, with stronger numerical/chart results and weaker cross-paper results. The latest estimator update improves predicted times; it **does not improve route rankings or demonstrate a query speedup**.
+**Current state:** 100 papers are ingested, and the query engine, planner, and teaching dashboard work. The frozen `final-demo-v1` demonstration contains **80 curated questions**: the grounded engine produced **66 complete answers**, compared with **37** for passage-only text RAG. Its separate offline route replay chose the measured fastest eligible route on 89 of 97 operations. These are scoped development results, not a blind estimate of performance on arbitrary papers or questions, and the replay does not establish a query speedup.
 
 ## Start here
 
@@ -53,19 +53,16 @@ Some words used throughout this guide:
 
 ## Main results
 
-These are the saved results for **295 natural-language questions about the real papers**, recorded October 19, 2026. Partial answers count as failures in this table.
+These are the saved results for the **frozen, curated 80-question `final-demo-v1` demonstration**. Questions cover numerical results, charts, and semantic discovery. The evaluation used one fresh answer per system/question and a source-grounded automatic judge; partial answers are not counted as complete.
 
-| Question category | Questions | Evidence Planner correct | Text-only RAG correct |
+| Question category | Questions | Grounded engine complete | Passage-only text RAG complete |
 | --- | ---: | ---: | ---: |
-| Numerical calculations | 60 | **57/60 — 95.0%** | 3/60 — 5.0% |
-| Charts and visual comparisons | 26 | **24/26 — 92.3%** | 3/26 — 11.5% |
-| Methods and explanations | 90 | 70/90 — 77.8% | **81/90 — 90.0%** |
-| Figure captions and context | 76 | 74/76 — 97.4% | **76/76 — 100%** |
-| Cross-paper comparisons | 5 | 0/5 — 0% | 0/5 — 0% |
-| Other mixed/discovery questions | 38 | **30/38 — 78.9%** | 15/38 — 39.5% |
-| **Overall** | **295** | **255/295 — 86.4%** | **178/295 — 60.3%** |
+| Numerical calculations | 30 | **25/30 — 83.3%** | 6/30 — 20.0% |
+| Charts | 25 | **19/25 — 76.0%** | 6/25 — 24.0% |
+| Semantic questions | 25 | 22/25 — 88.0% | **25/25 — 100%** |
+| **Overall** | **80** | **66/80 — 82.5%** | **37/80 — 46.3%** |
 
-The engine had **255 complete, 11 partial, 10 wrong, and 19 unanswered** results. “Unanswered” includes requests blocked because the source, interpretation, or calculation could not be supported.
+The grounded engine produced **66 complete, 6 partial, 3 wrong, and 5 unanswered** results. Text RAG produced **37 complete, 5 partial, 5 wrong, and 33 unanswered**. “Unanswered” includes requests blocked because the source, interpretation, or calculation could not be supported.
 
 ### What is the text-only RAG comparison?
 
@@ -73,30 +70,30 @@ RAG means retrieving relevant passages and giving them to an LLM to answer. Our 
 
 For example, text RAG can explain a method from a paragraph. If a question needs numbers buried in a table, or the shape of a curve, those passages may not contain the answer. Evidence Planner can retrieve structured values or the actual image instead.
 
-| Overall measurement | Evidence Planner | Text-only RAG |
+| Overall measurement | Grounded engine | Passage-only text RAG |
 | --- | ---: | ---: |
-| Median query time | 4.48 seconds | 1.65 seconds |
-| Answer-model cost across 295 questions | $0.6268 | $0.2240 |
+| Median end-to-end time per question | 6.23 seconds | 2.00 seconds |
+| Known answer-chat cost across 80 questions | $0.1726 | $0.0581 |
 
-**The engine is more accurate overall, but is not faster or cheaper than this baseline.** The two batches ran separately, so these times are descriptive, not a controlled speed test. Costs exclude ingestion, embeddings, grading, and other runs.
+The engine completed more answers overall and led on the numerical and chart subsets; text RAG completed all 25 semantic questions while the engine completed 22. In this run, the engine also had higher median latency and known answer-chat cost. Latency is descriptive under concurrent inference, not a controlled speed test. Cost covers provider-reported answer chats only, excluding embeddings, ingestion, grading, and other runs.
 
-These are development results, mostly automatically graded. The chart set is deliberately curated, and caption questions mainly test explanations rather than reading pixels. A separate curated 50-question demonstration scores 92%; it is a subset, not the overall score. See the [full answer report](docs/results/accuracy-routing-v2.md) for individual questions, grading, and failures.
+This is a curated demonstration, not a representative sample of papers or questions; scores do not establish blind generalization. The automatic judge is not a set of human gold labels. Chart questions are deliberately selected and use 17 source-image questions and 8 stored-metadata questions. The [current answer report](docs/results/final-demo-v1.md) summarizes chart modes, route use, and remaining gaps. Its [JSON companion](docs/results/final-demo-v1.json) includes every question and outcome. The older [295-question development report](docs/results/accuracy-routing-v2.md) is retained as historical work and is not the current headline result.
 
 ### Where did the questions and expected answers come from?
 
-The 295-question collection contains 231 source-based questions for the added papers, 26 pilot controls, 26 final chart questions, and 12 discovery/linked-evidence questions. The last 38 questions are grouped as “Other mixed/discovery” in the summary table.
+The frozen set has 30 numerical questions, 25 chart questions, and 25 semantic questions. The numerical group includes source-based calculations, pilot controls, and eight semantic-to-measurement requests (four paper-scoped and four corpus-wide). The chart group contains 17 image questions and 8 questions about stored figure labels. The semantic group contains 12 narrow source questions and 13 broad discovery prompts.
 
 Questions and scoring references are saved separately from ingestion and runtime evidence. Source-based references and independent arithmetic checks are used to evaluate answers; the engine does not receive the expected QA answer as context. The chart grader can see reference images for both systems, while the text-only baseline’s answer model cannot.
 
-A **complete** answer covers the required parts with source support. A **partial** answer gets something right but misses a required part or comparison. A **wrong** answer makes a material incorrect claim. An **unanswered** case has no accepted answer, including blocked or rejected output. A justified refusal can count as success when refusal is what the question requires; the baseline’s 178 successes include one such case.
+A **complete** answer covers the required parts with source support. A **partial** answer gets something right but misses a required part or comparison. A **wrong** answer makes a material incorrect claim. An **unanswered** case has no accepted answer, including blocked or rejected output. The evaluator retained failures and did not retry questions based on scores.
 
 The baseline is specifically **passage-only RAG**. It is not a full-PDF vision agent or the strongest possible multimodal retrieval system. Our numerical/chart advantage should be understood against the tested baseline, rather than as a claim that every LLM-based PDF reader would lose.
 
 ### What benefits does the database approach demonstrate?
 
-The useful parts are reusable extraction, source-linked evidence, exact numerical operators, and a visible choice of physical access routes. For example, once a table is stored, a MAX, a grouped mean, and a missing-value count can reuse it without asking a VLM to read the same table three more times.
+The useful parts are reusable extraction, source-linked evidence, exact numerical operators, and a visible choice of physical access routes. For example, once a table is stored, a MAX, a grouped mean, and a missing-value count can reuse it without asking a VLM to read the same table three more times. The frozen demonstration measures these capabilities on selected questions; it does not prove that every extracted value or arbitrary query is correct.
 
-An LLM reading a whole PDF can also be useful. We have not established that our system always beats that approach. The database contribution is that extraction, retrieval, calculation, and explanation become separate pieces we can inspect and measure. Our measured end-to-end answers still spend much of their time in model calls.
+An LLM reading a whole PDF can also be useful. We have not established that our system always beats that approach. The database contribution is that extraction, retrieval, calculation, and explanation become separate pieces we can inspect and measure. The tested passage-only baseline is faster and cheaper in this run, and end-to-end answers still spend much of their time in model calls.
 
 ## The 100 papers
 
@@ -444,7 +441,7 @@ One request may produce separate operations for several papers. Returning separa
 
 For example, two “success (%)” columns may use different task sets, evaluators, or step budgets. Matching the unit is not enough. We retain comparison requirements such as benchmark, metric, unit, population, protocol, and evaluation declarations. Unknown conditions do not count as matching conditions. Already aggregated averages also cannot simply be averaged again as if their sample sizes were equal.
 
-The five cross-paper evaluation questions had no fully correct answers. Bounded multi-source execution exists, but reliable general cross-paper comparison remains unfinished.
+Cross-paper numerical comparison is deferred for this delivery. Broad discovery can still retrieve and cite separate papers without pooling their numbers.
 
 ## The planner’s routes
 
@@ -462,9 +459,20 @@ A **posting list** is a shortcut from a column or region to its record IDs. A **
 | **P05_POST / P06_POST** | Perform the corresponding semantic search, then use region postings to fetch linked measurements. | “Find passages about tools and show their measured results.” |
 | **P05_SCAN / P06_SCAN** | Perform semantic search, then scan measurements to find the linked ones. | Equivalent reference alternatives for the same mixed requests. |
 
-These are **nine candidates in three families**: numerical, semantic, and semantic-plus-measurement joins. Eligibility depends on the request and available data. We use exact FAISS search here, not approximate nearest-neighbor routes.
+There are **six primary routes** across numerical, semantic, and linked-measurement operations. Three scan routes remain reference implementations. Eligibility depends on the request and available data. FAISS search is exact in this project.
 
-In the saved 295-question answer run, the 460 returned answer operations used **P05: 369, N_POST: 46, N_ORDER: 32, P06_POST: 6, P05_POST: 5, and P06: 2**. Catalog/compiler searches add other operations. P05 dominates because many questions are scoped explanations and captions; there is no forced rotation or quota. Scan routes remain reference alternatives and did not win in that run.
+The frozen 80-question run recorded these selected answer-step traces. A question can have several steps. Counts include any failed-step traces and exclude compiler/context searches.
+
+| Route | Selected steps | Share |
+| --- | ---: | ---: |
+| N_POST | 15 | 15.5% |
+| N_ORDER | 7 | 7.2% |
+| P05 | 53 | 54.6% |
+| P06 | 17 | 17.5% |
+| P05_POST | 2 | 2.1% |
+| P06_POST | 3 | 3.1% |
+
+All six appear. The two linked-measurement routes fall short of our target of four uses each. We curated different question patterns before freezing the set. The running optimizer uses estimated costs and has no rotation rule or route quota.
 
 ### A concrete comparison of routes
 
@@ -484,9 +492,7 @@ For mixed search, a semantic hit is joined to measurements through explicit sour
 
 The planner does not try to use every route equally. A full scan can remain useful for correctness checks even when indexed access wins on the available workload. We time these alternatives during physical studies to check that the chosen methods have a real advantage.
 
-One natural-language question can also cause several operations: catalog nomination, source-context lookup, and final answer retrieval may use different routes. The saved answer run has **460 returned answer operations plus 211 auxiliary operations = 671 dispatches**. These counts are not 671 separate user questions.
-
-P05 accounts for 80.2% of returned answer operations in that run. The separate 50-question teaching showcase covers more numerical, discovery, and linked-evidence intents; P05 accounts for 62.1% of its answer steps. That is deliberate question-set curation, not a change that forces the optimizer to rotate routes.
+One natural-language question can also cause catalog nomination, source-context lookup, and final answer retrieval. This run recorded **97 selected answer-step traces and 63 additional dispatches**, for **160 engine dispatches**. The passage-only baseline separately made 80 P06 searches. These counts describe database operations, rather than separate user questions.
 
 ## The estimator
 
@@ -504,16 +510,22 @@ For that update, 704 operations/probes plus pause checks produced **402 training
 
 **Important:** the deployed calibration scales all route predictions equally for a query. For example, correcting **10 ms / 20 ms** to **2 ms / 4 ms** preserves the winner. Alternative models that changed route rankings performed worse in development and were not deployed.
 
-| Main estimator result | Outcome |
-| --- | --- |
-| Full warm QA replay | **635/670 (94.8%)** fastest; **652/670 (97.3%)** within 20% of fastest |
-| Calibration-test timing predictions | Typical mismatch **1.28× → 1.14×**; predictions within 2× **85.6% → 95.0%** |
-| Fresh balanced check, warm | **25/30** fastest |
-| Fresh balanced check, after a pause | **16/30** fastest |
+### How it did on the final questions
 
-**Time predictions improved; route rankings did not.** Routing after pauses remains a weakness, and rare expensive misses still affect total time. These local replay results are separate from the answer evaluation above and do not establish an end-to-end speedup. See the [estimator report](docs/results/estimator-choice-v2.md).
+After the answer run, we replayed the captured typed operations with their cached query vectors. We measured each eligible primary alternative once, including a fresh measurement of the chosen route. No model calls or new answer generation were needed. All 97 operations returned equivalent outputs across their eligible alternatives.
 
-“Warm” here means repeated local work with the database/index handles already loaded. Pause probes wait one second before executing a route, outside its timer. They test a different recent-activity state; they are not a full cold-disk or cold-server benchmark.
+| Category | Operations | Chosen route was fastest | Chosen route within 20% of fastest |
+| --- | ---: | ---: | ---: |
+| Numerical | 31 | 23/31 | 27/31 |
+| Chart | 31 | 31/31 | 31/31 |
+| Semantic | 35 | 35/35 | 35/35 |
+| **Overall** | **97** | **89/97 — 91.8%** | **93/97 — 95.9%** |
+
+The mean chosen-time / fastest-time ratio was **1.019×**. These are single-pass local measurements with resident indexes. They describe route ranking for this workload and do not establish cold-start performance or an end-to-end speedup.
+
+The estimated milliseconds remain poorly calibrated in this replay. Across 192 candidate-route measurements, median absolute error was **8.02 ms** and median absolute percentage error was **414.7%**. The estimator often identifies the faster route while substantially overestimating its duration. The final workload reused the compatible trained model after verifying that physical operators, features, data generation, vectors, and runtime settings were unchanged. It introduced no new fit.
+
+The [final results report](docs/results/final-demo-v1.md) contains the category breakdown. Earlier model-training details are retained in the [training report](docs/results/estimator-choice-v2.md).
 
 ### Understanding the three different meanings of “accuracy”
 
@@ -549,11 +561,11 @@ A case is a physical database operation under a measured execution state, not ne
 
 Training fits the model. Validation chooses among the stated candidates/correction strengths. Test measurements assess the chosen candidate. The held-out fold was also inspected during development, and the retained prior has older training history, so the report explicitly avoids calling this an independent blind test of the entire estimator.
 
-The separate forward check took fresh timings on a fixed, balanced set of numerical, semantic, and hybrid probes after selection. It was not used for another fit. Its lower paused-route score is a real remaining limitation, not removed from the results.
+The final replay is separate from model fitting. Its good route ranking does not remove earlier weaknesses after pauses or prove generalization to different hardware.
 
 A prediction factor of **1×** is perfect; **2×** means the estimate is twice the actual time or half of it. “Within 20% of fastest” instead means the chosen route takes at most 1.2 times the fastest measured alternative. Neither metric means “20% answer error.”
 
-High percentages also do not tell the whole speed story. In the 202-case calibration-test mixture, the selected routes total 2.69 seconds versus 1.37 seconds for the measured fastest alternatives. A few expensive misses can matter more than many tiny correct choices.
+A few expensive misses can matter more than many tiny correct choices, so the report includes timing ratios as well as winner counts.
 
 ### When can the saved estimator be used?
 
@@ -628,7 +640,9 @@ The latest estimator study uses captured real-corpus QA operations and separate 
 
 The dashboard is designed around a natural-language input box, three initial examples, and additional examples available to browse. A user does not need to choose internal route IDs or fill in a large filter form.
 
-The result and planner views show the answer, source evidence/crops, compiled operations, candidate routes, estimates, and observed work. They are intended to make a database decision explainable rather than hide it behind an answer paragraph.
+The answer appears first, with cited evidence and source crops. Additional retrieved context is collapsed. Separate tabs show the planner and a simple description of the actual compiled database request. The animated flow replays a completed execution trace after the response arrives.
+
+The **Measure equivalent routes** checkbox executes eligible alternatives after ordinary selection, checks output agreement, and shows measured cost bars beside predictions. Scan references have a separate opt-in. Comparison work is timed separately. A fastest-route label appears only when the measured outputs agree. Keyboard access, responsive layouts, and reduced-motion handling are included.
 
 When reading a trace, check these in order:
 
@@ -644,13 +658,13 @@ Record/byte counters describe application-level work. They are not exact physica
 
 | Part | Current position |
 | --- | --- |
-| Table evidence and arithmetic | Source-linked extraction and exact operators are implemented; numerical QA scores 95%. This does not establish 95% extraction accuracy over every stored cell. |
-| Chart answering | Selected source images can be read at query time; the curated chart set scores 92.3%. Dense or ambiguous charts still fail. |
-| Method/caption explanations | Implemented, but text-only RAG performs better on the tested categories. Overly narrow retrieval, interpretation, and answer review can hurt useful answers. |
-| Cross-paper comparison | Multiple operations can execute, but the five comparison questions have no complete answers. Reliable source compatibility and synthesis remain weak. |
-| Physical planning | Nine candidate routes are implemented and equivalent outputs are checked in replay. Workload composition keeps P05 common. |
-| Estimator | Timing calibration improves predictions and preserves rankings. Better ranking after pauses remains unfinished. |
-| Larger-scale testing | The 100-paper corpus and separate 50K mocks exist. Mock checks are targeted; they do not prove correctness for every possible query. |
+| Table evidence and arithmetic | Exact operators and source links work. The numerical group has 25/30 complete answers, including linked-evidence questions. |
+| Chart answering | Both stored metadata and original-image answering work. The chart group has 19/25 complete answers. Ambiguous figure selection and some visual requests still fail. |
+| Semantic explanations | 22/25 complete, compared with 25/25 for text RAG. Some broad requests miss required details. |
+| Cross-paper comparison | Deferred. Broad discovery returns separate cited sources without numerical pooling. |
+| Physical planning | Six primary routes appear. P05 is 54.6% of selected traces, while linked routes remain underrepresented. |
+| Estimator | 89/97 fastest in a single local replay. Absolute millisecond predictions remain poorly calibrated. |
+| Larger-scale testing | The 100-paper corpus and separate 50K mocks exist. Targeted mock checks do not cover every possible query. |
 
 A planner can choose the fastest implementation of a wrongly compiled request. A synthesizer can also misread correctly retrieved evidence. Those are different failures, which is why we keep source selection, operation correctness, route choice, and final-answer grading separate.
 
@@ -660,7 +674,7 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/). **The populated databases,
 
 ```sh
 uv sync --locked
-uv run evidence serve
+uv run python scripts/bind_final_demo_costs.py --serve --port 8765
 ```
 
 Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/). The dashboard accepts natural-language questions and shows answers, source evidence, and planner traces. The CLI uses the same engine:
@@ -693,7 +707,9 @@ The active descriptor normally resolves through `artifacts/revamp/active.json` t
 
 For ingestion, the main stage driver is `scripts/ingest_corpus.py`, with `prepare`, `ingest`, and `publish` phases. It expects saved/pinned input sources and preserves the pilot evidence. It is not a complete empty-checkout bootstrap command. Rebuilding layouts requires the extraction dependency extra; retraining trees requires the estimator extra.
 
-Saved answer results and estimator results can be inspected without paying for new model calls. The [script guide](scripts/README.md) identifies aggregation, inference, publication, and verification entry points. For example, `scripts/report_estimator_choice_v2.py` renders the saved estimator report.
+The delivery server command validates the saved physical cost contract and reuses the compatible measured model. It requires the local baseline model and contract artifacts. The ordinary `uv run evidence serve` entry point is also available, but should be checked for an active compatible fitted model before reporting predicted milliseconds.
+
+Saved answer results and estimator results can be inspected without paying for new model calls. The [script guide](scripts/README.md) identifies aggregation, inference, publication, and verification entry points. For this delivery, `scripts/report_final_demo.py` renders the saved final report. `scripts/evaluate_final_demo.py` runs the frozen paired evaluation, and `scripts/replay_final_demo_routes.py` measures physical alternatives from its captured operations and vectors.
 
 Completed runs are tied to saved inputs/code/model settings. A changed implementation should use a new versioned output location, rather than overwrite an old experiment and keep its old score. Publication uses checks and a ready marker to prevent activating incomplete generations. Compatibility checks protect embedding/index/model contracts, but do not establish that every scientific interpretation is correct.
 
@@ -707,4 +723,4 @@ Completed runs are tied to saved inputs/code/model settings. A changed implement
 | `scripts/` and `tests/` | Ingestion/evaluation commands and focused checks |
 | `data/` and local `artifacts/` | Manifests, references, published data, and saved runs |
 
-For details: [answer results](docs/results/accuracy-routing-v2.md), [estimator results](docs/results/estimator-choice-v2.md), [script guide](scripts/README.md), and [document index](docs/README.md).
+For details, see [final results](docs/results/final-demo-v1.md), [remaining-work plan](docs/final-delivery-plan.md), [script guide](scripts/README.md), and [document index](docs/README.md).
