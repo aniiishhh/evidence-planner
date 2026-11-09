@@ -17,6 +17,8 @@ let catalog = null;
 let busy = false;
 let traceHasPlayed = false;
 let setEvidenceFilter = null;
+let storyObserver = null;
+let storyScrollCleanup = null;
 const activeAnimations = new WeakMap();
 
 function scrollBehavior() {
@@ -294,15 +296,38 @@ function answerTarget(citation, data) {
   return "results";
 }
 
+function answerOutcome(data) {
+  const answer = data.answer;
+  if (!answer) return { title: "Source results", message: "Database execution finished. Inspect the source results below.", tone: "neutral" };
+  if (answer.status === "partial_evidence") return {
+    title: "Partial answer", message: "A partial answer is available. Review the limitations and supporting evidence.", tone: "partial",
+  };
+  if (["grounded_candidate", "executed_facts"].includes(answer.status)) return {
+    title: "Answer", message: "Answer ready. Source evidence and the execution trace are available below.", tone: "ready",
+  };
+  return { title: "No supported answer", message: "Database execution finished, but the answer did not pass its support checks. Inspect the retrieved evidence.", tone: "blocked" };
+}
+
+function startQueryClock(message) {
+  const started = performance.now();
+  $("status").textContent = message;
+  return setInterval(() => {
+    const seconds = Math.floor((performance.now() - started) / 1000);
+    $("status").textContent = `${message} ${seconds}s elapsed. The execution trace appears after completion.`;
+  }, 1000);
+}
+
 function showAnswer(data) {
   const area = $("answer-copy");
   area.replaceChildren();
+  const qualification = $("answer-qualification");
+  qualification.replaceChildren();
   const answer = data.answer;
   if (!answer) {
     area.append(el("p", "The database returned source results without a written answer. Inspect the evidence below.", "note"));
     return;
   }
-  if (!["grounded_candidate", "executed_facts"].includes(answer.status)) {
+  if (!["grounded_candidate", "executed_facts", "partial_evidence"].includes(answer.status)) {
     area.append(el("p", "A grounded answer could not be written for this result. The retrieved evidence is available below.", "note"));
   } else {
     (answer.sentences || []).forEach((sentence) => {
@@ -334,9 +359,15 @@ function showAnswer(data) {
       area.append(paragraph);
     });
   }
-  const qualification = $("answer-qualification");
-  qualification.replaceChildren();
+  if (answer.status === "partial_evidence") {
+    qualification.append(el("p", "This answer is incomplete. Supported statements are retained; unresolved parts are listed below.", "note"));
+  }
   if (answer.limitations?.length) qualification.append(el("p", answer.limitations.join(" "), "note"));
+  if (answer.provider_replayed) qualification.append(el("p",
+    "Answer wording was reused from the request cache. This response time does not measure fresh answer generation.", "note"));
+  const coverage = answer.measurement_coverage;
+  if (coverage?.omitted_measurements > 0) qualification.append(el("p",
+    `The explanation used ${coverage.included_measurements} of ${coverage.retrieved_measurements} retrieved measurements. This is a selected sample, not a complete table calculation.`, "note"));
   if (data.resolution?.source_list_coverage?.some((item) => item.unmatched_keys?.length)) {
     const unmatched = data.resolution.source_list_coverage.flatMap((item) => item.unmatched_keys || []);
     qualification.append(el("p", `No exact result-table match for source names: ${[...new Set(unmatched)].join(", ")}.`, "note"));
@@ -966,18 +997,311 @@ function showQuery(data) {
   }));
 }
 
+// This narrative is derived from the completed response, never a predicted
+// live progress sequence. All substantive numbers come from execution fields.
+function openWorkingDetails(tabId) {
+  tab(tabId, true);
+  $("working-details").scrollIntoView({ block: "start", behavior: scrollBehavior() });
+}
+
+function storyAction(label, tabId) {
+  const button = el("button", label, "story-action");
+  button.type = "button";
+  button.addEventListener("click", () => openWorkingDetails(tabId));
+  return button;
+}
+
+function storyFact(label, value, note) {
+  const fact = el("div", undefined, "story-fact");
+  fact.append(el("span", label), el("strong", value));
+  if (note) fact.append(el("small", note));
+  return fact;
+}
+
+function routeStory(id) {
+  const routes = {
+    N_POST: { name: "Jump to the source column", steps: ["Column index", "Matching rows", "Exact operation"],
+      text: "A posting list points directly to the selected column’s records. The operator applies the requested conditions and reads the matching values." },
+    N_ORDER: { name: "Use the ordered number index", steps: ["Ordered values", "Source selection", "Exact operation"],
+      text: "The numeric index keeps values in order. It can shortcut a supported maximum or top-k; filters and aggregates may still need the full selected population." },
+    P05: { name: "Narrow the search, then find matches", steps: ["Filter scope", "Search eligible vectors", "Fetch evidence"],
+      text: "The system first selects eligible evidence by paper, region, or type, then searches those vectors by meaning." },
+    P06: { name: "Search the collection, then filter", steps: ["Search all vectors", "Apply scope filters", "Fetch evidence"],
+      text: "The system searches the global vector index and filters the matches. It expands retrieval when needed to satisfy the same exact ranking contract." },
+  };
+  if (routes[id]) return routes[id];
+  const match = /^(P05|P06)_(POST|SCAN)$/.exec(id || "");
+  if (match) return {
+    name: match[2] === "POST" ? "Connect retrieved text to its measurements" : "Scan for measurements linked to the evidence",
+    steps: [match[1] === "P05" ? "Scoped search" : "Global search", "Follow source-region links", "Fetch measurements"],
+    text: `${routes[match[1]].text} ${match[2] === "POST" ? "Source-region postings" : "A reference measurement scan"} then fetch linked numbers. A source link does not establish scientific comparability.`,
+  };
+  return { name: id === "N_SCAN" ? "Read records using a reference scan" : "Follow the recorded execution route",
+    steps: ["Stored evidence", "Source conditions", "Result"],
+    text: "Inspect the recorded operation and counters below for this route’s actual work." };
+}
+
+function storyRouteDiagram(parts) {
+  const diagram = el("ol", undefined, "story-route-flow");
+  diagram.setAttribute("aria-label", "Order of operations in this route");
+  parts.forEach((part, index) => {
+    const node = el("li");
+    node.append(el("span", String(index + 1).padStart(2, "0"), "flow-number"), el("strong", part));
+    diagram.append(node);
+  });
+  return diagram;
+}
+
+function renderQueryStory(data) {
+  storyObserver?.disconnect();
+  storyObserver = null;
+  storyScrollCleanup?.();
+  storyScrollCleanup = null;
+  const target = $("query-story");
+  target.replaceChildren();
+  const steps = data.compiled_summary?.length ? data.compiled_summary : compiledFallback(data);
+  const scope = data.resolution?.compiled_scope || {};
+  const kind = data.query?.kind || scope.kind || steps[0]?.kind;
+  const result = data.result || {};
+  const measurements = result.measurements || [];
+  const evidence = (result.evidence || []).filter((item) => item.id && item.source);
+  const records = [...evidence, ...measurements];
+  const citedIds = citedRecordIds(data);
+  const sourcePriority = [...records].sort((left, right) => Number(itemIsCited(right, citedIds)) - Number(itemIsCited(left, citedIds)));
+  const papers = new Map();
+  records.forEach((item) => {
+    const source = item.source;
+    if (source?.paper_id && !papers.has(source.paper_id)) papers.set(source.paper_id, source);
+  });
+  const head = el("div", undefined, "story-heading");
+  const heading = el("div");
+  heading.append(el("p", "Follow the reasoning", "context-label"));
+  const title = el("h2", "How this answer came together");
+  title.id = "story-title";
+  heading.append(title, el("p", "A guided explanation of the completed request. Scroll through the decisions, then inspect the original evidence.", "story-lede"));
+  head.append(heading, el("span", "Completed request · scroll to explore", "story-replay-label"));
+  target.append(head);
+  const shortcuts = el("div", undefined, "story-shortcuts");
+  shortcuts.append(storyAction("Go straight to evidence ↗", "tab-results"), storyAction("Compare routes ↗", "tab-planner"));
+  target.append(shortcuts);
+  const layout = el("div", undefined, "story-layout");
+  const nav = el("nav", undefined, "story-nav");
+  nav.setAttribute("aria-label", "Steps in this completed request");
+  nav.append(el("p", "Inside this answer", "story-nav-label"));
+  const navList = el("ol");
+  nav.append(navList);
+  const chapters = el("div", undefined, "story-chapters");
+  layout.append(nav, chapters);
+  target.append(layout);
+  const sections = [], links = [];
+  function chapter(label, titleText, description) {
+    const index = sections.length;
+    const section = el("section", undefined, "story-step");
+    section.id = `story-step-${index + 1}`;
+    section.dataset.storyIndex = index;
+    const kicker = el("p", `0${index + 1} / ${label}`, "story-kicker");
+    const h = el("h3", titleText);
+    h.id = `${section.id}-title`;
+    h.tabIndex = -1;
+    section.setAttribute("aria-labelledby", h.id);
+    section.append(kicker, h, el("p", description, "story-description"));
+    const row = el("li");
+    const link = el("a");
+    link.href = `#${section.id}`;
+    link.append(el("span", `0${index + 1}`, "story-nav-number"), el("span", label));
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      activate(index);
+      section.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+      h.focus({ preventScroll: true });
+    });
+    row.append(link);
+    navList.append(row);
+    chapters.append(section);
+    sections.push(section);
+    links.push(link);
+    return section;
+  }
+
+  const interpreted = chapter("Understand", "Give the question a precise meaning",
+    "Before choosing a database route, the system resolves the source, metric, conditions, and operation. A fast route cannot fix a wrongly interpreted question.");
+  const question = data.query?.question;
+  if (question) interpreted.append(el("blockquote", question, "story-question"));
+  const scopeNames = [...new Set(steps.flatMap((step) => step.scope || []).filter((name) => typeof name === "string"))];
+  const scopeName = scope.discovery_scope === "corpus" ? "Entire research collection" : scopeNames.join(" · ") || "See the compiled request";
+  const facts = el("div", undefined, "story-facts");
+  facts.append(storyFact("Request type", kind === "numerical" ? "Calculation or lookup" : kind === "hybrid" ? "Explanation + linked values" : "Evidence retrieval"),
+    storyFact("Search / calculation scope", scopeName));
+  interpreted.append(facts);
+  const programs = el("div", undefined, "story-programs");
+  steps.forEach((step) => programs.append(el("p", step.text || `${pretty(step.operation)} · ${pretty(step.scope)}`)));
+  interpreted.append(programs, storyAction("Inspect the compiled request ↗", "tab-query"));
+
+  const sources = chapter("Locate", "Find evidence we can point to",
+    kind === "numerical" ? "The operation addresses stored source rows and columns. The calculation’s contributing population can be larger than the supporting row examples shown in the response."
+      : "Meaning-based search finds candidate passages, rows, or figures. Source links lead back to the paper; a high search rank does not prove that the evidence answers every part of the question.");
+  const inventory = el("div", undefined, "story-facts");
+  inventory.append(storyFact("Papers in returned evidence", String(papers.size)),
+    storyFact("Returned source values", String(measurements.length), "These may be examples or linked values, not the calculation’s full contributing population."));
+  sources.append(inventory);
+  const paperList = el("div", undefined, "story-source-list");
+  [...papers.values()].slice(0, 4).forEach((source) => paperList.append(sourceLink(source)));
+  sources.append(paperList);
+  if (scope.discovery_scope === "corpus" && papers.size === 1) sources.append(el("p",
+    "This corpus search returned evidence from only one paper. Check whether that covers the requested approaches or examples before accepting the answer.", "story-caution"));
+  const passage = sourcePriority.find((item) => ["passage", "passage_context", "condition_context"].includes(item.kind) && item.text);
+  if (passage) {
+    const excerpt = el("figure", undefined, "story-excerpt");
+    excerpt.append(el("figcaption", "A literal excerpt from retrieved evidence"),
+      el("blockquote", passage.text.slice(0, 360) + (passage.text.length > 360 ? "…" : "")), sourceLink(passage.source));
+    sources.append(excerpt);
+  }
+  const preview = sourcePriority.find((item) => item.source?.crop_url);
+  if (preview) {
+    const crop = sourceCrop(preview.source, "Original source crop");
+    if (crop) sources.append(crop);
+  }
+  sources.append(storyAction("Open all retrieved evidence ↗", "tab-results"));
+
+  const routing = chapter("Choose", "Pick a route to the same result",
+    "We compare different ways to run the same request over the same sources. The planner chooses by estimated cost; it does not rotate routes to make their usage look even.");
+  (data.steps || []).forEach((step, index) => {
+    const route = routeStory(step.selected);
+    const card = el("article", undefined, "story-route-card");
+    const row = el("div", undefined, "story-route-heading");
+    row.append(el("h4", route.name), el("span", step.selected, "story-route-id"));
+    card.append(el("p", `Operation ${index + 1}`, "story-small-label"), row,
+      el("p", route.text), storyRouteDiagram(route.steps));
+    const selected = step.plans?.find((plan) => plan.id === step.selected);
+    const cost = costDescription(data);
+    const metrics = el("div", undefined, "story-facts");
+    const estimate = hasNumber(selected?.estimated_cost_units)
+      ? `${Number(selected.estimated_cost_units).toFixed(2)} ${cost.unit}` : "Not recorded";
+    metrics.append(storyFact("Planner’s estimate", estimate, cost.unit === "ms" ? "Database work, not whole-request latency." : "Relative work units, not a time prediction."),
+      storyFact("Selected execution", formatMs(step.observed_ms), "Observed in this request."));
+    card.append(metrics);
+    const comparison = data.comparisons?.find((item) => item.step === step.step);
+    if (comparison) card.append(el("p", comparison.equivalent_outputs
+      ? `The measured alternatives agreed on their outputs. ${comparison.fastest} was lowest in this diagnostic pass; one pass is not a stable speed ranking.`
+      : "This comparison did not establish equivalent outputs for every alternative. Do not interpret its times as a same-result speed comparison.", "story-comparison"));
+    routing.append(card);
+  });
+  routing.append(storyAction("Inspect alternatives and work counters ↗", "tab-planner"));
+
+  const numerical = kind === "numerical";
+  const executing = chapter("Execute", numerical ? "Let database code handle the numbers" : kind === "hybrid" ? "Keep the explanation connected to its numbers" : "Build the explanation from retrieved sources",
+    numerical ? "The model interprets the question; deterministic operators fetch, filter, and calculate over stored values. Missing values remain missing, and decimal/rational arithmetic avoids inventing rounded inputs."
+      : kind === "hybrid" ? "Search finds relevant evidence, then explicit source-region links supply related measurements. The writer receives a bounded sample; it cannot treat those examples as an exhaustive aggregate."
+        : "The writer explains the retrieved evidence with source citations. Text, figure metadata, and original-image readings are different kinds of support.");
+  const groups = result.analytical?.groups || [];
+  if (groups.length) {
+    const calculations = el("div", undefined, "story-calculations");
+    groups.slice(0, 6).forEach((group) => {
+      const record = el("div", undefined, "story-calculation");
+      record.append(el("span", group.keys?.length ? group.keys.join(" · ") : group.column || "Selected source values"),
+        el("strong", `${group.value ?? "Undefined"} ${group.unit || ""}`),
+        el("small", `${group.contributing_count ?? "Unknown"} contributing values · ${pretty(group.operation || result.analytical.operation)}`));
+      calculations.append(record);
+    });
+    executing.append(calculations);
+    if (groups.length > 6) executing.append(el("p", "More calculation groups are available in the evidence view.", "note"));
+  } else if (measurements.length) {
+    executing.append(el("p", `${measurements.length} linked source values were returned to the application. Open the evidence to check each row, metric, unit, and source.`, "story-callout"));
+  }
+  const chart = data.resolution?.chart_reading;
+  if (chart?.status === "metadata_only") executing.append(el("p", "This answer used stored figure labels and metadata. It did not inspect original image pixels for this request.", "story-callout"));
+  else if (chart?.images?.length) executing.append(el("p", `${chart.images.length} verified source image(s) were supplied to chart reading. Approximate visual readings are not exact table measurements.`, "story-callout"));
+  else if (chart?.status === "unavailable") executing.append(el("p", "Original-image reading was unavailable. Stored text or labels alone may be insufficient for a visual comparison.", "story-caution"));
+  executing.append(storyAction("Inspect the source values and images ↗", "tab-results"));
+
+  const outcome = answerOutcome(data);
+  const checking = chapter("Check", "Decide what the answer actually supports",
+    "Execution success, source support, completeness, and speed are separate checks. An automated review can accept supported wording while still missing a requested comparison or source.");
+  const state = el("div", undefined, `story-outcome is-${outcome.tone}`);
+  state.append(el("strong", outcome.title), el("p", outcome.message));
+  checking.append(state);
+  const answer = data.answer || {};
+  const review = answer.semantic_review;
+  if (answer.status === "executed_facts") checking.append(el("p", "The displayed numerical wording was rendered from executed facts, rather than having a model recompute the result.", "story-callout"));
+  else if (review) checking.append(el("p", review.supported && review.answers_question
+    ? "Automated review accepted the draft’s source support and requested coverage. This is a model judgment, not independent human verification."
+    : "Automated review did not establish full support or coverage. Inspect the retained evidence and limitations.", "story-callout"));
+  const coverage = answer.measurement_coverage;
+  if (coverage?.omitted_measurements > 0) checking.append(el("p", `${coverage.included_measurements} of ${coverage.retrieved_measurements} retrieved measurements were included in the explanation packet. The remainder were not used to write this answer.`, "story-caution"));
+  if (answer.provider_replayed) checking.append(el("p", "The answer wording came from the request cache. A fast repeat does not measure fresh model inference.", "story-callout"));
+  (answer.limitations || []).forEach((limitation) => checking.append(el("p", limitation, "story-caution")));
+  const timing = el("div", undefined, "story-facts story-timing");
+  timing.append(storyFact("Whole request", formatMs(data.timing?.total_ms)),
+    storyFact("Selected database routes", formatMs(result.observed_ms)),
+    storyFact("Optional route comparisons", formatMs(data.timing?.alternative_comparison_ms)));
+  checking.append(timing, el("p", "Database execution and optional comparisons are parts of the request, not additional time to add to its total. Source interpretation, embeddings, image reading, and answer checks can dominate the rest.", "note"),
+    storyAction("Read the complete timing breakdown ↗", "tab-query"));
+
+  let activeIndex = -1;
+  function activate(index) {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    target.style.setProperty("--story-progress", String(index / Math.max(1, sections.length - 1)));
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  activate(0);
+  let scrollQueued = false;
+  function updateStoryPosition() {
+    if (scrollQueued || $("output").hidden) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const readingLine = Math.min(180, window.innerHeight * 0.25);
+      let current = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= readingLine) current = index;
+      });
+      activate(current);
+    });
+  }
+  window.addEventListener("scroll", updateStoryPosition, { passive: true });
+  window.addEventListener("resize", updateStoryPosition, { passive: true });
+  storyScrollCleanup = () => {
+    window.removeEventListener("scroll", updateStoryPosition);
+    window.removeEventListener("resize", updateStoryPosition);
+  };
+  if (typeof IntersectionObserver === "function") {
+    storyObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (!entry.target.dataset.storySeen) {
+            entry.target.dataset.storySeen = "true";
+            animateIn(entry.target, [{ opacity: 0.45, transform: "translateY(15px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 380 });
+            entry.target.querySelectorAll(".story-route-flow li").forEach((node, i) => animateIn(node,
+              [{ opacity: 0.35, transform: "translateX(-7px)" }, { opacity: 1, transform: "translateX(0)" }], { duration: 280, delay: i * 90 }));
+          }
+        }
+      });
+      updateStoryPosition();
+    }, { rootMargin: "-10% 0px -35% 0px", threshold: 0 });
+    sections.forEach((section) => storyObserver.observe(section));
+  }
+}
+
 function showOutput(data) {
   const wasHidden = $("output").hidden;
   const kind = data.compiled_summary?.[0]?.kind || data.resolution?.compiled_scope?.kind || data.query?.kind || "evidence";
   $("answer-kind").textContent = kind === "numerical" ? "Computed or reported values" : kind === "hybrid" ? "Linked evidence and measurements" : "Retrieved evidence";
   $("headline").textContent = data.headline || "Query completed";
+  const outcome = answerOutcome(data);
+  $("answer-title").textContent = outcome.title;
+  $("output").dataset.answerState = outcome.tone;
   const selected = data.selected ? `Cost-selected route · ${data.selected}` : "View execution plan";
   $("route-shortcut").textContent = `${selected} · Planner`;
-  $("route-shortcut").onclick = () => tab("tab-planner", true);
+  $("route-shortcut").onclick = () => openWorkingDetails("tab-planner");
   showAnswer(data);
   showResults(data);
   showPlanner(data);
   showQuery(data);
+  renderQueryStory(data);
   traceHasPlayed = false;
   $("output").hidden = false;
   if (wasHidden) animateIn($("output"), [
@@ -1007,7 +1331,7 @@ async function run(question) {
   button.disabled = true;
   button.querySelector("span").textContent = "Running…";
   $("query-form").setAttribute("aria-busy", "true");
-  $("status").textContent = "Running the query. The answer and execution trace will appear when it completes.";
+  const statusClock = startQueryClock("Finding sources, executing the query, and checking the answer.");
   $("output").hidden = true;
   $("clarification").hidden = true;
   try {
@@ -1027,15 +1351,18 @@ async function run(question) {
         panel.append(options);
       }
       panel.hidden = false;
-      $("status").textContent = "No database route was executed for this question.";
+      $("status").textContent = data.steps?.length
+        ? "Execution stopped before an answer was available. See the returned explanation."
+        : "The request needs clarification before database execution.";
       panel.scrollIntoView({ block: "center", behavior: scrollBehavior() });
       return;
     }
     showOutput(data);
-    $("status").textContent = "Query complete. The answer, evidence, and completed execution trace are ready.";
+    $("status").textContent = answerOutcome(data).message;
   } catch (error) {
     $("status").textContent = error.message;
   } finally {
+    clearInterval(statusClock);
     busy = false;
     button.disabled = false;
     button.querySelector("span").textContent = "Run query";
@@ -1054,14 +1381,14 @@ async function runChoice(question, choice) {
     measure_alternatives: measure,
     include_reference_plans: measure && $("include-references").checked,
   };
-  $("status").textContent = "Running the clarified query. Results will appear when execution completes.";
+  const statusClock = startQueryClock("Running the clarified query and checking the answer.");
   $("clarification").hidden = true;
   $("submit").disabled = true;
   try {
     const data = await api("/api/run", request);
     if (data.status === "ok") {
       showOutput(data);
-      $("status").textContent = "Query complete. The answer, evidence, and completed execution trace are ready.";
+      $("status").textContent = answerOutcome(data).message;
     } else {
       $("clarification").replaceChildren(el("h2", data.message || "The question still needs clarification."));
       $("clarification").hidden = false;
@@ -1069,6 +1396,7 @@ async function runChoice(question, choice) {
   } catch (error) {
     $("status").textContent = error.message;
   } finally {
+    clearInterval(statusClock);
     busy = false;
     $("submit").disabled = false;
   }

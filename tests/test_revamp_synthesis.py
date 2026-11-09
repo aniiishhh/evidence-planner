@@ -54,6 +54,21 @@ def test_quote_delimiters_are_formatting_only():
         validate(answer(quotes=['"7B: success = 35 percent"']), source)
 
 
+def test_table_identifier_in_caption_does_not_reject_supported_linked_measurements():
+    sources = {'M1': {'text': 'WALT: Gitlab success = 57.0 percent',
+                      'source': {'caption': 'Table 1. WebArena success rates.'}}}
+    proposal = answer(text='In Table 1, WALT achieves 57.0 percent on Gitlab.',
+                      quotes=['WALT: Gitlab success = 57.0 percent'])
+    assert validate(proposal, sources).sentences
+    with pytest.raises(ValueError, match='numerical token'):
+        validate(answer(text='Table 1 reports a success rate of 1 percent.',
+                        quotes=proposal.sentences[0].quotes), sources)
+    with pytest.raises(ValueError, match='Table reference'):
+        validate(answer(text='Table 9 reports 57.0 percent.', quotes=proposal.sentences[0].quotes), sources)
+    with pytest.raises(ValueError, match='Figure reference'):
+        validate(answer(text='Figure 1 reports 57.0 percent.', quotes=proposal.sentences[0].quotes), sources)
+
+
 def test_writer_schema_restricts_citations_to_packet_aliases():
     import json
 
@@ -154,6 +169,30 @@ def test_condition_context_stays_in_citations_without_flooding_numeric_answer():
     assert len(answer["sentences"]) == 1
     assert "Variant" in answer["sentences"][0]["text"]
     assert answer["sources"]["S1"]["text"] == "A source definition."
+
+
+def test_large_linked_table_does_not_crowd_out_a_small_relevant_stage_table():
+    from evidence_planner.revamp.synthesis import bounded_synthesis_sources
+
+    sources = {}
+    for i in range(80):
+        sources[f'M{i}'] = {'text': f'Domain {i}: Cost Web = 2 USD', 'kind': 'measurement',
+                            'row': f'Domain {i}', 'column': 'Cost Web',
+                            'source': {'paper_id': 'paper', 'region_id': 'detail',
+                                       'caption': 'Construction cost details by website.'}}
+    for i, stage in enumerate(['Web', 'FSM', 'Queries', 'Thinking']):
+        sources[f'STAGE{i}'] = {'text': f'{stage}: Cost = 10 USD', 'kind': 'measurement',
+                                'row': stage, 'column': 'Cost',
+                                'source': {'paper_id': 'paper', 'region_id': 'stages',
+                                           'caption': 'Total cost for different stages.'}}
+    sources['UNRELATED'] = {'text': 'Success = 90 percent', 'kind': 'measurement',
+                             'row': 'Other', 'column': 'Success',
+                             'source': {'paper_id': 'paper', 'region_id': 'scores', 'caption': 'Success rates.'}}
+    selected, coverage = bounded_synthesis_sources(sources, 'Show construction costs and linked measurements.')
+    assert all(f'STAGE{i}' in selected for i in range(4))
+    assert 'UNRELATED' not in selected
+    assert coverage['included_measurements'] == 24
+    assert coverage['omitted_measurements'] == 61
 
 
 def test_signed_change_names_operands_and_unmatched_source_keys_are_visible():

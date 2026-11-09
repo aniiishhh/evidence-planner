@@ -246,6 +246,7 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
     if not regions:
         return info, []
     images, charts, omitted = [], {}, []
+    omitted_reasons = {}
     rd = Reads(api.store)
     regions, info['candidate_ranking'] = rank_chart_candidates(api, question, query, regions, rd)
     from evidence_planner.revamp.chart_metadata import stored_chart_context
@@ -257,12 +258,14 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
     for rid in regions:
         if len(images) >= MAX_IMAGES:
             omitted.append(rid)
+            omitted_reasons[rid] = 'image_count_budget'
             continue
         try:
             raw = api.source_crop(rid)
             raw, render = sharper_source_crop(api, rid, raw)
             if total_bytes + len(raw) > MAX_IMAGE_BYTES:
                 omitted.append(rid)
+                omitted_reasons[rid] = 'image_byte_budget'
                 continue
             region = api.native.regions[rid]
             figure = rd.get("figure:" + rid.removeprefix("region:"))["data"]
@@ -286,8 +289,9 @@ def read_chart_context(api, question, query, result, *, provider_factory=FastPro
             total_bytes += len(raw)
         except (ValueError, KeyError, OSError):
             omitted.append(rid)
+            omitted_reasons[rid] = 'source_crop_or_metadata_unavailable'
     info.update(images=[{k: v for k, v in image.items() if k != "raw"} for image in images],
-                omitted_regions=omitted, image_bytes=total_bytes)
+                omitted_regions=omitted, omitted_reasons=omitted_reasons, image_bytes=total_bytes)
     if not images:
         return info | {"status": "unavailable", "reason": "No verified source chart crop available.",
                        "elapsed_ms": (perf_counter()-started)*1000}, []
@@ -535,7 +539,7 @@ def qualify_chart_answer(answer, info):
     if info.get("rejected_observations"):
         caveats.append("Some proposed chart observations failed validation and were excluded.")
     if info.get("omitted_regions"):
-        caveats.append("The image budget omitted some candidate charts; visual coverage is incomplete.")
+        caveats.append("Some candidate charts could not be included; visual coverage is incomplete.")
     if caveats:
         answer["limitations"] = list(dict.fromkeys([*answer.get("limitations", []), *caveats]))
         if answer.get("status") == "grounded_candidate":

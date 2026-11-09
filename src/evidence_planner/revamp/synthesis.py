@@ -62,23 +62,31 @@ def numeric_tokens(text):
 
 
 FIGURE_REFERENCE = re.compile(r"\b(?:figure|fig)\.?\s+(\d+)(?:[a-z]|\([a-z]\))?\b", re.I)
+TABLE_REFERENCE = re.compile(r"\btable\s+(\d+)(?:[a-z])?\b", re.I)
 TABLE_ROW = re.compile(r"(?:^|\n)Table row:\s*(.+?)\s*(?:\n|$)")
 MAX_MEASUREMENT_SOURCES = 24
 MAX_MEASUREMENTS_PER_ROW = 5
 
 
 def without_verified_figure_references(text, sources):
-    """Figure IDs are provenance, never permission to invent measured values."""
-    known = {int(m[1]) for source in sources
-             for field in (source['text'], (source.get('source') or {}).get('caption', ''))
-             for m in FIGURE_REFERENCE.finditer(field)}
+    """Source figure/table identifiers are provenance, never measured values.
 
-    def remove(match):
-        if int(match[1]) not in known:
-            raise ValueError('Figure reference does not belong to cited evidence')
-        return ''
+    Keep the historical function name for frozen callers. Each reference type
+    has its own namespace, and only the matched reference is removed: a caption
+    saying Table 1 cannot authorize an otherwise unsupported score of 1.
+    """
+    for pattern, name in ((FIGURE_REFERENCE, 'Figure'), (TABLE_REFERENCE, 'Table')):
+        known = {int(m[1]) for source in sources
+                 for field in (source['text'], (source.get('source') or {}).get('caption', ''))
+                 for m in pattern.finditer(field)}
 
-    return FIGURE_REFERENCE.sub(remove, text)
+        def remove(match):
+            if int(match[1]) not in known:
+                raise ValueError(f'{name} reference does not belong to cited evidence')
+            return ''
+
+        text = pattern.sub(remove, text)
+    return text
 
 
 def quote_candidates(sources):
@@ -222,12 +230,25 @@ def bounded_synthesis_sources(all_sources, question, *, char_budget=28000, cross
         ranked_measurements.append((-lexical_score, key, value, row, identity))
 
     ranked_measurements.sort(key=lambda item: (item[0], item[1]))
+    # A large linked table must not fill the entire writer budget before a
+    # small, relevant stage/summary table gets any values. This only samples
+    # explanation context; it never changes the executable numeric population.
+    by_region = {}
+    for item in ranked_measurements:
+        by_region.setdefault(item[4], []).append(item)
+    if any(items[0][0] < 0 for items in by_region.values()):
+        by_region = {identity: items for identity, items in by_region.items() if items[0][0] < 0}
+
+    def round_robin(groups):
+        return [item for row in zip_longest(*groups) for item in row if item is not None]
+
     if cross_source_guard:
         by_paper = {}
-        for item in ranked_measurements:
-            paper = (item[2].get("source") or {}).get("paper_id", "unscoped")
-            by_paper.setdefault(paper, []).append(item)
-        ranked_measurements = [item for row in zip_longest(*by_paper.values()) for item in row if item is not None]
+        for (paper, _), items in by_region.items():
+            by_paper.setdefault(paper, []).append(items)
+        ranked_measurements = round_robin([round_robin(regions) for regions in by_paper.values()])
+    else:
+        ranked_measurements = round_robin(list(by_region.values()))
     chosen_measurements, per_row = [], {}
     for _, key, value, row, identity in ranked_measurements:
         row_key = (*identity, row)
@@ -250,7 +271,7 @@ def bounded_synthesis_sources(all_sources, question, *, char_budget=28000, cross
         "included_measurements": len(chosen_measurements),
         "omitted_measurements": len(measurement_keys) - len(chosen_measurements),
         "by_paper": coverage_by_paper,
-        "selection": "row-linked and question-relevant bounded source values; this packet is not exhaustive",
+        "selection": "row-linked, region-balanced and question-relevant bounded source values; this packet is not exhaustive",
     }
 
     priority = [key for key, value in all_sources.items()

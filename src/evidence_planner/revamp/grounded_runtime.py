@@ -15,6 +15,17 @@ from evidence_planner.revamp.source_context import checked_span
 from evidence_planner.revamp.synthesis import render_numerical
 
 
+def select_primary_plan(plans):
+    """Reference scans are diagnostics, not normal production candidates."""
+    from evidence_planner.revamp.presentation import REFERENCE_ROUTES
+
+    primary = [p for p in plans if p['eligible'] and p['id'] not in REFERENCE_ROUTES
+               and p.get('role') != 'reference' and p.get('estimated_cost_units') is not None]
+    if not primary:
+        raise ValueError('No eligible primary route can execute this operation')
+    return min(primary, key=lambda p: (p['estimated_cost_units'], p['id']))
+
+
 class EvidenceAPI(EvidenceResources):
     def __init__(self, root, *, compiler=compile_question, chart_reader=None, chart_synthesizer=None, **kwargs):
         from evidence_planner.revamp.chart_answering import read_chart_context, synthesize_chart_answer
@@ -94,7 +105,13 @@ class EvidenceAPI(EvidenceResources):
             plan["estimated_work"] = native_costs.work(self, q, plan["id"], profile=profile)
             plan["estimated_work"].update(state)
             plan["estimated_work"]["op_hybrid"] = float(not isinstance(q, Step) and q.kind == 'hybrid')
-            if plan["eligible"]:
+            calibrated_routes = self.cost_model.get('calibrated_routes') if self.cost_model else None
+            if plan["eligible"] and calibrated_routes is not None and plan['id'] not in calibrated_routes:
+                # A diagnostic route can still be executed, but coefficients
+                # never fitted for it are not a measured millisecond forecast.
+                plan['estimated_cost_units'] = None
+                plan['estimate_status'] = 'not_calibrated_for_this_route'
+            elif plan["eligible"]:
                 score = native_costs.estimate(self, q, plan["id"], features=plan["estimated_work"])
                 plan["estimated_cost_units"] = score
                 if self.cost_model:
@@ -215,9 +232,7 @@ class EvidenceAPI(EvidenceResources):
         for index, operation in enumerate(operations):
             start = perf_counter()
             plans = self.plans(operation)
-            selected = min(
-                (p for p in plans if p["eligible"]), key=lambda p: (p["estimated_cost_units"], p["id"])
-            )
+            selected = select_primary_plan(plans)
             planning_ms += (perf_counter() - start) * 1000
             try:
                 result = self.execute(operation, selected["id"], vector)
