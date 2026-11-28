@@ -1,0 +1,127 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{url}
+
+\begin{document}
+\title{Completeness-Aware Query Processing for Research Tables and Charts}
+\author{\IEEEauthorblockN{Anish Pravin Kulkarni and Bhavesh Balaji}
+\IEEEauthorblockA{Arizona State University, Tempe, Arizona, USA\\
+akulka76@asu.edu and bbalaji2@asu.edu}}
+\maketitle
+
+\begin{abstract}
+A search can find five relevant rows in a results table and still miss the row with the highest score. We built Evidence Planner to handle questions like this over 100 papers on browser agents. It saves table values with links to their sources, uses database operations for exact arithmetic, and chooses among ways of retrieving the same evidence. It can also answer from passages and chart images. On 80 curated questions, an automatic judge using source references graded 71 answers complete for Evidence Planner and 37 for passage-only retrieval. In a separate replay of 101 database operations, the planner chose the fastest measured eligible route 93 times. Direct calculations were usually successful. Connecting a passage to the right measurement was harder.
+\end{abstract}
+
+\section{Introduction}
+Which configuration in this WebArena table had the highest success rate? A search engine might bring back the rows that sound most relevant. That is a reasonable starting point for reading the paper, but it is a risky way to find a maximum. The winning row could be missing. Reading more rows helps only if we are still looking at the right column, benchmark, and experimental setting.
+
+Retrieval-augmented generation (RAG) gives a language model material retrieved for the question before it writes an answer~\cite{rag}. AxCell shows how results can be extracted from machine learning papers~\cite{axcell}, and ACORN studies how to combine filters with vector search~\cite{acorn}. Our work connects those two parts of the problem. We retain where each measurement came from and define which records a calculation may use. Then we decide how to access those records. An explanation can draw on a short selection of relevant passages. For a calculation, the database needs an access path that covers the requested set.
+
+We evaluate the system at two levels. One experiment asks whether the whole system answers research questions. The other holds the requested database operation fixed and compares ways of running it. A question that was translated into the wrong operation can still have a very fast execution time.
+
+\section{System Overview}
+We collected 100 accessible arXiv papers through searches for WebArena, WebVoyager, VisualWebArena, and MiniWoB. Fifteen papers helped us develop the ingestion pipeline, and we then processed the remaining 85. The papers share research topics, so they give us questions with much of the same terminology. They also contain tables that look similar but use different settings.
+
+Docling detects regions in the PDF, and PyMuPDF supplies source words and image crops. During table extraction, we link each value to its row, column, unit, and page. A cell might record a success rate, for example, while its row identifies the configuration that produced it. Figure records retain captions, available labels, and crops. Text passages keep their page and section context. Evidence that could only be interpreted in part may still help with discovery. The extraction status travels with the source so that later stages can account for it.
+
+RocksDB stores the records and indexes used to look up rows, columns, and source regions. FAISS searches vector representations of passages, table rows, and figure evidence created with Qwen3 Embedding 4B. At query time, we find candidate sources and ask DeepSeek V4.1 Flash to produce a structured request. The request identifies the operation, the relevant columns, and any row conditions. The engine checks it, picks an execution route, and returns the result with evidence (Fig.~\ref{fig:flow}). For chart questions, the engine can use saved labels or ask the model to read up to two crops. The dashboard displays the cited evidence and the steps the engine took.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{workflow.pdf}
+\caption{The system prepares each paper once and reuses its records and indexes when answering questions.}
+\label{fig:flow}
+\end{figure}
+
+\section{Technical Details}
+\subsection{Which records count?}
+An exact operation begins with a defined set of records. If a reader wants an average for machine agents, the engine needs the correct metric and must leave out the human baseline. Units have to agree for the calculation. A cell marked missing is tracked separately from zero, and an estimated chart point stays outside exact table arithmetic. When the engine knows a table was only partially extracted, it can still return an individually supported cell but blocks aggregates and rankings that could be mistaken for whole-table results. An unresolved header can also prevent the engine from identifying a column. These checks address known problems in the stored evidence. Results still depend on which problems ingestion detected in the first place. We left numerical pooling across papers for later because two experiments can share a benchmark name and still use different settings.
+
+\subsection{A query from start to finish}
+Consider a question we used in the evaluation. What was the total cost of the four construction stages in AutoWebWorld~\cite{autowebworld}? The compiler chose the cost column and the four stage rows in Table~2 on page~6. A second interpretation agreed on the operation and rows. The engine took the posting-list route, which points directly to the column's stored records. It added \$57.10, \$52.26, \$65.84, and \$272.17 and returned \textbf{\$447.37} with the contributing count and a source citation. The passage-only system left this question unanswered.
+
+The second question about AutoWebWorld was harder. We asked for passages about construction costs and the numbers they referred to. The answer found the right topic and cited real figures from Table~7, including \$8.75 for the Airtable example. That was a cost for one website. The question called for other measures, including the average cost per trajectory and the total across all four stages. The judge marked the answer wrong. It had found something about construction costs, just at the wrong level of detail.
+
+\subsection{Choosing a route}
+For a numerical operation, the engine can use a column's posting list to get candidate records and apply the row conditions. For operations such as a maximum, an eligible ordered index can establish the result without loading every row. When the question asks for relevant passages, filter-first search narrows the records before scoring vectors. Vector-first search starts with the global index and expands the candidate set as needed. Either search can be followed by a lookup of measurements linked to the retrieved source regions. Together these make six primary routes across the three types of work. Full scans remain available as reference paths.
+
+The planner compares routes only when they can carry out the same operation. An Extra Trees model estimates local database execution and evidence assembly time from features such as candidate rows, vectors searched, and linked records to fetch. We fitted the model on earlier timed operations and reused it for the final replay. A second tree model adjusts the time scale by applying the same factor to each candidate for a given operation, which preserves their ranking. In normal use, the engine runs the chosen route. We time the alternatives during evaluation to see how that choice holds up.
+
+\section{Experiments}
+\subsection{Answers on research papers}
+The evaluation started with 80 questions drawn from earlier pilot cases and selected examples. We froze the set before running the systems. Direct calculation questions ask us to compute over a specified set of values. Linked measurement questions ask us to find relevant passages and match them to the measurements they describe. The rest ask about charts or explanations in the papers. We tried six ChartQA examples during development. The chart questions in this evaluation came from the research papers we collected.
+
+Both systems used the same set of papers and the same answer model. For each question, passage-only RAG could retrieve up to 20 text spans, capped at 28,000 characters. Evidence Planner could also use stored table values, run calculations, and read figure crops. We kept the scoring references out of the answering step, so neither system was given the facts it would later be judged on.
+
+We used DeepSeek V4.1 Flash again for grading. It applied the same rubric to both systems, comparing answers with source references and, where available, a reference image for chart questions. We kept the baseline answers and grades from v1 and ran Evidence Planner again for v2 on the same questions. In Figure~\ref{fig:answers}, an answer counts as complete when it gives the required information and backs it up with the source. These are results for a set of questions we picked. It would take a separate evaluation to see how the system does on unseen papers or how closely the grades match a human review.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{answer-quality.pdf}
+\caption{Complete answers on the frozen 80-question workload. Each label gives complete answers out of the questions in that group.}
+\label{fig:answers}
+\end{figure}
+
+The largest gains were on questions that needed a number from a table or information from a chart. Overall, Evidence Planner completed 71 of 80 answers, compared with 37 of 80 for passage-only RAG. For direct calculations, the scores were 21 of 22 and 3 of 22. The engine completed 23 of 25 chart questions, compared with 6 for the baseline. That included 16 of 17 questions about the chart image and seven of eight about stored information such as labels. The gap was much smaller for linked measurements, where we got four of eight and the baseline got three. For questions about the text, passage-only RAG did better, with all 25 complete to our 23.
+
+The engine also had three partial, three wrong, and three unanswered results. We left the unanswered cases in the totals. Some questions can go unanswered for good reasons, and this count alone does not tell us whether the system made the right call.
+
+Answers took longer in the run with Evidence Planner. The median was 7.46\,s under concurrent inference, while the earlier passage-only run had a median of 2.00\,s. The runs used 291 and 80 calls to the answer model, respectively. We collected these timings in separate runs, so they give a rough comparison.
+
+An earlier version gave us a less encouraging result. We used 20 questions for development and 40 for evaluation. On the 40 evaluation questions, the structured approach recovered the requested information or made an appropriate refusal 13 times. Text RAG did so 15 times. Missing table coverage and links to the wrong measurements were part of the problem. The earlier study used a different version and scoring method~\cite{earlyqa}.
+
+\subsection{Checking an incomplete table}
+What does the engine do when it already knows a table is incomplete? We tested the same code the system uses to run numerical queries. The test table had two latency values, 2.50 and 10.00\,ms, and one missing entry. We ran the same queries over the same records twice and changed only the recorded extraction status.
+
+When we marked the table as partial, the engine blocked the count, sum, and mean. When we marked it as checked, it returned a count of 2, a sum of 12.50\,ms, and a mean of 6.25\,ms. We could still look up the supported 2.50\,ms cell in both runs. This tells us what the engine does when it has an incomplete-table flag. We'd need to go back to the PDFs and audit a larger set to find out how often extraction catches those problems.
+
+\subsection{Route choice and scale}
+Would the planner make the same choice if it knew how long each route would actually take? To check, we replayed 101 operations captured during the answer run. The indexes were already loaded, and we timed each eligible primary route once in shuffled order, leaving out model calls and network delay. The routes returned equivalent outputs for all 101 operations.
+
+The planner picked the fastest measured route 93 times. In 97 cases, the route it picked was within 20\% of the fastest one. Numerical operations accounted for all eight misses, with 25 fastest choices out of 33. On average, the chosen route took about 1.7\% longer than the fastest measured route. Predicting the time itself was harder. Across 200 matching route measurements, the median absolute error was 7.91\,ms. These timings tell us about work inside the database. The time a reader waits also includes interpreting the question and writing the answer.
+
+On generated data, we checked the operators against results from a separate SQLite implementation. All 14 targeted cases passed. Two of them used 50,000 measurement candidates.
+
+At the smallest size in the earlier scaling study, the best fixed plan was faster for both controlled workloads in Figure~\ref{fig:scale}. We tested four sizes, from 1,000 to 50,000 observations, with five warm repetitions per route~\cite{earlyscale}. The hybrid queries combine retrieval with structured conditions. The timings include the work of fetching evidence and, where applicable, choosing a route. Of the sizes we tested, the planner first beat the fixed plan at 10,000 observations for numerical queries and at 25,000 for hybrid queries. At 50,000, it ran 3.73 times as fast as the best fixed plan on numerical queries and 1.87 times as fast on hybrid queries.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{planner-scaling.pdf}
+\caption{Speedup over the best fixed plan on two controlled workloads in the earlier synthetic study. The dashed line marks break-even.}
+\label{fig:scale}
+\end{figure}
+
+\section{Conclusion}
+We set out to let researchers ask a question about a table and see which values went into the answer. The results show where that approach worked well. Direct calculations and chart questions gained the most on our curated set. Linked measurements are still the weakest numerical group. We would next test whether the selected evidence refers to the configuration and level of aggregation requested, and audit extraction coverage on a separate sample. The repository includes the questions, grades, and replay records used to generate the reported summaries~\cite{project}.
+
+\section{Workload Assignment}
+Anish Pravin Kulkarni designed the evidence schema and built the RocksDB and FAISS storage and indexes. He implemented the ingestion pipeline, the compiler that turns questions into database operations, and the operators that run those requests. He also developed the cost-based planner and its estimator and ran the synthetic planner experiments.
+
+Bhavesh Balaji collected papers and worked on extracting and validating evidence from them. He contributed to grounding answers in the source material and to evaluating the system locally. He also worked on the dashboard traces that show which route ran and what evidence it returned. We prepared the final presentation and wrote the technical report together.
+
+\section*{Announcement}
+One thing we changed from the proposal was how we checked the extracted data. We had planned to go through about 20 tables and 10 charts by hand. In the end, we kept notes that point back to the original papers and ran smaller checks on specific cases. We also switched from a notebook to a dashboard. That gave us one place to look at the answer, the evidence it came from, and the steps the system took.
+
+We used existing tools to read PDFs, store records, and search for evidence. Our part was to decide how to organize that evidence, write the code that runs a question and picks a plan, and test how well it worked.
+
+We mainly used OpenAI's ChatGPT and Codex to talk through ideas and to write and debug code. We also used them to try out some mock figures and charts for LaTeX.
+
+\begin{thebibliography}{7}
+\bibitem{rag}
+P. Lewis \emph{et al.}, \emph{Retrieval-augmented generation for knowledge-intensive NLP tasks}, in NeurIPS, 2020.
+\bibitem{axcell}
+M. Kardas \emph{et al.}, \emph{AxCell: Automatic extraction of results from machine learning papers}, in EMNLP, 2020, pp. 8580--8594.
+\bibitem{acorn}
+L. Patel, P. Kraft, C. Guestrin, and M. Zaharia, \emph{ACORN: Performant and predicate-agnostic search over vector embeddings and structured data}, Proc. ACM Manag. Data, vol. 2, no. 3, Art. 120, 2024.
+\bibitem{autowebworld}
+\emph{AutoWebWorld}, arXiv:2602.14296v1, 2026, Table~2. \url{https://arxiv.org/abs/2602.14296v1}
+\bibitem{earlyqa}
+Evidence Planner, \emph{Final paired source QA}, project evaluation, 2026. \url{https://github.com/aniiishhh/evidence-planner/blob/main/docs/results/source-qa-final-v1.md}
+\bibitem{earlyscale}
+Evidence Planner, \emph{Frozen numerical and hybrid planner evaluation, v1}, project evaluation, 2026. \url{https://github.com/aniiishhh/evidence-planner/blob/main/docs/results/planner-evaluation-v1.md}
+\bibitem{project}
+A. P. Kulkarni and B. Balaji, \emph{Evidence Planner}, CSE 510 project repository, 2026. \url{https://github.com/aniiishhh/evidence-planner}
+\end{thebibliography}
+\end{document}
